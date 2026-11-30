@@ -9,15 +9,16 @@ u32 GetCurrentLevelCap(void)
 {
     static const u32 sLevelCapFlagMap[][2] =
     {
-        {FLAG_BADGE01_GET, 15},
-        {FLAG_BADGE02_GET, 19},
-        {FLAG_BADGE03_GET, 24},
-        {FLAG_BADGE04_GET, 29},
-        {FLAG_BADGE05_GET, 31},
-        {FLAG_BADGE06_GET, 33},
-        {FLAG_BADGE07_GET, 42},
-        {FLAG_BADGE08_GET, 46},
-        {FLAG_IS_CHAMPION, 58},
+        // Haluna-Archipel: caps follow the wild levels of each island
+        {FLAG_BADGE01_GET, 14}, // Korallinsel   (Route 1-2, Korallenriff: Lv. 2-12)
+        {FLAG_BADGE02_GET, 20}, // Glutinsel     (Route 3, Glutkrater: Lv. 12-21)
+        {FLAG_BADGE03_GET, 26}, // Glutinsel/See (Route 4-5: Lv. 18-26)
+        {FLAG_BADGE04_GET, 32}, // Nebelwald     (Dschungelruinen, Route 6: Lv. 27-34)
+        {FLAG_BADGE05_GET, 38}, // Sichelinsel   (Route 7: Lv. 34-38)
+        {FLAG_BADGE06_GET, 44}, // Sichelinsel   (Salzhoehle, Route 8: Lv. 38-44)
+        {FLAG_BADGE07_GET, 50}, // Himmelsinsel  (Himmelspfad: Lv. 45-52)
+        {FLAG_BADGE08_GET, 55},
+        {FLAG_IS_CHAMPION, 65}, // Gipfelliga
     };
 
     u32 i;

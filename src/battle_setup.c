@@ -59,6 +59,7 @@
 #include "constants/trainers.h"
 #include "constants/trainer_hill.h"
 #include "constants/weather.h"
+#include "level_scaling.h"
 
 enum TransitionType
 {
@@ -2191,6 +2192,10 @@ void SetMultiTrainerBattle(struct ScriptContext *ctx)
     gPartnerTrainerId = TRAINER_PARTNER(ScriptReadHalfword(ctx));
 };
 
+// Trainer whose party is currently being created by CreateNPCTrainerParty, used by level scaling.
+// TRAINER_NONE means "no scaling" (debug, partner and player parties).
+static EWRAM_DATA u16 sLevelScalingTrainerId = TRAINER_NONE;
+
 void CreateNPCTrainerPartyFromTrainer(struct Pokemon *party, const struct Trainer *trainer)
 {
     s32 i;
@@ -2210,9 +2215,49 @@ void CreateNPCTrainerPartyFromTrainer(struct Pokemon *party, const struct Traine
     MakeTrainerGenerator(trainerGen, trainer);
     DoTrainerPartyPool(trainer, monIndices, monsCount, gBattleTypeFlags);
 
+#if B_LEVEL_SCALING_ENABLED && B_TRAINER_SCALING_ENABLED
+    // Level scaling (ported from Pokemon Tribunal Arma): levels and species are worked out once up front,
+    // since CalculateScaledLevel uses RNG and SelectScaledTrainerParty may drop or reorder party members.
+    u16 trainerId = sLevelScalingTrainerId;
+    bool32 scale = FALSE;
+    u8 scaledLevels[monsCount];
+    u16 scaledSpecies[monsCount];
+    if (trainerId != TRAINER_NONE && trainerId < TRAINERS_COUNT)
+    {
+        const struct LevelScalingConfig *config = GetTrainerLevelScalingConfig(trainerId);
+        if (config->mode != LEVEL_SCALING_NONE)
+        {
+            scale = TRUE;
+            InvalidatePartyLevelCache();
+            for (i = 0; i < monsCount; i++)
+            {
+                const struct TrainerMon *trainerMon = &trainer->party[monIndices[i]];
+                scaledLevels[i] = CalculateScaledLevel(config, trainerMon->lvl);
+                scaledSpecies[i] = ValidateSpeciesForLevel(trainerMon->species, scaledLevels[i], config->manageEvolutions);
+            }
+            monsCount = SelectScaledTrainerParty(trainer, trainerId, monIndices, scaledLevels, scaledSpecies, monsCount);
+        }
+    }
+#endif
+
     for (i = 0; i < monsCount; i++)
     {
         u32 monIndex = monIndices[i];
+#if B_LEVEL_SCALING_ENABLED && B_TRAINER_SCALING_ENABLED
+        if (scale)
+        {
+            struct TrainerMon scaledMon = trainer->party[monIndex];
+            scaledMon.lvl = scaledLevels[i];
+            scaledMon.species = scaledSpecies[i];
+            GenerateMonFromTrainerMon(&party[i], &scaledMon, trainerGen);
+            MaybeStripTrainerItem(&party[i], trainerId, scaledLevels[i]);
+            MaybeFilterTrainerMoves(&party[i], trainerId, scaledSpecies[i], scaledLevels[i]);
+            if (scaledMon.ev != NULL)
+                TryApplyScaledTrainerEVs(&party[i], scaledMon.ev, trainerId, scaledLevels[i]);
+            CalculateMonStats(&party[i]);
+            continue;
+        }
+#endif
         GenerateMonFromTrainerMon(&party[i], &trainer->party[monIndex], trainerGen);
     }
     Free(trainerGen);
@@ -2220,9 +2265,11 @@ void CreateNPCTrainerPartyFromTrainer(struct Pokemon *party, const struct Traine
 
 static void CreateNPCTrainerParty(struct Pokemon *party, u16 trainerNum)
 {
+    sLevelScalingTrainerId = trainerNum;
     if (!GetTrainerStructFromId(trainerNum)->overrideTrainer)
     {
         CreateNPCTrainerPartyFromTrainer(party, GetTrainerStructFromId(trainerNum));
+        sLevelScalingTrainerId = TRAINER_NONE;
         return;
     }
 
@@ -2236,6 +2283,7 @@ static void CreateNPCTrainerParty(struct Pokemon *party, u16 trainerNum)
     if (tempTrainer.partySize == 0)
         tempTrainer.partySize = origTrainer->partySize;
     CreateNPCTrainerPartyFromTrainer(party, (const struct Trainer *)(&tempTrainer));
+    sLevelScalingTrainerId = TRAINER_NONE;
 }
 
 void CreateTrainerPartyForPlayer(void)

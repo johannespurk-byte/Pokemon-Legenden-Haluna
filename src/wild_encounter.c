@@ -63,6 +63,7 @@ EWRAM_DATA bool8 gIsSurfingEncounter = 0;
 EWRAM_DATA u8 gChainFishingDexNavStreak = 0;
 
 #include "data/wild_encounters.h"
+#include "level_scaling.h"
 
 const struct WildPokemon gWildFeebas = {20, 25, SPECIES_FEEBAS};
 
@@ -512,6 +513,12 @@ static u8 PickWildMonNature(enum Species species)
 
 void CreateWildMon(enum Species species, u8 level)
 {
+#if B_LEVEL_SCALING_ENABLED && B_WILD_SCALING_ENABLED
+    // Level scaling (ported from Pokemon Tribunal Arma)
+    InvalidatePartyLevelCache();
+    level = CalculateWildScaledLevel(species, level);
+    species = CalculateWildScaledSpecies(species, level);
+#endif
     ZeroEnemyPartyMons();
     u32 personality = GetMonPersonality(species, GetSynchronizedGender(WILDMON_ORIGIN, species), PickWildMonNature(species), RANDOM_UNOWN_LETTER);
     CreateMonWithIVs(&gParties[B_TRAINER_OPPONENT_A][0], species, level, personality, OTID_STRUCT_PLAYER_ID, USE_RANDOM_IVS);
