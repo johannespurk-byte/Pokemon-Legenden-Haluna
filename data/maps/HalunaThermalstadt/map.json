@@ -2,7 +2,7 @@
   "id": "MAP_HALUNA_THERMALSTADT",
   "name": "HalunaThermalstadt",
   "layout": "LAYOUT_HALUNA_THERMALSTADT",
-  "music": "MUS_LAVARIDGE",
+  "music": "MUS_OLDALE",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_HALUNA_THERMALSTADT",
   "requires_flash": false,

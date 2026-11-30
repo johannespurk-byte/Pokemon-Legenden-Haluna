@@ -2,7 +2,7 @@
   "id": "MAP_HALUNA_THERMALSTADT_HOUSE1",
   "name": "HalunaThermalstadt_House1",
   "layout": "LAYOUT_LAVARIDGE_TOWN_HERB_SHOP",
-  "music": "MUS_LAVARIDGE",
+  "music": "MUS_OLDALE",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_HALUNA_THERMALSTADT",
   "requires_flash": false,

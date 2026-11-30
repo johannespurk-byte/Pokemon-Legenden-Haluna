@@ -1302,7 +1302,7 @@ def thermalstadt():
     ]
     return dict(
         name="HalunaThermalstadt", id="MAP_HALUNA_THERMALSTADT",
-        mapsec="MAPSEC_HALUNA_THERMALSTADT", music="MUS_LAVARIDGE", map_type="MAP_TYPE_CITY",
+        mapsec="MAPSEC_HALUNA_THERMALSTADT", music="MUS_OLDALE", map_type="MAP_TYPE_CITY",
         secondary="gTileset_Lavaridge", canvas=c, border=border,
         objects=obj, bg=bg,
         warps=[door(5, 5, "MAP_HALUNA_THERMALSTADT_POKEMON_CENTER_1F"),
@@ -1362,7 +1362,7 @@ HalunaThermalstadt_Text_Girl:
 
 
 def thermalstadt_interiors():
-    town, sec, mus = "MAP_HALUNA_THERMALSTADT", "MAPSEC_HALUNA_THERMALSTADT", "MUS_LAVARIDGE"
+    town, sec, mus = "MAP_HALUNA_THERMALSTADT", "MAPSEC_HALUNA_THERMALSTADT", "MUS_OLDALE"
     pc = nurse_room("HalunaThermalstadt_PokemonCenter_1F", "MAP_HALUNA_THERMALSTADT_POKEMON_CENTER_1F",
                     town, 0, sec, "MUS_POKE_CENTER", "HEAL_LOCATION_HALUNA_THERMALSTADT", "OBJ_EVENT_GFX_EXPERT_M",
                     s("Nach einem Bad in den Quellen und", "einer Runde bei Schwester Joy sind", "meine Pokémon wie neu!"))
