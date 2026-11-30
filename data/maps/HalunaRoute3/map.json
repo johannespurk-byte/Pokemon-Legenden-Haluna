@@ -18,6 +18,11 @@
       "map": "MAP_HALUNA_ASCHENTAL",
       "offset": 0,
       "direction": "left"
+    },
+    {
+      "map": "MAP_HALUNA_GLUTKRATER",
+      "offset": 0,
+      "direction": "up"
     }
   ],
   "object_events": [

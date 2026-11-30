@@ -103,7 +103,8 @@ def _typical_blocks():
         for i in range(len(b) // 2):
             v = struct.unpack_from("<H", b, i * 2)[0]
             seen.setdefault(v & 0x3FF, Counter())[v] += 1
-    return {k: c.most_common(1)[0][0] for k, c in seen.items()}
+    # rare neighbour patterns are usually special pieces (lava rims, decorations): skip them
+    return {k: c.most_common(1)[0][0] for k, c in seen.items() if c.most_common(1)[0][1] >= 3}
 
 
 TYPICAL = _typical_blocks()
@@ -174,6 +175,48 @@ def forest(x, y):
     if y % 2 == 0:
         return blk(0x1D4 + (x % 2), 1, 0)
     return blk(0x1E4 + (x % 2), 1, 0)
+
+
+def learn_walls(layout_ids, floor_tiles):
+    """Learn which wall block sits where: for every non-floor block next to floor in the given
+    layouts, key = which of the 8 neighbours are floor -> most common block. Returns a lookup."""
+    from collections import Counter
+    with open(path("data", "layouts", "layouts.json"), encoding="utf-8") as f:
+        layouts = {l["id"]: l for l in json.load(f)["layouts"] if "id" in l}
+    seen = {}
+    dirs = [(-1, -1), (0, -1), (1, -1), (-1, 0), (1, 0), (-1, 1), (0, 1), (1, 1)]
+    for lid in layout_ids:
+        l = layouts[lid]
+        g = read_layout(os.path.basename(os.path.dirname(l["blockdata_filepath"])), l["width"], l["height"])
+        h, w = l["height"], l["width"]
+        for y in range(h):
+            for x in range(w):
+                if g[y][x] & 0x3FF in floor_tiles or (g[y][x] >> 10) & 3 != 1:
+                    continue   # only learn real (solid) wall blocks
+                key = tuple((0 <= x + dx < w and 0 <= y + dy < h and (g[y + dy][x + dx] & 0x3FF) in floor_tiles)
+                            for dx, dy in dirs)
+                seen.setdefault(key, Counter())[g[y][x]] += 1
+    # rare neighbour patterns are usually special pieces (lava rims, decorations): skip them
+    return {k: c.most_common(1)[0][0] for k, c in seen.items() if c.most_common(1)[0][1] >= 3}
+
+
+def wall_autotile(c, floor, walls, plain):
+    """Every cell not in `floor` becomes a wall block chosen by its floor neighbours."""
+    dirs = [(-1, -1), (0, -1), (1, -1), (-1, 0), (1, 0), (-1, 1), (0, 1), (1, 1)]
+    for y in range(c.h):
+        for x in range(c.w):
+            if (x, y) in floor:
+                continue
+            key = tuple((x + dx, y + dy) in floor for dx, dy in dirs)
+            if not any(key):
+                c.set(x, y, plain)
+                continue
+            v = walls.get(key)
+            if v is None:   # fall back to the 4 direct neighbours only
+                k4 = (key[1], key[3], key[4], key[6])
+                best = [val for kk, val in walls.items() if (kk[1], kk[3], kk[4], kk[6]) == k4]
+                v = best[0] if best else plain
+            c.set(x, y, v)
 
 
 def autotile(c, cells, p):
@@ -1113,7 +1156,8 @@ def route3():
         mapsec="MAPSEC_HALUNA_ROUTE_3", music="MUS_ROUTE113", map_type="MAP_TYPE_ROUTE",
         secondary="gTileset_Fallarbor", canvas=c, border=border, weather="WEATHER_VOLCANIC_ASH",
         objects=obj, warps=[], bg=bg,
-        connections=[{"map": "MAP_HALUNA_ASCHENTAL", "offset": 0, "direction": "left"}],
+        connections=[{"map": "MAP_HALUNA_ASCHENTAL", "offset": 0, "direction": "left"},
+                     {"map": "MAP_HALUNA_GLUTKRATER", "offset": 0, "direction": "up"}],
         scripts=ROUTE3_SCRIPTS,
     )
 
@@ -1138,6 +1182,68 @@ HalunaRoute3_Text_Hiker:
 	.string "Im Aschegras laufen Pampuli herum.\\n"
 	.string "Die rennen direkt auf dich zu,\\l"
 	.string "wenn sie dich sehen!$"
+"""
+
+
+# --------------------------------------------------------------------------
+# Glutkrater - Vulkankrater mit Lavasee noerdlich von Route 3
+# --------------------------------------------------------------------------
+def glutkrater():
+    W, H = 32, 30
+    cave_floor = {0x308, 0x310}
+    walls = learn_walls(["LAYOUT_FIERY_PATH", "LAYOUT_MAGMA_HIDEOUT_1F", "LAYOUT_MAGMA_HIDEOUT_2F_1R",
+                         "LAYOUT_MAGMA_HIDEOUT_4F", "LAYOUT_MT_CHIMNEY"], cave_floor | {0x3A2, 0x2BD, 0x333})
+    FLOOR = typ(0x308)
+    LAVA = (blk(0x2BD, 1, 0), blk(0x333, 1, 0))  # molten lava (two looks)
+    ROCK = typ(0x271)
+    floor, lava = set(), set()
+    cx, cy = 16, 12
+    for y in range(H):
+        for x in range(W):
+            outer = ((x - cx) / 13.0) ** 2 + ((y - cy) / 9.5) ** 2
+            lake = ((x - cx) / 5.5) ** 2 + ((y - cy) / 3.6) ** 2
+            ring = ((x - cx) / 7.0) ** 2 + ((y - cy) / 5.0) ** 2
+            if lake < 1:
+                lava.add((x, y))
+            elif outer < 1 and ring >= 1:
+                floor.add((x, y))
+    floor |= cells_rect(20, 20, 3, H - 20)       # path down to Route 3
+    floor |= cells_rect(3, 4, 4, 4) | cells_rect(26, 16, 4, 4)
+    c = Canvas(W, H, ROCK)
+    wall_autotile(c, floor | lava, walls, ROCK)
+    for (x, y) in floor:
+        c.set(x, y, FLOOR)
+    for (x, y) in lava:
+        c.set(x, y, LAVA[(x * 3 + y * 5) % 7 == 0])
+    border = [[ROCK, ROCK], [ROCK, ROCK]]
+
+    obj = [
+        npc("OBJ_EVENT_GFX_HIKER", 7, 15, "MOVEMENT_TYPE_WANDER_AROUND", 1, 1, "HalunaGlutkrater_EventScript_Hiker"),
+        npc("OBJ_EVENT_GFX_BREAKABLE_ROCK", 5, 6, "MOVEMENT_TYPE_LOOK_AROUND", 0, 0, "EventScript_RockSmash", flag="FLAG_TEMP_11"),
+        npc("OBJ_EVENT_GFX_BREAKABLE_ROCK", 27, 17, "MOVEMENT_TYPE_LOOK_AROUND", 0, 0, "EventScript_RockSmash", flag="FLAG_TEMP_12"),
+        npc("OBJ_EVENT_GFX_BREAKABLE_ROCK", 24, 5, "MOVEMENT_TYPE_LOOK_AROUND", 0, 0, "EventScript_RockSmash", flag="FLAG_TEMP_13"),
+    ]
+    return dict(
+        name="HalunaGlutkrater", id="MAP_HALUNA_GLUTKRATER",
+        mapsec="MAPSEC_HALUNA_GLUTKRATER", music="MUS_MT_CHIMNEY", map_type="MAP_TYPE_ROUTE",
+        secondary="gTileset_Lavaridge", canvas=c, border=border, weather="WEATHER_DROUGHT",
+        objects=obj, warps=[], bg=[],
+        connections=[{"map": "MAP_HALUNA_ROUTE_3", "offset": 0, "direction": "down"}],
+        scripts=GLUTKRATER_SCRIPTS,
+    )
+
+
+GLUTKRATER_SCRIPTS = """HalunaGlutkrater_MapScripts::
+	.byte 0
+
+HalunaGlutkrater_EventScript_Hiker::
+	msgbox HalunaGlutkrater_Text_Hiker, MSGBOX_NPC
+	end
+
+HalunaGlutkrater_Text_Hiker:
+	.string "Puh, ist das heiß hier! Am Lavasee\\n"
+	.string "habe ich ein Turtonator schlafen\\l"
+	.string "sehen. Weck es bloß nicht auf!$"
 """
 
 
@@ -1236,7 +1342,7 @@ def write_map_json(m, layout_id):
             f.write(text)
 
 
-MAPS = [muschelbucht, route1, palmenhain, route2, korallenriff, aschental, route3]
+MAPS = [muschelbucht, route1, palmenhain, route2, korallenriff, aschental, route3, glutkrater]
 INTERIORS = [muschelbucht_interiors, palmenhain_interiors, aschental_interiors]
 
 HEAL_LOCATIONS = [
