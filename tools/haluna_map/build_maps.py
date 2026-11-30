@@ -176,6 +176,22 @@ def forest(x, y):
     return blk(0x1E4 + (x % 2), 1, 0)
 
 
+def autotile(c, cells, p):
+    """Draw a set of (x, y) cells with a 3x3 edge set; edges follow the shape of the set.
+    Cells outside the map count as part of the set so paths run off the edge cleanly."""
+    def inside(x, y):
+        return (x, y) in cells or not (0 <= x < c.w and 0 <= y < c.h)
+    for (x, y) in cells:
+        n, s_, w, e = inside(x, y - 1), inside(x, y + 1), inside(x - 1, y), inside(x + 1, y)
+        r = 1 if (n and s_) else (0 if not n else 2)
+        k = 1 if (w and e) else (0 if not w else 2)
+        c.set(x, y, p[r][k])
+
+
+def cells_rect(x0, y0, w, h):
+    return {(x, y) for y in range(y0, y0 + h) for x in range(x0, x0 + w)}
+
+
 def patch(c, x0, y0, w, h, p, open_bottom=False):
     """Fill a rectangle with a 3x3 edge set (p[row][col])."""
     for y in range(y0, y0 + h):
@@ -1012,7 +1028,8 @@ def aschental():
                door(9, 7, "MAP_HALUNA_ASCHENTAL_MART"),
                door(18, 7, "MAP_HALUNA_ASCHENTAL_HOUSE1"),
                door(23, 7, "MAP_HALUNA_ASCHENTAL_HOUSE2")],
-        connections=[{"map": "MAP_HALUNA_ROUTE_2", "offset": 10, "direction": "left"}],
+        connections=[{"map": "MAP_HALUNA_ROUTE_2", "offset": 10, "direction": "left"},
+                     {"map": "MAP_HALUNA_ROUTE_3", "offset": 0, "direction": "right"}],
         scripts=ASCHENTAL_SCRIPTS,
     )
 
@@ -1053,6 +1070,74 @@ HalunaAschental_Text_Hiker:
 HalunaAschental_Text_Sailor:
 	.string "Mit dem Boot sind es nur ein paar\\n"
 	.string "Stunden bis Palmenhain.$"
+"""
+
+
+# --------------------------------------------------------------------------
+# Route 3 - Ascheroute von Aschental nach Thermalstadt, Aufgang zum Glutkrater
+# --------------------------------------------------------------------------
+def route3():
+    W, H = 48, 24
+    c = Canvas(W, H, ASH)
+    c.rect(0, 0, W, 1, ASH_CLIFF_TOP)
+    c.rect(0, 1, W, 2, ASH_CLIFF)
+    c.rect(20, 0, 4, 3, ASH)                     # pass up to the Glutkrater (north)
+    c.rect(0, 3, W, 5, ash_forest)
+    c.rect(0, 18, W, 6, ash_forest)
+    c.rect(0, 11, 10, 7, ash_forest)
+    c.rect(38, 3, 10, 9, ash_forest)
+    c.rect(18, 3, 8, 5, ASH)                     # clearing below the crater pass
+    c.rect(26, 15, 12, 3, ASH)
+    c.rect(10, 11, 28, 7, ASH)
+    # ash grass (overworld encounters)
+    for x0, y0, w, h in ((11, 12, 7, 5), (24, 13, 6, 4), (31, 11, 6, 6), (19, 4, 6, 3), (3, 3, 0, 0)):
+        c.rect(x0, y0, w, h, ASH_GRASS)
+    # the road: west exit (y 8-10) -> east, bend south at x 20-22, east exit (y 12-14)
+    road = cells_rect(0, 8, 23, 3) | cells_rect(20, 8, 3, 7) | cells_rect(20, 12, W - 20, 3) | cells_rect(20, 3, 3, 5)
+    autotile(c, road, ASH_PATH)
+    c.rect(20, 0, 3, 3, ASH)
+    c.set(23, 8, SIGN)
+    for x, y in ((14, 9), (36, 9), (28, 10)):
+        c.set(x, y, BOULDER)
+    border = [[ash_forest(0, 0), ash_forest(1, 0)], [ash_forest(0, 1), ash_forest(1, 1)]]
+
+    obj = [
+        npc("OBJ_EVENT_GFX_HIKER", 27, 13, "MOVEMENT_TYPE_WANDER_AROUND", 2, 1, "HalunaRoute3_EventScript_Hiker"),
+        npc("OBJ_EVENT_GFX_BREAKABLE_ROCK", 17, 11, "MOVEMENT_TYPE_LOOK_AROUND", 0, 0, "EventScript_RockSmash", flag="FLAG_TEMP_11"),
+        npc("OBJ_EVENT_GFX_BREAKABLE_ROCK", 33, 17, "MOVEMENT_TYPE_LOOK_AROUND", 0, 0, "EventScript_RockSmash", flag="FLAG_TEMP_12"),
+        npc("OBJ_EVENT_GFX_BREAKABLE_ROCK", 24, 5, "MOVEMENT_TYPE_LOOK_AROUND", 0, 0, "EventScript_RockSmash", flag="FLAG_TEMP_13"),
+    ]
+    bg = [sign(23, 8, "HalunaRoute3_EventScript_Sign")]
+    return dict(
+        name="HalunaRoute3", id="MAP_HALUNA_ROUTE_3",
+        mapsec="MAPSEC_HALUNA_ROUTE_3", music="MUS_ROUTE113", map_type="MAP_TYPE_ROUTE",
+        secondary="gTileset_Fallarbor", canvas=c, border=border, weather="WEATHER_VOLCANIC_ASH",
+        objects=obj, warps=[], bg=bg,
+        connections=[{"map": "MAP_HALUNA_ASCHENTAL", "offset": 0, "direction": "left"}],
+        scripts=ROUTE3_SCRIPTS,
+    )
+
+
+ROUTE3_SCRIPTS = """HalunaRoute3_MapScripts::
+	.byte 0
+
+HalunaRoute3_EventScript_Sign::
+	msgbox HalunaRoute3_Text_Sign, MSGBOX_SIGN
+	end
+
+HalunaRoute3_EventScript_Hiker::
+	msgbox HalunaRoute3_Text_Hiker, MSGBOX_NPC
+	end
+
+HalunaRoute3_Text_Sign:
+	.string "ROUTE 3\\n"
+	.string "Norden: GLUTKRATER\\l"
+	.string "Osten: THERMALSTADT$"
+
+HalunaRoute3_Text_Hiker:
+	.string "Im Aschegras laufen Pampuli herum.\\n"
+	.string "Die rennen direkt auf dich zu,\\l"
+	.string "wenn sie dich sehen!$"
 """
 
 
@@ -1151,7 +1236,7 @@ def write_map_json(m, layout_id):
             f.write(text)
 
 
-MAPS = [muschelbucht, route1, palmenhain, route2, korallenriff, aschental]
+MAPS = [muschelbucht, route1, palmenhain, route2, korallenriff, aschental, route3]
 INTERIORS = [muschelbucht_interiors, palmenhain_interiors, aschental_interiors]
 
 HEAL_LOCATIONS = [
