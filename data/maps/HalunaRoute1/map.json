@@ -18,6 +18,11 @@
       "map": "MAP_HALUNA_MUSCHELBUCHT",
       "offset": 0,
       "direction": "down"
+    },
+    {
+      "map": "MAP_HALUNA_PALMENHAIN",
+      "offset": -3,
+      "direction": "right"
     }
   ],
   "object_events": [

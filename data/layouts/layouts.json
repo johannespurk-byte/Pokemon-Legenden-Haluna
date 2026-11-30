@@ -9345,6 +9345,17 @@
       "border_filepath": "data/layouts/HalunaRoute1/border.bin",
       "blockdata_filepath": "data/layouts/HalunaRoute1/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_HALUNA_PALMENHAIN",
+      "name": "HalunaPalmenhain_Layout",
+      "width": 30,
+      "height": 22,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Dewford",
+      "border_filepath": "data/layouts/HalunaPalmenhain/border.bin",
+      "blockdata_filepath": "data/layouts/HalunaPalmenhain/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

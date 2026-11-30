@@ -125,6 +125,16 @@ POND = [[typ(0x188), typ(0x189), typ(0x18A)],
         [typ(0x002), typ(0x002), typ(0x002)]]
 
 
+OLD = read_layout("OldaleTown", 20, 20)
+MART = cut(OLD, 13, 3, 4, 4)          # door at local (1, 3)
+MART[0][3] = typ(0x02B)               # Oldale has a tree overlapping the roof corner
+FLOWERS = typ(0x004)
+# dirt path on grass (3x3)
+DIRT_PATCH = [[typ(0x1D0), typ(0x1D1), typ(0x1D2)],
+              [typ(0x1D8), typ(0x1D9), typ(0x1DA)],
+              [typ(0x1E0), typ(0x1E1), typ(0x1E2)]]
+
+
 def forest(x, y):
     """Dense General-tileset forest; the 2x2 tree pattern repeats every 2 blocks."""
     if y % 2 == 0:
@@ -278,7 +288,8 @@ def route1():
         mapsec="MAPSEC_HALUNA_ROUTE_1", music="MUS_ROUTE101", map_type="MAP_TYPE_ROUTE",
         secondary="gTileset_Dewford", canvas=c, border=border,
         objects=obj, warps=[], bg=bg,
-        connections=[{"map": "MAP_HALUNA_MUSCHELBUCHT", "offset": 0, "direction": "down"}],
+        connections=[{"map": "MAP_HALUNA_MUSCHELBUCHT", "offset": 0, "direction": "down"},
+                     {"map": "MAP_HALUNA_PALMENHAIN", "offset": -3, "direction": "right"}],
         scripts=ROUTE1_SCRIPTS,
     )
 
@@ -303,6 +314,101 @@ HalunaRoute1_Text_BugCatcher:
 	.string "Peppeck fliegt weg, sobald es mich\\n"
 	.string "sieht. Aber Mangunior rennt direkt\\l"
 	.string "auf mich zu!$"
+"""
+
+
+# --------------------------------------------------------------------------
+# Palmenhain - Blumendorf im Palmenwald, Hafen fuer Route 2
+# --------------------------------------------------------------------------
+def palmenhain():
+    W, H = 30, 22
+    c = Canvas(W, H, 0)
+    c.rect(0, 0, W, H, forest)
+    c.rect(1, 1, W - 2, 12, GRASS)
+    c.rect(0, 7, 1, 6, GRASS)                     # west entrance from Route 1 (y 7-12)
+    # buildings along the north
+    c.stamp(3, 1, POKECENTER)                     # door (4, 4)
+    c.stamp(8, 1, MART)                           # door (9, 4)
+    c.stamp(14, 1, HOUSE_SMALL)                   # door (15, 4)
+    c.stamp(20, 1, HOUSE_SMALL_2)                 # door (21, 4)
+    # dirt path from the entrance across the village
+    patch(c, 1, 8, 20, 3, SAND_PATCH)
+    patch(c, 10, 5, 3, 4, SAND_PATCH, open_bottom=True)
+    c.set(11, 8, SAND)
+    # palm grove: sandy square with palms
+    patch(c, 13, 6, 8, 2, SAND_PATCH)
+    for x in (13, 15, 18, 20):
+        c.set(x, 6, tree(x, 6))
+    # flower meadow with tall grass (overworld encounters)
+    c.rect(22, 6, 7, 7, FLOWERS)
+    c.rect(23, 7, 5, 5, TALL_GRASS)
+    c.rect(2, 5, 1, 2, FLOWERS)
+    c.rect(7, 5, 1, 2, FLOWERS)
+    # beach and harbour (Route 2 starts on the sea to the east)
+    for x in range(W):
+        c.set(x, 13, SAND_PATCH[0][1])
+    c.rect(0, 14, W, 2, SAND)
+    c.rect(0, 16, W, 1, SHORE_TOP)
+    c.rect(0, 17, W, H - 17, WATER)
+    c.stamp(24, 16, DOCK)
+    c.set(2, 6, SIGN)
+    border = [[forest(0, 0), forest(1, 0)], [forest(0, 1), forest(1, 1)]]
+
+    obj = [
+        npc("OBJ_EVENT_GFX_OLD_WOMAN", 21, 9, "MOVEMENT_TYPE_FACE_RIGHT", 0, 0, "HalunaPalmenhain_EventScript_OldWoman"),
+        npc("OBJ_EVENT_GFX_SAILOR", 25, 15, "MOVEMENT_TYPE_FACE_DOWN", 0, 0, "HalunaPalmenhain_EventScript_Sailor"),
+        npc("OBJ_EVENT_GFX_TWIN", 16, 7, "MOVEMENT_TYPE_WANDER_LEFT_AND_RIGHT", 2, 0, "HalunaPalmenhain_EventScript_Girl"),
+    ]
+    bg = [
+        sign(2, 6, "HalunaPalmenhain_EventScript_TownSign"),
+        sign(5, 4, "Common_EventScript_ShowPokemonCenterSign", facing="BG_EVENT_PLAYER_FACING_NORTH"),
+    ]
+    return dict(
+        name="HalunaPalmenhain", id="MAP_HALUNA_PALMENHAIN",
+        mapsec="MAPSEC_HALUNA_PALMENHAIN", music="MUS_OLDALE", map_type="MAP_TYPE_TOWN",
+        secondary="gTileset_Dewford", canvas=c, border=border,
+        objects=obj, warps=[], bg=bg,
+        connections=[{"map": "MAP_HALUNA_ROUTE_1", "offset": 3, "direction": "left"}],
+        scripts=PALMENHAIN_SCRIPTS,
+    )
+
+
+PALMENHAIN_SCRIPTS = """HalunaPalmenhain_MapScripts::
+	.byte 0
+
+HalunaPalmenhain_EventScript_TownSign::
+	msgbox HalunaPalmenhain_Text_TownSign, MSGBOX_SIGN
+	end
+
+HalunaPalmenhain_EventScript_OldWoman::
+	msgbox HalunaPalmenhain_Text_OldWoman, MSGBOX_NPC
+	end
+
+HalunaPalmenhain_EventScript_Sailor::
+	msgbox HalunaPalmenhain_Text_Sailor, MSGBOX_NPC
+	end
+
+HalunaPalmenhain_EventScript_Girl::
+	msgbox HalunaPalmenhain_Text_Girl, MSGBOX_NPC
+	end
+
+HalunaPalmenhain_Text_TownSign:
+	.string "PALMENHAIN\\n"
+	.string "“Wo Blumen und Palmen tanzen.”$"
+
+HalunaPalmenhain_Text_OldWoman:
+	.string "In meiner Blumenwiese wohnt ein\\n"
+	.string "scheues Curelei. Es flieht, sobald\\l"
+	.string "jemand näher kommt.$"
+
+HalunaPalmenhain_Text_Sailor:
+	.string "Östlich von hier liegt Route 2.\\n"
+	.string "Ohne Surfer kommst du aber nicht\\l"
+	.string "bis zur Glutinsel.$"
+
+HalunaPalmenhain_Text_Girl:
+	.string "Die Palmen hier sind älter als das\\n"
+	.string "ganze Dorf!$"
 """
 
 
@@ -392,7 +498,7 @@ def write_map(m):
     print("wrote", m["name"], f"{c.w}x{c.h}")
 
 
-MAPS = [muschelbucht, route1]
+MAPS = [muschelbucht, route1, palmenhain]
 
 if __name__ == "__main__":
     for fn in MAPS:
