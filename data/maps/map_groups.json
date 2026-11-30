@@ -1167,6 +1167,15 @@
     "HalunaRoute1",
     "HalunaPalmenhain",
     "HalunaRoute2",
-    "HalunaKorallenriff"
+    "HalunaKorallenriff",
+    "HalunaMuschelbucht_Spielerhaus_1F",
+    "HalunaMuschelbucht_Spielerhaus_2F",
+    "HalunaMuschelbucht_Nachbarhaus",
+    "HalunaMuschelbucht_Strandlabor",
+    "HalunaMuschelbucht_PokemonCenter_1F",
+    "HalunaPalmenhain_PokemonCenter_1F",
+    "HalunaPalmenhain_Mart",
+    "HalunaPalmenhain_House1",
+    "HalunaPalmenhain_House2"
   ]
 }

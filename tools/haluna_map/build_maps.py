@@ -207,7 +207,11 @@ def muschelbucht():
         name="HalunaMuschelbucht", id="MAP_HALUNA_MUSCHELBUCHT",
         mapsec="MAPSEC_HALUNA_MUSCHELBUCHT", music="MUS_DEWFORD", map_type="MAP_TYPE_TOWN",
         secondary="gTileset_Dewford", canvas=c, border=border,
-        objects=obj, warps=[], bg=bg,
+        objects=obj, bg=bg,
+        warps=[door(5, 7, "MAP_HALUNA_MUSCHELBUCHT_SPIELERHAUS_1F"),
+               door(18, 7, "MAP_HALUNA_MUSCHELBUCHT_NACHBARHAUS"),
+               door(12, 11, "MAP_HALUNA_MUSCHELBUCHT_STRANDLABOR"),
+               door(4, 13, "MAP_HALUNA_MUSCHELBUCHT_POKEMON_CENTER_1F")],
         connections=[{"map": "MAP_HALUNA_ROUTE_1", "offset": 0, "direction": "up"},
                      {"map": "MAP_HALUNA_KORALLENRIFF", "offset": 0, "direction": "right"}],
         scripts=MUSCHELBUCHT_SCRIPTS,
@@ -381,7 +385,11 @@ def palmenhain():
         name="HalunaPalmenhain", id="MAP_HALUNA_PALMENHAIN",
         mapsec="MAPSEC_HALUNA_PALMENHAIN", music="MUS_OLDALE", map_type="MAP_TYPE_TOWN",
         secondary="gTileset_Dewford", canvas=c, border=border,
-        objects=obj, warps=[], bg=bg,
+        objects=obj, bg=bg,
+        warps=[door(4, 4, "MAP_HALUNA_PALMENHAIN_POKEMON_CENTER_1F"),
+               door(9, 4, "MAP_HALUNA_PALMENHAIN_MART"),
+               door(15, 4, "MAP_HALUNA_PALMENHAIN_HOUSE1"),
+               door(21, 4, "MAP_HALUNA_PALMENHAIN_HOUSE2")],
         connections=[{"map": "MAP_HALUNA_ROUTE_1", "offset": 3, "direction": "left"},
                      {"map": "MAP_HALUNA_ROUTE_2", "offset": 10, "direction": "right"}],
         scripts=PALMENHAIN_SCRIPTS,
@@ -559,6 +567,174 @@ HalunaKorallenriff_Text_Hiker:
 """
 
 
+# --------------------------------------------------------------------------
+# Interiors: existing room layouts with our own warps, people and scripts
+# --------------------------------------------------------------------------
+def door(x, y, dest, warp_id=0):
+    return {"x": x, "y": y, "elevation": 0, "dest_map": dest, "dest_warp_id": str(warp_id)}
+
+
+def interior(name, map_id, src, town, town_warp, mapsec, music, objects, bg=(), links=None, scripts=""):
+    """Room built on the layout of map `src`. Warps of `src` that lead outside go to
+    (town, town_warp); warps listed in `links` (source dest map -> our map) are kept."""
+    with open(path("data", "maps", src, "map.json"), encoding="utf-8") as f:
+        s = json.load(f)
+    links = links or {}
+    warps = []
+    outside = None
+    for w in s["warp_events"]:
+        if w["dest_map"] in links:
+            warps.append(door(w["x"], w["y"], links[w["dest_map"]], w["dest_warp_id"]))
+        elif outside in (None, w["dest_map"]) and not w["dest_map"].endswith(("_2F", "_1F", "_B1F")):
+            outside = w["dest_map"]
+            warps.append(door(w["x"], w["y"], town, town_warp))
+    return dict(
+        name=name, id=map_id, layout_id=s["layout"], mapsec=mapsec, music=music,
+        map_type="MAP_TYPE_INDOOR", weather="WEATHER_NONE", show_name=False,
+        objects=list(objects), warps=warps, bg=list(bg), connections=[], scripts=scripts,
+    )
+
+
+def nurse_room(prefix, map_id, town, town_warp, mapsec, music, heal, extra_npc, text):
+    lid = "LOCALID_" + map_id[4:] + "_NURSE"
+    nurse = npc("OBJ_EVENT_GFX_NURSE", 7, 2, "MOVEMENT_TYPE_FACE_DOWN", 0, 0, prefix + "_EventScript_Nurse")
+    nurse["local_id"] = lid
+    scripts = f"""{prefix}_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, {prefix}_OnTransition
+	.byte 0
+
+{prefix}_OnTransition:
+	setrespawn {heal}
+	end
+
+{prefix}_EventScript_Nurse::
+	setvar VAR_0x800B, {lid}
+	call Common_EventScript_PkmnCenterNurse
+	waitmessage
+	waitbuttonpress
+	release
+	end
+
+{prefix}_EventScript_Npc::
+	msgbox {prefix}_Text_Npc, MSGBOX_NPC
+	end
+
+{prefix}_Text_Npc:
+{text}"""
+    other = npc(extra_npc, 4, 5, "MOVEMENT_TYPE_WANDER_AROUND", 1, 1, prefix + "_EventScript_Npc")
+    return interior(prefix, map_id, "DewfordTown_PokemonCenter_1F", town, town_warp, mapsec, music,
+                    [nurse, other], scripts=scripts)
+
+
+def talk_room(prefix, map_id, src, town, town_warp, mapsec, music, people):
+    """people: list of (graphics, x, y, movement, text)"""
+    objs, lines = [], [f"{prefix}_MapScripts::\n\t.byte 0\n"]
+    for i, (gfx, x, y, move, text) in enumerate(people):
+        label = f"{prefix}_EventScript_Npc{i + 1}"
+        objs.append(npc(gfx, x, y, move, 1 if "WANDER" in move else 0, 1 if "WANDER" in move else 0, label))
+        lines.append(f"{label}::\n\tmsgbox {prefix}_Text_Npc{i + 1}, MSGBOX_NPC\n\tend\n")
+        lines.append(f"{prefix}_Text_Npc{i + 1}:\n{text}")
+    return interior(prefix, map_id, src, town, town_warp, mapsec, music, objs, scripts="\n".join(lines))
+
+
+def s(*lines):
+    """German text lines -> .string directives (\\n after line 1, \\l after the rest)."""
+    out = []
+    for i, l in enumerate(lines):
+        end = "$" if i == len(lines) - 1 else ("\\n" if i == 0 else "\\l")
+        out.append(f'\t.string "{l}{end}"')
+    return "\n".join(out) + "\n"
+
+
+def muschelbucht_interiors():
+    town, sec, mus = "MAP_HALUNA_MUSCHELBUCHT", "MAPSEC_HALUNA_MUSCHELBUCHT", "MUS_DEWFORD"
+    house1 = talk_room("HalunaMuschelbucht_Spielerhaus_1F", "MAP_HALUNA_MUSCHELBUCHT_SPIELERHAUS_1F",
+                       "LittlerootTown_BrendansHouse_1F", town, 0, sec, "MUS_LITTLEROOT", [
+        ("OBJ_EVENT_GFX_MOM", 2, 6, "MOVEMENT_TYPE_FACE_RIGHT",
+         s("Na, Schatz? Der Professor im", "Strand-Labor hat nach dir gefragt.", "Geh doch mal vorbei!")),
+    ])
+    house1["warps"].append(door(8, 2, "MAP_HALUNA_MUSCHELBUCHT_SPIELERHAUS_2F"))
+    house2 = interior("HalunaMuschelbucht_Spielerhaus_2F", "MAP_HALUNA_MUSCHELBUCHT_SPIELERHAUS_2F",
+                      "LittlerootTown_BrendansHouse_2F", town, 0, sec, "MUS_LITTLEROOT", [],
+                      bg=[sign(0, 1, "LittlerootTown_BrendansHouse_2F_EventScript_PC", facing="BG_EVENT_PLAYER_FACING_NORTH")],
+                      links={"MAP_LITTLEROOT_TOWN_BRENDANS_HOUSE_1F": "MAP_HALUNA_MUSCHELBUCHT_SPIELERHAUS_1F"},
+                      scripts="HalunaMuschelbucht_Spielerhaus_2F_MapScripts::\n\t.byte 0\n")
+    house2["warps"] = [door(7, 1, "MAP_HALUNA_MUSCHELBUCHT_SPIELERHAUS_1F", 2)]
+    neighbour = talk_room("HalunaMuschelbucht_Nachbarhaus", "MAP_HALUNA_MUSCHELBUCHT_NACHBARHAUS",
+                          "DewfordTown_House2", town, 1, sec, mus, [
+        ("OBJ_EVENT_GFX_WOMAN_3", 6, 5, "MOVEMENT_TYPE_WANDER_AROUND",
+         s("Mein Mann fährt jeden Morgen mit", "dem Boot zur Glutinsel. Von dort", "bringt er heiße Quellsteine mit.")),
+        ("OBJ_EVENT_GFX_LITTLE_GIRL", 2, 3, "MOVEMENT_TYPE_FACE_DOWN",
+         s("Ich will auch mal ein Pokémon!", "Am liebsten ein Pikipek!")),
+    ])
+    lab = talk_room("HalunaMuschelbucht_Strandlabor", "MAP_HALUNA_MUSCHELBUCHT_STRANDLABOR",
+                    "LittlerootTown_ProfessorBirchsLab", town, 2, sec, "MUS_BIRCH_LAB", [
+        ("OBJ_EVENT_GFX_SCIENTIST_1", 6, 4, "MOVEMENT_TYPE_FACE_DOWN",
+         s("Ah, da bist du ja! Ich bin Professor", "Marino und erforsche die Pokémon", "des Haluna-Archipels. Komm bald", "wieder, ich habe etwas für dich!")),
+        ("OBJ_EVENT_GFX_SCIENTIST_2", 9, 8, "MOVEMENT_TYPE_WANDER_AROUND",
+         s("Auf diesen Inseln laufen wilde", "Pokémon frei herum. Man sieht sie,", "bevor man kämpft!")),
+    ])
+    pc = nurse_room("HalunaMuschelbucht_PokemonCenter_1F", "MAP_HALUNA_MUSCHELBUCHT_POKEMON_CENTER_1F",
+                    town, 3, sec, "MUS_POKE_CENTER", "HEAL_LOCATION_HALUNA_MUSCHELBUCHT", "OBJ_EVENT_GFX_FAT_MAN",
+                    s("Ich warte hier auf die Fähre nach", "Palmenhain. Oder war es die Fähre", "zurück? Ich bin ganz verwirrt."))
+    return [house1, house2, neighbour, lab, pc]
+
+
+def palmenhain_interiors():
+    town, sec, mus = "MAP_HALUNA_PALMENHAIN", "MAPSEC_HALUNA_PALMENHAIN", "MUS_OLDALE"
+    pc = nurse_room("HalunaPalmenhain_PokemonCenter_1F", "MAP_HALUNA_PALMENHAIN_POKEMON_CENTER_1F",
+                    town, 0, sec, "MUS_POKE_CENTER", "HEAL_LOCATION_HALUNA_PALMENHAIN", "OBJ_EVENT_GFX_GIRL_3",
+                    s("Meine Pokémon lieben die Blumen", "hier. Sie riechen nach Sommer!"))
+    mart = interior("HalunaPalmenhain_Mart", "MAP_HALUNA_PALMENHAIN_MART", "OldaleTown_Mart", town, 1, sec, "MUS_POKE_MART",
+                    [npc("OBJ_EVENT_GFX_MART_EMPLOYEE", 1, 3, "MOVEMENT_TYPE_FACE_RIGHT", 0, 0, "HalunaPalmenhain_Mart_EventScript_Clerk"),
+                     npc("OBJ_EVENT_GFX_BOY_1", 9, 4, "MOVEMENT_TYPE_FACE_UP", 0, 0, "HalunaPalmenhain_Mart_EventScript_Boy")],
+                    scripts=MART_SCRIPTS)
+    h1 = talk_room("HalunaPalmenhain_House1", "MAP_HALUNA_PALMENHAIN_HOUSE1", "DewfordTown_House1", town, 2, sec, mus, [
+        ("OBJ_EVENT_GFX_OLD_MAN", 3, 3, "MOVEMENT_TYPE_FACE_DOWN",
+         s("Früher gab es auf der Korallinsel", "nur Palmen und Muscheln. Heute gibt", "es sogar einen Mart!")),
+        ("OBJ_EVENT_GFX_WOMAN_2", 6, 3, "MOVEMENT_TYPE_WANDER_AROUND",
+         s("Mein Opa erzählt jeden Tag", "dieselbe Geschichte.")),
+    ])
+    h2 = talk_room("HalunaPalmenhain_House2", "MAP_HALUNA_PALMENHAIN_HOUSE2", "DewfordTown_House2", town, 3, sec, mus, [
+        ("OBJ_EVENT_GFX_BLACK_BELT", 6, 5, "MOVEMENT_TYPE_WANDER_AROUND",
+         s("Auf Route 3 trainiert ein Krabbox", "jeden Tag an den Palmen. Stark!")),
+    ])
+    return [pc, mart, h1, h2]
+
+
+MART_SCRIPTS = """HalunaPalmenhain_Mart_MapScripts::
+	.byte 0
+
+HalunaPalmenhain_Mart_EventScript_Clerk::
+	lock
+	faceplayer
+	message gText_HowMayIServeYou
+	waitmessage
+	pokemart HalunaPalmenhain_Mart_Items
+	msgbox gText_PleaseComeAgain, MSGBOX_DEFAULT
+	release
+	end
+
+	.align 2
+HalunaPalmenhain_Mart_Items:
+	.2byte ITEM_POKE_BALL
+	.2byte ITEM_POTION
+	.2byte ITEM_ANTIDOTE
+	.2byte ITEM_PARALYZE_HEAL
+	.2byte ITEM_AWAKENING
+	.2byte ITEM_REPEL
+	pokemartlistend
+
+HalunaPalmenhain_Mart_EventScript_Boy::
+	msgbox HalunaPalmenhain_Mart_Text_Boy, MSGBOX_NPC
+	end
+
+HalunaPalmenhain_Mart_Text_Boy:
+	.string "Mit Schutz-Spray kommst du an den\\n"
+	.string "Pokémon im Gras einfach vorbei.$"
+"""
+
+
 def npc(gfx, x, y, move, rx, ry, script, elevation=3, flag="0"):
     return {
         "graphics_id": gfx, "x": x, "y": y, "elevation": elevation,
@@ -577,6 +753,10 @@ def sign(x, y, script, facing="BG_EVENT_PLAYER_FACING_ANY"):
 # Writing
 # --------------------------------------------------------------------------
 def write_map(m):
+    if m.get("layout_id"):
+        write_map_json(m, m["layout_id"])
+        print("wrote", m["name"], "(layout", m["layout_id"] + ")")
+        return
     c = m["canvas"]
     lay_dir = path("data", "layouts", m["name"])
     os.makedirs(lay_dir, exist_ok=True)
@@ -601,14 +781,20 @@ def write_map(m):
         json.dump(layouts, f, indent=2, ensure_ascii=False)
         f.write("\n")
 
+    write_map_json(m, layout_id)
+    print("wrote", m["name"], f"{c.w}x{c.h}")
+
+
+def write_map_json(m, layout_id):
     map_dir = path("data", "maps", m["name"])
     os.makedirs(map_dir, exist_ok=True)
+    indoor = m.get("map_type") == "MAP_TYPE_INDOOR"
     mj = {
         "id": m["id"], "name": m["name"], "layout": layout_id, "music": m["music"],
         "region": "REGION_HOENN", "region_map_section": m["mapsec"],
-        "requires_flash": False, "weather": "WEATHER_SUNNY", "map_type": m["map_type"],
-        "allow_cycling": True, "allow_escaping": False, "allow_running": True,
-        "show_map_name": True, "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+        "requires_flash": False, "weather": m.get("weather", "WEATHER_SUNNY"), "map_type": m["map_type"],
+        "allow_cycling": not indoor, "allow_escaping": False, "allow_running": True,
+        "show_map_name": m.get("show_name", True), "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
         "connections": m["connections"], "object_events": m["objects"],
         "warp_events": m["warps"], "coord_events": [], "bg_events": m["bg"],
     }
@@ -642,11 +828,36 @@ def write_map(m):
         text = text.replace(anchor, anchor + line)
         with open(es, "w", encoding="utf-8") as f:
             f.write(text)
-    print("wrote", m["name"], f"{c.w}x{c.h}")
 
 
 MAPS = [muschelbucht, route1, palmenhain, route2, korallenriff]
+INTERIORS = [muschelbucht_interiors, palmenhain_interiors]
+
+HEAL_LOCATIONS = [
+    {"id": "HEAL_LOCATION_HALUNA_MUSCHELBUCHT", "map": "MAP_HALUNA_MUSCHELBUCHT", "x": 4, "y": 14,
+     "respawn_map": "MAP_HALUNA_MUSCHELBUCHT_POKEMON_CENTER_1F",
+     "respawn_npc": "LOCALID_HALUNA_MUSCHELBUCHT_POKEMON_CENTER_1F_NURSE"},
+    {"id": "HEAL_LOCATION_HALUNA_PALMENHAIN", "map": "MAP_HALUNA_PALMENHAIN", "x": 4, "y": 5,
+     "respawn_map": "MAP_HALUNA_PALMENHAIN_POKEMON_CENTER_1F",
+     "respawn_npc": "LOCALID_HALUNA_PALMENHAIN_POKEMON_CENTER_1F_NURSE"},
+]
+
+
+def write_heal_locations():
+    hp = path("src", "data", "heal_locations.json")
+    with open(hp, encoding="utf-8") as f:
+        data = json.load(f)
+    ids = {h["id"] for h in HEAL_LOCATIONS}
+    data["heal_locations"] = [h for h in data["heal_locations"] if h["id"] not in ids] + HEAL_LOCATIONS
+    with open(hp, "w", encoding="utf-8") as f:
+        json.dump(data, f, indent=2, ensure_ascii=False)
+        f.write("\n")
+
 
 if __name__ == "__main__":
     for fn in MAPS:
         write_map(fn())
+    for fn in INTERIORS:
+        for m in fn():
+            write_map(m)
+    write_heal_locations()
