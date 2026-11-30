@@ -373,6 +373,14 @@
       "y": 8,
       "respawn_map": "MAP_HALUNA_ASCHENTAL_POKEMON_CENTER_1F",
       "respawn_npc": "LOCALID_HALUNA_ASCHENTAL_POKEMON_CENTER_1F_NURSE"
+    },
+    {
+      "id": "HEAL_LOCATION_HALUNA_THERMALSTADT",
+      "map": "MAP_HALUNA_THERMALSTADT",
+      "x": 5,
+      "y": 6,
+      "respawn_map": "MAP_HALUNA_THERMALSTADT_POKEMON_CENTER_1F",
+      "respawn_npc": "LOCALID_HALUNA_THERMALSTADT_POKEMON_CENTER_1F_NURSE"
     }
   ]
 }

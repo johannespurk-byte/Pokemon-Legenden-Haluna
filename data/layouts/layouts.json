@@ -9411,6 +9411,17 @@
       "border_filepath": "data/layouts/HalunaGlutkrater/border.bin",
       "blockdata_filepath": "data/layouts/HalunaGlutkrater/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_HALUNA_THERMALSTADT",
+      "name": "HalunaThermalstadt_Layout",
+      "width": 34,
+      "height": 28,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Lavaridge",
+      "border_filepath": "data/layouts/HalunaThermalstadt/border.bin",
+      "blockdata_filepath": "data/layouts/HalunaThermalstadt/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

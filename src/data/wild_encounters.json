@@ -37424,6 +37424,40 @@
               }
             ]
           }
+        },
+        {
+          "map": "MAP_HALUNA_THERMALSTADT",
+          "base_label": "gHalunaThermalstadt",
+          "water_mons": {
+            "encounter_rate": 4,
+            "mons": [
+              {
+                "min_level": 15,
+                "max_level": 20,
+                "species": "SPECIES_WISHIWASHI"
+              },
+              {
+                "min_level": 15,
+                "max_level": 20,
+                "species": "SPECIES_PSYDUCK"
+              },
+              {
+                "min_level": 15,
+                "max_level": 20,
+                "species": "SPECIES_PYUKUMUKU"
+              },
+              {
+                "min_level": 15,
+                "max_level": 20,
+                "species": "SPECIES_SLOWPOKE"
+              },
+              {
+                "min_level": 15,
+                "max_level": 20,
+                "species": "SPECIES_MAREANIE"
+              }
+            ]
+          }
         }
       ]
     },

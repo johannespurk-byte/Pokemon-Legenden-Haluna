@@ -164,6 +164,14 @@ ASH_HOUSE = cut(FAL, 0, 3, 4, 4)       # door at local (1, 3)
 ASH_HOUSE_CHIMNEY = cut(FAL, 5, 13, 4, 5)   # door at local (1, 4)
 
 
+LAV = read_layout("LavaridgeTown", 20, 20)
+LAV_PC = cut(LAV, 8, 3, 4, 4)          # door at local (1, 3)
+LAV_MART = cut(LAV, 14, 2, 4, 4)       # door at local (1, 3)
+LAV_HOUSE_A = cut(LAV, 11, 12, 4, 4)   # door at local (1, 3)
+LAV_HOUSE_B = cut(LAV, 15, 12, 4, 4)   # door at local (1, 3)
+HOT_SPRING = cut(LAV, 2, 2, 6, 8)      # steaming pool with its sandy bank
+
+
 def ash_forest(x, y):
     if y % 2 == 0:
         return typ(0x26D + (x % 2))
@@ -1157,7 +1165,8 @@ def route3():
         secondary="gTileset_Fallarbor", canvas=c, border=border, weather="WEATHER_VOLCANIC_ASH",
         objects=obj, warps=[], bg=bg,
         connections=[{"map": "MAP_HALUNA_ASCHENTAL", "offset": 0, "direction": "left"},
-                     {"map": "MAP_HALUNA_GLUTKRATER", "offset": 0, "direction": "up"}],
+                     {"map": "MAP_HALUNA_GLUTKRATER", "offset": 0, "direction": "up"},
+                     {"map": "MAP_HALUNA_THERMALSTADT", "offset": 0, "direction": "right"}],
         scripts=ROUTE3_SCRIPTS,
     )
 
@@ -1245,6 +1254,137 @@ HalunaGlutkrater_Text_Hiker:
 	.string "habe ich ein Turtonator schlafen\\l"
 	.string "sehen. Weck es bloß nicht auf!$"
 """
+
+
+# --------------------------------------------------------------------------
+# Thermalstadt - Kurstadt mit heissen Quellen im Osten der Glutinsel
+# --------------------------------------------------------------------------
+def thermalstadt():
+    W, H = 34, 28
+    c = Canvas(W, H, GRASS)
+    c.rect(0, 0, W, 2, forest)
+    c.rect(0, 2, 2, 10, forest)
+    c.rect(0, 15, 2, 6, forest)
+    c.rect(W - 2, 2, 2, 19, forest)
+    # sand roads: west entrance (y 12-14) across town, branches to the buildings and the harbour
+    roads = (cells_rect(0, 12, 30, 3) | cells_rect(14, 6, 3, 7) | cells_rect(25, 6, 3, 15)
+             | cells_rect(5, 6, 3, 7) | cells_rect(18, 18, 7, 3))
+    autotile(c, roads, SAND_PATCH)
+    # buildings
+    c.stamp(4, 2, LAV_PC)                       # door (5, 5)
+    c.stamp(10, 2, LAV_MART)                    # door (11, 5)
+    c.stamp(24, 2, LAV_HOUSE_A)                 # door (25, 5)
+    c.stamp(3, 16, LAV_HOUSE_B)                 # door (4, 19)
+    c.stamp(16, 2, HOT_SPRING)                  # the famous hot springs
+    c.set(23, 15, SIGN)
+    for x, y in ((9, 17), (12, 9), (21, 10)):
+        c.set(x, y, FLOWERS)
+    # harbour in the south, Route 4 leads south over the sea
+    for x in range(W):
+        c.set(x, 21, SAND_PATCH[0][1])
+    c.rect(0, 21, 2, 1, forest)
+    c.rect(W - 2, 21, 2, 1, forest)
+    c.rect(0, 22, W, 1, SAND)
+    c.rect(0, 23, W, 1, SHORE_TOP)
+    c.rect(0, 24, W, H - 24, WATER)
+    border = [[forest(0, 0), forest(1, 0)], [forest(0, 1), forest(1, 1)]]
+
+    obj = [
+        npc("OBJ_EVENT_GFX_EXPERT_F", 18, 11, "MOVEMENT_TYPE_FACE_UP", 0, 0, "HalunaThermalstadt_EventScript_Bather"),
+        npc("OBJ_EVENT_GFX_GENTLEMAN", 9, 13, "MOVEMENT_TYPE_WANDER_LEFT_AND_RIGHT", 2, 0, "HalunaThermalstadt_EventScript_Gentleman"),
+        npc("OBJ_EVENT_GFX_SAILOR", 26, 22, "MOVEMENT_TYPE_FACE_DOWN", 0, 0, "HalunaThermalstadt_EventScript_Sailor"),
+        npc("OBJ_EVENT_GFX_TWIN", 14, 16, "MOVEMENT_TYPE_WANDER_AROUND", 1, 1, "HalunaThermalstadt_EventScript_Girl"),
+    ]
+    bg = [
+        sign(23, 15, "HalunaThermalstadt_EventScript_CitySign"),
+        sign(6, 5, "Common_EventScript_ShowPokemonCenterSign", facing="BG_EVENT_PLAYER_FACING_NORTH"),
+        sign(12, 5, "Common_EventScript_ShowPokemartSign", facing="BG_EVENT_PLAYER_FACING_NORTH"),
+    ]
+    return dict(
+        name="HalunaThermalstadt", id="MAP_HALUNA_THERMALSTADT",
+        mapsec="MAPSEC_HALUNA_THERMALSTADT", music="MUS_LAVARIDGE", map_type="MAP_TYPE_CITY",
+        secondary="gTileset_Lavaridge", canvas=c, border=border,
+        objects=obj, bg=bg,
+        warps=[door(5, 5, "MAP_HALUNA_THERMALSTADT_POKEMON_CENTER_1F"),
+               door(11, 5, "MAP_HALUNA_THERMALSTADT_MART"),
+               door(25, 5, "MAP_HALUNA_THERMALSTADT_HOUSE1"),
+               door(4, 19, "MAP_HALUNA_THERMALSTADT_HOUSE2")],
+        connections=[{"map": "MAP_HALUNA_ROUTE_3", "offset": 0, "direction": "left"}],
+        scripts=THERMALSTADT_SCRIPTS,
+    )
+
+
+THERMALSTADT_SCRIPTS = """HalunaThermalstadt_MapScripts::
+	.byte 0
+
+HalunaThermalstadt_EventScript_CitySign::
+	msgbox HalunaThermalstadt_Text_CitySign, MSGBOX_SIGN
+	end
+
+HalunaThermalstadt_EventScript_Bather::
+	msgbox HalunaThermalstadt_Text_Bather, MSGBOX_NPC
+	end
+
+HalunaThermalstadt_EventScript_Gentleman::
+	msgbox HalunaThermalstadt_Text_Gentleman, MSGBOX_NPC
+	end
+
+HalunaThermalstadt_EventScript_Sailor::
+	msgbox HalunaThermalstadt_Text_Sailor, MSGBOX_NPC
+	end
+
+HalunaThermalstadt_EventScript_Girl::
+	msgbox HalunaThermalstadt_Text_Girl, MSGBOX_NPC
+	end
+
+HalunaThermalstadt_Text_CitySign:
+	.string "THERMALSTADT\\n"
+	.string "“Heiße Quellen für Mensch und Pokémon.”$"
+
+HalunaThermalstadt_Text_Bather:
+	.string "Ahhh ... Die Quellen werden direkt\\n"
+	.string "vom Vulkan geheizt. Herrlich!$"
+
+HalunaThermalstadt_Text_Gentleman:
+	.string "Thermalstadt ist der berühmteste\\n"
+	.string "Kurort des Haluna-Archipels.\\l"
+	.string "Sogar Pokémon kommen zum Baden!$"
+
+HalunaThermalstadt_Text_Sailor:
+	.string "Südlich von hier liegt Route 4.\\n"
+	.string "Dahinter der Nebel über der\\l"
+	.string "Nebelwaldinsel.$"
+
+HalunaThermalstadt_Text_Girl:
+	.string "Ein Togedemaru hat sich in der\\n"
+	.string "Quelle eingerollt und schläft!$"
+"""
+
+
+def thermalstadt_interiors():
+    town, sec, mus = "MAP_HALUNA_THERMALSTADT", "MAPSEC_HALUNA_THERMALSTADT", "MUS_LAVARIDGE"
+    pc = nurse_room("HalunaThermalstadt_PokemonCenter_1F", "MAP_HALUNA_THERMALSTADT_POKEMON_CENTER_1F",
+                    town, 0, sec, "MUS_POKE_CENTER", "HEAL_LOCATION_HALUNA_THERMALSTADT", "OBJ_EVENT_GFX_EXPERT_M",
+                    s("Nach einem Bad in den Quellen und", "einer Runde bei Schwester Joy sind", "meine Pokémon wie neu!"))
+    P = "HalunaThermalstadt_Mart"
+    mart = interior(P, "MAP_HALUNA_THERMALSTADT_MART", "LavaridgeTown_Mart", town, 1, sec, "MUS_POKE_MART",
+                    [npc("OBJ_EVENT_GFX_MART_EMPLOYEE", 1, 3, "MOVEMENT_TYPE_FACE_RIGHT", 0, 0, P + "_EventScript_Clerk"),
+                     npc("OBJ_EVENT_GFX_MAN_3", 7, 5, "MOVEMENT_TYPE_WANDER_AROUND", 1, 1, P + "_EventScript_Npc")],
+                    scripts=mart_scripts(P, ["POKE_BALL", "GREAT_BALL", "POTION", "SUPER_POTION", "ANTIDOTE",
+                                             "BURN_HEAL", "ICE_HEAL", "PARALYZE_HEAL", "AWAKENING", "ESCAPE_ROPE",
+                                             "REPEL", "SUPER_REPEL"],
+                                         s("Ein Fluchtseil ist Pflicht, wenn man", "in den Glutkrater will.")))
+    h1 = talk_room("HalunaThermalstadt_House1", "MAP_HALUNA_THERMALSTADT_HOUSE1", "LavaridgeTown_HerbShop",
+                   town, 2, sec, mus, [
+        ("OBJ_EVENT_GFX_OLD_WOMAN", 4, 3, "MOVEMENT_TYPE_FACE_DOWN",
+         s("Hier verkaufe ich bald Kräuter", "aus dem Nebelwald. Sie sind bitter,", "aber sie helfen!")),
+    ])
+    h2 = talk_room("HalunaThermalstadt_House2", "MAP_HALUNA_THERMALSTADT_HOUSE2", "LavaridgeTown_House",
+                   town, 3, sec, mus, [
+        ("OBJ_EVENT_GFX_MAN_1", 3, 3, "MOVEMENT_TYPE_WANDER_AROUND",
+         s("Wusstest du, dass Togedemaru", "Strom aus den heißen Quellen", "speichern kann? Na ja, fast.")),
+    ])
+    return [pc, mart, h1, h2]
 
 
 def npc(gfx, x, y, move, rx, ry, script, elevation=3, flag="0"):
@@ -1342,8 +1482,8 @@ def write_map_json(m, layout_id):
             f.write(text)
 
 
-MAPS = [muschelbucht, route1, palmenhain, route2, korallenriff, aschental, route3, glutkrater]
-INTERIORS = [muschelbucht_interiors, palmenhain_interiors, aschental_interiors]
+MAPS = [muschelbucht, route1, palmenhain, route2, korallenriff, aschental, route3, glutkrater, thermalstadt]
+INTERIORS = [muschelbucht_interiors, palmenhain_interiors, aschental_interiors, thermalstadt_interiors]
 
 HEAL_LOCATIONS = [
     {"id": "HEAL_LOCATION_HALUNA_MUSCHELBUCHT", "map": "MAP_HALUNA_MUSCHELBUCHT", "x": 4, "y": 14,
@@ -1355,6 +1495,9 @@ HEAL_LOCATIONS = [
     {"id": "HEAL_LOCATION_HALUNA_ASCHENTAL", "map": "MAP_HALUNA_ASCHENTAL", "x": 4, "y": 8,
      "respawn_map": "MAP_HALUNA_ASCHENTAL_POKEMON_CENTER_1F",
      "respawn_npc": "LOCALID_HALUNA_ASCHENTAL_POKEMON_CENTER_1F_NURSE"},
+    {"id": "HEAL_LOCATION_HALUNA_THERMALSTADT", "map": "MAP_HALUNA_THERMALSTADT", "x": 5, "y": 6,
+     "respawn_map": "MAP_HALUNA_THERMALSTADT_POKEMON_CENTER_1F",
+     "respawn_npc": "LOCALID_HALUNA_THERMALSTADT_POKEMON_CENTER_1F_NURSE"},
 ]
 
 
