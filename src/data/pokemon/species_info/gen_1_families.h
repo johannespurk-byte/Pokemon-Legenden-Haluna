@@ -2284,6 +2284,7 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
 #if P_ALOLAN_FORMS
     [SPECIES_RATTATA_ALOLA] =
     {
+        .overworldEncounterBehavior = OWE_FLEE_PLAYER_NORMAL,
         .baseHP        = 30,
         .baseAttack    = 56,
         .baseDefense   = 35,
@@ -2365,6 +2366,7 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
 
     [SPECIES_RATICATE_ALOLA] =
     {
+        .overworldEncounterBehavior = OWE_CHASE_PLAYER_SLOW,
         .baseHP        = 75,
         .baseAttack    = 71,
         .baseDefense   = 70,
@@ -4153,6 +4155,7 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
 #if P_ALOLAN_FORMS
     [SPECIES_RAICHU_ALOLA] =
     {
+        .overworldEncounterBehavior = OWE_APPROACH_PLAYER_SLOW,
         .baseHP        = 60,
         .baseAttack    = 85,
         .baseDefense   = 50,
@@ -4492,6 +4495,7 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
 #if P_ALOLAN_FORMS
     [SPECIES_SANDSHREW_ALOLA] =
     {
+        .overworldEncounterBehavior = OWE_APPROACH_PLAYER_SLOW,
         .baseHP        = 50,
         .baseAttack    = 75,
         .baseDefense   = 90,
@@ -4564,6 +4568,7 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
 
     [SPECIES_SANDSLASH_ALOLA] =
     {
+        .overworldEncounterBehavior = OWE_DESPAWN_ON_NOTICE,
         .baseHP        = 75,
         .baseAttack    = 100,
         .baseDefense   = 120,
@@ -5545,6 +5550,7 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
 #if P_ALOLAN_FORMS
     [SPECIES_VULPIX_ALOLA] =
     {
+        .overworldEncounterBehavior = OWE_APPROACH_PLAYER_SLOW,
         .baseHP        = 38,
         .baseAttack    = 41,
         .baseDefense   = 40,
@@ -5617,6 +5623,7 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
 
     [SPECIES_NINETALES_ALOLA] =
     {
+        .overworldEncounterBehavior = OWE_DESPAWN_ON_NOTICE,
         .baseHP        = 73,
         .baseAttack    = 67,
         .baseDefense   = 75,
@@ -7071,6 +7078,7 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
 #if P_ALOLAN_FORMS
     [SPECIES_DIGLETT_ALOLA] =
     {
+        .overworldEncounterBehavior = OWE_FLEE_PLAYER_NORMAL,
         .baseHP        = 10,
         .baseAttack    = 55,
         .baseDefense   = 30,
@@ -7145,6 +7153,7 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
 
     [SPECIES_DUGTRIO_ALOLA] =
     {
+        .overworldEncounterBehavior = OWE_FLEE_PLAYER_NORMAL,
         .baseHP        = 35,
         .baseAttack    = 100,
         .baseDefense   = 60,
@@ -7384,6 +7393,7 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
 #if P_ALOLAN_FORMS
     [SPECIES_MEOWTH_ALOLA] =
     {
+        .overworldEncounterBehavior = OWE_APPROACH_PLAYER_SLOW,
         .baseHP        = 40,
         .baseAttack    = 35,
         .baseDefense   = 35,
@@ -7456,6 +7466,7 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
 
     [SPECIES_PERSIAN_ALOLA] =
     {
+        .overworldEncounterBehavior = OWE_WATCH_PLAYER_NORMAL,
         .baseHP        = 65,
         .baseAttack    = 60,
         .baseDefense   = 60,
@@ -10012,6 +10023,7 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
 #if P_ALOLAN_FORMS
     [SPECIES_GEODUDE_ALOLA] =
     {
+        .overworldEncounterBehavior = OWE_CHASE_PLAYER_SLOW,
         .baseHP        = 40,
         .baseAttack    = 80,
         .baseDefense   = 100,
@@ -10085,6 +10097,7 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
 
     [SPECIES_GRAVELER_ALOLA] =
     {
+        .overworldEncounterBehavior = OWE_CHASE_PLAYER_SLOW,
         .baseHP        = 55,
         .baseAttack    = 95,
         .baseDefense   = 115,
@@ -10159,6 +10172,7 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
 
     [SPECIES_GOLEM_ALOLA] =
     {
+        .overworldEncounterBehavior = OWE_CHASE_PLAYER_SLOW,
         .baseHP        = 80,
         .baseAttack    = 120,
         .baseDefense   = 130,
@@ -11938,6 +11952,7 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
 #if P_ALOLAN_FORMS
     [SPECIES_GRIMER_ALOLA] =
     {
+        .overworldEncounterBehavior = OWE_CHASE_PLAYER_SLOW,
         .baseHP        = 80,
         .baseAttack    = 80,
         .baseDefense   = 50,
@@ -12009,6 +12024,7 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
 
     [SPECIES_MUK_ALOLA] =
     {
+        .overworldEncounterBehavior = OWE_CHASE_PLAYER_SLOW,
         .baseHP        = 105,
         .baseAttack    = 105,
         .baseDefense   = 75,
@@ -13662,6 +13678,7 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
 #if P_ALOLAN_FORMS
     [SPECIES_EXEGGUTOR_ALOLA] =
     {
+        .overworldEncounterBehavior = OWE_WATCH_PLAYER_NORMAL,
         .baseHP        = 95,
         .baseAttack    = 105,
         .baseDefense   = 85,
@@ -13889,6 +13906,7 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
 #if P_ALOLAN_FORMS
     [SPECIES_MAROWAK_ALOLA] =
     {
+        .overworldEncounterBehavior = OWE_WATCH_PLAYER_NORMAL,
         .baseHP        = 60,
         .baseAttack    = 80,
         .baseDefense   = 110,
