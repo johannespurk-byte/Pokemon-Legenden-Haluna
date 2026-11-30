@@ -9367,6 +9367,17 @@
       "border_filepath": "data/layouts/HalunaRoute2/border.bin",
       "blockdata_filepath": "data/layouts/HalunaRoute2/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_HALUNA_KORALLENRIFF",
+      "name": "HalunaKorallenriff_Layout",
+      "width": 34,
+      "height": 22,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Dewford",
+      "border_filepath": "data/layouts/HalunaKorallenriff/border.bin",
+      "blockdata_filepath": "data/layouts/HalunaKorallenriff/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

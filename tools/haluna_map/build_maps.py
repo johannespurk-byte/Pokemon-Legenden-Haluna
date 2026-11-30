@@ -172,7 +172,7 @@ def muschelbucht():
     c = Canvas(W, H, SAND)
     # forest on the sides and along the top, with the path north to Route 1
     c.rect(0, 0, 2, 15, tree)
-    c.rect(24, 0, 2, 15, tree)
+    c.rect(24, 0, 2, 14, tree)        # beach (rows 14-15) stays open towards Korallenriff
     c.rect(2, 0, 9, 2, tree)
     c.rect(15, 0, 9, 2, tree)
     c.rect(2, 2, 1, 2, tree)
@@ -208,7 +208,8 @@ def muschelbucht():
         mapsec="MAPSEC_HALUNA_MUSCHELBUCHT", music="MUS_DEWFORD", map_type="MAP_TYPE_TOWN",
         secondary="gTileset_Dewford", canvas=c, border=border,
         objects=obj, warps=[], bg=bg,
-        connections=[{"map": "MAP_HALUNA_ROUTE_1", "offset": 0, "direction": "up"}],
+        connections=[{"map": "MAP_HALUNA_ROUTE_1", "offset": 0, "direction": "up"},
+                     {"map": "MAP_HALUNA_KORALLENRIFF", "offset": 0, "direction": "right"}],
         scripts=MUSCHELBUCHT_SCRIPTS,
     )
 
@@ -476,6 +477,88 @@ HalunaRoute2_Text_SwimmerF:
 """
 
 
+# --------------------------------------------------------------------------
+# Korallenriff - Kueste oestlich von Muschelbucht mit Duenengras und Riff
+# --------------------------------------------------------------------------
+def korallenriff():
+    W, H = 34, 22
+    c = Canvas(W, H, 0)
+    c.rect(0, 0, W, 13, forest)
+    c.rect(2, 4, W - 4, 9, GRASS)
+    c.rect(26, 1, 5, 4, GRASS)                    # small clearing in the north-east
+    # dune grass (overworld encounters)
+    c.rect(3, 5, 7, 4, TALL_GRASS)
+    c.rect(12, 7, 6, 5, TALL_GRASS)
+    c.rect(20, 5, 8, 3, TALL_GRASS)
+    c.rect(21, 9, 9, 3, TALL_GRASS)
+    c.rect(27, 2, 3, 2, TALL_GRASS)
+    # beach continuing from Muschelbucht
+    for x in range(1, W - 1):
+        c.set(x, 13, SAND_PATCH[0][1])
+    c.set(0, 13, forest(0, 13))
+    c.set(W - 1, 13, forest(W - 1, 13))
+    c.rect(0, 14, W, 2, SAND)
+    c.rect(W - 1, 14, 1, 2, forest)
+    c.rect(0, 16, W, 1, SHORE_TOP)
+    c.rect(0, 17, W, H - 17, WATER)
+    # the reef: rocks and sand banks in the shallow water
+    for x, y in ((6, 18), (11, 20), (17, 17), (23, 19), (29, 17), (14, 18)):
+        c.stamp(x, y, SEA_ROCK)
+    sandbank(c, 20, 17, 3)
+    sandbank(c, 26, 20, 4)
+    for x, y in ((9, 14), (25, 15)):
+        c.set(x, y, BOULDER)
+    c.set(3, 13, SIGN)
+    border = [[forest(0, 0), forest(1, 0)], [forest(0, 1), forest(1, 1)]]
+
+    obj = [
+        npc("OBJ_EVENT_GFX_FISHERMAN", 18, 15, "MOVEMENT_TYPE_FACE_DOWN", 0, 0, "HalunaKorallenriff_EventScript_Fisherman"),
+        npc("OBJ_EVENT_GFX_HIKER", 8, 10, "MOVEMENT_TYPE_WANDER_AROUND", 1, 1, "HalunaKorallenriff_EventScript_Hiker"),
+        npc("OBJ_EVENT_GFX_BREAKABLE_ROCK", 15, 14, "MOVEMENT_TYPE_LOOK_AROUND", 0, 0, "EventScript_RockSmash", flag="FLAG_TEMP_11"),
+        npc("OBJ_EVENT_GFX_BREAKABLE_ROCK", 30, 14, "MOVEMENT_TYPE_LOOK_AROUND", 0, 0, "EventScript_RockSmash", flag="FLAG_TEMP_12"),
+    ]
+    bg = [sign(3, 13, "HalunaKorallenriff_EventScript_Sign")]
+    return dict(
+        name="HalunaKorallenriff", id="MAP_HALUNA_KORALLENRIFF",
+        mapsec="MAPSEC_HALUNA_KORALLENRIFF", music="MUS_ROUTE104", map_type="MAP_TYPE_ROUTE",
+        secondary="gTileset_Dewford", canvas=c, border=border,
+        objects=obj, warps=[], bg=bg,
+        connections=[{"map": "MAP_HALUNA_MUSCHELBUCHT", "offset": 0, "direction": "left"}],
+        scripts=KORALLENRIFF_SCRIPTS,
+    )
+
+
+KORALLENRIFF_SCRIPTS = """HalunaKorallenriff_MapScripts::
+	.byte 0
+
+HalunaKorallenriff_EventScript_Sign::
+	msgbox HalunaKorallenriff_Text_Sign, MSGBOX_SIGN
+	end
+
+HalunaKorallenriff_EventScript_Fisherman::
+	msgbox HalunaKorallenriff_Text_Fisherman, MSGBOX_NPC
+	end
+
+HalunaKorallenriff_EventScript_Hiker::
+	msgbox HalunaKorallenriff_Text_Hiker, MSGBOX_NPC
+	end
+
+HalunaKorallenriff_Text_Sign:
+	.string "KORALLENRIFF\\n"
+	.string "Bitte die Korallen nicht betreten!$"
+
+HalunaKorallenriff_Text_Fisherman:
+	.string "Zwischen den Riffsteinen leben\\n"
+	.string "Corasonn und Mareanie. Mit etwas\\l"
+	.string "Glück beißt sogar ein Dhelmise an!$"
+
+HalunaKorallenriff_Text_Hiker:
+	.string "Im Dünengras verstecken sich\\n"
+	.string "Wimpod. Die rennen weg, bevor man\\l"
+	.string "überhaupt hallo sagen kann!$"
+"""
+
+
 def npc(gfx, x, y, move, rx, ry, script, elevation=3, flag="0"):
     return {
         "graphics_id": gfx, "x": x, "y": y, "elevation": elevation,
@@ -562,7 +645,7 @@ def write_map(m):
     print("wrote", m["name"], f"{c.w}x{c.h}")
 
 
-MAPS = [muschelbucht, route1, palmenhain, route2]
+MAPS = [muschelbucht, route1, palmenhain, route2, korallenriff]
 
 if __name__ == "__main__":
     for fn in MAPS:

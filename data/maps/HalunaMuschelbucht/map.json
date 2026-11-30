@@ -18,6 +18,11 @@
       "map": "MAP_HALUNA_ROUTE_1",
       "offset": 0,
       "direction": "up"
+    },
+    {
+      "map": "MAP_HALUNA_KORALLENRIFF",
+      "offset": 0,
+      "direction": "right"
     }
   ],
   "object_events": [
