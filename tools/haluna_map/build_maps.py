@@ -148,6 +148,27 @@ def sandbank(c, x0, y0, w):
         c.set(x0 + i, y0 + 1, SANDBANK_BOTTOM[k])
 
 
+# --- Glutinsel pieces (gTileset_General + gTileset_Fallarbor: ash) ---
+FAL = read_layout("FallarborTown", 20, 20)
+ASH = typ(0x279)
+ASH_GRASS = typ(0x20A)                 # tall grass covered in ash (encounters)
+ASH_CLIFF_TOP = typ(0x31E)
+ASH_CLIFF = typ(0x269)
+ASH_PATH = [[typ(0x2E8), typ(0x2E9), typ(0x2EA)],
+            [typ(0x2F0), typ(0x2F1), typ(0x2F2)],
+            [typ(0x2F8), typ(0x2F9), typ(0x2FA)]]
+ASH_PC = cut(FAL, 13, 4, 4, 4)         # door at local (1, 3)
+ASH_MART = cut(FAL, 14, 12, 4, 4)      # door at local (1, 3)
+ASH_HOUSE = cut(FAL, 0, 3, 4, 4)       # door at local (1, 3)
+ASH_HOUSE_CHIMNEY = cut(FAL, 5, 13, 4, 5)   # door at local (1, 4)
+
+
+def ash_forest(x, y):
+    if y % 2 == 0:
+        return typ(0x26D + (x % 2))
+    return typ(0x275 + (x % 2))
+
+
 def forest(x, y):
     """Dense General-tileset forest; the 2x2 tree pattern repeats every 2 blocks."""
     if y % 2 == 0:
@@ -489,7 +510,8 @@ def route2():
         mapsec="MAPSEC_HALUNA_ROUTE_2", music="MUS_ROUTE104", map_type="MAP_TYPE_ROUTE",
         secondary="gTileset_Dewford", canvas=c, border=border,
         objects=obj, warps=[], bg=[],
-        connections=[{"map": "MAP_HALUNA_PALMENHAIN", "offset": -10, "direction": "left"}],
+        connections=[{"map": "MAP_HALUNA_PALMENHAIN", "offset": -10, "direction": "left"},
+                     {"map": "MAP_HALUNA_ASCHENTAL", "offset": -10, "direction": "right"}],
         scripts=ROUTE2_SCRIPTS,
     )
 
@@ -855,6 +877,61 @@ HalunaMuschelbucht_Strandlabor_Text_Aide:
 """
 
 
+def mart_scripts(prefix, items, text):
+    lines = "\n".join(f"\t.2byte ITEM_{i}" for i in items)
+    return f"""{prefix}_MapScripts::
+	.byte 0
+
+{prefix}_EventScript_Clerk::
+	lock
+	faceplayer
+	message gText_HowMayIServeYou
+	waitmessage
+	pokemart {prefix}_Items
+	msgbox gText_PleaseComeAgain, MSGBOX_DEFAULT
+	release
+	end
+
+	.align 2
+{prefix}_Items:
+{lines}
+	pokemartlistend
+
+{prefix}_EventScript_Npc::
+	msgbox {prefix}_Text_Npc, MSGBOX_NPC
+	end
+
+{prefix}_Text_Npc:
+{text}"""
+
+
+def aschental_interiors():
+    town, sec, mus = "MAP_HALUNA_ASCHENTAL", "MAPSEC_HALUNA_ASCHENTAL", "MUS_FALLARBOR"
+    pc = nurse_room("HalunaAschental_PokemonCenter_1F", "MAP_HALUNA_ASCHENTAL_POKEMON_CENTER_1F",
+                    town, 0, sec, "MUS_POKE_CENTER", "HEAL_LOCATION_HALUNA_ASCHENTAL", "OBJ_EVENT_GFX_HIKER",
+                    s("Die heißen Quellen in Thermalstadt", "heilen angeblich jede Müdigkeit.", "Ich glaube eher an Schwester Joy!"))
+    P = "HalunaAschental_Mart"
+    mart = interior(P, "MAP_HALUNA_ASCHENTAL_MART", "FallarborTown_Mart", town, 1, sec, "MUS_POKE_MART",
+                    [npc("OBJ_EVENT_GFX_MART_EMPLOYEE", 1, 3, "MOVEMENT_TYPE_FACE_RIGHT", 0, 0, P + "_EventScript_Clerk"),
+                     npc("OBJ_EVENT_GFX_WOMAN_5", 7, 5, "MOVEMENT_TYPE_WANDER_AROUND", 1, 1, P + "_EventScript_Npc")],
+                    scripts=mart_scripts(P, ["POKE_BALL", "GREAT_BALL", "POTION", "SUPER_POTION", "ANTIDOTE",
+                                             "BURN_HEAL", "PARALYZE_HEAL", "AWAKENING", "REPEL"],
+                                         s("Gegen die Feuer-Pokémon am Vulkan", "brauchst du Feuerheiler.")))
+    h1 = talk_room("HalunaAschental_House1", "MAP_HALUNA_ASCHENTAL_HOUSE1", "FallarborTown_MoveRelearnersHouse",
+                   town, 2, sec, mus, [
+        ("OBJ_EVENT_GFX_WOMAN_4", 3, 3, "MOVEMENT_TYPE_WANDER_AROUND",
+         s("Jeden Morgen fege ich die Asche", "vom Fensterbrett. Jeden Abend", "liegt sie wieder da.")),
+    ])
+    h2 = talk_room("HalunaAschental_House2", "MAP_HALUNA_ASCHENTAL_HOUSE2", "FallarborTown_CozmosHouse",
+                   town, 3, sec, mus, [
+        ("OBJ_EVENT_GFX_SCIENTIST_1", 4, 4, "MOVEMENT_TYPE_FACE_DOWN",
+         s("Ich messe die Beben des Vulkans.", "Seit ein paar Tagen grollt er", "lauter als sonst ...")),
+        ("OBJ_EVENT_GFX_LITTLE_BOY", 6, 6, "MOVEMENT_TYPE_WANDER_AROUND",
+         s("Papa sagt, im Glutkrater wohnt", "ein riesiges Turtonator!")),
+    ])
+    return [pc, mart, h1, h2]
+
+
 MART_SCRIPTS = """HalunaPalmenhain_Mart_MapScripts::
 	.byte 0
 
@@ -885,6 +962,97 @@ HalunaPalmenhain_Mart_EventScript_Boy::
 HalunaPalmenhain_Mart_Text_Boy:
 	.string "Mit Schutz-Spray kommst du an den\\n"
 	.string "Pokémon im Gras einfach vorbei.$"
+"""
+
+
+# --------------------------------------------------------------------------
+# Aschental - Dorf am Fuss des Vulkans auf der Glutinsel
+# --------------------------------------------------------------------------
+def aschental():
+    W, H = 30, 24
+    c = Canvas(W, H, ASH)
+    c.rect(0, 0, W, 1, ASH_CLIFF_TOP)
+    c.rect(0, 1, W, 2, ASH_CLIFF)                # the volcano slope in the north
+    c.rect(0, 3, 2, 11, ash_forest)
+    c.rect(W - 2, 3, 2, 5, ash_forest)
+    c.rect(W - 2, 11, 2, 3, ash_forest)
+    # ash road from the harbour side to Route 3 in the east (y 8-10)
+    patch(c, -1, 8, W + 2, 3, ASH_PATH)
+    patch(c, 14, 11, 3, 3, ASH_PATH, open_bottom=True)
+    # buildings
+    c.stamp(3, 4, ASH_PC)                       # door (4, 7)
+    c.stamp(8, 4, ASH_MART)                     # door (9, 7)
+    c.stamp(17, 4, ASH_HOUSE)                   # door (18, 7)
+    c.stamp(22, 3, ASH_HOUSE_CHIMNEY)           # door (23, 7)
+    c.set(13, 7, SIGN)
+    # black sand beach and the sea (Route 2 arrives from the west)
+    c.rect(0, 14, W, 2, SAND)
+    c.rect(0, 16, W, 1, SHORE_TOP)
+    c.rect(0, 17, W, H - 17, WATER)
+    for x, y in ((9, 15), (23, 14)):
+        c.set(x, y, BOULDER)                   # Dewford's dock tiles do not exist in this tileset
+    border = [[ASH_CLIFF, ASH_CLIFF], [ASH_CLIFF, ASH_CLIFF]]
+
+    obj = [
+        npc("OBJ_EVENT_GFX_OLD_MAN", 11, 11, "MOVEMENT_TYPE_WANDER_AROUND", 1, 1, "HalunaAschental_EventScript_OldMan"),
+        npc("OBJ_EVENT_GFX_HIKER", 20, 9, "MOVEMENT_TYPE_WANDER_LEFT_AND_RIGHT", 2, 0, "HalunaAschental_EventScript_Hiker"),
+        npc("OBJ_EVENT_GFX_SAILOR", 15, 15, "MOVEMENT_TYPE_FACE_DOWN", 0, 0, "HalunaAschental_EventScript_Sailor"),
+    ]
+    bg = [
+        sign(13, 7, "HalunaAschental_EventScript_TownSign"),
+        sign(5, 7, "Common_EventScript_ShowPokemonCenterSign", facing="BG_EVENT_PLAYER_FACING_NORTH"),
+        sign(10, 7, "Common_EventScript_ShowPokemartSign", facing="BG_EVENT_PLAYER_FACING_NORTH"),
+    ]
+    return dict(
+        name="HalunaAschental", id="MAP_HALUNA_ASCHENTAL",
+        mapsec="MAPSEC_HALUNA_ASCHENTAL", music="MUS_FALLARBOR", map_type="MAP_TYPE_TOWN",
+        secondary="gTileset_Fallarbor", canvas=c, border=border, weather="WEATHER_VOLCANIC_ASH",
+        objects=obj, bg=bg,
+        warps=[door(4, 7, "MAP_HALUNA_ASCHENTAL_POKEMON_CENTER_1F"),
+               door(9, 7, "MAP_HALUNA_ASCHENTAL_MART"),
+               door(18, 7, "MAP_HALUNA_ASCHENTAL_HOUSE1"),
+               door(23, 7, "MAP_HALUNA_ASCHENTAL_HOUSE2")],
+        connections=[{"map": "MAP_HALUNA_ROUTE_2", "offset": 10, "direction": "left"}],
+        scripts=ASCHENTAL_SCRIPTS,
+    )
+
+
+ASCHENTAL_SCRIPTS = """HalunaAschental_MapScripts::
+	.byte 0
+
+HalunaAschental_EventScript_TownSign::
+	msgbox HalunaAschental_Text_TownSign, MSGBOX_SIGN
+	end
+
+HalunaAschental_EventScript_OldMan::
+	msgbox HalunaAschental_Text_OldMan, MSGBOX_NPC
+	end
+
+HalunaAschental_EventScript_Hiker::
+	msgbox HalunaAschental_Text_Hiker, MSGBOX_NPC
+	end
+
+HalunaAschental_EventScript_Sailor::
+	msgbox HalunaAschental_Text_Sailor, MSGBOX_NPC
+	end
+
+HalunaAschental_Text_TownSign:
+	.string "ASCHENTAL\\n"
+	.string "“Am Fuß des grollenden Berges.”$"
+
+HalunaAschental_Text_OldMan:
+	.string "Der Vulkan spuckt jeden Tag ein\\n"
+	.string "bisschen Asche. Unsere Dächer sind\\l"
+	.string "deshalb alle aus Stroh!$"
+
+HalunaAschental_Text_Hiker:
+	.string "Östlich von hier führt Route 3 an\\n"
+	.string "den Glutkrater vorbei bis nach\\l"
+	.string "Thermalstadt. Pass auf Salandit auf!$"
+
+HalunaAschental_Text_Sailor:
+	.string "Mit dem Boot sind es nur ein paar\\n"
+	.string "Stunden bis Palmenhain.$"
 """
 
 
@@ -983,8 +1151,8 @@ def write_map_json(m, layout_id):
             f.write(text)
 
 
-MAPS = [muschelbucht, route1, palmenhain, route2, korallenriff]
-INTERIORS = [muschelbucht_interiors, palmenhain_interiors]
+MAPS = [muschelbucht, route1, palmenhain, route2, korallenriff, aschental]
+INTERIORS = [muschelbucht_interiors, palmenhain_interiors, aschental_interiors]
 
 HEAL_LOCATIONS = [
     {"id": "HEAL_LOCATION_HALUNA_MUSCHELBUCHT", "map": "MAP_HALUNA_MUSCHELBUCHT", "x": 4, "y": 14,
@@ -993,6 +1161,9 @@ HEAL_LOCATIONS = [
     {"id": "HEAL_LOCATION_HALUNA_PALMENHAIN", "map": "MAP_HALUNA_PALMENHAIN", "x": 4, "y": 5,
      "respawn_map": "MAP_HALUNA_PALMENHAIN_POKEMON_CENTER_1F",
      "respawn_npc": "LOCALID_HALUNA_PALMENHAIN_POKEMON_CENTER_1F_NURSE"},
+    {"id": "HEAL_LOCATION_HALUNA_ASCHENTAL", "map": "MAP_HALUNA_ASCHENTAL", "x": 4, "y": 8,
+     "respawn_map": "MAP_HALUNA_ASCHENTAL_POKEMON_CENTER_1F",
+     "respawn_npc": "LOCALID_HALUNA_ASCHENTAL_POKEMON_CENTER_1F_NURSE"},
 ]
 
 

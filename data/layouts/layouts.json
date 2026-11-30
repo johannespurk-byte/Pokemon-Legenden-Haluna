@@ -9378,6 +9378,17 @@
       "border_filepath": "data/layouts/HalunaKorallenriff/border.bin",
       "blockdata_filepath": "data/layouts/HalunaKorallenriff/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_HALUNA_ASCHENTAL",
+      "name": "HalunaAschental_Layout",
+      "width": 30,
+      "height": 24,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Fallarbor",
+      "border_filepath": "data/layouts/HalunaAschental/border.bin",
+      "blockdata_filepath": "data/layouts/HalunaAschental/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

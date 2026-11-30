@@ -18,6 +18,11 @@
       "map": "MAP_HALUNA_PALMENHAIN",
       "offset": -10,
       "direction": "left"
+    },
+    {
+      "map": "MAP_HALUNA_ASCHENTAL",
+      "offset": -10,
+      "direction": "right"
     }
   ],
   "object_events": [

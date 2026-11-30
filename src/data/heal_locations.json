@@ -365,6 +365,14 @@
       "y": 5,
       "respawn_map": "MAP_HALUNA_PALMENHAIN_POKEMON_CENTER_1F",
       "respawn_npc": "LOCALID_HALUNA_PALMENHAIN_POKEMON_CENTER_1F_NURSE"
+    },
+    {
+      "id": "HEAL_LOCATION_HALUNA_ASCHENTAL",
+      "map": "MAP_HALUNA_ASCHENTAL",
+      "x": 4,
+      "y": 8,
+      "respawn_map": "MAP_HALUNA_ASCHENTAL_POKEMON_CENTER_1F",
+      "respawn_npc": "LOCALID_HALUNA_ASCHENTAL_POKEMON_CENTER_1F_NURSE"
     }
   ]
 }
