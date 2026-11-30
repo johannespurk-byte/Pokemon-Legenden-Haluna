@@ -26,6 +26,7 @@
 #include "coins.h"
 #include "text.h"
 #include "overworld.h"
+#include "constants/heal_locations.h"
 #include "mail.h"
 #include "battle_records.h"
 #include "item.h"
@@ -138,7 +139,11 @@ static void WarpToTruck(void)
     if (IS_FRLG)
         SetWarpDestination(MAP_GROUP(MAP_PALLET_TOWN_PLAYERS_HOUSE_2F), MAP_NUM(MAP_PALLET_TOWN_PLAYERS_HOUSE_2F), WARP_ID_NONE, 6, 6);
     else
-        SetWarpDestination(MAP_GROUP(MAP_INSIDE_OF_TRUCK), MAP_NUM(MAP_INSIDE_OF_TRUCK), WARP_ID_NONE, -1, -1);
+    {
+        // Pokemon Legenden ALOLA: the journey starts in the player's room in Muschelbucht
+        SetWarpDestination(MAP_GROUP(MAP_HALUNA_MUSCHELBUCHT_SPIELERHAUS_2F), MAP_NUM(MAP_HALUNA_MUSCHELBUCHT_SPIELERHAUS_2F), WARP_ID_NONE, 4, 2);
+        SetLastHealLocationWarp(HEAL_LOCATION_HALUNA_MUSCHELBUCHT);
+    }
     WarpIntoMap();
 }
 

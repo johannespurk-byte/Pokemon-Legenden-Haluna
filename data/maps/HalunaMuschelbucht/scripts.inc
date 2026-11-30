@@ -21,6 +21,35 @@ HalunaMuschelbucht_EventScript_Boy::
 	msgbox HalunaMuschelbucht_Text_Boy, MSGBOX_NPC
 	end
 
+HalunaMuschelbucht_EventScript_NoPokemonNorth::
+	lock
+	msgbox HalunaMuschelbucht_Text_NoPokemon, MSGBOX_DEFAULT
+	applymovement OBJ_EVENT_ID_PLAYER, HalunaMuschelbucht_Movement_StepDown
+	waitmovement 0
+	release
+	end
+
+HalunaMuschelbucht_EventScript_NoPokemonEast::
+	lock
+	msgbox HalunaMuschelbucht_Text_NoPokemon, MSGBOX_DEFAULT
+	applymovement OBJ_EVENT_ID_PLAYER, HalunaMuschelbucht_Movement_StepLeft
+	waitmovement 0
+	release
+	end
+
+HalunaMuschelbucht_Movement_StepDown:
+	walk_down
+	step_end
+
+HalunaMuschelbucht_Movement_StepLeft:
+	walk_left
+	step_end
+
+HalunaMuschelbucht_Text_NoPokemon:
+	.string "Draußen laufen überall wilde\n"
+	.string "Pokémon herum! Hol dir erst eins\l"
+	.string "bei Professor Marino im Strand-Labor.$"
+
 HalunaMuschelbucht_Text_TownSign:
 	.string "MUSCHELBUCHT\n"
 	.string "“Wo die Wellen jede Reise beginnen.”$"

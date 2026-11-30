@@ -212,6 +212,8 @@ def muschelbucht():
                door(18, 7, "MAP_HALUNA_MUSCHELBUCHT_NACHBARHAUS"),
                door(12, 11, "MAP_HALUNA_MUSCHELBUCHT_STRANDLABOR"),
                door(4, 13, "MAP_HALUNA_MUSCHELBUCHT_POKEMON_CENTER_1F")],
+        coords=[trigger(x, 2, "HalunaMuschelbucht_EventScript_NoPokemonNorth") for x in range(11, 15)]
+              + [trigger(23, y, "HalunaMuschelbucht_EventScript_NoPokemonEast") for y in (14, 15)],
         connections=[{"map": "MAP_HALUNA_ROUTE_1", "offset": 0, "direction": "up"},
                      {"map": "MAP_HALUNA_KORALLENRIFF", "offset": 0, "direction": "right"}],
         scripts=MUSCHELBUCHT_SCRIPTS,
@@ -240,6 +242,35 @@ HalunaMuschelbucht_EventScript_Fisherman::
 HalunaMuschelbucht_EventScript_Boy::
 	msgbox HalunaMuschelbucht_Text_Boy, MSGBOX_NPC
 	end
+
+HalunaMuschelbucht_EventScript_NoPokemonNorth::
+	lock
+	msgbox HalunaMuschelbucht_Text_NoPokemon, MSGBOX_DEFAULT
+	applymovement OBJ_EVENT_ID_PLAYER, HalunaMuschelbucht_Movement_StepDown
+	waitmovement 0
+	release
+	end
+
+HalunaMuschelbucht_EventScript_NoPokemonEast::
+	lock
+	msgbox HalunaMuschelbucht_Text_NoPokemon, MSGBOX_DEFAULT
+	applymovement OBJ_EVENT_ID_PLAYER, HalunaMuschelbucht_Movement_StepLeft
+	waitmovement 0
+	release
+	end
+
+HalunaMuschelbucht_Movement_StepDown:
+	walk_down
+	step_end
+
+HalunaMuschelbucht_Movement_StepLeft:
+	walk_left
+	step_end
+
+HalunaMuschelbucht_Text_NoPokemon:
+	.string "Draußen laufen überall wilde\\n"
+	.string "Pokémon herum! Hol dir erst eins\\l"
+	.string "bei Professor Marino im Strand-Labor.$"
 
 HalunaMuschelbucht_Text_TownSign:
 	.string "MUSCHELBUCHT\\n"
@@ -570,6 +601,11 @@ HalunaKorallenriff_Text_Hiker:
 # --------------------------------------------------------------------------
 # Interiors: existing room layouts with our own warps, people and scripts
 # --------------------------------------------------------------------------
+def trigger(x, y, script, var="VAR_HALUNA_STORY", value=0):
+    return {"type": "trigger", "x": x, "y": y, "elevation": 3, "var": var,
+            "var_value": str(value), "script": script}
+
+
 def door(x, y, dest, warp_id=0):
     return {"x": x, "y": y, "elevation": 0, "dest_map": dest, "dest_warp_id": str(warp_id)}
 
@@ -667,13 +703,11 @@ def muschelbucht_interiors():
         ("OBJ_EVENT_GFX_LITTLE_GIRL", 2, 3, "MOVEMENT_TYPE_FACE_DOWN",
          s("Ich will auch mal ein Pokémon!", "Am liebsten ein Pikipek!")),
     ])
-    lab = talk_room("HalunaMuschelbucht_Strandlabor", "MAP_HALUNA_MUSCHELBUCHT_STRANDLABOR",
-                    "LittlerootTown_ProfessorBirchsLab", town, 2, sec, "MUS_BIRCH_LAB", [
-        ("OBJ_EVENT_GFX_SCIENTIST_1", 6, 4, "MOVEMENT_TYPE_FACE_DOWN",
-         s("Ah, da bist du ja! Ich bin Professor", "Marino und erforsche die Pokémon", "des Haluna-Archipels. Komm bald", "wieder, ich habe etwas für dich!")),
-        ("OBJ_EVENT_GFX_SCIENTIST_2", 9, 8, "MOVEMENT_TYPE_WANDER_AROUND",
-         s("Auf diesen Inseln laufen wilde", "Pokémon frei herum. Man sieht sie,", "bevor man kämpft!")),
-    ])
+    lab = interior("HalunaMuschelbucht_Strandlabor", "MAP_HALUNA_MUSCHELBUCHT_STRANDLABOR",
+                   "LittlerootTown_ProfessorBirchsLab", town, 2, sec, "MUS_BIRCH_LAB",
+                   [npc("OBJ_EVENT_GFX_SCIENTIST_1", 6, 4, "MOVEMENT_TYPE_FACE_DOWN", 0, 0, "HalunaMuschelbucht_Strandlabor_EventScript_Professor"),
+                    npc("OBJ_EVENT_GFX_SCIENTIST_2", 9, 8, "MOVEMENT_TYPE_WANDER_AROUND", 1, 1, "HalunaMuschelbucht_Strandlabor_EventScript_Aide")],
+                   scripts=LAB_SCRIPTS)
     pc = nurse_room("HalunaMuschelbucht_PokemonCenter_1F", "MAP_HALUNA_MUSCHELBUCHT_POKEMON_CENTER_1F",
                     town, 3, sec, "MUS_POKE_CENTER", "HEAL_LOCATION_HALUNA_MUSCHELBUCHT", "OBJ_EVENT_GFX_FAT_MAN",
                     s("Ich warte hier auf die Fähre nach", "Palmenhain. Oder war es die Fähre", "zurück? Ich bin ganz verwirrt."))
@@ -700,6 +734,125 @@ def palmenhain_interiors():
          s("Auf Route 3 trainiert ein Krabbox", "jeden Tag an den Palmen. Stark!")),
     ])
     return [pc, mart, h1, h2]
+
+
+# Erweiterte Starterwahl: erst die Region, dann eines von drei Pokemon
+STARTER_GROUPS = [
+    ("ALOLA", [("ROWLET", "BAUZ"), ("LITTEN", "FLAMIAU"), ("POPPLIO", "ROBBALL")]),
+    ("KANTO", [("BULBASAUR", "BISASAM"), ("CHARMANDER", "GLUMANDA"), ("SQUIRTLE", "SCHIGGY")]),
+    ("JOHTO", [("CHIKORITA", "ENDIVIE"), ("CYNDAQUIL", "FEURIGEL"), ("TOTODILE", "KARNIMANI")]),
+    ("HOENN", [("TREECKO", "GECKARBOR"), ("TORCHIC", "FLEMMLI"), ("MUDKIP", "HYDROPI")]),
+    ("SINNOH", [("TURTWIG", "CHELAST"), ("CHIMCHAR", "PANFLAM"), ("PIPLUP", "PLINFA")]),
+    ("EINALL", [("SNIVY", "SERPIFEU"), ("TEPIG", "FLOINK"), ("OSHAWOTT", "OTTARO")]),
+    ("KALOS", [("CHESPIN", "IGAMARO"), ("FENNEKIN", "FYNX"), ("FROAKIE", "FROXY")]),
+    ("GALAR", [("GROOKEY", "CHIMPEP"), ("SCORBUNNY", "HOPPLO"), ("SOBBLE", "MEMMEON")]),
+    ("PALDEA", [("SPRIGATITO", "FELORI"), ("FUECOCO", "KROKEL"), ("QUAXLY", "KWAKS")]),
+    ("PARTNER", [("PIKACHU", "PIKACHU"), ("EEVEE", "EVOLI"), ("VULPIX_ALOLA", "ALOLA-VULPIX")]),
+]
+
+
+def _starter_scripts():
+    P = "HalunaMuschelbucht_Strandlabor"
+    out = [f"{P}_EventScript_ChooseStarter::",
+           f"\tmessage {P}_Text_WhichRegion",
+           "\twaitmessage",
+           "\tdynmultichoice 0, 0, TRUE, 5, 0, DYN_MULTICHOICE_CB_NONE, "
+           + ", ".join(f"{P}_Text_Region{i}" for i in range(len(STARTER_GROUPS))),
+           "\tswitch VAR_RESULT"]
+    out += [f"\tcase {i}, {P}_EventScript_Region{i}" for i in range(len(STARTER_GROUPS))]
+    out += [f"\tgoto {P}_EventScript_ChooseStarter", ""]
+    for i, (region, mons) in enumerate(STARTER_GROUPS):
+        out += [f"{P}_EventScript_Region{i}::",
+                f"\tmessage {P}_Text_Which",
+                "\twaitmessage",
+                "\tdynmultichoice 0, 0, FALSE, 3, 0, DYN_MULTICHOICE_CB_NONE, "
+                + ", ".join(f"{P}_Text_Mon{i}_{j}" for j in range(3)),
+                "\tswitch VAR_RESULT"]
+        out += [f"\tcase {j}, {P}_EventScript_Give{i}_{j}" for j in range(3)]
+        out += [f"\tgoto {P}_EventScript_ChooseStarter", ""]
+        for j, (species, _) in enumerate(mons):
+            out += [f"{P}_EventScript_Give{i}_{j}::",
+                    f"\tgivemon SPECIES_{species}, 5",
+                    f"\tgoto {P}_EventScript_ReceivedStarter", ""]
+    out += [f"{P}_Text_WhichRegion:", '\t.string "Aus welcher Region soll dein\\n"',
+            '\t.string "Partner stammen?$"', ""]
+    for i, (region, mons) in enumerate(STARTER_GROUPS):
+        out += [f"{P}_Text_Region{i}:", f'\t.string "{region}$"', ""]
+        for j, (_, name) in enumerate(mons):
+            out += [f"{P}_Text_Mon{i}_{j}:", f'\t.string "{name}$"', ""]
+    return "\n".join(out) + "\n"
+
+
+STARTER_SCRIPTS = _starter_scripts()
+
+
+LAB_SCRIPTS = """HalunaMuschelbucht_Strandlabor_MapScripts::
+	.byte 0
+
+HalunaMuschelbucht_Strandlabor_EventScript_Professor::
+	lock
+	faceplayer
+	goto_if_set FLAG_HALUNA_RECEIVED_STARTER, HalunaMuschelbucht_Strandlabor_EventScript_ProfessorAfter
+	msgbox HalunaMuschelbucht_Strandlabor_Text_Intro, MSGBOX_DEFAULT
+"""+STARTER_SCRIPTS+"""HalunaMuschelbucht_Strandlabor_EventScript_ReceivedStarter::
+	playfanfare MUS_OBTAIN_ITEM
+	msgbox HalunaMuschelbucht_Strandlabor_Text_Received, MSGBOX_DEFAULT
+	waitfanfare
+	setflag FLAG_HALUNA_RECEIVED_STARTER
+	setflag FLAG_SYS_POKEMON_GET
+	setflag FLAG_SYS_POKEDEX_GET
+	setflag FLAG_ADVENTURE_STARTED
+	setflag FLAG_SYS_B_DASH
+	setvar VAR_HALUNA_STORY, 1
+	msgbox HalunaMuschelbucht_Strandlabor_Text_Gifts, MSGBOX_DEFAULT
+	giveitem ITEM_POKE_BALL, 5
+	msgbox HalunaMuschelbucht_Strandlabor_Text_GoodLuck, MSGBOX_DEFAULT
+	release
+	end
+
+HalunaMuschelbucht_Strandlabor_EventScript_ProfessorAfter::
+	msgbox HalunaMuschelbucht_Strandlabor_Text_After, MSGBOX_DEFAULT
+	release
+	end
+
+HalunaMuschelbucht_Strandlabor_EventScript_Aide::
+	msgbox HalunaMuschelbucht_Strandlabor_Text_Aide, MSGBOX_NPC
+	end
+
+HalunaMuschelbucht_Strandlabor_Text_Intro:
+	.string "Ah, da bist du ja! Ich bin Professor\\n"
+	.string "Marino und erforsche die Pokémon\\l"
+	.string "des Haluna-Archipels.\\p"
+	.string "Jede Reise auf den fünf Inseln\\n"
+	.string "beginnt mit einem Partner.\\l"
+	.string "Such dir einen aus!$"
+
+HalunaMuschelbucht_Strandlabor_Text_Which:
+	.string "Welches Pokémon wählst du?$"
+
+HalunaMuschelbucht_Strandlabor_Text_Received:
+	.string "{PLAYER} hat ein Pokémon erhalten!$"
+
+HalunaMuschelbucht_Strandlabor_Text_Gifts:
+	.string "Nimm auch diesen POKéDEX und ein\\n"
+	.string "paar POKéBÄLLE mit. Damit kannst du\\l"
+	.string "die wilden Pokémon fangen!$"
+
+HalunaMuschelbucht_Strandlabor_Text_GoodLuck:
+	.string "Die Pokémon laufen hier frei herum.\\n"
+	.string "Manche fliehen, andere greifen an.\\p"
+	.string "Geh über Route 1 nach Palmenhain.\\n"
+	.string "Viel Glück, {PLAYER}!$"
+
+HalunaMuschelbucht_Strandlabor_Text_After:
+	.string "Wie geht es deinem Partner?\\n"
+	.string "Erkunde ruhig die ganze Korallinsel!$"
+
+HalunaMuschelbucht_Strandlabor_Text_Aide:
+	.string "Auf diesen Inseln laufen wilde\\n"
+	.string "Pokémon frei herum. Man sieht sie,\\l"
+	.string "bevor man kämpft!$"
+"""
 
 
 MART_SCRIPTS = """HalunaPalmenhain_Mart_MapScripts::
@@ -796,7 +949,7 @@ def write_map_json(m, layout_id):
         "allow_cycling": not indoor, "allow_escaping": False, "allow_running": True,
         "show_map_name": m.get("show_name", True), "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
         "connections": m["connections"], "object_events": m["objects"],
-        "warp_events": m["warps"], "coord_events": [], "bg_events": m["bg"],
+        "warp_events": m["warps"], "coord_events": m.get("coords", []), "bg_events": m["bg"],
     }
     with open(os.path.join(map_dir, "map.json"), "w", encoding="utf-8") as f:
         json.dump(mj, f, indent=2, ensure_ascii=False)
