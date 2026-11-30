@@ -9323,6 +9323,17 @@
       "border_filepath": "data/layouts/OneIsland_KindleRoad_EmberSpa_Frlg/border.bin",
       "blockdata_filepath": "data/layouts/OneIsland_KindleRoad_EmberSpa_Frlg/map.bin",
       "layout_version": "frlg"
+    },
+    {
+      "id": "LAYOUT_HALUNA_MUSCHELBUCHT",
+      "name": "HalunaMuschelbucht_Layout",
+      "width": 26,
+      "height": 22,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Dewford",
+      "border_filepath": "data/layouts/HalunaMuschelbucht/border.bin",
+      "blockdata_filepath": "data/layouts/HalunaMuschelbucht/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

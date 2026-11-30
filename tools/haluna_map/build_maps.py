@@ -1,0 +1,275 @@
+#!/usr/bin/env python3
+"""
+Builds the overworld maps of the Haluna-Archipel.
+
+Each map is drawn in code from terrain fills and building "stamps" that are
+copied block for block (metatile + collision + elevation) out of existing
+layouts, so the pieces always match the tileset they came from.
+
+Writes per map:
+  data/layouts/<Name>/map.bin, border.bin   + entry in data/layouts/layouts.json
+  data/maps/<Name>/map.json, scripts.inc    + entry in data/maps/map_groups.json
+  include line in data/event_scripts.s
+
+Run from the repository root:  python3 tools/haluna_map/build_maps.py
+Re-running is safe: generated entries are replaced, scripts.inc is only
+written when it does not exist yet (so hand-written scripts are kept).
+"""
+import json
+import os
+import struct
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+MAP_GROUP = "gMapGroup_Haluna"
+
+
+def path(*p):
+    return os.path.join(ROOT, *p)
+
+
+def read_layout(name, w, h):
+    with open(path("data", "layouts", name, "map.bin"), "rb") as f:
+        b = f.read()
+    return [[struct.unpack_from("<H", b, (y * w + x) * 2)[0] for x in range(w)] for y in range(h)]
+
+
+def blk(metatile, collision=0, elevation=3):
+    return metatile | (collision << 10) | (elevation << 12)
+
+
+class Canvas:
+    def __init__(self, w, h, fill):
+        self.w, self.h = w, h
+        self.g = [[fill] * w for _ in range(h)]
+
+    def set(self, x, y, v):
+        if 0 <= x < self.w and 0 <= y < self.h:
+            self.g[y][x] = v
+
+    def rect(self, x0, y0, w, h, v):
+        for y in range(y0, y0 + h):
+            for x in range(x0, x0 + w):
+                self.set(x, y, v(x, y) if callable(v) else v)
+
+    def stamp(self, x0, y0, st):
+        for dy, row in enumerate(st):
+            for dx, v in enumerate(row):
+                if v is not None:
+                    self.set(x0 + dx, y0 + dy, v)
+
+    def bytes(self):
+        return b"".join(struct.pack("<H", v) for r in self.g for v in r)
+
+
+def cut(src, x, y, w, h):
+    return [row[x:x + w] for row in src[y:y + h]]
+
+
+# --------------------------------------------------------------------------
+# Pieces for gTileset_General + gTileset_Dewford (beach towns)
+# --------------------------------------------------------------------------
+DEW = read_layout("DewfordTown", 20, 20)
+SAND = blk(0x124, 0, 3)
+WATER = blk(0x170, 0, 1)
+SHORE_TOP = blk(0x12C, 0, 1)          # water with sand along its north edge
+TREE_A, TREE_B, TREE_C = DEW[0][0], DEW[2][0], DEW[0][17]   # bushy island trees
+BOULDER = DEW[15][18]
+SIGN = DEW[10][10]
+HOUSE_SMALL = cut(DEW, 7, 5, 4, 4)    # door at local (1, 3)
+HOUSE_SMALL_2 = cut(DEW, 16, 11, 4, 4)
+HALL = cut(DEW, 1, 0, 5, 4)           # door at local (2, 3)
+POKECENTER = cut(DEW, 1, 7, 4, 4)     # door at local (1, 3)
+DOCK = [cut(DEW, 11, 9, 3, 1)[0], [DEW[10][12]] * 3]
+
+
+def tree(x, y):
+    return (TREE_A, TREE_B, TREE_C)[(x * 7 + y * 3) % 3]
+
+
+# --------------------------------------------------------------------------
+# Muschelbucht - Startort auf der Korallinsel
+# --------------------------------------------------------------------------
+def muschelbucht():
+    W, H = 26, 22
+    c = Canvas(W, H, SAND)
+    # forest on the sides and along the top, with the path north to Route 1
+    c.rect(0, 0, 2, 15, tree)
+    c.rect(24, 0, 2, 15, tree)
+    c.rect(2, 0, 9, 2, tree)
+    c.rect(15, 0, 9, 2, tree)
+    c.rect(2, 2, 1, 2, tree)
+    c.rect(23, 2, 1, 2, tree)
+    # buildings
+    c.stamp(4, 4, HOUSE_SMALL)        # Spielerhaus      door (5, 7)
+    c.stamp(17, 4, HOUSE_SMALL_2)     # Nachbarhaus      door (18, 7)
+    c.stamp(10, 8, HALL)              # Strand-Labor     door (12, 11)
+    c.stamp(3, 10, POKECENTER)        # Pokemon-Center   door (4, 13)
+    c.set(9, 6, SIGN)                 # Ortsschild
+    c.set(15, 11, SIGN)               # Laborschild
+    # beach decoration
+    for x, y in ((8, 14), (21, 13), (2, 15)):
+        c.set(x, y, BOULDER)
+    # sea
+    c.rect(0, 16, W, 1, SHORE_TOP)
+    c.rect(0, 17, W, H - 17, WATER)
+    c.stamp(19, 16, DOCK)
+    border = [[WATER, WATER], [WATER, WATER]]
+
+    obj = [
+        npc("OBJ_EVENT_GFX_WOMAN_2", 7, 9, "MOVEMENT_TYPE_WANDER_AROUND", 1, 1, "HalunaMuschelbucht_EventScript_Woman"),
+        npc("OBJ_EVENT_GFX_FISHERMAN", 20, 17, "MOVEMENT_TYPE_FACE_DOWN", 0, 0, "HalunaMuschelbucht_EventScript_Fisherman", elevation=3),
+        npc("OBJ_EVENT_GFX_LITTLE_BOY", 15, 13, "MOVEMENT_TYPE_WANDER_LEFT_AND_RIGHT", 2, 0, "HalunaMuschelbucht_EventScript_Boy"),
+    ]
+    bg = [
+        sign(9, 6, "HalunaMuschelbucht_EventScript_TownSign"),
+        sign(15, 11, "HalunaMuschelbucht_EventScript_LabSign"),
+        sign(5, 13, "Common_EventScript_ShowPokemonCenterSign", facing="BG_EVENT_PLAYER_FACING_NORTH"),
+    ]
+    return dict(
+        name="HalunaMuschelbucht", id="MAP_HALUNA_MUSCHELBUCHT",
+        mapsec="MAPSEC_HALUNA_MUSCHELBUCHT", music="MUS_DEWFORD", map_type="MAP_TYPE_TOWN",
+        secondary="gTileset_Dewford", canvas=c, border=border,
+        objects=obj, warps=[], bg=bg, connections=[],
+        scripts=MUSCHELBUCHT_SCRIPTS,
+    )
+
+
+MUSCHELBUCHT_SCRIPTS = """HalunaMuschelbucht_MapScripts::
+	.byte 0
+
+HalunaMuschelbucht_EventScript_TownSign::
+	msgbox HalunaMuschelbucht_Text_TownSign, MSGBOX_SIGN
+	end
+
+HalunaMuschelbucht_EventScript_LabSign::
+	msgbox HalunaMuschelbucht_Text_LabSign, MSGBOX_SIGN
+	end
+
+HalunaMuschelbucht_EventScript_Woman::
+	msgbox HalunaMuschelbucht_Text_Woman, MSGBOX_NPC
+	end
+
+HalunaMuschelbucht_EventScript_Fisherman::
+	msgbox HalunaMuschelbucht_Text_Fisherman, MSGBOX_NPC
+	end
+
+HalunaMuschelbucht_EventScript_Boy::
+	msgbox HalunaMuschelbucht_Text_Boy, MSGBOX_NPC
+	end
+
+HalunaMuschelbucht_Text_TownSign:
+	.string "MUSCHELBUCHT\\n"
+	.string "“Wo die Wellen jede Reise beginnen.”$"
+
+HalunaMuschelbucht_Text_LabSign:
+	.string "STRAND-LABOR\\n"
+	.string "Forschung über die Pokémon der Inseln.$"
+
+HalunaMuschelbucht_Text_Woman:
+	.string "Riechst du das Meer? Auf der\\n"
+	.string "Korallinsel ist jeder Morgen ein\\l"
+	.string "kleiner Urlaub.$"
+
+HalunaMuschelbucht_Text_Fisherman:
+	.string "Hier am Steg beißen Wishiwashi.\\n"
+	.string "Allein sind sie klein, aber im\\l"
+	.string "Schwarm … pass bloß auf!$"
+
+HalunaMuschelbucht_Text_Boy:
+	.string "Im hohen Gras nördlich vom Dorf\\n"
+	.string "laufen die Pokémon ganz offen\\l"
+	.string "herum. Manche rennen sogar weg!$"
+"""
+
+
+def npc(gfx, x, y, move, rx, ry, script, elevation=3, flag="0"):
+    return {
+        "graphics_id": gfx, "x": x, "y": y, "elevation": elevation,
+        "movement_type": move, "movement_range_x": rx, "movement_range_y": ry,
+        "trainer_type": "TRAINER_TYPE_NONE", "trainer_sight_or_berry_tree_id": "0",
+        "script": script, "flag": flag,
+    }
+
+
+def sign(x, y, script, facing="BG_EVENT_PLAYER_FACING_ANY"):
+    return {"type": "sign", "x": x, "y": y, "elevation": 0,
+            "player_facing_dir": facing, "script": script}
+
+
+# --------------------------------------------------------------------------
+# Writing
+# --------------------------------------------------------------------------
+def write_map(m):
+    c = m["canvas"]
+    lay_dir = path("data", "layouts", m["name"])
+    os.makedirs(lay_dir, exist_ok=True)
+    with open(os.path.join(lay_dir, "map.bin"), "wb") as f:
+        f.write(c.bytes())
+    with open(os.path.join(lay_dir, "border.bin"), "wb") as f:
+        f.write(b"".join(struct.pack("<H", v) for r in m["border"] for v in r))
+
+    layout_id = "LAYOUT_" + m["id"][4:]
+    lj = path("data", "layouts", "layouts.json")
+    with open(lj, encoding="utf-8") as f:
+        layouts = json.load(f)
+    entry = {
+        "id": layout_id, "name": m["name"] + "_Layout", "width": c.w, "height": c.h,
+        "primary_tileset": "gTileset_General", "secondary_tileset": m["secondary"],
+        "border_filepath": f"data/layouts/{m['name']}/border.bin",
+        "blockdata_filepath": f"data/layouts/{m['name']}/map.bin",
+        "layout_version": "emerald",
+    }
+    layouts["layouts"] = [l for l in layouts["layouts"] if l.get("id") != layout_id] + [entry]
+    with open(lj, "w", encoding="utf-8") as f:
+        json.dump(layouts, f, indent=2, ensure_ascii=False)
+        f.write("\n")
+
+    map_dir = path("data", "maps", m["name"])
+    os.makedirs(map_dir, exist_ok=True)
+    mj = {
+        "id": m["id"], "name": m["name"], "layout": layout_id, "music": m["music"],
+        "region": "REGION_HOENN", "region_map_section": m["mapsec"],
+        "requires_flash": False, "weather": "WEATHER_SUNNY", "map_type": m["map_type"],
+        "allow_cycling": True, "allow_escaping": False, "allow_running": True,
+        "show_map_name": True, "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+        "connections": m["connections"], "object_events": m["objects"],
+        "warp_events": m["warps"], "coord_events": [], "bg_events": m["bg"],
+    }
+    with open(os.path.join(map_dir, "map.json"), "w", encoding="utf-8") as f:
+        json.dump(mj, f, indent=2, ensure_ascii=False)
+        f.write("\n")
+    scripts = os.path.join(map_dir, "scripts.inc")
+    if not os.path.exists(scripts):
+        with open(scripts, "w", encoding="utf-8") as f:
+            f.write(m["scripts"])
+
+    gj = path("data", "maps", "map_groups.json")
+    with open(gj, encoding="utf-8") as f:
+        groups = json.load(f)
+    if MAP_GROUP not in groups["group_order"]:
+        groups["group_order"].append(MAP_GROUP)
+    groups.setdefault(MAP_GROUP, [])
+    if m["name"] not in groups[MAP_GROUP]:
+        groups[MAP_GROUP].append(m["name"])
+    with open(gj, "w", encoding="utf-8") as f:
+        json.dump(groups, f, indent=2, ensure_ascii=False)
+        f.write("\n")
+
+    es = path("data", "event_scripts.s")
+    line = f'\t.include "data/maps/{m["name"]}/scripts.inc"\n'
+    with open(es, encoding="utf-8") as f:
+        text = f.read()
+    if line not in text:
+        anchor = "\t.include \"data/maps/DewfordTown/scripts.inc\"\n"
+        assert anchor in text
+        text = text.replace(anchor, anchor + line)
+        with open(es, "w", encoding="utf-8") as f:
+            f.write(text)
+    print("wrote", m["name"], f"{c.w}x{c.h}")
+
+
+MAPS = [muschelbucht]
+
+if __name__ == "__main__":
+    for fn in MAPS:
+        write_map(fn())
