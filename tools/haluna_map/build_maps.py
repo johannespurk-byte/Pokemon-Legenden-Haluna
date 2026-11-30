@@ -135,6 +135,19 @@ DIRT_PATCH = [[typ(0x1D0), typ(0x1D1), typ(0x1D2)],
               [typ(0x1E0), typ(0x1E1), typ(0x1E2)]]
 
 
+SEA_ROCK = [[typ(0x150), typ(0x151)], [typ(0x158), typ(0x159)]]   # 2x2 rock in the sea
+# small sand bank in the sea: top row = water with sand below, bottom row = water with sand above
+SANDBANK_TOP = (typ(0x11B), typ(0x11C), typ(0x11D))
+SANDBANK_BOTTOM = (typ(0x12B), typ(0x12C), typ(0x12D))
+
+
+def sandbank(c, x0, y0, w):
+    for i in range(w):
+        k = 0 if i == 0 else (2 if i == w - 1 else 1)
+        c.set(x0 + i, y0, SANDBANK_TOP[k])
+        c.set(x0 + i, y0 + 1, SANDBANK_BOTTOM[k])
+
+
 def forest(x, y):
     """Dense General-tileset forest; the 2x2 tree pattern repeats every 2 blocks."""
     if y % 2 == 0:
@@ -368,7 +381,8 @@ def palmenhain():
         mapsec="MAPSEC_HALUNA_PALMENHAIN", music="MUS_OLDALE", map_type="MAP_TYPE_TOWN",
         secondary="gTileset_Dewford", canvas=c, border=border,
         objects=obj, warps=[], bg=bg,
-        connections=[{"map": "MAP_HALUNA_ROUTE_1", "offset": 3, "direction": "left"}],
+        connections=[{"map": "MAP_HALUNA_ROUTE_1", "offset": 3, "direction": "left"},
+                     {"map": "MAP_HALUNA_ROUTE_2", "offset": 10, "direction": "right"}],
         scripts=PALMENHAIN_SCRIPTS,
     )
 
@@ -409,6 +423,56 @@ HalunaPalmenhain_Text_Sailor:
 HalunaPalmenhain_Text_Girl:
 	.string "Die Palmen hier sind älter als das\\n"
 	.string "ganze Dorf!$"
+"""
+
+
+# --------------------------------------------------------------------------
+# Route 2 - Seeroute von Palmenhain nach Osten zur Glutinsel
+# --------------------------------------------------------------------------
+def route2():
+    W, H = 64, 24
+    c = Canvas(W, H, WATER)
+    for x, y in ((8, 2), (19, 17), (33, 9), (45, 3), (50, 18), (58, 11), (27, 1)):
+        c.stamp(x, y, SEA_ROCK)
+    sandbank(c, 12, 10, 5)
+    sandbank(c, 28, 16, 6)
+    sandbank(c, 41, 8, 4)
+    sandbank(c, 54, 5, 5)
+    border = [[WATER, WATER], [WATER, WATER]]
+
+    obj = [
+        npc("OBJ_EVENT_GFX_SWIMMER_M", 22, 8, "MOVEMENT_TYPE_WANDER_AROUND", 2, 2, "HalunaRoute2_EventScript_SwimmerM", elevation=1),
+        npc("OBJ_EVENT_GFX_SWIMMER_F", 47, 14, "MOVEMENT_TYPE_WANDER_AROUND", 2, 2, "HalunaRoute2_EventScript_SwimmerF", elevation=1),
+    ]
+    return dict(
+        name="HalunaRoute2", id="MAP_HALUNA_ROUTE_2",
+        mapsec="MAPSEC_HALUNA_ROUTE_2", music="MUS_ROUTE104", map_type="MAP_TYPE_ROUTE",
+        secondary="gTileset_Dewford", canvas=c, border=border,
+        objects=obj, warps=[], bg=[],
+        connections=[{"map": "MAP_HALUNA_PALMENHAIN", "offset": -10, "direction": "left"}],
+        scripts=ROUTE2_SCRIPTS,
+    )
+
+
+ROUTE2_SCRIPTS = """HalunaRoute2_MapScripts::
+	.byte 0
+
+HalunaRoute2_EventScript_SwimmerM::
+	msgbox HalunaRoute2_Text_SwimmerM, MSGBOX_NPC
+	end
+
+HalunaRoute2_EventScript_SwimmerF::
+	msgbox HalunaRoute2_Text_SwimmerF, MSGBOX_NPC
+	end
+
+HalunaRoute2_Text_SwimmerM:
+	.string "Siehst du die Rauchwolke im Osten?\\n"
+	.string "Das ist der Vulkan der Glutinsel!$"
+
+HalunaRoute2_Text_SwimmerF:
+	.string "Wenn das Wasser plötzlich brodelt,\\n"
+	.string "ist ein ganzer Schwarm Wishiwashi\\l"
+	.string "in der Nähe. Lieber weiterschwimmen!$"
 """
 
 
@@ -498,7 +562,7 @@ def write_map(m):
     print("wrote", m["name"], f"{c.w}x{c.h}")
 
 
-MAPS = [muschelbucht, route1, palmenhain]
+MAPS = [muschelbucht, route1, palmenhain, route2]
 
 if __name__ == "__main__":
     for fn in MAPS:
