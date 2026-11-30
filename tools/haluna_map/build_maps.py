@@ -86,6 +86,61 @@ def tree(x, y):
     return (TREE_A, TREE_B, TREE_C)[(x * 7 + y * 3) % 3]
 
 
+def _typical_blocks():
+    """metatile -> most common full block value (collision + elevation) in the General layouts."""
+    from collections import Counter
+    with open(path("data", "layouts", "layouts.json"), encoding="utf-8") as f:
+        layouts = json.load(f)["layouts"]
+    seen = {}
+    for l in layouts:
+        if l.get("primary_tileset") != "gTileset_General" or "Haluna" in l.get("name", ""):
+            continue
+        try:
+            with open(path(l["blockdata_filepath"]), "rb") as f:
+                b = f.read()
+        except OSError:
+            continue
+        for i in range(len(b) // 2):
+            v = struct.unpack_from("<H", b, i * 2)[0]
+            seen.setdefault(v & 0x3FF, Counter())[v] += 1
+    return {k: c.most_common(1)[0][0] for k, c in seen.items()}
+
+
+TYPICAL = _typical_blocks()
+
+
+def typ(metatile):
+    return TYPICAL[metatile]
+
+
+GRASS = typ(0x001)
+TALL_GRASS = typ(0x00D)
+# sand patch on grass (3x3: corners, edges, centre)
+SAND_PATCH = [[typ(0x118), typ(0x119), typ(0x11A)],
+              [typ(0x120), SAND, typ(0x122)],
+              [typ(0x128), typ(0x129), typ(0x12A)]]
+# pond with a rocky rim (3x3: corners, edges, water)
+POND = [[typ(0x188), typ(0x189), typ(0x18A)],
+        [typ(0x190), WATER, typ(0x192)],
+        [typ(0x002), typ(0x002), typ(0x002)]]
+
+
+def forest(x, y):
+    """Dense General-tileset forest; the 2x2 tree pattern repeats every 2 blocks."""
+    if y % 2 == 0:
+        return blk(0x1D4 + (x % 2), 1, 0)
+    return blk(0x1E4 + (x % 2), 1, 0)
+
+
+def patch(c, x0, y0, w, h, p, open_bottom=False):
+    """Fill a rectangle with a 3x3 edge set (p[row][col])."""
+    for y in range(y0, y0 + h):
+        for x in range(x0, x0 + w):
+            r = 0 if y == y0 else (2 if y == y0 + h - 1 and not open_bottom else 1)
+            k = 0 if x == x0 else (2 if x == x0 + w - 1 else 1)
+            c.set(x, y, p[r][k])
+
+
 # --------------------------------------------------------------------------
 # Muschelbucht - Startort auf der Korallinsel
 # --------------------------------------------------------------------------
@@ -129,7 +184,8 @@ def muschelbucht():
         name="HalunaMuschelbucht", id="MAP_HALUNA_MUSCHELBUCHT",
         mapsec="MAPSEC_HALUNA_MUSCHELBUCHT", music="MUS_DEWFORD", map_type="MAP_TYPE_TOWN",
         secondary="gTileset_Dewford", canvas=c, border=border,
-        objects=obj, warps=[], bg=bg, connections=[],
+        objects=obj, warps=[], bg=bg,
+        connections=[{"map": "MAP_HALUNA_ROUTE_1", "offset": 0, "direction": "up"}],
         scripts=MUSCHELBUCHT_SCRIPTS,
     )
 
@@ -179,6 +235,74 @@ HalunaMuschelbucht_Text_Boy:
 	.string "Im hohen Gras nördlich vom Dorf\\n"
 	.string "laufen die Pokémon ganz offen\\l"
 	.string "herum. Manche rennen sogar weg!$"
+"""
+
+
+# --------------------------------------------------------------------------
+# Route 1 - von Muschelbucht nach Norden, dann nach Osten Richtung Palmenhain
+# --------------------------------------------------------------------------
+def route1():
+    W, H = 32, 36
+    c = Canvas(W, H, 0)
+    c.rect(0, 0, W, H, forest)
+    # paths and meadows
+    c.rect(10, 8, 6, 22, GRASS)       # main path north from Muschelbucht
+    c.rect(10, 4, 22, 6, GRASS)       # path east to Palmenhain
+    c.rect(3, 3, 7, 7, GRASS)         # meadow north-west
+    c.rect(3, 12, 7, 15, GRASS)       # meadow west with the pond
+    c.rect(16, 12, 12, 13, GRASS)     # meadow east
+    c.rect(24, 10, 4, 2, GRASS)
+    # tall grass (overworld Pokemon spawn here)
+    c.rect(4, 4, 5, 5, TALL_GRASS)
+    c.rect(17, 13, 6, 5, TALL_GRASS)
+    c.rect(22, 18, 5, 6, TALL_GRASS)
+    c.rect(4, 20, 5, 4, TALL_GRASS)
+    c.rect(12, 14, 3, 6, TALL_GRASS)
+    c.rect(19, 5, 6, 3, TALL_GRASS)
+    # pond (fishing, surfing later)
+    patch(c, 3, 13, 6, 6, POND)
+    # sandy entrance coming up from the beach
+    patch(c, 9, 30, 8, 6, SAND_PATCH, open_bottom=True)
+    c.set(16, 29, SIGN)
+    border = [[forest(0, 0), forest(1, 0)], [forest(0, 1), forest(1, 1)]]
+
+    obj = [
+        npc("OBJ_EVENT_GFX_BUG_CATCHER", 14, 22, "MOVEMENT_TYPE_WANDER_UP_AND_DOWN", 0, 2, "HalunaRoute1_EventScript_BugCatcher"),
+        npc("OBJ_EVENT_GFX_BREAKABLE_ROCK", 5, 24, "MOVEMENT_TYPE_LOOK_AROUND", 0, 0, "EventScript_RockSmash", flag="FLAG_TEMP_11"),
+        npc("OBJ_EVENT_GFX_BREAKABLE_ROCK", 8, 25, "MOVEMENT_TYPE_LOOK_AROUND", 0, 0, "EventScript_RockSmash", flag="FLAG_TEMP_12"),
+        npc("OBJ_EVENT_GFX_BREAKABLE_ROCK", 26, 11, "MOVEMENT_TYPE_LOOK_AROUND", 0, 0, "EventScript_RockSmash", flag="FLAG_TEMP_13"),
+    ]
+    bg = [sign(16, 29, "HalunaRoute1_EventScript_Sign")]
+    return dict(
+        name="HalunaRoute1", id="MAP_HALUNA_ROUTE_1",
+        mapsec="MAPSEC_HALUNA_ROUTE_1", music="MUS_ROUTE101", map_type="MAP_TYPE_ROUTE",
+        secondary="gTileset_Dewford", canvas=c, border=border,
+        objects=obj, warps=[], bg=bg,
+        connections=[{"map": "MAP_HALUNA_MUSCHELBUCHT", "offset": 0, "direction": "down"}],
+        scripts=ROUTE1_SCRIPTS,
+    )
+
+
+ROUTE1_SCRIPTS = """HalunaRoute1_MapScripts::
+	.byte 0
+
+HalunaRoute1_EventScript_Sign::
+	msgbox HalunaRoute1_Text_Sign, MSGBOX_SIGN
+	end
+
+HalunaRoute1_EventScript_BugCatcher::
+	msgbox HalunaRoute1_Text_BugCatcher, MSGBOX_NPC
+	end
+
+HalunaRoute1_Text_Sign:
+	.string "ROUTE 1\\n"
+	.string "Süden: MUSCHELBUCHT\\l"
+	.string "Osten: PALMENHAIN$"
+
+HalunaRoute1_Text_BugCatcher:
+	.string "Peppeck fliegt weg, sobald es mich\\n"
+	.string "sieht. Aber Mangunior rennt direkt\\l"
+	.string "auf mich zu!$"
 """
 
 
@@ -268,7 +392,7 @@ def write_map(m):
     print("wrote", m["name"], f"{c.w}x{c.h}")
 
 
-MAPS = [muschelbucht]
+MAPS = [muschelbucht, route1]
 
 if __name__ == "__main__":
     for fn in MAPS:

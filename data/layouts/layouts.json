@@ -9334,6 +9334,17 @@
       "border_filepath": "data/layouts/HalunaMuschelbucht/border.bin",
       "blockdata_filepath": "data/layouts/HalunaMuschelbucht/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_HALUNA_ROUTE_1",
+      "name": "HalunaRoute1_Layout",
+      "width": 32,
+      "height": 36,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Dewford",
+      "border_filepath": "data/layouts/HalunaRoute1/border.bin",
+      "blockdata_filepath": "data/layouts/HalunaRoute1/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }
