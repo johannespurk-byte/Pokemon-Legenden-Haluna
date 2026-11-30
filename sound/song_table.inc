@@ -616,6 +616,9 @@ gSongTable::
 	song ph_nurse_blend, MUSIC_PLAYER_SE2, 2
 	song ph_nurse_held, MUSIC_PLAYER_SE2, 2
 	song ph_nurse_solo, MUSIC_PLAYER_SE2, 2
+	song mus_haluna_town, MUSIC_PLAYER_BGM, 0
+	song mus_haluna_route, MUSIC_PLAYER_BGM, 0
+	song mus_haluna_vs_wild, MUSIC_PLAYER_BGM, 0
 
 	.align 2
 dummy_song_header:

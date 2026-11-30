@@ -2,7 +2,7 @@
   "id": "MAP_HALUNA_KORALLENRIFF",
   "name": "HalunaKorallenriff",
   "layout": "LAYOUT_HALUNA_KORALLENRIFF",
-  "music": "MUS_ROUTE104",
+  "music": "MUS_HALUNA_ROUTE",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_HALUNA_KORALLENRIFF",
   "requires_flash": false,

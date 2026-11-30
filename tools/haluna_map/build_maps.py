@@ -293,7 +293,7 @@ def muschelbucht():
     ]
     return dict(
         name="HalunaMuschelbucht", id="MAP_HALUNA_MUSCHELBUCHT",
-        mapsec="MAPSEC_HALUNA_MUSCHELBUCHT", music="MUS_DEWFORD", map_type="MAP_TYPE_TOWN",
+        mapsec="MAPSEC_HALUNA_MUSCHELBUCHT", music="MUS_HALUNA_TOWN", map_type="MAP_TYPE_TOWN",
         secondary="gTileset_Dewford", canvas=c, border=border,
         objects=obj, bg=bg,
         warps=[door(5, 7, "MAP_HALUNA_MUSCHELBUCHT_SPIELERHAUS_1F"),
@@ -422,7 +422,7 @@ def route1():
     bg = [sign(16, 29, "HalunaRoute1_EventScript_Sign")]
     return dict(
         name="HalunaRoute1", id="MAP_HALUNA_ROUTE_1",
-        mapsec="MAPSEC_HALUNA_ROUTE_1", music="MUS_ROUTE101", map_type="MAP_TYPE_ROUTE",
+        mapsec="MAPSEC_HALUNA_ROUTE_1", music="MUS_HALUNA_ROUTE", map_type="MAP_TYPE_ROUTE",
         secondary="gTileset_Dewford", canvas=c, border=border,
         objects=obj, warps=[], bg=bg,
         connections=[{"map": "MAP_HALUNA_MUSCHELBUCHT", "offset": 0, "direction": "down"},
@@ -502,7 +502,7 @@ def palmenhain():
     ]
     return dict(
         name="HalunaPalmenhain", id="MAP_HALUNA_PALMENHAIN",
-        mapsec="MAPSEC_HALUNA_PALMENHAIN", music="MUS_OLDALE", map_type="MAP_TYPE_TOWN",
+        mapsec="MAPSEC_HALUNA_PALMENHAIN", music="MUS_HALUNA_TOWN", map_type="MAP_TYPE_TOWN",
         secondary="gTileset_Dewford", canvas=c, border=border,
         objects=obj, bg=bg,
         warps=[door(4, 4, "MAP_HALUNA_PALMENHAIN_POKEMON_CENTER_1F"),
@@ -574,7 +574,7 @@ def route2():
     ]
     return dict(
         name="HalunaRoute2", id="MAP_HALUNA_ROUTE_2",
-        mapsec="MAPSEC_HALUNA_ROUTE_2", music="MUS_ROUTE104", map_type="MAP_TYPE_ROUTE",
+        mapsec="MAPSEC_HALUNA_ROUTE_2", music="MUS_HALUNA_ROUTE", map_type="MAP_TYPE_ROUTE",
         secondary="gTileset_Dewford", canvas=c, border=border,
         objects=obj, warps=[], bg=[],
         connections=[{"map": "MAP_HALUNA_PALMENHAIN", "offset": -10, "direction": "left"},
@@ -648,7 +648,7 @@ def korallenriff():
     bg = [sign(3, 13, "HalunaKorallenriff_EventScript_Sign")]
     return dict(
         name="HalunaKorallenriff", id="MAP_HALUNA_KORALLENRIFF",
-        mapsec="MAPSEC_HALUNA_KORALLENRIFF", music="MUS_ROUTE104", map_type="MAP_TYPE_ROUTE",
+        mapsec="MAPSEC_HALUNA_KORALLENRIFF", music="MUS_HALUNA_ROUTE", map_type="MAP_TYPE_ROUTE",
         secondary="gTileset_Dewford", canvas=c, border=border,
         objects=obj, warps=[], bg=bg,
         connections=[{"map": "MAP_HALUNA_MUSCHELBUCHT", "offset": 0, "direction": "left"}],
@@ -772,7 +772,7 @@ def s(*lines):
 
 
 def muschelbucht_interiors():
-    town, sec, mus = "MAP_HALUNA_MUSCHELBUCHT", "MAPSEC_HALUNA_MUSCHELBUCHT", "MUS_DEWFORD"
+    town, sec, mus = "MAP_HALUNA_MUSCHELBUCHT", "MAPSEC_HALUNA_MUSCHELBUCHT", "MUS_HALUNA_TOWN"
     house1 = talk_room("HalunaMuschelbucht_Spielerhaus_1F", "MAP_HALUNA_MUSCHELBUCHT_SPIELERHAUS_1F",
                        "LittlerootTown_BrendansHouse_1F", town, 0, sec, "MUS_LITTLEROOT", [
         ("OBJ_EVENT_GFX_MOM", 2, 6, "MOVEMENT_TYPE_FACE_RIGHT",
@@ -804,7 +804,7 @@ def muschelbucht_interiors():
 
 
 def palmenhain_interiors():
-    town, sec, mus = "MAP_HALUNA_PALMENHAIN", "MAPSEC_HALUNA_PALMENHAIN", "MUS_OLDALE"
+    town, sec, mus = "MAP_HALUNA_PALMENHAIN", "MAPSEC_HALUNA_PALMENHAIN", "MUS_HALUNA_TOWN"
     pc = nurse_room("HalunaPalmenhain_PokemonCenter_1F", "MAP_HALUNA_PALMENHAIN_POKEMON_CENTER_1F",
                     town, 0, sec, "MUS_POKE_CENTER", "HEAL_LOCATION_HALUNA_PALMENHAIN", "OBJ_EVENT_GFX_GIRL_3",
                     s("Meine Pokémon lieben die Blumen", "hier. Sie riechen nach Sommer!"))
@@ -1161,7 +1161,7 @@ def route3():
     bg = [sign(23, 8, "HalunaRoute3_EventScript_Sign")]
     return dict(
         name="HalunaRoute3", id="MAP_HALUNA_ROUTE_3",
-        mapsec="MAPSEC_HALUNA_ROUTE_3", music="MUS_ROUTE113", map_type="MAP_TYPE_ROUTE",
+        mapsec="MAPSEC_HALUNA_ROUTE_3", music="MUS_HALUNA_ROUTE", map_type="MAP_TYPE_ROUTE",
         secondary="gTileset_Fallarbor", canvas=c, border=border, weather="WEATHER_VOLCANIC_ASH",
         objects=obj, warps=[], bg=bg,
         connections=[{"map": "MAP_HALUNA_ASCHENTAL", "offset": 0, "direction": "left"},

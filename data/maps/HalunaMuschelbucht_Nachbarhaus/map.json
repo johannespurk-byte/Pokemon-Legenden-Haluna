@@ -2,7 +2,7 @@
   "id": "MAP_HALUNA_MUSCHELBUCHT_NACHBARHAUS",
   "name": "HalunaMuschelbucht_Nachbarhaus",
   "layout": "LAYOUT_HOUSE4",
-  "music": "MUS_DEWFORD",
+  "music": "MUS_HALUNA_TOWN",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_HALUNA_MUSCHELBUCHT",
   "requires_flash": false,

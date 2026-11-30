@@ -5170,6 +5170,10 @@ u16 GetBattleBGM(void)
     {
         if (GetCurrentRegion() == REGION_KANTO)
             return MUS_RG_VS_WILD;
+        // Pokemon Legenden ALOLA: own wild battle theme on the Haluna-Archipel
+        else if (gMapHeader.regionMapSectionId >= MAPSEC_HALUNA_MUSCHELBUCHT
+              && gMapHeader.regionMapSectionId <= MAPSEC_HALUNA_HIMMELSPFAD)
+            return MUS_HALUNA_VS_WILD;
         else
             return MUS_VS_WILD;
     }

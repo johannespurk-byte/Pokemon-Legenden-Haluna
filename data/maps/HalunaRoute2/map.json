@@ -2,7 +2,7 @@
   "id": "MAP_HALUNA_ROUTE_2",
   "name": "HalunaRoute2",
   "layout": "LAYOUT_HALUNA_ROUTE_2",
-  "music": "MUS_ROUTE104",
+  "music": "MUS_HALUNA_ROUTE",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_HALUNA_ROUTE_2",
   "requires_flash": false,
