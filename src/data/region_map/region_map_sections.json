@@ -1630,6 +1630,182 @@
       "y": 4,
       "width": 1,
       "height": 1
+    },
+    {
+      "id": "MAPSEC_HALUNA_MUSCHELBUCHT",
+      "name": "MUSCHELBUCHT",
+      "x": 2,
+      "y": 4,
+      "width": 1,
+      "height": 1
+    },
+    {
+      "id": "MAPSEC_HALUNA_PALMENHAIN",
+      "name": "PALMENHAIN",
+      "x": 6,
+      "y": 1,
+      "width": 1,
+      "height": 1
+    },
+    {
+      "id": "MAPSEC_HALUNA_KORALLENRIFF",
+      "name": "KORALLENRIFF",
+      "x": 8,
+      "y": 4,
+      "width": 1,
+      "height": 1
+    },
+    {
+      "id": "MAPSEC_HALUNA_ROUTE_1",
+      "name": "ROUTE 1",
+      "x": 2,
+      "y": 1,
+      "width": 4,
+      "height": 3
+    },
+    {
+      "id": "MAPSEC_HALUNA_ROUTE_2",
+      "name": "ROUTE 2",
+      "x": 7,
+      "y": 1,
+      "width": 12,
+      "height": 1
+    },
+    {
+      "id": "MAPSEC_HALUNA_ASCHENTAL",
+      "name": "ASCHENTAL",
+      "x": 19,
+      "y": 1,
+      "width": 1,
+      "height": 1
+    },
+    {
+      "id": "MAPSEC_HALUNA_THERMALSTADT",
+      "name": "THERMALSTADT",
+      "x": 26,
+      "y": 3,
+      "width": 1,
+      "height": 1
+    },
+    {
+      "id": "MAPSEC_HALUNA_GLUTKRATER",
+      "name": "GLUTKRATER",
+      "x": 22,
+      "y": 1,
+      "width": 2,
+      "height": 2
+    },
+    {
+      "id": "MAPSEC_HALUNA_ROUTE_3",
+      "name": "ROUTE 3",
+      "x": 19,
+      "y": 2,
+      "width": 7,
+      "height": 2
+    },
+    {
+      "id": "MAPSEC_HALUNA_ROUTE_4",
+      "name": "ROUTE 4",
+      "x": 26,
+      "y": 4,
+      "width": 1,
+      "height": 6
+    },
+    {
+      "id": "MAPSEC_HALUNA_FALLHOEHE",
+      "name": "FALLHÖHE",
+      "x": 26,
+      "y": 10,
+      "width": 1,
+      "height": 1
+    },
+    {
+      "id": "MAPSEC_HALUNA_LIANENDORF",
+      "name": "LIANENDORF",
+      "x": 20,
+      "y": 13,
+      "width": 1,
+      "height": 1
+    },
+    {
+      "id": "MAPSEC_HALUNA_DSCHUNGELRUINEN",
+      "name": "DSCHUNGELRUINEN",
+      "x": 23,
+      "y": 12,
+      "width": 2,
+      "height": 1
+    },
+    {
+      "id": "MAPSEC_HALUNA_ROUTE_5",
+      "name": "ROUTE 5",
+      "x": 20,
+      "y": 10,
+      "width": 6,
+      "height": 3
+    },
+    {
+      "id": "MAPSEC_HALUNA_ROUTE_6",
+      "name": "ROUTE 6",
+      "x": 8,
+      "y": 13,
+      "width": 12,
+      "height": 1
+    },
+    {
+      "id": "MAPSEC_HALUNA_DUENENPOSTEN",
+      "name": "DÜNENPOSTEN",
+      "x": 7,
+      "y": 13,
+      "width": 1,
+      "height": 1
+    },
+    {
+      "id": "MAPSEC_HALUNA_STERNHAFEN",
+      "name": "STERNHAFEN",
+      "x": 2,
+      "y": 8,
+      "width": 2,
+      "height": 1
+    },
+    {
+      "id": "MAPSEC_HALUNA_SALZHOEHLE",
+      "name": "SALZHÖHLE",
+      "x": 3,
+      "y": 11,
+      "width": 1,
+      "height": 1
+    },
+    {
+      "id": "MAPSEC_HALUNA_ROUTE_7",
+      "name": "ROUTE 7",
+      "x": 2,
+      "y": 9,
+      "width": 5,
+      "height": 5
+    },
+    {
+      "id": "MAPSEC_HALUNA_ROUTE_8",
+      "name": "ROUTE 8",
+      "x": 4,
+      "y": 8,
+      "width": 8,
+      "height": 1
+    },
+    {
+      "id": "MAPSEC_HALUNA_GIPFELLIGA",
+      "name": "GIPFELLIGA",
+      "x": 13,
+      "y": 6,
+      "width": 2,
+      "height": 1
+    },
+    {
+      "id": "MAPSEC_HALUNA_HIMMELSPFAD",
+      "name": "HIMMELSPFAD",
+      "x": 12,
+      "y": 7,
+      "width": 4,
+      "height": 2
     }
   ]
 }
