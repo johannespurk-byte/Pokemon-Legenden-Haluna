@@ -217,7 +217,7 @@ def forest(x, y):
     return blk(0x1E4 + (x % 2), 1, 0)
 
 
-def learn_walls(layout_ids, floor_tiles, allowed=None):
+def learn_walls(layout_ids, floor_tiles, allowed=None, min_count=3):
     """Learn which wall block sits where: for every non-floor block next to floor in the given
     layouts, key = which of the 8 neighbours are floor -> most common block. Returns a lookup."""
     from collections import Counter
@@ -239,7 +239,7 @@ def learn_walls(layout_ids, floor_tiles, allowed=None):
                             for dx, dy in dirs)
                 seen.setdefault(key, Counter())[g[y][x]] += 1
     # rare neighbour patterns are usually special pieces (lava rims, decorations): skip them
-    return {k: c.most_common(1)[0][0] for k, c in seen.items() if c.most_common(1)[0][1] >= 3}
+    return {k: c.most_common(1)[0][0] for k, c in seen.items() if c.most_common(1)[0][1] >= min_count}
 
 
 def wall_autotile(c, floor, walls, plain):
@@ -1904,6 +1904,7 @@ def route7():
     for x, y in ((10, 6), (24, 26), (34, 9), (18, 20), (5, 20)):
         c.set(x, y, BOULDER)
     c.set(8, 2, SIGN)
+    c.stamp(3, 22, DESERT_CAVE)                 # Salzhoehle, door (5, 25)
     border = [[DESERT_ROCK, DESERT_ROCK], [DESERT_ROCK, DESERT_ROCK]]
 
     obj = [
@@ -1918,7 +1919,7 @@ def route7():
         name="HalunaRoute7", id="MAP_HALUNA_ROUTE_7",
         mapsec="MAPSEC_HALUNA_ROUTE_7", music="MUS_HALUNA_ROUTE", map_type="MAP_TYPE_ROUTE",
         secondary="gTileset_Mauville", canvas=c, border=border, weather="WEATHER_SANDSTORM",
-        objects=obj, warps=[], bg=bg,
+        objects=obj, warps=[door(5, 25, "MAP_HALUNA_SALZHOEHLE")], bg=bg,
         connections=[{"map": "MAP_HALUNA_DUENENPOSTEN", "offset": 19, "direction": "right"},
                      {"map": "MAP_HALUNA_STERNHAFEN", "offset": 0, "direction": "up"}],
         scripts=ROUTE7_SCRIPTS,
@@ -1994,7 +1995,7 @@ SEA_FAMILY = {0x170, 0x178, 0x179, 0x188, 0x189, 0x18A, 0x190, 0x192, 0x198, 0x1
 WATER_EDGES = {0x170, 0x178, 0x179, 0x188, 0x189, 0x18A, 0x190, 0x192, 0x198, 0x19A}
 
 
-def learn_water(grids):
+def learn_water(grids, family=SEA_FAMILY, edges=WATER_EDGES):
     """Shaded water blocks: key = which of the 8 neighbours are land -> most common water block."""
     from collections import Counter
     dirs = [(-1, -1), (0, -1), (1, -1), (-1, 0), (1, 0), (-1, 1), (0, 1), (1, 1)]
@@ -2003,9 +2004,9 @@ def learn_water(grids):
         h, w = len(g), len(g[0])
         for y in range(h):
             for x in range(w):
-                if g[y][x] & 0x3FF not in WATER_EDGES:
+                if g[y][x] & 0x3FF not in edges:
                     continue
-                key = tuple(0 <= x + dx < w and 0 <= y + dy < h and (g[y + dy][x + dx] & 0x3FF) not in SEA_FAMILY
+                key = tuple(0 <= x + dx < w and 0 <= y + dy < h and (g[y + dy][x + dx] & 0x3FF) not in family
                             for dx, dy in dirs)
                 seen.setdefault(key, Counter())[g[y][x]] += 1
     return {k: c.most_common(1)[0][0] for k, c in seen.items()}
@@ -2221,6 +2222,145 @@ def sternhafen_interiors():
     ])
     return [pc, mart, hall, h1, h2]
 
+
+
+# --------------------------------------------------------------------------
+# Salzhoehle - Hoehle mit Salzsee (Eingang auf Route 7) und Salzkristallkammer
+# --------------------------------------------------------------------------
+R111 = read_layout("Route111", 40, 140)
+DESERT_CAVE = [[None, R111[84][28], R111[84][29], R111[84][30], None]] + cut(R111, 27, 85, 5, 3)  # door local (2, 3)
+HTE = read_layout("ShoalCave_HighTideEntranceRoom", 35, 35)
+CAVE_HOLE = cut(HTE, 5, 1, 3, 2)                 # dark passage in the north wall, warp at local (1, 1)
+ICE = read_layout("ShoalCave_LowTideIceRoom", 20, 30)
+ICE_LADDER = cut(ICE, 17, 9, 1, 2)               # ladder in the wall, warp at local (0, 1)
+
+
+def salzhoehle():
+    W, H = 32, 26
+    floor_tiles = {0x201, 0x207, 0x211}
+    walls = learn_walls(["LAYOUT_ANCIENT_TOMB", "LAYOUT_DESERT_RUINS", "LAYOUT_ISLAND_CAVE",
+                         "LAYOUT_GRANITE_CAVE_1F", "LAYOUT_SEALED_CHAMBER_OUTER_ROOM", "LAYOUT_VICTORY_ROAD_B2F"],
+                        floor_tiles | SEA_FAMILY)
+    FLOOR = typ(0x201)
+    ROCK = typ(0x212) if 0x212 in TYPICAL else walls.get(tuple([False] * 8), 0)
+    floor = (cells_rect(12, 19, 8, 5)         # entrance hall
+             | cells_rect(14, 16, 4, 3)       # passage north
+             | cells_rect(2, 3, 26, 13)       # the hall of the salt lake
+             | cells_rect(26, 2, 4, 4)        # niche with the passage to the crystal chamber
+             | cells_rect(15, 24, 3, 1))      # exit
+    lake = cells_rect(7, 6, 16, 7) - cells_rect(7, 6, 2, 2) - cells_rect(21, 11, 2, 2) - cells_rect(14, 9, 2, 1)
+    c = Canvas(W, H, ROCK)
+    wall_autotile(c, floor, walls, ROCK)
+    for (x, y) in floor:
+        c.set(x, y, FLOOR)
+    vr = read_layout("VictoryRoad_B2F", 46, 31)
+    VR = typ_in(vr)
+    cave_water = {0x27B, 0x180, 0x181, 0x189, 0x190, 0x192, 0x198, 0x19A, 0x179}
+    for (x, y) in lake:
+        c.set(x, y, VR[0x27B])
+    water_autotile(c, lake, learn_water([vr], cave_water | {0x0B9, 0x0BB, 0x0B3, 0x0BC, 0x374, 0x375, 0x376,
+                                                            0x150, 0x151, 0x158, 0x159, 0x15A, 0x15B}, cave_water))
+    for (x, y) in floor:                      # sandy shore below the water
+        if (x, y - 1) in lake and (x, y) not in lake:
+            c.set(x, y, VR[0x357])
+    c.stamp(15, 24, RUIN_EXIT)
+    c.stamp(27, 1, CAVE_HOLE)
+    border = [[ROCK, ROCK], [ROCK, ROCK]]
+
+    obj = [
+        npc("OBJ_EVENT_GFX_HIKER", 18, 15, "MOVEMENT_TYPE_WANDER_AROUND", 2, 0, "HalunaSalzhoehle_EventScript_Hiker"),
+        npc("OBJ_EVENT_GFX_FISHERMAN", 4, 9, "MOVEMENT_TYPE_FACE_RIGHT", 0, 0, "HalunaSalzhoehle_EventScript_Fisherman"),
+        npc("OBJ_EVENT_GFX_BREAKABLE_ROCK", 3, 4, "MOVEMENT_TYPE_LOOK_AROUND", 0, 0, "EventScript_RockSmash", flag="FLAG_TEMP_11"),
+        npc("OBJ_EVENT_GFX_BREAKABLE_ROCK", 25, 14, "MOVEMENT_TYPE_LOOK_AROUND", 0, 0, "EventScript_RockSmash", flag="FLAG_TEMP_12"),
+        npc("OBJ_EVENT_GFX_BREAKABLE_ROCK", 13, 21, "MOVEMENT_TYPE_LOOK_AROUND", 0, 0, "EventScript_RockSmash", flag="FLAG_TEMP_13"),
+    ]
+    return dict(
+        name="HalunaSalzhoehle", id="MAP_HALUNA_SALZHOEHLE",
+        mapsec="MAPSEC_HALUNA_SALZHOEHLE", music="MUS_CAVE_OF_ORIGIN", map_type="MAP_TYPE_UNDERGROUND",
+        secondary="gTileset_Cave", canvas=c, border=border, weather="WEATHER_NONE",
+        objects=obj, bg=[], connections=[],
+        warps=[door(16, 24, "MAP_HALUNA_ROUTE_7"),
+               door(28, 2, "MAP_HALUNA_SALZHOEHLE_KRISTALLKAMMER")],
+        scripts=SALZHOEHLE_SCRIPTS,
+    )
+
+
+SALZHOEHLE_SCRIPTS = """HalunaSalzhoehle_MapScripts::
+	.byte 0
+
+HalunaSalzhoehle_EventScript_Hiker::
+	msgbox HalunaSalzhoehle_Text_Hiker, MSGBOX_NPC
+	end
+
+HalunaSalzhoehle_EventScript_Fisherman::
+	msgbox HalunaSalzhoehle_Text_Fisherman, MSGBOX_NPC
+	end
+
+HalunaSalzhoehle_Text_Hiker:
+	.string "Die Wände hier sind aus reinem\\n"
+	.string "Salz. Leck lieber nicht daran,\\l"
+	.string "ich habe es schon probiert…$"
+
+HalunaSalzhoehle_Text_Fisherman:
+	.string "Der Salzsee ist so salzig, dass\\n"
+	.string "man fast darauf laufen kann. Und\\l"
+	.string "trotzdem beißt hier etwas an!$"
+"""
+
+
+def salzhoehle_kammer():
+    W, H = 24, 22
+    floor_tiles = {0x385, 0x387, 0x38F, 0x38E, 0x38C, 0x38D, 0x28F}
+    walls = learn_walls(["LAYOUT_SHOAL_CAVE_LOW_TIDE_ICE_ROOM"], floor_tiles, min_count=1)
+    I = typ_in(ICE)
+    FLOOR = blk(0x385, 0, 3)
+    ROCK = I[0x381] & ~(3 << 10) | (1 << 10)
+    floor = (cells_rect(9, 2, 6, 5)           # below the ladder
+             | cells_rect(2, 6, 20, 6)        # crystal hall
+             | cells_rect(3, 12, 6, 7)        # west grotto
+             | cells_rect(14, 12, 8, 8)       # east grotto
+             | cells_rect(9, 15, 5, 3))       # connecting passage
+    c = Canvas(W, H, ROCK)
+    wall_autotile(c, floor, walls, ROCK)
+    for (x, y) in floor:
+        c.set(x, y, FLOOR)
+    crystals = ((4, 7), (8, 10), (12, 8), (17, 7), (20, 10), (5, 15), (16, 14), (20, 18), (11, 3))
+    for i, (x, y) in enumerate(crystals):
+        c.set(x, y, I[0x37D] if i % 2 else I[0x37E])
+    for x, y in ((6, 9), (15, 10), (18, 16), (4, 13)):
+        c.set(x, y, I[0x28F])
+    c.stamp(12, 0, ICE_LADDER)
+    border = [[ROCK, ROCK], [ROCK, ROCK]]
+
+    obj = [
+        npc("OBJ_EVENT_GFX_SCIENTIST_1", 18, 13, "MOVEMENT_TYPE_FACE_LEFT", 0, 0, "HalunaSalzhoehleKammer_EventScript_Scientist"),
+        npc("OBJ_EVENT_GFX_BREAKABLE_ROCK", 3, 17, "MOVEMENT_TYPE_LOOK_AROUND", 0, 0, "EventScript_RockSmash", flag="FLAG_TEMP_11"),
+        npc("OBJ_EVENT_GFX_BREAKABLE_ROCK", 20, 19, "MOVEMENT_TYPE_LOOK_AROUND", 0, 0, "EventScript_RockSmash", flag="FLAG_TEMP_12"),
+        npc("OBJ_EVENT_GFX_BREAKABLE_ROCK", 2, 7, "MOVEMENT_TYPE_LOOK_AROUND", 0, 0, "EventScript_RockSmash", flag="FLAG_TEMP_13"),
+    ]
+    return dict(
+        name="HalunaSalzhoehle_Kristallkammer", id="MAP_HALUNA_SALZHOEHLE_KRISTALLKAMMER",
+        mapsec="MAPSEC_HALUNA_SALZHOEHLE", music="MUS_CAVE_OF_ORIGIN", map_type="MAP_TYPE_UNDERGROUND",
+        secondary="gTileset_Cave", canvas=c, border=border, weather="WEATHER_NONE", show_name=False,
+        objects=obj, bg=[], connections=[],
+        warps=[door(12, 1, "MAP_HALUNA_SALZHOEHLE", 1)],
+        scripts=KAMMER_SCRIPTS,
+    )
+
+
+KAMMER_SCRIPTS = """HalunaSalzhoehle_Kristallkammer_MapScripts::
+	.byte 0
+
+HalunaSalzhoehleKammer_EventScript_Scientist::
+	msgbox HalunaSalzhoehleKammer_Text_Scientist, MSGBOX_NPC
+	end
+
+HalunaSalzhoehleKammer_Text_Scientist:
+	.string "Diese Kristalle sind Salz, das\\n"
+	.string "über Jahrtausende gewachsen ist.\\p"
+	.string "Die Pokémon hier fressen davon.\\n"
+	.string "Deshalb sind sie so robust!$"
+"""
 
 def duenenposten_interiors():
     town, sec, mus = "MAP_HALUNA_DUENENPOSTEN", "MAPSEC_HALUNA_DUENENPOSTEN", "MUS_HALUNA_TOWN"
@@ -2480,7 +2620,7 @@ def write_map_json(m, layout_id):
             f.write(text)
 
 
-MAPS = [muschelbucht, route1, palmenhain, route2, korallenriff, aschental, route3, glutkrater, thermalstadt, route4, fallhoehe, route5, lianendorf, dschungelruinen, route6, duenenposten, route7, sternhafen]
+MAPS = [muschelbucht, route1, palmenhain, route2, korallenriff, aschental, route3, glutkrater, thermalstadt, route4, fallhoehe, route5, lianendorf, dschungelruinen, route6, duenenposten, route7, sternhafen, salzhoehle, salzhoehle_kammer]
 INTERIORS = [muschelbucht_interiors, palmenhain_interiors, aschental_interiors, thermalstadt_interiors, fallhoehe_interiors, lianendorf_interiors, duenenposten_interiors, sternhafen_interiors]
 
 HEAL_LOCATIONS = [

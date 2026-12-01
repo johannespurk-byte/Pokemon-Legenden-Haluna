@@ -207,6 +207,12 @@ TABLES = {
                                 (25, 35, ["CLAMPERL", "SPHEAL", "FEEBAS"]),
                                 (35, 45, ["SEALEO", "CLOYSTER", "BRUXISH", "RELICANTH", "LAPRAS"])),
     },
+    "MAP_HALUNA_SALZHOEHLE_KRISTALLKAMMER": {
+        "land_mons": land(41, 45, [
+            "SNORUNT", "GLIMMET", "VANILLITE", "CUBCHOO", "BERGMITE", "SNOM",
+            "CRYOGONAL", "SNEASEL_HISUI", "AMAURA", "FROSMOTH", "GLIMMORA", "AVALUGG_HISUI"]),
+        "rock_smash_mons": five(40, 46, ["NACLSTACK", "ROGGENROLA", "GLIMMET", "CARBINK", "GARGANACL"], rate=20),
+    },
     "MAP_HALUNA_ROUTE_8": {
         "water_mons": five(40, 44, ["FINIZEN", "WATTREL", "TOXAPEX", "MANTINE", "LAPRAS"]),
         "fishing_mons": fishing((10, 15, ["ARROKUDA", "WISHIWASHI"]),

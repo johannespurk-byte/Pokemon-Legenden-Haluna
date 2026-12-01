@@ -142,6 +142,8 @@ gStdScripts_End::
 	.include "data/maps/LittlerootTown/scripts.inc"
 	.include "data/maps/OldaleTown/scripts.inc"
 	.include "data/maps/DewfordTown/scripts.inc"
+	.include "data/maps/HalunaSalzhoehle_Kristallkammer/scripts.inc"
+	.include "data/maps/HalunaSalzhoehle/scripts.inc"
 	.include "data/maps/HalunaSternhafen_House2/scripts.inc"
 	.include "data/maps/HalunaSternhafen_House1/scripts.inc"
 	.include "data/maps/HalunaSternhafen_Hafenhalle/scripts.inc"

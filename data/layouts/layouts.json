@@ -9521,6 +9521,28 @@
       "border_filepath": "data/layouts/HalunaSternhafen/border.bin",
       "blockdata_filepath": "data/layouts/HalunaSternhafen/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_HALUNA_SALZHOEHLE",
+      "name": "HalunaSalzhoehle_Layout",
+      "width": 32,
+      "height": 26,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Cave",
+      "border_filepath": "data/layouts/HalunaSalzhoehle/border.bin",
+      "blockdata_filepath": "data/layouts/HalunaSalzhoehle/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_HALUNA_SALZHOEHLE_KRISTALLKAMMER",
+      "name": "HalunaSalzhoehle_Kristallkammer_Layout",
+      "width": 24,
+      "height": 22,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Cave",
+      "border_filepath": "data/layouts/HalunaSalzhoehle_Kristallkammer/border.bin",
+      "blockdata_filepath": "data/layouts/HalunaSalzhoehle_Kristallkammer/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }
