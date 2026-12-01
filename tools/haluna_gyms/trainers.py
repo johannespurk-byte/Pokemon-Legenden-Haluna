@@ -55,6 +55,19 @@ TRAINERS = {
     "TRAINER_LAURA": trainer("TIM", "Camper", "Camper", "Male", "Male", [
         ("Trapinch", 16), ("Silicobra", 17),
     ], ai="Check Bad Move"),
+    # Arena 3 - Thermalstadt, Feuer
+    "TRAINER_FLANNERY_1": trainer("HELIOS", "Leader", "Kindler", "Male", "Male", [
+        ("Salandit", 24), ("Litleo", 24), ("Charcadet", 25), ("Turtonator", 26, "Sitrus Berry"),
+    ], items=["Super Potion", "Super Potion"]),
+    "TRAINER_COLE": trainer("FINN", "Kindler", "Kindler", "Male", "Hiker", [
+        ("Sizzlipede", 22), ("Rolycoly", 23),
+    ], ai="Check Bad Move"),
+    "TRAINER_GERALD": trainer("LENA", "Beauty", "Beauty", "Female", "Female", [
+        ("Fennekin", 22), ("Litleo", 23),
+    ], ai="Check Bad Move"),
+    "TRAINER_AXLE": trainer("KARL", "Hiker", "Hiker", "Male", "Hiker", [
+        ("Rolycoly", 22), ("Torkoal", 24),
+    ], ai="Check Bad Move"),
 }
 
 

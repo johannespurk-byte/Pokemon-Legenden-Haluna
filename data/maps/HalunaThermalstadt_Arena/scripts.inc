@@ -1,0 +1,132 @@
+HalunaThermalstadt_Arena_MapScripts::
+	.byte 0
+
+HalunaThermalstadt_Arena_EventScript_Leader::
+	trainerbattle_single TRAINER_FLANNERY_1, HalunaThermalstadt_Arena_Text_LeaderIntro, HalunaThermalstadt_Arena_Text_LeaderDefeat, HalunaThermalstadt_Arena_EventScript_LeaderDefeated, NO_MUSIC
+	goto_if_unset FLAG_RECEIVED_TM_OVERHEAT, HalunaThermalstadt_Arena_EventScript_GiveTM
+	msgbox HalunaThermalstadt_Arena_Text_LeaderPostBattle, MSGBOX_DEFAULT
+	release
+	end
+
+HalunaThermalstadt_Arena_EventScript_LeaderDefeated::
+	message HalunaThermalstadt_Arena_Text_ReceivedBadge
+	waitmessage
+	call Common_EventScript_PlayGymBadgeFanfare
+	msgbox HalunaThermalstadt_Arena_Text_BadgeInfo, MSGBOX_DEFAULT
+	setflag FLAG_DEFEATED_LAVARIDGE_GYM
+	setflag FLAG_BADGE03_GET
+	setvar VAR_0x8008, 4
+	call Common_EventScript_SetGymTrainers
+	goto HalunaThermalstadt_Arena_EventScript_GiveTM
+	end
+
+HalunaThermalstadt_Arena_EventScript_GiveTM::
+	giveitem ITEM_TM_FLAMETHROWER
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
+	setflag FLAG_RECEIVED_TM_OVERHEAT
+	msgbox HalunaThermalstadt_Arena_Text_ExplainTM, MSGBOX_DEFAULT
+	release
+	end
+
+HalunaThermalstadt_Arena_EventScript_Finn::
+	trainerbattle_single TRAINER_COLE, HalunaThermalstadt_Arena_Text_FinnIntro, HalunaThermalstadt_Arena_Text_FinnDefeat
+	msgbox HalunaThermalstadt_Arena_Text_FinnPost, MSGBOX_AUTOCLOSE
+	end
+
+HalunaThermalstadt_Arena_EventScript_Lena::
+	trainerbattle_single TRAINER_GERALD, HalunaThermalstadt_Arena_Text_LenaIntro, HalunaThermalstadt_Arena_Text_LenaDefeat
+	msgbox HalunaThermalstadt_Arena_Text_LenaPost, MSGBOX_AUTOCLOSE
+	end
+
+HalunaThermalstadt_Arena_EventScript_Karl::
+	trainerbattle_single TRAINER_AXLE, HalunaThermalstadt_Arena_Text_KarlIntro, HalunaThermalstadt_Arena_Text_KarlDefeat
+	msgbox HalunaThermalstadt_Arena_Text_KarlPost, MSGBOX_AUTOCLOSE
+	end
+
+HalunaThermalstadt_Arena_EventScript_Guide::
+	lock
+	faceplayer
+	goto_if_set FLAG_DEFEATED_LAVARIDGE_GYM, HalunaThermalstadt_Arena_EventScript_GuideAfter
+	msgbox HalunaThermalstadt_Arena_Text_Guide, MSGBOX_DEFAULT
+	release
+	end
+
+HalunaThermalstadt_Arena_EventScript_GuideAfter::
+	msgbox HalunaThermalstadt_Arena_Text_GuideAfter, MSGBOX_DEFAULT
+	release
+	end
+
+HalunaThermalstadt_Arena_Text_Guide:
+	.string "Hey, angehender Champ!\p"
+	.string "Arenaleiter HELIOS ist heißer als\n"
+	.string "jede Quelle in der Stadt.\p"
+	.string "Wasser-, Boden- und Gestein-\n"
+	.string "Attacken kühlen ihn ab!$"
+
+HalunaThermalstadt_Arena_Text_GuideAfter:
+	.string "Unglaublich! Du hast HELIOS\n"
+	.string "gelöscht!$"
+
+HalunaThermalstadt_Arena_Text_LeaderIntro:
+	.string "Ich bin HELIOS! Das Feuer des\n"
+	.string "Glutkraters brennt in mir.\p"
+	.string "Meine Pokémon wurden in der Lava\n"
+	.string "geschmiedet. Spürst du die Hitze?$"
+
+HalunaThermalstadt_Arena_Text_LeaderDefeat:
+	.string "Meine Flamme ist erloschen…\n"
+	.string "Fürs Erste!$"
+
+HalunaThermalstadt_Arena_Text_ReceivedBadge:
+	.string "{PLAYER} erhält den GLUTORDEN\n"
+	.string "von HELIOS.$"
+
+HalunaThermalstadt_Arena_Text_BadgeInfo:
+	.string "Mit dem GLUTORDEN gehorchen dir\n"
+	.string "Pokémon bis Level 32.\p"
+	.string "Und außerhalb von Kämpfen kannst\n"
+	.string "du jetzt FLIEGEN einsetzen!\p"
+	.string "Nimm das hier auch mit!$"
+
+HalunaThermalstadt_Arena_Text_ExplainTM:
+	.string "Das ist FLAMMENWURF. Eine echte\n"
+	.string "Feuerwalze, die Gegner verbrennt!\p"
+	.string "Im Süden liegt die Nebelwaldinsel.\n"
+	.string "Dort wartet die nächste Arena!$"
+
+HalunaThermalstadt_Arena_Text_LeaderPostBattle:
+	.string "Entspann dich in den heißen\n"
+	.string "Quellen, bevor du weiterziehst!$"
+
+HalunaThermalstadt_Arena_Text_FinnIntro:
+	.string "Ich jongliere mit Feuer! Und\n"
+	.string "gleich auch mit dir!$"
+
+HalunaThermalstadt_Arena_Text_FinnDefeat:
+	.string "Autsch, verbrannt!$"
+
+HalunaThermalstadt_Arena_Text_FinnPost:
+	.string "HELIOS ist noch viel heißer als\n"
+	.string "ich!$"
+
+HalunaThermalstadt_Arena_Text_LenaIntro:
+	.string "Nach dem Bad in der Quelle bin\n"
+	.string "ich voll aufgewärmt!$"
+
+HalunaThermalstadt_Arena_Text_LenaDefeat:
+	.string "Jetzt brauche ich noch ein Bad!$"
+
+HalunaThermalstadt_Arena_Text_LenaPost:
+	.string "Fynx ist so süß, oder? Und es\n"
+	.string "beißt nicht. Meistens.$"
+
+HalunaThermalstadt_Arena_Text_KarlIntro:
+	.string "Ich habe Kohle im Rucksack. Für\n"
+	.string "meine Pokémon!$"
+
+HalunaThermalstadt_Arena_Text_KarlDefeat:
+	.string "Asche zu Asche…$"
+
+HalunaThermalstadt_Arena_Text_KarlPost:
+	.string "Qurtel raucht mehr als jeder\n"
+	.string "Schornstein hier.$"

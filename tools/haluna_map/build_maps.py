@@ -1325,8 +1325,9 @@ def thermalstadt():
     c.stamp(24, 2, LAV_HOUSE_A)                 # door (25, 5)
     c.stamp(3, 16, LAV_HOUSE_B)                 # door (4, 19)
     c.stamp(16, 2, HOT_SPRING)                  # the famous hot springs
+    c.stamp(9, 15, LAV_GYM)                     # Arena, door (12, 19)
     c.set(23, 15, SIGN)
-    for x, y in ((9, 17), (12, 9), (21, 10)):
+    for x, y in ((20, 16), (12, 9), (21, 10)):
         c.set(x, y, FLOWERS)
     # harbour in the south, Route 4 leads south over the sea
     for x in range(W):
@@ -1342,7 +1343,7 @@ def thermalstadt():
         npc("OBJ_EVENT_GFX_EXPERT_F", 18, 11, "MOVEMENT_TYPE_FACE_UP", 0, 0, "HalunaThermalstadt_EventScript_Bather"),
         npc("OBJ_EVENT_GFX_GENTLEMAN", 9, 13, "MOVEMENT_TYPE_WANDER_LEFT_AND_RIGHT", 2, 0, "HalunaThermalstadt_EventScript_Gentleman"),
         npc("OBJ_EVENT_GFX_SAILOR", 26, 22, "MOVEMENT_TYPE_FACE_DOWN", 0, 0, "HalunaThermalstadt_EventScript_Sailor"),
-        npc("OBJ_EVENT_GFX_TWIN", 14, 16, "MOVEMENT_TYPE_WANDER_AROUND", 1, 1, "HalunaThermalstadt_EventScript_Girl"),
+        npc("OBJ_EVENT_GFX_TWIN", 17, 16, "MOVEMENT_TYPE_WANDER_AROUND", 1, 1, "HalunaThermalstadt_EventScript_Girl"),
     ]
     bg = [
         sign(23, 15, "HalunaThermalstadt_EventScript_CitySign"),
@@ -1357,7 +1358,8 @@ def thermalstadt():
         warps=[door(5, 5, "MAP_HALUNA_THERMALSTADT_POKEMON_CENTER_1F"),
                door(11, 5, "MAP_HALUNA_THERMALSTADT_MART"),
                door(25, 5, "MAP_HALUNA_THERMALSTADT_HOUSE1"),
-               door(4, 19, "MAP_HALUNA_THERMALSTADT_HOUSE2")],
+               door(4, 19, "MAP_HALUNA_THERMALSTADT_HOUSE2"),
+               door(12, 19, "MAP_HALUNA_THERMALSTADT_ARENA")],
         connections=[{"map": "MAP_HALUNA_ROUTE_3", "offset": 0, "direction": "left"},
                      {"map": "MAP_HALUNA_ROUTE_4", "offset": 0, "direction": "down"}],
         scripts=THERMALSTADT_SCRIPTS,
@@ -3866,6 +3868,159 @@ HalunaAschental_Arena_Text_TimPost:
 	.string "auf, wo du hintrittst!$"
 """
 
+
+LAV_GYM = cut(LAV, 2, 11, 6, 5)                # Lavaridge gym, door at local (3, 4)
+
+
+def thermalstadt_arena():
+    P = "HalunaThermalstadt_Arena"
+    with open(path("data", "maps", "RustboroCity_Gym", "map.json"), encoding="utf-8") as f:
+        src = json.load(f)["object_events"]
+    leader, josh, tommy, guide, marc = src
+    objs = [gym_trainer("OBJ_EVENT_GFX_HIKER", leader, P + "_EventScript_Leader"),
+            gym_trainer("OBJ_EVENT_GFX_HIKER", josh, P + "_EventScript_Finn"),
+            gym_trainer("OBJ_EVENT_GFX_BEAUTY", tommy, P + "_EventScript_Lena"),
+            gym_trainer("OBJ_EVENT_GFX_MAN_2", guide, P + "_EventScript_Guide"),
+            gym_trainer("OBJ_EVENT_GFX_HIKER", marc, P + "_EventScript_Karl")]
+    objs[0]["graphics_id"] = "OBJ_EVENT_GFX_EXPERT_M"
+    return interior(P, "MAP_HALUNA_THERMALSTADT_ARENA", "RustboroCity_Gym", "MAP_HALUNA_THERMALSTADT", 4,
+                    "MAPSEC_HALUNA_THERMALSTADT", "MUS_GYM", objs, scripts=THERMALSTADT_ARENA_SCRIPTS)
+
+
+THERMALSTADT_ARENA_SCRIPTS = """HalunaThermalstadt_Arena_MapScripts::
+	.byte 0
+
+HalunaThermalstadt_Arena_EventScript_Leader::
+	trainerbattle_single TRAINER_FLANNERY_1, HalunaThermalstadt_Arena_Text_LeaderIntro, HalunaThermalstadt_Arena_Text_LeaderDefeat, HalunaThermalstadt_Arena_EventScript_LeaderDefeated, NO_MUSIC
+	goto_if_unset FLAG_RECEIVED_TM_OVERHEAT, HalunaThermalstadt_Arena_EventScript_GiveTM
+	msgbox HalunaThermalstadt_Arena_Text_LeaderPostBattle, MSGBOX_DEFAULT
+	release
+	end
+
+HalunaThermalstadt_Arena_EventScript_LeaderDefeated::
+	message HalunaThermalstadt_Arena_Text_ReceivedBadge
+	waitmessage
+	call Common_EventScript_PlayGymBadgeFanfare
+	msgbox HalunaThermalstadt_Arena_Text_BadgeInfo, MSGBOX_DEFAULT
+	setflag FLAG_DEFEATED_LAVARIDGE_GYM
+	setflag FLAG_BADGE03_GET
+	setvar VAR_0x8008, 4
+	call Common_EventScript_SetGymTrainers
+	goto HalunaThermalstadt_Arena_EventScript_GiveTM
+	end
+
+HalunaThermalstadt_Arena_EventScript_GiveTM::
+	giveitem ITEM_TM_FLAMETHROWER
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
+	setflag FLAG_RECEIVED_TM_OVERHEAT
+	msgbox HalunaThermalstadt_Arena_Text_ExplainTM, MSGBOX_DEFAULT
+	release
+	end
+
+HalunaThermalstadt_Arena_EventScript_Finn::
+	trainerbattle_single TRAINER_COLE, HalunaThermalstadt_Arena_Text_FinnIntro, HalunaThermalstadt_Arena_Text_FinnDefeat
+	msgbox HalunaThermalstadt_Arena_Text_FinnPost, MSGBOX_AUTOCLOSE
+	end
+
+HalunaThermalstadt_Arena_EventScript_Lena::
+	trainerbattle_single TRAINER_GERALD, HalunaThermalstadt_Arena_Text_LenaIntro, HalunaThermalstadt_Arena_Text_LenaDefeat
+	msgbox HalunaThermalstadt_Arena_Text_LenaPost, MSGBOX_AUTOCLOSE
+	end
+
+HalunaThermalstadt_Arena_EventScript_Karl::
+	trainerbattle_single TRAINER_AXLE, HalunaThermalstadt_Arena_Text_KarlIntro, HalunaThermalstadt_Arena_Text_KarlDefeat
+	msgbox HalunaThermalstadt_Arena_Text_KarlPost, MSGBOX_AUTOCLOSE
+	end
+
+HalunaThermalstadt_Arena_EventScript_Guide::
+	lock
+	faceplayer
+	goto_if_set FLAG_DEFEATED_LAVARIDGE_GYM, HalunaThermalstadt_Arena_EventScript_GuideAfter
+	msgbox HalunaThermalstadt_Arena_Text_Guide, MSGBOX_DEFAULT
+	release
+	end
+
+HalunaThermalstadt_Arena_EventScript_GuideAfter::
+	msgbox HalunaThermalstadt_Arena_Text_GuideAfter, MSGBOX_DEFAULT
+	release
+	end
+
+HalunaThermalstadt_Arena_Text_Guide:
+	.string "Hey, angehender Champ!\\p"
+	.string "Arenaleiter HELIOS ist heißer als\\n"
+	.string "jede Quelle in der Stadt.\\p"
+	.string "Wasser-, Boden- und Gestein-\\n"
+	.string "Attacken kühlen ihn ab!$"
+
+HalunaThermalstadt_Arena_Text_GuideAfter:
+	.string "Unglaublich! Du hast HELIOS\\n"
+	.string "gelöscht!$"
+
+HalunaThermalstadt_Arena_Text_LeaderIntro:
+	.string "Ich bin HELIOS! Das Feuer des\\n"
+	.string "Glutkraters brennt in mir.\\p"
+	.string "Meine Pokémon wurden in der Lava\\n"
+	.string "geschmiedet. Spürst du die Hitze?$"
+
+HalunaThermalstadt_Arena_Text_LeaderDefeat:
+	.string "Meine Flamme ist erloschen…\\n"
+	.string "Fürs Erste!$"
+
+HalunaThermalstadt_Arena_Text_ReceivedBadge:
+	.string "{PLAYER} erhält den GLUTORDEN\\n"
+	.string "von HELIOS.$"
+
+HalunaThermalstadt_Arena_Text_BadgeInfo:
+	.string "Mit dem GLUTORDEN gehorchen dir\\n"
+	.string "Pokémon bis Level 32.\\p"
+	.string "Und außerhalb von Kämpfen kannst\\n"
+	.string "du jetzt FLIEGEN einsetzen!\\p"
+	.string "Nimm das hier auch mit!$"
+
+HalunaThermalstadt_Arena_Text_ExplainTM:
+	.string "Das ist FLAMMENWURF. Eine echte\\n"
+	.string "Feuerwalze, die Gegner verbrennt!\\p"
+	.string "Im Süden liegt die Nebelwaldinsel.\\n"
+	.string "Dort wartet die nächste Arena!$"
+
+HalunaThermalstadt_Arena_Text_LeaderPostBattle:
+	.string "Entspann dich in den heißen\\n"
+	.string "Quellen, bevor du weiterziehst!$"
+
+HalunaThermalstadt_Arena_Text_FinnIntro:
+	.string "Ich jongliere mit Feuer! Und\\n"
+	.string "gleich auch mit dir!$"
+
+HalunaThermalstadt_Arena_Text_FinnDefeat:
+	.string "Autsch, verbrannt!$"
+
+HalunaThermalstadt_Arena_Text_FinnPost:
+	.string "HELIOS ist noch viel heißer als\\n"
+	.string "ich!$"
+
+HalunaThermalstadt_Arena_Text_LenaIntro:
+	.string "Nach dem Bad in der Quelle bin\\n"
+	.string "ich voll aufgewärmt!$"
+
+HalunaThermalstadt_Arena_Text_LenaDefeat:
+	.string "Jetzt brauche ich noch ein Bad!$"
+
+HalunaThermalstadt_Arena_Text_LenaPost:
+	.string "Fynx ist so süß, oder? Und es\\n"
+	.string "beißt nicht. Meistens.$"
+
+HalunaThermalstadt_Arena_Text_KarlIntro:
+	.string "Ich habe Kohle im Rucksack. Für\\n"
+	.string "meine Pokémon!$"
+
+HalunaThermalstadt_Arena_Text_KarlDefeat:
+	.string "Asche zu Asche…$"
+
+HalunaThermalstadt_Arena_Text_KarlPost:
+	.string "Qurtel raucht mehr als jeder\\n"
+	.string "Schornstein hier.$"
+"""
+
 def duenenposten_interiors():
     town, sec, mus = "MAP_HALUNA_DUENENPOSTEN", "MAPSEC_HALUNA_DUENENPOSTEN", "MUS_HALUNA_TOWN"
     pc = nurse_room("HalunaDuenenposten_PokemonCenter_1F", "MAP_HALUNA_DUENENPOSTEN_POKEMON_CENTER_1F",
@@ -4026,7 +4181,7 @@ def thermalstadt_interiors():
         ("OBJ_EVENT_GFX_MAN_1", 3, 3, "MOVEMENT_TYPE_WANDER_AROUND",
          s("Wusstest du, dass Togedemaru", "Strom aus den heißen Quellen", "speichern kann? Na ja, fast.")),
     ])
-    return [pc, mart, h1, h2]
+    return [pc, mart, h1, h2, thermalstadt_arena()]
 
 
 def npc(gfx, x, y, move, rx, ry, script, elevation=3, flag="0"):
