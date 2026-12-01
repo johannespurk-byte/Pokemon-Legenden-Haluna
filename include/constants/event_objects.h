@@ -612,6 +612,19 @@ enum
 #define OBJ_EVENT_PAL_TAG_NEON_LIGHT              0x8004
 // Not a real OW palette tag; used for the white flash applied to followers
 #define OBJ_EVENT_PAL_TAG_WHITE                   (OBJ_EVENT_PAL_TAG_NONE - 1)
+#define OBJ_EVENT_PAL_TAG_HALUNA_KORALIA          0x1180
+#define OBJ_EVENT_PAL_TAG_HALUNA_SANDRO           0x1181
+#define OBJ_EVENT_PAL_TAG_HALUNA_HELIOS           0x1182
+#define OBJ_EVENT_PAL_TAG_HALUNA_FALKO            0x1183
+#define OBJ_EVENT_PAL_TAG_HALUNA_FLORA            0x1184
+#define OBJ_EVENT_PAL_TAG_HALUNA_ROCCO            0x1185
+#define OBJ_EVENT_PAL_TAG_HALUNA_SELENE           0x1186
+#define OBJ_EVENT_PAL_TAG_HALUNA_PERLA            0x1187
+#define OBJ_EVENT_PAL_TAG_HALUNA_NOX              0x1188
+#define OBJ_EVENT_PAL_TAG_HALUNA_MARA             0x1189
+#define OBJ_EVENT_PAL_TAG_HALUNA_BOREA            0x118A
+#define OBJ_EVENT_PAL_TAG_HALUNA_DRACO            0x118B
+#define OBJ_EVENT_PAL_TAG_HALUNA_AURELIA          0x118C
 #define OBJ_EVENT_PAL_TAG_NONE                    0x11FF
 
 // This + localId is used as the tileTag

@@ -30,7 +30,7 @@ def trainer(name, cls, pic, gender, music, mons, items=None, ai="Basic Trainer")
 
 # Arena 1 - Palmenhain, Wasser
 TRAINERS = {
-    "TRAINER_ROXANNE_1": trainer("KORALIA", "Leader", "Beauty", "Female", "Female", [
+    "TRAINER_ROXANNE_1": trainer("KORALIA", "Leader", "Leader Roxanne", "Female", "Female", [
         ("Wiglett", 12), ("Finizen", 12), ("Dewpider", 13), ("Clauncher", 14, "Sitrus Berry"),
     ], items=["Potion", "Potion"]),
     "TRAINER_JOSH": trainer("JANNIK", "Sailor", "Sailor", "Male", "Male", [
@@ -43,7 +43,7 @@ TRAINERS = {
         ("Tentacool", 10), ("Mareanie", 11), ("Bruxish", 12),
     ], ai="Check Bad Move"),
     # Arena 2 - Aschental, Boden
-    "TRAINER_BRAWLY_1": trainer("SANDRO", "Leader", "Hiker", "Male", "Male", [
+    "TRAINER_BRAWLY_1": trainer("SANDRO", "Leader", "Leader Brawly", "Male", "Male", [
         ("Sandile", 17), ("Hippopotas", 18), ("Drilbur", 18), ("Mudbray", 20, "Sitrus Berry"),
     ], items=["Super Potion", "Super Potion"]),
     "TRAINER_TAKAO": trainer("HUGO", "Hiker", "Hiker", "Male", "Hiker", [
@@ -56,7 +56,7 @@ TRAINERS = {
         ("Trapinch", 16), ("Silicobra", 17),
     ], ai="Check Bad Move"),
     # Arena 3 - Thermalstadt, Feuer
-    "TRAINER_FLANNERY_1": trainer("HELIOS", "Leader", "Kindler", "Male", "Male", [
+    "TRAINER_FLANNERY_1": trainer("HELIOS", "Leader", "Leader Flannery", "Male", "Male", [
         ("Salandit", 24), ("Litleo", 24), ("Charcadet", 25), ("Turtonator", 26, "Sitrus Berry"),
     ], items=["Super Potion", "Super Potion"]),
     "TRAINER_COLE": trainer("FINN", "Kindler", "Kindler", "Male", "Hiker", [
@@ -69,7 +69,7 @@ TRAINERS = {
         ("Rolycoly", 22), ("Torkoal", 24),
     ], ai="Check Bad Move"),
     # Arena 4 - Fallhoehe, Flug
-    "TRAINER_WINONA_1": trainer("FALKO", "Leader", "Bird Keeper", "Male", "Male", [
+    "TRAINER_WINONA_1": trainer("FALKO", "Leader", "Leader Winona", "Male", "Male", [
         ("Corvisquire", 30), ("Oricorio", 30), ("Hawlucha", 31), ("Toucannon", 32, "Sitrus Berry"),
     ], items=["Hyper Potion", "Hyper Potion"]),
     "TRAINER_JARED": trainer("PAUL", "Bird Keeper", "Bird Keeper", "Male", "Cool", [
@@ -82,7 +82,7 @@ TRAINERS = {
         ("Swablu", 28), ("Cutiefly", 28), ("Trumbeak", 29),
     ], ai="Check Bad Move"),
     # Arena 5 - Lianendorf, Pflanze
-    "TRAINER_WATTSON_1": trainer("FLORA", "Leader", "Aroma Lady", "Female", "Female", [
+    "TRAINER_WATTSON_1": trainer("FLORA", "Leader", "Leader Wattson", "Female", "Female", [
         ("Shiinotic", 35), ("Lurantis", 36), ("Comfey", 36), ("Tsareena", 38, "Sitrus Berry"),
     ], items=["Hyper Potion", "Hyper Potion"]),
     "TRAINER_SHAWN": trainer("JONAS", "Bug Maniac", "Bug Maniac", "Male", "Suspicious", [
@@ -95,7 +95,7 @@ TRAINERS = {
         ("Skiddo", 34), ("Bounsweet", 34),
     ], ai="Check Bad Move"),
     # Arena 6 - Duenenposten, Gestein
-    "TRAINER_NORMAN_1": trainer("ROCCO", "Leader", "Ruin Maniac", "Male", "Male", [
+    "TRAINER_NORMAN_1": trainer("ROCCO", "Leader", "Leader Norman", "Male", "Male", [
         ("Carbink", 41), ("Garganacl", 42), ("Glimmora", 42), ("Lycanroc", 44, "Sitrus Berry"),
     ], items=["Hyper Potion", "Hyper Potion"]),
     "TRAINER_RANDALL": trainer("ODA", "Hiker", "Hiker", "Male", "Hiker", [
@@ -108,7 +108,7 @@ TRAINERS = {
         ("Archen", 39), ("Tirtouga", 40),
     ], ai="Check Bad Move"),
     # Arena 7 - Sternhafen, Psycho
-    "TRAINER_TATE_AND_LIZA_1": trainer("SELENE", "Leader", "Psychic F", "Female", "Female", [
+    "TRAINER_TATE_AND_LIZA_1": trainer("SELENE", "Leader", "Leader Tate And Liza", "Female", "Female", [
         ("Oranguru", 47), ("Bruxish", 47), ("Hatterene", 48), ("Espathra", 50, "Sitrus Berry"),
     ], items=["Hyper Potion", "Full Restore"]),
     "TRAINER_PRESTON": trainer("VIKTOR", "Psychic", "Psychic M", "Male", "Intense", [
@@ -121,7 +121,7 @@ TRAINERS = {
         ("Flittle", 45), ("Rabsca", 46), ("Munna", 45),
     ], ai="Check Bad Move"),
     # Arena 8 - Perlendorf, Fee
-    "TRAINER_JUAN_1": trainer("PERLA", "Leader", "Lady", "Female", "Female", [
+    "TRAINER_JUAN_1": trainer("PERLA", "Leader", "Leader Juan", "Female", "Female", [
         ("Tinkaton", 52), ("Mimikyu", 53), ("Florges", 53), ("Sylveon", 55, "Sitrus Berry"),
     ], items=["Full Restore", "Full Restore"]),
     "TRAINER_ANDREA": trainer("AMELIE", "Beauty", "Beauty", "Female", "Female", [
@@ -134,19 +134,19 @@ TRAINERS = {
         ("Tinkatuff", 50), ("Whimsicott", 51), ("Azumarill", 51),
     ], ai="Check Bad Move"),
     # Gipfelliga - Top Vier und Champ
-    "TRAINER_SIDNEY": trainer("NOX", "Elite Four", "Cooltrainer M", "Male", "Elite Four", [
+    "TRAINER_SIDNEY": trainer("NOX", "Elite Four", "Elite Four Sidney", "Male", "Elite Four", [
         ("Zoroark", 61), ("Obstagoon", 61), ("Grimmsnarl", 62), ("Mabosstiff", 62), ("Kingambit", 63, "Sitrus Berry"),
     ], items=["Full Restore", "Full Restore"]),
-    "TRAINER_PHOEBE": trainer("MARA", "Elite Four", "Hex Maniac", "Female", "Elite Four", [
+    "TRAINER_PHOEBE": trainer("MARA", "Elite Four", "Elite Four Phoebe", "Female", "Elite Four", [
         ("Palossand", 62), ("Dhelmise", 62), ("Houndstone", 63), ("Ceruledge", 63), ("Gholdengo", 64, "Sitrus Berry"),
     ], items=["Full Restore", "Full Restore"]),
-    "TRAINER_GLACIA": trainer("BOREA", "Elite Four", "Expert F", "Female", "Elite Four", [
+    "TRAINER_GLACIA": trainer("BOREA", "Elite Four", "Elite Four Glacia", "Female", "Elite Four", [
         ("Frosmoth", 62), ("Crabominable", 62), ("Avalugg", 63), ("Cetitan", 63), ("Baxcalibur", 64, "Sitrus Berry"),
     ], items=["Full Restore", "Full Restore"]),
-    "TRAINER_DRAKE": trainer("DRACO", "Elite Four", "Dragon Tamer", "Male", "Elite Four", [
+    "TRAINER_DRAKE": trainer("DRACO", "Elite Four", "Elite Four Drake", "Male", "Elite Four", [
         ("Drampa", 63), ("Haxorus", 63), ("Goodra", 64), ("Dragapult", 64), ("Kommo-o", 65, "Sitrus Berry"),
     ], items=["Full Restore", "Full Restore"]),
-    "TRAINER_WALLACE": trainer("AURELIA", "Champion", "Cooltrainer F", "Female", "Female", [
+    "TRAINER_WALLACE": trainer("AURELIA", "Champion", "Champion Wallace", "Female", "Female", [
         ("Golisopod", 64), ("Salazzle", 64), ("Bewear", 65), ("Togekiss", 65), ("Garchomp", 65),
         ("Primarina", 66, "Sitrus Berry"),
     ], items=["Full Restore", "Full Restore", "Full Restore", "Full Restore"]),

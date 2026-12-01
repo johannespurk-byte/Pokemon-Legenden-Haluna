@@ -3755,7 +3755,7 @@ def palmenhain_arena():
     with open(path("data", "maps", "RustboroCity_Gym", "map.json"), encoding="utf-8") as f:
         src = json.load(f)["object_events"]
     leader, josh, tommy, guide, marc = src
-    objs = [gym_trainer("OBJ_EVENT_GFX_BEAUTY", leader, P + "_EventScript_Leader"),
+    objs = [gym_trainer("OBJ_EVENT_GFX_ROXANNE", leader, P + "_EventScript_Leader"),
             gym_trainer("OBJ_EVENT_GFX_SAILOR", josh, P + "_EventScript_Jannik"),
             gym_trainer("OBJ_EVENT_GFX_TUBER_F", tommy, P + "_EventScript_Lotta"),
             gym_trainer("OBJ_EVENT_GFX_MAN_2", guide, P + "_EventScript_Guide"),
@@ -3907,7 +3907,7 @@ def aschental_arena():
     with open(path("data", "maps", "DewfordTown_Gym", "map.json"), encoding="utf-8") as f:
         src = json.load(f)["object_events"]
     leader, takao, jocelyn, laura, guide = src[:5]
-    objs = [gym_trainer("OBJ_EVENT_GFX_HIKER", leader, P + "_EventScript_Leader"),
+    objs = [gym_trainer("OBJ_EVENT_GFX_BRAWLY", leader, P + "_EventScript_Leader"),
             gym_trainer("OBJ_EVENT_GFX_HIKER", takao, P + "_EventScript_Hugo"),
             gym_trainer("OBJ_EVENT_GFX_PICNICKER", jocelyn, P + "_EventScript_Ella"),
             gym_trainer("OBJ_EVENT_GFX_CAMPER", laura, P + "_EventScript_Tim"),
@@ -4060,12 +4060,11 @@ def thermalstadt_arena():
     with open(path("data", "maps", "RustboroCity_Gym", "map.json"), encoding="utf-8") as f:
         src = json.load(f)["object_events"]
     leader, josh, tommy, guide, marc = src
-    objs = [gym_trainer("OBJ_EVENT_GFX_HIKER", leader, P + "_EventScript_Leader"),
+    objs = [gym_trainer("OBJ_EVENT_GFX_FLANNERY", leader, P + "_EventScript_Leader"),
             gym_trainer("OBJ_EVENT_GFX_HIKER", josh, P + "_EventScript_Finn"),
             gym_trainer("OBJ_EVENT_GFX_BEAUTY", tommy, P + "_EventScript_Lena"),
             gym_trainer("OBJ_EVENT_GFX_MAN_2", guide, P + "_EventScript_Guide"),
             gym_trainer("OBJ_EVENT_GFX_HIKER", marc, P + "_EventScript_Karl")]
-    objs[0]["graphics_id"] = "OBJ_EVENT_GFX_EXPERT_M"
     return interior(P, "MAP_HALUNA_THERMALSTADT_ARENA", "RustboroCity_Gym", "MAP_HALUNA_THERMALSTADT", 4,
                     "MAPSEC_HALUNA_THERMALSTADT", "MUS_GYM", objs, scripts=THERMALSTADT_ARENA_SCRIPTS)
 
@@ -4213,7 +4212,7 @@ def fallhoehe_arena():
     with open(path("data", "maps", "FortreeCity_Gym", "map.json"), encoding="utf-8") as f:
         src = json.load(f)["object_events"]
     leader, jared, flint, ashley, _, guide = src[:6]
-    objs = [gym_trainer("OBJ_EVENT_GFX_EXPERT_M", leader, P + "_EventScript_Leader"),
+    objs = [gym_trainer("OBJ_EVENT_GFX_WINONA", leader, P + "_EventScript_Leader"),
             gym_trainer("OBJ_EVENT_GFX_MAN_5", jared, P + "_EventScript_Paul"),
             gym_trainer("OBJ_EVENT_GFX_CAMPER", flint, P + "_EventScript_Tobi"),
             gym_trainer("OBJ_EVENT_GFX_WOMAN_5", ashley, P + "_EventScript_Mira"),
@@ -4359,7 +4358,7 @@ def lianendorf_arena():
     with open(path("data", "maps", "DewfordTown_Gym", "map.json"), encoding="utf-8") as f:
         src = json.load(f)["object_events"]
     leader, takao, jocelyn, laura, guide = src[:5]
-    objs = [gym_trainer("OBJ_EVENT_GFX_WOMAN_4", leader, P + "_EventScript_Leader"),
+    objs = [gym_trainer("OBJ_EVENT_GFX_WATTSON", leader, P + "_EventScript_Leader"),
             gym_trainer("OBJ_EVENT_GFX_MANIAC", takao, P + "_EventScript_Jonas"),
             gym_trainer("OBJ_EVENT_GFX_WOMAN_2", jocelyn, P + "_EventScript_Rosa"),
             gym_trainer("OBJ_EVENT_GFX_CAMPER", laura, P + "_EventScript_Lukas"),
@@ -4513,7 +4512,7 @@ def duenenposten_arena():
     with open(path("data", "maps", "RustboroCity_Gym", "map.json"), encoding="utf-8") as f:
         src = json.load(f)["object_events"]
     leader, josh, tommy, guide, marc = src
-    objs = [gym_trainer("OBJ_EVENT_GFX_EXPERT_M", leader, P + "_EventScript_Leader"),
+    objs = [gym_trainer("OBJ_EVENT_GFX_NORMAN", leader, P + "_EventScript_Leader"),
             gym_trainer("OBJ_EVENT_GFX_HIKER", josh, P + "_EventScript_Oda"),
             gym_trainer("OBJ_EVENT_GFX_PICNICKER", tommy, P + "_EventScript_Greta"),
             gym_trainer("OBJ_EVENT_GFX_MAN_2", guide, P + "_EventScript_Guide"),
@@ -4665,12 +4664,11 @@ def sternhafen_arena():
     with open(path("data", "maps", "DewfordTown_Gym", "map.json"), encoding="utf-8") as f:
         src = json.load(f)["object_events"]
     leader, takao, jocelyn, laura, guide = src[:5]
-    objs = [gym_trainer("OBJ_EVENT_GFX_LASS", leader, P + "_EventScript_Leader"),
+    objs = [gym_trainer("OBJ_EVENT_GFX_TATE", leader, P + "_EventScript_Leader"),
             gym_trainer("OBJ_EVENT_GFX_PSYCHIC_M", takao, P + "_EventScript_Viktor"),
             gym_trainer("OBJ_EVENT_GFX_LASS", jocelyn, P + "_EventScript_Luna"),
             gym_trainer("OBJ_EVENT_GFX_HEX_MANIAC", laura, P + "_EventScript_Iris"),
             gym_trainer("OBJ_EVENT_GFX_MAN_2", guide, P + "_EventScript_Guide")]
-    objs[0]["graphics_id"] = "OBJ_EVENT_GFX_BEAUTY"
     return interior(P, "MAP_HALUNA_STERNHAFEN_ARENA", "DewfordTown_Gym", "MAP_HALUNA_STERNHAFEN", 5,
                     "MAPSEC_HALUNA_STERNHAFEN", "MUS_GYM", objs, scripts=STERNHAFEN_ARENA_SCRIPTS)
 
@@ -4816,7 +4814,7 @@ def perlendorf_arena():
     with open(path("data", "maps", "RustboroCity_Gym", "map.json"), encoding="utf-8") as f:
         src = json.load(f)["object_events"]
     leader, josh, tommy, guide, marc = src
-    objs = [gym_trainer("OBJ_EVENT_GFX_WOMAN_5", leader, P + "_EventScript_Leader"),
+    objs = [gym_trainer("OBJ_EVENT_GFX_JUAN", leader, P + "_EventScript_Leader"),
             gym_trainer("OBJ_EVENT_GFX_BEAUTY", josh, P + "_EventScript_Amelie"),
             gym_trainer("OBJ_EVENT_GFX_LASS", tommy, P + "_EventScript_Bella"),
             gym_trainer("OBJ_EVENT_GFX_MAN_2", guide, P + "_EventScript_Guide"),

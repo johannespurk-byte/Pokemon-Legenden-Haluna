@@ -22,12 +22,12 @@ MAPS = os.path.join(ROOT, "data", "maps")
 
 ROOMS = ["Hall1", "Hall2", "Hall3", "Hall4", "Hall5", "SidneysRoom", "PhoebesRoom", "GlaciasRoom",
          "DrakesRoom", "ChampionsRoom", "HallOfFame"]
-SPRITES = {
-    "OBJ_EVENT_GFX_SIDNEY": "OBJ_EVENT_GFX_MAN_5",
-    "OBJ_EVENT_GFX_PHOEBE": "OBJ_EVENT_GFX_HEX_MANIAC",
-    "OBJ_EVENT_GFX_GLACIA": "OBJ_EVENT_GFX_EXPERT_F",
-    "OBJ_EVENT_GFX_DRAKE": "OBJ_EVENT_GFX_EXPERT_M",
-    "OBJ_EVENT_GFX_WALLACE": "OBJ_EVENT_GFX_WOMAN_5",
+SPRITES = {   # the Hoenn slots now hold the Haluna characters (tools/haluna_characters/sprites.py)
+    "OBJ_EVENT_GFX_MAN_5": "OBJ_EVENT_GFX_SIDNEY",
+    "OBJ_EVENT_GFX_HEX_MANIAC": "OBJ_EVENT_GFX_PHOEBE",
+    "OBJ_EVENT_GFX_EXPERT_F": "OBJ_EVENT_GFX_GLACIA",
+    "OBJ_EVENT_GFX_EXPERT_M": "OBJ_EVENT_GFX_DRAKE",
+    "OBJ_EVENT_GFX_WOMAN_5": "OBJ_EVENT_GFX_WALLACE",
 }
 
 

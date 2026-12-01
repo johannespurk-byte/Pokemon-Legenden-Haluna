@@ -496,6 +496,19 @@ const u8 gInitialMovementTypeFacingDirections[NUM_MOVEMENT_TYPES] = {
 #include "data/object_events/object_event_graphics_info_followers.h"
 
 static const struct SpritePalette sObjectEventSpritePalettes[] = {
+    {gObjectEventPal_HalunaKoralia, OBJ_EVENT_PAL_TAG_HALUNA_KORALIA},
+    {gObjectEventPal_HalunaSandro, OBJ_EVENT_PAL_TAG_HALUNA_SANDRO},
+    {gObjectEventPal_HalunaHelios, OBJ_EVENT_PAL_TAG_HALUNA_HELIOS},
+    {gObjectEventPal_HalunaFalko, OBJ_EVENT_PAL_TAG_HALUNA_FALKO},
+    {gObjectEventPal_HalunaFlora, OBJ_EVENT_PAL_TAG_HALUNA_FLORA},
+    {gObjectEventPal_HalunaRocco, OBJ_EVENT_PAL_TAG_HALUNA_ROCCO},
+    {gObjectEventPal_HalunaSelene, OBJ_EVENT_PAL_TAG_HALUNA_SELENE},
+    {gObjectEventPal_HalunaPerla, OBJ_EVENT_PAL_TAG_HALUNA_PERLA},
+    {gObjectEventPal_HalunaNox, OBJ_EVENT_PAL_TAG_HALUNA_NOX},
+    {gObjectEventPal_HalunaMara, OBJ_EVENT_PAL_TAG_HALUNA_MARA},
+    {gObjectEventPal_HalunaBorea, OBJ_EVENT_PAL_TAG_HALUNA_BOREA},
+    {gObjectEventPal_HalunaDraco, OBJ_EVENT_PAL_TAG_HALUNA_DRACO},
+    {gObjectEventPal_HalunaAurelia, OBJ_EVENT_PAL_TAG_HALUNA_AURELIA},
     {gObjectEventPal_Npc1,                  OBJ_EVENT_PAL_TAG_NPC_1},
     {gObjectEventPal_Npc2,                  OBJ_EVENT_PAL_TAG_NPC_2},
     {gObjectEventPal_Npc3,                  OBJ_EVENT_PAL_TAG_NPC_3},
