@@ -23,6 +23,11 @@
       "map": "MAP_HALUNA_FALLHOEHE",
       "offset": 0,
       "direction": "down"
+    },
+    {
+      "map": "MAP_HALUNA_ROUTE_9",
+      "offset": 10,
+      "direction": "left"
     }
   ],
   "object_events": [

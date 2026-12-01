@@ -1421,7 +1421,8 @@ def route4():
         secondary="gTileset_Dewford", canvas=c, border=border,
         objects=obj, warps=[], bg=[],
         connections=[{"map": "MAP_HALUNA_THERMALSTADT", "offset": 0, "direction": "up"},
-                     {"map": "MAP_HALUNA_FALLHOEHE", "offset": 0, "direction": "down"}],
+                     {"map": "MAP_HALUNA_FALLHOEHE", "offset": 0, "direction": "down"},
+                     {"map": "MAP_HALUNA_ROUTE_9", "offset": 10, "direction": "left"}],
         scripts=ROUTE4_SCRIPTS,
     )
 
@@ -2727,7 +2728,7 @@ def perlendorf():
                door(22, 9, "MAP_HALUNA_PERLENDORF_HOUSE1"),
                door(5, 15, "MAP_HALUNA_PERLENDORF_PERLENHALLE"),
                door(10, 15, "MAP_HALUNA_PERLENDORF_HOUSE2")],
-        connections=[],
+        connections=[{"map": "MAP_HALUNA_ROUTE_9", "offset": 0, "direction": "right"}],
         scripts=PERLENDORF_SCRIPTS,
     )
 
@@ -2806,6 +2807,81 @@ def perlendorf_interiors():
          s("Mein Corasonn hat sich in die", "Lagune verliebt. Es will gar nicht", "mehr nach Hause kommen.")),
     ])
     return [pc, h1, hall, h2]
+
+
+# --------------------------------------------------------------------------
+# Route 9 - Seeroute von Perlendorf nach Osten zu Route 4
+# --------------------------------------------------------------------------
+def route9():
+    W, H = 48, 26
+    c = Canvas(W, H, WATER)
+    # two diagonal rock chains that form a winding channel
+    for i in range(6):
+        c.stamp(10 + i * 2, 2 + i * 3, SEA_ROCK)
+        c.stamp(30 - i * 2, 6 + i * 3, SEA_ROCK)
+    for x, y in ((4, 20), (22, 1), (40, 4), (43, 18), (36, 23), (6, 8)):
+        c.stamp(x, y, SEA_ROCK)
+    sandbank(c, 3, 13, 5)
+    sandbank(c, 20, 21, 6)
+    sandbank(c, 37, 11, 5)
+    border = [[WATER, WATER], [WATER, WATER]]
+
+    obj = [
+        npc("OBJ_EVENT_GFX_SWIMMER_F", 16, 6, "MOVEMENT_TYPE_WANDER_AROUND", 2, 2, "HalunaRoute9_EventScript_SwimmerF", elevation=1),
+        npc("OBJ_EVENT_GFX_SWIMMER_M", 33, 18, "MOVEMENT_TYPE_WANDER_UP_AND_DOWN", 0, 2, "HalunaRoute9_EventScript_SwimmerM", elevation=1),
+        npc("OBJ_EVENT_GFX_FISHERMAN", 39, 11, "MOVEMENT_TYPE_FACE_DOWN", 0, 0, "HalunaRoute9_EventScript_Fisherman", elevation=3),
+        npc("OBJ_EVENT_GFX_TUBER_M", 5, 13, "MOVEMENT_TYPE_FACE_RIGHT", 0, 0, "HalunaRoute9_EventScript_Tuber", elevation=3),
+    ]
+    return dict(
+        name="HalunaRoute9", id="MAP_HALUNA_ROUTE_9",
+        mapsec="MAPSEC_HALUNA_ROUTE_9", music="MUS_HALUNA_ROUTE", map_type="MAP_TYPE_ROUTE",
+        secondary="gTileset_Dewford", canvas=c, border=border,
+        objects=obj, warps=[], bg=[],
+        connections=[{"map": "MAP_HALUNA_PERLENDORF", "offset": 0, "direction": "left"},
+                     {"map": "MAP_HALUNA_ROUTE_4", "offset": -10, "direction": "right"}],
+        scripts=ROUTE9_SCRIPTS,
+    )
+
+
+ROUTE9_SCRIPTS = """HalunaRoute9_MapScripts::
+	.byte 0
+
+HalunaRoute9_EventScript_SwimmerF::
+	msgbox HalunaRoute9_Text_SwimmerF, MSGBOX_NPC
+	end
+
+HalunaRoute9_EventScript_SwimmerM::
+	msgbox HalunaRoute9_Text_SwimmerM, MSGBOX_NPC
+	end
+
+HalunaRoute9_EventScript_Fisherman::
+	msgbox HalunaRoute9_Text_Fisherman, MSGBOX_NPC
+	end
+
+HalunaRoute9_EventScript_Tuber::
+	msgbox HalunaRoute9_Text_Tuber, MSGBOX_NPC
+	end
+
+HalunaRoute9_Text_SwimmerF:
+	.string "Die Felsen hier bilden einen\\n"
+	.string "Kanal. Folge ihm, dann kommst du\\l"
+	.string "sicher nach Perlendorf!$"
+
+HalunaRoute9_Text_SwimmerM:
+	.string "Nachts leuchten hier Lampi unter\\n"
+	.string "Wasser. Es sieht aus wie ein\\l"
+	.string "Sternenhimmel im Meer!$"
+
+HalunaRoute9_Text_Fisherman:
+	.string "Mit der Superangel habe ich hier\\n"
+	.string "schon ein Wailord gesehen. Gefangen\\l"
+	.string "habe ich es natürlich nicht…$"
+
+HalunaRoute9_Text_Tuber:
+	.string "Ich warte auf die Ebbe. Dann kann\\n"
+	.string "ich bis nach Perlendorf laufen!\\l"
+	.string "…Glaube ich.$"
+"""
 
 def duenenposten_interiors():
     town, sec, mus = "MAP_HALUNA_DUENENPOSTEN", "MAPSEC_HALUNA_DUENENPOSTEN", "MUS_HALUNA_TOWN"
@@ -3065,7 +3141,7 @@ def write_map_json(m, layout_id):
             f.write(text)
 
 
-MAPS = [muschelbucht, route1, palmenhain, route2, korallenriff, aschental, route3, glutkrater, thermalstadt, route4, fallhoehe, route5, lianendorf, dschungelruinen, route6, duenenposten, route7, sternhafen, salzhoehle, salzhoehle_kammer, route8, himmelspfad, gipfelliga, perlendorf]
+MAPS = [muschelbucht, route1, palmenhain, route2, korallenriff, aschental, route3, glutkrater, thermalstadt, route4, fallhoehe, route5, lianendorf, dschungelruinen, route6, duenenposten, route7, sternhafen, salzhoehle, salzhoehle_kammer, route8, himmelspfad, gipfelliga, perlendorf, route9]
 INTERIORS = [muschelbucht_interiors, palmenhain_interiors, aschental_interiors, thermalstadt_interiors, fallhoehe_interiors, lianendorf_interiors, duenenposten_interiors, sternhafen_interiors, gipfelliga_interiors, perlendorf_interiors]
 
 HEAL_LOCATIONS = [

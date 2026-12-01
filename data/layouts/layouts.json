@@ -9587,6 +9587,17 @@
       "border_filepath": "data/layouts/HalunaPerlendorf/border.bin",
       "blockdata_filepath": "data/layouts/HalunaPerlendorf/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_HALUNA_ROUTE_9",
+      "name": "HalunaRoute9_Layout",
+      "width": 48,
+      "height": 26,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Dewford",
+      "border_filepath": "data/layouts/HalunaRoute9/border.bin",
+      "blockdata_filepath": "data/layouts/HalunaRoute9/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }
