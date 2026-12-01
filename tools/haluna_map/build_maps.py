@@ -180,6 +180,14 @@ JUNGLE_MART = cut(FOR, 3, 11, 4, 4)       # door at local (1, 3)
 TREEHOUSE_A = cut(FOR, 8, 1, 5, 6)        # door at local (2, 2), ladder below it
 TREEHOUSE_B = cut(FOR, 23, 1, 5, 6)       # door at local (2, 2)
 WATERFALL = cut(R119, 15, 20, 7, 13)      # river on the cliff, the falls and the pool below
+JUNGLE_DIRT = [[typ(0x258), typ(0x259), typ(0x25A)],
+               [typ(0x260), typ(0x261), typ(0x262)],
+               [typ(0x268), typ(0x269), typ(0x26A)]]
+
+
+def jungle(x, y):
+    """Dense jungle canopy (blocks movement)."""
+    return typ(0x0C6) if (x * 3 + y * 5) % 3 == 0 else typ(0x0C7)
 
 
 def ash_forest(x, y):
@@ -1485,7 +1493,8 @@ def fallhoehe():
                door(3, 22, "MAP_HALUNA_FALLHOEHE_MART"),
                door(15, 12, "MAP_HALUNA_FALLHOEHE_HOUSE1"),
                door(28, 18, "MAP_HALUNA_FALLHOEHE_HOUSE2")],
-        connections=[{"map": "MAP_HALUNA_ROUTE_4", "offset": 0, "direction": "up"}],
+        connections=[{"map": "MAP_HALUNA_ROUTE_4", "offset": 0, "direction": "up"},
+                     {"map": "MAP_HALUNA_ROUTE_5", "offset": 12, "direction": "left"}],
         scripts=FALLHOEHE_SCRIPTS,
     )
 
@@ -1525,6 +1534,78 @@ HalunaFallhoehe_Text_Girl:
 HalunaFallhoehe_Text_Sailor:
 	.string "Die Fähre zurück nach Thermalstadt\\n"
 	.string "fährt, sobald sich der Nebel lichtet.$"
+"""
+
+
+# --------------------------------------------------------------------------
+# Route 5 - Dschungelpfad von Fallhoehe nach Westen und Sueden zu Lianendorf
+# --------------------------------------------------------------------------
+def route5():
+    W, H = 40, 40
+    c = Canvas(W, H, 0)
+    c.rect(0, 0, W, H, jungle)
+    open_ground = (cells_rect(4, 3, 33, 9) | cells_rect(3, 12, 12, 26) | cells_rect(15, 16, 16, 12)
+                   | cells_rect(30, 28, 7, 8) | cells_rect(36, 5, 4, 5))
+    for (x, y) in open_ground:
+        c.set(x, y, GRASS)
+    # tall jungle grass (overworld encounters)
+    for x0, y0, w, h in ((6, 4, 8, 4), (20, 4, 9, 3), (16, 17, 6, 5), (24, 21, 6, 6),
+                         (4, 22, 4, 8), (11, 30, 3, 6), (31, 29, 5, 6), (30, 8, 5, 3)):
+        c.rect(x0, y0, w, h, TALL_GRASS)
+    # jungle pond (surfing and fishing)
+    patch(c, 17, 9, 7, 5, POND)
+    # dirt path: east entrance (y 6-8) -> west, then south to Lianendorf (x 6-8)
+    path = cells_rect(6, 6, W - 6, 3) | cells_rect(6, 6, 3, H - 6) | cells_rect(9, 18, 6, 3) | cells_rect(14, 18, 3, 8)
+    autotile(c, path, JUNGLE_DIRT)
+    c.set(10, 5, SIGN)
+    border = [[jungle(0, 0), jungle(1, 0)], [jungle(0, 1), jungle(1, 1)]]
+
+    obj = [
+        npc("OBJ_EVENT_GFX_BUG_CATCHER", 26, 22, "MOVEMENT_TYPE_WANDER_AROUND", 2, 2, "HalunaRoute5_EventScript_BugCatcher"),
+        npc("OBJ_EVENT_GFX_PICNICKER", 20, 15, "MOVEMENT_TYPE_FACE_UP", 0, 0, "HalunaRoute5_EventScript_Picnicker"),
+        npc("OBJ_EVENT_GFX_BREAKABLE_ROCK", 32, 33, "MOVEMENT_TYPE_LOOK_AROUND", 0, 0, "EventScript_RockSmash", flag="FLAG_TEMP_11"),
+        npc("OBJ_EVENT_GFX_BREAKABLE_ROCK", 4, 34, "MOVEMENT_TYPE_LOOK_AROUND", 0, 0, "EventScript_RockSmash", flag="FLAG_TEMP_12"),
+        npc("OBJ_EVENT_GFX_BREAKABLE_ROCK", 37, 9, "MOVEMENT_TYPE_LOOK_AROUND", 0, 0, "EventScript_RockSmash", flag="FLAG_TEMP_13"),
+    ]
+    bg = [sign(10, 5, "HalunaRoute5_EventScript_Sign")]
+    return dict(
+        name="HalunaRoute5", id="MAP_HALUNA_ROUTE_5",
+        mapsec="MAPSEC_HALUNA_ROUTE_5", music="MUS_HALUNA_ROUTE", map_type="MAP_TYPE_ROUTE",
+        secondary="gTileset_Fortree", canvas=c, border=border, weather="WEATHER_FOG_HORIZONTAL",
+        objects=obj, warps=[], bg=bg,
+        connections=[{"map": "MAP_HALUNA_FALLHOEHE", "offset": -12, "direction": "right"}],
+        scripts=ROUTE5_SCRIPTS,
+    )
+
+
+ROUTE5_SCRIPTS = """HalunaRoute5_MapScripts::
+	.byte 0
+
+HalunaRoute5_EventScript_Sign::
+	msgbox HalunaRoute5_Text_Sign, MSGBOX_SIGN
+	end
+
+HalunaRoute5_EventScript_BugCatcher::
+	msgbox HalunaRoute5_Text_BugCatcher, MSGBOX_NPC
+	end
+
+HalunaRoute5_EventScript_Picnicker::
+	msgbox HalunaRoute5_Text_Picnicker, MSGBOX_NPC
+	end
+
+HalunaRoute5_Text_Sign:
+	.string "ROUTE 5\\n"
+	.string "Osten: FALLHÖHE\\l"
+	.string "Süden: LIANENDORF$"
+
+HalunaRoute5_Text_BugCatcher:
+	.string "Im Dschungelgras sitzen Imantis.\\n"
+	.string "Die sehen aus wie Blätter, bis sie\\l"
+	.string "dich plötzlich anschauen!$"
+
+HalunaRoute5_Text_Picnicker:
+	.string "An diesem Teich trinken nachts die\\n"
+	.string "Pokémon aus dem ganzen Wald.$"
 """
 
 
@@ -1674,7 +1755,7 @@ def write_map_json(m, layout_id):
             f.write(text)
 
 
-MAPS = [muschelbucht, route1, palmenhain, route2, korallenriff, aschental, route3, glutkrater, thermalstadt, route4, fallhoehe]
+MAPS = [muschelbucht, route1, palmenhain, route2, korallenriff, aschental, route3, glutkrater, thermalstadt, route4, fallhoehe, route5]
 INTERIORS = [muschelbucht_interiors, palmenhain_interiors, aschental_interiors, thermalstadt_interiors, fallhoehe_interiors]
 
 HEAL_LOCATIONS = [
