@@ -1573,7 +1573,8 @@ def route5():
         mapsec="MAPSEC_HALUNA_ROUTE_5", music="MUS_HALUNA_ROUTE", map_type="MAP_TYPE_ROUTE",
         secondary="gTileset_Fortree", canvas=c, border=border, weather="WEATHER_FOG_HORIZONTAL",
         objects=obj, warps=[], bg=bg,
-        connections=[{"map": "MAP_HALUNA_FALLHOEHE", "offset": -12, "direction": "right"}],
+        connections=[{"map": "MAP_HALUNA_FALLHOEHE", "offset": -12, "direction": "right"},
+                     {"map": "MAP_HALUNA_LIANENDORF", "offset": 0, "direction": "down"}],
         scripts=ROUTE5_SCRIPTS,
     )
 
@@ -1607,6 +1608,124 @@ HalunaRoute5_Text_Picnicker:
 	.string "An diesem Teich trinken nachts die\\n"
 	.string "Pokémon aus dem ganzen Wald.$"
 """
+
+
+# --------------------------------------------------------------------------
+# Lianendorf - Baumhausdorf im Dschungel, Hafen fuer Route 6 nach Westen
+# --------------------------------------------------------------------------
+def lianendorf():
+    W, H = 36, 30
+    c = Canvas(W, H, GRASS)
+    c.rect(0, 0, W, 2, jungle)
+    c.rect(0, 2, 2, 19, jungle)
+    c.rect(W - 2, 2, 2, 19, jungle)
+    c.rect(9, 0, W - 9, 3, jungle)
+    c.rect(2, 0, 4, 2, jungle)
+    # jungle grass at the edge of the village (overworld encounters)
+    for x0, y0, w, h in ((2, 15, 6, 5), (27, 3, 7, 4), (28, 14, 6, 6), (14, 3, 6, 2)):
+        c.rect(x0, y0, w, h, TALL_GRASS)
+    # dirt paths: from Route 5 (north, x 6-8) through the village to the harbour
+    path = (cells_rect(6, 0, 3, 13) | cells_rect(6, 10, 22, 3) | cells_rect(16, 10, 3, 10)
+            | cells_rect(25, 10, 3, 4))
+    autotile(c, path, JUNGLE_DIRT)
+    # treehouses on the canopy and the Pokemon Center
+    c.stamp(10, 4, TREEHOUSE_A)                # door (12, 6)
+    c.stamp(20, 3, TREEHOUSE_B)                # door (22, 5)
+    c.stamp(21, 13, TREEHOUSE_A)               # door (23, 15)
+    c.stamp(9, 14, JUNGLE_PC)                  # door (10, 17)
+    c.set(5, 12, SIGN)
+    # beach and the sea in the south (Route 6 leaves to the west)
+    for x in range(W):
+        c.set(x, 21, SAND_PATCH[0][1])
+    c.rect(0, 22, W, 1, SAND)
+    c.rect(0, 23, W, 1, SHORE_TOP)
+    c.rect(0, 24, W, H - 24, WATER)
+    border = [[jungle(0, 0), jungle(1, 0)], [jungle(0, 1), jungle(1, 1)]]
+
+    obj = [
+        npc("OBJ_EVENT_GFX_NINJA_BOY", 14, 11, "MOVEMENT_TYPE_WANDER_LEFT_AND_RIGHT", 2, 0, "HalunaLianendorf_EventScript_Boy"),
+        npc("OBJ_EVENT_GFX_WOMAN_4", 20, 18, "MOVEMENT_TYPE_WANDER_AROUND", 1, 1, "HalunaLianendorf_EventScript_Woman"),
+        npc("OBJ_EVENT_GFX_SAILOR", 17, 22, "MOVEMENT_TYPE_FACE_DOWN", 0, 0, "HalunaLianendorf_EventScript_Sailor"),
+    ]
+    bg = [
+        sign(5, 12, "HalunaLianendorf_EventScript_TownSign"),
+        sign(11, 17, "Common_EventScript_ShowPokemonCenterSign", facing="BG_EVENT_PLAYER_FACING_NORTH"),
+    ]
+    return dict(
+        name="HalunaLianendorf", id="MAP_HALUNA_LIANENDORF",
+        mapsec="MAPSEC_HALUNA_LIANENDORF", music="MUS_HALUNA_TOWN", map_type="MAP_TYPE_TOWN",
+        secondary="gTileset_Fortree", canvas=c, border=border, weather="WEATHER_FOG_HORIZONTAL",
+        objects=obj, bg=bg,
+        warps=[door(10, 17, "MAP_HALUNA_LIANENDORF_POKEMON_CENTER_1F"),
+               door(12, 6, "MAP_HALUNA_LIANENDORF_HOUSE1"),
+               door(22, 5, "MAP_HALUNA_LIANENDORF_HOUSE2"),
+               door(23, 15, "MAP_HALUNA_LIANENDORF_HOUSE3")],
+        connections=[{"map": "MAP_HALUNA_ROUTE_5", "offset": 0, "direction": "up"}],
+        scripts=LIANENDORF_SCRIPTS,
+    )
+
+
+LIANENDORF_SCRIPTS = """HalunaLianendorf_MapScripts::
+	.byte 0
+
+HalunaLianendorf_EventScript_TownSign::
+	msgbox HalunaLianendorf_Text_TownSign, MSGBOX_SIGN
+	end
+
+HalunaLianendorf_EventScript_Boy::
+	msgbox HalunaLianendorf_Text_Boy, MSGBOX_NPC
+	end
+
+HalunaLianendorf_EventScript_Woman::
+	msgbox HalunaLianendorf_Text_Woman, MSGBOX_NPC
+	end
+
+HalunaLianendorf_EventScript_Sailor::
+	msgbox HalunaLianendorf_Text_Sailor, MSGBOX_NPC
+	end
+
+HalunaLianendorf_Text_TownSign:
+	.string "LIANENDORF\\n"
+	.string "“Wir wohnen mit den Pokémon in\\l"
+	.string "den Baumkronen.”$"
+
+HalunaLianendorf_Text_Boy:
+	.string "Ich kann schneller klettern als\\n"
+	.string "ein Passimian! Na gut, fast.$"
+
+HalunaLianendorf_Text_Woman:
+	.string "Im Dschungel südlich vom Dorf\\n"
+	.string "liegen alte Ruinen. Dort spukt es\\l"
+	.string "angeblich ...$"
+
+HalunaLianendorf_Text_Sailor:
+	.string "Westlich von hier liegt Route 6.\\n"
+	.string "Sie führt übers Meer bis zur\\l"
+	.string "Sichelinsel.$"
+"""
+
+
+def lianendorf_interiors():
+    town, sec, mus = "MAP_HALUNA_LIANENDORF", "MAPSEC_HALUNA_LIANENDORF", "MUS_HALUNA_TOWN"
+    pc = nurse_room("HalunaLianendorf_PokemonCenter_1F", "MAP_HALUNA_LIANENDORF_POKEMON_CENTER_1F",
+                    town, 0, sec, "MUS_POKE_CENTER", "HEAL_LOCATION_HALUNA_LIANENDORF", "OBJ_EVENT_GFX_HIKER",
+                    s("Die Baumhäuser sind durch Lianen", "verbunden. Nachts schaukeln dort", "die Tukanon hin und her."))
+    h1 = talk_room("HalunaLianendorf_House1", "MAP_HALUNA_LIANENDORF_HOUSE1", "FortreeCity_House3",
+                   town, 1, sec, mus, [
+        ("OBJ_EVENT_GFX_OLD_WOMAN", 3, 2, "MOVEMENT_TYPE_FACE_DOWN",
+         s("Ein Curelei bringt mir jeden", "Morgen frische Blumen. Wie lieb!")),
+    ])
+    h2 = talk_room("HalunaLianendorf_House2", "MAP_HALUNA_LIANENDORF_HOUSE2", "FortreeCity_House4",
+                   town, 2, sec, mus, [
+        ("OBJ_EVENT_GFX_MAN_1", 4, 3, "MOVEMENT_TYPE_WANDER_AROUND",
+         s("Squawkabilly klauen hier alles,", "was glänzt. Sogar meine Brille!")),
+    ])
+    h3 = talk_room("HalunaLianendorf_House3", "MAP_HALUNA_LIANENDORF_HOUSE3", "FortreeCity_House5",
+                   town, 3, sec, mus, [
+        ("OBJ_EVENT_GFX_LITTLE_GIRL", 3, 3, "MOVEMENT_TYPE_WANDER_AROUND",
+         s("Von unserem Baumhaus aus sieht", "man bei klarer Sicht die", "Himmelsinsel!")),
+    ])
+    return [pc, h1, h2, h3]
 
 
 def fallhoehe_interiors():
@@ -1755,8 +1874,8 @@ def write_map_json(m, layout_id):
             f.write(text)
 
 
-MAPS = [muschelbucht, route1, palmenhain, route2, korallenriff, aschental, route3, glutkrater, thermalstadt, route4, fallhoehe, route5]
-INTERIORS = [muschelbucht_interiors, palmenhain_interiors, aschental_interiors, thermalstadt_interiors, fallhoehe_interiors]
+MAPS = [muschelbucht, route1, palmenhain, route2, korallenriff, aschental, route3, glutkrater, thermalstadt, route4, fallhoehe, route5, lianendorf]
+INTERIORS = [muschelbucht_interiors, palmenhain_interiors, aschental_interiors, thermalstadt_interiors, fallhoehe_interiors, lianendorf_interiors]
 
 HEAL_LOCATIONS = [
     {"id": "HEAL_LOCATION_HALUNA_MUSCHELBUCHT", "map": "MAP_HALUNA_MUSCHELBUCHT", "x": 4, "y": 14,
@@ -1774,6 +1893,9 @@ HEAL_LOCATIONS = [
     {"id": "HEAL_LOCATION_HALUNA_FALLHOEHE", "map": "MAP_HALUNA_FALLHOEHE", "x": 3, "y": 14,
      "respawn_map": "MAP_HALUNA_FALLHOEHE_POKEMON_CENTER_1F",
      "respawn_npc": "LOCALID_HALUNA_FALLHOEHE_POKEMON_CENTER_1F_NURSE"},
+    {"id": "HEAL_LOCATION_HALUNA_LIANENDORF", "map": "MAP_HALUNA_LIANENDORF", "x": 10, "y": 18,
+     "respawn_map": "MAP_HALUNA_LIANENDORF_POKEMON_CENTER_1F",
+     "respawn_npc": "LOCALID_HALUNA_LIANENDORF_POKEMON_CENTER_1F_NURSE"},
 ]
 
 

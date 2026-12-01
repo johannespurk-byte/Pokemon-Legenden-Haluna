@@ -389,6 +389,14 @@
       "y": 14,
       "respawn_map": "MAP_HALUNA_FALLHOEHE_POKEMON_CENTER_1F",
       "respawn_npc": "LOCALID_HALUNA_FALLHOEHE_POKEMON_CENTER_1F_NURSE"
+    },
+    {
+      "id": "HEAL_LOCATION_HALUNA_LIANENDORF",
+      "map": "MAP_HALUNA_LIANENDORF",
+      "x": 10,
+      "y": 18,
+      "respawn_map": "MAP_HALUNA_LIANENDORF_POKEMON_CENTER_1F",
+      "respawn_npc": "LOCALID_HALUNA_LIANENDORF_POKEMON_CENTER_1F_NURSE"
     }
   ]
 }

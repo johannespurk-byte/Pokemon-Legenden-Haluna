@@ -18,6 +18,11 @@
       "map": "MAP_HALUNA_FALLHOEHE",
       "offset": -12,
       "direction": "right"
+    },
+    {
+      "map": "MAP_HALUNA_LIANENDORF",
+      "offset": 0,
+      "direction": "down"
     }
   ],
   "object_events": [

@@ -9455,6 +9455,17 @@
       "border_filepath": "data/layouts/HalunaRoute5/border.bin",
       "blockdata_filepath": "data/layouts/HalunaRoute5/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_HALUNA_LIANENDORF",
+      "name": "HalunaLianendorf_Layout",
+      "width": 36,
+      "height": 30,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Fortree",
+      "border_filepath": "data/layouts/HalunaLianendorf/border.bin",
+      "blockdata_filepath": "data/layouts/HalunaLianendorf/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }
