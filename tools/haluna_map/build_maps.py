@@ -1665,7 +1665,8 @@ def lianendorf():
                door(12, 6, "MAP_HALUNA_LIANENDORF_HOUSE1"),
                door(22, 5, "MAP_HALUNA_LIANENDORF_HOUSE2"),
                door(23, 15, "MAP_HALUNA_LIANENDORF_HOUSE3")],
-        connections=[{"map": "MAP_HALUNA_ROUTE_5", "offset": 0, "direction": "up"}],
+        connections=[{"map": "MAP_HALUNA_ROUTE_5", "offset": 0, "direction": "up"},
+                     {"map": "MAP_HALUNA_ROUTE_6", "offset": 14, "direction": "left"}],
         scripts=LIANENDORF_SCRIPTS,
     )
 
@@ -1707,6 +1708,65 @@ HalunaLianendorf_Text_Sailor:
 	.string "Westlich von hier liegt Route 6.\\n"
 	.string "Sie führt übers Meer bis zur\\l"
 	.string "Sichelinsel.$"
+"""
+
+
+# --------------------------------------------------------------------------
+# Route 6 - Seeroute von Lianendorf nach Westen zur Sichelinsel
+# --------------------------------------------------------------------------
+def route6():
+    W, H = 64, 24
+    c = Canvas(W, H, WATER)
+    for x, y in ((6, 4), (17, 18), (26, 3), (38, 14), (44, 2), (55, 19), (59, 7), (12, 12), (49, 10)):
+        c.stamp(x, y, SEA_ROCK)
+    sandbank(c, 20, 9, 6)
+    sandbank(c, 33, 19, 4)
+    sandbank(c, 52, 13, 5)
+    sandbank(c, 3, 17, 4)
+    border = [[WATER, WATER], [WATER, WATER]]
+
+    obj = [
+        npc("OBJ_EVENT_GFX_SWIMMER_F", 30, 6, "MOVEMENT_TYPE_WANDER_AROUND", 2, 2, "HalunaRoute6_EventScript_SwimmerF", elevation=1),
+        npc("OBJ_EVENT_GFX_SWIMMER_M", 45, 17, "MOVEMENT_TYPE_WANDER_AROUND", 2, 2, "HalunaRoute6_EventScript_SwimmerM", elevation=1),
+        npc("OBJ_EVENT_GFX_FISHERMAN", 22, 9, "MOVEMENT_TYPE_FACE_DOWN", 0, 0, "HalunaRoute6_EventScript_Fisherman", elevation=3),
+    ]
+    return dict(
+        name="HalunaRoute6", id="MAP_HALUNA_ROUTE_6",
+        mapsec="MAPSEC_HALUNA_ROUTE_6", music="MUS_HALUNA_ROUTE", map_type="MAP_TYPE_ROUTE",
+        secondary="gTileset_Dewford", canvas=c, border=border,
+        objects=obj, warps=[], bg=[],
+        connections=[{"map": "MAP_HALUNA_LIANENDORF", "offset": -14, "direction": "right"}],
+        scripts=ROUTE6_SCRIPTS,
+    )
+
+
+ROUTE6_SCRIPTS = """HalunaRoute6_MapScripts::
+	.byte 0
+
+HalunaRoute6_EventScript_SwimmerF::
+	msgbox HalunaRoute6_Text_SwimmerF, MSGBOX_NPC
+	end
+
+HalunaRoute6_EventScript_SwimmerM::
+	msgbox HalunaRoute6_Text_SwimmerM, MSGBOX_NPC
+	end
+
+HalunaRoute6_EventScript_Fisherman::
+	msgbox HalunaRoute6_Text_Fisherman, MSGBOX_NPC
+	end
+
+HalunaRoute6_Text_SwimmerF:
+	.string "Im Westen siehst du schon die\\n"
+	.string "gelben Dünen der Sichelinsel!$"
+
+HalunaRoute6_Text_SwimmerM:
+	.string "Unter mir ist gerade ein riesiger\\n"
+	.string "Schatten vorbeigeschwommen.\\l"
+	.string "Ich schwimme jetzt schneller!$"
+
+HalunaRoute6_Text_Fisherman:
+	.string "Heute hat ein Agiluza angebissen.\\n"
+	.string "Es war schneller als meine Angel!$"
 """
 
 
@@ -1943,7 +2003,7 @@ def write_map_json(m, layout_id):
             f.write(text)
 
 
-MAPS = [muschelbucht, route1, palmenhain, route2, korallenriff, aschental, route3, glutkrater, thermalstadt, route4, fallhoehe, route5, lianendorf, dschungelruinen]
+MAPS = [muschelbucht, route1, palmenhain, route2, korallenriff, aschental, route3, glutkrater, thermalstadt, route4, fallhoehe, route5, lianendorf, dschungelruinen, route6]
 INTERIORS = [muschelbucht_interiors, palmenhain_interiors, aschental_interiors, thermalstadt_interiors, fallhoehe_interiors, lianendorf_interiors]
 
 HEAL_LOCATIONS = [

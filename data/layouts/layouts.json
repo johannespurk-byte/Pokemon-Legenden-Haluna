@@ -9477,6 +9477,17 @@
       "border_filepath": "data/layouts/HalunaDschungelruinen/border.bin",
       "blockdata_filepath": "data/layouts/HalunaDschungelruinen/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_HALUNA_ROUTE_6",
+      "name": "HalunaRoute6_Layout",
+      "width": 64,
+      "height": 24,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Dewford",
+      "border_filepath": "data/layouts/HalunaRoute6/border.bin",
+      "blockdata_filepath": "data/layouts/HalunaRoute6/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }
