@@ -2122,8 +2122,10 @@ def sternhafen():
     c.stamp(15, 27, HARBOR_HOUSE)            # door (16, 30)
     # the park with tall grass in the south-east
     c.rect(23, 26, 14, 11, TALL_GRASS)
-    for x, y in ((26, 25), (33, 25), (22, 30), (9, 35), (14, 36), (18, 35), (2, 18), (3, 27)):
+    for x, y in ((26, 25), (37, 25), (22, 30), (9, 35), (14, 36), (18, 35), (2, 18), (3, 27)):
         c.set(x, y, FLOWERS)
+    c.stamp(31, 25, STAR_DOME)               # Arena in the park, door (33, 29)
+    c.set(33, 30, GRASS)
     c.rect(9, 34, 13, 1, GRASS)
     c.set(3, 21, SIGN)
     c.set(22, 25, SIGN)
@@ -2152,7 +2154,8 @@ def sternhafen():
                door(14, 21, "MAP_HALUNA_STERNHAFEN_MART"),
                door(32, 21, "MAP_HALUNA_STERNHAFEN_HAFENHALLE"),
                door(11, 30, "MAP_HALUNA_STERNHAFEN_HOUSE1"),
-               door(16, 30, "MAP_HALUNA_STERNHAFEN_HOUSE2")],
+               door(16, 30, "MAP_HALUNA_STERNHAFEN_HOUSE2"),
+               door(33, 29, "MAP_HALUNA_STERNHAFEN_ARENA")],
         connections=[{"map": "MAP_HALUNA_ROUTE_7", "offset": 0, "direction": "down"},
                      {"map": "MAP_HALUNA_ROUTE_8", "offset": 0, "direction": "right"}],
         scripts=STERNHAFEN_SCRIPTS,
@@ -2271,7 +2274,7 @@ def sternhafen_interiors():
         ("OBJ_EVENT_GFX_FISHERMAN", 4, 4, "MOVEMENT_TYPE_FACE_DOWN",
          s("Mit der Superangel habe ich im", "Hafen ein Quabbel gefangen. Oder", "es hat mich gefangen.")),
     ])
-    return [pc, mart, hall, h1, h2]
+    return [pc, mart, hall, h1, h2, sternhafen_arena()]
 
 
 
@@ -4477,6 +4480,160 @@ HalunaDuenenposten_Arena_Text_EmilDefeat:
 HalunaDuenenposten_Arena_Text_EmilPost:
 	.string "Vielleicht liegen in der Salzhöhle\\n"
 	.string "noch mehr Fossilien.$"
+"""
+
+
+STAR_DOME = cut(SLA, 8, 8, 5, 5)               # Slateport's dome hall as the star gym, door at local (2, 4)
+
+
+def sternhafen_arena():
+    P = "HalunaSternhafen_Arena"
+    with open(path("data", "maps", "DewfordTown_Gym", "map.json"), encoding="utf-8") as f:
+        src = json.load(f)["object_events"]
+    leader, takao, jocelyn, laura, guide = src[:5]
+    objs = [gym_trainer("OBJ_EVENT_GFX_LASS", leader, P + "_EventScript_Leader"),
+            gym_trainer("OBJ_EVENT_GFX_PSYCHIC_M", takao, P + "_EventScript_Viktor"),
+            gym_trainer("OBJ_EVENT_GFX_LASS", jocelyn, P + "_EventScript_Luna"),
+            gym_trainer("OBJ_EVENT_GFX_HEX_MANIAC", laura, P + "_EventScript_Iris"),
+            gym_trainer("OBJ_EVENT_GFX_MAN_2", guide, P + "_EventScript_Guide")]
+    objs[0]["graphics_id"] = "OBJ_EVENT_GFX_BEAUTY"
+    return interior(P, "MAP_HALUNA_STERNHAFEN_ARENA", "DewfordTown_Gym", "MAP_HALUNA_STERNHAFEN", 5,
+                    "MAPSEC_HALUNA_STERNHAFEN", "MUS_GYM", objs, scripts=STERNHAFEN_ARENA_SCRIPTS)
+
+
+STERNHAFEN_ARENA_SCRIPTS = """HalunaSternhafen_Arena_MapScripts::
+	.byte 0
+
+HalunaSternhafen_Arena_EventScript_Leader::
+	trainerbattle_single TRAINER_TATE_AND_LIZA_1, HalunaSternhafen_Arena_Text_LeaderIntro, HalunaSternhafen_Arena_Text_LeaderDefeat, HalunaSternhafen_Arena_EventScript_LeaderDefeated, NO_MUSIC
+	goto_if_unset FLAG_RECEIVED_TM_CALM_MIND, HalunaSternhafen_Arena_EventScript_GiveTM
+	msgbox HalunaSternhafen_Arena_Text_LeaderPostBattle, MSGBOX_DEFAULT
+	release
+	end
+
+HalunaSternhafen_Arena_EventScript_LeaderDefeated::
+	message HalunaSternhafen_Arena_Text_ReceivedBadge
+	waitmessage
+	call Common_EventScript_PlayGymBadgeFanfare
+	msgbox HalunaSternhafen_Arena_Text_BadgeInfo, MSGBOX_DEFAULT
+	setflag FLAG_DEFEATED_MOSSDEEP_GYM
+	setflag FLAG_BADGE07_GET
+	setvar VAR_0x8008, 7
+	call Common_EventScript_SetGymTrainers
+	goto HalunaSternhafen_Arena_EventScript_GiveTM
+	end
+
+HalunaSternhafen_Arena_EventScript_GiveTM::
+	giveitem ITEM_TM_PSYCHIC
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
+	setflag FLAG_RECEIVED_TM_CALM_MIND
+	msgbox HalunaSternhafen_Arena_Text_ExplainTM, MSGBOX_DEFAULT
+	release
+	end
+
+HalunaSternhafen_Arena_EventScript_Viktor::
+	trainerbattle_single TRAINER_PRESTON, HalunaSternhafen_Arena_Text_ViktorIntro, HalunaSternhafen_Arena_Text_ViktorDefeat
+	msgbox HalunaSternhafen_Arena_Text_ViktorPost, MSGBOX_AUTOCLOSE
+	end
+
+HalunaSternhafen_Arena_EventScript_Luna::
+	trainerbattle_single TRAINER_MAURA, HalunaSternhafen_Arena_Text_LunaIntro, HalunaSternhafen_Arena_Text_LunaDefeat
+	msgbox HalunaSternhafen_Arena_Text_LunaPost, MSGBOX_AUTOCLOSE
+	end
+
+HalunaSternhafen_Arena_EventScript_Iris::
+	trainerbattle_single TRAINER_SAMANTHA, HalunaSternhafen_Arena_Text_IrisIntro, HalunaSternhafen_Arena_Text_IrisDefeat
+	msgbox HalunaSternhafen_Arena_Text_IrisPost, MSGBOX_AUTOCLOSE
+	end
+
+HalunaSternhafen_Arena_EventScript_Guide::
+	lock
+	faceplayer
+	goto_if_set FLAG_DEFEATED_MOSSDEEP_GYM, HalunaSternhafen_Arena_EventScript_GuideAfter
+	msgbox HalunaSternhafen_Arena_Text_Guide, MSGBOX_DEFAULT
+	release
+	end
+
+HalunaSternhafen_Arena_EventScript_GuideAfter::
+	msgbox HalunaSternhafen_Arena_Text_GuideAfter, MSGBOX_DEFAULT
+	release
+	end
+
+HalunaSternhafen_Arena_Text_Guide:
+	.string "Hey, angehender Champ!\\p"
+	.string "Arenaleiterin SELENE liest die\\n"
+	.string "Zukunft in den Sternen.\\p"
+	.string "Käfer-, Geist- und Unlicht-\\n"
+	.string "Attacken überraschen sie!$"
+
+HalunaSternhafen_Arena_Text_GuideAfter:
+	.string "Du hast SELENE besiegt! Das\\n"
+	.string "hat sie wohl nicht kommen sehen!$"
+
+HalunaSternhafen_Arena_Text_LeaderIntro:
+	.string "Ich bin SELENE. Ich wusste, dass\\n"
+	.string "du heute kommst.\\p"
+	.string "Die Sterne über dem Hafen haben\\n"
+	.string "es mir verraten.\\p"
+	.string "Aber wie dieser Kampf ausgeht…\\n"
+	.string "das zeigen sie mir nicht!$"
+
+HalunaSternhafen_Arena_Text_LeaderDefeat:
+	.string "Das stand nicht in den Sternen…\\n"
+	.string "Du hast gewonnen.$"
+
+HalunaSternhafen_Arena_Text_ReceivedBadge:
+	.string "{PLAYER} erhält den STERNENORDEN\\n"
+	.string "von SELENE.$"
+
+HalunaSternhafen_Arena_Text_BadgeInfo:
+	.string "Mit dem STERNENORDEN gehorchen dir\\n"
+	.string "Pokémon bis Level 55.\\p"
+	.string "Nimm das hier auch mit!$"
+
+HalunaSternhafen_Arena_Text_ExplainTM:
+	.string "Das ist PSYCHOKINESE. Eine starke\\n"
+	.string "Attacke aus reiner Gedankenkraft!\\p"
+	.string "Der letzte Orden wartet in\\n"
+	.string "Perlendorf, östlich der\\l"
+	.string "Himmelsinsel.$"
+
+HalunaSternhafen_Arena_Text_LeaderPostBattle:
+	.string "Ich sehe einen Champion in deiner\\n"
+	.string "Zukunft. Vielleicht.$"
+
+HalunaSternhafen_Arena_Text_ViktorIntro:
+	.string "Ich habe deinen Zug schon\\n"
+	.string "vorhergesehen!$"
+
+HalunaSternhafen_Arena_Text_ViktorDefeat:
+	.string "Diesen Zug nicht…$"
+
+HalunaSternhafen_Arena_Text_ViktorPost:
+	.string "Psiaugon kann Gedanken lesen.\\n"
+	.string "Meins liest gerade deine!$"
+
+HalunaSternhafen_Arena_Text_LunaIntro:
+	.string "Die Sterne sagen, du verlierst!\\n"
+	.string "Glaube ich jedenfalls.$"
+
+HalunaSternhafen_Arena_Text_LunaDefeat:
+	.string "Die Sterne haben gelogen!$"
+
+HalunaSternhafen_Arena_Text_LunaPost:
+	.string "SELENE sieht wirklich alles.\\n"
+	.string "Fast alles.$"
+
+HalunaSternhafen_Arena_Text_IrisIntro:
+	.string "Hihihi… Ich spüre eine starke\\n"
+	.string "Aura um dich herum…$"
+
+HalunaSternhafen_Arena_Text_IrisDefeat:
+	.string "Die Aura war zu stark…$"
+
+HalunaSternhafen_Arena_Text_IrisPost:
+	.string "Nachts glitzern die Sterne im\\n"
+	.string "Hafenbecken. Hihihi…$"
 """
 
 def duenenposten_interiors():

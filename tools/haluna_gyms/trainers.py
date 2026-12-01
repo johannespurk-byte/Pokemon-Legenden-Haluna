@@ -107,6 +107,19 @@ TRAINERS = {
     "TRAINER_PARKER": trainer("EMIL", "Ruin Maniac", "Ruin Maniac", "Male", "Hiker", [
         ("Archen", 39), ("Tirtouga", 40),
     ], ai="Check Bad Move"),
+    # Arena 7 - Sternhafen, Psycho
+    "TRAINER_TATE_AND_LIZA_1": trainer("SELENE", "Leader", "Psychic F", "Female", "Female", [
+        ("Oranguru", 47), ("Bruxish", 47), ("Hatterene", 48), ("Espathra", 50, "Sitrus Berry"),
+    ], items=["Hyper Potion", "Full Restore"]),
+    "TRAINER_PRESTON": trainer("VIKTOR", "Psychic", "Psychic M", "Male", "Intense", [
+        ("Kadabra", 45), ("Meowstic", 46),
+    ], ai="Check Bad Move"),
+    "TRAINER_MAURA": trainer("LUNA", "Psychic", "Psychic F", "Female", "Intense", [
+        ("Kirlia", 45), ("Indeedee", 46),
+    ], ai="Check Bad Move"),
+    "TRAINER_SAMANTHA": trainer("IRIS", "Hex Maniac", "Hex Maniac", "Female", "Suspicious", [
+        ("Flittle", 45), ("Rabsca", 46), ("Munna", 45),
+    ], ai="Check Bad Move"),
 }
 
 
