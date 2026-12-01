@@ -2108,7 +2108,8 @@ def sternhafen():
                door(32, 21, "MAP_HALUNA_STERNHAFEN_HAFENHALLE"),
                door(11, 30, "MAP_HALUNA_STERNHAFEN_HOUSE1"),
                door(16, 30, "MAP_HALUNA_STERNHAFEN_HOUSE2")],
-        connections=[{"map": "MAP_HALUNA_ROUTE_7", "offset": 0, "direction": "down"}],
+        connections=[{"map": "MAP_HALUNA_ROUTE_7", "offset": 0, "direction": "down"},
+                     {"map": "MAP_HALUNA_ROUTE_8", "offset": 0, "direction": "right"}],
         scripts=STERNHAFEN_SCRIPTS,
     )
 
@@ -2360,6 +2361,81 @@ HalunaSalzhoehleKammer_Text_Scientist:
 	.string "über Jahrtausende gewachsen ist.\\p"
 	.string "Die Pokémon hier fressen davon.\\n"
 	.string "Deshalb sind sie so robust!$"
+"""
+
+
+# --------------------------------------------------------------------------
+# Route 8 - Seeroute von Sternhafen nach Osten zur Himmelsinsel
+# --------------------------------------------------------------------------
+def route8():
+    W, H = 72, 28
+    c = Canvas(W, H, WATER)
+    # a reef of rocks across the middle with three gaps to pass through
+    for y in range(0, 28, 2):
+        if y not in (6, 14, 22):
+            c.stamp(34, y, SEA_ROCK)
+    for x, y in ((8, 16), (14, 3), (21, 21), (27, 9), (44, 4), (49, 18), (56, 10), (62, 22), (66, 3), (40, 12)):
+        c.stamp(x, y, SEA_ROCK)
+    sandbank(c, 10, 9, 5)
+    sandbank(c, 24, 15, 4)
+    sandbank(c, 46, 23, 6)
+    sandbank(c, 58, 6, 5)
+    border = [[WATER, WATER], [WATER, WATER]]
+
+    obj = [
+        npc("OBJ_EVENT_GFX_SWIMMER_M", 18, 6, "MOVEMENT_TYPE_WANDER_AROUND", 2, 2, "HalunaRoute8_EventScript_SwimmerM", elevation=1),
+        npc("OBJ_EVENT_GFX_SWIMMER_F", 38, 14, "MOVEMENT_TYPE_WANDER_UP_AND_DOWN", 0, 2, "HalunaRoute8_EventScript_SwimmerF", elevation=1),
+        npc("OBJ_EVENT_GFX_FISHERMAN", 48, 23, "MOVEMENT_TYPE_FACE_UP", 0, 0, "HalunaRoute8_EventScript_Fisherman", elevation=3),
+        npc("OBJ_EVENT_GFX_TUBER_F", 60, 6, "MOVEMENT_TYPE_FACE_DOWN", 0, 0, "HalunaRoute8_EventScript_Tuber", elevation=3),
+    ]
+    return dict(
+        name="HalunaRoute8", id="MAP_HALUNA_ROUTE_8",
+        mapsec="MAPSEC_HALUNA_ROUTE_8", music="MUS_HALUNA_ROUTE", map_type="MAP_TYPE_ROUTE",
+        secondary="gTileset_Dewford", canvas=c, border=border, weather="WEATHER_SUNNY_CLOUDS",
+        objects=obj, warps=[], bg=[],
+        connections=[{"map": "MAP_HALUNA_STERNHAFEN", "offset": 0, "direction": "left"}],
+        scripts=ROUTE8_SCRIPTS,
+    )
+
+
+ROUTE8_SCRIPTS = """HalunaRoute8_MapScripts::
+	.byte 0
+
+HalunaRoute8_EventScript_SwimmerM::
+	msgbox HalunaRoute8_Text_SwimmerM, MSGBOX_NPC
+	end
+
+HalunaRoute8_EventScript_SwimmerF::
+	msgbox HalunaRoute8_Text_SwimmerF, MSGBOX_NPC
+	end
+
+HalunaRoute8_EventScript_Fisherman::
+	msgbox HalunaRoute8_Text_Fisherman, MSGBOX_NPC
+	end
+
+HalunaRoute8_EventScript_Tuber::
+	msgbox HalunaRoute8_Text_Tuber, MSGBOX_NPC
+	end
+
+HalunaRoute8_Text_SwimmerM:
+	.string "Mitten auf dem Meer liegt ein Riff.\\n"
+	.string "Nur durch drei Lücken kommt man\\l"
+	.string "auf die andere Seite!$"
+
+HalunaRoute8_Text_SwimmerF:
+	.string "Ich schwimme jeden Tag ein Stück\\n"
+	.string "näher an die Himmelsinsel heran.\\l"
+	.string "Irgendwann schaffe ich es!$"
+
+HalunaRoute8_Text_Fisherman:
+	.string "Hier draußen beißen Dragalge an.\\n"
+	.string "Und wenn du richtig Glück hast,\\l"
+	.string "sogar ein Dratini!$"
+
+HalunaRoute8_Text_Tuber:
+	.string "Von dieser Sandbank aus sieht man\\n"
+	.string "die Wolken um den Gipfel der\\l"
+	.string "Himmelsinsel!$"
 """
 
 def duenenposten_interiors():
@@ -2620,7 +2696,7 @@ def write_map_json(m, layout_id):
             f.write(text)
 
 
-MAPS = [muschelbucht, route1, palmenhain, route2, korallenriff, aschental, route3, glutkrater, thermalstadt, route4, fallhoehe, route5, lianendorf, dschungelruinen, route6, duenenposten, route7, sternhafen, salzhoehle, salzhoehle_kammer]
+MAPS = [muschelbucht, route1, palmenhain, route2, korallenriff, aschental, route3, glutkrater, thermalstadt, route4, fallhoehe, route5, lianendorf, dschungelruinen, route6, duenenposten, route7, sternhafen, salzhoehle, salzhoehle_kammer, route8]
 INTERIORS = [muschelbucht_interiors, palmenhain_interiors, aschental_interiors, thermalstadt_interiors, fallhoehe_interiors, lianendorf_interiors, duenenposten_interiors, sternhafen_interiors]
 
 HEAL_LOCATIONS = [

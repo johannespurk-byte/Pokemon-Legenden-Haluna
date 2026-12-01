@@ -38672,6 +38672,95 @@
               }
             ]
           }
+        },
+        {
+          "map": "MAP_HALUNA_ROUTE_8",
+          "base_label": "gHalunaRoute8",
+          "water_mons": {
+            "encounter_rate": 4,
+            "mons": [
+              {
+                "min_level": 40,
+                "max_level": 44,
+                "species": "SPECIES_FINIZEN"
+              },
+              {
+                "min_level": 40,
+                "max_level": 44,
+                "species": "SPECIES_WATTREL"
+              },
+              {
+                "min_level": 40,
+                "max_level": 44,
+                "species": "SPECIES_TOXAPEX"
+              },
+              {
+                "min_level": 40,
+                "max_level": 44,
+                "species": "SPECIES_MANTINE"
+              },
+              {
+                "min_level": 40,
+                "max_level": 44,
+                "species": "SPECIES_LAPRAS"
+              }
+            ]
+          },
+          "fishing_mons": {
+            "encounter_rate": 30,
+            "mons": [
+              {
+                "min_level": 10,
+                "max_level": 15,
+                "species": "SPECIES_ARROKUDA"
+              },
+              {
+                "min_level": 10,
+                "max_level": 15,
+                "species": "SPECIES_WISHIWASHI"
+              },
+              {
+                "min_level": 25,
+                "max_level": 35,
+                "species": "SPECIES_SKRELP"
+              },
+              {
+                "min_level": 25,
+                "max_level": 35,
+                "species": "SPECIES_BRUXISH"
+              },
+              {
+                "min_level": 25,
+                "max_level": 35,
+                "species": "SPECIES_TATSUGIRI"
+              },
+              {
+                "min_level": 38,
+                "max_level": 48,
+                "species": "SPECIES_DRAGALGE"
+              },
+              {
+                "min_level": 38,
+                "max_level": 48,
+                "species": "SPECIES_VELUZA"
+              },
+              {
+                "min_level": 38,
+                "max_level": 48,
+                "species": "SPECIES_DHELMISE"
+              },
+              {
+                "min_level": 38,
+                "max_level": 48,
+                "species": "SPECIES_DONDOZO"
+              },
+              {
+                "min_level": 38,
+                "max_level": 48,
+                "species": "SPECIES_DRATINI"
+              }
+            ]
+          }
         }
       ]
     },

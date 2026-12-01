@@ -9543,6 +9543,17 @@
       "border_filepath": "data/layouts/HalunaSalzhoehle_Kristallkammer/border.bin",
       "blockdata_filepath": "data/layouts/HalunaSalzhoehle_Kristallkammer/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_HALUNA_ROUTE_8",
+      "name": "HalunaRoute8_Layout",
+      "width": 72,
+      "height": 28,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Dewford",
+      "border_filepath": "data/layouts/HalunaRoute8/border.bin",
+      "blockdata_filepath": "data/layouts/HalunaRoute8/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }
