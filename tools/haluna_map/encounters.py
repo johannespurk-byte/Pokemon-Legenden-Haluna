@@ -230,6 +230,71 @@ TABLES = {
                                 (30, 40, ["DRATINI", "FEEBAS", "BASCULIN_WHITE_STRIPED"]),
                                 (40, 50, ["DRAGONAIR", "MILOTIC", "DRAGALGE", "GYARADOS", "DRATINI"])),
     },
+    # --------------------------------------------------------- Zusatzinseln
+    "MAP_HALUNA_PERLENDORF": {
+        "land_mons": land(28, 34, [
+            "CRABRAWLER", "SANDYGAST", "SHELLOS", "CORSOLA", "EXEGGCUTE", "ORICORIO_PAU",
+            "WINGULL", "BUIZEL", "PYUKUMUKU", "TROPIUS", "EXEGGUTOR_ALOLA", "PALOSSAND"]),
+        "water_mons": five(28, 34, ["CLAMPERL", "LUVDISC", "MANTYKE", "CORSOLA", "GOREBYSS"]),
+        "fishing_mons": fishing((10, 15, ["LUVDISC", "WISHIWASHI"]),
+                                (20, 30, ["CLAMPERL", "CORSOLA", "SHELLDER"]),
+                                (30, 38, ["HUNTAIL", "GOREBYSS", "CLOYSTER", "RELICANTH", "LUVDISC"])),
+    },
+    "MAP_HALUNA_MONDGROTTE": {
+        "land_mons": land(34, 40, [
+            "CLEFAIRY", "ZUBAT", "MUNNA", "MORELULL", "LUNATONE", "SOLROCK",
+            "SABLEYE", "DUSKULL", "MIMIKYU", "SHIINOTIC", "CLEFABLE", "MUSHARNA"]),
+        "rock_smash_mons": five(34, 40, ["ROGGENROLA", "LUNATONE", "SOLROCK", "CARBINK", "MINIOR"], rate=20),
+        "water_mons": five(34, 40, ["DEWPIDER", "CHINCHOU", "FRILLISH", "ARAQUANID", "LANTURN"]),
+    },
+    "MAP_HALUNA_ROUTE_9": {
+        "water_mons": five(30, 36, ["TENTACOOL", "FINIZEN", "PELIPPER", "MANTINE", "WAILMER"]),
+        "fishing_mons": fishing((10, 15, ["ARROKUDA", "WISHIWASHI"]),
+                                (20, 30, ["CHINCHOU", "SKRELP", "BRUXISH"]),
+                                (30, 40, ["LANTURN", "SHARPEDO", "DHELMISE", "VELUZA", "WAILORD"])),
+    },
+    "MAP_HALUNA_BLUETENHAIN": {
+        "land_mons": land(30, 36, [
+            "FLABEBE", "CUTIEFLY", "PETILIL", "COTTONEE", "CHERUBI", "BOUNSWEET",
+            "ORICORIO_SENSU", "SKIDDO", "COMFEY", "STEENEE", "LILLIGANT_HISUI", "TSAREENA"]),
+        "water_mons": five(30, 36, ["SURSKIT", "LOTAD", "WOOPER_PALDEA", "LOMBRE", "MASQUERAIN"]),
+        "fishing_mons": fishing((10, 15, ["MAGIKARP", "GOLDEEN"]),
+                                (20, 30, ["BASCULIN_RED_STRIPED", "BARBOACH", "GOLDEEN"]),
+                                (30, 38, ["SEAKING", "WHISCASH", "BASCULIN_BLUE_STRIPED", "FEEBAS", "GYARADOS"])),
+    },
+    "MAP_HALUNA_ROUTE_10": {
+        "water_mons": five(28, 34, ["WINGULL", "FINIZEN", "LUVDISC", "MANTYKE", "LAPRAS"]),
+        "fishing_mons": fishing((10, 15, ["ARROKUDA", "LUVDISC"]),
+                                (20, 30, ["TATSUGIRI", "ALOMOMOLA", "CLAUNCHER"]),
+                                (30, 38, ["CLAWITZER", "BRUXISH", "QWILFISH_HISUI", "RELICANTH", "DONDOZO"])),
+    },
+    "MAP_HALUNA_STURMFELS": {
+        "land_mons": land(36, 42, [
+            "WATTREL", "PAWMI", "TYNAMO", "HELIOPTILE", "EMOLGA", "ROOKIDEE",
+            "NOIBAT", "BLITZLE", "KILOWATTREL", "CORVISQUIRE", "ZEBSTRIKA", "NOIVERN"]),
+        "rock_smash_mons": five(36, 42, ["ROGGENROLA", "GEODUDE_ALOLA", "NOSEPASS", "KLAWF", "STONJOURNER"], rate=20),
+    },
+    "MAP_HALUNA_ROUTE_11": {
+        "water_mons": five(26, 32, ["WATTREL", "TENTACOOL", "PELIPPER", "MANTINE", "KILOWATTREL"]),
+        "fishing_mons": fishing((10, 15, ["ARROKUDA", "WISHIWASHI"]),
+                                (20, 28, ["CHINCHOU", "FINNEON", "BRUXISH"]),
+                                (28, 36, ["LANTURN", "LUMINEON", "EELEKTRIK", "BARRASKEWDA", "DONDOZO"])),
+    },
+    "MAP_HALUNA_GLASSTRAND": {
+        "land_mons": land(32, 38, [
+            "SIZZLIPEDE", "ROLYCOLY", "SALANDIT", "SANDILE", "LITLEO", "CHARCADET",
+            "TURTONATOR", "HEATMOR", "TORKOAL", "CARKOL", "SALAZZLE", "CENTISKORCH"]),
+        "water_mons": five(32, 38, ["MAREANIE", "CLOBBOPUS", "WIMPOD", "TOXAPEX", "GOLISOPOD"]),
+        "fishing_mons": fishing((10, 15, ["WISHIWASHI", "ARROKUDA"]),
+                                (20, 30, ["CLOBBOPUS", "SKRELP", "QWILFISH_HISUI"]),
+                                (30, 38, ["GRAPPLOCT", "DRAGALGE", "OVERQWIL", "BRUXISH", "DHELMISE"])),
+    },
+    "MAP_HALUNA_ROUTE_12": {
+        "water_mons": five(26, 32, ["FINIZEN", "WINGULL", "MAREANIE", "MANTYKE", "MANTINE"]),
+        "fishing_mons": fishing((10, 15, ["ARROKUDA", "WISHIWASHI"]),
+                                (18, 26, ["SKRELP", "CLAUNCHER", "BRUXISH"]),
+                                (26, 34, ["DRAGALGE", "CLAWITZER", "BARRASKEWDA", "DHELMISE", "VELUZA"])),
+    },
 }
 
 FISH_RATES = [70, 30, 60, 20, 20, 40, 40, 15, 4, 1]

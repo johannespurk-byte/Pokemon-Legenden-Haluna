@@ -9576,6 +9576,17 @@
       "border_filepath": "data/layouts/HalunaGipfelliga/border.bin",
       "blockdata_filepath": "data/layouts/HalunaGipfelliga/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_HALUNA_PERLENDORF",
+      "name": "HalunaPerlendorf_Layout",
+      "width": 30,
+      "height": 26,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Dewford",
+      "border_filepath": "data/layouts/HalunaPerlendorf/border.bin",
+      "blockdata_filepath": "data/layouts/HalunaPerlendorf/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

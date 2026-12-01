@@ -71,6 +71,15 @@ ISLANDS = {
                    outline=C(22), beach=C(18), base=DESERT, accent=C(19), shade=BROWN),
     "himmel": dict(c=(14.0, 7.5), r=(2.4, 1.9), seed=5.9,
                    outline=C(14), beach=C(18), base=C(12), accent=C(11), shade=C(13)),
+    # Zusatzinseln
+    "perle": dict(c=(20.0, 7.5), r=(1.9, 1.3), seed=6.6,
+                  outline=C(14), beach=C(18), base=C(12), accent=C(11), shade=C(13)),
+    "bluete": dict(c=(11.0, 11.4), r=(1.6, 1.1), seed=7.2,
+                   outline=C(14), beach=C(18), base=C(13), accent=C(14), shade=C(12)),
+    "sturm": dict(c=(13.5, 3.6), r=(1.6, 1.0), seed=8.4,
+                  outline=DKBROWN, beach=C(15), base=C(13), accent=C(15), shade=BROWN),
+    "glas": dict(c=(17.5, 4.6), r=(1.2, 0.9), seed=9.1,
+                 outline=DKBROWN, beach=C(15), base=C(13), accent=C(15), shade=BROWN),
 }
 
 # ---------------------------------------------------------------------------
@@ -112,6 +121,16 @@ SECTIONS = [
     ("MAPSEC_HALUNA_GIPFELLIGA", "GIPFELLIGA", "city", [(13, 6), (14, 6)]),
     ("MAPSEC_HALUNA_HIMMELSPFAD", "HIMMELSPFAD", "dungeon",
      [(12, 7), (13, 7), (14, 7), (15, 7), (12, 8), (13, 8), (14, 8), (15, 8)]),
+    # Zusatzinseln
+    ("MAPSEC_HALUNA_PERLENDORF", "PERLENDORF", "town", [(19, 7)]),
+    ("MAPSEC_HALUNA_MONDGROTTE", "MONDGROTTE", "dungeon", [(20, 8)]),
+    ("MAPSEC_HALUNA_ROUTE_9", "ROUTE 9", "route", row(7, 20, 25)),
+    ("MAPSEC_HALUNA_BLUETENHAIN", "BLÜTENHAIN", "town", [(11, 11)]),
+    ("MAPSEC_HALUNA_ROUTE_10", "ROUTE 10", "route", [(11, 12)]),
+    ("MAPSEC_HALUNA_STURMFELS", "STURMFELS", "dungeon", [(13, 3), (14, 3)]),
+    ("MAPSEC_HALUNA_ROUTE_11", "ROUTE 11", "route", [(13, 2)]),
+    ("MAPSEC_HALUNA_GLASSTRAND", "GLASSTRAND", "dungeon", [(17, 4)]),
+    ("MAPSEC_HALUNA_ROUTE_12", "ROUTE 12", "route", col(17, 2, 3)),
 ]
 
 # ---------------------------------------------------------------------------

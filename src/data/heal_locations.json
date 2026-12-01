@@ -421,6 +421,14 @@
       "y": 22,
       "respawn_map": "MAP_HALUNA_GIPFELLIGA_POKEMON_CENTER_1F",
       "respawn_npc": "LOCALID_HALUNA_GIPFELLIGA_POKEMON_CENTER_1F_NURSE"
+    },
+    {
+      "id": "HEAL_LOCATION_HALUNA_PERLENDORF",
+      "map": "MAP_HALUNA_PERLENDORF",
+      "x": 17,
+      "y": 10,
+      "respawn_map": "MAP_HALUNA_PERLENDORF_POKEMON_CENTER_1F",
+      "respawn_npc": "LOCALID_HALUNA_PERLENDORF_POKEMON_CENTER_1F_NURSE"
     }
   ]
 }

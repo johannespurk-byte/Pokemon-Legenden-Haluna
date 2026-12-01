@@ -2673,6 +2673,140 @@ HalunaGipfelliga_Halle_EventScript_Nurse::
                     scripts=scripts)
     return [pc, hall]
 
+
+# --------------------------------------------------------------------------
+# Zusatzinsel Perleninsel: Perlendorf - Perlentaucherdorf mit dem Eingang zur Mondgrotte
+# --------------------------------------------------------------------------
+R106 = read_layout("Route106", 80, 20)
+CAVE_ROCK = cut(R106, 40, 12, 11, 5)          # rock on the beach with a cave mouth, door at local (8, 4)
+CAVE_ROCK[0][0] = None                         # that corner piece still had a bit of sea in it
+
+
+def perlendorf():
+    W, H = 30, 26
+    c = Canvas(W, H, SAND)
+    c.rect(0, 0, W, 4, WATER)
+    c.rect(0, 4, W, 1, SANDBANK_TOP[1])       # north beach, the sea above it
+    c.rect(0, 5, 2, 15, tree)
+    c.rect(W - 2, 5, 2, 15, tree)
+    c.stamp(3, 5, CAVE_ROCK)                  # Mondgrotte, door (11, 9)
+    c.stamp(16, 6, POKECENTER)                # door (17, 9)
+    c.stamp(21, 6, HOUSE_SMALL)               # door (22, 9)
+    c.stamp(3, 12, HALL)                      # Perlenhalle, door (5, 15)
+    c.stamp(9, 12, HOUSE_SMALL_2)             # door (10, 15)
+    # palm meadow with tall grass in the south-east
+    c.rect(16, 11, 12, 7, GRASS)
+    c.rect(17, 12, 10, 5, TALL_GRASS)
+    for x, y in ((16, 11), (27, 11), (16, 17), (27, 17)):
+        c.set(x, y, tree(x, y))
+    for x, y in ((14, 12), (2, 18), (24, 19), (14, 6)):
+        c.set(x, y, BOULDER)
+    c.set(14, 10, SIGN)
+    # south beach and the sea with the pearl divers' jetty
+    c.rect(0, 20, W, 1, SHORE_TOP)
+    c.rect(0, 21, W, H - 21, WATER)
+    c.stamp(12, 20, DOCK)
+    border = [[WATER, WATER], [WATER, WATER]]
+
+    obj = [
+        npc("OBJ_EVENT_GFX_SWIMMER_F", 18, 23, "MOVEMENT_TYPE_WANDER_AROUND", 2, 1, "HalunaPerlendorf_EventScript_Diver", elevation=1),
+        npc("OBJ_EVENT_GFX_OLD_WOMAN", 7, 17, "MOVEMENT_TYPE_FACE_DOWN", 0, 0, "HalunaPerlendorf_EventScript_OldWoman"),
+        npc("OBJ_EVENT_GFX_LITTLE_BOY", 20, 18, "MOVEMENT_TYPE_WANDER_LEFT_AND_RIGHT", 2, 0, "HalunaPerlendorf_EventScript_Boy"),
+        npc("OBJ_EVENT_GFX_HIKER", 12, 10, "MOVEMENT_TYPE_FACE_UP", 0, 0, "HalunaPerlendorf_EventScript_Hiker"),
+    ]
+    bg = [
+        sign(14, 10, "HalunaPerlendorf_EventScript_TownSign"),
+        sign(18, 9, "Common_EventScript_ShowPokemonCenterSign", facing="BG_EVENT_PLAYER_FACING_NORTH"),
+    ]
+    return dict(
+        name="HalunaPerlendorf", id="MAP_HALUNA_PERLENDORF",
+        mapsec="MAPSEC_HALUNA_PERLENDORF", music="MUS_HALUNA_TOWN", map_type="MAP_TYPE_TOWN",
+        secondary="gTileset_Dewford", canvas=c, border=border,
+        objects=obj, bg=bg,
+        warps=[door(17, 9, "MAP_HALUNA_PERLENDORF_POKEMON_CENTER_1F"),
+               door(22, 9, "MAP_HALUNA_PERLENDORF_HOUSE1"),
+               door(5, 15, "MAP_HALUNA_PERLENDORF_PERLENHALLE"),
+               door(10, 15, "MAP_HALUNA_PERLENDORF_HOUSE2")],
+        connections=[],
+        scripts=PERLENDORF_SCRIPTS,
+    )
+
+
+PERLENDORF_SCRIPTS = """HalunaPerlendorf_MapScripts::
+	.byte 0
+
+HalunaPerlendorf_EventScript_TownSign::
+	msgbox HalunaPerlendorf_Text_TownSign, MSGBOX_SIGN
+	end
+
+HalunaPerlendorf_EventScript_Diver::
+	msgbox HalunaPerlendorf_Text_Diver, MSGBOX_NPC
+	end
+
+HalunaPerlendorf_EventScript_OldWoman::
+	msgbox HalunaPerlendorf_Text_OldWoman, MSGBOX_NPC
+	end
+
+HalunaPerlendorf_EventScript_Boy::
+	msgbox HalunaPerlendorf_Text_Boy, MSGBOX_NPC
+	end
+
+HalunaPerlendorf_EventScript_Hiker::
+	msgbox HalunaPerlendorf_Text_Hiker, MSGBOX_NPC
+	end
+
+HalunaPerlendorf_Text_TownSign:
+	.string "PERLENDORF\\n"
+	.string "“Jede Welle bringt eine Perle.”$"
+
+HalunaPerlendorf_Text_Diver:
+	.string "Ich tauche jeden Morgen nach\\n"
+	.string "Perlen. Die Perlu hier helfen mir\\l"
+	.string "beim Suchen!$"
+
+HalunaPerlendorf_Text_OldWoman:
+	.string "Früher kamen Händler von allen\\n"
+	.string "Inseln, um unsere Perlen zu kaufen.\\l"
+	.string "Heute kommen nur noch Trainer.$"
+
+HalunaPerlendorf_Text_Boy:
+	.string "Im hohen Gras wohnen Krabbox! Sie\\n"
+	.string "boxen gegen die Palmen, bis die\\l"
+	.string "Kokosnüsse fallen.$"
+
+HalunaPerlendorf_Text_Hiker:
+	.string "In der Höhle da drüben leuchtet\\n"
+	.string "nachts etwas wie der Mond. Man\\l"
+	.string "nennt sie die Mondgrotte.$"
+"""
+
+
+def perlendorf_interiors():
+    town, sec, mus = "MAP_HALUNA_PERLENDORF", "MAPSEC_HALUNA_PERLENDORF", "MUS_HALUNA_TOWN"
+    pc = nurse_room("HalunaPerlendorf_PokemonCenter_1F", "MAP_HALUNA_PERLENDORF_POKEMON_CENTER_1F",
+                    town, 0, sec, "MUS_POKE_CENTER", "HEAL_LOCATION_HALUNA_PERLENDORF", "OBJ_EVENT_GFX_SWIMMER_F",
+                    s("Nach dem Tauchen ruhen sich meine", "Pokémon hier aus. Schwester Joy", "kennt uns schon alle!"))
+    h1 = talk_room("HalunaPerlendorf_House1", "MAP_HALUNA_PERLENDORF_HOUSE1", "DewfordTown_House1",
+                   town, 1, sec, mus, [
+        ("OBJ_EVENT_GFX_FISHERMAN", 3, 3, "MOVEMENT_TYPE_FACE_DOWN",
+         s("Liebiskus schwimmen immer zu", "zweit. Wenn du eines siehst, ist", "das andere nicht weit!")),
+    ])
+    hall = talk_room("HalunaPerlendorf_Perlenhalle", "MAP_HALUNA_PERLENDORF_PERLENHALLE", "DewfordTown_Hall",
+                     town, 2, sec, mus, [
+        ("OBJ_EVENT_GFX_BEAUTY", 5, 2, "MOVEMENT_TYPE_FACE_DOWN",
+         s("Willkommen in der Perlenhalle!", "Hier zeigen wir die schönsten", "Perlen des Archipels.")),
+        ("OBJ_EVENT_GFX_OLD_MAN", 9, 3, "MOVEMENT_TYPE_FACE_DOWN",
+         s("Diese riesige Perle hat ein Perlu", "über hundert Jahre lang gehütet.", "Sie leuchtet sogar im Dunkeln!")),
+        ("OBJ_EVENT_GFX_TWIN", 12, 3, "MOVEMENT_TYPE_WANDER_AROUND",
+         s("Ich will auch Perlentaucherin", "werden! Aber erst lerne ich", "schwimmen.")),
+    ])
+    h2 = talk_room("HalunaPerlendorf_House2", "MAP_HALUNA_PERLENDORF_HOUSE2", "DewfordTown_House2",
+                   town, 3, sec, mus, [
+        ("OBJ_EVENT_GFX_WOMAN_2", 2, 3, "MOVEMENT_TYPE_FACE_DOWN",
+         s("Mein Corasonn hat sich in die", "Lagune verliebt. Es will gar nicht", "mehr nach Hause kommen.")),
+    ])
+    return [pc, h1, hall, h2]
+
 def duenenposten_interiors():
     town, sec, mus = "MAP_HALUNA_DUENENPOSTEN", "MAPSEC_HALUNA_DUENENPOSTEN", "MUS_HALUNA_TOWN"
     pc = nurse_room("HalunaDuenenposten_PokemonCenter_1F", "MAP_HALUNA_DUENENPOSTEN_POKEMON_CENTER_1F",
@@ -2931,8 +3065,8 @@ def write_map_json(m, layout_id):
             f.write(text)
 
 
-MAPS = [muschelbucht, route1, palmenhain, route2, korallenriff, aschental, route3, glutkrater, thermalstadt, route4, fallhoehe, route5, lianendorf, dschungelruinen, route6, duenenposten, route7, sternhafen, salzhoehle, salzhoehle_kammer, route8, himmelspfad, gipfelliga]
-INTERIORS = [muschelbucht_interiors, palmenhain_interiors, aschental_interiors, thermalstadt_interiors, fallhoehe_interiors, lianendorf_interiors, duenenposten_interiors, sternhafen_interiors, gipfelliga_interiors]
+MAPS = [muschelbucht, route1, palmenhain, route2, korallenriff, aschental, route3, glutkrater, thermalstadt, route4, fallhoehe, route5, lianendorf, dschungelruinen, route6, duenenposten, route7, sternhafen, salzhoehle, salzhoehle_kammer, route8, himmelspfad, gipfelliga, perlendorf]
+INTERIORS = [muschelbucht_interiors, palmenhain_interiors, aschental_interiors, thermalstadt_interiors, fallhoehe_interiors, lianendorf_interiors, duenenposten_interiors, sternhafen_interiors, gipfelliga_interiors, perlendorf_interiors]
 
 HEAL_LOCATIONS = [
     {"id": "HEAL_LOCATION_HALUNA_MUSCHELBUCHT", "map": "MAP_HALUNA_MUSCHELBUCHT", "x": 4, "y": 14,
@@ -2962,6 +3096,9 @@ HEAL_LOCATIONS = [
     {"id": "HEAL_LOCATION_HALUNA_GIPFELLIGA", "map": "MAP_HALUNA_GIPFELLIGA", "x": 22, "y": 22,
      "respawn_map": "MAP_HALUNA_GIPFELLIGA_POKEMON_CENTER_1F",
      "respawn_npc": "LOCALID_HALUNA_GIPFELLIGA_POKEMON_CENTER_1F_NURSE"},
+    {"id": "HEAL_LOCATION_HALUNA_PERLENDORF", "map": "MAP_HALUNA_PERLENDORF", "x": 17, "y": 10,
+     "respawn_map": "MAP_HALUNA_PERLENDORF_POKEMON_CENTER_1F",
+     "respawn_npc": "LOCALID_HALUNA_PERLENDORF_POKEMON_CENTER_1F_NURSE"},
 ]
 
 

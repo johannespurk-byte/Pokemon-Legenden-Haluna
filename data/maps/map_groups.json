@@ -1221,6 +1221,11 @@
     "HalunaHimmelspfad",
     "HalunaGipfelliga",
     "HalunaGipfelliga_PokemonCenter_1F",
-    "HalunaGipfelliga_Halle"
+    "HalunaGipfelliga_Halle",
+    "HalunaPerlendorf",
+    "HalunaPerlendorf_PokemonCenter_1F",
+    "HalunaPerlendorf_House1",
+    "HalunaPerlendorf_Perlenhalle",
+    "HalunaPerlendorf_House2"
   ]
 }
