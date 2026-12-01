@@ -612,7 +612,8 @@ def route2():
         secondary="gTileset_Dewford", canvas=c, border=border,
         objects=obj, warps=[], bg=[],
         connections=[{"map": "MAP_HALUNA_PALMENHAIN", "offset": -10, "direction": "left"},
-                     {"map": "MAP_HALUNA_ASCHENTAL", "offset": -10, "direction": "right"}],
+                     {"map": "MAP_HALUNA_ASCHENTAL", "offset": -10, "direction": "right"},
+                     {"map": "MAP_HALUNA_ROUTE_11", "offset": 14, "direction": "down"}],
         scripts=ROUTE2_SCRIPTS,
     )
 
@@ -3266,7 +3267,8 @@ def sturmfels():
         name="HalunaSturmfels", id="MAP_HALUNA_STURMFELS",
         mapsec="MAPSEC_HALUNA_STURMFELS", music="MUS_HALUNA_ROUTE", map_type="MAP_TYPE_ROUTE",
         secondary="gTileset_Dewford", canvas=c, border=border, weather="WEATHER_RAIN_THUNDERSTORM",
-        objects=obj, warps=[], bg=[], connections=[],
+        objects=obj, warps=[], bg=[],
+        connections=[{"map": "MAP_HALUNA_ROUTE_11", "offset": 0, "direction": "up"}],
         scripts=STURMFELS_SCRIPTS,
     )
 
@@ -3291,6 +3293,65 @@ HalunaSturmfels_Text_Hiker:
 	.string "Bei diesem Wetter fliegen nur\\n"
 	.string "Kramurx und Krarmor. Selbst die\\l"
 	.string "Wingull bleiben zu Hause.$"
+"""
+
+
+# --------------------------------------------------------------------------
+# Route 11 - kurze Seeroute von Route 2 nach Sueden zum Sturmfels
+# --------------------------------------------------------------------------
+def route11():
+    W, H = 36, 20
+    c = Canvas(W, H, WATER)
+    for x, y in ((4, 2), (28, 4), (10, 9), (24, 11), (3, 15), (31, 16), (13, 16)):
+        c.stamp(x, y, SEA_ROCK)
+    sandbank(c, 19, 6, 4)
+    sandbank(c, 6, 12, 4)
+    border = [[WATER, WATER], [WATER, WATER]]
+
+    obj = [
+        npc("OBJ_EVENT_GFX_SWIMMER_M", 17, 3, "MOVEMENT_TYPE_WANDER_AROUND", 2, 2, "HalunaRoute11_EventScript_SwimmerM", elevation=1),
+        npc("OBJ_EVENT_GFX_FISHERMAN", 20, 6, "MOVEMENT_TYPE_FACE_DOWN", 0, 0, "HalunaRoute11_EventScript_Fisherman", elevation=3),
+        npc("OBJ_EVENT_GFX_SWIMMER_F", 26, 15, "MOVEMENT_TYPE_WANDER_UP_AND_DOWN", 0, 2, "HalunaRoute11_EventScript_SwimmerF", elevation=1),
+    ]
+    return dict(
+        name="HalunaRoute11", id="MAP_HALUNA_ROUTE_11",
+        mapsec="MAPSEC_HALUNA_ROUTE_11", music="MUS_HALUNA_ROUTE", map_type="MAP_TYPE_ROUTE",
+        secondary="gTileset_Dewford", canvas=c, border=border, weather="WEATHER_RAIN",
+        objects=obj, warps=[], bg=[],
+        connections=[{"map": "MAP_HALUNA_ROUTE_2", "offset": -14, "direction": "up"},
+                     {"map": "MAP_HALUNA_STURMFELS", "offset": 0, "direction": "down"}],
+        scripts=ROUTE11_SCRIPTS,
+    )
+
+
+ROUTE11_SCRIPTS = """HalunaRoute11_MapScripts::
+	.byte 0
+
+HalunaRoute11_EventScript_SwimmerM::
+	msgbox HalunaRoute11_Text_SwimmerM, MSGBOX_NPC
+	end
+
+HalunaRoute11_EventScript_Fisherman::
+	msgbox HalunaRoute11_Text_Fisherman, MSGBOX_NPC
+	end
+
+HalunaRoute11_EventScript_SwimmerF::
+	msgbox HalunaRoute11_Text_SwimmerF, MSGBOX_NPC
+	end
+
+HalunaRoute11_Text_SwimmerM:
+	.string "Siehst du die dunklen Wolken im\\n"
+	.string "Süden? Darunter liegt Sturmfels.\\l"
+	.string "Dort hört der Regen nie auf!$"
+
+HalunaRoute11_Text_Fisherman:
+	.string "Bei Gewitter beißen hier Eelektrik\\n"
+	.string "an. Der Schlag an der Angel ist\\l"
+	.string "nicht von schlechten Eltern!$"
+
+HalunaRoute11_Text_SwimmerF:
+	.string "Im Regen zu schwimmen ist herrlich!\\n"
+	.string "Nass bin ich ja sowieso.$"
 """
 
 def duenenposten_interiors():
@@ -3551,7 +3612,7 @@ def write_map_json(m, layout_id):
             f.write(text)
 
 
-MAPS = [muschelbucht, route1, palmenhain, route2, korallenriff, aschental, route3, glutkrater, thermalstadt, route4, fallhoehe, route5, lianendorf, dschungelruinen, route6, duenenposten, route7, sternhafen, salzhoehle, salzhoehle_kammer, route8, himmelspfad, gipfelliga, perlendorf, route9, mondgrotte, bluetenhain, route10, sturmfels]
+MAPS = [muschelbucht, route1, palmenhain, route2, korallenriff, aschental, route3, glutkrater, thermalstadt, route4, fallhoehe, route5, lianendorf, dschungelruinen, route6, duenenposten, route7, sternhafen, salzhoehle, salzhoehle_kammer, route8, himmelspfad, gipfelliga, perlendorf, route9, mondgrotte, bluetenhain, route10, sturmfels, route11]
 INTERIORS = [muschelbucht_interiors, palmenhain_interiors, aschental_interiors, thermalstadt_interiors, fallhoehe_interiors, lianendorf_interiors, duenenposten_interiors, sternhafen_interiors, gipfelliga_interiors, perlendorf_interiors, bluetenhain_interiors]
 
 HEAL_LOCATIONS = [

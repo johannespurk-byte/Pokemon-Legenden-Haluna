@@ -9642,6 +9642,17 @@
       "border_filepath": "data/layouts/HalunaSturmfels/border.bin",
       "blockdata_filepath": "data/layouts/HalunaSturmfels/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_HALUNA_ROUTE_11",
+      "name": "HalunaRoute11_Layout",
+      "width": 36,
+      "height": 20,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Dewford",
+      "border_filepath": "data/layouts/HalunaRoute11/border.bin",
+      "blockdata_filepath": "data/layouts/HalunaRoute11/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }
