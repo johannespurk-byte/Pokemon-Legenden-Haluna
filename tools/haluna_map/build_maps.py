@@ -114,6 +114,49 @@ def typ(metatile):
     return TYPICAL[metatile]
 
 
+_TS_BLOCKS = {}
+
+
+def tileset_blocks(secondary):
+    """metatile -> Counter of full block values, over the vanilla layouts of one secondary tileset."""
+    from collections import Counter
+    if secondary not in _TS_BLOCKS:
+        with open(path("data", "layouts", "layouts.json"), encoding="utf-8") as f:
+            layouts = json.load(f)["layouts"]
+        seen = {}
+        for l in layouts:
+            if l.get("secondary_tileset") != secondary or "Haluna" in l.get("name", ""):
+                continue
+            try:
+                with open(path(l["blockdata_filepath"]), "rb") as f:
+                    b = f.read()
+            except OSError:
+                continue
+            for i in range(len(b) // 2):
+                v = struct.unpack_from("<H", b, i * 2)[0]
+                seen.setdefault(v & 0x3FF, Counter())[v] += 1
+        _TS_BLOCKS[secondary] = seen
+    return _TS_BLOCKS[secondary]
+
+
+def fix_secondary_blocks(c, secondary, name):
+    """typ() looks at all tilesets, but secondary metatiles (>= 0x200) mean different things in
+    each one. A block whose collision/elevation never occurs with this tileset gets the most
+    common variant this tileset really uses (e.g. ash grass was solid on Route 3)."""
+    seen = tileset_blocks(secondary)
+    fixed = {}
+    for y in range(c.h):
+        for x in range(c.w):
+            v = c.g[y][x]
+            m = v & 0x3FF
+            if m >= 0x200 and m in seen and v not in seen[m]:
+                nv = seen[m].most_common(1)[0][0]
+                c.g[y][x] = nv
+                fixed[(hex(v), hex(nv))] = fixed.get((hex(v), hex(nv)), 0) + 1
+    if fixed:
+        print("  fixed", name, fixed)
+
+
 GRASS = typ(0x001)
 TALL_GRASS = typ(0x00D)
 # sand patch on grass (3x3: corners, edges, centre)
@@ -5396,6 +5439,7 @@ def write_map(m):
         print("wrote", m["name"], "(layout", m["layout_id"] + ")")
         return
     c = m["canvas"]
+    fix_secondary_blocks(c, m["secondary"], m["name"])
     lay_dir = path("data", "layouts", m["name"])
     os.makedirs(lay_dir, exist_ok=True)
     with open(os.path.join(lay_dir, "map.bin"), "wb") as f:
