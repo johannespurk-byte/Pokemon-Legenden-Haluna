@@ -18,6 +18,11 @@
       "map": "MAP_HALUNA_ROUTE_3",
       "offset": 0,
       "direction": "left"
+    },
+    {
+      "map": "MAP_HALUNA_ROUTE_4",
+      "offset": 0,
+      "direction": "down"
     }
   ],
   "object_events": [

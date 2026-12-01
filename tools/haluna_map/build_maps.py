@@ -1309,7 +1309,8 @@ def thermalstadt():
                door(11, 5, "MAP_HALUNA_THERMALSTADT_MART"),
                door(25, 5, "MAP_HALUNA_THERMALSTADT_HOUSE1"),
                door(4, 19, "MAP_HALUNA_THERMALSTADT_HOUSE2")],
-        connections=[{"map": "MAP_HALUNA_ROUTE_3", "offset": 0, "direction": "left"}],
+        connections=[{"map": "MAP_HALUNA_ROUTE_3", "offset": 0, "direction": "left"},
+                     {"map": "MAP_HALUNA_ROUTE_4", "offset": 0, "direction": "down"}],
         scripts=THERMALSTADT_SCRIPTS,
     )
 
@@ -1358,6 +1359,67 @@ HalunaThermalstadt_Text_Sailor:
 HalunaThermalstadt_Text_Girl:
 	.string "Ein Togedemaru hat sich in der\\n"
 	.string "Quelle eingerollt und schläft!$"
+"""
+
+
+# --------------------------------------------------------------------------
+# Route 4 - Seeroute von Thermalstadt nach Sueden zur Nebelwaldinsel
+# --------------------------------------------------------------------------
+def route4():
+    W, H = 34, 44
+    c = Canvas(W, H, WATER)
+    for x, y in ((4, 3), (25, 6), (14, 11), (29, 17), (3, 21), (19, 26), (8, 33), (27, 36), (15, 40)):
+        c.stamp(x, y, SEA_ROCK)
+    sandbank(c, 8, 14, 5)
+    sandbank(c, 22, 23, 4)
+    sandbank(c, 5, 28, 4)
+    sandbank(c, 20, 32, 6)
+    border = [[WATER, WATER], [WATER, WATER]]
+
+    obj = [
+        npc("OBJ_EVENT_GFX_SWIMMER_F", 16, 8, "MOVEMENT_TYPE_WANDER_AROUND", 2, 2, "HalunaRoute4_EventScript_SwimmerF", elevation=1),
+        npc("OBJ_EVENT_GFX_SWIMMER_M", 11, 24, "MOVEMENT_TYPE_WANDER_AROUND", 2, 2, "HalunaRoute4_EventScript_SwimmerM", elevation=1),
+        npc("OBJ_EVENT_GFX_FISHERMAN", 22, 32, "MOVEMENT_TYPE_FACE_LEFT", 0, 0, "HalunaRoute4_EventScript_Fisherman", elevation=3),
+    ]
+    return dict(
+        name="HalunaRoute4", id="MAP_HALUNA_ROUTE_4",
+        mapsec="MAPSEC_HALUNA_ROUTE_4", music="MUS_HALUNA_ROUTE", map_type="MAP_TYPE_ROUTE",
+        secondary="gTileset_Dewford", canvas=c, border=border,
+        objects=obj, warps=[], bg=[],
+        connections=[{"map": "MAP_HALUNA_THERMALSTADT", "offset": 0, "direction": "up"}],
+        scripts=ROUTE4_SCRIPTS,
+    )
+
+
+ROUTE4_SCRIPTS = """HalunaRoute4_MapScripts::
+	.byte 0
+
+HalunaRoute4_EventScript_SwimmerF::
+	msgbox HalunaRoute4_Text_SwimmerF, MSGBOX_NPC
+	end
+
+HalunaRoute4_EventScript_SwimmerM::
+	msgbox HalunaRoute4_Text_SwimmerM, MSGBOX_NPC
+	end
+
+HalunaRoute4_EventScript_Fisherman::
+	msgbox HalunaRoute4_Text_Fisherman, MSGBOX_NPC
+	end
+
+HalunaRoute4_Text_SwimmerF:
+	.string "Je weiter du nach Süden schwimmst,\\n"
+	.string "desto dichter wird der Nebel.\\l"
+	.string "Dahinter liegt die Nebelwaldinsel!$"
+
+HalunaRoute4_Text_SwimmerM:
+	.string "Vorhin hat mich ein Wattrel\\n"
+	.string "überholt. Im Wasser, nicht in\\l"
+	.string "der Luft!$"
+
+HalunaRoute4_Text_Fisherman:
+	.string "Hier draußen beißt manchmal ein\\n"
+	.string "riesiges Dondozo an. Ich warte\\l"
+	.string "schon seit drei Tagen ...$"
 """
 
 
@@ -1482,7 +1544,7 @@ def write_map_json(m, layout_id):
             f.write(text)
 
 
-MAPS = [muschelbucht, route1, palmenhain, route2, korallenriff, aschental, route3, glutkrater, thermalstadt]
+MAPS = [muschelbucht, route1, palmenhain, route2, korallenriff, aschental, route3, glutkrater, thermalstadt, route4]
 INTERIORS = [muschelbucht_interiors, palmenhain_interiors, aschental_interiors, thermalstadt_interiors]
 
 HEAL_LOCATIONS = [

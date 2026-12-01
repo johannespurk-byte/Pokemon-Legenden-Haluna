@@ -9422,6 +9422,17 @@
       "border_filepath": "data/layouts/HalunaThermalstadt/border.bin",
       "blockdata_filepath": "data/layouts/HalunaThermalstadt/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_HALUNA_ROUTE_4",
+      "name": "HalunaRoute4_Layout",
+      "width": 34,
+      "height": 44,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Dewford",
+      "border_filepath": "data/layouts/HalunaRoute4/border.bin",
+      "blockdata_filepath": "data/layouts/HalunaRoute4/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }
