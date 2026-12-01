@@ -52,17 +52,17 @@
 #else
 
 #define FLAG_HALUNA_RECEIVED_STARTER 0x20 // Pokemon Legenden ALOLA: starter from Professor Marino
-#define FLAG_UNUSED_0x021    0x21 // Unused Flag
-#define FLAG_UNUSED_0x022    0x22 // Unused Flag
-#define FLAG_UNUSED_0x023    0x23 // Unused Flag
-#define FLAG_UNUSED_0x024    0x24 // Unused Flag
-#define FLAG_UNUSED_0x025    0x25 // Unused Flag
-#define FLAG_UNUSED_0x026    0x26 // Unused Flag
-#define FLAG_UNUSED_0x027    0x27 // Unused Flag
-#define FLAG_UNUSED_0x028    0x28 // Unused Flag
-#define FLAG_UNUSED_0x029    0x29 // Unused Flag
-#define FLAG_UNUSED_0x02A    0x2A // Unused Flag
-#define FLAG_UNUSED_0x02B    0x2B // Unused Flag
+#define FLAG_VISITED_HALUNA_MUSCHELBUCHT 0x21 // Pokemon Legenden Haluna: Fly destination
+#define FLAG_VISITED_HALUNA_PALMENHAIN 0x22 // Pokemon Legenden Haluna: Fly destination
+#define FLAG_VISITED_HALUNA_ASCHENTAL 0x23 // Pokemon Legenden Haluna: Fly destination
+#define FLAG_VISITED_HALUNA_THERMALSTADT 0x24 // Pokemon Legenden Haluna: Fly destination
+#define FLAG_VISITED_HALUNA_FALLHOEHE 0x25 // Pokemon Legenden Haluna: Fly destination
+#define FLAG_VISITED_HALUNA_LIANENDORF 0x26 // Pokemon Legenden Haluna: Fly destination
+#define FLAG_VISITED_HALUNA_DUENENPOSTEN 0x27 // Pokemon Legenden Haluna: Fly destination
+#define FLAG_VISITED_HALUNA_STERNHAFEN 0x28 // Pokemon Legenden Haluna: Fly destination
+#define FLAG_VISITED_HALUNA_GIPFELLIGA 0x29 // Pokemon Legenden Haluna: Fly destination
+#define FLAG_VISITED_HALUNA_PERLENDORF 0x2A // Pokemon Legenden Haluna: Fly destination
+#define FLAG_VISITED_HALUNA_BLUETENHAIN 0x2B // Pokemon Legenden Haluna: Fly destination
 #define FLAG_UNUSED_0x02C    0x2C // Unused Flag
 #define FLAG_UNUSED_0x02D    0x2D // Unused Flag
 #define FLAG_UNUSED_0x02E    0x2E // Unused Flag

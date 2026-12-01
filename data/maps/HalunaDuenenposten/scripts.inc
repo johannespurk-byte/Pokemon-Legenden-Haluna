@@ -1,5 +1,10 @@
 HalunaDuenenposten_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, HalunaDuenenposten_OnTransition
 	.byte 0
+
+HalunaDuenenposten_OnTransition:
+	setflag FLAG_VISITED_HALUNA_DUENENPOSTEN
+	end
 
 HalunaDuenenposten_EventScript_TownSign::
 	msgbox HalunaDuenenposten_Text_TownSign, MSGBOX_SIGN

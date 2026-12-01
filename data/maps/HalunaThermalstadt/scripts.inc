@@ -1,5 +1,10 @@
 HalunaThermalstadt_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, HalunaThermalstadt_OnTransition
 	.byte 0
+
+HalunaThermalstadt_OnTransition:
+	setflag FLAG_VISITED_HALUNA_THERMALSTADT
+	end
 
 HalunaThermalstadt_EventScript_CitySign::
 	msgbox HalunaThermalstadt_Text_CitySign, MSGBOX_SIGN

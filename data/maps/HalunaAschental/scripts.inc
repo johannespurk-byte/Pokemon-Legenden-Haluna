@@ -1,5 +1,10 @@
 HalunaAschental_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, HalunaAschental_OnTransition
 	.byte 0
+
+HalunaAschental_OnTransition:
+	setflag FLAG_VISITED_HALUNA_ASCHENTAL
+	end
 
 HalunaAschental_EventScript_TownSign::
 	msgbox HalunaAschental_Text_TownSign, MSGBOX_SIGN

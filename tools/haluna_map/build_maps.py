@@ -343,7 +343,12 @@ def muschelbucht():
 
 
 MUSCHELBUCHT_SCRIPTS = """HalunaMuschelbucht_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, HalunaMuschelbucht_OnTransition
 	.byte 0
+
+HalunaMuschelbucht_OnTransition:
+	setflag FLAG_VISITED_HALUNA_MUSCHELBUCHT
+	end
 
 HalunaMuschelbucht_EventScript_TownSign::
 	msgbox HalunaMuschelbucht_Text_TownSign, MSGBOX_SIGN
@@ -550,7 +555,12 @@ def palmenhain():
 
 
 PALMENHAIN_SCRIPTS = """HalunaPalmenhain_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, HalunaPalmenhain_OnTransition
 	.byte 0
+
+HalunaPalmenhain_OnTransition:
+	setflag FLAG_VISITED_HALUNA_PALMENHAIN
+	end
 
 HalunaPalmenhain_EventScript_TownSign::
 	msgbox HalunaPalmenhain_Text_TownSign, MSGBOX_SIGN
@@ -1122,7 +1132,12 @@ def aschental():
 
 
 ASCHENTAL_SCRIPTS = """HalunaAschental_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, HalunaAschental_OnTransition
 	.byte 0
+
+HalunaAschental_OnTransition:
+	setflag FLAG_VISITED_HALUNA_ASCHENTAL
+	end
 
 HalunaAschental_EventScript_TownSign::
 	msgbox HalunaAschental_Text_TownSign, MSGBOX_SIGN
@@ -1352,7 +1367,12 @@ def thermalstadt():
 
 
 THERMALSTADT_SCRIPTS = """HalunaThermalstadt_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, HalunaThermalstadt_OnTransition
 	.byte 0
+
+HalunaThermalstadt_OnTransition:
+	setflag FLAG_VISITED_HALUNA_THERMALSTADT
+	end
 
 HalunaThermalstadt_EventScript_CitySign::
 	msgbox HalunaThermalstadt_Text_CitySign, MSGBOX_SIGN
@@ -1519,7 +1539,12 @@ def fallhoehe():
 
 
 FALLHOEHE_SCRIPTS = """HalunaFallhoehe_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, HalunaFallhoehe_OnTransition
 	.byte 0
+
+HalunaFallhoehe_OnTransition:
+	setflag FLAG_VISITED_HALUNA_FALLHOEHE
+	end
 
 HalunaFallhoehe_EventScript_TownSign::
 	msgbox HalunaFallhoehe_Text_TownSign, MSGBOX_SIGN
@@ -1687,7 +1712,12 @@ def lianendorf():
 
 
 LIANENDORF_SCRIPTS = """HalunaLianendorf_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, HalunaLianendorf_OnTransition
 	.byte 0
+
+HalunaLianendorf_OnTransition:
+	setflag FLAG_VISITED_HALUNA_LIANENDORF
+	end
 
 HalunaLianendorf_EventScript_TownSign::
 	msgbox HalunaLianendorf_Text_TownSign, MSGBOX_SIGN
@@ -1849,7 +1879,12 @@ def duenenposten():
 
 
 DUENENPOSTEN_SCRIPTS = """HalunaDuenenposten_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, HalunaDuenenposten_OnTransition
 	.byte 0
+
+HalunaDuenenposten_OnTransition:
+	setflag FLAG_VISITED_HALUNA_DUENENPOSTEN
+	end
 
 HalunaDuenenposten_EventScript_TownSign::
 	msgbox HalunaDuenenposten_Text_TownSign, MSGBOX_SIGN
@@ -2119,7 +2154,12 @@ def sternhafen():
 
 
 STERNHAFEN_SCRIPTS = """HalunaSternhafen_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, HalunaSternhafen_OnTransition
 	.byte 0
+
+HalunaSternhafen_OnTransition:
+	setflag FLAG_VISITED_HALUNA_STERNHAFEN
+	end
 
 HalunaSternhafen_EventScript_TownSign::
 	msgbox HalunaSternhafen_Text_TownSign, MSGBOX_SIGN
@@ -2609,7 +2649,12 @@ def gipfelliga():
 
 
 GIPFELLIGA_SCRIPTS = """HalunaGipfelliga_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, HalunaGipfelliga_OnTransition
 	.byte 0
+
+HalunaGipfelliga_OnTransition:
+	setflag FLAG_VISITED_HALUNA_GIPFELLIGA
+	end
 
 HalunaGipfelliga_EventScript_Sign::
 	msgbox HalunaGipfelliga_Text_Sign, MSGBOX_SIGN
@@ -2738,7 +2783,12 @@ def perlendorf():
 
 
 PERLENDORF_SCRIPTS = """HalunaPerlendorf_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, HalunaPerlendorf_OnTransition
 	.byte 0
+
+HalunaPerlendorf_OnTransition:
+	setflag FLAG_VISITED_HALUNA_PERLENDORF
+	end
 
 HalunaPerlendorf_EventScript_TownSign::
 	msgbox HalunaPerlendorf_Text_TownSign, MSGBOX_SIGN
@@ -3036,7 +3086,12 @@ def bluetenhain():
 
 
 BLUETENHAIN_SCRIPTS = """HalunaBluetenhain_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, HalunaBluetenhain_OnTransition
 	.byte 0
+
+HalunaBluetenhain_OnTransition:
+	setflag FLAG_VISITED_HALUNA_BLUETENHAIN
+	end
 
 HalunaBluetenhain_EventScript_TownSign::
 	msgbox HalunaBluetenhain_Text_TownSign, MSGBOX_SIGN

@@ -1,5 +1,10 @@
 HalunaFallhoehe_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, HalunaFallhoehe_OnTransition
 	.byte 0
+
+HalunaFallhoehe_OnTransition:
+	setflag FLAG_VISITED_HALUNA_FALLHOEHE
+	end
 
 HalunaFallhoehe_EventScript_TownSign::
 	msgbox HalunaFallhoehe_Text_TownSign, MSGBOX_SIGN

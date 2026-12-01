@@ -1,5 +1,10 @@
 HalunaMuschelbucht_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, HalunaMuschelbucht_OnTransition
 	.byte 0
+
+HalunaMuschelbucht_OnTransition:
+	setflag FLAG_VISITED_HALUNA_MUSCHELBUCHT
+	end
 
 HalunaMuschelbucht_EventScript_TownSign::
 	msgbox HalunaMuschelbucht_Text_TownSign, MSGBOX_SIGN

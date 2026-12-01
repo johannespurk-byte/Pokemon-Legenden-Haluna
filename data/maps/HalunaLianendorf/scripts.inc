@@ -1,5 +1,10 @@
 HalunaLianendorf_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, HalunaLianendorf_OnTransition
 	.byte 0
+
+HalunaLianendorf_OnTransition:
+	setflag FLAG_VISITED_HALUNA_LIANENDORF
+	end
 
 HalunaLianendorf_EventScript_TownSign::
 	msgbox HalunaLianendorf_Text_TownSign, MSGBOX_SIGN

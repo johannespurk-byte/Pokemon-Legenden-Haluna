@@ -1,5 +1,10 @@
 HalunaGipfelliga_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, HalunaGipfelliga_OnTransition
 	.byte 0
+
+HalunaGipfelliga_OnTransition:
+	setflag FLAG_VISITED_HALUNA_GIPFELLIGA
+	end
 
 HalunaGipfelliga_EventScript_Sign::
 	msgbox HalunaGipfelliga_Text_Sign, MSGBOX_SIGN

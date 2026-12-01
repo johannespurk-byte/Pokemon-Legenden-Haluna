@@ -1,5 +1,10 @@
 HalunaSternhafen_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, HalunaSternhafen_OnTransition
 	.byte 0
+
+HalunaSternhafen_OnTransition:
+	setflag FLAG_VISITED_HALUNA_STERNHAFEN
+	end
 
 HalunaSternhafen_EventScript_TownSign::
 	msgbox HalunaSternhafen_Text_TownSign, MSGBOX_SIGN

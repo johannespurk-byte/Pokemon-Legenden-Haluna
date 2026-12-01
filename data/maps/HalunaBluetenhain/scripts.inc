@@ -1,5 +1,10 @@
 HalunaBluetenhain_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, HalunaBluetenhain_OnTransition
 	.byte 0
+
+HalunaBluetenhain_OnTransition:
+	setflag FLAG_VISITED_HALUNA_BLUETENHAIN
+	end
 
 HalunaBluetenhain_EventScript_TownSign::
 	msgbox HalunaBluetenhain_Text_TownSign, MSGBOX_SIGN

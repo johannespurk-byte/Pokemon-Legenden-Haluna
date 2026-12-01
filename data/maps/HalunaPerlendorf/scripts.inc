@@ -1,5 +1,10 @@
 HalunaPerlendorf_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, HalunaPerlendorf_OnTransition
 	.byte 0
+
+HalunaPerlendorf_OnTransition:
+	setflag FLAG_VISITED_HALUNA_PERLENDORF
+	end
 
 HalunaPerlendorf_EventScript_TownSign::
 	msgbox HalunaPerlendorf_Text_TownSign, MSGBOX_SIGN
