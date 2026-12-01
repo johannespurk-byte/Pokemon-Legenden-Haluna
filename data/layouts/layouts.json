@@ -9510,6 +9510,17 @@
       "border_filepath": "data/layouts/HalunaRoute7/border.bin",
       "blockdata_filepath": "data/layouts/HalunaRoute7/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_HALUNA_STERNHAFEN",
+      "name": "HalunaSternhafen_Layout",
+      "width": 40,
+      "height": 40,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Slateport",
+      "border_filepath": "data/layouts/HalunaSternhafen/border.bin",
+      "blockdata_filepath": "data/layouts/HalunaSternhafen/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

@@ -18,6 +18,11 @@
       "map": "MAP_HALUNA_DUENENPOSTEN",
       "offset": 19,
       "direction": "right"
+    },
+    {
+      "map": "MAP_HALUNA_STERNHAFEN",
+      "offset": 0,
+      "direction": "up"
     }
   ],
   "object_events": [

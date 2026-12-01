@@ -405,6 +405,14 @@
       "y": 7,
       "respawn_map": "MAP_HALUNA_DUENENPOSTEN_POKEMON_CENTER_1F",
       "respawn_npc": "LOCALID_HALUNA_DUENENPOSTEN_POKEMON_CENTER_1F_NURSE"
+    },
+    {
+      "id": "HEAL_LOCATION_HALUNA_STERNHAFEN",
+      "map": "MAP_HALUNA_STERNHAFEN",
+      "x": 9,
+      "y": 22,
+      "respawn_map": "MAP_HALUNA_STERNHAFEN_POKEMON_CENTER_1F",
+      "respawn_npc": "LOCALID_HALUNA_STERNHAFEN_POKEMON_CENTER_1F_NURSE"
     }
   ]
 }

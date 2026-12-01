@@ -1919,7 +1919,8 @@ def route7():
         mapsec="MAPSEC_HALUNA_ROUTE_7", music="MUS_HALUNA_ROUTE", map_type="MAP_TYPE_ROUTE",
         secondary="gTileset_Mauville", canvas=c, border=border, weather="WEATHER_SANDSTORM",
         objects=obj, warps=[], bg=bg,
-        connections=[{"map": "MAP_HALUNA_DUENENPOSTEN", "offset": 19, "direction": "right"}],
+        connections=[{"map": "MAP_HALUNA_DUENENPOSTEN", "offset": 19, "direction": "right"},
+                     {"map": "MAP_HALUNA_STERNHAFEN", "offset": 0, "direction": "up"}],
         scripts=ROUTE7_SCRIPTS,
     )
 
@@ -1954,6 +1955,271 @@ HalunaRoute7_Text_RuinManiac:
 	.string "ein riesiges Schlurm. Wenn es sich\\l"
 	.string "bewegt, bebt die ganze Wüste!$"
 """
+
+
+
+# --------------------------------------------------------------------------
+# Pieces for gTileset_General + gTileset_Slateport (harbour city)
+# --------------------------------------------------------------------------
+SLA = read_layout("SlateportCity", 40, 60)
+
+
+def typ_in(grid):
+    """metatile -> most common full block inside one layout (secondary ids differ per tileset)."""
+    from collections import Counter
+    seen = {}
+    for row in grid:
+        for v in row:
+            seen.setdefault(v & 0x3FF, Counter())[v] += 1
+    return {k: c.most_common(1)[0][0] for k, c in seen.items()}
+
+
+SLA_T = typ_in(SLA)
+QUAY_FLOOR = SLA_T[0x202]
+QUAY = [[SLA_T[0x255], SLA_T[0x245], SLA_T[0x24D]],
+        [SLA_T[0x234], SLA_T[0x202], SLA_T[0x23C]],
+        [SLA_T[0x2FE], SLA_T[0x25D], SLA_T[0x2FF]]]
+COBBLE = [[SLA_T[0x208], SLA_T[0x209], SLA_T[0x20A]],
+          [SLA_T[0x210], SLA_T[0x211], SLA_T[0x212]],
+          [SLA_T[0x218], SLA_T[0x219], SLA_T[0x21A]]]
+HARBOR_PC = cut(SLA, 18, 16, 4, 4)       # door at local (1, 3)
+HARBOR_MART = cut(SLA, 12, 23, 4, 4)     # door at local (1, 3)
+HARBOR_HOUSE = cut(SLA, 4, 16, 4, 4)     # door at local (1, 3)
+HARBOR_BIG_HOUSE = cut(SLA, 2, 22, 5, 5)  # door at local (2, 4)
+HARBOR_HALL = cut(SLA, 24, 32, 8, 7)     # warehouse, door at local (2, 6)
+MARKET_TENT = cut(SLA, 10, 41, 4, 3)     # market stall on cobblestones
+SAILBOAT = cut(SLA, 34, 44, 3, 3)        # moored sailing boat (in the water)
+SEA_FAMILY = {0x170, 0x178, 0x179, 0x188, 0x189, 0x18A, 0x190, 0x192, 0x198, 0x19A,
+              0x338, 0x339, 0x33A, 0x340, 0x341, 0x342, 0x348, 0x349, 0x34A, 0x150, 0x151, 0x158, 0x159}
+WATER_EDGES = {0x170, 0x178, 0x179, 0x188, 0x189, 0x18A, 0x190, 0x192, 0x198, 0x19A}
+
+
+def learn_water(grids):
+    """Shaded water blocks: key = which of the 8 neighbours are land -> most common water block."""
+    from collections import Counter
+    dirs = [(-1, -1), (0, -1), (1, -1), (-1, 0), (1, 0), (-1, 1), (0, 1), (1, 1)]
+    seen = {}
+    for g in grids:
+        h, w = len(g), len(g[0])
+        for y in range(h):
+            for x in range(w):
+                if g[y][x] & 0x3FF not in WATER_EDGES:
+                    continue
+                key = tuple(0 <= x + dx < w and 0 <= y + dy < h and (g[y + dy][x + dx] & 0x3FF) not in SEA_FAMILY
+                            for dx, dy in dirs)
+                seen.setdefault(key, Counter())[g[y][x]] += 1
+    return {k: c.most_common(1)[0][0] for k, c in seen.items()}
+
+
+def water_autotile(c, water, table):
+    """Shade every water cell by the land around it (cells outside the map count as water)."""
+    dirs = [(-1, -1), (0, -1), (1, -1), (-1, 0), (1, 0), (-1, 1), (0, 1), (1, 1)]
+    for (x, y) in water:
+        key = tuple(0 <= x + dx < c.w and 0 <= y + dy < c.h and (x + dx, y + dy) not in water
+                    for dx, dy in dirs)
+        if not any(key):
+            continue
+        v = table.get(key)
+        if v is None:
+            k4 = (key[1], key[3], key[4], key[6])
+            best = [val for kk, val in table.items() if (kk[1], kk[3], kk[4], kk[6]) == k4 and not any(
+                kk[i] for i in (0, 2, 5, 7) if not key[i])]
+            v = best[0] if best else None
+        if v is not None:
+            c.set(x, y, v)
+
+
+# --------------------------------------------------------------------------
+# Sternhafen - Hafenstadt im Norden der Sichelinsel
+# --------------------------------------------------------------------------
+def sternhafen():
+    W, H = 40, 40
+    c = Canvas(W, H, GRASS)
+    # the harbour basin in the north (Route 8 leaves to the east over rows 0-11)
+    sea = cells_rect(0, 0, W, 12)
+    quay = cells_rect(0, 12, W, 3) | cells_rect(6, 5, 4, 7) | cells_rect(24, 3, 5, 9)
+    sea -= quay
+    for (x, y) in sea:
+        c.set(x, y, WATER)
+
+    def inside(x, y):
+        return (x, y) in quay or y >= 15 or not (0 <= x < W)
+    for (x, y) in quay:
+        n, s_, w, e = inside(x, y - 1) or y == 0, inside(x, y + 1), inside(x - 1, y), inside(x + 1, y)
+        r = 1 if (n and s_) else (0 if not n else 2)
+        k = 1 if (w and e) else (0 if not w else 2)
+        c.set(x, y, QUAY[r][k])
+    # slipway: open quay floor down to the water, the place to start surfing towards Route 8
+    for x in range(33, 38):
+        c.set(x, 12, QUAY_FLOOR)
+    water_autotile(c, sea, learn_water([SLA, read_layout("LilycoveCity", 80, 40)]))
+    for x, y in ((2, 7), (12, 6), (19, 2), (31, 5), (35, 1)):
+        c.stamp(x, y, SAILBOAT)
+    c.stamp(36, 8, SEA_ROCK)
+    for x in (5, 10, 23, 29):
+        c.set(x, 12, SLA_T[0x32D])          # bollards on the quay edge
+    # trees around the town
+    c.rect(0, 15, 2, H - 15, forest)
+    c.rect(W - 2, 15, 2, H - 15, forest)
+    c.rect(0, H - 2, W, 2, forest)
+    # cobblestone streets: avenue to the south exit (Route 7, x 4-7), two cross streets, market square
+    streets = (cells_rect(4, 15, 4, H - 15) | cells_rect(4, 22, 34, 3) | cells_rect(8, 31, 14, 3)
+               | cells_rect(19, 15, 10, 7) | cells_rect(12, 15, 7, 2))
+    autotile(c, streets, COBBLE)
+    c.stamp(20, 16, MARKET_TENT)
+    c.stamp(24, 16, MARKET_TENT)
+    # buildings
+    c.stamp(8, 18, HARBOR_PC)                # door (9, 21)
+    c.stamp(13, 18, HARBOR_MART)             # door (14, 21)
+    c.stamp(30, 15, HARBOR_HALL)             # door (32, 21)
+    c.stamp(9, 26, HARBOR_BIG_HOUSE)         # door (11, 30)
+    c.stamp(15, 27, HARBOR_HOUSE)            # door (16, 30)
+    # the park with tall grass in the south-east
+    c.rect(23, 26, 14, 11, TALL_GRASS)
+    for x, y in ((26, 25), (33, 25), (22, 30), (9, 35), (14, 36), (18, 35), (2, 18), (3, 27)):
+        c.set(x, y, FLOWERS)
+    c.rect(9, 34, 13, 1, GRASS)
+    c.set(3, 21, SIGN)
+    c.set(22, 25, SIGN)
+    border = [[WATER, WATER], [WATER, WATER]]
+
+    obj = [
+        npc("OBJ_EVENT_GFX_SAILOR", 26, 4, "MOVEMENT_TYPE_FACE_UP", 0, 0, "HalunaSternhafen_EventScript_FerrySailor"),
+        npc("OBJ_EVENT_GFX_FISHERMAN", 7, 6, "MOVEMENT_TYPE_FACE_UP", 0, 0, "HalunaSternhafen_EventScript_Fisherman"),
+        npc("OBJ_EVENT_GFX_MART_EMPLOYEE", 22, 19, "MOVEMENT_TYPE_FACE_DOWN", 0, 0, "HalunaSternhafen_EventScript_Merchant"),
+        npc("OBJ_EVENT_GFX_WOMAN_2", 16, 13, "MOVEMENT_TYPE_WANDER_AROUND", 2, 1, "HalunaSternhafen_EventScript_Woman"),
+        npc("OBJ_EVENT_GFX_BUG_CATCHER", 30, 29, "MOVEMENT_TYPE_WANDER_AROUND", 2, 2, "HalunaSternhafen_EventScript_Kid"),
+        npc("OBJ_EVENT_GFX_OLD_MAN", 6, 35, "MOVEMENT_TYPE_FACE_RIGHT", 0, 0, "HalunaSternhafen_EventScript_OldMan"),
+    ]
+    bg = [
+        sign(3, 21, "HalunaSternhafen_EventScript_TownSign"),
+        sign(22, 25, "HalunaSternhafen_EventScript_ParkSign"),
+        sign(10, 21, "Common_EventScript_ShowPokemonCenterSign", facing="BG_EVENT_PLAYER_FACING_NORTH"),
+        sign(15, 21, "Common_EventScript_ShowPokemartSign", facing="BG_EVENT_PLAYER_FACING_NORTH"),
+    ]
+    return dict(
+        name="HalunaSternhafen", id="MAP_HALUNA_STERNHAFEN",
+        mapsec="MAPSEC_HALUNA_STERNHAFEN", music="MUS_HALUNA_TOWN", map_type="MAP_TYPE_CITY",
+        secondary="gTileset_Slateport", canvas=c, border=border,
+        objects=obj, bg=bg,
+        warps=[door(9, 21, "MAP_HALUNA_STERNHAFEN_POKEMON_CENTER_1F"),
+               door(14, 21, "MAP_HALUNA_STERNHAFEN_MART"),
+               door(32, 21, "MAP_HALUNA_STERNHAFEN_HAFENHALLE"),
+               door(11, 30, "MAP_HALUNA_STERNHAFEN_HOUSE1"),
+               door(16, 30, "MAP_HALUNA_STERNHAFEN_HOUSE2")],
+        connections=[{"map": "MAP_HALUNA_ROUTE_7", "offset": 0, "direction": "down"}],
+        scripts=STERNHAFEN_SCRIPTS,
+    )
+
+
+STERNHAFEN_SCRIPTS = """HalunaSternhafen_MapScripts::
+	.byte 0
+
+HalunaSternhafen_EventScript_TownSign::
+	msgbox HalunaSternhafen_Text_TownSign, MSGBOX_SIGN
+	end
+
+HalunaSternhafen_EventScript_ParkSign::
+	msgbox HalunaSternhafen_Text_ParkSign, MSGBOX_SIGN
+	end
+
+HalunaSternhafen_EventScript_FerrySailor::
+	msgbox HalunaSternhafen_Text_FerrySailor, MSGBOX_NPC
+	end
+
+HalunaSternhafen_EventScript_Fisherman::
+	msgbox HalunaSternhafen_Text_Fisherman, MSGBOX_NPC
+	end
+
+HalunaSternhafen_EventScript_Merchant::
+	msgbox HalunaSternhafen_Text_Merchant, MSGBOX_NPC
+	end
+
+HalunaSternhafen_EventScript_Woman::
+	msgbox HalunaSternhafen_Text_Woman, MSGBOX_NPC
+	end
+
+HalunaSternhafen_EventScript_Kid::
+	msgbox HalunaSternhafen_Text_Kid, MSGBOX_NPC
+	end
+
+HalunaSternhafen_EventScript_OldMan::
+	msgbox HalunaSternhafen_Text_OldMan, MSGBOX_NPC
+	end
+
+HalunaSternhafen_Text_TownSign:
+	.string "STERNHAFEN\\n"
+	.string "“Wo Schiffe den Sternen folgen.”$"
+
+HalunaSternhafen_Text_ParkSign:
+	.string "STERNPARK\\n"
+	.string "Bitte keine wilden Pokémon füttern!$"
+
+HalunaSternhafen_Text_FerrySailor:
+	.string "Hinter dem Hafen beginnt Route 8.\\n"
+	.string "Ganz im Osten ragt die Himmelsinsel\\l"
+	.string "aus dem Meer. Nur wer surfen kann,\\l"
+	.string "kommt dorthin!$"
+
+HalunaSternhafen_Text_Fisherman:
+	.string "Im Hafenbecken beißen Agiluza und\\n"
+	.string "Nigiragi. Manchmal sogar ein\\l"
+	.string "Riesenfisch!$"
+
+HalunaSternhafen_Text_Merchant:
+	.string "Frische Beeren vom Markt! Leider\\n"
+	.string "hat ein Squawkabilly die besten\\l"
+	.string "schon gestohlen.$"
+
+HalunaSternhafen_Text_Woman:
+	.string "Nachts spiegeln sich die Sterne im\\n"
+	.string "Hafenbecken. Daher hat die Stadt\\l"
+	.string "ihren Namen.$"
+
+HalunaSternhafen_Text_Kid:
+	.string "Im Sternpark leben Alola-Mauzi.\\n"
+	.string "Sie klauen mir immer die Snacks!$"
+
+HalunaSternhafen_Text_OldMan:
+	.string "Im Süden liegt die Wüste. Im Westen\\n"
+	.string "an der Küste soll es eine Höhle aus\\l"
+	.string "reinem Salz geben.$"
+"""
+
+
+def sternhafen_interiors():
+    town, sec, mus = "MAP_HALUNA_STERNHAFEN", "MAPSEC_HALUNA_STERNHAFEN", "MUS_HALUNA_TOWN"
+    pc = nurse_room("HalunaSternhafen_PokemonCenter_1F", "MAP_HALUNA_STERNHAFEN_POKEMON_CENTER_1F",
+                    town, 0, sec, "MUS_POKE_CENTER", "HEAL_LOCATION_HALUNA_STERNHAFEN", "OBJ_EVENT_GFX_SAILOR",
+                    s("Seeleute aus dem ganzen Archipel", "lassen hier ihre Pokémon heilen.", "Es riecht immer nach Meer!"))
+    P = "HalunaSternhafen_Mart"
+    mart = interior(P, "MAP_HALUNA_STERNHAFEN_MART", "SlateportCity_Mart", town, 1, sec, "MUS_POKE_MART",
+                    [npc("OBJ_EVENT_GFX_MART_EMPLOYEE", 1, 3, "MOVEMENT_TYPE_FACE_RIGHT", 0, 0, P + "_EventScript_Clerk"),
+                     npc("OBJ_EVENT_GFX_WOMAN_5", 5, 5, "MOVEMENT_TYPE_WANDER_AROUND", 1, 1, P + "_EventScript_Npc")],
+                    scripts=mart_scripts(P, ["POKE_BALL", "GREAT_BALL", "ULTRA_BALL", "NET_BALL", "DIVE_BALL",
+                                             "SUPER_POTION", "HYPER_POTION", "FULL_HEAL", "REVIVE",
+                                             "ESCAPE_ROPE", "SUPER_REPEL", "MAX_REPEL"],
+                                         s("Tauchbälle und Netzbälle sind", "hier der Renner. Logisch, bei", "so viel Wasser!")))
+    hall = talk_room("HalunaSternhafen_Hafenhalle", "MAP_HALUNA_STERNHAFEN_HAFENHALLE", "SlateportCity_SternsShipyard_1F",
+                     town, 2, sec, mus, [
+        ("OBJ_EVENT_GFX_SCIENTIST_1", 10, 7, "MOVEMENT_TYPE_FACE_DOWN",
+         s("Wir bauen hier ein Schiff, das", "eines Tages bis zur Himmelsinsel", "segeln soll. Noch fehlt der Mast.")),
+        ("OBJ_EVENT_GFX_SAILOR", 12, 11, "MOVEMENT_TYPE_WANDER_AROUND",
+         s("Ein Mantax hat unser letztes", "Boot bis in den Hafen gezogen.", "Ganz ohne Segel!")),
+    ])
+    h1 = talk_room("HalunaSternhafen_House1", "MAP_HALUNA_STERNHAFEN_HOUSE1", "SlateportCity_PokemonFanClub",
+                   town, 3, sec, mus, [
+        ("OBJ_EVENT_GFX_BEAUTY", 6, 2, "MOVEMENT_TYPE_FACE_DOWN",
+         s("Willkommen im Sternenclub! Wir", "beobachten nachts den Himmel über", "dem Hafen.")),
+        ("OBJ_EVENT_GFX_GIRL_3", 3, 9, "MOVEMENT_TYPE_WANDER_AROUND",
+         s("Letzte Woche fiel ein Meteno vom", "Himmel! Es lag mitten auf dem", "Marktplatz.")),
+    ])
+    h2 = talk_room("HalunaSternhafen_House2", "MAP_HALUNA_STERNHAFEN_HOUSE2", "SlateportCity_House",
+                   town, 4, sec, mus, [
+        ("OBJ_EVENT_GFX_FISHERMAN", 4, 4, "MOVEMENT_TYPE_FACE_DOWN",
+         s("Mit der Superangel habe ich im", "Hafen ein Quabbel gefangen. Oder", "es hat mich gefangen.")),
+    ])
+    return [pc, mart, hall, h1, h2]
 
 
 def duenenposten_interiors():
@@ -2214,8 +2480,8 @@ def write_map_json(m, layout_id):
             f.write(text)
 
 
-MAPS = [muschelbucht, route1, palmenhain, route2, korallenriff, aschental, route3, glutkrater, thermalstadt, route4, fallhoehe, route5, lianendorf, dschungelruinen, route6, duenenposten, route7]
-INTERIORS = [muschelbucht_interiors, palmenhain_interiors, aschental_interiors, thermalstadt_interiors, fallhoehe_interiors, lianendorf_interiors, duenenposten_interiors]
+MAPS = [muschelbucht, route1, palmenhain, route2, korallenriff, aschental, route3, glutkrater, thermalstadt, route4, fallhoehe, route5, lianendorf, dschungelruinen, route6, duenenposten, route7, sternhafen]
+INTERIORS = [muschelbucht_interiors, palmenhain_interiors, aschental_interiors, thermalstadt_interiors, fallhoehe_interiors, lianendorf_interiors, duenenposten_interiors, sternhafen_interiors]
 
 HEAL_LOCATIONS = [
     {"id": "HEAL_LOCATION_HALUNA_MUSCHELBUCHT", "map": "MAP_HALUNA_MUSCHELBUCHT", "x": 4, "y": 14,
@@ -2239,6 +2505,9 @@ HEAL_LOCATIONS = [
     {"id": "HEAL_LOCATION_HALUNA_DUENENPOSTEN", "map": "MAP_HALUNA_DUENENPOSTEN", "x": 3, "y": 7,
      "respawn_map": "MAP_HALUNA_DUENENPOSTEN_POKEMON_CENTER_1F",
      "respawn_npc": "LOCALID_HALUNA_DUENENPOSTEN_POKEMON_CENTER_1F_NURSE"},
+    {"id": "HEAL_LOCATION_HALUNA_STERNHAFEN", "map": "MAP_HALUNA_STERNHAFEN", "x": 9, "y": 22,
+     "respawn_map": "MAP_HALUNA_STERNHAFEN_POKEMON_CENTER_1F",
+     "respawn_npc": "LOCALID_HALUNA_STERNHAFEN_POKEMON_CENTER_1F_NURSE"},
 ]
 
 
