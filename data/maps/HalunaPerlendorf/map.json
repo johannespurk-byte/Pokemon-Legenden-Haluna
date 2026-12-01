@@ -102,6 +102,13 @@
       "elevation": 0,
       "dest_map": "MAP_HALUNA_PERLENDORF_HOUSE2",
       "dest_warp_id": "0"
+    },
+    {
+      "x": 11,
+      "y": 9,
+      "elevation": 0,
+      "dest_map": "MAP_HALUNA_MONDGROTTE",
+      "dest_warp_id": "0"
     }
   ],
   "coord_events": [],

@@ -2727,7 +2727,8 @@ def perlendorf():
         warps=[door(17, 9, "MAP_HALUNA_PERLENDORF_POKEMON_CENTER_1F"),
                door(22, 9, "MAP_HALUNA_PERLENDORF_HOUSE1"),
                door(5, 15, "MAP_HALUNA_PERLENDORF_PERLENHALLE"),
-               door(10, 15, "MAP_HALUNA_PERLENDORF_HOUSE2")],
+               door(10, 15, "MAP_HALUNA_PERLENDORF_HOUSE2"),
+               door(11, 9, "MAP_HALUNA_MONDGROTTE")],
         connections=[{"map": "MAP_HALUNA_ROUTE_9", "offset": 0, "direction": "right"}],
         scripts=PERLENDORF_SCRIPTS,
     )
@@ -2881,6 +2882,86 @@ HalunaRoute9_Text_Tuber:
 	.string "Ich warte auf die Ebbe. Dann kann\\n"
 	.string "ich bis nach Perlendorf laufen!\\l"
 	.string "…Glaube ich.$"
+"""
+
+
+# --------------------------------------------------------------------------
+# Mondgrotte - Hoehle unter der Perleninsel mit einem runden "Mondsee"
+# --------------------------------------------------------------------------
+def mondgrotte():
+    W, H = 30, 28
+    floor_tiles = {0x201, 0x207, 0x211}
+    walls = learn_walls(["LAYOUT_ANCIENT_TOMB", "LAYOUT_DESERT_RUINS", "LAYOUT_ISLAND_CAVE",
+                         "LAYOUT_GRANITE_CAVE_1F", "LAYOUT_SEALED_CHAMBER_OUTER_ROOM", "LAYOUT_VICTORY_ROAD_B2F"],
+                        floor_tiles | SEA_FAMILY)
+    FLOOR = typ(0x201)
+    ROCK = typ(0x212) if 0x212 in TYPICAL else walls.get(tuple([False] * 8), 0)
+    cx, cy = 15, 12
+    floor, lake = set(), set()
+    for y in range(H):
+        for x in range(W):
+            outer = ((x + 0.5 - cx) / 12.5) ** 2 + ((y + 0.5 - cy) / 9.5) ** 2
+            moon = ((x + 0.5 - cx) / 7.0) ** 2 + ((y + 0.5 - cy) / 5.0) ** 2
+            isle = ((x + 0.5 - cx) / 2.2) ** 2 + ((y + 0.5 - cy) / 1.6) ** 2
+            if outer < 1:
+                floor.add((x, y))
+                if moon < 1 and isle >= 1:
+                    lake.add((x, y))
+    floor |= cells_rect(14, 21, 3, 6)         # passage to the exit
+    c = Canvas(W, H, ROCK)
+    wall_autotile(c, floor, walls, ROCK)
+    for (x, y) in floor:
+        c.set(x, y, FLOOR)
+    vr = read_layout("VictoryRoad_B2F", 46, 31)
+    VR = typ_in(vr)
+    cave_water = {0x27B, 0x180, 0x181, 0x189, 0x190, 0x192, 0x198, 0x19A, 0x179}
+    for (x, y) in lake:
+        c.set(x, y, VR[0x27B])
+    water_autotile(c, lake, learn_water([vr], cave_water | {0x0B9, 0x0BB, 0x0B3, 0x0BC, 0x374, 0x375, 0x376,
+                                                            0x150, 0x151, 0x158, 0x159, 0x15A, 0x15B}, cave_water))
+    for (x, y) in floor:
+        if (x, y - 1) in lake and (x, y) not in lake:
+            c.set(x, y, VR[0x357])
+    c.stamp(14, 26, RUIN_EXIT)
+    border = [[ROCK, ROCK], [ROCK, ROCK]]
+
+    obj = [
+        npc("OBJ_EVENT_GFX_PSYCHIC_M", 15, 12, "MOVEMENT_TYPE_FACE_DOWN", 0, 0, "HalunaMondgrotte_EventScript_Psychic"),
+        npc("OBJ_EVENT_GFX_HEX_MANIAC", 21, 19, "MOVEMENT_TYPE_FACE_LEFT", 0, 0, "HalunaMondgrotte_EventScript_HexManiac"),
+        npc("OBJ_EVENT_GFX_BREAKABLE_ROCK", 8, 5, "MOVEMENT_TYPE_LOOK_AROUND", 0, 0, "EventScript_RockSmash", flag="FLAG_TEMP_11"),
+        npc("OBJ_EVENT_GFX_BREAKABLE_ROCK", 24, 17, "MOVEMENT_TYPE_LOOK_AROUND", 0, 0, "EventScript_RockSmash", flag="FLAG_TEMP_12"),
+        npc("OBJ_EVENT_GFX_BREAKABLE_ROCK", 5, 16, "MOVEMENT_TYPE_LOOK_AROUND", 0, 0, "EventScript_RockSmash", flag="FLAG_TEMP_13"),
+    ]
+    return dict(
+        name="HalunaMondgrotte", id="MAP_HALUNA_MONDGROTTE",
+        mapsec="MAPSEC_HALUNA_MONDGROTTE", music="MUS_RG_SEVII_CAVE", map_type="MAP_TYPE_UNDERGROUND",
+        secondary="gTileset_Cave", canvas=c, border=border, weather="WEATHER_NONE",
+        objects=obj, bg=[], connections=[],
+        warps=[door(15, 26, "MAP_HALUNA_PERLENDORF", 4)],
+        scripts=MONDGROTTE_SCRIPTS,
+    )
+
+
+MONDGROTTE_SCRIPTS = """HalunaMondgrotte_MapScripts::
+	.byte 0
+
+HalunaMondgrotte_EventScript_Psychic::
+	msgbox HalunaMondgrotte_Text_Psychic, MSGBOX_NPC
+	end
+
+HalunaMondgrotte_EventScript_HexManiac::
+	msgbox HalunaMondgrotte_Text_HexManiac, MSGBOX_NPC
+	end
+
+HalunaMondgrotte_Text_Psychic:
+	.string "Diese kleine Insel liegt genau in\\n"
+	.string "der Mitte des Mondsees. Bei\\l"
+	.string "Vollmond tanzen hier Piepi!$"
+
+HalunaMondgrotte_Text_HexManiac:
+	.string "Hihihi… In der Dunkelheit leuchten\\n"
+	.string "Lunastein und Sonnfel. Aber nie\\l"
+	.string "beide gleichzeitig…$"
 """
 
 def duenenposten_interiors():
@@ -3141,7 +3222,7 @@ def write_map_json(m, layout_id):
             f.write(text)
 
 
-MAPS = [muschelbucht, route1, palmenhain, route2, korallenriff, aschental, route3, glutkrater, thermalstadt, route4, fallhoehe, route5, lianendorf, dschungelruinen, route6, duenenposten, route7, sternhafen, salzhoehle, salzhoehle_kammer, route8, himmelspfad, gipfelliga, perlendorf, route9]
+MAPS = [muschelbucht, route1, palmenhain, route2, korallenriff, aschental, route3, glutkrater, thermalstadt, route4, fallhoehe, route5, lianendorf, dschungelruinen, route6, duenenposten, route7, sternhafen, salzhoehle, salzhoehle_kammer, route8, himmelspfad, gipfelliga, perlendorf, route9, mondgrotte]
 INTERIORS = [muschelbucht_interiors, palmenhain_interiors, aschental_interiors, thermalstadt_interiors, fallhoehe_interiors, lianendorf_interiors, duenenposten_interiors, sternhafen_interiors, gipfelliga_interiors, perlendorf_interiors]
 
 HEAL_LOCATIONS = [

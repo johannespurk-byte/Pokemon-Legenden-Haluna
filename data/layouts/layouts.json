@@ -9598,6 +9598,17 @@
       "border_filepath": "data/layouts/HalunaRoute9/border.bin",
       "blockdata_filepath": "data/layouts/HalunaRoute9/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_HALUNA_MONDGROTTE",
+      "name": "HalunaMondgrotte_Layout",
+      "width": 30,
+      "height": 28,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Cave",
+      "border_filepath": "data/layouts/HalunaMondgrotte/border.bin",
+      "blockdata_filepath": "data/layouts/HalunaMondgrotte/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }
