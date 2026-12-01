@@ -92,7 +92,8 @@ def objects_for(map_id):
         gfx = CLASSES[tr["cls"]][4]
         objs.append({
             "graphics_id": gfx, "x": tr["x"], "y": tr["y"], "elevation": 1 if tr["water"] else 3,
-            "movement_type": f"MOVEMENT_TYPE_FACE_{tr['facing']}", "movement_range_x": 0, "movement_range_y": 0,
+            # trainers look around in all directions, so they can spot the player from any side
+            "movement_type": "MOVEMENT_TYPE_LOOK_AROUND", "movement_range_x": 0, "movement_range_y": 0,
             "trainer_type": "TRAINER_TYPE_NORMAL", "trainer_sight_or_berry_tree_id": str(tr["sight"]),
             "script": label(tr) + "_EventScript", "flag": "0",
         })

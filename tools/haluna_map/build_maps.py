@@ -3629,6 +3629,8 @@ def gym_trainer(gfx, src, script):
     o = dict(src)
     o["graphics_id"] = gfx
     o["script"] = script
+    if o.get("trainer_type") == "TRAINER_TYPE_NORMAL":
+        o["movement_type"] = "MOVEMENT_TYPE_LOOK_AROUND"   # gym trainers look in all directions
     return o
 
 
