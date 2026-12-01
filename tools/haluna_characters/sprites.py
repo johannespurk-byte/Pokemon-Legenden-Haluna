@@ -38,6 +38,8 @@ SLOTS = {
     "draco": ("elite_four_drake", "elite_four/drake", "Drake"),
     "aurelia": ("champion_wallace", "wallace", "Wallace"),
     "rival": ("brendan_rs", "wally", "Wally"),
+    "ebbe_m": ("aqua_grunt_m", "team_aqua/aqua_member_m", "AquaMemberM"),
+    "ebbe_f": ("aqua_grunt_f", "team_aqua/aqua_member_f", "AquaMemberF"),
     "professor": (None, "prof_birch", "ProfBirch"),
 }
 

@@ -575,7 +575,7 @@ def palmenhain():
 
     obj = [
         npc("OBJ_EVENT_GFX_OLD_WOMAN", 21, 9, "MOVEMENT_TYPE_FACE_RIGHT", 0, 0, "HalunaPalmenhain_EventScript_OldWoman"),
-        npc("OBJ_EVENT_GFX_SAILOR", 25, 15, "MOVEMENT_TYPE_FACE_DOWN", 0, 0, "HalunaPalmenhain_EventScript_Sailor"),
+        npc("OBJ_EVENT_GFX_SAILOR", 25, 15, "MOVEMENT_TYPE_FACE_DOWN", 0, 0, "HalunaStory_Palmenhain_Sailor"),
         npc("OBJ_EVENT_GFX_TWIN", 16, 7, "MOVEMENT_TYPE_WANDER_LEFT_AND_RIGHT", 2, 0, "HalunaPalmenhain_EventScript_Girl"),
     ]
     bg = [
@@ -5542,7 +5542,9 @@ def write_map_json(m, layout_id):
     import sys
     sys.path.insert(0, path("tools", "haluna_trainers"))
     from route_trainers import objects_for
-    m["objects"] = list(m["objects"]) + objects_for(m["id"])
+    sys.path.insert(0, path("tools", "haluna_story"))
+    from story import objects_for as story_objects_for
+    m["objects"] = list(m["objects"]) + objects_for(m["id"]) + story_objects_for(m["id"])
     map_dir = path("data", "maps", m["name"])
     os.makedirs(map_dir, exist_ok=True)
     indoor = m.get("map_type") == "MAP_TYPE_INDOOR"

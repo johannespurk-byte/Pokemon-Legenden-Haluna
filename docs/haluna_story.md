@@ -20,7 +20,7 @@ Die Story wird Kapitel für Kapitel eingebaut. Fortschritt steht in `VAR_HALUNA_
 | Nr. | Ort | Ereignis | Stand |
 |---|---|---|---|
 | 1 | Muschelbucht | Jonah wartet im Labor. Nach der Starterwahl kommt der erste Kampf. Eine Niederlage endet nicht im Bildschirm-aus. | gebaut |
-| 2 | Korallenriff / Palmenhain | Ebbe-Rüpel bohren im Riff. Ein Rüpel sperrt den Steg von Palmenhain zu Route 2, bis du die Rüpel am Riff besiegt hast. Danach kämpft Jonah in Palmenhain (Kampf 2). | offen |
+| 2 | Korallenriff / Palmenhain | Drei Ebbe-Rüpel bohren am Riff, ihr Truppführer zieht sich nach dem Kampf zurück. Danach gibt der Matrose in Palmenhain VM Surfer (nutzbar ab Orden 1) und Jonah kämpft in Palmenhain (Kampf 2). | gebaut |
 | 3 | Thermalstadt / Glutkrater | Team Ebbe will mit der Hitze des Kraters Meerwasser verdampfen. Admiralin Marina kämpft im Glutkrater. Bis dahin sperrt ein Rüpel den Weg nach Route 4. | offen |
 | 4 | Dschungelruinen / Lianendorf | Team Ebbe sucht in den Ruinen den „Gezeitenstein“. Jonah kämpft in Lianendorf (Kampf 3). | offen |
 | 5 | Salzhöhle (Versteck) / Sternhafen | In der Salzhöhle liegt das Versteck von Team Ebbe. Showdown gegen Marina und Kapitän Grauwal. Bis dahin blockieren Ebbe-Boote Route 8. Jonah kämpft danach in Sternhafen (Kampf 4). | offen |

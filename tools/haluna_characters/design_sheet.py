@@ -110,6 +110,16 @@ CHARACTERS = [
          bottom_style="pants", shoes=C("2a1a0a"), accent=C("ffc83a"), extras=["cape", "helmet"],
          text="Drachenkrieger. Roter Umhang mit Goldborte, Helm mit Hörnern, Lederrüstung und eine "
               "Narbe über dem Auge."),
+    dict(key="ebbe_m", name="Ebbe-Rüpel", role="Team Ebbe",
+         skin=SKIN_M, hair=C("2a2a2a"), hair_style="short", top=C("8a919a"), bottom=C("1f2a44"),
+         bottom_style="pants", shoes=C("1a1a1a"), accent=C("1f2a44"), extras=["cap", "scarf"],
+         text="Graue Seemannsjacke, dunkelblaues Halstuch und eine Schirmmütze mit weißem "
+              "Wellen-Emblem. Team Ebbe will das Meer zurückdrängen."),
+    dict(key="ebbe_f", name="Ebbe-Rüpelin", role="Team Ebbe",
+         skin=SKIN_L, hair=C("5a3a5a"), hair_style="tied", top=C("8a919a"), bottom=C("1f2a44"),
+         bottom_style="skirt", shoes=C("1a1a1a"), accent=C("1f2a44"), extras=["cap", "scarf"],
+         text="Graue Seemannsjacke, dunkelblauer Rock, Pferdeschwanz und dieselbe Schirmmütze "
+              "mit Wellen-Emblem."),
     dict(key="aurelia", name="Aurelia", role="Champ",
          skin=SKIN_M, hair=C("ffcf5a"), hair_style="long", top=C("f5f5f0"), bottom=C("f5f5f0"),
          bottom_style="robe", shoes=C("ffcf5a"), accent=C("ffb000"), extras=["cape", "crown"],
