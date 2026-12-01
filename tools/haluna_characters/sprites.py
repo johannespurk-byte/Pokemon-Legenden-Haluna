@@ -164,19 +164,22 @@ def small_figure(ch, facing="down", step=0):
         rect(6, 14, 9, 14, acc)
     if "lantern" in ex and facing != "up":
         rect(12 if facing == "down" else 3, 18, 13 if facing == "down" else 4, 21, acc)
-    # head
-    rect(4, 4, 11, 12, skin)
+    # head (big, Pokemon-style proportions)
+    rect(3, 4, 12, 12, skin)
+    rect(4, 13, 11, 13, skin)
     if "beard" in ex and facing != "up":
         rect(4 if facing == "down" else 3, 10, 11 if facing == "down" else 7, 12, hair)
     hs = ch["hair_style"]
-    rect(4, 2, 11, 5, hair)
+    rect(3, 1, 12, 5, hair)
     if facing == "up":
-        rect(4, 2, 11, 11, hair)
+        rect(3, 1, 12, 12, hair)
     elif facing == "left":
-        rect(7, 2, 12, 9, hair)
+        rect(7, 1, 13, 10, hair)
     else:
-        rect(3, 4, 3, 8, hair)
-        rect(12, 4, 12, 8, hair)
+        rect(2, 3, 3, 10, hair)
+        rect(12, 3, 13, 10, hair)
+        rect(5, 5, 6, 6, hair)
+        rect(9, 5, 10, 6, hair)
     if hs == "long":
         rect(3, 5, 4 if facing != "up" else 12, 16, hair)
         if facing != "left":
@@ -190,11 +193,14 @@ def small_figure(ch, facing="down", step=0):
         rect(11 if facing == "up" else 12, 5, 13, 13, hair)
     # face
     if facing == "down":
-        rect(5, 7, 5, 8, C("1a1a2a"), flat=True)
-        rect(9, 7, 9, 8, C("1a1a2a"), flat=True)
-        rect(7, 10, 8, 10, shade(skin, 0.8), flat=True)
+        rect(5, 7, 6, 10, C("f5f5f5"), flat=True)
+        rect(9, 7, 10, 10, C("f5f5f5"), flat=True)
+        rect(5, 8, 5, 10, C("1a1a2a"), flat=True)
+        rect(10, 8, 10, 10, C("1a1a2a"), flat=True)
+        rect(7, 11, 8, 11, shade(skin, 0.8), flat=True)
     elif facing == "left":
-        rect(4, 7, 4, 8, C("1a1a2a"), flat=True)
+        rect(3, 7, 4, 10, C("f5f5f5"), flat=True)
+        rect(3, 8, 3, 10, C("1a1a2a"), flat=True)
     if "mask" in ex and facing != "up":
         rect(4, 9, 11 if facing == "down" else 7, 12, C("2a2a2a"))
     if "goggles" in ex:

@@ -128,14 +128,20 @@ def portrait(ch):
 
     # ---- body
     shirt = top
-    P.poly([(18, 37), (46, 37), (50, 64), (14, 64)], shirt)                 # torso
+    P.poly([(20, 37), (44, 37), (48, 64), (16, 64)], shirt)                 # torso
     P.poly([(18, 37), (11, 41), (9, 64), (17, 64)], shirt if "coat" in ex or key in ("nox", "koralia", "falko", "borea", "draco", "selene", "mara", "aurelia") else skin)
     P.poly([(46, 37), (53, 41), (55, 64), (47, 64)], shirt if "coat" in ex or key in ("nox", "koralia", "falko", "borea", "draco", "selene", "mara", "aurelia") else skin)
     if key in ("player_m", "player_f", "sandro", "rocco", "flora", "perla", "helios"):
         P.rect(15, 38, 19, 44, shirt)                                       # short sleeves
         P.rect(45, 38, 49, 44, shirt)
+    for cx in (17, 47):                                                     # round shoulders
+        for y in range(37, 42):
+            for x in range(cx - 6, cx + 7):
+                if ((x - cx) / 6.5) ** 2 + ((y - 42) / 5.0) ** 2 > 1 and P.reg[y][x] and P.col[y][x] is not None \
+                        and (x < 15 or x > 49):
+                    P.col[y][x] = None
     # neck
-    P.rect(28, 32, 36, 38, tone(skin, 0.9))
+    P.rect(29, 33, 35, 38, tone(skin, 0.88))
     # collar / neckline details
     if key in ("rocco", "professor", "falko"):
         P.poly([(26, 37), (32, 44), (38, 37)], (245, 245, 240) if key != "falko" else tone(top, 1.2))
@@ -183,49 +189,78 @@ def portrait(ch):
     if key == "flora":
         P.poly([(16, 58), (24, 54), (32, 60), (40, 54), (48, 58), (50, 64), (14, 64)], tone(top, 0.85))
 
-    # ---- head
-    P.ellipse(32, 21, 11.5, 12.5, skin)
-    P.ellipse(20.5, 22, 2, 3, tone(skin, 0.92))                           # ears
-    P.ellipse(43.5, 22, 2, 3, tone(skin, 0.92))
-    # eyes, brows, nose, mouth
-    dark = (30, 30, 46)
-    for ex0 in (25, 35):
-        P.rect(ex0, 20, ex0 + 3, 24, EYE_W, flat=True)
-        P.rect(ex0 + 1, 20, ex0 + 3, 24, (60, 90, 140) if key not in ("nox", "mara") else (120, 60, 160), flat=True)
-        P.rect(ex0 + 2, 21, ex0 + 3, 23, dark, flat=True)
-        P.rect(ex0 + 1, 20, ex0 + 1, 20, EYE_W, flat=True)
-        P.rect(ex0 - 1, 17, ex0 + 3, 17, tone(hair, 0.7), flat=True)        # brow
-    P.rect(32, 25, 32, 27, tone(skin, 0.8), flat=True)                       # nose
-    P.rect(29, 29, 34, 29, (150, 70, 70), flat=True)                         # mouth
-    if key in ("player_m", "player_f", "rival", "perla", "aurelia", "flora"):
-        P.rect(30, 30, 33, 30, (200, 110, 110), flat=True)                   # smile
+    # ---- head: anime proportions, round forehead and a pointed chin
+    face = P.region()
+    P.ellipse(32, 19, 11.5, 10.5, skin, r=face, ymax=23)
+    P.poly([(20.5, 20), (43.5, 20), (42, 27), (37, 33), (32, 35), (27, 33), (22, 27)], skin, r=face)
+    P.ellipse(20.5, 23, 1.6, 2.5, tone(skin, 0.92))                         # ears
+    P.ellipse(43.5, 23, 1.6, 2.5, tone(skin, 0.92))
+    if key not in ("sandro", "draco", "professor", "nox"):
+        P.rect(23, 28, 25, 28, (240, 150, 140), flat=True)                   # blush
+        P.rect(39, 28, 41, 28, (240, 150, 140), flat=True)
+    # big eyes: lash line, white, two-tone iris, pupil and two highlights
+    dark = (28, 24, 40)
+    iris = {"nox": (130, 60, 170), "mara": (120, 80, 200), "borea": (90, 170, 230),
+            "selene": (150, 120, 220), "aurelia": (230, 160, 40), "helios": (220, 90, 40),
+            "flora": (70, 150, 60), "koralia": (40, 170, 170), "perla": (220, 110, 160)}.get(key, (70, 110, 170))
+    narrow = key in ("nox", "draco", "sandro", "professor")
+    for x0, side in ((24, -1), (35, 1)):
+        top_y = 22 if narrow else 20
+        P.rect(x0, top_y, x0 + 5, 26, EYE_W, flat=True)
+        P.rect(x0 + 1, top_y, x0 + 4, 26, iris, flat=True)
+        P.rect(x0 + 1, top_y + 3, x0 + 4, 26, tone(iris, 0.7), flat=True)
+        P.rect(x0 + 2, top_y + 1, x0 + 3, 25, dark, flat=True)
+        P.rect(x0 + 1, top_y + 1, x0 + 1, top_y + 1, EYE_W, flat=True)
+        P.rect(x0 + 4, 25, x0 + 4, 25, (220, 230, 255), flat=True)
+        P.rect(x0 - 1 if side < 0 else x0, top_y - 1, x0 + 5 if side < 0 else x0 + 6, top_y - 1, dark, flat=True)
+        P.rect(x0 + (-1 if side < 0 else 6), top_y, x0 + (-1 if side < 0 else 6), top_y, dark, flat=True)
+        by = top_y - 4
+        P.rect(x0, by + (1 if side < 0 else 0), x0 + 2, by + (1 if side < 0 else 0), tone(hair, 0.6), flat=True)
+        P.rect(x0 + 3, by + (0 if side < 0 else 1), x0 + 5, by + (0 if side < 0 else 1), tone(hair, 0.6), flat=True)
+    P.rect(32, 28, 32, 29, tone(skin, 0.78), flat=True)                     # nose
+    smile = key in ("player_m", "player_f", "rival", "perla", "aurelia", "flora", "koralia", "falko", "professor")
+    if smile:
+        P.rect(30, 31, 34, 31, (150, 60, 70), flat=True)
+        P.rect(29, 30, 29, 30, (150, 60, 70), flat=True)
+        P.rect(35, 30, 35, 30, (150, 60, 70), flat=True)
+    else:
+        P.rect(30, 31, 33, 31, (150, 60, 70), flat=True)
     if key == "draco":
-        P.rect(37, 18, 37, 26, (150, 70, 60), flat=True)                     # scar
+        P.rect(38, 17, 38, 27, (150, 70, 60), flat=True)
     if "beard" in ex:
-        P.poly([(22, 24), (42, 24), (40, 34), (32, 37), (24, 34)], hair)
-        P.rect(28, 28, 36, 30, tone(skin, 0.95))
-        P.rect(29, 29, 34, 29, (150, 70, 70), flat=True)
+        P.poly([(21, 25), (43, 25), (40, 33), (32, 37), (24, 33)], hair)
+        P.rect(29, 30, 35, 32, tone(skin, 0.95))
+        P.rect(29, 31, 35, 31, (120, 50, 60), flat=True)
     if "mask" in ex:
-        P.poly([(20, 25), (44, 25), (42, 34), (22, 34)], (40, 40, 44))
-        P.rect(21, 25, 43, 25, acc, flat=True)
+        P.poly([(20, 27), (44, 27), (39, 34), (32, 36), (25, 34)], (40, 40, 44))
+        P.rect(21, 27, 43, 27, acc, flat=True)
 
-    # ---- hair (front)
+    # ---- hair: volume over the head, pointed locks, side bangs framing the face
     if hs != "bald":
-        P.ellipse(32, 15, 13, 9, hair, ymax=16)
-        P.poly([(19, 14), (23, 14), (22, 24), (19, 22)], hair)
-        P.poly([(41, 14), (45, 14), (45, 22), (42, 24)], hair)
-        for x in (22, 27, 32, 37):                                           # fringe
-            P.poly([(x, 13), (x + 5, 13), (x + 3, 18)], hair)
-        P.rect(24, 8, 30, 8, tone(hair, 1.35), flat=True)                    # shine
-        P.rect(22, 9, 24, 9, tone(hair, 1.35), flat=True)
+        hr = P.region()
+        P.ellipse(32, 15, 14.5, 11, hair, r=hr, ymax=17)
+        # pointed fringe between the eyes
+        for x, tip in ((19, 22), (23, 21), (27, 19), (31, 20), (35, 19), (39, 21), (42, 22)):
+            P.poly([(x - 1, 14), (x + 5, 14), (x + 2, tip)], hair, r=hr)
+        # side locks down to the chin
+        P.poly([(17, 14), (23, 15), (22, 33), (18, 30)], hair, r=hr)
+        P.poly([(41, 15), (47, 14), (46, 30), (42, 33)], hair, r=hr)
+        # curved shine
+        for x in range(22, 32):
+            y = 8 + int(((x - 27) / 5) ** 2 * 1.5)
+            P.rect(x, y, x, y, tone(hair, 1.45), flat=True)
     if hs == "spiky":
-        for x in (18, 25, 32, 39):
-            P.poly([(x, 10), (x + 7, 10), (x + 4, 0)], hair)
+        sp = P.region()
+        for x0, x1, tx, ty in ((15, 27, 11, 0), (21, 35, 25, -3), (29, 43, 40, -3), (36, 49, 52, 1), (40, 49, 56, 9)):
+            P.poly([(x0, 13), (x1, 10), (tx, ty)], hair, r=sp)
     if hs == "bun":
-        P.ellipse(32, 4, 6, 5, hair)
+        P.ellipse(32, 4, 6.5, 5, hair)
+        P.rect(29, 2, 31, 2, tone(hair, 1.4), flat=True)
     if hs == "long":
-        P.poly([(19, 16), (23, 16), (22, 46), (16, 44)], hair)
-        P.poly([(41, 16), (45, 16), (48, 44), (42, 46)], hair)
+        P.poly([(17, 18), (22, 18), (20, 50), (14, 54), (15, 40)], hair)
+        P.poly([(42, 18), (47, 18), (49, 40), (50, 54), (44, 50)], hair)
+    if hs == "tied":
+        P.ellipse(46, 12, 3, 3, acc)                                         # hair tie
 
     # ---- headwear
     if "cap" in ex:
