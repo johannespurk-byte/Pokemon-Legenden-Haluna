@@ -89,10 +89,10 @@
       "dest_warp_id": "0"
     },
     {
-      "x": 21,
-      "y": 4,
+      "x": 23,
+      "y": 5,
       "elevation": 0,
-      "dest_map": "MAP_HALUNA_PALMENHAIN_HOUSE2",
+      "dest_map": "MAP_HALUNA_PALMENHAIN_ARENA",
       "dest_warp_id": "0"
     }
   ],

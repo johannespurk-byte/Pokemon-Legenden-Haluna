@@ -1,0 +1,62 @@
+#!/usr/bin/env python3
+"""
+Haluna gym leaders and gym trainers.
+
+The Haluna gyms reuse the trainer ids of the Hoenn gyms (so the boss level
+scaling rules and Common_EventScript_SetGymTrainers keep working) but get new
+names, classes and parties. This script rewrites those blocks in
+src/data/trainers.party. Re-running is safe.
+
+Run from the repository root:  python3 tools/haluna_gyms/trainers.py
+"""
+import os
+import re
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+PARTY = os.path.join(ROOT, "src", "data", "trainers.party")
+
+
+def trainer(name, cls, pic, gender, music, mons, items=None, ai="Basic Trainer"):
+    head = [f"Name: {name}", f"Class: {cls}", f"Pic: {pic}", f"Gender: {gender}", f"Music: {music}"]
+    if items:
+        head.append("Items: " + " / ".join(items))
+    head += ["Double Battle: No", f"AI: {ai}", ""]
+    body = []
+    for species, level, *rest in mons:
+        line = species + (f" @ {rest[0]}" if rest else "")
+        body += [line, f"Level: {level}", "IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe", ""]
+    return "\n".join(head + body)
+
+
+# Arena 1 - Palmenhain, Wasser
+TRAINERS = {
+    "TRAINER_ROXANNE_1": trainer("KORALIA", "Leader", "Beauty", "Female", "Female", [
+        ("Wiglett", 12), ("Finizen", 12), ("Dewpider", 13), ("Clauncher", 14, "Sitrus Berry"),
+    ], items=["Potion", "Potion"]),
+    "TRAINER_JOSH": trainer("JANNIK", "Sailor", "Sailor", "Male", "Male", [
+        ("Wingull", 10), ("Arrokuda", 11),
+    ], ai="Check Bad Move"),
+    "TRAINER_TOMMY": trainer("LOTTA", "Tuber F", "Tuber F", "Female", "Girl", [
+        ("Wishiwashi", 11), ("Pyukumuku", 11),
+    ], ai="Check Bad Move"),
+    "TRAINER_MARC": trainer("BERND", "Fisherman", "Fisherman", "Male", "Hiker", [
+        ("Tentacool", 10), ("Mareanie", 11), ("Bruxish", 12),
+    ], ai="Check Bad Move"),
+}
+
+
+def main():
+    with open(PARTY, encoding="utf-8") as f:
+        text = f.read()
+    for tid, block in TRAINERS.items():
+        pat = re.compile(rf"(=== {tid} ===\n)(.*?)(?=\n=== |\Z)", re.S)
+        m = pat.search(text)
+        assert m, tid
+        text = text[:m.start(2)] + block.rstrip("\n") + "\n" + text[m.end(2):]
+    with open(PARTY, "w", encoding="utf-8") as f:
+        f.write(text)
+    print(f"{len(TRAINERS)} trainers written")
+
+
+if __name__ == "__main__":
+    main()

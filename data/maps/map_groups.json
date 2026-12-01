@@ -1176,7 +1176,6 @@
     "HalunaPalmenhain_PokemonCenter_1F",
     "HalunaPalmenhain_Mart",
     "HalunaPalmenhain_House1",
-    "HalunaPalmenhain_House2",
     "HalunaAschental",
     "HalunaAschental_PokemonCenter_1F",
     "HalunaAschental_Mart",
@@ -1238,6 +1237,7 @@
     "HalunaSturmfels",
     "HalunaRoute11",
     "HalunaGlasstrand",
-    "HalunaRoute12"
+    "HalunaRoute12",
+    "HalunaPalmenhain_Arena"
   ]
 }

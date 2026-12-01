@@ -506,7 +506,7 @@ def palmenhain():
     c.stamp(3, 1, POKECENTER)                     # door (4, 4)
     c.stamp(8, 1, MART)                           # door (9, 4)
     c.stamp(14, 1, HOUSE_SMALL)                   # door (15, 4)
-    c.stamp(20, 1, HOUSE_SMALL_2)                 # door (21, 4)
+    c.stamp(20, 1, GYM_BUILDING)                  # Arena, door (23, 5)
     # dirt path from the entrance across the village
     patch(c, 1, 8, 20, 3, SAND_PATCH)
     patch(c, 10, 5, 3, 4, SAND_PATCH, open_bottom=True)
@@ -547,7 +547,7 @@ def palmenhain():
         warps=[door(4, 4, "MAP_HALUNA_PALMENHAIN_POKEMON_CENTER_1F"),
                door(9, 4, "MAP_HALUNA_PALMENHAIN_MART"),
                door(15, 4, "MAP_HALUNA_PALMENHAIN_HOUSE1"),
-               door(21, 4, "MAP_HALUNA_PALMENHAIN_HOUSE2")],
+               door(23, 5, "MAP_HALUNA_PALMENHAIN_ARENA")],
         connections=[{"map": "MAP_HALUNA_ROUTE_1", "offset": 3, "direction": "left"},
                      {"map": "MAP_HALUNA_ROUTE_2", "offset": 10, "direction": "right"}],
         scripts=PALMENHAIN_SCRIPTS,
@@ -864,11 +864,7 @@ def palmenhain_interiors():
         ("OBJ_EVENT_GFX_WOMAN_2", 6, 3, "MOVEMENT_TYPE_WANDER_AROUND",
          s("Mein Opa erzählt jeden Tag", "dieselbe Geschichte.")),
     ])
-    h2 = talk_room("HalunaPalmenhain_House2", "MAP_HALUNA_PALMENHAIN_HOUSE2", "DewfordTown_House2", town, 3, sec, mus, [
-        ("OBJ_EVENT_GFX_BLACK_BELT", 6, 5, "MOVEMENT_TYPE_WANDER_AROUND",
-         s("Auf Route 3 trainiert ein Krabbox", "jeden Tag an den Palmen. Stark!")),
-    ])
-    return [pc, mart, h1, h2]
+    return [pc, mart, h1, palmenhain_arena()]
 
 
 # Erweiterte Starterwahl: erst die Region, dann eines von drei Pokemon
@@ -3550,6 +3546,169 @@ HalunaRoute12_Text_Tuber:
 HalunaRoute12_Text_SwimmerM:
 	.string "Hier schwimmen Garstella herum.\\n"
 	.string "Fass bloß nicht ihre Stacheln an!$"
+"""
+
+
+# --------------------------------------------------------------------------
+# Arenen
+# --------------------------------------------------------------------------
+GYM_BUILDING = cut(DEW, 5, 13, 6, 5)          # Dewford gym, door at local (3, 4)
+
+
+def gym_trainer(gfx, src, script):
+    """Gym trainer object at the place and facing of a trainer `src` of the source gym map."""
+    o = dict(src)
+    o["graphics_id"] = gfx
+    o["script"] = script
+    return o
+
+
+def palmenhain_arena():
+    P = "HalunaPalmenhain_Arena"
+    with open(path("data", "maps", "RustboroCity_Gym", "map.json"), encoding="utf-8") as f:
+        src = json.load(f)["object_events"]
+    leader, josh, tommy, guide, marc = src
+    objs = [gym_trainer("OBJ_EVENT_GFX_BEAUTY", leader, P + "_EventScript_Leader"),
+            gym_trainer("OBJ_EVENT_GFX_SAILOR", josh, P + "_EventScript_Jannik"),
+            gym_trainer("OBJ_EVENT_GFX_TUBER_F", tommy, P + "_EventScript_Lotta"),
+            gym_trainer("OBJ_EVENT_GFX_MAN_2", guide, P + "_EventScript_Guide"),
+            gym_trainer("OBJ_EVENT_GFX_FISHERMAN", marc, P + "_EventScript_Bernd")]
+    return interior(P, "MAP_HALUNA_PALMENHAIN_ARENA", "RustboroCity_Gym", "MAP_HALUNA_PALMENHAIN", 3,
+                    "MAPSEC_HALUNA_PALMENHAIN", "MUS_GYM", objs, scripts=PALMENHAIN_ARENA_SCRIPTS)
+
+
+PALMENHAIN_ARENA_SCRIPTS = """HalunaPalmenhain_Arena_MapScripts::
+	.byte 0
+
+HalunaPalmenhain_Arena_EventScript_Leader::
+	trainerbattle_single TRAINER_ROXANNE_1, HalunaPalmenhain_Arena_Text_LeaderIntro, HalunaPalmenhain_Arena_Text_LeaderDefeat, HalunaPalmenhain_Arena_EventScript_LeaderDefeated, NO_MUSIC
+	goto_if_unset FLAG_RECEIVED_TM_ROCK_TOMB, HalunaPalmenhain_Arena_EventScript_GiveTM
+	msgbox HalunaPalmenhain_Arena_Text_LeaderPostBattle, MSGBOX_DEFAULT
+	release
+	end
+
+HalunaPalmenhain_Arena_EventScript_LeaderDefeated::
+	message HalunaPalmenhain_Arena_Text_ReceivedBadge
+	waitmessage
+	call Common_EventScript_PlayGymBadgeFanfare
+	msgbox HalunaPalmenhain_Arena_Text_BadgeInfo, MSGBOX_DEFAULT
+	setflag FLAG_DEFEATED_RUSTBORO_GYM
+	setflag FLAG_BADGE01_GET
+	setvar VAR_0x8008, 1
+	call Common_EventScript_SetGymTrainers
+	goto HalunaPalmenhain_Arena_EventScript_GiveTM
+	end
+
+HalunaPalmenhain_Arena_EventScript_GiveTM::
+	giveitem ITEM_TM_WATER_PULSE
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
+	setflag FLAG_RECEIVED_TM_ROCK_TOMB
+	msgbox HalunaPalmenhain_Arena_Text_ExplainTM, MSGBOX_DEFAULT
+	release
+	end
+
+HalunaPalmenhain_Arena_EventScript_Jannik::
+	trainerbattle_single TRAINER_JOSH, HalunaPalmenhain_Arena_Text_JannikIntro, HalunaPalmenhain_Arena_Text_JannikDefeat
+	msgbox HalunaPalmenhain_Arena_Text_JannikPost, MSGBOX_AUTOCLOSE
+	end
+
+HalunaPalmenhain_Arena_EventScript_Lotta::
+	trainerbattle_single TRAINER_TOMMY, HalunaPalmenhain_Arena_Text_LottaIntro, HalunaPalmenhain_Arena_Text_LottaDefeat
+	msgbox HalunaPalmenhain_Arena_Text_LottaPost, MSGBOX_AUTOCLOSE
+	end
+
+HalunaPalmenhain_Arena_EventScript_Bernd::
+	trainerbattle_single TRAINER_MARC, HalunaPalmenhain_Arena_Text_BerndIntro, HalunaPalmenhain_Arena_Text_BerndDefeat
+	msgbox HalunaPalmenhain_Arena_Text_BerndPost, MSGBOX_AUTOCLOSE
+	end
+
+HalunaPalmenhain_Arena_EventScript_Guide::
+	lock
+	faceplayer
+	goto_if_set FLAG_DEFEATED_RUSTBORO_GYM, HalunaPalmenhain_Arena_EventScript_GuideAfter
+	msgbox HalunaPalmenhain_Arena_Text_Guide, MSGBOX_DEFAULT
+	release
+	end
+
+HalunaPalmenhain_Arena_EventScript_GuideAfter::
+	msgbox HalunaPalmenhain_Arena_Text_GuideAfter, MSGBOX_DEFAULT
+	release
+	end
+
+HalunaPalmenhain_Arena_Text_Guide:
+	.string "Hey, angehender Champ!\\p"
+	.string "Arenaleiterin KORALIA setzt auf\\n"
+	.string "Wasser-Pokémon.\\p"
+	.string "Pflanzen- und Elektro-Attacken\\n"
+	.string "sind hier Gold wert!$"
+
+HalunaPalmenhain_Arena_Text_GuideAfter:
+	.string "Wahnsinn! Du hast KORALIA\\n"
+	.string "geschlagen! Weiter so!$"
+
+HalunaPalmenhain_Arena_Text_LeaderIntro:
+	.string "Willkommen in der Arena von\\n"
+	.string "Palmenhain! Ich bin KORALIA.\\p"
+	.string "Meine Pokémon sind mit den Wellen\\n"
+	.string "des Korallenriffs aufgewachsen.\\p"
+	.string "Mal sehen, ob du gegen die Flut\\n"
+	.string "bestehen kannst!$"
+
+HalunaPalmenhain_Arena_Text_LeaderDefeat:
+	.string "Die Flut ist zurückgegangen…\\n"
+	.string "Du hast gewonnen!$"
+
+HalunaPalmenhain_Arena_Text_ReceivedBadge:
+	.string "{PLAYER} erhält den KORALLENORDEN\\n"
+	.string "von KORALIA.$"
+
+HalunaPalmenhain_Arena_Text_BadgeInfo:
+	.string "Mit dem KORALLENORDEN gehorchen dir\\n"
+	.string "Pokémon bis Level 20.\\p"
+	.string "Und das hier nimmst du auch mit!$"
+
+HalunaPalmenhain_Arena_Text_ExplainTM:
+	.string "Das ist WASSERPULS. Die Welle kann\\n"
+	.string "deinen Gegner sogar verwirren!\\p"
+	.string "Auf der Glutinsel wartet die\\n"
+	.string "nächste Arena. Viel Glück!$"
+
+HalunaPalmenhain_Arena_Text_LeaderPostBattle:
+	.string "Folge den Wellen nach Osten, bis\\n"
+	.string "zur Glutinsel!$"
+
+HalunaPalmenhain_Arena_Text_JannikIntro:
+	.string "Ahoi! Wer zu KORALIA will, muss\\n"
+	.string "erst an mir vorbei!$"
+
+HalunaPalmenhain_Arena_Text_JannikDefeat:
+	.string "Mann über Bord!$"
+
+HalunaPalmenhain_Arena_Text_JannikPost:
+	.string "KORALIA ist noch viel stärker als\\n"
+	.string "ich. Pass auf!$"
+
+HalunaPalmenhain_Arena_Text_LottaIntro:
+	.string "Mein Schwimmring und ich sind\\n"
+	.string "unschlagbar!$"
+
+HalunaPalmenhain_Arena_Text_LottaDefeat:
+	.string "Blubb… die Luft ist raus.$"
+
+HalunaPalmenhain_Arena_Text_LottaPost:
+	.string "Wenn ich groß bin, werde ich\\n"
+	.string "Arenaleiterin!$"
+
+HalunaPalmenhain_Arena_Text_BerndIntro:
+	.string "Heute hat noch nichts angebissen.\\n"
+	.string "Vielleicht beißt du ja an?$"
+
+HalunaPalmenhain_Arena_Text_BerndDefeat:
+	.string "Der Fang ist mir entwischt!$"
+
+HalunaPalmenhain_Arena_Text_BerndPost:
+	.string "Geduld ist alles. Beim Angeln und\\n"
+	.string "beim Kämpfen.$"
 """
 
 def duenenposten_interiors():
