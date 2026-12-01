@@ -20,6 +20,7 @@ from PIL import Image
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 sys.path.insert(0, os.path.dirname(__file__))
 from design_sheet import CHARACTERS, draw_figure, shade, C  # noqa: E402
+from portrait import Painter, portrait  # noqa: E402
 
 # key -> (front pic file, overworld file, graphics info name)
 SLOTS = {
@@ -88,6 +89,10 @@ def to_indexed(im, colors=15):
 
 # ------------------------------------------------------------------ battle pic
 def front_pic(ch):
+    return to_indexed(portrait(ch))
+
+
+def front_pic_chibi(ch):
     fig = draw_figure(ch)                       # 32x48
     big = fig.resize((64, 96), Image.NEAREST)   # head to hips fit into 64x64
     pic = Image.new("RGBA", (64, 64), (0, 0, 0, 0))
@@ -109,14 +114,10 @@ def front_pic(ch):
 # ------------------------------------------------------------------ overworld
 def small_figure(ch, facing="down", step=0):
     """16x32 overworld frame."""
-    im = Image.new("RGBA", (16, 32), (0, 0, 0, 0))
-    p = im.load()
+    P = Painter(16, 32)
 
-    def rect(x0, y0, x1, y1, c):
-        for y in range(y0, y1 + 1):
-            for x in range(x0, x1 + 1):
-                if 0 <= x < 16 and 0 <= y < 32:
-                    p[x, y] = c + (255,)
+    def rect(x0, y0, x1, y1, c, flat=False):
+        P.rect(x0, y0, x1, y1, c, flat=flat)
 
     ex = set(ch["extras"])
     skin, hair, top, bot, shoe, acc = ch["skin"], ch["hair"], ch["top"], ch["bottom"], ch["shoes"], ch["accent"]
@@ -189,10 +190,11 @@ def small_figure(ch, facing="down", step=0):
         rect(11 if facing == "up" else 12, 5, 13, 13, hair)
     # face
     if facing == "down":
-        rect(5, 7, 5, 8, C("1a1a2a"))
-        rect(9, 7, 9, 8, C("1a1a2a"))
+        rect(5, 7, 5, 8, C("1a1a2a"), flat=True)
+        rect(9, 7, 9, 8, C("1a1a2a"), flat=True)
+        rect(7, 10, 8, 10, shade(skin, 0.8), flat=True)
     elif facing == "left":
-        rect(4, 7, 4, 8, C("1a1a2a"))
+        rect(4, 7, 4, 8, C("1a1a2a"), flat=True)
     if "mask" in ex and facing != "up":
         rect(4, 9, 11 if facing == "down" else 7, 12, C("2a2a2a"))
     if "goggles" in ex:
@@ -224,16 +226,16 @@ def small_figure(ch, facing="down", step=0):
             rect(3, 5, 3, 12, top)
             rect(12, 5, 12, 12, top)
     if "crown" in ex:
-        rect(4, 1, 11, 1, acc)
-        rect(5, 0, 5, 0, acc)
-        rect(10, 0, 10, 0, acc)
+        rect(4, 1, 11, 1, acc, flat=True)
+        rect(5, 0, 5, 0, acc, flat=True)
+        rect(10, 0, 10, 0, acc, flat=True)
     if "flowers" in ex:
         for x, c in ((4, acc), (7, C("f5f5f0")), (10, acc)):
             rect(x, 1, x + 1, 2, c)
     if "cape" in ex and facing == "down":
         rect(3, 13, 3, 24, shade(acc if ch["key"] != "selene" else top, 0.8))
         rect(12, 13, 12, 24, shade(acc if ch["key"] != "selene" else top, 0.8))
-    return outline(im)
+    return P.render()
 
 
 def overworld_sheet(ch, frames):
