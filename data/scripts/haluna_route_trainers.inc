@@ -511,3 +511,243 @@ HalunaRouteTrainer_Branden_Text_Defeat:
 HalunaRouteTrainer_Branden_Text_Post:
 	.string "Mit Glück beißt hier ein Dratini\n"
 	.string "an. Ich warte noch.$"
+
+HalunaRouteTrainer_Sawyer1_EventScript::
+	trainerbattle_single TRAINER_SAWYER_1, HalunaRouteTrainer_Sawyer1_Text_Intro, HalunaRouteTrainer_Sawyer1_Text_Defeat
+	msgbox HalunaRouteTrainer_Sawyer1_Text_Post, MSGBOX_AUTOCLOSE
+	end
+
+HalunaRouteTrainer_Sawyer1_Text_Intro:
+	.string "Wer zur Gipfelliga will, muss erst\n"
+	.string "an mir vorbei!$"
+
+HalunaRouteTrainer_Sawyer1_Text_Defeat:
+	.string "Du bist bereit für den Gipfel.$"
+
+HalunaRouteTrainer_Sawyer1_Text_Post:
+	.string "Weiter oben wird der Nebel dichter.\n"
+	.string "Bleib auf dem Pfad!$"
+
+HalunaRouteTrainer_Gabrielle1_EventScript::
+	trainerbattle_single TRAINER_GABRIELLE_1, HalunaRouteTrainer_Gabrielle1_Text_Intro, HalunaRouteTrainer_Gabrielle1_Text_Defeat
+	msgbox HalunaRouteTrainer_Gabrielle1_Text_Post, MSGBOX_AUTOCLOSE
+	end
+
+HalunaRouteTrainer_Gabrielle1_Text_Intro:
+	.string "Ich trainiere hier oben jeden Tag.\n"
+	.string "Die Luft ist dünn, aber klar!$"
+
+HalunaRouteTrainer_Gabrielle1_Text_Defeat:
+	.string "Mir geht die Luft aus…$"
+
+HalunaRouteTrainer_Gabrielle1_Text_Post:
+	.string "Acht Orden und ein starkes Team.\n"
+	.string "Mehr braucht man nicht.$"
+
+HalunaRouteTrainer_Marcel_EventScript::
+	trainerbattle_single TRAINER_MARCEL, HalunaRouteTrainer_Marcel_Text_Intro, HalunaRouteTrainer_Marcel_Text_Defeat
+	msgbox HalunaRouteTrainer_Marcel_Text_Post, MSGBOX_AUTOCLOSE
+	end
+
+HalunaRouteTrainer_Marcel_Text_Intro:
+	.string "Die Drachen des Himmelspfads\n"
+	.string "fürchten niemanden!$"
+
+HalunaRouteTrainer_Marcel_Text_Defeat:
+	.string "Meine Drachen verneigen sich.$"
+
+HalunaRouteTrainer_Marcel_Text_Post:
+	.string "Oben in der Liga wartet DRACO. Er\n"
+	.string "ist noch viel stärker als ich.$"
+
+HalunaRouteTrainer_Alberto_EventScript::
+	trainerbattle_single TRAINER_ALBERTO, HalunaRouteTrainer_Alberto_Text_Intro, HalunaRouteTrainer_Alberto_Text_Defeat
+	msgbox HalunaRouteTrainer_Alberto_Text_Post, MSGBOX_AUTOCLOSE
+	end
+
+HalunaRouteTrainer_Alberto_Text_Intro:
+	.string "Im Kanal zwischen den Felsen\n"
+	.string "schwimme ich am liebsten!$"
+
+HalunaRouteTrainer_Alberto_Text_Defeat:
+	.string "Gegen einen Felsen gestoßen…$"
+
+HalunaRouteTrainer_Alberto_Text_Post:
+	.string "In Perlendorf tauchen sie nach\n"
+	.string "Perlen. Schau es dir an!$"
+
+HalunaRouteTrainer_Ed_EventScript::
+	trainerbattle_single TRAINER_ED, HalunaRouteTrainer_Ed_Text_Intro, HalunaRouteTrainer_Ed_Text_Defeat
+	msgbox HalunaRouteTrainer_Ed_Text_Post, MSGBOX_AUTOCLOSE
+	end
+
+HalunaRouteTrainer_Ed_Text_Intro:
+	.string "Liebiskus bringen Glück! Mal\n"
+	.string "sehen, ob es reicht!$"
+
+HalunaRouteTrainer_Ed_Text_Defeat:
+	.string "Das Glück ist weg…$"
+
+HalunaRouteTrainer_Ed_Text_Post:
+	.string "Lanturn leuchten nachts im Wasser.\n"
+	.string "Wunderschön!$"
+
+HalunaRouteTrainer_Declan_EventScript::
+	trainerbattle_single TRAINER_DECLAN, HalunaRouteTrainer_Declan_Text_Intro, HalunaRouteTrainer_Declan_Text_Defeat
+	msgbox HalunaRouteTrainer_Declan_Text_Post, MSGBOX_AUTOCLOSE
+	end
+
+HalunaRouteTrainer_Declan_Text_Intro:
+	.string "Hihihi… Der Mondsee zeigt mir\n"
+	.string "deine Zukunft…$"
+
+HalunaRouteTrainer_Declan_Text_Defeat:
+	.string "Der Mond hat sich versteckt…$"
+
+HalunaRouteTrainer_Declan_Text_Post:
+	.string "Lunastein und Sonnfel streiten sich\n"
+	.string "seit Jahrhunderten. Hihihi…$"
+
+HalunaRouteTrainer_Zander_EventScript::
+	trainerbattle_single TRAINER_ZANDER, HalunaRouteTrainer_Zander_Text_Intro, HalunaRouteTrainer_Zander_Text_Defeat
+	msgbox HalunaRouteTrainer_Zander_Text_Post, MSGBOX_AUTOCLOSE
+	end
+
+HalunaRouteTrainer_Zander_Text_Intro:
+	.string "Ich meditiere am Mondsee. Störe\n"
+	.string "mich nicht… zu spät!$"
+
+HalunaRouteTrainer_Zander_Text_Defeat:
+	.string "Meine Konzentration ist dahin.$"
+
+HalunaRouteTrainer_Zander_Text_Post:
+	.string "Bei Vollmond tanzen hier Piepi.\n"
+	.string "Ich habe es gesehen!$"
+
+HalunaRouteTrainer_Leah_EventScript::
+	trainerbattle_single TRAINER_LEAH, HalunaRouteTrainer_Leah_Text_Intro, HalunaRouteTrainer_Leah_Text_Defeat
+	msgbox HalunaRouteTrainer_Leah_Text_Post, MSGBOX_AUTOCLOSE
+	end
+
+HalunaRouteTrainer_Leah_Text_Intro:
+	.string "Von hier aus riecht man schon die\n"
+	.string "Blumen von Blütenhain!$"
+
+HalunaRouteTrainer_Leah_Text_Defeat:
+	.string "Ich gehe lieber Blumen pflücken.$"
+
+HalunaRouteTrainer_Leah_Text_Post:
+	.string "In Blütenhain gibt es Flabébé in\n"
+	.string "allen Farben.$"
+
+HalunaRouteTrainer_Rose1_EventScript::
+	trainerbattle_single TRAINER_ROSE_1, HalunaRouteTrainer_Rose1_Text_Intro, HalunaRouteTrainer_Rose1_Text_Defeat
+	msgbox HalunaRouteTrainer_Rose1_Text_Post, MSGBOX_AUTOCLOSE
+	end
+
+HalunaRouteTrainer_Rose1_Text_Intro:
+	.string "Ich schwimme jeden Morgen eine\n"
+	.string "Runde um die Blüteninsel!$"
+
+HalunaRouteTrainer_Rose1_Text_Defeat:
+	.string "Krampf! Pause!$"
+
+HalunaRouteTrainer_Rose1_Text_Post:
+	.string "Mantirps schwimmen in Gruppen.\n"
+	.string "Sieht aus wie ein Ballett.$"
+
+HalunaRouteTrainer_Violet_EventScript::
+	trainerbattle_single TRAINER_VIOLET, HalunaRouteTrainer_Violet_Text_Intro, HalunaRouteTrainer_Violet_Text_Defeat
+	msgbox HalunaRouteTrainer_Violet_Text_Post, MSGBOX_AUTOCLOSE
+	end
+
+HalunaRouteTrainer_Violet_Text_Intro:
+	.string "Spürst du die Spannung in der\n"
+	.string "Luft? Gleich knallt es!$"
+
+HalunaRouteTrainer_Violet_Text_Defeat:
+	.string "Kurzschluss!$"
+
+HalunaRouteTrainer_Violet_Text_Post:
+	.string "Bei Gewitter lädt sich mein Team\n"
+	.string "von selbst auf.$"
+
+HalunaRouteTrainer_Dusty1_EventScript::
+	trainerbattle_single TRAINER_DUSTY_1, HalunaRouteTrainer_Dusty1_Text_Intro, HalunaRouteTrainer_Dusty1_Text_Defeat
+	msgbox HalunaRouteTrainer_Dusty1_Text_Post, MSGBOX_AUTOCLOSE
+	end
+
+HalunaRouteTrainer_Dusty1_Text_Intro:
+	.string "Nur die stärksten Vögel fliegen\n"
+	.string "durch dieses Gewitter!$"
+
+HalunaRouteTrainer_Dusty1_Text_Defeat:
+	.string "Vom Blitz getroffen…$"
+
+HalunaRouteTrainer_Dusty1_Text_Post:
+	.string "Kilowattrel lieben Gewitter.\n"
+	.string "Sie fliegen mitten hinein!$"
+
+HalunaRouteTrainer_Chip_EventScript::
+	trainerbattle_single TRAINER_CHIP, HalunaRouteTrainer_Chip_Text_Intro, HalunaRouteTrainer_Chip_Text_Defeat
+	msgbox HalunaRouteTrainer_Chip_Text_Post, MSGBOX_AUTOCLOSE
+	end
+
+HalunaRouteTrainer_Chip_Text_Intro:
+	.string "Regen beim Schwimmen? Ich werde\n"
+	.string "doch sowieso nass!$"
+
+HalunaRouteTrainer_Chip_Text_Defeat:
+	.string "Untergegangen…$"
+
+HalunaRouteTrainer_Chip_Text_Post:
+	.string "Auf Sturmfels donnert es ohne\n"
+	.string "Pause. Pass auf dich auf!$"
+
+HalunaRouteTrainer_Foster_EventScript::
+	trainerbattle_single TRAINER_FOSTER, HalunaRouteTrainer_Foster_Text_Intro, HalunaRouteTrainer_Foster_Text_Defeat
+	msgbox HalunaRouteTrainer_Foster_Text_Post, MSGBOX_AUTOCLOSE
+	end
+
+HalunaRouteTrainer_Foster_Text_Intro:
+	.string "Der Strand aus Vulkanglas ist\n"
+	.string "mein Revier!$"
+
+HalunaRouteTrainer_Foster_Text_Defeat:
+	.string "Mein Feuer ist erloschen.$"
+
+HalunaRouteTrainer_Foster_Text_Post:
+	.string "Barschwa sehen aus wie Ameisen-\n"
+	.string "bären. Sie lieben Hitze!$"
+
+HalunaRouteTrainer_Lola1_EventScript::
+	trainerbattle_single TRAINER_LOLA_1, HalunaRouteTrainer_Lola1_Text_Intro, HalunaRouteTrainer_Lola1_Text_Defeat
+	msgbox HalunaRouteTrainer_Lola1_Text_Post, MSGBOX_AUTOCLOSE
+	end
+
+HalunaRouteTrainer_Lola1_Text_Intro:
+	.string "Die Lagune ist warm, ich bin\n"
+	.string "heiß. Los geht's!$"
+
+HalunaRouteTrainer_Lola1_Text_Defeat:
+	.string "Abgekühlt…$"
+
+HalunaRouteTrainer_Lola1_Text_Post:
+	.string "Infernopod ist lang wie ein Zug.\n"
+	.string "Und heiß wie ein Ofen.$"
+
+HalunaRouteTrainer_Austina_EventScript::
+	trainerbattle_single TRAINER_AUSTINA, HalunaRouteTrainer_Austina_Text_Intro, HalunaRouteTrainer_Austina_Text_Defeat
+	msgbox HalunaRouteTrainer_Austina_Text_Post, MSGBOX_AUTOCLOSE
+	end
+
+HalunaRouteTrainer_Austina_Text_Intro:
+	.string "Das Wasser wird hier immer wärmer.\n"
+	.string "Perfekt zum Kämpfen!$"
+
+HalunaRouteTrainer_Austina_Text_Defeat:
+	.string "Mir ist zu heiß geworden.$"
+
+HalunaRouteTrainer_Austina_Text_Post:
+	.string "Auf dem Glasstrand funkelt der\n"
+	.string "Sand wie Sterne.$"
