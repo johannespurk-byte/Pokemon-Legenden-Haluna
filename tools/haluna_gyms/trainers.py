@@ -81,6 +81,19 @@ TRAINERS = {
     "TRAINER_ASHLEY": trainer("MIRA", "Parasol Lady", "Parasol Lady", "Female", "Female", [
         ("Swablu", 28), ("Cutiefly", 28), ("Trumbeak", 29),
     ], ai="Check Bad Move"),
+    # Arena 5 - Lianendorf, Pflanze
+    "TRAINER_WATTSON_1": trainer("FLORA", "Leader", "Aroma Lady", "Female", "Female", [
+        ("Shiinotic", 35), ("Lurantis", 36), ("Comfey", 36), ("Tsareena", 38, "Sitrus Berry"),
+    ], items=["Hyper Potion", "Hyper Potion"]),
+    "TRAINER_SHAWN": trainer("JONAS", "Bug Maniac", "Bug Maniac", "Male", "Suspicious", [
+        ("Morelull", 33), ("Fomantis", 34),
+    ], ai="Check Bad Move"),
+    "TRAINER_VIVIAN": trainer("ROSA", "Aroma Lady", "Aroma Lady", "Female", "Female", [
+        ("Petilil", 33), ("Cottonee", 33), ("Steenee", 35),
+    ], ai="Check Bad Move"),
+    "TRAINER_BEN": trainer("LUKAS", "Pkmn Ranger", "Pokemon Ranger M", "Male", "Cool", [
+        ("Skiddo", 34), ("Bounsweet", 34),
+    ], ai="Check Bad Move"),
 }
 
 
