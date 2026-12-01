@@ -120,6 +120,19 @@ TRAINERS = {
     "TRAINER_SAMANTHA": trainer("IRIS", "Hex Maniac", "Hex Maniac", "Female", "Suspicious", [
         ("Flittle", 45), ("Rabsca", 46), ("Munna", 45),
     ], ai="Check Bad Move"),
+    # Arena 8 - Perlendorf, Fee
+    "TRAINER_JUAN_1": trainer("PERLA", "Leader", "Lady", "Female", "Female", [
+        ("Tinkaton", 52), ("Mimikyu", 53), ("Florges", 53), ("Sylveon", 55, "Sitrus Berry"),
+    ], items=["Full Restore", "Full Restore"]),
+    "TRAINER_ANDREA": trainer("AMELIE", "Beauty", "Beauty", "Female", "Female", [
+        ("Aromatisse", 50), ("Slurpuff", 51),
+    ], ai="Check Bad Move"),
+    "TRAINER_CRISSY": trainer("BELLA", "Lass", "Lass", "Female", "Female", [
+        ("Clefable", 51), ("Dachsbun", 50),
+    ], ai="Check Bad Move"),
+    "TRAINER_BRIANNA": trainer("CLARA", "Parasol Lady", "Parasol Lady", "Female", "Female", [
+        ("Tinkatuff", 50), ("Whimsicott", 51), ("Azumarill", 51),
+    ], ai="Check Bad Move"),
 }
 
 

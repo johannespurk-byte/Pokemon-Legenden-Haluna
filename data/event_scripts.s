@@ -142,6 +142,7 @@ gStdScripts_End::
 	.include "data/maps/LittlerootTown/scripts.inc"
 	.include "data/maps/OldaleTown/scripts.inc"
 	.include "data/maps/DewfordTown/scripts.inc"
+	.include "data/maps/HalunaPerlendorf_Arena/scripts.inc"
 	.include "data/maps/HalunaSternhafen_Arena/scripts.inc"
 	.include "data/maps/HalunaDuenenposten_Arena/scripts.inc"
 	.include "data/maps/HalunaLianendorf_Arena/scripts.inc"
