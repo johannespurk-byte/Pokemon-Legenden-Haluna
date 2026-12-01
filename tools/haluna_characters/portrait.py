@@ -106,6 +106,83 @@ class Painter:
         return im
 
 
+LONG_SLEEVES = ("nox", "koralia", "falko", "borea", "draco", "selene", "mara", "aurelia", "professor")
+
+# viewer's left arm, viewer's right arm
+POSES = {
+    "player_m": ("hip", "ball"), "player_f": ("ball", "hip"), "rival": ("hip", "ball"),
+    "professor": ("down", "hip"), "koralia": ("ball", "hip"), "sandro": ("cross", "cross"),
+    "helios": ("hip", "fist"), "falko": ("hip", "point"), "flora": ("down", "ball"),
+    "rocco": ("hip", "down"), "selene": ("orb", "down"), "perla": ("ball", "hip"),
+    "nox": ("cross", "cross"), "mara": ("down", "lantern"), "borea": ("hip", "ball"),
+    "draco": ("cross", "cross"), "aurelia": ("point", "hip"),
+}
+
+
+def limb(P, a, b, w, c, r=None):
+    """Thick line from a to b (a quad), painted as one region."""
+    (x0, y0), (x1, y1) = a, b
+    dx, dy = x1 - x0, y1 - y0
+    n = max(1e-6, math.hypot(dx, dy))
+    ox, oy = -dy / n * w / 2, dx / n * w / 2
+    return P.poly([(x0 + ox, y0 + oy), (x1 + ox, y1 + oy), (x1 - ox, y1 - oy), (x0 - ox, y0 - oy)], c, r=r)
+
+
+def pokeball(P, cx, cy, rad=4.5):
+    P.ellipse(cx, cy, rad, rad, (230, 50, 50), ymax=cy - 1)
+    P.ellipse(cx, cy, rad, rad, (245, 245, 245), ymin=cy)
+    P.rect(int(cx - rad), cy, int(cx + rad), cy, (40, 40, 40), flat=True)
+    P.rect(int(cx) - 1, cy - 1, int(cx) + 1, cy + 1, (250, 250, 250), flat=True)
+
+
+def arm(P, side, pose, sleeve, skin, extra=None):
+    """side -1 = viewer's left, +1 = viewer's right. Returns a callback for parts drawn after the head."""
+    m = (lambda x: x) if side < 0 else (lambda x: 64 - x)
+    sh = (m(17), 40)
+    if pose == "down":
+        P.poly([(m(18), 37), (m(11), 41), (m(9), 64), (m(17), 64)], sleeve)
+        return None
+    if pose == "hip":
+        el, hand = (m(6), 52), (m(17), 59)
+        limb(P, sh, el, 7, sleeve)
+        limb(P, el, hand, 6, sleeve)
+        P.ellipse(hand[0], hand[1], 3, 3, skin)
+        return None
+    if pose == "cross":
+        limb(P, sh, (m(12), 52), 7, sleeve)
+        return lambda: (limb(P, (m(12), 52), (m(42), 47), 7, sleeve), P.ellipse(m(43), 47, 3, 3, skin))
+    if pose in ("ball", "fist", "orb"):
+        el, hand = (m(8), 47), (m(12), 33)
+        limb(P, sh, el, 7, sleeve)
+
+        def after():
+            limb(P, el, hand, 6, sleeve)
+            P.ellipse(hand[0], hand[1], 3.5, 3.5, skin)
+            if pose == "ball":
+                pokeball(P, hand[0], hand[1] - 4)
+            elif pose == "orb":
+                P.ellipse(hand[0], hand[1] - 5, 4.5, 4.5, (200, 190, 255))
+                P.rect(hand[0] - 2, hand[1] - 8, hand[0] - 1, hand[1] - 7, (255, 255, 255), flat=True)
+        return after
+    if pose == "point":
+        el, hand = (m(6), 46), (m(2), 36)
+        limb(P, sh, el, 7, sleeve)
+
+        def after():
+            limb(P, el, hand, 6, sleeve)
+            P.ellipse(hand[0], hand[1], 3, 3, skin)
+        return after
+    if pose == "lantern":
+        el, hand = (m(6), 50), (m(10), 56)
+        limb(P, sh, el, 7, sleeve)
+        limb(P, el, hand, 6, sleeve)
+        P.rect(hand[0] - 4, hand[1] - 2, hand[0] + 4, hand[1] + 7, (60, 60, 70))
+        P.rect(hand[0] - 2, hand[1], hand[0] + 2, hand[1] + 5, extra or (122, 208, 255), flat=True)
+        P.ellipse(hand[0], hand[1] - 1, 3, 2, skin)
+        return None
+    return None
+
+
 def portrait(ch):
     P = Painter()
     ex = set(ch["extras"])
@@ -129,8 +206,11 @@ def portrait(ch):
     # ---- body
     shirt = top
     P.poly([(20, 37), (44, 37), (48, 64), (16, 64)], shirt)                 # torso
-    P.poly([(18, 37), (11, 41), (9, 64), (17, 64)], shirt if "coat" in ex or key in ("nox", "koralia", "falko", "borea", "draco", "selene", "mara", "aurelia") else skin)
-    P.poly([(46, 37), (53, 41), (55, 64), (47, 64)], shirt if "coat" in ex or key in ("nox", "koralia", "falko", "borea", "draco", "selene", "mara", "aurelia") else skin)
+    sleeve = (245, 245, 240) if key == "professor" else (shirt if "coat" in ex or key in LONG_SLEEVES else skin)
+    if key == "borea":
+        sleeve = (250, 250, 255)
+    pose_l, pose_r = POSES.get(key, ("down", "down"))
+    later = [arm(P, -1, pose_l, sleeve, skin, acc), arm(P, 1, pose_r, sleeve, skin, acc)]
     if key in ("player_m", "player_f", "sandro", "rocco", "flora", "perla", "helios"):
         P.rect(15, 38, 19, 44, shirt)                                       # short sleeves
         P.rect(45, 38, 49, 44, shirt)
@@ -180,9 +260,6 @@ def portrait(ch):
     if "backpack" in ex:
         P.rect(19, 37, 21, 64, tone(acc, 0.6))
         P.rect(43, 37, 45, 64, tone(acc, 0.6))
-    if "lantern" in ex:
-        P.rect(50, 50, 58, 62, (60, 60, 70))
-        P.rect(52, 52, 56, 60, acc, flat=True)
     if key == "selene":
         for x, y in ((22, 46), (38, 52), (30, 58), (44, 44), (19, 56)):
             P.rect(x, y, x, y, (255, 210, 63), flat=True)
@@ -301,4 +378,7 @@ def portrait(ch):
             P.rect(x, 6 + (i % 2), x, 6 + (i % 2), (255, 230, 120), flat=True)
     if key == "koralia":
         P.ellipse(43, 16, 2.5, 2, (255, 160, 150))                           # shell clip
+    for f in later:          # raised hands and crossed forearms go in front of the body and hair
+        if f:
+            f()
     return P.render()
