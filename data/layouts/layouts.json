@@ -9653,6 +9653,17 @@
       "border_filepath": "data/layouts/HalunaRoute11/border.bin",
       "blockdata_filepath": "data/layouts/HalunaRoute11/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_HALUNA_GLASSTRAND",
+      "name": "HalunaGlasstrand_Layout",
+      "width": 30,
+      "height": 26,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Fallarbor",
+      "border_filepath": "data/layouts/HalunaGlasstrand/border.bin",
+      "blockdata_filepath": "data/layouts/HalunaGlasstrand/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

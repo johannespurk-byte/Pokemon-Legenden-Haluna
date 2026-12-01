@@ -3354,6 +3354,89 @@ HalunaRoute11_Text_SwimmerF:
 	.string "Nass bin ich ja sowieso.$"
 """
 
+
+# --------------------------------------------------------------------------
+# Zusatzinsel Glasstrand - kleine Vulkaninsel mit schwarzem Aschestrand
+# --------------------------------------------------------------------------
+def glasstrand():
+    W, H = 30, 26
+    cx, cy = 15, 14
+    cls = {}
+    for y in range(H):
+        for x in range(W):
+            d = (abs(x + 0.5 - cx) / 12.5) ** 3 + (abs(y + 0.5 - cy) / 10.0) ** 3
+            inner = (abs(x + 0.5 - cx) / 10.0) ** 3 + (abs(y + 0.5 - cy) / 7.5) ** 3
+            cls[(x, y)] = "W" if d >= 1 else ("R" if inner >= 1 else "F")
+    for y in range(0, 10):                     # landing in the north (from Route 12)
+        for x in range(12, 18):
+            if cls[(x, y)] != "W":
+                cls[(x, y)] = "F"
+    for (x, y) in cells_rect(20, 9, 4, 3) | cells_rect(6, 17, 3, 3):   # lava rock spurs
+        cls[(x, y)] = "R"
+    c = Canvas(W, H, WATER)
+    island_autotile(c, cls, learn_island([("NavelRock_Exterior", 21, 24), ("BirthIsland_Exterior", 30, 30)]),
+                    typ(0x071), WATER)
+    floor = {p for p, k in cls.items() if k == "F"}
+    for (x, y) in floor:
+        c.set(x, y, ASH)
+    top = min(y for (x, y) in floor if 12 <= x < 18)
+    for x in range(12, 18):
+        c.set(x, top, SANDBANK_TOP[1])
+        c.set(x, top + 1, SAND)
+    # ash-covered grass (encounters) and a warm lagoon in the middle of the island
+    for (x, y) in floor:
+        if y >= top + 3 and (x <= 10 or x >= 19) and (x, y) not in cells_rect(19, 8, 6, 5):
+            c.set(x, y, ASH_GRASS)
+    patch(c, 11, 13, 8, 4, POND, open_bottom=True)   # the grassy pond rim would not fit the ash
+    for x, y in ((9, 10), (20, 19), (13, 20)):
+        c.set(x, y, BOULDER)
+    border = [[WATER, WATER], [WATER, WATER]]
+
+    obj = [
+        npc("OBJ_EVENT_GFX_CAMPER", 15, 11, "MOVEMENT_TYPE_WANDER_LEFT_AND_RIGHT", 2, 0, "HalunaGlasstrand_EventScript_Camper"),
+        npc("OBJ_EVENT_GFX_FISHERMAN", 14, 17, "MOVEMENT_TYPE_FACE_UP", 0, 0, "HalunaGlasstrand_EventScript_Fisherman"),
+        npc("OBJ_EVENT_GFX_PICNICKER", 22, 16, "MOVEMENT_TYPE_WANDER_AROUND", 1, 1, "HalunaGlasstrand_EventScript_Picnicker"),
+    ]
+    return dict(
+        name="HalunaGlasstrand", id="MAP_HALUNA_GLASSTRAND",
+        mapsec="MAPSEC_HALUNA_GLASSTRAND", music="MUS_HALUNA_ROUTE", map_type="MAP_TYPE_ROUTE",
+        secondary="gTileset_Fallarbor", canvas=c, border=border, weather="WEATHER_VOLCANIC_ASH",
+        objects=obj, warps=[], bg=[], connections=[],
+        scripts=GLASSTRAND_SCRIPTS,
+    )
+
+
+GLASSTRAND_SCRIPTS = """HalunaGlasstrand_MapScripts::
+	.byte 0
+
+HalunaGlasstrand_EventScript_Camper::
+	msgbox HalunaGlasstrand_Text_Camper, MSGBOX_NPC
+	end
+
+HalunaGlasstrand_EventScript_Fisherman::
+	msgbox HalunaGlasstrand_Text_Fisherman, MSGBOX_NPC
+	end
+
+HalunaGlasstrand_EventScript_Picnicker::
+	msgbox HalunaGlasstrand_Text_Picnicker, MSGBOX_NPC
+	end
+
+HalunaGlasstrand_Text_Camper:
+	.string "Der Strand hier besteht aus\\n"
+	.string "Vulkanglas. Bei Sonnenuntergang\\l"
+	.string "funkelt er wie tausend Sterne!$"
+
+HalunaGlasstrand_Text_Fisherman:
+	.string "Die Lagune ist warm wie eine\\n"
+	.string "Badewanne. Die Pokémon darin sind\\l"
+	.string "trotzdem ganz schön bissig!$"
+
+HalunaGlasstrand_Text_Picnicker:
+	.string "Vorsicht in der Asche! Dort\\n"
+	.string "verstecken sich Grillchita. Die\\l"
+	.string "sind heißer als mein Tee!$"
+"""
+
 def duenenposten_interiors():
     town, sec, mus = "MAP_HALUNA_DUENENPOSTEN", "MAPSEC_HALUNA_DUENENPOSTEN", "MUS_HALUNA_TOWN"
     pc = nurse_room("HalunaDuenenposten_PokemonCenter_1F", "MAP_HALUNA_DUENENPOSTEN_POKEMON_CENTER_1F",
@@ -3612,7 +3695,7 @@ def write_map_json(m, layout_id):
             f.write(text)
 
 
-MAPS = [muschelbucht, route1, palmenhain, route2, korallenriff, aschental, route3, glutkrater, thermalstadt, route4, fallhoehe, route5, lianendorf, dschungelruinen, route6, duenenposten, route7, sternhafen, salzhoehle, salzhoehle_kammer, route8, himmelspfad, gipfelliga, perlendorf, route9, mondgrotte, bluetenhain, route10, sturmfels, route11]
+MAPS = [muschelbucht, route1, palmenhain, route2, korallenriff, aschental, route3, glutkrater, thermalstadt, route4, fallhoehe, route5, lianendorf, dschungelruinen, route6, duenenposten, route7, sternhafen, salzhoehle, salzhoehle_kammer, route8, himmelspfad, gipfelliga, perlendorf, route9, mondgrotte, bluetenhain, route10, sturmfels, route11, glasstrand]
 INTERIORS = [muschelbucht_interiors, palmenhain_interiors, aschental_interiors, thermalstadt_interiors, fallhoehe_interiors, lianendorf_interiors, duenenposten_interiors, sternhafen_interiors, gipfelliga_interiors, perlendorf_interiors, bluetenhain_interiors]
 
 HEAL_LOCATIONS = [
