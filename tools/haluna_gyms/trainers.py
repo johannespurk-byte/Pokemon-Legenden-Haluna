@@ -94,6 +94,19 @@ TRAINERS = {
     "TRAINER_BEN": trainer("LUKAS", "Pkmn Ranger", "Pokemon Ranger M", "Male", "Cool", [
         ("Skiddo", 34), ("Bounsweet", 34),
     ], ai="Check Bad Move"),
+    # Arena 6 - Duenenposten, Gestein
+    "TRAINER_NORMAN_1": trainer("ROCCO", "Leader", "Ruin Maniac", "Male", "Male", [
+        ("Carbink", 41), ("Garganacl", 42), ("Glimmora", 42), ("Lycanroc", 44, "Sitrus Berry"),
+    ], items=["Hyper Potion", "Hyper Potion"]),
+    "TRAINER_RANDALL": trainer("ODA", "Hiker", "Hiker", "Male", "Hiker", [
+        ("Boldore", 39), ("Naclstack", 40),
+    ], ai="Check Bad Move"),
+    "TRAINER_MARY": trainer("GRETA", "Picnicker", "Picnicker", "Female", "Girl", [
+        ("Rockruff", 39), ("Minior", 40),
+    ], ai="Check Bad Move"),
+    "TRAINER_PARKER": trainer("EMIL", "Ruin Maniac", "Ruin Maniac", "Male", "Hiker", [
+        ("Archen", 39), ("Tirtouga", 40),
+    ], ai="Check Bad Move"),
 }
 
 
