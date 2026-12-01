@@ -613,7 +613,8 @@ def route2():
         objects=obj, warps=[], bg=[],
         connections=[{"map": "MAP_HALUNA_PALMENHAIN", "offset": -10, "direction": "left"},
                      {"map": "MAP_HALUNA_ASCHENTAL", "offset": -10, "direction": "right"},
-                     {"map": "MAP_HALUNA_ROUTE_11", "offset": 14, "direction": "down"}],
+                     {"map": "MAP_HALUNA_ROUTE_11", "offset": 14, "direction": "down"},
+                     {"map": "MAP_HALUNA_ROUTE_12", "offset": 50, "direction": "down"}],
         scripts=ROUTE2_SCRIPTS,
     )
 
@@ -3401,7 +3402,8 @@ def glasstrand():
         name="HalunaGlasstrand", id="MAP_HALUNA_GLASSTRAND",
         mapsec="MAPSEC_HALUNA_GLASSTRAND", music="MUS_HALUNA_ROUTE", map_type="MAP_TYPE_ROUTE",
         secondary="gTileset_Fallarbor", canvas=c, border=border, weather="WEATHER_VOLCANIC_ASH",
-        objects=obj, warps=[], bg=[], connections=[],
+        objects=obj, warps=[], bg=[],
+        connections=[{"map": "MAP_HALUNA_ROUTE_12", "offset": 0, "direction": "up"}],
         scripts=GLASSTRAND_SCRIPTS,
     )
 
@@ -3435,6 +3437,64 @@ HalunaGlasstrand_Text_Picnicker:
 	.string "Vorsicht in der Asche! Dort\\n"
 	.string "verstecken sich Grillchita. Die\\l"
 	.string "sind heißer als mein Tee!$"
+"""
+
+
+# --------------------------------------------------------------------------
+# Route 12 - Seeroute von Route 2 nach Sueden zum Glasstrand
+# --------------------------------------------------------------------------
+def route12():
+    W, H = 30, 20
+    c = Canvas(W, H, WATER)
+    for x, y in ((20, 2), (3, 6), (25, 9), (8, 13), (22, 16), (1, 17)):
+        c.stamp(x, y, SEA_ROCK)
+    sandbank(c, 12, 5, 4)
+    sandbank(c, 17, 12, 5)
+    border = [[WATER, WATER], [WATER, WATER]]
+
+    obj = [
+        npc("OBJ_EVENT_GFX_SWIMMER_F", 7, 3, "MOVEMENT_TYPE_WANDER_AROUND", 2, 2, "HalunaRoute12_EventScript_SwimmerF", elevation=1),
+        npc("OBJ_EVENT_GFX_TUBER_M", 19, 12, "MOVEMENT_TYPE_FACE_DOWN", 0, 0, "HalunaRoute12_EventScript_Tuber", elevation=3),
+        npc("OBJ_EVENT_GFX_SWIMMER_M", 14, 16, "MOVEMENT_TYPE_WANDER_LEFT_AND_RIGHT", 3, 0, "HalunaRoute12_EventScript_SwimmerM", elevation=1),
+    ]
+    return dict(
+        name="HalunaRoute12", id="MAP_HALUNA_ROUTE_12",
+        mapsec="MAPSEC_HALUNA_ROUTE_12", music="MUS_HALUNA_ROUTE", map_type="MAP_TYPE_ROUTE",
+        secondary="gTileset_Dewford", canvas=c, border=border,
+        objects=obj, warps=[], bg=[],
+        connections=[{"map": "MAP_HALUNA_ROUTE_2", "offset": -50, "direction": "up"},
+                     {"map": "MAP_HALUNA_GLASSTRAND", "offset": 0, "direction": "down"}],
+        scripts=ROUTE12_SCRIPTS,
+    )
+
+
+ROUTE12_SCRIPTS = """HalunaRoute12_MapScripts::
+	.byte 0
+
+HalunaRoute12_EventScript_SwimmerF::
+	msgbox HalunaRoute12_Text_SwimmerF, MSGBOX_NPC
+	end
+
+HalunaRoute12_EventScript_Tuber::
+	msgbox HalunaRoute12_Text_Tuber, MSGBOX_NPC
+	end
+
+HalunaRoute12_EventScript_SwimmerM::
+	msgbox HalunaRoute12_Text_SwimmerM, MSGBOX_NPC
+	end
+
+HalunaRoute12_Text_SwimmerF:
+	.string "Das Wasser wird wärmer, je näher\\n"
+	.string "man dem Glasstrand kommt. Fast wie\\l"
+	.string "in einer heißen Quelle!$"
+
+HalunaRoute12_Text_Tuber:
+	.string "Siehst du die Rauchwolke im Süden?\\n"
+	.string "Da liegt eine kleine Vulkaninsel!$"
+
+HalunaRoute12_Text_SwimmerM:
+	.string "Hier schwimmen Garstella herum.\\n"
+	.string "Fass bloß nicht ihre Stacheln an!$"
 """
 
 def duenenposten_interiors():
@@ -3695,7 +3755,7 @@ def write_map_json(m, layout_id):
             f.write(text)
 
 
-MAPS = [muschelbucht, route1, palmenhain, route2, korallenriff, aschental, route3, glutkrater, thermalstadt, route4, fallhoehe, route5, lianendorf, dschungelruinen, route6, duenenposten, route7, sternhafen, salzhoehle, salzhoehle_kammer, route8, himmelspfad, gipfelliga, perlendorf, route9, mondgrotte, bluetenhain, route10, sturmfels, route11, glasstrand]
+MAPS = [muschelbucht, route1, palmenhain, route2, korallenriff, aschental, route3, glutkrater, thermalstadt, route4, fallhoehe, route5, lianendorf, dschungelruinen, route6, duenenposten, route7, sternhafen, salzhoehle, salzhoehle_kammer, route8, himmelspfad, gipfelliga, perlendorf, route9, mondgrotte, bluetenhain, route10, sturmfels, route11, glasstrand, route12]
 INTERIORS = [muschelbucht_interiors, palmenhain_interiors, aschental_interiors, thermalstadt_interiors, fallhoehe_interiors, lianendorf_interiors, duenenposten_interiors, sternhafen_interiors, gipfelliga_interiors, perlendorf_interiors, bluetenhain_interiors]
 
 HEAL_LOCATIONS = [

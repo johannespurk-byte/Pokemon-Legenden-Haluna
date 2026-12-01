@@ -28,6 +28,11 @@
       "map": "MAP_HALUNA_ROUTE_11",
       "offset": 14,
       "direction": "down"
+    },
+    {
+      "map": "MAP_HALUNA_ROUTE_12",
+      "offset": 50,
+      "direction": "down"
     }
   ],
   "object_events": [
