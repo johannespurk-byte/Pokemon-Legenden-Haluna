@@ -2498,7 +2498,8 @@ def himmelspfad():
         mapsec="MAPSEC_HALUNA_HIMMELSPFAD", music="MUS_HALUNA_ROUTE", map_type="MAP_TYPE_ROUTE",
         secondary="gTileset_Facility", canvas=c, border=border, weather="WEATHER_FOG_HORIZONTAL",
         objects=obj, warps=[], bg=bg,
-        connections=[{"map": "MAP_HALUNA_ROUTE_8", "offset": 22, "direction": "left"}],
+        connections=[{"map": "MAP_HALUNA_ROUTE_8", "offset": 22, "direction": "left"},
+                     {"map": "MAP_HALUNA_GIPFELLIGA", "offset": 0, "direction": "up"}],
         scripts=HIMMELSPFAD_SCRIPTS,
     )
 
@@ -2542,6 +2543,135 @@ HalunaHimmelspfad_Text_Expert:
 	.string "Man sagt, sie seien vom Himmel\\l"
 	.string "gefallen wie Meteno.$"
 """
+
+
+# --------------------------------------------------------------------------
+# Gipfelliga - die Pokemon-Liga auf dem Gipfel der Himmelsinsel
+# --------------------------------------------------------------------------
+EG = read_layout("EverGrandeCity", 40, 80)
+LEAGUE_HALL = cut(EG, 13, 0, 11, 10)        # league building with its forecourt, door at local (5, 5)
+LEAGUE_ARCH = cut(EG, 15, 11, 6, 3)         # stone arch over the path
+LEAGUE_PC = cut(EG, 26, 45, 4, 4)           # door at local (1, 3)
+
+
+def gipfelliga():
+    W, H = 32, 30
+    E = typ_in(EG)
+    walls = learn_walls(["LAYOUT_EVER_GRANDE_CITY"],
+                        {0x001, 0x003, 0x00E, 0x016, 0x0C6, 0x23D, 0x27C} | set(range(0x288, 0x290)),
+                        allowed=set(range(0x070, 0x0B0)))
+    ROCK = E[0x071]
+    floor = (cells_rect(11, 0, 11, 10)        # league building and forecourt
+             | cells_rect(3, 10, 26, 16)      # the summit plateau
+             | cells_rect(15, 26, 4, 4))      # path down to the Himmelspfad (x 15-18)
+    c = Canvas(W, H, ROCK)
+    wall_autotile(c, floor, walls, ROCK)
+    for (x, y) in floor:
+        c.set(x, y, GRASS)
+    # flower beds left and right of the path
+    beds = (cells_rect(4, 11, 9, 14) | cells_rect(20, 11, 8, 6) | cells_rect(26, 17, 2, 8)
+            | cells_rect(20, 24, 6, 1))
+    for (x, y) in beds:
+        c.set(x, y, E[0x288 + (y - x + 2) % 8])
+    # brick path from the Himmelspfad up to the league, with a branch to the Pokemon Center
+    path = cells_rect(16, 10, 2, 20) | cells_rect(15, 26, 4, 4) | cells_rect(18, 22, 6, 2)
+    for (x, y) in path:
+        c.set(x, y, E[0x23D])
+    c.stamp(11, 0, LEAGUE_HALL)               # door (16, 5)
+    c.stamp(14, 15, LEAGUE_ARCH)
+    c.stamp(21, 18, LEAGUE_PC)                # door (22, 21)
+    c.set(14, 25, SIGN)
+    border = [[ROCK, ROCK], [ROCK, ROCK]]
+
+    obj = [
+        npc("OBJ_EVENT_GFX_COOLTRAINER_M", 13, 12, "MOVEMENT_TYPE_FACE_RIGHT", 0, 0, "HalunaGipfelliga_EventScript_CooltrainerM"),
+        npc("OBJ_EVENT_GFX_COOLTRAINER_F", 19, 20, "MOVEMENT_TYPE_WANDER_AROUND", 1, 1, "HalunaGipfelliga_EventScript_CooltrainerF"),
+        npc("OBJ_EVENT_GFX_OLD_MAN", 18, 27, "MOVEMENT_TYPE_FACE_LEFT", 0, 0, "HalunaGipfelliga_EventScript_OldMan"),
+    ]
+    bg = [
+        sign(14, 25, "HalunaGipfelliga_EventScript_Sign"),
+        sign(23, 21, "Common_EventScript_ShowPokemonCenterSign", facing="BG_EVENT_PLAYER_FACING_NORTH"),
+    ]
+    return dict(
+        name="HalunaGipfelliga", id="MAP_HALUNA_GIPFELLIGA",
+        mapsec="MAPSEC_HALUNA_GIPFELLIGA", music="MUS_EVER_GRANDE", map_type="MAP_TYPE_CITY",
+        secondary="gTileset_EverGrande", canvas=c, border=border, weather="WEATHER_SUNNY_CLOUDS",
+        objects=obj, bg=bg,
+        warps=[door(16, 5, "MAP_HALUNA_GIPFELLIGA_HALLE"),
+               door(22, 21, "MAP_HALUNA_GIPFELLIGA_POKEMON_CENTER_1F")],
+        connections=[{"map": "MAP_HALUNA_HIMMELSPFAD", "offset": 0, "direction": "down"}],
+        scripts=GIPFELLIGA_SCRIPTS,
+    )
+
+
+GIPFELLIGA_SCRIPTS = """HalunaGipfelliga_MapScripts::
+	.byte 0
+
+HalunaGipfelliga_EventScript_Sign::
+	msgbox HalunaGipfelliga_Text_Sign, MSGBOX_SIGN
+	end
+
+HalunaGipfelliga_EventScript_CooltrainerM::
+	msgbox HalunaGipfelliga_Text_CooltrainerM, MSGBOX_NPC
+	end
+
+HalunaGipfelliga_EventScript_CooltrainerF::
+	msgbox HalunaGipfelliga_Text_CooltrainerF, MSGBOX_NPC
+	end
+
+HalunaGipfelliga_EventScript_OldMan::
+	msgbox HalunaGipfelliga_Text_OldMan, MSGBOX_NPC
+	end
+
+HalunaGipfelliga_Text_Sign:
+	.string "GIPFELLIGA\\n"
+	.string "“Über den Wolken wartet der Titel.”$"
+
+HalunaGipfelliga_Text_CooltrainerM:
+	.string "Ich habe alle fünf Inseln bereist,\\n"
+	.string "um hier oben zu stehen. Und jetzt\\l"
+	.string "zittern mir die Knie…$"
+
+HalunaGipfelliga_Text_CooltrainerF:
+	.string "Die Blumen hier oben blühen das\\n"
+	.string "ganze Jahr. Die Wolken geben ihnen\\l"
+	.string "genug Wasser.$"
+
+HalunaGipfelliga_Text_OldMan:
+	.string "Von hier oben sieht man das ganze\\n"
+	.string "Haluna-Archipel. Jede Insel hat\\l"
+	.string "ihre eigenen Pokémon!$"
+"""
+
+
+def gipfelliga_interiors():
+    town, sec = "MAP_HALUNA_GIPFELLIGA", "MAPSEC_HALUNA_GIPFELLIGA"
+    pc = nurse_room("HalunaGipfelliga_PokemonCenter_1F", "MAP_HALUNA_GIPFELLIGA_POKEMON_CENTER_1F",
+                    town, 1, sec, "MUS_POKE_CENTER", "HEAL_LOCATION_HALUNA_GIPFELLIGA", "OBJ_EVENT_GFX_COOLTRAINER_F",
+                    s("Wer die Gipfelliga herausfordert,", "sollte vorher gut ausruhen.", "Hier oben ist die Luft dünn!"))
+    P = "HalunaGipfelliga_Halle"
+    nurse = npc("OBJ_EVENT_GFX_NURSE", 3, 2, "MOVEMENT_TYPE_FACE_DOWN", 0, 0, P + "_EventScript_Nurse")
+    nurse["local_id"] = "LOCALID_HALUNA_GIPFELLIGA_HALLE_NURSE"
+    scripts = mart_scripts(P, ["ULTRA_BALL", "HYPER_POTION", "MAX_POTION", "FULL_RESTORE", "FULL_HEAL",
+                               "REVIVE", "MAX_REPEL"],
+                           s("Die Top Vier warten noch auf", "ihren ersten Herausforderer.", "Komm mit acht Orden wieder!"))
+    scripts += """
+HalunaGipfelliga_Halle_EventScript_Nurse::
+	setvar VAR_0x800B, LOCALID_HALUNA_GIPFELLIGA_HALLE_NURSE
+	call Common_EventScript_PkmnCenterNurse
+	waitmessage
+	waitbuttonpress
+	release
+	end
+"""
+    hall = interior(P, "MAP_HALUNA_GIPFELLIGA_HALLE", "EverGrandeCity_PokemonLeague_1F", town, 0, sec,
+                    "MUS_VICTORY_ROAD",
+                    [nurse,
+                     npc("OBJ_EVENT_GFX_MART_EMPLOYEE", 16, 2, "MOVEMENT_TYPE_FACE_DOWN", 0, 0, P + "_EventScript_Clerk"),
+                     npc("OBJ_EVENT_GFX_MAN_3", 9, 2, "MOVEMENT_TYPE_FACE_DOWN", 0, 0, P + "_EventScript_Npc"),
+                     npc("OBJ_EVENT_GFX_MAN_3", 10, 2, "MOVEMENT_TYPE_FACE_DOWN", 0, 0, P + "_EventScript_Npc")],
+                    scripts=scripts)
+    return [pc, hall]
 
 def duenenposten_interiors():
     town, sec, mus = "MAP_HALUNA_DUENENPOSTEN", "MAPSEC_HALUNA_DUENENPOSTEN", "MUS_HALUNA_TOWN"
@@ -2801,8 +2931,8 @@ def write_map_json(m, layout_id):
             f.write(text)
 
 
-MAPS = [muschelbucht, route1, palmenhain, route2, korallenriff, aschental, route3, glutkrater, thermalstadt, route4, fallhoehe, route5, lianendorf, dschungelruinen, route6, duenenposten, route7, sternhafen, salzhoehle, salzhoehle_kammer, route8, himmelspfad]
-INTERIORS = [muschelbucht_interiors, palmenhain_interiors, aschental_interiors, thermalstadt_interiors, fallhoehe_interiors, lianendorf_interiors, duenenposten_interiors, sternhafen_interiors]
+MAPS = [muschelbucht, route1, palmenhain, route2, korallenriff, aschental, route3, glutkrater, thermalstadt, route4, fallhoehe, route5, lianendorf, dschungelruinen, route6, duenenposten, route7, sternhafen, salzhoehle, salzhoehle_kammer, route8, himmelspfad, gipfelliga]
+INTERIORS = [muschelbucht_interiors, palmenhain_interiors, aschental_interiors, thermalstadt_interiors, fallhoehe_interiors, lianendorf_interiors, duenenposten_interiors, sternhafen_interiors, gipfelliga_interiors]
 
 HEAL_LOCATIONS = [
     {"id": "HEAL_LOCATION_HALUNA_MUSCHELBUCHT", "map": "MAP_HALUNA_MUSCHELBUCHT", "x": 4, "y": 14,
@@ -2829,6 +2959,9 @@ HEAL_LOCATIONS = [
     {"id": "HEAL_LOCATION_HALUNA_STERNHAFEN", "map": "MAP_HALUNA_STERNHAFEN", "x": 9, "y": 22,
      "respawn_map": "MAP_HALUNA_STERNHAFEN_POKEMON_CENTER_1F",
      "respawn_npc": "LOCALID_HALUNA_STERNHAFEN_POKEMON_CENTER_1F_NURSE"},
+    {"id": "HEAL_LOCATION_HALUNA_GIPFELLIGA", "map": "MAP_HALUNA_GIPFELLIGA", "x": 22, "y": 22,
+     "respawn_map": "MAP_HALUNA_GIPFELLIGA_POKEMON_CENTER_1F",
+     "respawn_npc": "LOCALID_HALUNA_GIPFELLIGA_POKEMON_CENTER_1F_NURSE"},
 ]
 
 

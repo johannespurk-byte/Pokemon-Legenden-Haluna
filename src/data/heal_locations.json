@@ -413,6 +413,14 @@
       "y": 22,
       "respawn_map": "MAP_HALUNA_STERNHAFEN_POKEMON_CENTER_1F",
       "respawn_npc": "LOCALID_HALUNA_STERNHAFEN_POKEMON_CENTER_1F_NURSE"
+    },
+    {
+      "id": "HEAL_LOCATION_HALUNA_GIPFELLIGA",
+      "map": "MAP_HALUNA_GIPFELLIGA",
+      "x": 22,
+      "y": 22,
+      "respawn_map": "MAP_HALUNA_GIPFELLIGA_POKEMON_CENTER_1F",
+      "respawn_npc": "LOCALID_HALUNA_GIPFELLIGA_POKEMON_CENTER_1F_NURSE"
     }
   ]
 }

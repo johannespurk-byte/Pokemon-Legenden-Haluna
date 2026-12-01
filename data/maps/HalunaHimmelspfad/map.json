@@ -18,6 +18,11 @@
       "map": "MAP_HALUNA_ROUTE_8",
       "offset": 22,
       "direction": "left"
+    },
+    {
+      "map": "MAP_HALUNA_GIPFELLIGA",
+      "offset": 0,
+      "direction": "up"
     }
   ],
   "object_events": [
