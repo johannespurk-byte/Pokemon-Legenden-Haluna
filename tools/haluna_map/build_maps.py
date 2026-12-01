@@ -2393,7 +2393,8 @@ def route8():
         mapsec="MAPSEC_HALUNA_ROUTE_8", music="MUS_HALUNA_ROUTE", map_type="MAP_TYPE_ROUTE",
         secondary="gTileset_Dewford", canvas=c, border=border, weather="WEATHER_SUNNY_CLOUDS",
         objects=obj, warps=[], bg=[],
-        connections=[{"map": "MAP_HALUNA_STERNHAFEN", "offset": 0, "direction": "left"}],
+        connections=[{"map": "MAP_HALUNA_STERNHAFEN", "offset": 0, "direction": "left"},
+                     {"map": "MAP_HALUNA_HIMMELSPFAD", "offset": -22, "direction": "right"}],
         scripts=ROUTE8_SCRIPTS,
     )
 
@@ -2436,6 +2437,110 @@ HalunaRoute8_Text_Tuber:
 	.string "Von dieser Sandbank aus sieht man\\n"
 	.string "die Wolken um den Gipfel der\\l"
 	.string "Himmelsinsel!$"
+"""
+
+
+# --------------------------------------------------------------------------
+# Himmelspfad - Bergpfad auf der Himmelsinsel, vom Strand hinauf zur Gipfelliga
+# --------------------------------------------------------------------------
+MPE = read_layout("MtPyre_Exterior", 38, 51)
+
+
+def himmelspfad():
+    W, H = 36, 50
+    M = typ_in(MPE)
+    walls = learn_walls(["LAYOUT_MT_PYRE_EXTERIOR", "LAYOUT_MT_PYRE_SUMMIT"],
+                        {0x001, 0x004, 0x00D, 0x1E0, 0x1E2, 0x1D8, 0x1D9, 0x0AF, 0x0CF, 0x251, 0x121},
+                        allowed=set(range(0x070, 0x0B0)))
+    ROCK = M[0x071]
+    beach = cells_rect(0, 38, W, 4)
+    meadow = cells_rect(3, 28, 30, 9)
+    middle = cells_rect(6, 17, 25, 8)
+    upper = cells_rect(4, 6, 21, 7)
+    summit = cells_rect(15, 0, 4, 6)
+    stairs = cells_rect(16, 36, 2, 2) | cells_rect(26, 25, 2, 3) | cells_rect(8, 13, 2, 4)
+    floor = beach | meadow | middle | upper | summit | stairs
+    c = Canvas(W, H, ROCK)
+    wall_autotile(c, floor, walls, ROCK)
+    for (x, y) in floor:
+        c.set(x, y, GRASS)
+    for (x, y) in stairs:
+        c.set(x, y, M[0x0AF] if x % 2 == 0 else M[0x0CF])
+    # tall grass on every terrace
+    c.rect(5, 30, 10, 6, TALL_GRASS)
+    c.rect(21, 29, 11, 5, TALL_GRASS)
+    c.rect(8, 19, 12, 5, TALL_GRASS)
+    c.rect(5, 7, 7, 4, TALL_GRASS)
+    # a cold mountain lake on the upper terrace
+    patch(c, 14, 7, 8, 5, POND)
+    for x, y in ((24, 18), (29, 22), (4, 34), (30, 35), (23, 11), (28, 20), (32, 30)):
+        c.set(x, y, FLOWERS)
+    # beach and the sea (Route 8 arrives from the west)
+    c.rect(0, 38, W, 4, SAND)
+    c.rect(0, 42, W, 1, SHORE_TOP)
+    c.rect(0, 43, W, H - 43, WATER)
+    c.stamp(28, 45, SEA_ROCK)
+    c.stamp(6, 46, SEA_ROCK)
+    c.set(15, 38, SIGN)
+    border = [[ROCK, ROCK], [ROCK, ROCK]]
+
+    obj = [
+        npc("OBJ_EVENT_GFX_HIKER", 24, 32, "MOVEMENT_TYPE_WANDER_AROUND", 2, 1, "HalunaHimmelspfad_EventScript_Hiker"),
+        npc("OBJ_EVENT_GFX_BLACK_BELT", 22, 21, "MOVEMENT_TYPE_FACE_DOWN", 0, 0, "HalunaHimmelspfad_EventScript_BlackBelt"),
+        npc("OBJ_EVENT_GFX_EXPERT_F", 13, 9, "MOVEMENT_TYPE_FACE_RIGHT", 0, 0, "HalunaHimmelspfad_EventScript_Expert"),
+        npc("OBJ_EVENT_GFX_BREAKABLE_ROCK", 32, 28, "MOVEMENT_TYPE_LOOK_AROUND", 0, 0, "EventScript_RockSmash", flag="FLAG_TEMP_11"),
+        npc("OBJ_EVENT_GFX_BREAKABLE_ROCK", 6, 22, "MOVEMENT_TYPE_LOOK_AROUND", 0, 0, "EventScript_RockSmash", flag="FLAG_TEMP_12"),
+        npc("OBJ_EVENT_GFX_BREAKABLE_ROCK", 23, 6, "MOVEMENT_TYPE_LOOK_AROUND", 0, 0, "EventScript_RockSmash", flag="FLAG_TEMP_13"),
+    ]
+    bg = [sign(15, 38, "HalunaHimmelspfad_EventScript_Sign")]
+    return dict(
+        name="HalunaHimmelspfad", id="MAP_HALUNA_HIMMELSPFAD",
+        mapsec="MAPSEC_HALUNA_HIMMELSPFAD", music="MUS_HALUNA_ROUTE", map_type="MAP_TYPE_ROUTE",
+        secondary="gTileset_Facility", canvas=c, border=border, weather="WEATHER_FOG_HORIZONTAL",
+        objects=obj, warps=[], bg=bg,
+        connections=[{"map": "MAP_HALUNA_ROUTE_8", "offset": 22, "direction": "left"}],
+        scripts=HIMMELSPFAD_SCRIPTS,
+    )
+
+
+HIMMELSPFAD_SCRIPTS = """HalunaHimmelspfad_MapScripts::
+	.byte 0
+
+HalunaHimmelspfad_EventScript_Sign::
+	msgbox HalunaHimmelspfad_Text_Sign, MSGBOX_SIGN
+	end
+
+HalunaHimmelspfad_EventScript_Hiker::
+	msgbox HalunaHimmelspfad_Text_Hiker, MSGBOX_NPC
+	end
+
+HalunaHimmelspfad_EventScript_BlackBelt::
+	msgbox HalunaHimmelspfad_Text_BlackBelt, MSGBOX_NPC
+	end
+
+HalunaHimmelspfad_EventScript_Expert::
+	msgbox HalunaHimmelspfad_Text_Expert, MSGBOX_NPC
+	end
+
+HalunaHimmelspfad_Text_Sign:
+	.string "HIMMELSPFAD\\n"
+	.string "Norden: GIPFELLIGA\\l"
+	.string "Nur für Trainer mit acht Orden!$"
+
+HalunaHimmelspfad_Text_Hiker:
+	.string "Je höher man steigt, desto dichter\\n"
+	.string "wird der Nebel. Und desto stärker\\l"
+	.string "werden die Pokémon!$"
+
+HalunaHimmelspfad_Text_BlackBelt:
+	.string "Ich trainiere hier mit einem\\n"
+	.string "Grandiras. Seine Schuppen klingen\\l"
+	.string "wie Becken beim Kampf!$"
+
+HalunaHimmelspfad_Text_Expert:
+	.string "In diesem Bergsee leben Dratini.\\n"
+	.string "Man sagt, sie seien vom Himmel\\l"
+	.string "gefallen wie Meteno.$"
 """
 
 def duenenposten_interiors():
@@ -2696,7 +2801,7 @@ def write_map_json(m, layout_id):
             f.write(text)
 
 
-MAPS = [muschelbucht, route1, palmenhain, route2, korallenriff, aschental, route3, glutkrater, thermalstadt, route4, fallhoehe, route5, lianendorf, dschungelruinen, route6, duenenposten, route7, sternhafen, salzhoehle, salzhoehle_kammer, route8]
+MAPS = [muschelbucht, route1, palmenhain, route2, korallenriff, aschental, route3, glutkrater, thermalstadt, route4, fallhoehe, route5, lianendorf, dschungelruinen, route6, duenenposten, route7, sternhafen, salzhoehle, salzhoehle_kammer, route8, himmelspfad]
 INTERIORS = [muschelbucht_interiors, palmenhain_interiors, aschental_interiors, thermalstadt_interiors, fallhoehe_interiors, lianendorf_interiors, duenenposten_interiors, sternhafen_interiors]
 
 HEAL_LOCATIONS = [

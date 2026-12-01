@@ -18,6 +18,11 @@
       "map": "MAP_HALUNA_STERNHAFEN",
       "offset": 0,
       "direction": "left"
+    },
+    {
+      "map": "MAP_HALUNA_HIMMELSPFAD",
+      "offset": -22,
+      "direction": "right"
     }
   ],
   "object_events": [

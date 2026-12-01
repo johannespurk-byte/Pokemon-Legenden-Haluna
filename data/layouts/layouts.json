@@ -9554,6 +9554,17 @@
       "border_filepath": "data/layouts/HalunaRoute8/border.bin",
       "blockdata_filepath": "data/layouts/HalunaRoute8/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_HALUNA_HIMMELSPFAD",
+      "name": "HalunaHimmelspfad_Layout",
+      "width": 36,
+      "height": 50,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Facility",
+      "border_filepath": "data/layouts/HalunaHimmelspfad/border.bin",
+      "blockdata_filepath": "data/layouts/HalunaHimmelspfad/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }
