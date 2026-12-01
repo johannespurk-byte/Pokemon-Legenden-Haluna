@@ -4853,6 +4853,7 @@ def sternenatoll():
     W, H = 30, 24
     c = Canvas(W, H, SAND)
     c.rect(0, 0, W, 2, forest)
+    c.rect(13, 0, 4, 2, GRASS)              # path north into the Urzeitwald (x 13-16)
     c.rect(0, 2, 2, 15, forest)
     c.rect(W - 2, 2, 2, 15, forest)
     c.rect(2, 2, W - 4, 15, GRASS)          # grassy inside of the atoll, sandy beach only in the south
@@ -4885,7 +4886,8 @@ def sternenatoll():
         name="HalunaSternenatoll", id="MAP_HALUNA_STERNENATOLL",
         mapsec="MAPSEC_HALUNA_STERNENATOLL", music="MUS_HALUNA_TOWN", map_type="MAP_TYPE_TOWN",
         secondary="gTileset_Dewford", canvas=c, border=border, weather="WEATHER_SUNNY_CLOUDS",
-        objects=obj, bg=bg, connections=[],
+        objects=obj, bg=bg,
+        connections=[{"map": "MAP_HALUNA_URZEITWALD", "offset": 0, "direction": "up"}],
         warps=[door(5, 6, "MAP_HALUNA_STERNENATOLL_POKEMON_CENTER_1F"),
                door(10, 6, "MAP_HALUNA_STERNENATOLL_MART"),
                door(21, 6, "MAP_HALUNA_STERNENATOLL_HOUSE1")],
@@ -4970,6 +4972,83 @@ def sternenatoll_interiors():
          s("Mein Großvater hat die Tapu", "noch mit eigenen Augen gesehen.", "Sie beschützen unsere Inseln.")),
     ])
     return [pc, mart, h1]
+
+
+# --------------------------------------------------------------------------
+# Post-Game: Urzeitwald - uralter Dschungel hinter dem Sternenatoll
+# --------------------------------------------------------------------------
+def urzeitwald():
+    W, H = 30, 44
+    c = Canvas(W, H, 0)
+    c.rect(0, 0, W, H, jungle)
+    open_ground = (cells_rect(11, 30, 8, 14)        # entrance from the atoll (x 13-16)
+                   | cells_rect(3, 24, 16, 7)         # lower clearing
+                   | cells_rect(3, 12, 8, 13)         # western glade
+                   | cells_rect(9, 14, 18, 6)         # middle clearing
+                   | cells_rect(19, 19, 8, 9)         # eastern glade
+                   | cells_rect(5, 2, 21, 11))        # the clearing of the shrine
+    for (x, y) in open_ground:
+        c.set(x, y, GRASS)
+    for x0, y0, w, h in ((4, 25, 6, 5), (12, 31, 2, 9), (4, 13, 5, 8), (14, 15, 6, 4),
+                         (20, 21, 6, 6), (6, 8, 5, 4), (20, 8, 5, 4)):
+        c.rect(x0, y0, w, h, TALL_GRASS)
+    patch(c, 21, 2, 5, 4, POND)
+    path = (cells_rect(14, 26, 3, H - 26) | cells_rect(10, 26, 6, 3) | cells_rect(10, 14, 3, 14)
+            | cells_rect(10, 13, 14, 3) | cells_rect(13, 6, 3, 9))
+    autotile(c, path, JUNGLE_DIRT)
+    c.stamp(12, 2, RUIN_MOUND)                  # entrance to the Waechterschrein, door (14, 5)
+    c.set(17, 40, SIGN)
+    border = [[jungle(0, 0), jungle(1, 0)], [jungle(0, 1), jungle(1, 1)]]
+
+    obj = [
+        npc("OBJ_EVENT_GFX_EXPERT_M", 22, 24, "MOVEMENT_TYPE_FACE_LEFT", 0, 0, "HalunaUrzeitwald_EventScript_Researcher"),
+        npc("OBJ_EVENT_GFX_COOLTRAINER_F", 6, 18, "MOVEMENT_TYPE_WANDER_UP_AND_DOWN", 0, 2, "HalunaUrzeitwald_EventScript_Cooltrainer"),
+        npc("OBJ_EVENT_GFX_BREAKABLE_ROCK", 4, 12, "MOVEMENT_TYPE_LOOK_AROUND", 0, 0, "EventScript_RockSmash", flag="FLAG_TEMP_11"),
+        npc("OBJ_EVENT_GFX_BREAKABLE_ROCK", 26, 20, "MOVEMENT_TYPE_LOOK_AROUND", 0, 0, "EventScript_RockSmash", flag="FLAG_TEMP_12"),
+        npc("OBJ_EVENT_GFX_BREAKABLE_ROCK", 18, 30, "MOVEMENT_TYPE_LOOK_AROUND", 0, 0, "EventScript_RockSmash", flag="FLAG_TEMP_13"),
+    ]
+    bg = [sign(17, 40, "HalunaUrzeitwald_EventScript_Sign")]
+    return dict(
+        name="HalunaUrzeitwald", id="MAP_HALUNA_URZEITWALD",
+        mapsec="MAPSEC_HALUNA_URZEITWALD", music="MUS_HALUNA_ROUTE", map_type="MAP_TYPE_ROUTE",
+        secondary="gTileset_Fortree", canvas=c, border=border, weather="WEATHER_SHADE",
+        objects=obj, warps=[], bg=bg,
+        connections=[{"map": "MAP_HALUNA_STERNENATOLL", "offset": 0, "direction": "down"}],
+        scripts=URZEITWALD_SCRIPTS,
+    )
+
+
+URZEITWALD_SCRIPTS = """HalunaUrzeitwald_MapScripts::
+	.byte 0
+
+HalunaUrzeitwald_EventScript_Sign::
+	msgbox HalunaUrzeitwald_Text_Sign, MSGBOX_SIGN
+	end
+
+HalunaUrzeitwald_EventScript_Researcher::
+	msgbox HalunaUrzeitwald_Text_Researcher, MSGBOX_NPC
+	end
+
+HalunaUrzeitwald_EventScript_Cooltrainer::
+	msgbox HalunaUrzeitwald_Text_Cooltrainer, MSGBOX_NPC
+	end
+
+HalunaUrzeitwald_Text_Sign:
+	.string "URZEITWALD\\n"
+	.string "Achtung: wilde Drachen-Pokémon!$"
+
+HalunaUrzeitwald_Text_Researcher:
+	.string "Dieser Wald hat sich seit Urzeiten\\n"
+	.string "nicht verändert. Hier leben die\\l"
+	.string "Vorfahren der stärksten Drachen.\\p"
+	.string "Mit etwas Glück siehst du sogar\\n"
+	.string "ein Dragoran oder Despotar!$"
+
+HalunaUrzeitwald_Text_Cooltrainer:
+	.string "Ganz im Norden steht ein alter\\n"
+	.string "Steinhügel. Er ist verschlossen,\\l"
+	.string "aber man hört etwas darin…$"
+"""
 
 def duenenposten_interiors():
     town, sec, mus = "MAP_HALUNA_DUENENPOSTEN", "MAPSEC_HALUNA_DUENENPOSTEN", "MUS_HALUNA_TOWN"
@@ -5229,7 +5308,7 @@ def write_map_json(m, layout_id):
             f.write(text)
 
 
-MAPS = [muschelbucht, route1, palmenhain, route2, korallenriff, aschental, route3, glutkrater, thermalstadt, route4, fallhoehe, route5, lianendorf, dschungelruinen, route6, duenenposten, route7, sternhafen, salzhoehle, salzhoehle_kammer, route8, himmelspfad, gipfelliga, perlendorf, route9, mondgrotte, bluetenhain, route10, sturmfels, route11, glasstrand, route12, sternenatoll]
+MAPS = [muschelbucht, route1, palmenhain, route2, korallenriff, aschental, route3, glutkrater, thermalstadt, route4, fallhoehe, route5, lianendorf, dschungelruinen, route6, duenenposten, route7, sternhafen, salzhoehle, salzhoehle_kammer, route8, himmelspfad, gipfelliga, perlendorf, route9, mondgrotte, bluetenhain, route10, sturmfels, route11, glasstrand, route12, sternenatoll, urzeitwald]
 INTERIORS = [muschelbucht_interiors, palmenhain_interiors, aschental_interiors, thermalstadt_interiors, fallhoehe_interiors, lianendorf_interiors, duenenposten_interiors, sternhafen_interiors, gipfelliga_interiors, perlendorf_interiors, bluetenhain_interiors, sternenatoll_interiors]
 
 HEAL_LOCATIONS = [

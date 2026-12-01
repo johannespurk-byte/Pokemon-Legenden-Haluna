@@ -142,6 +142,7 @@ gStdScripts_End::
 	.include "data/maps/LittlerootTown/scripts.inc"
 	.include "data/maps/OldaleTown/scripts.inc"
 	.include "data/maps/DewfordTown/scripts.inc"
+	.include "data/maps/HalunaUrzeitwald/scripts.inc"
 	.include "data/maps/HalunaSternenatoll_House1/scripts.inc"
 	.include "data/maps/HalunaSternenatoll_Mart/scripts.inc"
 	.include "data/maps/HalunaSternenatoll_PokemonCenter_1F/scripts.inc"

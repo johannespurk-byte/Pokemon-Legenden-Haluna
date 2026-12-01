@@ -40080,6 +40080,105 @@
               }
             ]
           }
+        },
+        {
+          "map": "MAP_HALUNA_URZEITWALD",
+          "base_label": "gHalunaUrzeitwald",
+          "land_mons": {
+            "encounter_rate": 20,
+            "mons": [
+              {
+                "min_level": 60,
+                "max_level": 64,
+                "species": "SPECIES_ZWEILOUS"
+              },
+              {
+                "min_level": 60,
+                "max_level": 64,
+                "species": "SPECIES_SHELGON"
+              },
+              {
+                "min_level": 60,
+                "max_level": 64,
+                "species": "SPECIES_PUPITAR"
+              },
+              {
+                "min_level": 61,
+                "max_level": 65,
+                "species": "SPECIES_GABITE"
+              },
+              {
+                "min_level": 61,
+                "max_level": 65,
+                "species": "SPECIES_SLIGGOO"
+              },
+              {
+                "min_level": 61,
+                "max_level": 65,
+                "species": "SPECIES_HAKAMO_O"
+              },
+              {
+                "min_level": 62,
+                "max_level": 66,
+                "species": "SPECIES_METANG"
+              },
+              {
+                "min_level": 62,
+                "max_level": 66,
+                "species": "SPECIES_DRAKLOAK"
+              },
+              {
+                "min_level": 62,
+                "max_level": 66,
+                "species": "SPECIES_ARCTIBAX"
+              },
+              {
+                "min_level": 63,
+                "max_level": 67,
+                "species": "SPECIES_FRAXURE"
+              },
+              {
+                "min_level": 63,
+                "max_level": 67,
+                "species": "SPECIES_DRAGONITE"
+              },
+              {
+                "min_level": 64,
+                "max_level": 68,
+                "species": "SPECIES_TYRANITAR"
+              }
+            ]
+          },
+          "rock_smash_mons": {
+            "encounter_rate": 20,
+            "mons": [
+              {
+                "min_level": 60,
+                "max_level": 66,
+                "species": "SPECIES_CARBINK"
+              },
+              {
+                "min_level": 60,
+                "max_level": 66,
+                "species": "SPECIES_GLIMMET"
+              },
+              {
+                "min_level": 60,
+                "max_level": 66,
+                "species": "SPECIES_NACLSTACK"
+              },
+              {
+                "min_level": 60,
+                "max_level": 66,
+                "species": "SPECIES_MINIOR"
+              },
+              {
+                "min_level": 60,
+                "max_level": 66,
+                "species": "SPECIES_BELDUM"
+              }
+            ]
+          }
         }
       ]
     },
