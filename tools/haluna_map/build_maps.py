@@ -217,7 +217,7 @@ def forest(x, y):
     return blk(0x1E4 + (x % 2), 1, 0)
 
 
-def learn_walls(layout_ids, floor_tiles):
+def learn_walls(layout_ids, floor_tiles, allowed=None):
     """Learn which wall block sits where: for every non-floor block next to floor in the given
     layouts, key = which of the 8 neighbours are floor -> most common block. Returns a lookup."""
     from collections import Counter
@@ -233,6 +233,8 @@ def learn_walls(layout_ids, floor_tiles):
             for x in range(w):
                 if g[y][x] & 0x3FF in floor_tiles or (g[y][x] >> 10) & 3 != 1:
                     continue   # only learn real (solid) wall blocks
+                if allowed is not None and g[y][x] & 0x3FF not in allowed:
+                    continue
                 key = tuple((0 <= x + dx < w and 0 <= y + dy < h and (g[y + dy][x + dx] & 0x3FF) in floor_tiles)
                             for dx, dy in dirs)
                 seen.setdefault(key, Counter())[g[y][x]] += 1
@@ -1836,7 +1838,8 @@ def duenenposten():
                door(8, 6, "MAP_HALUNA_DUENENPOSTEN_MART"),
                door(23, 6, "MAP_HALUNA_DUENENPOSTEN_HOUSE1"),
                door(26, 12, "MAP_HALUNA_DUENENPOSTEN_HOUSE2")],
-        connections=[{"map": "MAP_HALUNA_ROUTE_6", "offset": 6, "direction": "right"}],
+        connections=[{"map": "MAP_HALUNA_ROUTE_6", "offset": 6, "direction": "right"},
+                     {"map": "MAP_HALUNA_ROUTE_7", "offset": -19, "direction": "left"}],
         scripts=DUENENPOSTEN_SCRIPTS,
     )
 
@@ -1877,6 +1880,79 @@ HalunaDuenenposten_Text_Woman:
 HalunaDuenenposten_Text_Sailor:
 	.string "Die Fähre nach Lianendorf fährt\\n"
 	.string "über Route 6 nach Osten.$"
+"""
+
+
+# --------------------------------------------------------------------------
+# Route 7 - Wuestenroute von Duenenposten nach Westen und Norden zu Sternhafen
+# --------------------------------------------------------------------------
+def route7():
+    W, H = 40, 40
+    walls = learn_walls(["LAYOUT_ROUTE111"], {0x251, 0x121, 0x001, 0x00D, 0x124}, allowed=set(range(0x070, 0x090)))
+    sand = (cells_rect(4, 0, 4, 6)            # north exit to Sternhafen (x 4-7)
+            | cells_rect(2, 4, 14, 9)         # northern dunes
+            | cells_rect(3, 13, 6, 18)        # western valley
+            | cells_rect(3, 25, 34, 10)       # southern dunes
+            | cells_rect(30, 28, 10, 4)       # east exit to Duenenposten (y 28-31)
+            | cells_rect(16, 14, 12, 8)       # central basin
+            | cells_rect(9, 17, 7, 3) | cells_rect(20, 22, 4, 3)
+            | cells_rect(28, 5, 9, 9) | cells_rect(26, 13, 4, 3) | cells_rect(16, 8, 12, 3))
+    c = Canvas(W, H, DESERT_ROCK)
+    wall_autotile(c, sand, walls, DESERT_ROCK)
+    for (x, y) in sand:
+        c.set(x, y, DESERT_SAND)
+    for x, y in ((10, 6), (24, 26), (34, 9), (18, 20), (5, 20)):
+        c.set(x, y, BOULDER)
+    c.set(8, 2, SIGN)
+    border = [[DESERT_ROCK, DESERT_ROCK], [DESERT_ROCK, DESERT_ROCK]]
+
+    obj = [
+        npc("OBJ_EVENT_GFX_CAMPER", 20, 28, "MOVEMENT_TYPE_WANDER_AROUND", 2, 1, "HalunaRoute7_EventScript_Camper"),
+        npc("OBJ_EVENT_GFX_EXPERT_M", 22, 15, "MOVEMENT_TYPE_FACE_DOWN", 0, 0, "HalunaRoute7_EventScript_RuinManiac"),
+        npc("OBJ_EVENT_GFX_BREAKABLE_ROCK", 30, 6, "MOVEMENT_TYPE_LOOK_AROUND", 0, 0, "EventScript_RockSmash", flag="FLAG_TEMP_11"),
+        npc("OBJ_EVENT_GFX_BREAKABLE_ROCK", 4, 16, "MOVEMENT_TYPE_LOOK_AROUND", 0, 0, "EventScript_RockSmash", flag="FLAG_TEMP_12"),
+        npc("OBJ_EVENT_GFX_BREAKABLE_ROCK", 35, 33, "MOVEMENT_TYPE_LOOK_AROUND", 0, 0, "EventScript_RockSmash", flag="FLAG_TEMP_13"),
+    ]
+    bg = [sign(8, 2, "HalunaRoute7_EventScript_Sign")]
+    return dict(
+        name="HalunaRoute7", id="MAP_HALUNA_ROUTE_7",
+        mapsec="MAPSEC_HALUNA_ROUTE_7", music="MUS_HALUNA_ROUTE", map_type="MAP_TYPE_ROUTE",
+        secondary="gTileset_Mauville", canvas=c, border=border, weather="WEATHER_SANDSTORM",
+        objects=obj, warps=[], bg=bg,
+        connections=[{"map": "MAP_HALUNA_DUENENPOSTEN", "offset": 19, "direction": "right"}],
+        scripts=ROUTE7_SCRIPTS,
+    )
+
+
+ROUTE7_SCRIPTS = """HalunaRoute7_MapScripts::
+	.byte 0
+
+HalunaRoute7_EventScript_Sign::
+	msgbox HalunaRoute7_Text_Sign, MSGBOX_SIGN
+	end
+
+HalunaRoute7_EventScript_Camper::
+	msgbox HalunaRoute7_Text_Camper, MSGBOX_NPC
+	end
+
+HalunaRoute7_EventScript_RuinManiac::
+	msgbox HalunaRoute7_Text_RuinManiac, MSGBOX_NPC
+	end
+
+HalunaRoute7_Text_Sign:
+	.string "ROUTE 7\\n"
+	.string "Norden: STERNHAFEN\\l"
+	.string "Osten: DÜNENPOSTEN$"
+
+HalunaRoute7_Text_Camper:
+	.string "Der Sand ist so heiß, dass ich\\n"
+	.string "Eier darin kochen könnte.\\l"
+	.string "Ein Paprabeli hat es probiert!$"
+
+HalunaRoute7_Text_RuinManiac:
+	.string "Unter diesen Dünen liegt angeblich\\n"
+	.string "ein riesiges Schlurm. Wenn es sich\\l"
+	.string "bewegt, bebt die ganze Wüste!$"
 """
 
 
@@ -2138,7 +2214,7 @@ def write_map_json(m, layout_id):
             f.write(text)
 
 
-MAPS = [muschelbucht, route1, palmenhain, route2, korallenriff, aschental, route3, glutkrater, thermalstadt, route4, fallhoehe, route5, lianendorf, dschungelruinen, route6, duenenposten]
+MAPS = [muschelbucht, route1, palmenhain, route2, korallenriff, aschental, route3, glutkrater, thermalstadt, route4, fallhoehe, route5, lianendorf, dschungelruinen, route6, duenenposten, route7]
 INTERIORS = [muschelbucht_interiors, palmenhain_interiors, aschental_interiors, thermalstadt_interiors, fallhoehe_interiors, lianendorf_interiors, duenenposten_interiors]
 
 HEAL_LOCATIONS = [

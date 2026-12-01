@@ -9499,6 +9499,17 @@
       "border_filepath": "data/layouts/HalunaDuenenposten/border.bin",
       "blockdata_filepath": "data/layouts/HalunaDuenenposten/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_HALUNA_ROUTE_7",
+      "name": "HalunaRoute7_Layout",
+      "width": 40,
+      "height": 40,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Mauville",
+      "border_filepath": "data/layouts/HalunaRoute7/border.bin",
+      "blockdata_filepath": "data/layouts/HalunaRoute7/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }
