@@ -29,6 +29,10 @@ CLASSES = {
     "fisher": ("Fisherman", "Fisherman", "Male", "Hiker", "OBJ_EVENT_GFX_FISHERMAN"),
     "swimmer_m": ("Swimmer M", "Swimmer M", "Male", "Swimmer", "OBJ_EVENT_GFX_SWIMMER_M"),
     "swimmer_f": ("Swimmer F", "Swimmer F", "Female", "Swimmer", "OBJ_EVENT_GFX_SWIMMER_F"),
+    "hiker": ("Hiker", "Hiker", "Male", "Hiker", "OBJ_EVENT_GFX_HIKER"),
+    "picnicker": ("Picnicker", "Picnicker", "Female", "Girl", "OBJ_EVENT_GFX_PICNICKER"),
+    "camper": ("Camper", "Camper", "Male", "Male", "OBJ_EVENT_GFX_CAMPER"),
+    "kindler": ("Kindler", "Kindler", "Male", "Hiker", "OBJ_EVENT_GFX_MANIAC"),
 }
 
 
@@ -69,6 +73,45 @@ ROUTES = {
           ["Psst! Du verscheuchst mir die", "Fische! Jetzt musst du kämpfen!"],
           ["Mir ist der Fang entwischt!"],
           ["Am Riff beißen Knirfish. Die", "zeigen dir sogar die Zähne!"]),
+    ],
+    # ------------------------------------------------------------ Glutinsel
+    "MAP_HALUNA_ROUTE_3": [
+        t("TRAINER_BILLY", "GUNNAR", "hiker", 14, 11, "DOWN", 3, [("Rolycoly", 13), ("Geodude", 14)],
+          ["Die Asche knirscht unter meinen", "Stiefeln! Kämpf mit mir!"],
+          ["Verschüttet…"],
+          ["Im Glutkrater ist es noch heißer.", "Nimm Brandheiler mit!"]),
+        t("TRAINER_HALEY_1", "PIA", "picnicker", 35, 10, "LEFT", 3, [("Litleo", 14), ("Cutiefly", 13)],
+          ["Ein Picknick in der Asche? Klar,", "warum nicht! Erst ein Kampf!"],
+          ["Mein Sandwich ist voller Asche…"],
+          ["Leufeo liebt warme Steine. Es legt", "sich überall drauf."]),
+    ],
+    "MAP_HALUNA_GLUTKRATER": [
+        t("TRAINER_MARCOS", "FIDO", "kindler", 6, 8, "RIGHT", 3, [("Salandit", 17), ("Sizzlipede", 17)],
+          ["Hier am Lavasee ist mein Zuhause!", "Spür die Hitze!"],
+          ["Ausgebrannt…"],
+          ["Molunk kommen aus der Lava. Ehrlich!"]),
+        t("TRAINER_RHETT", "BERT", "hiker", 26, 9, "LEFT", 3, [("Rolycoly", 17), ("Torkoal", 18)],
+          ["Ich habe den Krater dreimal", "umrundet. Du bist mein Ziel!"],
+          ["Da hat mich die Hitze erwischt."],
+          ["Qurtel raucht wie ein Schornstein.", "Aber es ist sehr gemütlich."]),
+        t("TRAINER_WINSTON_1", "KURT", "camper", 21, 19, "UP", 3, [("Turtonator", 19)],
+          ["Mein Chelterrar ist so heiß wie", "der Krater selbst!"],
+          ["Mein Panzer ist geknackt!"],
+          ["Pass auf den Rücken von Chelterrar", "auf. Der explodiert gern!"]),
+    ],
+    "MAP_HALUNA_ROUTE_4": [
+        t("TRAINER_DAISY", "NINA", "swimmer_f", 12, 6, "DOWN", 3, [("Mantyke", 19), ("Finizen", 19)],
+          ["Von Thermalstadt bis Fallhöhe", "schwimme ich jeden Tag!"],
+          ["Mir ist die Puste ausgegangen."],
+          ["Unterwegs kann man auf den", "Sandbänken Pause machen."], water=True),
+        t("TRAINER_MIGUEL_1", "LEON", "swimmer_m", 16, 20, "RIGHT", 3, [("Tentacool", 20), ("Bruxish", 21)],
+          ["Ich trainiere für die Insel-", "Meisterschaft im Schwimmen!"],
+          ["Disqualifiziert…"],
+          ["Im Süden sieht man schon den", "Nebelwald!"], water=True),
+        t("TRAINER_CINDY_1", "HANNA", "picnicker", 23, 23, "DOWN", 3, [("Wiglett", 20), ("Pyukumuku", 20)],
+          ["Ich habe mir eine eigene Sandbank", "gesucht. Und dich gefunden!"],
+          ["Weggespült!"],
+          ["Gufa spucken ihre Innereien aus,", "wenn man drauftritt. Igitt!"]),
     ],
 }
 

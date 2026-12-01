@@ -95,3 +95,130 @@ HalunaRouteTrainer_Andrew_Text_Defeat:
 HalunaRouteTrainer_Andrew_Text_Post:
 	.string "Am Riff beißen Knirfish. Die\n"
 	.string "zeigen dir sogar die Zähne!$"
+
+HalunaRouteTrainer_Billy_EventScript::
+	trainerbattle_single TRAINER_BILLY, HalunaRouteTrainer_Billy_Text_Intro, HalunaRouteTrainer_Billy_Text_Defeat
+	msgbox HalunaRouteTrainer_Billy_Text_Post, MSGBOX_AUTOCLOSE
+	end
+
+HalunaRouteTrainer_Billy_Text_Intro:
+	.string "Die Asche knirscht unter meinen\n"
+	.string "Stiefeln! Kämpf mit mir!$"
+
+HalunaRouteTrainer_Billy_Text_Defeat:
+	.string "Verschüttet…$"
+
+HalunaRouteTrainer_Billy_Text_Post:
+	.string "Im Glutkrater ist es noch heißer.\n"
+	.string "Nimm Brandheiler mit!$"
+
+HalunaRouteTrainer_Haley1_EventScript::
+	trainerbattle_single TRAINER_HALEY_1, HalunaRouteTrainer_Haley1_Text_Intro, HalunaRouteTrainer_Haley1_Text_Defeat
+	msgbox HalunaRouteTrainer_Haley1_Text_Post, MSGBOX_AUTOCLOSE
+	end
+
+HalunaRouteTrainer_Haley1_Text_Intro:
+	.string "Ein Picknick in der Asche? Klar,\n"
+	.string "warum nicht! Erst ein Kampf!$"
+
+HalunaRouteTrainer_Haley1_Text_Defeat:
+	.string "Mein Sandwich ist voller Asche…$"
+
+HalunaRouteTrainer_Haley1_Text_Post:
+	.string "Leufeo liebt warme Steine. Es legt\n"
+	.string "sich überall drauf.$"
+
+HalunaRouteTrainer_Marcos_EventScript::
+	trainerbattle_single TRAINER_MARCOS, HalunaRouteTrainer_Marcos_Text_Intro, HalunaRouteTrainer_Marcos_Text_Defeat
+	msgbox HalunaRouteTrainer_Marcos_Text_Post, MSGBOX_AUTOCLOSE
+	end
+
+HalunaRouteTrainer_Marcos_Text_Intro:
+	.string "Hier am Lavasee ist mein Zuhause!\n"
+	.string "Spür die Hitze!$"
+
+HalunaRouteTrainer_Marcos_Text_Defeat:
+	.string "Ausgebrannt…$"
+
+HalunaRouteTrainer_Marcos_Text_Post:
+	.string "Molunk kommen aus der Lava. Ehrlich!$"
+
+HalunaRouteTrainer_Rhett_EventScript::
+	trainerbattle_single TRAINER_RHETT, HalunaRouteTrainer_Rhett_Text_Intro, HalunaRouteTrainer_Rhett_Text_Defeat
+	msgbox HalunaRouteTrainer_Rhett_Text_Post, MSGBOX_AUTOCLOSE
+	end
+
+HalunaRouteTrainer_Rhett_Text_Intro:
+	.string "Ich habe den Krater dreimal\n"
+	.string "umrundet. Du bist mein Ziel!$"
+
+HalunaRouteTrainer_Rhett_Text_Defeat:
+	.string "Da hat mich die Hitze erwischt.$"
+
+HalunaRouteTrainer_Rhett_Text_Post:
+	.string "Qurtel raucht wie ein Schornstein.\n"
+	.string "Aber es ist sehr gemütlich.$"
+
+HalunaRouteTrainer_Winston1_EventScript::
+	trainerbattle_single TRAINER_WINSTON_1, HalunaRouteTrainer_Winston1_Text_Intro, HalunaRouteTrainer_Winston1_Text_Defeat
+	msgbox HalunaRouteTrainer_Winston1_Text_Post, MSGBOX_AUTOCLOSE
+	end
+
+HalunaRouteTrainer_Winston1_Text_Intro:
+	.string "Mein Chelterrar ist so heiß wie\n"
+	.string "der Krater selbst!$"
+
+HalunaRouteTrainer_Winston1_Text_Defeat:
+	.string "Mein Panzer ist geknackt!$"
+
+HalunaRouteTrainer_Winston1_Text_Post:
+	.string "Pass auf den Rücken von Chelterrar\n"
+	.string "auf. Der explodiert gern!$"
+
+HalunaRouteTrainer_Daisy_EventScript::
+	trainerbattle_single TRAINER_DAISY, HalunaRouteTrainer_Daisy_Text_Intro, HalunaRouteTrainer_Daisy_Text_Defeat
+	msgbox HalunaRouteTrainer_Daisy_Text_Post, MSGBOX_AUTOCLOSE
+	end
+
+HalunaRouteTrainer_Daisy_Text_Intro:
+	.string "Von Thermalstadt bis Fallhöhe\n"
+	.string "schwimme ich jeden Tag!$"
+
+HalunaRouteTrainer_Daisy_Text_Defeat:
+	.string "Mir ist die Puste ausgegangen.$"
+
+HalunaRouteTrainer_Daisy_Text_Post:
+	.string "Unterwegs kann man auf den\n"
+	.string "Sandbänken Pause machen.$"
+
+HalunaRouteTrainer_Miguel1_EventScript::
+	trainerbattle_single TRAINER_MIGUEL_1, HalunaRouteTrainer_Miguel1_Text_Intro, HalunaRouteTrainer_Miguel1_Text_Defeat
+	msgbox HalunaRouteTrainer_Miguel1_Text_Post, MSGBOX_AUTOCLOSE
+	end
+
+HalunaRouteTrainer_Miguel1_Text_Intro:
+	.string "Ich trainiere für die Insel-\n"
+	.string "Meisterschaft im Schwimmen!$"
+
+HalunaRouteTrainer_Miguel1_Text_Defeat:
+	.string "Disqualifiziert…$"
+
+HalunaRouteTrainer_Miguel1_Text_Post:
+	.string "Im Süden sieht man schon den\n"
+	.string "Nebelwald!$"
+
+HalunaRouteTrainer_Cindy1_EventScript::
+	trainerbattle_single TRAINER_CINDY_1, HalunaRouteTrainer_Cindy1_Text_Intro, HalunaRouteTrainer_Cindy1_Text_Defeat
+	msgbox HalunaRouteTrainer_Cindy1_Text_Post, MSGBOX_AUTOCLOSE
+	end
+
+HalunaRouteTrainer_Cindy1_Text_Intro:
+	.string "Ich habe mir eine eigene Sandbank\n"
+	.string "gesucht. Und dich gefunden!$"
+
+HalunaRouteTrainer_Cindy1_Text_Defeat:
+	.string "Weggespült!$"
+
+HalunaRouteTrainer_Cindy1_Text_Post:
+	.string "Gufa spucken ihre Innereien aus,\n"
+	.string "wenn man drauftritt. Igitt!$"
