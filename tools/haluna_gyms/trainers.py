@@ -42,6 +42,19 @@ TRAINERS = {
     "TRAINER_MARC": trainer("BERND", "Fisherman", "Fisherman", "Male", "Hiker", [
         ("Tentacool", 10), ("Mareanie", 11), ("Bruxish", 12),
     ], ai="Check Bad Move"),
+    # Arena 2 - Aschental, Boden
+    "TRAINER_BRAWLY_1": trainer("SANDRO", "Leader", "Hiker", "Male", "Male", [
+        ("Sandile", 17), ("Hippopotas", 18), ("Drilbur", 18), ("Mudbray", 20, "Sitrus Berry"),
+    ], items=["Super Potion", "Super Potion"]),
+    "TRAINER_TAKAO": trainer("HUGO", "Hiker", "Hiker", "Male", "Hiker", [
+        ("Diglett", 16), ("Drilbur", 17),
+    ], ai="Check Bad Move"),
+    "TRAINER_JOCELYN": trainer("ELLA", "Picnicker", "Picnicker", "Female", "Girl", [
+        ("Sandshrew", 17), ("Hippopotas", 17),
+    ], ai="Check Bad Move"),
+    "TRAINER_LAURA": trainer("TIM", "Camper", "Camper", "Male", "Male", [
+        ("Trapinch", 16), ("Silicobra", 17),
+    ], ai="Check Bad Move"),
 }
 
 

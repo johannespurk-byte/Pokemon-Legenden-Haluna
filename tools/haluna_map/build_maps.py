@@ -1038,7 +1038,7 @@ def aschental_interiors():
         ("OBJ_EVENT_GFX_LITTLE_BOY", 6, 6, "MOVEMENT_TYPE_WANDER_AROUND",
          s("Papa sagt, im Glutkrater wohnt", "ein riesiges Turtonator!")),
     ])
-    return [pc, mart, h1, h2]
+    return [pc, mart, h1, h2, aschental_arena()]
 
 
 MART_SCRIPTS = """HalunaPalmenhain_Mart_MapScripts::
@@ -1093,7 +1093,8 @@ def aschental():
     c.stamp(8, 4, ASH_MART)                     # door (9, 7)
     c.stamp(17, 4, ASH_HOUSE)                   # door (18, 7)
     c.stamp(22, 3, ASH_HOUSE_CHIMNEY)           # door (23, 7)
-    c.set(13, 7, SIGN)
+    c.stamp(12, 2, ASH_ARENA)                   # Arena in front of the slope, door (14, 6)
+    c.set(12, 7, SIGN)
     # black sand beach and the sea (Route 2 arrives from the west)
     c.rect(0, 14, W, 2, SAND)
     c.rect(0, 16, W, 1, SHORE_TOP)
@@ -1108,7 +1109,7 @@ def aschental():
         npc("OBJ_EVENT_GFX_SAILOR", 15, 15, "MOVEMENT_TYPE_FACE_DOWN", 0, 0, "HalunaAschental_EventScript_Sailor"),
     ]
     bg = [
-        sign(13, 7, "HalunaAschental_EventScript_TownSign"),
+        sign(12, 7, "HalunaAschental_EventScript_TownSign"),
         sign(5, 7, "Common_EventScript_ShowPokemonCenterSign", facing="BG_EVENT_PLAYER_FACING_NORTH"),
         sign(10, 7, "Common_EventScript_ShowPokemartSign", facing="BG_EVENT_PLAYER_FACING_NORTH"),
     ]
@@ -1120,7 +1121,8 @@ def aschental():
         warps=[door(4, 7, "MAP_HALUNA_ASCHENTAL_POKEMON_CENTER_1F"),
                door(9, 7, "MAP_HALUNA_ASCHENTAL_MART"),
                door(18, 7, "MAP_HALUNA_ASCHENTAL_HOUSE1"),
-               door(23, 7, "MAP_HALUNA_ASCHENTAL_HOUSE2")],
+               door(23, 7, "MAP_HALUNA_ASCHENTAL_HOUSE2"),
+               door(14, 6, "MAP_HALUNA_ASCHENTAL_ARENA")],
         connections=[{"map": "MAP_HALUNA_ROUTE_2", "offset": 10, "direction": "left"},
                      {"map": "MAP_HALUNA_ROUTE_3", "offset": 0, "direction": "right"}],
         scripts=ASCHENTAL_SCRIPTS,
@@ -3709,6 +3711,159 @@ HalunaPalmenhain_Arena_Text_BerndDefeat:
 HalunaPalmenhain_Arena_Text_BerndPost:
 	.string "Geduld ist alles. Beim Angeln und\\n"
 	.string "beim Kämpfen.$"
+"""
+
+
+ASH_ARENA = cut(FAL, 6, 3, 5, 5)              # Fallarbor's tent hall as the ash gym, door at local (2, 4)
+
+
+def aschental_arena():
+    P = "HalunaAschental_Arena"
+    with open(path("data", "maps", "DewfordTown_Gym", "map.json"), encoding="utf-8") as f:
+        src = json.load(f)["object_events"]
+    leader, takao, jocelyn, laura, guide = src[:5]
+    objs = [gym_trainer("OBJ_EVENT_GFX_HIKER", leader, P + "_EventScript_Leader"),
+            gym_trainer("OBJ_EVENT_GFX_HIKER", takao, P + "_EventScript_Hugo"),
+            gym_trainer("OBJ_EVENT_GFX_PICNICKER", jocelyn, P + "_EventScript_Ella"),
+            gym_trainer("OBJ_EVENT_GFX_CAMPER", laura, P + "_EventScript_Tim"),
+            gym_trainer("OBJ_EVENT_GFX_MAN_2", guide, P + "_EventScript_Guide")]
+    return interior(P, "MAP_HALUNA_ASCHENTAL_ARENA", "DewfordTown_Gym", "MAP_HALUNA_ASCHENTAL", 4,
+                    "MAPSEC_HALUNA_ASCHENTAL", "MUS_GYM", objs, scripts=ASCHENTAL_ARENA_SCRIPTS)
+
+
+ASCHENTAL_ARENA_SCRIPTS = """HalunaAschental_Arena_MapScripts::
+	.byte 0
+
+HalunaAschental_Arena_EventScript_Leader::
+	trainerbattle_single TRAINER_BRAWLY_1, HalunaAschental_Arena_Text_LeaderIntro, HalunaAschental_Arena_Text_LeaderDefeat, HalunaAschental_Arena_EventScript_LeaderDefeated, NO_MUSIC
+	goto_if_unset FLAG_RECEIVED_TM_BULK_UP, HalunaAschental_Arena_EventScript_GiveTM
+	msgbox HalunaAschental_Arena_Text_LeaderPostBattle, MSGBOX_DEFAULT
+	release
+	end
+
+HalunaAschental_Arena_EventScript_LeaderDefeated::
+	message HalunaAschental_Arena_Text_ReceivedBadge
+	waitmessage
+	call Common_EventScript_PlayGymBadgeFanfare
+	msgbox HalunaAschental_Arena_Text_BadgeInfo, MSGBOX_DEFAULT
+	setflag FLAG_DEFEATED_DEWFORD_GYM
+	setflag FLAG_BADGE02_GET
+	setvar VAR_0x8008, 2
+	call Common_EventScript_SetGymTrainers
+	goto HalunaAschental_Arena_EventScript_GiveTM
+	end
+
+HalunaAschental_Arena_EventScript_GiveTM::
+	giveitem ITEM_TM_DIG
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
+	setflag FLAG_RECEIVED_TM_BULK_UP
+	msgbox HalunaAschental_Arena_Text_ExplainTM, MSGBOX_DEFAULT
+	release
+	end
+
+HalunaAschental_Arena_EventScript_Hugo::
+	trainerbattle_single TRAINER_TAKAO, HalunaAschental_Arena_Text_HugoIntro, HalunaAschental_Arena_Text_HugoDefeat
+	msgbox HalunaAschental_Arena_Text_HugoPost, MSGBOX_AUTOCLOSE
+	end
+
+HalunaAschental_Arena_EventScript_Ella::
+	trainerbattle_single TRAINER_JOCELYN, HalunaAschental_Arena_Text_EllaIntro, HalunaAschental_Arena_Text_EllaDefeat
+	msgbox HalunaAschental_Arena_Text_EllaPost, MSGBOX_AUTOCLOSE
+	end
+
+HalunaAschental_Arena_EventScript_Tim::
+	trainerbattle_single TRAINER_LAURA, HalunaAschental_Arena_Text_TimIntro, HalunaAschental_Arena_Text_TimDefeat
+	msgbox HalunaAschental_Arena_Text_TimPost, MSGBOX_AUTOCLOSE
+	end
+
+HalunaAschental_Arena_EventScript_Guide::
+	lock
+	faceplayer
+	goto_if_set FLAG_DEFEATED_DEWFORD_GYM, HalunaAschental_Arena_EventScript_GuideAfter
+	msgbox HalunaAschental_Arena_Text_Guide, MSGBOX_DEFAULT
+	release
+	end
+
+HalunaAschental_Arena_EventScript_GuideAfter::
+	msgbox HalunaAschental_Arena_Text_GuideAfter, MSGBOX_DEFAULT
+	release
+	end
+
+HalunaAschental_Arena_Text_Guide:
+	.string "Hey, angehender Champ!\\p"
+	.string "Arenaleiter SANDRO kämpft mit\\n"
+	.string "Boden-Pokémon.\\p"
+	.string "Wasser-, Pflanzen- und Eis-Attacken\\n"
+	.string "helfen dir hier am meisten!$"
+
+HalunaAschental_Arena_Text_GuideAfter:
+	.string "Du hast SANDRO besiegt! Die\\n"
+	.string "Asche hat dich nicht aufgehalten!$"
+
+HalunaAschental_Arena_Text_LeaderIntro:
+	.string "Ich bin SANDRO, Leiter der Arena\\n"
+	.string "von Aschental.\\p"
+	.string "Unter der Asche liegt fester Boden.\\n"
+	.string "Genau wie meine Pokémon!\\p"
+	.string "Zeig mir, ob du standhaft bist!$"
+
+HalunaAschental_Arena_Text_LeaderDefeat:
+	.string "Der Boden bebt… aber du stehst\\n"
+	.string "noch. Gut gemacht!$"
+
+HalunaAschental_Arena_Text_ReceivedBadge:
+	.string "{PLAYER} erhält den ASCHEORDEN\\n"
+	.string "von SANDRO.$"
+
+HalunaAschental_Arena_Text_BadgeInfo:
+	.string "Mit dem ASCHEORDEN gehorchen dir\\n"
+	.string "Pokémon bis Level 26.\\p"
+	.string "Nimm das hier auch mit!$"
+
+HalunaAschental_Arena_Text_ExplainTM:
+	.string "Das ist SCHAUFLER. Dein Pokémon\\n"
+	.string "gräbt sich ein und greift danach\\l"
+	.string "von unten an!\\p"
+	.string "Die nächste Arena wartet in\\n"
+	.string "Thermalstadt. Viel Glück!$"
+
+HalunaAschental_Arena_Text_LeaderPostBattle:
+	.string "In Thermalstadt brennt es noch\\n"
+	.string "heißer. Bleib standhaft!$"
+
+HalunaAschental_Arena_Text_HugoIntro:
+	.string "Ich grabe mich durch jeden Berg!\\n"
+	.string "Auch durch dich!$"
+
+HalunaAschental_Arena_Text_HugoDefeat:
+	.string "Verschüttet…$"
+
+HalunaAschental_Arena_Text_HugoPost:
+	.string "SANDRO hat mir beigebracht, nie\\n"
+	.string "aufzugeben.$"
+
+HalunaAschental_Arena_Text_EllaIntro:
+	.string "Asche im Haar ist ganz normal\\n"
+	.string "hier. Los gehts!$"
+
+HalunaAschental_Arena_Text_EllaDefeat:
+	.string "Puh, jetzt brauche ich eine\\n"
+	.string "Dusche!$"
+
+HalunaAschental_Arena_Text_EllaPost:
+	.string "Die heißen Quellen in Thermalstadt\\n"
+	.string "sind gut gegen Asche.$"
+
+HalunaAschental_Arena_Text_TimIntro:
+	.string "Meine Pokémon lieben den weichen\\n"
+	.string "Sand!$"
+
+HalunaAschental_Arena_Text_TimDefeat:
+	.string "Im Sand verlaufen…$"
+
+HalunaAschental_Arena_Text_TimPost:
+	.string "Knacklion buddelt Fallen. Pass\\n"
+	.string "auf, wo du hintrittst!$"
 """
 
 def duenenposten_interiors():
