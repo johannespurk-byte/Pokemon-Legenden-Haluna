@@ -1501,15 +1501,16 @@ def fallhoehe():
     c.rect(0, 9, 1, 9, forest)
     c.rect(0, 22, 1, 2, forest)
     c.rect(W - 2, 13, 2, 11, forest)
-    roads = cells_rect(0, 18, 26, 3) | cells_rect(22, 14, 3, 5) | cells_rect(9, 9, 3, 9)
+    roads = cells_rect(0, 18, 26, 3) | cells_rect(9, 9, 3, 9)
     autotile(c, roads, SAND_PATCH)
     # buildings
     c.stamp(2, 10, JUNGLE_PC)                  # door (3, 13)
     c.stamp(2, 19, JUNGLE_MART)                # door (3, 22) - below the road
     c.stamp(13, 10, TREEHOUSE_A)               # door (15, 12)
     c.stamp(26, 16, TREEHOUSE_B)               # door (28, 18)
+    c.stamp(18, 13, FOR_GYM)                   # Arena, door (21, 17)
     c.set(12, 17, SIGN)
-    for x, y in ((6, 15), (19, 15), (7, 22), (21, 22)):
+    for x, y in ((6, 15), (25, 15), (7, 22), (21, 22)):
         c.set(x, y, FLOWERS)
     border = [[forest(0, 0), forest(1, 0)], [forest(0, 1), forest(1, 1)]]
 
@@ -1531,7 +1532,8 @@ def fallhoehe():
         warps=[door(3, 13, "MAP_HALUNA_FALLHOEHE_POKEMON_CENTER_1F"),
                door(3, 22, "MAP_HALUNA_FALLHOEHE_MART"),
                door(15, 12, "MAP_HALUNA_FALLHOEHE_HOUSE1"),
-               door(28, 18, "MAP_HALUNA_FALLHOEHE_HOUSE2")],
+               door(28, 18, "MAP_HALUNA_FALLHOEHE_HOUSE2"),
+               door(21, 17, "MAP_HALUNA_FALLHOEHE_ARENA")],
         connections=[{"map": "MAP_HALUNA_ROUTE_4", "offset": 0, "direction": "up"},
                      {"map": "MAP_HALUNA_ROUTE_5", "offset": 12, "direction": "left"}],
         scripts=FALLHOEHE_SCRIPTS,
@@ -4021,6 +4023,155 @@ HalunaThermalstadt_Arena_Text_KarlPost:
 	.string "Schornstein hier.$"
 """
 
+
+FOR_GYM = cut(FOR, 19, 7, 6, 5)                # Fortree gym, door at local (3, 4)
+
+
+def fallhoehe_arena():
+    P = "HalunaFallhoehe_Arena"
+    with open(path("data", "maps", "FortreeCity_Gym", "map.json"), encoding="utf-8") as f:
+        src = json.load(f)["object_events"]
+    leader, jared, flint, ashley, _, guide = src[:6]
+    objs = [gym_trainer("OBJ_EVENT_GFX_EXPERT_M", leader, P + "_EventScript_Leader"),
+            gym_trainer("OBJ_EVENT_GFX_MAN_5", jared, P + "_EventScript_Paul"),
+            gym_trainer("OBJ_EVENT_GFX_CAMPER", flint, P + "_EventScript_Tobi"),
+            gym_trainer("OBJ_EVENT_GFX_WOMAN_5", ashley, P + "_EventScript_Mira"),
+            gym_trainer("OBJ_EVENT_GFX_MAN_2", guide, P + "_EventScript_Guide")]
+    return interior(P, "MAP_HALUNA_FALLHOEHE_ARENA", "FortreeCity_Gym", "MAP_HALUNA_FALLHOEHE", 4,
+                    "MAPSEC_HALUNA_FALLHOEHE", "MUS_GYM", objs, scripts=FALLHOEHE_ARENA_SCRIPTS)
+
+
+FALLHOEHE_ARENA_SCRIPTS = """HalunaFallhoehe_Arena_MapScripts::
+	.byte 0
+
+HalunaFallhoehe_Arena_EventScript_Leader::
+	trainerbattle_single TRAINER_WINONA_1, HalunaFallhoehe_Arena_Text_LeaderIntro, HalunaFallhoehe_Arena_Text_LeaderDefeat, HalunaFallhoehe_Arena_EventScript_LeaderDefeated, NO_MUSIC
+	goto_if_unset FLAG_RECEIVED_TM_AERIAL_ACE, HalunaFallhoehe_Arena_EventScript_GiveTM
+	msgbox HalunaFallhoehe_Arena_Text_LeaderPostBattle, MSGBOX_DEFAULT
+	release
+	end
+
+HalunaFallhoehe_Arena_EventScript_LeaderDefeated::
+	message HalunaFallhoehe_Arena_Text_ReceivedBadge
+	waitmessage
+	call Common_EventScript_PlayGymBadgeFanfare
+	msgbox HalunaFallhoehe_Arena_Text_BadgeInfo, MSGBOX_DEFAULT
+	setflag FLAG_DEFEATED_FORTREE_GYM
+	setflag FLAG_BADGE04_GET
+	setvar VAR_0x8008, 6
+	call Common_EventScript_SetGymTrainers
+	goto HalunaFallhoehe_Arena_EventScript_GiveTM
+	end
+
+HalunaFallhoehe_Arena_EventScript_GiveTM::
+	giveitem ITEM_TM_AERIAL_ACE
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
+	setflag FLAG_RECEIVED_TM_AERIAL_ACE
+	msgbox HalunaFallhoehe_Arena_Text_ExplainTM, MSGBOX_DEFAULT
+	release
+	end
+
+HalunaFallhoehe_Arena_EventScript_Paul::
+	trainerbattle_single TRAINER_JARED, HalunaFallhoehe_Arena_Text_PaulIntro, HalunaFallhoehe_Arena_Text_PaulDefeat
+	msgbox HalunaFallhoehe_Arena_Text_PaulPost, MSGBOX_AUTOCLOSE
+	end
+
+HalunaFallhoehe_Arena_EventScript_Tobi::
+	trainerbattle_single TRAINER_FLINT, HalunaFallhoehe_Arena_Text_TobiIntro, HalunaFallhoehe_Arena_Text_TobiDefeat
+	msgbox HalunaFallhoehe_Arena_Text_TobiPost, MSGBOX_AUTOCLOSE
+	end
+
+HalunaFallhoehe_Arena_EventScript_Mira::
+	trainerbattle_single TRAINER_ASHLEY, HalunaFallhoehe_Arena_Text_MiraIntro, HalunaFallhoehe_Arena_Text_MiraDefeat
+	msgbox HalunaFallhoehe_Arena_Text_MiraPost, MSGBOX_AUTOCLOSE
+	end
+
+HalunaFallhoehe_Arena_EventScript_Guide::
+	lock
+	faceplayer
+	goto_if_set FLAG_DEFEATED_FORTREE_GYM, HalunaFallhoehe_Arena_EventScript_GuideAfter
+	msgbox HalunaFallhoehe_Arena_Text_Guide, MSGBOX_DEFAULT
+	release
+	end
+
+HalunaFallhoehe_Arena_EventScript_GuideAfter::
+	msgbox HalunaFallhoehe_Arena_Text_GuideAfter, MSGBOX_DEFAULT
+	release
+	end
+
+HalunaFallhoehe_Arena_Text_Guide:
+	.string "Hey, angehender Champ!\\p"
+	.string "Arenaleiter FALKO trainiert seine\\n"
+	.string "Flug-Pokémon am Wasserfall.\\p"
+	.string "Elektro-, Eis- und Gestein-\\n"
+	.string "Attacken holen sie vom Himmel!$"
+
+HalunaFallhoehe_Arena_Text_GuideAfter:
+	.string "Du hast FALKO besiegt! Jetzt\\n"
+	.string "fliegst du ganz oben mit!$"
+
+HalunaFallhoehe_Arena_Text_LeaderIntro:
+	.string "Ich bin FALKO. Jeden Morgen fliege\\n"
+	.string "ich mit meinen Pokémon durch den\\l"
+	.string "Nebel über dem Wasserfall.\\p"
+	.string "Kannst du mit dem Wind mithalten?$"
+
+HalunaFallhoehe_Arena_Text_LeaderDefeat:
+	.string "Der Wind hat sich gedreht… Du\\n"
+	.string "hast gewonnen!$"
+
+HalunaFallhoehe_Arena_Text_ReceivedBadge:
+	.string "{PLAYER} erhält den NEBELORDEN\\n"
+	.string "von FALKO.$"
+
+HalunaFallhoehe_Arena_Text_BadgeInfo:
+	.string "Mit dem NEBELORDEN gehorchen dir\\n"
+	.string "Pokémon bis Level 38.\\p"
+	.string "Nimm das hier auch mit!$"
+
+HalunaFallhoehe_Arena_Text_ExplainTM:
+	.string "Das ist AERO-ASS. Diese Attacke\\n"
+	.string "trifft immer, schnell wie der Wind!\\p"
+	.string "Im Westen, in Lianendorf, wartet\\n"
+	.string "die nächste Arena!$"
+
+HalunaFallhoehe_Arena_Text_LeaderPostBattle:
+	.string "Wenn der Nebel sich lichtet, sieht\\n"
+	.string "man die Himmelsinsel. Dein Ziel!$"
+
+HalunaFallhoehe_Arena_Text_PaulIntro:
+	.string "Meine Vögel sehen dich schon von\\n"
+	.string "Weitem!$"
+
+HalunaFallhoehe_Arena_Text_PaulDefeat:
+	.string "Bruchlandung!$"
+
+HalunaFallhoehe_Arena_Text_PaulPost:
+	.string "Die Hecken hier sind wie ein\\n"
+	.string "Labyrinth. Nicht verlaufen!$"
+
+HalunaFallhoehe_Arena_Text_TobiIntro:
+	.string "Ich zelte jede Nacht am\\n"
+	.string "Wasserfall. Ich bin topfit!$"
+
+HalunaFallhoehe_Arena_Text_TobiDefeat:
+	.string "Zelt abgebaut…$"
+
+HalunaFallhoehe_Arena_Text_TobiPost:
+	.string "Dartiri wird mal ein richtig\\n"
+	.string "starkes Pokémon!$"
+
+HalunaFallhoehe_Arena_Text_MiraIntro:
+	.string "Mein Schirm schützt mich vor dem\\n"
+	.string "Sprühnebel. Und vor dir!$"
+
+HalunaFallhoehe_Arena_Text_MiraDefeat:
+	.string "Mein Schirm ist umgeklappt!$"
+
+HalunaFallhoehe_Arena_Text_MiraPost:
+	.string "Wablu sind weich wie Wolken.$"
+"""
+
 def duenenposten_interiors():
     town, sec, mus = "MAP_HALUNA_DUENENPOSTEN", "MAPSEC_HALUNA_DUENENPOSTEN", "MUS_HALUNA_TOWN"
     pc = nurse_room("HalunaDuenenposten_PokemonCenter_1F", "MAP_HALUNA_DUENENPOSTEN_POKEMON_CENTER_1F",
@@ -4155,7 +4306,7 @@ def fallhoehe_interiors():
         ("OBJ_EVENT_GFX_GIRL_2", 4, 3, "MOVEMENT_TYPE_WANDER_AROUND",
          s("Mein Bruder klettert jeden Tag auf", "die Lianen in Lianendorf. Ich", "bleibe lieber hier unten!")),
     ])
-    return [pc, mart, h1, h2]
+    return [pc, mart, h1, h2, fallhoehe_arena()]
 
 
 def thermalstadt_interiors():

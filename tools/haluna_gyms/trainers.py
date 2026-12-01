@@ -68,6 +68,19 @@ TRAINERS = {
     "TRAINER_AXLE": trainer("KARL", "Hiker", "Hiker", "Male", "Hiker", [
         ("Rolycoly", 22), ("Torkoal", 24),
     ], ai="Check Bad Move"),
+    # Arena 4 - Fallhoehe, Flug
+    "TRAINER_WINONA_1": trainer("FALKO", "Leader", "Bird Keeper", "Male", "Male", [
+        ("Corvisquire", 30), ("Oricorio", 30), ("Hawlucha", 31), ("Toucannon", 32, "Sitrus Berry"),
+    ], items=["Hyper Potion", "Hyper Potion"]),
+    "TRAINER_JARED": trainer("PAUL", "Bird Keeper", "Bird Keeper", "Male", "Cool", [
+        ("Pikipek", 28), ("Rufflet", 29),
+    ], ai="Check Bad Move"),
+    "TRAINER_FLINT": trainer("TOBI", "Camper", "Camper", "Male", "Male", [
+        ("Hoothoot", 28), ("Fletchinder", 29),
+    ], ai="Check Bad Move"),
+    "TRAINER_ASHLEY": trainer("MIRA", "Parasol Lady", "Parasol Lady", "Female", "Female", [
+        ("Swablu", 28), ("Cutiefly", 28), ("Trumbeak", 29),
+    ], ai="Check Bad Move"),
 }
 
 
