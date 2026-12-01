@@ -21,13 +21,13 @@ LINES = {
 
 # battle -> (id template, picture, starter level, starter stage, team mates)
 BATTLES = [
-    ("TRAINER_BRENDAN_ROUTE_103_{}", "Youngster", 5, 0, []),
-    ("TRAINER_BRENDAN_ROUTE_110_{}", "Youngster", 15, 1, [("Pikipek", 12), ("Yungoos", 13)]),
-    ("TRAINER_BRENDAN_ROUTE_119_{}", "Cooltrainer M", 31, 1,
+    ("TRAINER_BRENDAN_ROUTE_103_{}", "RS Brendan", 5, 0, []),
+    ("TRAINER_BRENDAN_ROUTE_110_{}", "RS Brendan", 15, 1, [("Pikipek", 12), ("Yungoos", 13)]),
+    ("TRAINER_BRENDAN_ROUTE_119_{}", "RS Brendan", 31, 1,
      [("Trumbeak", 28), ("Gumshoos", 29), ("Crabrawler", 29)]),
-    ("TRAINER_BRENDAN_RUSTBORO_{}", "Cooltrainer M", 44, 2,
+    ("TRAINER_BRENDAN_RUSTBORO_{}", "RS Brendan", 44, 2,
      [("Toucannon", 41), ("Gumshoos", 41), ("Crabominable", 42), ("Lycanroc", 43)]),
-    ("TRAINER_BRENDAN_LILYCOVE_{}", "Cooltrainer M", 53, 2,
+    ("TRAINER_BRENDAN_LILYCOVE_{}", "RS Brendan", 53, 2,
      [("Toucannon", 50), ("Crabominable", 50), ("Lycanroc", 51), ("Kommo-o", 51), ("Mudsdale", 51)]),
 ]
 

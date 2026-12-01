@@ -37,6 +37,22 @@ SLOTS = {
     "borea": ("elite_four_glacia", "elite_four/glacia", "Glacia"),
     "draco": ("elite_four_drake", "elite_four/drake", "Drake"),
     "aurelia": ("champion_wallace", "wallace", "Wallace"),
+    "rival": ("brendan_rs", "wally", "Wally"),
+    "professor": (None, "prof_birch", "ProfBirch"),
+}
+
+# Front pics whose palette lives in a separate .pal file (not in the png)
+PAL_FILES = {"brendan_rs": "graphics/trainers/palettes/brendan_rs.pal"}
+
+# The player keeps the Brendan/May sprite shapes (walking, bike, surf, fishing, back pic)
+# but is recoloured: palette index -> new colour (same index meaning in all those sheets).
+PLAYER_RECOLOUR = {
+    "brendan": {5: "f2f2ea", 6: "cfcfc4", 7: "9a9a90", 8: "5a5a54",          # top: white tank top
+                9: "2fb5b0", 10: "f5f5f0", 11: "b8c0bc",                      # cap turquoise, emblem white
+                12: "f08a24", 13: "b85f14"},                                  # shorts orange
+    "may": {5: "2fb5b0", 6: "1c6e6b",                                         # skirt turquoise
+            9: "e8c870", 10: "ff7b8a", 11: "c8505f",                          # straw hat with coral band
+            12: "ffd23f", 13: "c89a20"},                                      # top yellow
 }
 BG = (115, 197, 164)            # transparent colour (palette index 0)
 OUTLINE = (30, 26, 40)
@@ -282,11 +298,57 @@ def register_palettes():
             f.write(t)
 
 
+def read_jasc(path):
+    lines = open(path).read().split("\n")[3:19]
+    return [tuple(int(v) for v in l.split()[:3]) for l in lines if l.strip()]
+
+
+def write_jasc(path, cols):
+    cols = list(cols)[:16] + [(0, 0, 0)] * (16 - len(cols))
+    with open(path, "w", newline="\r\n") as f:
+        f.write("JASC-PAL\n0100\n16\n" + "".join(f"{r} {g} {b}\n" for r, g, b in cols))
+
+
+def to_palette(im, pal):
+    """RGBA -> P image using a fixed 16-colour palette (index 0 transparent)."""
+    out = Image.new("P", im.size, 0)
+    flat = [v for c in pal for v in c]
+    out.putpalette(flat + [0] * (768 - len(flat)))
+    src, px = im.load(), out.load()
+    for y in range(im.height):
+        for x in range(im.width):
+            r, g, b, a = src[x, y]
+            if a:
+                px[x, y] = min(range(1, 16), key=lambda i: (pal[i][0] - r) ** 2 + (pal[i][1] - g) ** 2 + (pal[i][2] - b) ** 2)
+    return out
+
+
+def recolour_player():
+    """Haluna colours for the player in every sheet; the trainer-card picture becomes the portrait."""
+    by_key = {c["key"]: c for c in CHARACTERS}
+    for name, key in (("brendan", "player_m"), ("may", "player_f")):
+        for pal_path in (f"graphics/object_events/palettes/{name}.pal", f"graphics/trainers/palettes/{name}.pal"):
+            p = os.path.join(ROOT, pal_path)
+            pal = read_jasc(p)
+            for i, h in PLAYER_RECOLOUR[name].items():
+                pal[i] = C(h)
+            write_jasc(p, pal)
+            if "trainers" in pal_path:
+                to_palette(portrait(by_key[key]), pal).save(
+                    os.path.join(ROOT, "graphics", "trainers", "front_pics", name + ".png"))
+
+
 def main():
     by_key = {c["key"]: c for c in CHARACTERS}
+    recolour_player()
     for key, (front, ow, _) in SLOTS.items():
         ch = by_key[key]
-        front_pic(ch).save(os.path.join(ROOT, "graphics", "trainers", "front_pics", front + ".png"))
+        if front:
+            img = front_pic(ch)
+            img.save(os.path.join(ROOT, "graphics", "trainers", "front_pics", front + ".png"))
+            if front in PAL_FILES:
+                pal = img.getpalette()[:48]
+                write_jasc(os.path.join(ROOT, PAL_FILES[front]), [tuple(pal[i:i + 3]) for i in range(0, 48, 3)])
         ow_path = os.path.join(ROOT, "graphics", "object_events", "pics", "people", ow + ".png")
         frames = Image.open(ow_path).width // 16
         overworld_sheet(ch, frames).save(ow_path)

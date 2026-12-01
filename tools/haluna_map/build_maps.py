@@ -883,9 +883,9 @@ def muschelbucht_interiors():
     ])
     lab = interior("HalunaMuschelbucht_Strandlabor", "MAP_HALUNA_MUSCHELBUCHT_STRANDLABOR",
                    "LittlerootTown_ProfessorBirchsLab", town, 2, sec, "MUS_BIRCH_LAB",
-                   [npc("OBJ_EVENT_GFX_SCIENTIST_1", 6, 4, "MOVEMENT_TYPE_FACE_DOWN", 0, 0, "HalunaMuschelbucht_Strandlabor_EventScript_Professor"),
+                   [npc("OBJ_EVENT_GFX_PROF_BIRCH", 6, 4, "MOVEMENT_TYPE_FACE_DOWN", 0, 0, "HalunaMuschelbucht_Strandlabor_EventScript_Professor"),
                     npc("OBJ_EVENT_GFX_SCIENTIST_2", 9, 8, "MOVEMENT_TYPE_WANDER_AROUND", 1, 1, "HalunaMuschelbucht_Strandlabor_EventScript_Aide"),
-                    npc("OBJ_EVENT_GFX_BOY_1", 4, 5, "MOVEMENT_TYPE_FACE_RIGHT", 0, 0, "HalunaMuschelbucht_Strandlabor_EventScript_Rival")],
+                    npc("OBJ_EVENT_GFX_WALLY", 4, 5, "MOVEMENT_TYPE_FACE_RIGHT", 0, 0, "HalunaMuschelbucht_Strandlabor_EventScript_Rival")],
                    scripts=LAB_SCRIPTS)
     pc = nurse_room("HalunaMuschelbucht_PokemonCenter_1F", "MAP_HALUNA_MUSCHELBUCHT_POKEMON_CENTER_1F",
                     town, 3, sec, "MUS_POKE_CENTER", "HEAL_LOCATION_HALUNA_MUSCHELBUCHT", "OBJ_EVENT_GFX_FAT_MAN",

@@ -509,6 +509,8 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
     {gObjectEventPal_HalunaBorea, OBJ_EVENT_PAL_TAG_HALUNA_BOREA},
     {gObjectEventPal_HalunaDraco, OBJ_EVENT_PAL_TAG_HALUNA_DRACO},
     {gObjectEventPal_HalunaAurelia, OBJ_EVENT_PAL_TAG_HALUNA_AURELIA},
+    {gObjectEventPal_HalunaRival, OBJ_EVENT_PAL_TAG_HALUNA_RIVAL},
+    {gObjectEventPal_HalunaProfessor, OBJ_EVENT_PAL_TAG_HALUNA_PROFESSOR},
     {gObjectEventPal_Npc1,                  OBJ_EVENT_PAL_TAG_NPC_1},
     {gObjectEventPal_Npc2,                  OBJ_EVENT_PAL_TAG_NPC_2},
     {gObjectEventPal_Npc3,                  OBJ_EVENT_PAL_TAG_NPC_3},
