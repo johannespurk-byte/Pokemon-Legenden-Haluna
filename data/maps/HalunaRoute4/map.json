@@ -18,6 +18,11 @@
       "map": "MAP_HALUNA_THERMALSTADT",
       "offset": 0,
       "direction": "up"
+    },
+    {
+      "map": "MAP_HALUNA_FALLHOEHE",
+      "offset": 0,
+      "direction": "down"
     }
   ],
   "object_events": [

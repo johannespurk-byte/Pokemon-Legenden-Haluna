@@ -172,6 +172,16 @@ LAV_HOUSE_B = cut(LAV, 15, 12, 4, 4)   # door at local (1, 3)
 HOT_SPRING = cut(LAV, 2, 2, 6, 8)      # steaming pool with its sandy bank
 
 
+# --- Nebelwaldinsel pieces (gTileset_General + gTileset_Fortree: jungle) ---
+FOR = read_layout("FortreeCity", 40, 20)
+R119 = read_layout("Route119", 40, 140)
+JUNGLE_PC = cut(FOR, 4, 3, 4, 4)          # door at local (1, 3)
+JUNGLE_MART = cut(FOR, 3, 11, 4, 4)       # door at local (1, 3)
+TREEHOUSE_A = cut(FOR, 8, 1, 5, 6)        # door at local (2, 2), ladder below it
+TREEHOUSE_B = cut(FOR, 23, 1, 5, 6)       # door at local (2, 2)
+WATERFALL = cut(R119, 15, 20, 7, 13)      # river on the cliff, the falls and the pool below
+
+
 def ash_forest(x, y):
     if y % 2 == 0:
         return typ(0x26D + (x % 2))
@@ -1386,7 +1396,8 @@ def route4():
         mapsec="MAPSEC_HALUNA_ROUTE_4", music="MUS_HALUNA_ROUTE", map_type="MAP_TYPE_ROUTE",
         secondary="gTileset_Dewford", canvas=c, border=border,
         objects=obj, warps=[], bg=[],
-        connections=[{"map": "MAP_HALUNA_THERMALSTADT", "offset": 0, "direction": "up"}],
+        connections=[{"map": "MAP_HALUNA_THERMALSTADT", "offset": 0, "direction": "up"},
+                     {"map": "MAP_HALUNA_FALLHOEHE", "offset": 0, "direction": "down"}],
         scripts=ROUTE4_SCRIPTS,
     )
 
@@ -1421,6 +1432,125 @@ HalunaRoute4_Text_Fisherman:
 	.string "riesiges Dondozo an. Ich warte\\l"
 	.string "schon seit drei Tagen ...$"
 """
+
+
+# --------------------------------------------------------------------------
+# Fallhoehe - Dorf am grossen Wasserfall im Norden der Nebelwaldinsel
+# --------------------------------------------------------------------------
+def fallhoehe():
+    W, H = 34, 30
+    c = Canvas(W, H, GRASS)
+    # the sea in the north (Route 4 arrives here) and a sandy shore
+    c.rect(0, 0, 24, 6, WATER)
+    c.rect(0, 6, 24, 1, SANDBANK_TOP[1])
+    c.rect(0, 7, 24, 1, SAND)
+    c.rect(0, 8, 24, 1, SAND_PATCH[2][1])
+    # the great waterfall in the north-east, its river comes down from the highlands
+    c.rect(24, 0, W - 24, 13, forest)
+    c.stamp(25, 0, WATERFALL)
+    c.rect(26, 13, 5, 1, typ(0x002))           # bank below the plunge pool
+    # jungle around the village, exit west to Route 5 (y 18-21)
+    c.rect(0, 24, W, H - 24, forest)
+    c.rect(0, 9, 1, 9, forest)
+    c.rect(0, 22, 1, 2, forest)
+    c.rect(W - 2, 13, 2, 11, forest)
+    roads = cells_rect(0, 18, 26, 3) | cells_rect(22, 14, 3, 5) | cells_rect(9, 9, 3, 9)
+    autotile(c, roads, SAND_PATCH)
+    # buildings
+    c.stamp(2, 10, JUNGLE_PC)                  # door (3, 13)
+    c.stamp(2, 19, JUNGLE_MART)                # door (3, 22) - below the road
+    c.stamp(13, 10, TREEHOUSE_A)               # door (15, 12)
+    c.stamp(26, 16, TREEHOUSE_B)               # door (28, 18)
+    c.set(12, 17, SIGN)
+    for x, y in ((6, 15), (19, 15), (7, 22), (21, 22)):
+        c.set(x, y, FLOWERS)
+    border = [[forest(0, 0), forest(1, 0)], [forest(0, 1), forest(1, 1)]]
+
+    obj = [
+        npc("OBJ_EVENT_GFX_FISHERMAN", 27, 14, "MOVEMENT_TYPE_FACE_UP", 0, 0, "HalunaFallhoehe_EventScript_Fisherman"),
+        npc("OBJ_EVENT_GFX_PICNICKER", 8, 16, "MOVEMENT_TYPE_WANDER_AROUND", 1, 1, "HalunaFallhoehe_EventScript_Girl"),
+        npc("OBJ_EVENT_GFX_SAILOR", 10, 7, "MOVEMENT_TYPE_FACE_UP", 0, 0, "HalunaFallhoehe_EventScript_Sailor"),
+    ]
+    bg = [
+        sign(12, 17, "HalunaFallhoehe_EventScript_TownSign"),
+        sign(4, 13, "Common_EventScript_ShowPokemonCenterSign", facing="BG_EVENT_PLAYER_FACING_NORTH"),
+        sign(4, 22, "Common_EventScript_ShowPokemartSign", facing="BG_EVENT_PLAYER_FACING_NORTH"),
+    ]
+    return dict(
+        name="HalunaFallhoehe", id="MAP_HALUNA_FALLHOEHE",
+        mapsec="MAPSEC_HALUNA_FALLHOEHE", music="MUS_HALUNA_TOWN", map_type="MAP_TYPE_TOWN",
+        secondary="gTileset_Fortree", canvas=c, border=border, weather="WEATHER_FOG_HORIZONTAL",
+        objects=obj, bg=bg,
+        warps=[door(3, 13, "MAP_HALUNA_FALLHOEHE_POKEMON_CENTER_1F"),
+               door(3, 22, "MAP_HALUNA_FALLHOEHE_MART"),
+               door(15, 12, "MAP_HALUNA_FALLHOEHE_HOUSE1"),
+               door(28, 18, "MAP_HALUNA_FALLHOEHE_HOUSE2")],
+        connections=[{"map": "MAP_HALUNA_ROUTE_4", "offset": 0, "direction": "up"}],
+        scripts=FALLHOEHE_SCRIPTS,
+    )
+
+
+FALLHOEHE_SCRIPTS = """HalunaFallhoehe_MapScripts::
+	.byte 0
+
+HalunaFallhoehe_EventScript_TownSign::
+	msgbox HalunaFallhoehe_Text_TownSign, MSGBOX_SIGN
+	end
+
+HalunaFallhoehe_EventScript_Fisherman::
+	msgbox HalunaFallhoehe_Text_Fisherman, MSGBOX_NPC
+	end
+
+HalunaFallhoehe_EventScript_Girl::
+	msgbox HalunaFallhoehe_Text_Girl, MSGBOX_NPC
+	end
+
+HalunaFallhoehe_EventScript_Sailor::
+	msgbox HalunaFallhoehe_Text_Sailor, MSGBOX_NPC
+	end
+
+HalunaFallhoehe_Text_TownSign:
+	.string "FALLHÖHE\\n"
+	.string "“Wo der Nebel vom Wasserfall kommt.”$"
+
+HalunaFallhoehe_Text_Fisherman:
+	.string "Im Becken unter dem Wasserfall\\n"
+	.string "schwimmen sogar Barschuft!$"
+
+HalunaFallhoehe_Text_Girl:
+	.string "Der Nebel hier kommt vom Wasserfall.\\n"
+	.string "Im Wald dahinter wird er noch\\l"
+	.string "dichter. Verlauf dich nicht!$"
+
+HalunaFallhoehe_Text_Sailor:
+	.string "Die Fähre zurück nach Thermalstadt\\n"
+	.string "fährt, sobald sich der Nebel lichtet.$"
+"""
+
+
+def fallhoehe_interiors():
+    town, sec, mus = "MAP_HALUNA_FALLHOEHE", "MAPSEC_HALUNA_FALLHOEHE", "MUS_HALUNA_TOWN"
+    pc = nurse_room("HalunaFallhoehe_PokemonCenter_1F", "MAP_HALUNA_FALLHOEHE_POKEMON_CENTER_1F",
+                    town, 0, sec, "MUS_POKE_CENTER", "HEAL_LOCATION_HALUNA_FALLHOEHE", "OBJ_EVENT_GFX_BUG_CATCHER",
+                    s("In den Ruinen im Süden spukt es.", "Ich habe ein Zwirrlicht in einer", "alten Teetasse gesehen!"))
+    P = "HalunaFallhoehe_Mart"
+    mart = interior(P, "MAP_HALUNA_FALLHOEHE_MART", "FortreeCity_Mart", town, 1, sec, "MUS_POKE_MART",
+                    [npc("OBJ_EVENT_GFX_MART_EMPLOYEE", 1, 3, "MOVEMENT_TYPE_FACE_RIGHT", 0, 0, P + "_EventScript_Clerk"),
+                     npc("OBJ_EVENT_GFX_WOMAN_2", 7, 5, "MOVEMENT_TYPE_WANDER_AROUND", 1, 1, P + "_EventScript_Npc")],
+                    scripts=mart_scripts(P, ["POKE_BALL", "GREAT_BALL", "NET_BALL", "DUSK_BALL", "SUPER_POTION",
+                                             "ANTIDOTE", "PARALYZE_HEAL", "AWAKENING", "ESCAPE_ROPE", "SUPER_REPEL"],
+                                         s("Netzbälle sind super gegen die", "Käfer- und Wasser-Pokémon hier.")))
+    h1 = talk_room("HalunaFallhoehe_House1", "MAP_HALUNA_FALLHOEHE_HOUSE1", "FortreeCity_House1",
+                   town, 2, sec, mus, [
+        ("OBJ_EVENT_GFX_OLD_MAN", 3, 2, "MOVEMENT_TYPE_FACE_DOWN",
+         s("Von hier oben höre ich den", "Wasserfall die ganze Nacht.", "Das beste Schlaflied der Welt!")),
+    ])
+    h2 = talk_room("HalunaFallhoehe_House2", "MAP_HALUNA_FALLHOEHE_HOUSE2", "FortreeCity_House2",
+                   town, 3, sec, mus, [
+        ("OBJ_EVENT_GFX_GIRL_2", 4, 3, "MOVEMENT_TYPE_WANDER_AROUND",
+         s("Mein Bruder klettert jeden Tag auf", "die Lianen in Lianendorf. Ich", "bleibe lieber hier unten!")),
+    ])
+    return [pc, mart, h1, h2]
 
 
 def thermalstadt_interiors():
@@ -1544,8 +1674,8 @@ def write_map_json(m, layout_id):
             f.write(text)
 
 
-MAPS = [muschelbucht, route1, palmenhain, route2, korallenriff, aschental, route3, glutkrater, thermalstadt, route4]
-INTERIORS = [muschelbucht_interiors, palmenhain_interiors, aschental_interiors, thermalstadt_interiors]
+MAPS = [muschelbucht, route1, palmenhain, route2, korallenriff, aschental, route3, glutkrater, thermalstadt, route4, fallhoehe]
+INTERIORS = [muschelbucht_interiors, palmenhain_interiors, aschental_interiors, thermalstadt_interiors, fallhoehe_interiors]
 
 HEAL_LOCATIONS = [
     {"id": "HEAL_LOCATION_HALUNA_MUSCHELBUCHT", "map": "MAP_HALUNA_MUSCHELBUCHT", "x": 4, "y": 14,
@@ -1560,6 +1690,9 @@ HEAL_LOCATIONS = [
     {"id": "HEAL_LOCATION_HALUNA_THERMALSTADT", "map": "MAP_HALUNA_THERMALSTADT", "x": 5, "y": 6,
      "respawn_map": "MAP_HALUNA_THERMALSTADT_POKEMON_CENTER_1F",
      "respawn_npc": "LOCALID_HALUNA_THERMALSTADT_POKEMON_CENTER_1F_NURSE"},
+    {"id": "HEAL_LOCATION_HALUNA_FALLHOEHE", "map": "MAP_HALUNA_FALLHOEHE", "x": 3, "y": 14,
+     "respawn_map": "MAP_HALUNA_FALLHOEHE_POKEMON_CENTER_1F",
+     "respawn_npc": "LOCALID_HALUNA_FALLHOEHE_POKEMON_CENTER_1F_NURSE"},
 ]
 
 

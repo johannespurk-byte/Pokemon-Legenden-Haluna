@@ -9433,6 +9433,17 @@
       "border_filepath": "data/layouts/HalunaRoute4/border.bin",
       "blockdata_filepath": "data/layouts/HalunaRoute4/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_HALUNA_FALLHOEHE",
+      "name": "HalunaFallhoehe_Layout",
+      "width": 34,
+      "height": 30,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Fortree",
+      "border_filepath": "data/layouts/HalunaFallhoehe/border.bin",
+      "blockdata_filepath": "data/layouts/HalunaFallhoehe/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

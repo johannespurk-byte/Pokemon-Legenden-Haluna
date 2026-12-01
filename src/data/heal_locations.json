@@ -381,6 +381,14 @@
       "y": 6,
       "respawn_map": "MAP_HALUNA_THERMALSTADT_POKEMON_CENTER_1F",
       "respawn_npc": "LOCALID_HALUNA_THERMALSTADT_POKEMON_CENTER_1F_NURSE"
+    },
+    {
+      "id": "HEAL_LOCATION_HALUNA_FALLHOEHE",
+      "map": "MAP_HALUNA_FALLHOEHE",
+      "x": 3,
+      "y": 14,
+      "respawn_map": "MAP_HALUNA_FALLHOEHE_POKEMON_CENTER_1F",
+      "respawn_npc": "LOCALID_HALUNA_FALLHOEHE_POKEMON_CENTER_1F_NURSE"
     }
   ]
 }

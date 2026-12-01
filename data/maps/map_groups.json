@@ -1189,6 +1189,11 @@
     "HalunaThermalstadt_Mart",
     "HalunaThermalstadt_House1",
     "HalunaThermalstadt_House2",
-    "HalunaRoute4"
+    "HalunaRoute4",
+    "HalunaFallhoehe",
+    "HalunaFallhoehe_PokemonCenter_1F",
+    "HalunaFallhoehe_Mart",
+    "HalunaFallhoehe_House1",
+    "HalunaFallhoehe_House2"
   ]
 }
