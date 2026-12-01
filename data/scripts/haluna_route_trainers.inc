@@ -351,3 +351,163 @@ HalunaRouteTrainer_Dylan1_Text_Defeat:
 HalunaRouteTrainer_Dylan1_Text_Post:
 	.string "Mit der Superangel fängt man hier\n"
 	.string "sogar Riesakuda. Viel Glück!$"
+
+HalunaRouteTrainer_Maria1_EventScript::
+	trainerbattle_single TRAINER_MARIA_1, HalunaRouteTrainer_Maria1_Text_Intro, HalunaRouteTrainer_Maria1_Text_Defeat
+	msgbox HalunaRouteTrainer_Maria1_Text_Post, MSGBOX_AUTOCLOSE
+	end
+
+HalunaRouteTrainer_Maria1_Text_Intro:
+	.string "Im Sandsturm sieht man nichts!\n"
+	.string "Aber dich habe ich gesehen!$"
+
+HalunaRouteTrainer_Maria1_Text_Defeat:
+	.string "Sand in den Augen…$"
+
+HalunaRouteTrainer_Maria1_Text_Post:
+	.string "Zwischen den Dünen findet man\n"
+	.string "manchmal Fossilien!$"
+
+HalunaRouteTrainer_Derek_EventScript::
+	trainerbattle_single TRAINER_DEREK, HalunaRouteTrainer_Derek_Text_Intro, HalunaRouteTrainer_Derek_Text_Defeat
+	msgbox HalunaRouteTrainer_Derek_Text_Post, MSGBOX_AUTOCLOSE
+	end
+
+HalunaRouteTrainer_Derek_Text_Intro:
+	.string "Ich durchquere die Wüste zu Fuß!\n"
+	.string "Und du stehst mir im Weg!$"
+
+HalunaRouteTrainer_Derek_Text_Defeat:
+	.string "Verdurstet… fast.$"
+
+HalunaRouteTrainer_Derek_Text_Post:
+	.string "Weiter nördlich liegt Sternhafen.\n"
+	.string "Dort gibt es endlich Schatten!$"
+
+HalunaRouteTrainer_Brandi_EventScript::
+	trainerbattle_single TRAINER_BRANDI, HalunaRouteTrainer_Brandi_Text_Intro, HalunaRouteTrainer_Brandi_Text_Defeat
+	msgbox HalunaRouteTrainer_Brandi_Text_Post, MSGBOX_AUTOCLOSE
+	end
+
+HalunaRouteTrainer_Brandi_Text_Intro:
+	.string "Wer die Wüste meistert, meistert\n"
+	.string "auch jeden Kampf!$"
+
+HalunaRouteTrainer_Brandi_Text_Defeat:
+	.string "Ich muss noch mehr trainieren.$"
+
+HalunaRouteTrainer_Brandi_Text_Post:
+	.string "Rasaff ist der Herrscher der\n"
+	.string "Wüste. Respekt!$"
+
+HalunaRouteTrainer_Elliot1_EventScript::
+	trainerbattle_single TRAINER_ELLIOT_1, HalunaRouteTrainer_Elliot1_Text_Intro, HalunaRouteTrainer_Elliot1_Text_Defeat
+	msgbox HalunaRouteTrainer_Elliot1_Text_Post, MSGBOX_AUTOCLOSE
+	end
+
+HalunaRouteTrainer_Elliot1_Text_Intro:
+	.string "Diese Höhle ist aus reinem Salz.\n"
+	.string "Meine Pokémon auch!$"
+
+HalunaRouteTrainer_Elliot1_Text_Defeat:
+	.string "Weggespült wie Salz im Wasser!$"
+
+HalunaRouteTrainer_Elliot1_Text_Post:
+	.string "Monumentos ist ein wandelnder\n"
+	.string "Salzberg. Beeindruckend!$"
+
+HalunaRouteTrainer_Caroline_EventScript::
+	trainerbattle_single TRAINER_CAROLINE, HalunaRouteTrainer_Caroline_Text_Intro, HalunaRouteTrainer_Caroline_Text_Defeat
+	msgbox HalunaRouteTrainer_Caroline_Text_Post, MSGBOX_AUTOCLOSE
+	end
+
+HalunaRouteTrainer_Caroline_Text_Intro:
+	.string "Kalt hier, oder? Meine Pokémon\n"
+	.string "lieben es!$"
+
+HalunaRouteTrainer_Caroline_Text_Defeat:
+	.string "Ich friere jetzt doch…$"
+
+HalunaRouteTrainer_Caroline_Text_Post:
+	.string "Weiter hinten liegt eine Kammer\n"
+	.string "voller Salzkristalle.$"
+
+HalunaRouteTrainer_Aaron_EventScript::
+	trainerbattle_single TRAINER_AARON, HalunaRouteTrainer_Aaron_Text_Intro, HalunaRouteTrainer_Aaron_Text_Defeat
+	msgbox HalunaRouteTrainer_Aaron_Text_Post, MSGBOX_AUTOCLOSE
+	end
+
+HalunaRouteTrainer_Aaron_Text_Intro:
+	.string "Die Kristalle verstärken die Kraft\n"
+	.string "meiner Pokémon!$"
+
+HalunaRouteTrainer_Aaron_Text_Defeat:
+	.string "Zersplittert…$"
+
+HalunaRouteTrainer_Aaron_Text_Post:
+	.string "Kryppuk sieht aus wie eine\n"
+	.string "Schneeflocke. Gefährlich schön.$"
+
+HalunaRouteTrainer_Perry_EventScript::
+	trainerbattle_single TRAINER_PERRY, HalunaRouteTrainer_Perry_Text_Intro, HalunaRouteTrainer_Perry_Text_Defeat
+	msgbox HalunaRouteTrainer_Perry_Text_Post, MSGBOX_AUTOCLOSE
+	end
+
+HalunaRouteTrainer_Perry_Text_Intro:
+	.string "Hihihi… In den Kristallen sehe\n"
+	.string "ich deine Zukunft…$"
+
+HalunaRouteTrainer_Perry_Text_Defeat:
+	.string "Die Kristalle haben gelogen…$"
+
+HalunaRouteTrainer_Perry_Text_Post:
+	.string "Ich sehe einen Gipfel in deiner\n"
+	.string "Zukunft. Hihihi…$"
+
+HalunaRouteTrainer_Hugh_EventScript::
+	trainerbattle_single TRAINER_HUGH, HalunaRouteTrainer_Hugh_Text_Intro, HalunaRouteTrainer_Hugh_Text_Defeat
+	msgbox HalunaRouteTrainer_Hugh_Text_Post, MSGBOX_AUTOCLOSE
+	end
+
+HalunaRouteTrainer_Hugh_Text_Intro:
+	.string "Durch das Riff kommt nur, wer\n"
+	.string "mich besiegt!$"
+
+HalunaRouteTrainer_Hugh_Text_Defeat:
+	.string "Ins Riff gekracht…$"
+
+HalunaRouteTrainer_Hugh_Text_Post:
+	.string "Die Lücken im Riff sind schmal.\n"
+	.string "Aber du findest sie!$"
+
+HalunaRouteTrainer_Bryan_EventScript::
+	trainerbattle_single TRAINER_BRYAN, HalunaRouteTrainer_Bryan_Text_Intro, HalunaRouteTrainer_Bryan_Text_Defeat
+	msgbox HalunaRouteTrainer_Bryan_Text_Post, MSGBOX_AUTOCLOSE
+	end
+
+HalunaRouteTrainer_Bryan_Text_Intro:
+	.string "Ich schwimme bis zur Himmelsinsel!\n"
+	.string "Kommst du mit?$"
+
+HalunaRouteTrainer_Bryan_Text_Defeat:
+	.string "Ich mache eine Pause…$"
+
+HalunaRouteTrainer_Bryan_Text_Post:
+	.string "Lapras trägt manchmal Schwimmer\n"
+	.string "auf dem Rücken. Wie nett!$"
+
+HalunaRouteTrainer_Branden_EventScript::
+	trainerbattle_single TRAINER_BRANDEN, HalunaRouteTrainer_Branden_Text_Intro, HalunaRouteTrainer_Branden_Text_Defeat
+	msgbox HalunaRouteTrainer_Branden_Text_Post, MSGBOX_AUTOCLOSE
+	end
+
+HalunaRouteTrainer_Branden_Text_Intro:
+	.string "Hier draußen beißen die großen\n"
+	.string "Fische. Und ich auch!$"
+
+HalunaRouteTrainer_Branden_Text_Defeat:
+	.string "Abgeblitzt!$"
+
+HalunaRouteTrainer_Branden_Text_Post:
+	.string "Mit Glück beißt hier ein Dratini\n"
+	.string "an. Ich warte noch.$"
