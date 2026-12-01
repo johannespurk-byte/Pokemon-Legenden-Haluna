@@ -9620,6 +9620,17 @@
       "border_filepath": "data/layouts/HalunaBluetenhain/border.bin",
       "blockdata_filepath": "data/layouts/HalunaBluetenhain/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_HALUNA_ROUTE_10",
+      "name": "HalunaRoute10_Layout",
+      "width": 32,
+      "height": 24,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Dewford",
+      "border_filepath": "data/layouts/HalunaRoute10/border.bin",
+      "blockdata_filepath": "data/layouts/HalunaRoute10/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

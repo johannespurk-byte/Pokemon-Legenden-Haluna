@@ -23,6 +23,11 @@
       "map": "MAP_HALUNA_DUENENPOSTEN",
       "offset": -6,
       "direction": "left"
+    },
+    {
+      "map": "MAP_HALUNA_ROUTE_10",
+      "offset": 16,
+      "direction": "up"
     }
   ],
   "object_events": [

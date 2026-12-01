@@ -1749,7 +1749,8 @@ def route6():
         secondary="gTileset_Dewford", canvas=c, border=border,
         objects=obj, warps=[], bg=[],
         connections=[{"map": "MAP_HALUNA_LIANENDORF", "offset": -14, "direction": "right"},
-                     {"map": "MAP_HALUNA_DUENENPOSTEN", "offset": -6, "direction": "left"}],
+                     {"map": "MAP_HALUNA_DUENENPOSTEN", "offset": -6, "direction": "left"},
+                     {"map": "MAP_HALUNA_ROUTE_10", "offset": 16, "direction": "up"}],
         scripts=ROUTE6_SCRIPTS,
     )
 
@@ -3027,7 +3028,7 @@ def bluetenhain():
                door(19, 11, "MAP_HALUNA_BLUETENHAIN_MART"),
                door(6, 18, "MAP_HALUNA_BLUETENHAIN_HOUSE1"),
                door(23, 18, "MAP_HALUNA_BLUETENHAIN_HOUSE2")],
-        connections=[],
+        connections=[{"map": "MAP_HALUNA_ROUTE_10", "offset": 0, "direction": "down"}],
         scripts=BLUETENHAIN_SCRIPTS,
     )
 
@@ -3104,6 +3105,66 @@ def bluetenhain_interiors():
          s("Hisui-Silvarro tanzen nur im", "Morgentau. Steh früh auf, wenn", "du eines sehen willst!")),
     ])
     return [pc, mart, h1, h2]
+
+
+# --------------------------------------------------------------------------
+# Route 10 - kurze Seeroute von Bluetenhain nach Sueden zu Route 6
+# --------------------------------------------------------------------------
+def route10():
+    W, H = 32, 24
+    c = Canvas(W, H, WATER)
+    for x, y in ((3, 3), (25, 2), (12, 8), (20, 12), (5, 15), (27, 17), (15, 20)):
+        c.stamp(x, y, SEA_ROCK)
+    sandbank(c, 21, 6, 5)
+    sandbank(c, 6, 11, 4)
+    sandbank(c, 18, 18, 5)
+    border = [[WATER, WATER], [WATER, WATER]]
+
+    obj = [
+        npc("OBJ_EVENT_GFX_SWIMMER_F", 10, 4, "MOVEMENT_TYPE_WANDER_AROUND", 2, 2, "HalunaRoute10_EventScript_SwimmerF", elevation=1),
+        npc("OBJ_EVENT_GFX_SWIMMER_M", 24, 14, "MOVEMENT_TYPE_WANDER_LEFT_AND_RIGHT", 3, 0, "HalunaRoute10_EventScript_SwimmerM", elevation=1),
+        npc("OBJ_EVENT_GFX_PICNICKER", 7, 11, "MOVEMENT_TYPE_FACE_DOWN", 0, 0, "HalunaRoute10_EventScript_Picnicker", elevation=3),
+    ]
+    return dict(
+        name="HalunaRoute10", id="MAP_HALUNA_ROUTE_10",
+        mapsec="MAPSEC_HALUNA_ROUTE_10", music="MUS_HALUNA_ROUTE", map_type="MAP_TYPE_ROUTE",
+        secondary="gTileset_Dewford", canvas=c, border=border,
+        objects=obj, warps=[], bg=[],
+        connections=[{"map": "MAP_HALUNA_BLUETENHAIN", "offset": 0, "direction": "up"},
+                     {"map": "MAP_HALUNA_ROUTE_6", "offset": -16, "direction": "down"}],
+        scripts=ROUTE10_SCRIPTS,
+    )
+
+
+ROUTE10_SCRIPTS = """HalunaRoute10_MapScripts::
+	.byte 0
+
+HalunaRoute10_EventScript_SwimmerF::
+	msgbox HalunaRoute10_Text_SwimmerF, MSGBOX_NPC
+	end
+
+HalunaRoute10_EventScript_SwimmerM::
+	msgbox HalunaRoute10_Text_SwimmerM, MSGBOX_NPC
+	end
+
+HalunaRoute10_EventScript_Picnicker::
+	msgbox HalunaRoute10_Text_Picnicker, MSGBOX_NPC
+	end
+
+HalunaRoute10_Text_SwimmerF:
+	.string "Riechst du das? Der Wind trägt den\\n"
+	.string "Blumenduft von Blütenhain bis\\l"
+	.string "aufs Meer hinaus!$"
+
+HalunaRoute10_Text_SwimmerM:
+	.string "Liebiskus schwimmen hier in\\n"
+	.string "Herzform. Na ja, fast.$"
+
+HalunaRoute10_Text_Picnicker:
+	.string "Ein Picknick auf einer Sandbank!\\n"
+	.string "Nur die Wingull wollen ständig\\l"
+	.string "mein Sandwich klauen.$"
+"""
 
 def duenenposten_interiors():
     town, sec, mus = "MAP_HALUNA_DUENENPOSTEN", "MAPSEC_HALUNA_DUENENPOSTEN", "MUS_HALUNA_TOWN"
@@ -3363,7 +3424,7 @@ def write_map_json(m, layout_id):
             f.write(text)
 
 
-MAPS = [muschelbucht, route1, palmenhain, route2, korallenriff, aschental, route3, glutkrater, thermalstadt, route4, fallhoehe, route5, lianendorf, dschungelruinen, route6, duenenposten, route7, sternhafen, salzhoehle, salzhoehle_kammer, route8, himmelspfad, gipfelliga, perlendorf, route9, mondgrotte, bluetenhain]
+MAPS = [muschelbucht, route1, palmenhain, route2, korallenriff, aschental, route3, glutkrater, thermalstadt, route4, fallhoehe, route5, lianendorf, dschungelruinen, route6, duenenposten, route7, sternhafen, salzhoehle, salzhoehle_kammer, route8, himmelspfad, gipfelliga, perlendorf, route9, mondgrotte, bluetenhain, route10]
 INTERIORS = [muschelbucht_interiors, palmenhain_interiors, aschental_interiors, thermalstadt_interiors, fallhoehe_interiors, lianendorf_interiors, duenenposten_interiors, sternhafen_interiors, gipfelliga_interiors, perlendorf_interiors, bluetenhain_interiors]
 
 HEAL_LOCATIONS = [
