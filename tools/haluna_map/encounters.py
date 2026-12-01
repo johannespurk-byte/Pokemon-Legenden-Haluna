@@ -76,151 +76,153 @@ def fishing(old, good, sup, rate=30):
     return {"encounter_rate": rate, "mons": mons}
 
 
-SEA_FISH_EARLY = fishing((5, 10, ["MAGIKARP", "WISHIWASHI"]),
-                         (10, 20, ["WISHIWASHI", "LUVDISC", "CORSOLA"]),
-                         (20, 30, ["WISHIWASHI", "BRUXISH", "MAREANIE", "WAILMER", "LAPRAS"]))
+SEA_FISH_EARLY = fishing((5, 10, ["WISHIWASHI", "ARROKUDA"]),
+                         (10, 20, ["TATSUGIRI", "ALOMOMOLA", "CLAUNCHER"]),
+                         (20, 30, ["BRUXISH", "SKRELP", "QWILFISH_HISUI", "RELICANTH", "DONDOZO"]))
 
+# Exotic edition: one Alola anchor per place, the rest are regional forms (Galar, Hisui, Paldea),
+# rare Gen 8/9 species and pseudo-legendary babies as rare finds.
 TABLES = {
     # ------------------------------------------------------------ Korallinsel
     "MAP_HALUNA_ROUTE_1": {
         "land_mons": land(2, 5, [
-            "PIKIPEK", "YUNGOOS", "RATTATA_ALOLA", "GRUBBIN", "BOUNSWEET", "CUTIEFLY",
-            "ROCKRUFF", "PICHU", "WINGULL", "HAPPINY", "TOGEDEMARU", "EEVEE"]),
-        "water_mons": five(3, 6, ["WISHIWASHI", "SURSKIT", "POLIWAG", "DEWPIDER", "PSYDUCK"]),
-        "fishing_mons": fishing((3, 6, ["WISHIWASHI", "MAGIKARP"]),
-                                (8, 15, ["WISHIWASHI", "POLIWAG", "GOLDEEN"]),
-                                (15, 25, ["WISHIWASHI", "POLIWHIRL", "GOLDEEN", "BASCULIN", "GYARADOS"])),
-        "rock_smash_mons": five(3, 6, ["GEODUDE_ALOLA", "ROCKRUFF", "ROGGENROLA", "MINIOR", "SHUCKLE"], rate=20),
+            "PIKIPEK", "FIDOUGH", "TANDEMAUS", "SMOLIV", "PAWMI", "ZIGZAGOON_GALAR",
+            "NYMBLE", "LECHONK", "MILCERY", "FLITTLE", "TOGEDEMARU", "EEVEE"]),
+        "water_mons": five(3, 6, ["WOOPER_PALDEA", "CHEWTLE", "DEWPIDER", "TADBULB", "FEEBAS"]),
+        "fishing_mons": fishing((3, 6, ["WISHIWASHI", "ARROKUDA"]),
+                                (8, 15, ["CHEWTLE", "BASCULIN_WHITE_STRIPED", "FEEBAS"]),
+                                (15, 25, ["ARROKUDA", "BASCULIN_WHITE_STRIPED", "STUNFISK_GALAR", "BARRASKEWDA", "DONDOZO"])),
+        "rock_smash_mons": five(3, 6, ["ROLYCOLY", "NACLI", "GLIMMET", "MINIOR", "KLAWF"], rate=20),
     },
     "MAP_HALUNA_PALMENHAIN": {
         "land_mons": land(4, 7, [
-            "CUTIEFLY", "BOUNSWEET", "PIKIPEK", "YUNGOOS", "FOMANTIS", "PETILIL",
-            "COMBEE", "MORELULL", "FLABEBE", "HOPPIP", "COMFEY", "RIBOMBEE"]),
+            "CUTIEFLY", "BOUNSWEET", "PETILIL", "SMOLIV", "BRAMBLIN", "SHROODLE",
+            "FOMANTIS", "MORELULL", "FLABEBE", "SINISTEA", "COMFEY", "HATENNA"]),
     },
     "MAP_HALUNA_MUSCHELBUCHT": {
-        "water_mons": five(10, 15, ["WISHIWASHI", "WINGULL", "PYUKUMUKU", "TENTACOOL", "CORSOLA"]),
+        "water_mons": five(10, 15, ["FINIZEN", "WISHIWASHI", "PYUKUMUKU", "WIGLETT", "CORSOLA_GALAR"]),
         "fishing_mons": SEA_FISH_EARLY,
     },
     "MAP_HALUNA_KORALLENRIFF": {
         "land_mons": land(6, 9, [
-            "WIMPOD", "CRABRAWLER", "CORSOLA", "MAREANIE", "PYUKUMUKU", "DEWPIDER",
-            "SHELLDER", "STARYU", "KRABBY", "CLAUNCHER", "SANDYGAST", "DHELMISE"]),
-        "rock_smash_mons": five(6, 10, ["GEODUDE_ALOLA", "CORSOLA", "DWEBBLE", "MINIOR", "SHUCKLE"], rate=20),
-        "water_mons": five(8, 12, ["WISHIWASHI", "CORSOLA", "MAREANIE", "LUVDISC", "DHELMISE"]),
-        "fishing_mons": fishing((6, 10, ["MAGIKARP", "WISHIWASHI"]),
-                                (10, 15, ["WISHIWASHI", "CORSOLA", "BRUXISH"]),
-                                (15, 25, ["WISHIWASHI", "BRUXISH", "MAREANIE", "CORSOLA", "DHELMISE"])),
+            "WIMPOD", "CRABRAWLER", "KLAWF", "CORSOLA_GALAR", "PINCURCHIN", "CLOBBOPUS",
+            "SHELLOS", "DWEBBLE", "BINACLE", "CLAUNCHER", "SANDYGAST", "DHELMISE"]),
+        "rock_smash_mons": five(6, 10, ["BINACLE", "CORSOLA_GALAR", "DWEBBLE", "MINIOR", "RELICANTH"], rate=20),
+        "water_mons": five(8, 12, ["FINIZEN", "CORSOLA_GALAR", "MAREANIE", "CLAMPERL", "DHELMISE"]),
+        "fishing_mons": fishing((6, 10, ["ARROKUDA", "WISHIWASHI"]),
+                                (10, 15, ["SKRELP", "CLAUNCHER", "BRUXISH"]),
+                                (15, 25, ["TATSUGIRI", "BRUXISH", "QWILFISH_HISUI", "ALOMOMOLA", "DHELMISE"])),
     },
     "MAP_HALUNA_ROUTE_2": {
-        "water_mons": five(8, 12, ["WISHIWASHI", "WINGULL", "PYUKUMUKU", "MAREANIE", "BRUXISH"]),
+        "water_mons": five(8, 12, ["FINIZEN", "WATTREL", "WIGLETT", "MAREANIE", "BRUXISH"]),
         "fishing_mons": SEA_FISH_EARLY,
     },
     # -------------------------------------------------------------- Glutinsel
     "MAP_HALUNA_ROUTE_3": {
         "land_mons": land(12, 16, [
-            "MUDBRAY", "SALANDIT", "CRABRAWLER", "GEODUDE_ALOLA", "STUFFUL", "ORICORIO",
-            "SLUGMA", "NUMEL", "FLETCHLING", "TOGEDEMARU", "GROWLITHE", "TURTONATOR"]),
-        "rock_smash_mons": five(12, 16, ["GEODUDE_ALOLA", "ROGGENROLA", "GRAVELER_ALOLA", "MINIOR", "NOSEPASS"], rate=20),
+            "MUDBRAY", "SALANDIT", "CAPSAKID", "SIZZLIPEDE", "ROLYCOLY", "CHARCADET",
+            "GROWLITHE_HISUI", "ORICORIO", "LITLEO", "HEATMOR", "TURTONATOR", "LARVESTA"]),
+        "rock_smash_mons": five(12, 16, ["ROLYCOLY", "NACLI", "GLIMMET", "MINIOR", "KLAWF"], rate=20),
     },
     "MAP_HALUNA_ASCHENTAL": {
-        "rock_smash_mons": five(12, 16, ["GEODUDE_ALOLA", "ROGGENROLA", "SLUGMA", "MINIOR", "NUMEL"], rate=20),
+        "rock_smash_mons": five(12, 16, ["ROLYCOLY", "GLIMMET", "NACLI", "MINIOR", "CARKOL"], rate=20),
     },
     "MAP_HALUNA_THERMALSTADT": {
-        "water_mons": five(15, 20, ["WISHIWASHI", "PSYDUCK", "PYUKUMUKU", "SLOWPOKE", "MAREANIE"]),
+        "water_mons": five(15, 20, ["SLOWPOKE_GALAR", "WOOPER_PALDEA", "PYUKUMUKU", "TADBULB", "MAREANIE"]),
     },
     "MAP_HALUNA_GLUTKRATER": {
         "land_mons": land(17, 21, [
-            "SALANDIT", "GEODUDE_ALOLA", "SALANDIT", "GEODUDE_ALOLA", "SLUGMA", "TURTONATOR",
-            "GRAVELER_ALOLA", "NUMEL", "TORKOAL", "MUDBRAY", "SALAZZLE", "LARVESTA"]),
-        "rock_smash_mons": five(17, 22, ["GEODUDE_ALOLA", "ROGGENROLA", "GRAVELER_ALOLA", "MINIOR", "NOSEPASS"], rate=20),
+            "SALANDIT", "ROLYCOLY", "CHARCADET", "SIZZLIPEDE", "TURTONATOR", "CARKOL",
+            "HEATMOR", "VAROOM", "LARVESTA", "GLIMMET", "SALAZZLE", "TURTONATOR"]),
+        "rock_smash_mons": five(17, 22, ["ROLYCOLY", "GLIMMET", "CARKOL", "MINIOR", "NACLSTACK"], rate=20),
     },
     "MAP_HALUNA_ROUTE_4": {
-        "water_mons": five(18, 22, ["WISHIWASHI", "PELIPPER", "MAREANIE", "TENTACRUEL", "LAPRAS"]),
-        "fishing_mons": fishing((10, 15, ["MAGIKARP", "WISHIWASHI"]),
-                                (15, 22, ["WISHIWASHI", "BRUXISH", "CORSOLA"]),
-                                (22, 30, ["WISHIWASHI", "BRUXISH", "MAREANIE", "GYARADOS", "DHELMISE"])),
+        "water_mons": five(18, 22, ["FINIZEN", "WATTREL", "MANTYKE", "MAREANIE", "LAPRAS"]),
+        "fishing_mons": fishing((10, 15, ["ARROKUDA", "WISHIWASHI"]),
+                                (15, 22, ["SKRELP", "BRUXISH", "QWILFISH_HISUI"]),
+                                (22, 30, ["BARRASKEWDA", "BRUXISH", "VELUZA", "DONDOZO", "DHELMISE"])),
     },
     # --------------------------------------------------------- Nebelwaldinsel
     "MAP_HALUNA_ROUTE_5": {
         "land_mons": land(22, 26, [
-            "FOMANTIS", "MORELULL", "PASSIMIAN", "ORANGURU", "TRUMBEAK", "DEWPIDER",
-            "STEENEE", "HERACROSS", "TROPIUS", "ORICORIO_PAU", "KOMALA", "MIMIKYU"]),
-        "rock_smash_mons": five(22, 26, ["GEODUDE_ALOLA", "DWEBBLE", "ROGGENROLA", "MINIOR", "SHUCKLE"], rate=20),
-        "water_mons": five(22, 27, ["DEWPIDER", "POLIWAG", "PSYDUCK", "ARAQUANID", "GOLDUCK"]),
-        "fishing_mons": fishing((10, 15, ["WISHIWASHI", "MAGIKARP"]),
-                                (15, 25, ["WISHIWASHI", "GOLDEEN", "POLIWAG"]),
-                                (25, 35, ["WISHIWASHI", "POLIWHIRL", "BASCULIN", "SEAKING", "GYARADOS"])),
+            "FOMANTIS", "MORELULL", "PASSIMIAN", "ORANGURU", "SHROODLE", "TOEDSCOOL",
+            "BRAMBLIN", "NYMBLE", "TROPIUS", "ORICORIO_PAU", "KOMALA", "MIMIKYU"]),
+        "rock_smash_mons": five(22, 26, ["DWEBBLE", "GLIMMET", "NACLI", "MINIOR", "SHUCKLE"], rate=20),
+        "water_mons": five(22, 27, ["DEWPIDER", "WOOPER_PALDEA", "CHEWTLE", "ARAQUANID", "BASCULIN_WHITE_STRIPED"]),
+        "fishing_mons": fishing((10, 15, ["WISHIWASHI", "CHEWTLE"]),
+                                (15, 25, ["BASCULIN_WHITE_STRIPED", "FEEBAS", "ARROKUDA"]),
+                                (25, 35, ["DREDNAW", "BASCULIN_WHITE_STRIPED", "STUNFISK_GALAR", "BARRASKEWDA", "MILOTIC"])),
     },
     "MAP_HALUNA_FALLHOEHE": {
-        "water_mons": five(25, 30, ["WISHIWASHI", "DEWPIDER", "ARAQUANID", "POLIWHIRL", "GOLDUCK"]),
-        "fishing_mons": fishing((10, 15, ["WISHIWASHI", "MAGIKARP"]),
-                                (20, 28, ["WISHIWASHI", "GOLDEEN", "POLIWAG"]),
-                                (28, 38, ["WISHIWASHI", "POLIWHIRL", "BASCULIN", "SEAKING", "GYARADOS"])),
+        "water_mons": five(25, 30, ["DEWPIDER", "WOOPER_PALDEA", "ARAQUANID", "CHEWTLE", "FEEBAS"]),
+        "fishing_mons": fishing((10, 15, ["WISHIWASHI", "CHEWTLE"]),
+                                (20, 28, ["BASCULIN_WHITE_STRIPED", "FEEBAS", "ARROKUDA"]),
+                                (28, 38, ["DREDNAW", "BASCULIN_WHITE_STRIPED", "STUNFISK_GALAR", "BARRASKEWDA", "MILOTIC"])),
     },
     "MAP_HALUNA_LIANENDORF": {
         "land_mons": land(25, 29, [
-            "TRUMBEAK", "CHARJABUG", "PASSIMIAN", "STEENEE", "ORANGURU", "AIPOM",
+            "TRUMBEAK", "CHARJABUG", "PASSIMIAN", "SQUAWKABILLY", "ORANGURU", "TANDEMAUS",
             "RIBOMBEE", "TROPIUS", "COMFEY", "TSAREENA", "TOUCANNON", "VIKAVOLT"]),
     },
     "MAP_HALUNA_DSCHUNGELRUINEN": {
         "land_mons": land(27, 31, [
-            "SHIINOTIC", "ORICORIO_SENSU", "GOLETT", "MAROWAK_ALOLA", "LURANTIS", "BALTOY",
-            "KOMALA", "MIMIKYU", "BRONZOR", "SABLEYE", "MIMIKYU", "ORANGURU"]),
+            "ORICORIO_SENSU", "SINISTEA", "GREAVARD", "MAROWAK_ALOLA", "ZORUA_HISUI", "YAMASK_GALAR",
+            "IMPIDIMP", "GOLETT", "BRONZOR", "SABLEYE", "MIMIKYU", "DREEPY"]),
     },
     "MAP_HALUNA_ROUTE_6": {
-        "water_mons": five(30, 34, ["WISHIWASHI", "PELIPPER", "MAREANIE", "MANTINE", "GOLISOPOD"]),
-        "fishing_mons": fishing((10, 15, ["MAGIKARP", "WISHIWASHI"]),
-                                (20, 30, ["WISHIWASHI", "BRUXISH", "LUVDISC"]),
-                                (30, 40, ["WISHIWASHI", "BRUXISH", "TOXAPEX", "SHARPEDO", "DHELMISE"])),
+        "water_mons": five(30, 34, ["FINIZEN", "WATTREL", "MANTYKE", "MAREANIE", "GOLISOPOD"]),
+        "fishing_mons": fishing((10, 15, ["ARROKUDA", "WISHIWASHI"]),
+                                (20, 30, ["SKRELP", "CLAUNCHER", "ALOMOMOLA"]),
+                                (30, 40, ["BARRASKEWDA", "VELUZA", "TOXAPEX", "DRAGALGE", "DONDOZO"])),
     },
     # ------------------------------------------------------------ Sichelinsel
     "MAP_HALUNA_ROUTE_7": {
         "land_mons": land(34, 38, [
-            "SANDYGAST", "DIGLETT_ALOLA", "MUDSDALE", "GUMSHOOS", "ORICORIO_POM_POM", "TRAPINCH",
-            "CACNEA", "EXEGGUTOR_ALOLA", "LYCANROC", "DUGTRIO_ALOLA", "PALOSSAND", "SILICOBRA"]),
-        "rock_smash_mons": five(34, 38, ["GRAVELER_ALOLA", "ROCKRUFF", "BOLDORE", "MINIOR", "SILICOBRA"], rate=20),
+            "SANDYGAST", "DIGLETT_ALOLA", "SILICOBRA", "CAPSAKID", "ORICORIO_POM_POM", "HIPPOPOTAS",
+            "BRAMBLIN", "ORTHWORM", "EXEGGUTOR_ALOLA", "LYCANROC", "PALOSSAND", "GIBLE"]),
+        "rock_smash_mons": five(34, 38, ["NACLI", "KLAWF", "GLIMMET", "MINIOR", "GIBLE"], rate=20),
     },
     "MAP_HALUNA_DUENENPOSTEN": {
-        "water_mons": five(34, 38, ["WISHIWASHI", "BARBOACH", "ARAQUANID", "WHISCASH", "DEWPIDER"]),
-        "fishing_mons": fishing((10, 15, ["WISHIWASHI", "MAGIKARP"]),
-                                (20, 30, ["WISHIWASHI", "BARBOACH", "GOLDEEN"]),
-                                (30, 40, ["WISHIWASHI", "WHISCASH", "SEAKING", "BASCULIN", "GYARADOS"])),
+        "water_mons": five(34, 38, ["WOOPER_PALDEA", "BARBOACH", "ARAQUANID", "TADBULB", "DEWPIDER"]),
+        "fishing_mons": fishing((10, 15, ["WISHIWASHI", "CHEWTLE"]),
+                                (20, 30, ["BARBOACH", "STUNFISK_GALAR", "FEEBAS"]),
+                                (30, 40, ["WHISCASH", "STUNFISK_GALAR", "BASCULIN_WHITE_STRIPED", "DREDNAW", "MILOTIC"])),
     },
     "MAP_HALUNA_STERNHAFEN": {
         "land_mons": land(30, 35, [
-            "MEOWTH_ALOLA", "GRIMER_ALOLA", "RATICATE_ALOLA", "GUMSHOOS", "TRUBBISH", "PIKACHU",
-            "TOGEDEMARU", "ORICORIO_POM_POM", "GLAMEOW", "PERSIAN_ALOLA", "MUK_ALOLA", "RAICHU_ALOLA"]),
-        "water_mons": five(30, 35, ["WISHIWASHI", "PELIPPER", "WINGULL", "TENTACRUEL", "MANTINE"]),
-        "fishing_mons": fishing((10, 15, ["MAGIKARP", "WISHIWASHI"]),
-                                (20, 30, ["WISHIWASHI", "LUVDISC", "BRUXISH"]),
-                                (30, 40, ["WISHIWASHI", "BRUXISH", "WAILMER", "MAREANIE", "DHELMISE"])),
+            "MEOWTH_ALOLA", "GRIMER_ALOLA", "TANDEMAUS", "SQUAWKABILLY", "PAWMI", "MORPEKO",
+            "TOGEDEMARU", "ORICORIO_POM_POM", "INDEEDEE", "PERSIAN_ALOLA", "MUK_ALOLA", "RAICHU_ALOLA"]),
+        "water_mons": five(30, 35, ["FINIZEN", "WATTREL", "WIGLETT", "MANTINE", "VELUZA"]),
+        "fishing_mons": fishing((10, 15, ["ARROKUDA", "WISHIWASHI"]),
+                                (20, 30, ["TATSUGIRI", "BRUXISH", "ALOMOMOLA"]),
+                                (30, 40, ["BARRASKEWDA", "BRUXISH", "CLAWITZER", "DRAGALGE", "DONDOZO"])),
     },
     "MAP_HALUNA_SALZHOEHLE": {
         "land_mons": land(38, 42, [
-            "SANDSHREW_ALOLA", "VULPIX_ALOLA", "PALOSSAND", "DIGLETT_ALOLA", "CARBINK", "SNORUNT",
-            "SANDSLASH_ALOLA", "CRABOMINABLE", "BERGMITE", "MINIOR", "NINETALES_ALOLA", "NACLI"]),
-        "rock_smash_mons": five(38, 43, ["GRAVELER_ALOLA", "CARBINK", "MINIOR", "BOLDORE", "SANDSHREW_ALOLA"], rate=20),
-        "water_mons": five(38, 42, ["WISHIWASHI", "SEEL", "SPHEAL", "CLOYSTER", "LAPRAS"]),
-        "fishing_mons": fishing((10, 15, ["WISHIWASHI", "MAGIKARP"]),
-                                (25, 35, ["WISHIWASHI", "SHELLDER", "SPHEAL"]),
-                                (35, 45, ["WISHIWASHI", "CLOYSTER", "SEALEO", "BRUXISH", "LAPRAS"])),
+            "SANDSHREW_ALOLA", "VULPIX_ALOLA", "NACLI", "CETODDLE", "SNOM", "FRIGIBAX",
+            "SANDSLASH_ALOLA", "CRABOMINABLE", "BERGMITE", "EISCUE", "NINETALES_ALOLA", "CARBINK"]),
+        "rock_smash_mons": five(38, 43, ["NACLSTACK", "CARBINK", "GLIMMET", "MINIOR", "FRIGIBAX"], rate=20),
+        "water_mons": five(38, 42, ["CETODDLE", "SPHEAL", "CLAMPERL", "EISCUE", "LAPRAS"]),
+        "fishing_mons": fishing((10, 15, ["WISHIWASHI", "ARROKUDA"]),
+                                (25, 35, ["CLAMPERL", "SPHEAL", "FEEBAS"]),
+                                (35, 45, ["SEALEO", "CLOYSTER", "BRUXISH", "RELICANTH", "LAPRAS"])),
     },
     "MAP_HALUNA_ROUTE_8": {
-        "water_mons": five(40, 44, ["WISHIWASHI", "PELIPPER", "TOXAPEX", "MANTINE", "LAPRAS"]),
-        "fishing_mons": fishing((10, 15, ["MAGIKARP", "WISHIWASHI"]),
-                                (25, 35, ["WISHIWASHI", "BRUXISH", "LUVDISC"]),
-                                (38, 48, ["WISHIWASHI", "BRUXISH", "DHELMISE", "GYARADOS", "DRATINI"])),
+        "water_mons": five(40, 44, ["FINIZEN", "WATTREL", "TOXAPEX", "MANTINE", "LAPRAS"]),
+        "fishing_mons": fishing((10, 15, ["ARROKUDA", "WISHIWASHI"]),
+                                (25, 35, ["SKRELP", "BRUXISH", "TATSUGIRI"]),
+                                (38, 48, ["DRAGALGE", "VELUZA", "DHELMISE", "DONDOZO", "DRATINI"])),
     },
     # ------------------------------------------------------------ Himmelsinsel
     "MAP_HALUNA_HIMMELSPFAD": {
         "land_mons": land(45, 52, [
-            "HAKAMO_O", "MINIOR", "GOLEM_ALOLA", "LYCANROC_MIDNIGHT", "DRAMPA", "SKARMORY",
-            "BEWEAR", "GABITE", "MAROWAK_ALOLA", "ZWEILOUS", "KOMMO_O", "LYCANROC_DUSK"]),
-        "rock_smash_mons": five(45, 50, ["GRAVELER_ALOLA", "MINIOR", "CARBINK", "BOLDORE", "JANGMO_O"], rate=20),
-        "water_mons": five(45, 50, ["WISHIWASHI", "ARAQUANID", "GOLDUCK", "DRAGONAIR", "BRUXISH"]),
-        "fishing_mons": fishing((10, 15, ["WISHIWASHI", "MAGIKARP"]),
-                                (30, 40, ["WISHIWASHI", "DRATINI", "BASCULIN"]),
-                                (40, 50, ["WISHIWASHI", "DRAGONAIR", "GYARADOS", "BRUXISH", "DRATINI"])),
+            "HAKAMO_O", "MINIOR", "GOLEM_ALOLA", "DEINO", "GOOMY", "FRIGIBAX",
+            "AXEW", "BAGON", "LARVITAR", "DREEPY", "KOMMO_O", "DURALUDON"]),
+        "rock_smash_mons": five(45, 50, ["GLIMMET", "MINIOR", "CARBINK", "BELDUM", "JANGMO_O"], rate=20),
+        "water_mons": five(45, 50, ["DRATINI", "ARAQUANID", "FRILLISH", "DRAGONAIR", "BRUXISH"]),
+        "fishing_mons": fishing((10, 15, ["WISHIWASHI", "DRATINI"]),
+                                (30, 40, ["DRATINI", "FEEBAS", "BASCULIN_WHITE_STRIPED"]),
+                                (40, 50, ["DRAGONAIR", "MILOTIC", "DRAGALGE", "GYARADOS", "DRATINI"])),
     },
 }
 
