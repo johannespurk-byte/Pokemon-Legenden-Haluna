@@ -3166,6 +3166,133 @@ HalunaRoute10_Text_Picnicker:
 	.string "mein Sandwich klauen.$"
 """
 
+
+# --------------------------------------------------------------------------
+# Zusatzinsel Sturmfels - felsige Gewitterinsel, Klippen direkt aus dem Meer
+# --------------------------------------------------------------------------
+ISLAND_WATER = {0x170, 0x172, 0x173, 0x174, 0x178, 0x179, 0x17C, 0x180, 0x181, 0x188, 0x189, 0x18A,
+                0x190, 0x192, 0x198, 0x19A, 0x150, 0x151, 0x158, 0x159}
+ISLAND_ROCK = set(range(0x070, 0x0B0)) - {0x0A7}
+
+
+def _island_class(v):
+    m = v & 0x3FF
+    if m in ISLAND_WATER:
+        return "W"
+    if m in ISLAND_ROCK and (v >> 10) & 3 == 1:
+        return "R"
+    return "F"
+
+
+def learn_island(names):
+    """For rock and water cells: key = class of the 8 neighbours (F floor, R rock, W water)."""
+    from collections import Counter
+    dirs = [(-1, -1), (0, -1), (1, -1), (-1, 0), (1, 0), (-1, 1), (0, 1), (1, 1)]
+    seen = {}
+    for name, w, h in names:
+        g = read_layout(name, w, h)
+        for y in range(h):
+            for x in range(w):
+                me = _island_class(g[y][x])
+                if me == "F":
+                    continue
+                key = (me,) + tuple(_island_class(g[y + dy][x + dx]) if 0 <= x + dx < w and 0 <= y + dy < h else "W"
+                                    for dx, dy in dirs)
+                seen.setdefault(key, Counter())[g[y][x]] += 1
+    return {k: c.most_common(1)[0][0] for k, c in seen.items()}
+
+
+def island_autotile(c, cls, table, rock, water):
+    """cls[(x, y)] in F/R/W. Rock and water cells get the learned block for their neighbourhood."""
+    dirs = [(-1, -1), (0, -1), (1, -1), (-1, 0), (1, 0), (-1, 1), (0, 1), (1, 1)]
+    for (x, y), me in cls.items():
+        if me == "F":
+            continue
+        nb = tuple(cls.get((x + dx, y + dy), "W" if me == "W" else "R") for dx, dy in dirs)
+        v = table.get((me,) + nb)
+        if v is None:   # same direct neighbours, any corners
+            best = [val for k, val in table.items()
+                    if k[0] == me and (k[2], k[4], k[5], k[7]) == (nb[1], nb[3], nb[4], nb[6])]
+            v = best[0] if best else (rock if me == "R" else water)
+        if me == "W" and not any(n != "W" for n in nb):
+            v = water
+        c.set(x, y, v)
+
+
+def sturmfels():
+    W, H = 36, 32
+    cx, cy = 18, 17
+    cls = {}
+    for y in range(H):
+        for x in range(W):
+            d = (abs(x + 0.5 - cx) / 15.0) ** 4 + (abs(y + 0.5 - cy) / 12.5) ** 4
+            inner = (abs(x + 0.5 - cx) / 12.5) ** 4 + (abs(y + 0.5 - cy) / 10.0) ** 4
+            cls[(x, y)] = "W" if d >= 1 else ("R" if inner >= 1 else "F")
+    # landing beach in the north (from Route 11), and two rock spurs inside the island
+    for y in range(0, 12):
+        for x in range(15, 21):
+            if cls[(x, y)] != "W":
+                cls[(x, y)] = "F"
+    for (x, y) in cells_rect(7, 13, 5, 4) | cells_rect(24, 18, 4, 5) | cells_rect(15, 23, 6, 2):
+        cls[(x, y)] = "R"
+    c = Canvas(W, H, WATER)
+    rock = typ(0x071)
+    island_autotile(c, cls, learn_island([("NavelRock_Exterior", 21, 24), ("BirthIsland_Exterior", 30, 30)]),
+                    rock, WATER)
+    floor = {p for p, k in cls.items() if k == "F"}
+    for (x, y) in floor:
+        c.set(x, y, GRASS)
+    # sandy landing: the top row of the beach meets the sea
+    top = min(y for (x, y) in floor if 15 <= x < 21)
+    for (x, y) in floor:
+        if 15 <= x < 21 and y <= top + 2:
+            c.set(x, y, SANDBANK_TOP[1] if y == top else SAND)
+    # storm-flattened tall grass between the rocks
+    for (x, y) in floor:
+        if y >= top + 4 and (6 <= x <= 13 or 22 <= x <= 30) and (x, y) not in cells_rect(5, 12, 8, 6):
+            c.set(x, y, TALL_GRASS)
+    for x, y in ((13, 9), (22, 10), (9, 20), (28, 14)):
+        c.set(x, y, BOULDER)
+    border = [[WATER, WATER], [WATER, WATER]]
+
+    obj = [
+        npc("OBJ_EVENT_GFX_SCIENTIST_2", 18, 11, "MOVEMENT_TYPE_FACE_DOWN", 0, 0, "HalunaSturmfels_EventScript_Scientist"),
+        npc("OBJ_EVENT_GFX_HIKER", 18, 20, "MOVEMENT_TYPE_WANDER_UP_AND_DOWN", 0, 2, "HalunaSturmfels_EventScript_Hiker"),
+        npc("OBJ_EVENT_GFX_BREAKABLE_ROCK", 12, 12, "MOVEMENT_TYPE_LOOK_AROUND", 0, 0, "EventScript_RockSmash", flag="FLAG_TEMP_11"),
+        npc("OBJ_EVENT_GFX_BREAKABLE_ROCK", 23, 17, "MOVEMENT_TYPE_LOOK_AROUND", 0, 0, "EventScript_RockSmash", flag="FLAG_TEMP_12"),
+        npc("OBJ_EVENT_GFX_BREAKABLE_ROCK", 14, 22, "MOVEMENT_TYPE_LOOK_AROUND", 0, 0, "EventScript_RockSmash", flag="FLAG_TEMP_13"),
+    ]
+    return dict(
+        name="HalunaSturmfels", id="MAP_HALUNA_STURMFELS",
+        mapsec="MAPSEC_HALUNA_STURMFELS", music="MUS_HALUNA_ROUTE", map_type="MAP_TYPE_ROUTE",
+        secondary="gTileset_Dewford", canvas=c, border=border, weather="WEATHER_RAIN_THUNDERSTORM",
+        objects=obj, warps=[], bg=[], connections=[],
+        scripts=STURMFELS_SCRIPTS,
+    )
+
+
+STURMFELS_SCRIPTS = """HalunaSturmfels_MapScripts::
+	.byte 0
+
+HalunaSturmfels_EventScript_Scientist::
+	msgbox HalunaSturmfels_Text_Scientist, MSGBOX_NPC
+	end
+
+HalunaSturmfels_EventScript_Hiker::
+	msgbox HalunaSturmfels_Text_Hiker, MSGBOX_NPC
+	end
+
+HalunaSturmfels_Text_Scientist:
+	.string "Über Sturmfels blitzt es fast\\n"
+	.string "jeden Tag. Die Elektro-Pokémon hier\\l"
+	.string "laden sich an den Blitzen auf!$"
+
+HalunaSturmfels_Text_Hiker:
+	.string "Bei diesem Wetter fliegen nur\\n"
+	.string "Kramurx und Krarmor. Selbst die\\l"
+	.string "Wingull bleiben zu Hause.$"
+"""
+
 def duenenposten_interiors():
     town, sec, mus = "MAP_HALUNA_DUENENPOSTEN", "MAPSEC_HALUNA_DUENENPOSTEN", "MUS_HALUNA_TOWN"
     pc = nurse_room("HalunaDuenenposten_PokemonCenter_1F", "MAP_HALUNA_DUENENPOSTEN_POKEMON_CENTER_1F",
@@ -3424,7 +3551,7 @@ def write_map_json(m, layout_id):
             f.write(text)
 
 
-MAPS = [muschelbucht, route1, palmenhain, route2, korallenriff, aschental, route3, glutkrater, thermalstadt, route4, fallhoehe, route5, lianendorf, dschungelruinen, route6, duenenposten, route7, sternhafen, salzhoehle, salzhoehle_kammer, route8, himmelspfad, gipfelliga, perlendorf, route9, mondgrotte, bluetenhain, route10]
+MAPS = [muschelbucht, route1, palmenhain, route2, korallenriff, aschental, route3, glutkrater, thermalstadt, route4, fallhoehe, route5, lianendorf, dschungelruinen, route6, duenenposten, route7, sternhafen, salzhoehle, salzhoehle_kammer, route8, himmelspfad, gipfelliga, perlendorf, route9, mondgrotte, bluetenhain, route10, sturmfels]
 INTERIORS = [muschelbucht_interiors, palmenhain_interiors, aschental_interiors, thermalstadt_interiors, fallhoehe_interiors, lianendorf_interiors, duenenposten_interiors, sternhafen_interiors, gipfelliga_interiors, perlendorf_interiors, bluetenhain_interiors]
 
 HEAL_LOCATIONS = [

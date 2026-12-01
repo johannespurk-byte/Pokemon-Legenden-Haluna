@@ -39560,6 +39560,105 @@
               }
             ]
           }
+        },
+        {
+          "map": "MAP_HALUNA_STURMFELS",
+          "base_label": "gHalunaSturmfels",
+          "land_mons": {
+            "encounter_rate": 20,
+            "mons": [
+              {
+                "min_level": 36,
+                "max_level": 39,
+                "species": "SPECIES_WATTREL"
+              },
+              {
+                "min_level": 36,
+                "max_level": 39,
+                "species": "SPECIES_PAWMI"
+              },
+              {
+                "min_level": 36,
+                "max_level": 39,
+                "species": "SPECIES_TYNAMO"
+              },
+              {
+                "min_level": 36,
+                "max_level": 39,
+                "species": "SPECIES_HELIOPTILE"
+              },
+              {
+                "min_level": 37,
+                "max_level": 40,
+                "species": "SPECIES_EMOLGA"
+              },
+              {
+                "min_level": 37,
+                "max_level": 40,
+                "species": "SPECIES_ROOKIDEE"
+              },
+              {
+                "min_level": 37,
+                "max_level": 40,
+                "species": "SPECIES_NOIBAT"
+              },
+              {
+                "min_level": 37,
+                "max_level": 40,
+                "species": "SPECIES_BLITZLE"
+              },
+              {
+                "min_level": 38,
+                "max_level": 41,
+                "species": "SPECIES_KILOWATTREL"
+              },
+              {
+                "min_level": 38,
+                "max_level": 41,
+                "species": "SPECIES_CORVISQUIRE"
+              },
+              {
+                "min_level": 38,
+                "max_level": 41,
+                "species": "SPECIES_ZEBSTRIKA"
+              },
+              {
+                "min_level": 39,
+                "max_level": 42,
+                "species": "SPECIES_NOIVERN"
+              }
+            ]
+          },
+          "rock_smash_mons": {
+            "encounter_rate": 20,
+            "mons": [
+              {
+                "min_level": 36,
+                "max_level": 42,
+                "species": "SPECIES_ROGGENROLA"
+              },
+              {
+                "min_level": 36,
+                "max_level": 42,
+                "species": "SPECIES_GEODUDE_ALOLA"
+              },
+              {
+                "min_level": 36,
+                "max_level": 42,
+                "species": "SPECIES_NOSEPASS"
+              },
+              {
+                "min_level": 36,
+                "max_level": 42,
+                "species": "SPECIES_KLAWF"
+              },
+              {
+                "min_level": 36,
+                "max_level": 42,
+                "species": "SPECIES_STONJOURNER"
+              }
+            ]
+          }
         }
       ]
     },
