@@ -222,3 +222,132 @@ HalunaRouteTrainer_Cindy1_Text_Defeat:
 HalunaRouteTrainer_Cindy1_Text_Post:
 	.string "Gufa spucken ihre Innereien aus,\n"
 	.string "wenn man drauftritt. Igitt!$"
+
+HalunaRouteTrainer_Jose_EventScript::
+	trainerbattle_single TRAINER_JOSE, HalunaRouteTrainer_Jose_Text_Intro, HalunaRouteTrainer_Jose_Text_Defeat
+	msgbox HalunaRouteTrainer_Jose_Text_Post, MSGBOX_AUTOCLOSE
+	end
+
+HalunaRouteTrainer_Jose_Text_Intro:
+	.string "Im Nebelwald krabbelt es überall!\n"
+	.string "Meine Käfer sind die besten!$"
+
+HalunaRouteTrainer_Jose_Text_Defeat:
+	.string "Zerquetscht…$"
+
+HalunaRouteTrainer_Jose_Text_Post:
+	.string "Mantidea sehen aus wie Blätter.\n"
+	.string "Man übersieht sie leicht.$"
+
+HalunaRouteTrainer_Karen1_EventScript::
+	trainerbattle_single TRAINER_KAREN_1, HalunaRouteTrainer_Karen1_Text_Intro, HalunaRouteTrainer_Karen1_Text_Defeat
+	msgbox HalunaRouteTrainer_Karen1_Text_Post, MSGBOX_AUTOCLOSE
+	end
+
+HalunaRouteTrainer_Karen1_Text_Intro:
+	.string "Am Teich ist es so schön. Lass\n"
+	.string "uns hier kämpfen!$"
+
+HalunaRouteTrainer_Karen1_Text_Defeat:
+	.string "Mein Picknick ist ruiniert!$"
+
+HalunaRouteTrainer_Karen1_Text_Post:
+	.string "Curelei sammeln Blumen und\n"
+	.string "verschenken sie. Wie süß!$"
+
+HalunaRouteTrainer_Joey_EventScript::
+	trainerbattle_single TRAINER_JOEY, HalunaRouteTrainer_Joey_Text_Intro, HalunaRouteTrainer_Joey_Text_Defeat
+	msgbox HalunaRouteTrainer_Joey_Text_Post, MSGBOX_AUTOCLOSE
+	end
+
+HalunaRouteTrainer_Joey_Text_Intro:
+	.string "Ich zelte schon drei Wochen im\n"
+	.string "Dschungel. Ich bin bereit!$"
+
+HalunaRouteTrainer_Joey_Text_Defeat:
+	.string "Zelt eingestürzt…$"
+
+HalunaRouteTrainer_Joey_Text_Post:
+	.string "Quartermak spielen gerne Ball.\n"
+	.string "Mit Beeren, meistens.$"
+
+HalunaRouteTrainer_Clark_EventScript::
+	trainerbattle_single TRAINER_CLARK, HalunaRouteTrainer_Clark_Text_Intro, HalunaRouteTrainer_Clark_Text_Defeat
+	msgbox HalunaRouteTrainer_Clark_Text_Post, MSGBOX_AUTOCLOSE
+	end
+
+HalunaRouteTrainer_Clark_Text_Intro:
+	.string "Diese Ruinen sind älter als das\n"
+	.string "Archipel! Störe meine Forschung\l"
+	.string "nicht!$"
+
+HalunaRouteTrainer_Clark_Text_Defeat:
+	.string "Meine Notizen sind durcheinander!$"
+
+HalunaRouteTrainer_Clark_Text_Post:
+	.string "Die Pfeiler in der großen Halle\n"
+	.string "erzählen eine alte Geschichte.$"
+
+HalunaRouteTrainer_Jerry1_EventScript::
+	trainerbattle_single TRAINER_JERRY_1, HalunaRouteTrainer_Jerry1_Text_Intro, HalunaRouteTrainer_Jerry1_Text_Defeat
+	msgbox HalunaRouteTrainer_Jerry1_Text_Post, MSGBOX_AUTOCLOSE
+	end
+
+HalunaRouteTrainer_Jerry1_Text_Intro:
+	.string "Hihihi… Die Geister der Ruinen\n"
+	.string "haben dich schon erwartet…$"
+
+HalunaRouteTrainer_Jerry1_Text_Defeat:
+	.string "Die Geister lachen über mich…$"
+
+HalunaRouteTrainer_Jerry1_Text_Post:
+	.string "Mimigma will nur Freunde finden.\n"
+	.string "Aber niemand traut sich…$"
+
+HalunaRouteTrainer_Isaiah1_EventScript::
+	trainerbattle_single TRAINER_ISAIAH_1, HalunaRouteTrainer_Isaiah1_Text_Intro, HalunaRouteTrainer_Isaiah1_Text_Defeat
+	msgbox HalunaRouteTrainer_Isaiah1_Text_Post, MSGBOX_AUTOCLOSE
+	end
+
+HalunaRouteTrainer_Isaiah1_Text_Intro:
+	.string "Hier zwischen den Inseln ist die\n"
+	.string "Strömung stark. Halte mit!$"
+
+HalunaRouteTrainer_Isaiah1_Text_Defeat:
+	.string "Abgetrieben…$"
+
+HalunaRouteTrainer_Isaiah1_Text_Post:
+	.string "Im Westen liegt die Sichelinsel.\n"
+	.string "Dort ist es heiß und trocken.$"
+
+HalunaRouteTrainer_Lydia1_EventScript::
+	trainerbattle_single TRAINER_LYDIA_1, HalunaRouteTrainer_Lydia1_Text_Intro, HalunaRouteTrainer_Lydia1_Text_Defeat
+	msgbox HalunaRouteTrainer_Lydia1_Text_Post, MSGBOX_AUTOCLOSE
+	end
+
+HalunaRouteTrainer_Lydia1_Text_Intro:
+	.string "Ich schwimme jeden Tag zur\n"
+	.string "Blüteninsel und zurück!$"
+
+HalunaRouteTrainer_Lydia1_Text_Defeat:
+	.string "Mir ist schwindelig…$"
+
+HalunaRouteTrainer_Lydia1_Text_Post:
+	.string "Auf der Blüteninsel riecht es wie\n"
+	.string "in einem Blumenladen!$"
+
+HalunaRouteTrainer_Dylan1_EventScript::
+	trainerbattle_single TRAINER_DYLAN_1, HalunaRouteTrainer_Dylan1_Text_Intro, HalunaRouteTrainer_Dylan1_Text_Defeat
+	msgbox HalunaRouteTrainer_Dylan1_Text_Post, MSGBOX_AUTOCLOSE
+	end
+
+HalunaRouteTrainer_Dylan1_Text_Intro:
+	.string "Endlich jemand zum Kämpfen! Die\n"
+	.string "Fische beißen heute nicht.$"
+
+HalunaRouteTrainer_Dylan1_Text_Defeat:
+	.string "Schnur gerissen!$"
+
+HalunaRouteTrainer_Dylan1_Text_Post:
+	.string "Mit der Superangel fängt man hier\n"
+	.string "sogar Riesakuda. Viel Glück!$"

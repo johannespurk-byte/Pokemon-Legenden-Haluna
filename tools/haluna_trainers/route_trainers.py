@@ -33,6 +33,8 @@ CLASSES = {
     "picnicker": ("Picnicker", "Picnicker", "Female", "Girl", "OBJ_EVENT_GFX_PICNICKER"),
     "camper": ("Camper", "Camper", "Male", "Male", "OBJ_EVENT_GFX_CAMPER"),
     "kindler": ("Kindler", "Kindler", "Male", "Hiker", "OBJ_EVENT_GFX_MANIAC"),
+    "ruinmaniac": ("Ruin Maniac", "Ruin Maniac", "Male", "Hiker", "OBJ_EVENT_GFX_HIKER"),
+    "hexmaniac": ("Hex Maniac", "Hex Maniac", "Female", "Suspicious", "OBJ_EVENT_GFX_HEX_MANIAC"),
 }
 
 
@@ -112,6 +114,45 @@ ROUTES = {
           ["Ich habe mir eine eigene Sandbank", "gesucht. Und dich gefunden!"],
           ["Weggespült!"],
           ["Gufa spucken ihre Innereien aus,", "wenn man drauftritt. Igitt!"]),
+    ],
+    # ------------------------------------------------------------ Nebelwaldinsel
+    "MAP_HALUNA_ROUTE_5": [
+        t("TRAINER_JOSE", "FELIX", "bug", 22, 18, "DOWN", 3, [("Dewpider", 25), ("Fomantis", 25), ("Cutiefly", 26)],
+          ["Im Nebelwald krabbelt es überall!", "Meine Käfer sind die besten!"],
+          ["Zerquetscht…"],
+          ["Mantidea sehen aus wie Blätter.", "Man übersieht sie leicht."]),
+        t("TRAINER_KAREN_1", "SOPHIE", "picnicker", 26, 9, "LEFT", 3, [("Bounsweet", 25), ("Comfey", 26)],
+          ["Am Teich ist es so schön. Lass", "uns hier kämpfen!"],
+          ["Mein Picknick ist ruiniert!"],
+          ["Curelei sammeln Blumen und", "verschenken sie. Wie süß!"]),
+        t("TRAINER_JOEY", "JAKOB", "camper", 4, 13, "RIGHT", 3, [("Pikipek", 25), ("Passimian", 27)],
+          ["Ich zelte schon drei Wochen im", "Dschungel. Ich bin bereit!"],
+          ["Zelt eingestürzt…"],
+          ["Quartermak spielen gerne Ball.", "Mit Beeren, meistens."]),
+    ],
+    "MAP_HALUNA_DSCHUNGELRUINEN": [
+        t("TRAINER_CLARK", "ARNO", "ruinmaniac", 12, 12, "DOWN", 3, [("Sandygast", 28), ("Golett", 28)],
+          ["Diese Ruinen sind älter als das", "Archipel! Störe meine Forschung", "nicht!"],
+          ["Meine Notizen sind durcheinander!"],
+          ["Die Pfeiler in der großen Halle", "erzählen eine alte Geschichte."]),
+        t("TRAINER_JERRY_1", "ZORA", "hexmaniac", 23, 4, "DOWN", 3, [("Mimikyu", 29), ("Dhelmise", 29)],
+          ["Hihihi… Die Geister der Ruinen", "haben dich schon erwartet…"],
+          ["Die Geister lachen über mich…"],
+          ["Mimigma will nur Freunde finden.", "Aber niemand traut sich…"]),
+    ],
+    "MAP_HALUNA_ROUTE_6": [
+        t("TRAINER_ISAIAH_1", "PAUL", "swimmer_m", 14, 6, "RIGHT", 3, [("Wishiwashi", 28), ("Mareanie", 29)],
+          ["Hier zwischen den Inseln ist die", "Strömung stark. Halte mit!"],
+          ["Abgetrieben…"],
+          ["Im Westen liegt die Sichelinsel.", "Dort ist es heiß und trocken."], water=True),
+        t("TRAINER_LYDIA_1", "EMMA", "swimmer_f", 40, 8, "DOWN", 3, [("Finizen", 29), ("Alomomola", 30)],
+          ["Ich schwimme jeden Tag zur", "Blüteninsel und zurück!"],
+          ["Mir ist schwindelig…"],
+          ["Auf der Blüteninsel riecht es wie", "in einem Blumenladen!"], water=True),
+        t("TRAINER_DYLAN_1", "HENRI", "fisher", 53, 13, "DOWN", 3, [("Bruxish", 30), ("Clauncher", 30), ("Skrelp", 30)],
+          ["Endlich jemand zum Kämpfen! Die", "Fische beißen heute nicht."],
+          ["Schnur gerissen!"],
+          ["Mit der Superangel fängt man hier", "sogar Riesakuda. Viel Glück!"]),
     ],
 }
 
