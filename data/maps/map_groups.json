@@ -1228,6 +1228,11 @@
     "HalunaPerlendorf_Perlenhalle",
     "HalunaPerlendorf_House2",
     "HalunaRoute9",
-    "HalunaMondgrotte"
+    "HalunaMondgrotte",
+    "HalunaBluetenhain",
+    "HalunaBluetenhain_PokemonCenter_1F",
+    "HalunaBluetenhain_Mart",
+    "HalunaBluetenhain_House1",
+    "HalunaBluetenhain_House2"
   ]
 }

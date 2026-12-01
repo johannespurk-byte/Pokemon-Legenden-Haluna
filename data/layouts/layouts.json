@@ -9609,6 +9609,17 @@
       "border_filepath": "data/layouts/HalunaMondgrotte/border.bin",
       "blockdata_filepath": "data/layouts/HalunaMondgrotte/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_HALUNA_BLUETENHAIN",
+      "name": "HalunaBluetenhain_Layout",
+      "width": 32,
+      "height": 30,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Petalburg",
+      "border_filepath": "data/layouts/HalunaBluetenhain/border.bin",
+      "blockdata_filepath": "data/layouts/HalunaBluetenhain/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

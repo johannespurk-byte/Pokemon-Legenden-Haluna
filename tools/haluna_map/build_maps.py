@@ -2964,6 +2964,147 @@ HalunaMondgrotte_Text_HexManiac:
 	.string "beide gleichzeitig…$"
 """
 
+
+# --------------------------------------------------------------------------
+# Zusatzinsel Blueteninsel: Bluetenhain - Dorf zwischen Blumenwiesen
+# --------------------------------------------------------------------------
+PB = read_layout("PetalburgCity", 30, 30)
+FLOWER_PC = cut(PB, 19, 13, 4, 4)         # door at local (1, 3)
+FLOWER_MART = MART                         # Oldale's mart, same tileset; door at local (1, 3)
+FLOWER_HOUSE_A = cut(PB, 9, 16, 4, 4)     # door at local (1, 3)
+FLOWER_HOUSE_B = cut(PB, 19, 21, 4, 4)    # door at local (1, 3)
+
+
+def bluetenhain():
+    W, H = 32, 30
+    c = Canvas(W, H, GRASS)
+    c.rect(0, 0, W, 2, forest)
+    c.rect(0, 2, 2, 23, forest)
+    c.rect(W - 2, 2, 2, 23, forest)
+    # sandy paths: down the middle to the beach, and two cross streets
+    paths = (cells_rect(14, 2, 2, 23) | cells_rect(4, 12, 24, 2) | cells_rect(4, 19, 24, 2)
+             | cells_rect(10, 11, 1, 1) | cells_rect(19, 11, 1, 1))
+    autotile(c, paths, SAND_PATCH)
+    c.stamp(9, 8, FLOWER_PC)              # door (10, 11)
+    c.stamp(18, 8, FLOWER_MART)           # door (19, 11)
+    c.stamp(5, 15, FLOWER_HOUSE_A)        # door (6, 18)
+    c.stamp(22, 15, FLOWER_HOUSE_B)       # door (23, 18)
+    # pond in the north-west, flower beds and the big blossom meadows (tall grass)
+    patch(c, 3, 3, 8, 4, POND)
+    for x in range(18, 28):
+        for y in (4, 5):
+            c.set(x, y, FLOWERS)
+    c.rect(3, 21, 10, 3, TALL_GRASS)
+    c.rect(18, 21, 10, 3, TALL_GRASS)
+    for x, y in ((3, 14), (12, 15), (17, 15), (28, 14), (12, 22), (17, 22), (3, 10), (27, 10), (21, 7), (13, 6)):
+        c.set(x, y, FLOWERS)
+    c.set(16, 3, SIGN)
+    # beach and the sea in the south (Route 10 leaves to the south)
+    c.rect(0, 24, W, 1, SAND)
+    c.rect(0, 25, W, 1, SHORE_TOP)
+    c.rect(0, 26, W, H - 26, WATER)
+    for x in (14, 15):
+        c.set(x, 24, SAND)
+    border = [[WATER, WATER], [WATER, WATER]]
+
+    obj = [
+        npc("OBJ_EVENT_GFX_LASS", 22, 6, "MOVEMENT_TYPE_WANDER_LEFT_AND_RIGHT", 3, 0, "HalunaBluetenhain_EventScript_Lass"),
+        npc("OBJ_EVENT_GFX_OLD_WOMAN", 11, 5, "MOVEMENT_TYPE_FACE_LEFT", 0, 0, "HalunaBluetenhain_EventScript_OldWoman"),
+        npc("OBJ_EVENT_GFX_BUG_CATCHER", 8, 20, "MOVEMENT_TYPE_WANDER_LEFT_AND_RIGHT", 2, 0, "HalunaBluetenhain_EventScript_BugCatcher"),
+        npc("OBJ_EVENT_GFX_GIRL_3", 25, 13, "MOVEMENT_TYPE_WANDER_AROUND", 1, 0, "HalunaBluetenhain_EventScript_Girl"),
+    ]
+    bg = [
+        sign(16, 3, "HalunaBluetenhain_EventScript_TownSign"),
+        sign(11, 11, "Common_EventScript_ShowPokemonCenterSign", facing="BG_EVENT_PLAYER_FACING_NORTH"),
+        sign(20, 11, "Common_EventScript_ShowPokemartSign", facing="BG_EVENT_PLAYER_FACING_NORTH"),
+    ]
+    return dict(
+        name="HalunaBluetenhain", id="MAP_HALUNA_BLUETENHAIN",
+        mapsec="MAPSEC_HALUNA_BLUETENHAIN", music="MUS_HALUNA_TOWN", map_type="MAP_TYPE_TOWN",
+        secondary="gTileset_Petalburg", canvas=c, border=border,
+        objects=obj, bg=bg,
+        warps=[door(10, 11, "MAP_HALUNA_BLUETENHAIN_POKEMON_CENTER_1F"),
+               door(19, 11, "MAP_HALUNA_BLUETENHAIN_MART"),
+               door(6, 18, "MAP_HALUNA_BLUETENHAIN_HOUSE1"),
+               door(23, 18, "MAP_HALUNA_BLUETENHAIN_HOUSE2")],
+        connections=[],
+        scripts=BLUETENHAIN_SCRIPTS,
+    )
+
+
+BLUETENHAIN_SCRIPTS = """HalunaBluetenhain_MapScripts::
+	.byte 0
+
+HalunaBluetenhain_EventScript_TownSign::
+	msgbox HalunaBluetenhain_Text_TownSign, MSGBOX_SIGN
+	end
+
+HalunaBluetenhain_EventScript_Lass::
+	msgbox HalunaBluetenhain_Text_Lass, MSGBOX_NPC
+	end
+
+HalunaBluetenhain_EventScript_OldWoman::
+	msgbox HalunaBluetenhain_Text_OldWoman, MSGBOX_NPC
+	end
+
+HalunaBluetenhain_EventScript_BugCatcher::
+	msgbox HalunaBluetenhain_Text_BugCatcher, MSGBOX_NPC
+	end
+
+HalunaBluetenhain_EventScript_Girl::
+	msgbox HalunaBluetenhain_Text_Girl, MSGBOX_NPC
+	end
+
+HalunaBluetenhain_Text_TownSign:
+	.string "BLÜTENHAIN\\n"
+	.string "“Hier blüht es das ganze Jahr.”$"
+
+HalunaBluetenhain_Text_Lass:
+	.string "Jede Blume hier hat ihr eigenes\\n"
+	.string "Flabébé. Ich habe schon fünf\\l"
+	.string "Farben gezählt!$"
+
+HalunaBluetenhain_Text_OldWoman:
+	.string "Im Teich wachsen Seerosen. Darauf\\n"
+	.string "sitzen manchmal Loturzel und\\l"
+	.string "sonnen sich.$"
+
+HalunaBluetenhain_Text_BugCatcher:
+	.string "In den Blumenwiesen leben Wommel!\\n"
+	.string "Sie sind winzig, aber stechen\\l"
+	.string "ganz schön zu.$"
+
+HalunaBluetenhain_Text_Girl:
+	.string "Ein Curelei hat mir einen\\n"
+	.string "Blumenkranz geschenkt. Ich trage\\l"
+	.string "ihn jeden Tag!$"
+"""
+
+
+def bluetenhain_interiors():
+    town, sec, mus = "MAP_HALUNA_BLUETENHAIN", "MAPSEC_HALUNA_BLUETENHAIN", "MUS_HALUNA_TOWN"
+    pc = nurse_room("HalunaBluetenhain_PokemonCenter_1F", "MAP_HALUNA_BLUETENHAIN_POKEMON_CENTER_1F",
+                    town, 0, sec, "MUS_POKE_CENTER", "HEAL_LOCATION_HALUNA_BLUETENHAIN", "OBJ_EVENT_GFX_LASS",
+                    s("Schwester Joy stellt jeden Tag", "frische Blumen auf den Tresen.", "Das beruhigt die Pokémon!"))
+    P = "HalunaBluetenhain_Mart"
+    mart = interior(P, "MAP_HALUNA_BLUETENHAIN_MART", "PetalburgCity_Mart", town, 1, sec, "MUS_POKE_MART",
+                    [npc("OBJ_EVENT_GFX_MART_EMPLOYEE", 1, 3, "MOVEMENT_TYPE_FACE_RIGHT", 0, 0, P + "_EventScript_Clerk"),
+                     npc("OBJ_EVENT_GFX_WOMAN_2", 5, 5, "MOVEMENT_TYPE_WANDER_AROUND", 1, 1, P + "_EventScript_Npc")],
+                    scripts=mart_scripts(P, ["POKE_BALL", "GREAT_BALL", "ULTRA_BALL", "NEST_BALL", "SUPER_POTION",
+                                             "HYPER_POTION", "FULL_HEAL", "REVIVE", "SUPER_REPEL", "MAX_REPEL"],
+                                         s("Nestbälle fangen junge Pokémon", "besonders gut. Perfekt für die", "Blumenwiesen!")))
+    h1 = talk_room("HalunaBluetenhain_House1", "MAP_HALUNA_BLUETENHAIN_HOUSE1", "PetalburgCity_House1",
+                   town, 2, sec, mus, [
+        ("OBJ_EVENT_GFX_OLD_MAN", 3, 3, "MOVEMENT_TYPE_FACE_DOWN",
+         s("Ich züchte Blumen, seit ich ein", "kleiner Junge war. Mein Fruyal", "hilft mir beim Gießen.")),
+    ])
+    h2 = talk_room("HalunaBluetenhain_House2", "MAP_HALUNA_BLUETENHAIN_HOUSE2", "PetalburgCity_House2",
+                   town, 3, sec, mus, [
+        ("OBJ_EVENT_GFX_WOMAN_5", 4, 4, "MOVEMENT_TYPE_WANDER_AROUND",
+         s("Hisui-Silvarro tanzen nur im", "Morgentau. Steh früh auf, wenn", "du eines sehen willst!")),
+    ])
+    return [pc, mart, h1, h2]
+
 def duenenposten_interiors():
     town, sec, mus = "MAP_HALUNA_DUENENPOSTEN", "MAPSEC_HALUNA_DUENENPOSTEN", "MUS_HALUNA_TOWN"
     pc = nurse_room("HalunaDuenenposten_PokemonCenter_1F", "MAP_HALUNA_DUENENPOSTEN_POKEMON_CENTER_1F",
@@ -3222,8 +3363,8 @@ def write_map_json(m, layout_id):
             f.write(text)
 
 
-MAPS = [muschelbucht, route1, palmenhain, route2, korallenriff, aschental, route3, glutkrater, thermalstadt, route4, fallhoehe, route5, lianendorf, dschungelruinen, route6, duenenposten, route7, sternhafen, salzhoehle, salzhoehle_kammer, route8, himmelspfad, gipfelliga, perlendorf, route9, mondgrotte]
-INTERIORS = [muschelbucht_interiors, palmenhain_interiors, aschental_interiors, thermalstadt_interiors, fallhoehe_interiors, lianendorf_interiors, duenenposten_interiors, sternhafen_interiors, gipfelliga_interiors, perlendorf_interiors]
+MAPS = [muschelbucht, route1, palmenhain, route2, korallenriff, aschental, route3, glutkrater, thermalstadt, route4, fallhoehe, route5, lianendorf, dschungelruinen, route6, duenenposten, route7, sternhafen, salzhoehle, salzhoehle_kammer, route8, himmelspfad, gipfelliga, perlendorf, route9, mondgrotte, bluetenhain]
+INTERIORS = [muschelbucht_interiors, palmenhain_interiors, aschental_interiors, thermalstadt_interiors, fallhoehe_interiors, lianendorf_interiors, duenenposten_interiors, sternhafen_interiors, gipfelliga_interiors, perlendorf_interiors, bluetenhain_interiors]
 
 HEAL_LOCATIONS = [
     {"id": "HEAL_LOCATION_HALUNA_MUSCHELBUCHT", "map": "MAP_HALUNA_MUSCHELBUCHT", "x": 4, "y": 14,
@@ -3256,6 +3397,9 @@ HEAL_LOCATIONS = [
     {"id": "HEAL_LOCATION_HALUNA_PERLENDORF", "map": "MAP_HALUNA_PERLENDORF", "x": 17, "y": 10,
      "respawn_map": "MAP_HALUNA_PERLENDORF_POKEMON_CENTER_1F",
      "respawn_npc": "LOCALID_HALUNA_PERLENDORF_POKEMON_CENTER_1F_NURSE"},
+    {"id": "HEAL_LOCATION_HALUNA_BLUETENHAIN", "map": "MAP_HALUNA_BLUETENHAIN", "x": 10, "y": 12,
+     "respawn_map": "MAP_HALUNA_BLUETENHAIN_POKEMON_CENTER_1F",
+     "respawn_npc": "LOCALID_HALUNA_BLUETENHAIN_POKEMON_CENTER_1F_NURSE"},
 ]
 
 
