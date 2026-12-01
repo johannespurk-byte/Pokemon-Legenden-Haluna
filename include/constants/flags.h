@@ -64,10 +64,10 @@
 #define FLAG_VISITED_HALUNA_PERLENDORF 0x2A // Pokemon Legenden Haluna: Fly destination
 #define FLAG_VISITED_HALUNA_BLUETENHAIN 0x2B // Pokemon Legenden Haluna: Fly destination
 #define FLAG_VISITED_HALUNA_STERNENATOLL 0x2C // Pokemon Legenden Haluna: Fly destination
-#define FLAG_UNUSED_0x02D    0x2D // Unused Flag
-#define FLAG_UNUSED_0x02E    0x2E // Unused Flag
-#define FLAG_UNUSED_0x02F    0x2F // Unused Flag
-#define FLAG_UNUSED_0x030    0x30 // Unused Flag
+#define FLAG_HALUNA_MET_TAPU_KOKO 0x2D // Pokemon Legenden Haluna: guardian in the Waechterschrein
+#define FLAG_HALUNA_MET_TAPU_LELE 0x2E // Pokemon Legenden Haluna: guardian in the Waechterschrein
+#define FLAG_HALUNA_MET_TAPU_BULU 0x2F // Pokemon Legenden Haluna: guardian in the Waechterschrein
+#define FLAG_HALUNA_MET_TAPU_FINI 0x30 // Pokemon Legenden Haluna: guardian in the Waechterschrein
 #define FLAG_UNUSED_0x031    0x31 // Unused Flag
 #define FLAG_UNUSED_0x032    0x32 // Unused Flag
 #define FLAG_UNUSED_0x033    0x33 // Unused Flag

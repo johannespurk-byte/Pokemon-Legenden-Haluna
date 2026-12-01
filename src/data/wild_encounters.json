@@ -40179,6 +40179,135 @@
               }
             ]
           }
+        },
+        {
+          "map": "MAP_HALUNA_WAECHTERSCHREIN",
+          "base_label": "gHalunaWaechterschrein",
+          "land_mons": {
+            "encounter_rate": 20,
+            "mons": [
+              {
+                "min_level": 62,
+                "max_level": 66,
+                "species": "SPECIES_ORICORIO"
+              },
+              {
+                "min_level": 62,
+                "max_level": 66,
+                "species": "SPECIES_ORICORIO_PAU"
+              },
+              {
+                "min_level": 62,
+                "max_level": 66,
+                "species": "SPECIES_ORICORIO_POM_POM"
+              },
+              {
+                "min_level": 63,
+                "max_level": 67,
+                "species": "SPECIES_ORICORIO_SENSU"
+              },
+              {
+                "min_level": 63,
+                "max_level": 67,
+                "species": "SPECIES_COMFEY"
+              },
+              {
+                "min_level": 63,
+                "max_level": 67,
+                "species": "SPECIES_MIMIKYU"
+              },
+              {
+                "min_level": 64,
+                "max_level": 68,
+                "species": "SPECIES_ORANGURU"
+              },
+              {
+                "min_level": 64,
+                "max_level": 68,
+                "species": "SPECIES_PASSIMIAN"
+              },
+              {
+                "min_level": 64,
+                "max_level": 68,
+                "species": "SPECIES_TURTONATOR"
+              },
+              {
+                "min_level": 65,
+                "max_level": 69,
+                "species": "SPECIES_DRAMPA"
+              },
+              {
+                "min_level": 65,
+                "max_level": 69,
+                "species": "SPECIES_KOMMO_O"
+              },
+              {
+                "min_level": 66,
+                "max_level": 70,
+                "species": "SPECIES_SALAZZLE"
+              }
+            ]
+          },
+          "rock_smash_mons": {
+            "encounter_rate": 20,
+            "mons": [
+              {
+                "min_level": 62,
+                "max_level": 68,
+                "species": "SPECIES_MINIOR"
+              },
+              {
+                "min_level": 62,
+                "max_level": 68,
+                "species": "SPECIES_CARBINK"
+              },
+              {
+                "min_level": 62,
+                "max_level": 68,
+                "species": "SPECIES_GLIMMORA"
+              },
+              {
+                "min_level": 62,
+                "max_level": 68,
+                "species": "SPECIES_NACLSTACK"
+              },
+              {
+                "min_level": 62,
+                "max_level": 68,
+                "species": "SPECIES_LYCANROC"
+              }
+            ]
+          },
+          "water_mons": {
+            "encounter_rate": 4,
+            "mons": [
+              {
+                "min_level": 62,
+                "max_level": 68,
+                "species": "SPECIES_WISHIWASHI"
+              },
+              {
+                "min_level": 62,
+                "max_level": 68,
+                "species": "SPECIES_PYUKUMUKU"
+              },
+              {
+                "min_level": 62,
+                "max_level": 68,
+                "species": "SPECIES_BRUXISH"
+              },
+              {
+                "min_level": 62,
+                "max_level": 68,
+                "species": "SPECIES_DHELMISE"
+              },
+              {
+                "min_level": 62,
+                "max_level": 68,
+                "species": "SPECIES_LAPRAS"
+              }
+            ]
+          }
         }
       ]
     },

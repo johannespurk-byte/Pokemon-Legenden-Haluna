@@ -9697,6 +9697,17 @@
       "border_filepath": "data/layouts/HalunaUrzeitwald/border.bin",
       "blockdata_filepath": "data/layouts/HalunaUrzeitwald/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_HALUNA_WAECHTERSCHREIN",
+      "name": "HalunaWaechterschrein_Layout",
+      "width": 27,
+      "height": 26,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Cave",
+      "border_filepath": "data/layouts/HalunaWaechterschrein/border.bin",
+      "blockdata_filepath": "data/layouts/HalunaWaechterschrein/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

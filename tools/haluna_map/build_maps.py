@@ -5012,7 +5012,7 @@ def urzeitwald():
         name="HalunaUrzeitwald", id="MAP_HALUNA_URZEITWALD",
         mapsec="MAPSEC_HALUNA_URZEITWALD", music="MUS_HALUNA_ROUTE", map_type="MAP_TYPE_ROUTE",
         secondary="gTileset_Fortree", canvas=c, border=border, weather="WEATHER_SHADE",
-        objects=obj, warps=[], bg=bg,
+        objects=obj, warps=[door(14, 5, "MAP_HALUNA_WAECHTERSCHREIN")], bg=bg,
         connections=[{"map": "MAP_HALUNA_STERNENATOLL", "offset": 0, "direction": "down"}],
         scripts=URZEITWALD_SCRIPTS,
     )
@@ -5048,6 +5048,164 @@ HalunaUrzeitwald_Text_Cooltrainer:
 	.string "Ganz im Norden steht ein alter\\n"
 	.string "Steinhügel. Er ist verschlossen,\\l"
 	.string "aber man hört etwas darin…$"
+"""
+
+
+# --------------------------------------------------------------------------
+# Post-Game: Waechterschrein - Schrein der vier Kapu unter dem Urzeitwald
+# --------------------------------------------------------------------------
+def waechterschrein():
+    W, H = 27, 26
+    floor_tiles = {0x201, 0x207, 0x211}
+    walls = learn_walls(["LAYOUT_ANCIENT_TOMB", "LAYOUT_DESERT_RUINS", "LAYOUT_ISLAND_CAVE",
+                         "LAYOUT_GRANITE_CAVE_1F", "LAYOUT_SEALED_CHAMBER_OUTER_ROOM", "LAYOUT_VICTORY_ROAD_B2F"],
+                        floor_tiles | SEA_FAMILY)
+    FLOOR = typ(0x201)
+    ROCK = typ(0x212) if 0x212 in TYPICAL else walls.get(tuple([False] * 8), 0)
+    floor = (cells_rect(6, 8, 15, 10)          # the great hall with the spring
+             | cells_rect(12, 18, 3, 7)         # passage to the exit
+             | cells_rect(11, 2, 5, 6)          # north alcove (Kapu-Riki)
+             | cells_rect(1, 10, 5, 5)          # west alcove (Kapu-Fala)
+             | cells_rect(21, 10, 5, 5)         # east alcove (Kapu-Toro)
+             | cells_rect(3, 18, 6, 4) | cells_rect(6, 17, 3, 1))   # south-west alcove (Kapu-Kime)
+    lake = cells_rect(10, 11, 7, 4)
+    c = Canvas(W, H, ROCK)
+    wall_autotile(c, floor, walls, ROCK)
+    for (x, y) in floor:
+        c.set(x, y, FLOOR)
+    vr = read_layout("VictoryRoad_B2F", 46, 31)
+    VR = typ_in(vr)
+    cave_water = {0x27B, 0x180, 0x181, 0x189, 0x190, 0x192, 0x198, 0x19A, 0x179}
+    for (x, y) in lake:
+        c.set(x, y, VR[0x27B])
+    water_autotile(c, lake, learn_water([vr], cave_water | {0x0B9, 0x0BB, 0x0B3, 0x0BC, 0x374, 0x375, 0x376,
+                                                            0x150, 0x151, 0x158, 0x159, 0x15A, 0x15B}, cave_water))
+    for (x, y) in floor:
+        if (x, y - 1) in lake and (x, y) not in lake:
+            c.set(x, y, VR[0x357])
+    c.stamp(12, 24, RUIN_EXIT)
+    border = [[ROCK, ROCK], [ROCK, ROCK]]
+
+    obj = []
+    for up, cap, x, y in TAPUS:
+        o = npc(f"OBJ_EVENT_GFX_SPECIES(TAPU_{up})", x, y, "MOVEMENT_TYPE_FACE_DOWN", 0, 0,
+                f"HalunaWaechterschrein_EventScript_Tapu{cap}", flag=f"FLAG_HALUNA_MET_TAPU_{up}")
+        obj.append(o)
+    obj.append(npc("OBJ_EVENT_GFX_OLD_WOMAN", 14, 20, "MOVEMENT_TYPE_FACE_UP", 0, 0, "HalunaWaechterschrein_EventScript_Priestess"))
+    return dict(
+        name="HalunaWaechterschrein", id="MAP_HALUNA_WAECHTERSCHREIN",
+        mapsec="MAPSEC_HALUNA_WAECHTERSCHREIN", music="MUS_SEALED_CHAMBER", map_type="MAP_TYPE_UNDERGROUND",
+        secondary="gTileset_Cave", canvas=c, border=border, weather="WEATHER_NONE",
+        objects=obj, bg=[], connections=[],
+        warps=[door(13, 24, "MAP_HALUNA_URZEITWALD")],
+        scripts=WAECHTERSCHREIN_SCRIPTS,
+    )
+
+
+TAPUS = [('KOKO', 'Koko', 13, 3), ('LELE', 'Lele', 2, 12), ('BULU', 'Bulu', 24, 12), ('FINI', 'Fini', 5, 20)]
+
+WAECHTERSCHREIN_SCRIPTS = """HalunaWaechterschrein_MapScripts::
+	.byte 0
+
+HalunaWaechterschrein_EventScript_TapuKoko::
+	lock
+	faceplayer
+	waitse
+	playmoncry SPECIES_TAPU_KOKO, CRY_MODE_ENCOUNTER
+	delay 40
+	waitmoncry
+	setwildbattle SPECIES_TAPU_KOKO, 70
+	setflag FLAG_SYS_CTRL_OBJ_DELETE
+	dowildbattle
+	clearflag FLAG_SYS_CTRL_OBJ_DELETE
+	specialvar VAR_RESULT, GetBattleOutcome
+	goto_if_eq VAR_RESULT, B_OUTCOME_RAN, HalunaWaechterschrein_EventScript_TapuKoko_Stay
+	goto_if_eq VAR_RESULT, B_OUTCOME_PLAYER_TELEPORTED, HalunaWaechterschrein_EventScript_TapuKoko_Stay
+	setflag FLAG_HALUNA_MET_TAPU_KOKO
+	goto Common_EventScript_RemoveStaticPokemon
+	end
+
+HalunaWaechterschrein_EventScript_TapuKoko_Stay::
+	release
+	end
+
+HalunaWaechterschrein_EventScript_TapuLele::
+	lock
+	faceplayer
+	waitse
+	playmoncry SPECIES_TAPU_LELE, CRY_MODE_ENCOUNTER
+	delay 40
+	waitmoncry
+	setwildbattle SPECIES_TAPU_LELE, 70
+	setflag FLAG_SYS_CTRL_OBJ_DELETE
+	dowildbattle
+	clearflag FLAG_SYS_CTRL_OBJ_DELETE
+	specialvar VAR_RESULT, GetBattleOutcome
+	goto_if_eq VAR_RESULT, B_OUTCOME_RAN, HalunaWaechterschrein_EventScript_TapuLele_Stay
+	goto_if_eq VAR_RESULT, B_OUTCOME_PLAYER_TELEPORTED, HalunaWaechterschrein_EventScript_TapuLele_Stay
+	setflag FLAG_HALUNA_MET_TAPU_LELE
+	goto Common_EventScript_RemoveStaticPokemon
+	end
+
+HalunaWaechterschrein_EventScript_TapuLele_Stay::
+	release
+	end
+
+HalunaWaechterschrein_EventScript_TapuBulu::
+	lock
+	faceplayer
+	waitse
+	playmoncry SPECIES_TAPU_BULU, CRY_MODE_ENCOUNTER
+	delay 40
+	waitmoncry
+	setwildbattle SPECIES_TAPU_BULU, 70
+	setflag FLAG_SYS_CTRL_OBJ_DELETE
+	dowildbattle
+	clearflag FLAG_SYS_CTRL_OBJ_DELETE
+	specialvar VAR_RESULT, GetBattleOutcome
+	goto_if_eq VAR_RESULT, B_OUTCOME_RAN, HalunaWaechterschrein_EventScript_TapuBulu_Stay
+	goto_if_eq VAR_RESULT, B_OUTCOME_PLAYER_TELEPORTED, HalunaWaechterschrein_EventScript_TapuBulu_Stay
+	setflag FLAG_HALUNA_MET_TAPU_BULU
+	goto Common_EventScript_RemoveStaticPokemon
+	end
+
+HalunaWaechterschrein_EventScript_TapuBulu_Stay::
+	release
+	end
+
+HalunaWaechterschrein_EventScript_TapuFini::
+	lock
+	faceplayer
+	waitse
+	playmoncry SPECIES_TAPU_FINI, CRY_MODE_ENCOUNTER
+	delay 40
+	waitmoncry
+	setwildbattle SPECIES_TAPU_FINI, 70
+	setflag FLAG_SYS_CTRL_OBJ_DELETE
+	dowildbattle
+	clearflag FLAG_SYS_CTRL_OBJ_DELETE
+	specialvar VAR_RESULT, GetBattleOutcome
+	goto_if_eq VAR_RESULT, B_OUTCOME_RAN, HalunaWaechterschrein_EventScript_TapuFini_Stay
+	goto_if_eq VAR_RESULT, B_OUTCOME_PLAYER_TELEPORTED, HalunaWaechterschrein_EventScript_TapuFini_Stay
+	setflag FLAG_HALUNA_MET_TAPU_FINI
+	goto Common_EventScript_RemoveStaticPokemon
+	end
+
+HalunaWaechterschrein_EventScript_TapuFini_Stay::
+	release
+	end
+
+HalunaWaechterschrein_EventScript_Priestess::
+	msgbox HalunaWaechterschrein_Text_Priestess, MSGBOX_NPC
+	end
+
+HalunaWaechterschrein_Text_Priestess:
+	.string "Willkommen im Wächterschrein.\\p"
+	.string "Hier ruhen die vier Kapu, die\\n"
+	.string "Wächter des Haluna-Archipels.\\p"
+	.string "Sie kämpfen nur gegen Trainer, die\\n"
+	.string "die Gipfelliga bezwungen haben.\\l"
+	.string "Zeig ihnen deine Stärke!$"
 """
 
 def duenenposten_interiors():
@@ -5308,7 +5466,7 @@ def write_map_json(m, layout_id):
             f.write(text)
 
 
-MAPS = [muschelbucht, route1, palmenhain, route2, korallenriff, aschental, route3, glutkrater, thermalstadt, route4, fallhoehe, route5, lianendorf, dschungelruinen, route6, duenenposten, route7, sternhafen, salzhoehle, salzhoehle_kammer, route8, himmelspfad, gipfelliga, perlendorf, route9, mondgrotte, bluetenhain, route10, sturmfels, route11, glasstrand, route12, sternenatoll, urzeitwald]
+MAPS = [muschelbucht, route1, palmenhain, route2, korallenriff, aschental, route3, glutkrater, thermalstadt, route4, fallhoehe, route5, lianendorf, dschungelruinen, route6, duenenposten, route7, sternhafen, salzhoehle, salzhoehle_kammer, route8, himmelspfad, gipfelliga, perlendorf, route9, mondgrotte, bluetenhain, route10, sturmfels, route11, glasstrand, route12, sternenatoll, urzeitwald, waechterschrein]
 INTERIORS = [muschelbucht_interiors, palmenhain_interiors, aschental_interiors, thermalstadt_interiors, fallhoehe_interiors, lianendorf_interiors, duenenposten_interiors, sternhafen_interiors, gipfelliga_interiors, perlendorf_interiors, bluetenhain_interiors, sternenatoll_interiors]
 
 HEAL_LOCATIONS = [
