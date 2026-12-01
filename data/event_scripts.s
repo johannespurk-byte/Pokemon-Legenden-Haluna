@@ -142,6 +142,7 @@ gStdScripts_End::
 	.include "data/maps/LittlerootTown/scripts.inc"
 	.include "data/maps/OldaleTown/scripts.inc"
 	.include "data/maps/DewfordTown/scripts.inc"
+	.include "data/maps/HalunaDschungelruinen/scripts.inc"
 	.include "data/maps/HalunaLianendorf_House3/scripts.inc"
 	.include "data/maps/HalunaLianendorf_House2/scripts.inc"
 	.include "data/maps/HalunaLianendorf_House1/scripts.inc"

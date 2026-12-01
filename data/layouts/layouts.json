@@ -9466,6 +9466,17 @@
       "border_filepath": "data/layouts/HalunaLianendorf/border.bin",
       "blockdata_filepath": "data/layouts/HalunaLianendorf/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_HALUNA_DSCHUNGELRUINEN",
+      "name": "HalunaDschungelruinen_Layout",
+      "width": 26,
+      "height": 24,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Cave",
+      "border_filepath": "data/layouts/HalunaDschungelruinen/border.bin",
+      "blockdata_filepath": "data/layouts/HalunaDschungelruinen/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

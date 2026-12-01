@@ -180,6 +180,10 @@ JUNGLE_MART = cut(FOR, 3, 11, 4, 4)       # door at local (1, 3)
 TREEHOUSE_A = cut(FOR, 8, 1, 5, 6)        # door at local (2, 2), ladder below it
 TREEHOUSE_B = cut(FOR, 23, 1, 5, 6)       # door at local (2, 2)
 WATERFALL = cut(R119, 15, 20, 7, 13)      # river on the cliff, the falls and the pool below
+R120 = read_layout("Route120", 40, 100)
+RUIN_MOUND = cut(R120, 5, 52, 5, 4)       # rocky mound with a door, door at local (2, 3)
+TOMB = read_layout("AncientTomb", 17, 33)
+RUIN_EXIT = cut(TOMB, 7, 29, 3, 2)        # exit mat and the opening in the wall below it
 JUNGLE_DIRT = [[typ(0x258), typ(0x259), typ(0x25A)],
                [typ(0x260), typ(0x261), typ(0x262)],
                [typ(0x268), typ(0x269), typ(0x26A)]]
@@ -1558,12 +1562,13 @@ def route5():
     path = cells_rect(6, 6, W - 6, 3) | cells_rect(6, 6, 3, H - 6) | cells_rect(9, 18, 6, 3) | cells_rect(14, 18, 3, 8)
     autotile(c, path, JUNGLE_DIRT)
     c.set(10, 5, SIGN)
+    c.stamp(31, 28, RUIN_MOUND)                # entrance to the Dschungelruinen, door (33, 31)
     border = [[jungle(0, 0), jungle(1, 0)], [jungle(0, 1), jungle(1, 1)]]
 
     obj = [
         npc("OBJ_EVENT_GFX_BUG_CATCHER", 26, 22, "MOVEMENT_TYPE_WANDER_AROUND", 2, 2, "HalunaRoute5_EventScript_BugCatcher"),
         npc("OBJ_EVENT_GFX_PICNICKER", 20, 15, "MOVEMENT_TYPE_FACE_UP", 0, 0, "HalunaRoute5_EventScript_Picnicker"),
-        npc("OBJ_EVENT_GFX_BREAKABLE_ROCK", 32, 33, "MOVEMENT_TYPE_LOOK_AROUND", 0, 0, "EventScript_RockSmash", flag="FLAG_TEMP_11"),
+        npc("OBJ_EVENT_GFX_BREAKABLE_ROCK", 35, 34, "MOVEMENT_TYPE_LOOK_AROUND", 0, 0, "EventScript_RockSmash", flag="FLAG_TEMP_11"),
         npc("OBJ_EVENT_GFX_BREAKABLE_ROCK", 4, 34, "MOVEMENT_TYPE_LOOK_AROUND", 0, 0, "EventScript_RockSmash", flag="FLAG_TEMP_12"),
         npc("OBJ_EVENT_GFX_BREAKABLE_ROCK", 37, 9, "MOVEMENT_TYPE_LOOK_AROUND", 0, 0, "EventScript_RockSmash", flag="FLAG_TEMP_13"),
     ]
@@ -1572,7 +1577,7 @@ def route5():
         name="HalunaRoute5", id="MAP_HALUNA_ROUTE_5",
         mapsec="MAPSEC_HALUNA_ROUTE_5", music="MUS_HALUNA_ROUTE", map_type="MAP_TYPE_ROUTE",
         secondary="gTileset_Fortree", canvas=c, border=border, weather="WEATHER_FOG_HORIZONTAL",
-        objects=obj, warps=[], bg=bg,
+        objects=obj, warps=[door(33, 31, "MAP_HALUNA_DSCHUNGELRUINEN")], bg=bg,
         connections=[{"map": "MAP_HALUNA_FALLHOEHE", "offset": -12, "direction": "right"},
                      {"map": "MAP_HALUNA_LIANENDORF", "offset": 0, "direction": "down"}],
         scripts=ROUTE5_SCRIPTS,
@@ -1728,6 +1733,70 @@ def lianendorf_interiors():
     return [pc, h1, h2, h3]
 
 
+# --------------------------------------------------------------------------
+# Dschungelruinen - alte Hallen unter dem Dschungel, Eingang auf Route 5
+# --------------------------------------------------------------------------
+def dschungelruinen():
+    W, H = 26, 24
+    floor_tiles = {0x201, 0x207}
+    walls = learn_walls(["LAYOUT_ANCIENT_TOMB", "LAYOUT_DESERT_RUINS", "LAYOUT_ISLAND_CAVE",
+                         "LAYOUT_GRANITE_CAVE_1F", "LAYOUT_SEALED_CHAMBER_OUTER_ROOM"], floor_tiles)
+    FLOOR = typ(0x201)
+    ROCK = typ(0x212) if 0x212 in TYPICAL else walls.get(tuple([False] * 8), 0)
+    floor = (cells_rect(9, 15, 8, 6)          # entrance hall
+             | cells_rect(11, 10, 4, 5)       # corridor north
+             | cells_rect(4, 4, 18, 6)        # great hall
+             | cells_rect(1, 6, 3, 7)         # west chamber
+             | cells_rect(22, 2, 3, 6)        # east chamber
+             | cells_rect(1, 13, 6, 5)        # lower west chamber
+             | cells_rect(12, 21, 3, 1))      # exit
+    # pillars in the great hall
+    for px in (7, 11, 15, 19):
+        floor.discard((px, 6))
+        floor.discard((px, 7))
+    c = Canvas(W, H, ROCK)
+    wall_autotile(c, floor, walls, ROCK)
+    for (x, y) in floor:
+        c.set(x, y, FLOOR)
+    c.stamp(12, 21, RUIN_EXIT)
+    border = [[ROCK, ROCK], [ROCK, ROCK]]
+
+    obj = [
+        npc("OBJ_EVENT_GFX_HEX_MANIAC", 3, 8, "MOVEMENT_TYPE_FACE_RIGHT", 0, 0, "HalunaDschungelruinen_EventScript_HexManiac"),
+        npc("OBJ_EVENT_GFX_HIKER", 18, 9, "MOVEMENT_TYPE_WANDER_AROUND", 1, 0, "HalunaDschungelruinen_EventScript_Hiker"),
+    ]
+    return dict(
+        name="HalunaDschungelruinen", id="MAP_HALUNA_DSCHUNGELRUINEN",
+        mapsec="MAPSEC_HALUNA_DSCHUNGELRUINEN", music="MUS_SEALED_CHAMBER", map_type="MAP_TYPE_UNDERGROUND",
+        secondary="gTileset_Cave", canvas=c, border=border, weather="WEATHER_NONE", show_name=True,
+        objects=obj, warps=[door(13, 21, "MAP_HALUNA_ROUTE_5")], bg=[], connections=[],
+        scripts=RUINEN_SCRIPTS,
+    )
+
+
+RUINEN_SCRIPTS = """HalunaDschungelruinen_MapScripts::
+	.byte 0
+
+HalunaDschungelruinen_EventScript_HexManiac::
+	msgbox HalunaDschungelruinen_Text_HexManiac, MSGBOX_NPC
+	end
+
+HalunaDschungelruinen_EventScript_Hiker::
+	msgbox HalunaDschungelruinen_Text_Hiker, MSGBOX_NPC
+	end
+
+HalunaDschungelruinen_Text_HexManiac:
+	.string "Hihihi ... Hörst du das Klirren?\\n"
+	.string "Das sind die Zwirrlicht in ihren\\l"
+	.string "Teetassen. Sie mögen Besuch!$"
+
+HalunaDschungelruinen_Text_Hiker:
+	.string "Diese Hallen hat ein altes Volk\\n"
+	.string "gebaut, lange vor den Dörfern.\\l"
+	.string "Jetzt wohnen hier nur noch Geister.$"
+"""
+
+
 def fallhoehe_interiors():
     town, sec, mus = "MAP_HALUNA_FALLHOEHE", "MAPSEC_HALUNA_FALLHOEHE", "MUS_HALUNA_TOWN"
     pc = nurse_room("HalunaFallhoehe_PokemonCenter_1F", "MAP_HALUNA_FALLHOEHE_POKEMON_CENTER_1F",
@@ -1874,7 +1943,7 @@ def write_map_json(m, layout_id):
             f.write(text)
 
 
-MAPS = [muschelbucht, route1, palmenhain, route2, korallenriff, aschental, route3, glutkrater, thermalstadt, route4, fallhoehe, route5, lianendorf]
+MAPS = [muschelbucht, route1, palmenhain, route2, korallenriff, aschental, route3, glutkrater, thermalstadt, route4, fallhoehe, route5, lianendorf, dschungelruinen]
 INTERIORS = [muschelbucht_interiors, palmenhain_interiors, aschental_interiors, thermalstadt_interiors, fallhoehe_interiors, lianendorf_interiors]
 
 HEAL_LOCATIONS = [
