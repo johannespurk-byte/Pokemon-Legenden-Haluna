@@ -63,7 +63,7 @@
 #define FLAG_VISITED_HALUNA_GIPFELLIGA 0x29 // Pokemon Legenden Haluna: Fly destination
 #define FLAG_VISITED_HALUNA_PERLENDORF 0x2A // Pokemon Legenden Haluna: Fly destination
 #define FLAG_VISITED_HALUNA_BLUETENHAIN 0x2B // Pokemon Legenden Haluna: Fly destination
-#define FLAG_UNUSED_0x02C    0x2C // Unused Flag
+#define FLAG_VISITED_HALUNA_STERNENATOLL 0x2C // Pokemon Legenden Haluna: Fly destination
 #define FLAG_UNUSED_0x02D    0x2D // Unused Flag
 #define FLAG_UNUSED_0x02E    0x2E // Unused Flag
 #define FLAG_UNUSED_0x02F    0x2F // Unused Flag

@@ -121,7 +121,7 @@ static const u16 sRegionMapCursorPal[] = INCGFX_U16("graphics/pokenav/region_map
 static const u32 sRegionMapCursorSmallGfxLZ[] = INCGFX_U32("graphics/pokenav/region_map/cursor_small.png", ".4bpp.smol");
 static const u32 sRegionMapCursorLargeGfxLZ[] = INCGFX_U32("graphics/pokenav/region_map/cursor_large.png", ".4bpp.smol");
 static const u16 sRegionMapBg_Pal[] = INCGFX_U16("graphics/pokenav/region_map/map.pal", ".gbapal");
-static const u32 sRegionMapBg_GfxLZ[] = INCGFX_U32("graphics/pokenav/region_map/map.png", ".8bpp.smol", "-num_tiles 246 -Wnum_tiles");
+static const u32 sRegionMapBg_GfxLZ[] = INCGFX_U32("graphics/pokenav/region_map/map.png", ".8bpp.smol", "-num_tiles 256 -Wnum_tiles");
 static const u32 sRegionMapBg_TilemapLZ[] = INCGFX_U32("graphics/pokenav/region_map/map.bin", ".smolTM");
 static const u16 sRegionMapPlayerIcon_BrendanPal[] = INCGFX_U16("graphics/pokenav/region_map/brendan_icon.png", ".gbapal");
 static const u8 sRegionMapPlayerIcon_BrendanGfx[] = INCGFX_U8("graphics/pokenav/region_map/brendan_icon.png", ".4bpp");
@@ -546,6 +546,7 @@ static const u8 sMapHealLocations[][3] =
     [MAPSEC_HALUNA_GIPFELLIGA] = {MAP_GROUP(MAP_HALUNA_GIPFELLIGA), MAP_NUM(MAP_HALUNA_GIPFELLIGA), HEAL_LOCATION_HALUNA_GIPFELLIGA},
     [MAPSEC_HALUNA_PERLENDORF] = {MAP_GROUP(MAP_HALUNA_PERLENDORF), MAP_NUM(MAP_HALUNA_PERLENDORF), HEAL_LOCATION_HALUNA_PERLENDORF},
     [MAPSEC_HALUNA_BLUETENHAIN] = {MAP_GROUP(MAP_HALUNA_BLUETENHAIN), MAP_NUM(MAP_HALUNA_BLUETENHAIN), HEAL_LOCATION_HALUNA_BLUETENHAIN},
+    [MAPSEC_HALUNA_STERNENATOLL] = {MAP_GROUP(MAP_HALUNA_STERNENATOLL), MAP_NUM(MAP_HALUNA_STERNENATOLL), HEAL_LOCATION_HALUNA_STERNENATOLL},
 };
 
 static const u8 *const sEverGrandeCityNames[] =
@@ -1513,6 +1514,8 @@ static u8 GetMapsecType(mapsec_u16_t mapSecId)
         return FlagGet(FLAG_WORLD_MAP_ROUTE4_POKEMON_CENTER_1F) ? MAPSECTYPE_CITY_CANFLY : MAPSECTYPE_CITY_CANTFLY;
     case MAPSEC_ROUTE_10_POKECENTER:
         return FlagGet(FLAG_WORLD_MAP_ROUTE10_POKEMON_CENTER_1F) ? MAPSECTYPE_CITY_CANFLY : MAPSECTYPE_CITY_CANTFLY;
+    case MAPSEC_HALUNA_STERNENATOLL:
+        return FlagGet(FLAG_VISITED_HALUNA_STERNENATOLL) ? MAPSECTYPE_CITY_CANFLY : MAPSECTYPE_CITY_CANTFLY;
     case MAPSEC_HALUNA_MUSCHELBUCHT:
         return FlagGet(FLAG_VISITED_HALUNA_MUSCHELBUCHT) ? MAPSECTYPE_CITY_CANFLY : MAPSECTYPE_CITY_CANTFLY;
     case MAPSEC_HALUNA_PALMENHAIN:
@@ -2406,6 +2409,11 @@ static const struct FlyLocation sFlyLocations[] =
         .regionMapType = REGION_MAP_HOENN,
         .mapsec = MAPSEC_HALUNA_BLUETENHAIN,
         .flag = FLAG_VISITED_HALUNA_BLUETENHAIN,
+    },
+    {
+        .regionMapType = REGION_MAP_HOENN,
+        .mapsec = MAPSEC_HALUNA_STERNENATOLL,
+        .flag = FLAG_VISITED_HALUNA_STERNENATOLL,
     },
 };
 

@@ -1878,6 +1878,30 @@
       "y": 2,
       "width": 1,
       "height": 2
+    },
+    {
+      "id": "MAPSEC_HALUNA_STERNENATOLL",
+      "name": "STERNENATOLL",
+      "x": 14,
+      "y": 12,
+      "width": 1,
+      "height": 1
+    },
+    {
+      "id": "MAPSEC_HALUNA_URZEITWALD",
+      "name": "URZEITWALD",
+      "x": 13,
+      "y": 11,
+      "width": 3,
+      "height": 1
+    },
+    {
+      "id": "MAPSEC_HALUNA_WAECHTERSCHREIN",
+      "name": "WÄCHTERSCHREIN",
+      "x": 16,
+      "y": 12,
+      "width": 1,
+      "height": 1
     }
   ]
 }

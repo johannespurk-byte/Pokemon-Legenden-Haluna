@@ -29,6 +29,7 @@ TOWNS = [
     ("Gipfelliga", "GIPFELLIGA", 0x29),
     ("Perlendorf", "PERLENDORF", 0x2A),
     ("Bluetenhain", "BLUETENHAIN", 0x2B),
+    ("Sternenatoll", "STERNENATOLL", 0x2C),
 ]
 
 

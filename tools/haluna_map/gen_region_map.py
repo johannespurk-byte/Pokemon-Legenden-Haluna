@@ -80,6 +80,9 @@ ISLANDS = {
                   outline=DKBROWN, beach=C(15), base=C(13), accent=C(15), shade=BROWN),
     "glas": dict(c=(17.5, 4.6), r=(1.2, 0.9), seed=9.1,
                  outline=DKBROWN, beach=C(15), base=C(13), accent=C(15), shade=BROWN),
+    # Post-Game: Sternenatoll, nur per Faehre ab Sternhafen
+    "stern": dict(c=(14.5, 11.6), r=(1.9, 1.1), seed=10.3,
+                  outline=C(14), beach=C(18), base=C(12), accent=C(11), shade=C(13)),
 }
 
 # ---------------------------------------------------------------------------
@@ -131,6 +134,10 @@ SECTIONS = [
     ("MAPSEC_HALUNA_ROUTE_11", "ROUTE 11", "route", [(13, 2)]),
     ("MAPSEC_HALUNA_GLASSTRAND", "GLASSTRAND", "dungeon", [(17, 4)]),
     ("MAPSEC_HALUNA_ROUTE_12", "ROUTE 12", "route", col(17, 2, 3)),
+    # Post-Game
+    ("MAPSEC_HALUNA_STERNENATOLL", "STERNENATOLL", "town", [(14, 12)]),
+    ("MAPSEC_HALUNA_URZEITWALD", "URZEITWALD", "route", [(13, 11), (14, 11), (15, 11)]),
+    ("MAPSEC_HALUNA_WAECHTERSCHREIN", "WÄCHTERSCHREIN", "dungeon", [(16, 12)]),
 ]
 
 # ---------------------------------------------------------------------------

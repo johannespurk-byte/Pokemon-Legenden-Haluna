@@ -1245,6 +1245,10 @@
     "HalunaLianendorf_Arena",
     "HalunaDuenenposten_Arena",
     "HalunaSternhafen_Arena",
-    "HalunaPerlendorf_Arena"
+    "HalunaPerlendorf_Arena",
+    "HalunaSternenatoll",
+    "HalunaSternenatoll_PokemonCenter_1F",
+    "HalunaSternenatoll_Mart",
+    "HalunaSternenatoll_House1"
   ]
 }

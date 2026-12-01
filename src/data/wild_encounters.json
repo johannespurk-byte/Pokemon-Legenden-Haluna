@@ -39991,6 +39991,95 @@
               }
             ]
           }
+        },
+        {
+          "map": "MAP_HALUNA_STERNENATOLL",
+          "base_label": "gHalunaSternenatoll",
+          "water_mons": {
+            "encounter_rate": 4,
+            "mons": [
+              {
+                "min_level": 60,
+                "max_level": 66,
+                "species": "SPECIES_MANTINE"
+              },
+              {
+                "min_level": 60,
+                "max_level": 66,
+                "species": "SPECIES_WAILORD"
+              },
+              {
+                "min_level": 60,
+                "max_level": 66,
+                "species": "SPECIES_LAPRAS"
+              },
+              {
+                "min_level": 60,
+                "max_level": 66,
+                "species": "SPECIES_DONDOZO"
+              },
+              {
+                "min_level": 60,
+                "max_level": 66,
+                "species": "SPECIES_VELUZA"
+              }
+            ]
+          },
+          "fishing_mons": {
+            "encounter_rate": 30,
+            "mons": [
+              {
+                "min_level": 20,
+                "max_level": 30,
+                "species": "SPECIES_LUVDISC"
+              },
+              {
+                "min_level": 20,
+                "max_level": 30,
+                "species": "SPECIES_WISHIWASHI"
+              },
+              {
+                "min_level": 40,
+                "max_level": 50,
+                "species": "SPECIES_BRUXISH"
+              },
+              {
+                "min_level": 40,
+                "max_level": 50,
+                "species": "SPECIES_DHELMISE"
+              },
+              {
+                "min_level": 40,
+                "max_level": 50,
+                "species": "SPECIES_FEEBAS"
+              },
+              {
+                "min_level": 60,
+                "max_level": 68,
+                "species": "SPECIES_DRAGONAIR"
+              },
+              {
+                "min_level": 60,
+                "max_level": 68,
+                "species": "SPECIES_MILOTIC"
+              },
+              {
+                "min_level": 60,
+                "max_level": 68,
+                "species": "SPECIES_GYARADOS"
+              },
+              {
+                "min_level": 60,
+                "max_level": 68,
+                "species": "SPECIES_KINGDRA"
+              },
+              {
+                "min_level": 60,
+                "max_level": 68,
+                "species": "SPECIES_DRATINI"
+              }
+            ]
+          }
         }
       ]
     },

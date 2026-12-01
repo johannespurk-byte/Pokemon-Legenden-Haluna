@@ -295,6 +295,26 @@ TABLES = {
                                 (18, 26, ["SKRELP", "CLAUNCHER", "BRUXISH"]),
                                 (26, 34, ["DRAGALGE", "CLAWITZER", "BARRASKEWDA", "DHELMISE", "VELUZA"])),
     },
+    # --------------------------------------------------------- Post-Game
+    "MAP_HALUNA_STERNENATOLL": {
+        "water_mons": five(60, 66, ["MANTINE", "WAILORD", "LAPRAS", "DONDOZO", "VELUZA"]),
+        "fishing_mons": fishing((20, 30, ["LUVDISC", "WISHIWASHI"]),
+                                (40, 50, ["BRUXISH", "DHELMISE", "FEEBAS"]),
+                                (60, 68, ["DRAGONAIR", "MILOTIC", "GYARADOS", "KINGDRA", "DRATINI"])),
+    },
+    "MAP_HALUNA_URZEITWALD": {
+        "land_mons": land(60, 68, [
+            "ZWEILOUS", "SHELGON", "PUPITAR", "GABITE", "SLIGGOO", "HAKAMO_O",
+            "METANG", "DRAKLOAK", "ARCTIBAX", "FRAXURE", "DRAGONITE", "TYRANITAR"]),
+        "rock_smash_mons": five(60, 66, ["CARBINK", "GLIMMET", "NACLSTACK", "MINIOR", "BELDUM"], rate=20),
+    },
+    "MAP_HALUNA_WAECHTERSCHREIN": {
+        "land_mons": land(62, 70, [
+            "ORICORIO", "ORICORIO_PAU", "ORICORIO_POM_POM", "ORICORIO_SENSU", "COMFEY", "MIMIKYU",
+            "ORANGURU", "PASSIMIAN", "TURTONATOR", "DRAMPA", "KOMMO_O", "SALAZZLE"]),
+        "rock_smash_mons": five(62, 68, ["MINIOR", "CARBINK", "GLIMMORA", "NACLSTACK", "LYCANROC"], rate=20),
+        "water_mons": five(62, 68, ["WISHIWASHI", "PYUKUMUKU", "BRUXISH", "DHELMISE", "LAPRAS"]),
+    },
 }
 
 FISH_RATES = [70, 30, 60, 20, 20, 40, 40, 15, 4, 1]

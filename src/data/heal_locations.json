@@ -437,6 +437,14 @@
       "y": 12,
       "respawn_map": "MAP_HALUNA_BLUETENHAIN_POKEMON_CENTER_1F",
       "respawn_npc": "LOCALID_HALUNA_BLUETENHAIN_POKEMON_CENTER_1F_NURSE"
+    },
+    {
+      "id": "HEAL_LOCATION_HALUNA_STERNENATOLL",
+      "map": "MAP_HALUNA_STERNENATOLL",
+      "x": 5,
+      "y": 7,
+      "respawn_map": "MAP_HALUNA_STERNENATOLL_POKEMON_CENTER_1F",
+      "respawn_npc": "LOCALID_HALUNA_STERNENATOLL_POKEMON_CENTER_1F_NURSE"
     }
   ]
 }

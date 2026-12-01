@@ -2179,7 +2179,26 @@ HalunaSternhafen_EventScript_ParkSign::
 	end
 
 HalunaSternhafen_EventScript_FerrySailor::
-	msgbox HalunaSternhafen_Text_FerrySailor, MSGBOX_NPC
+	lock
+	faceplayer
+	goto_if_set FLAG_IS_CHAMPION, HalunaSternhafen_EventScript_FerryOffer
+	msgbox HalunaSternhafen_Text_FerrySailor, MSGBOX_DEFAULT
+	release
+	end
+
+HalunaSternhafen_EventScript_FerryOffer::
+	msgbox HalunaSternhafen_Text_FerryOffer, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, HalunaSternhafen_EventScript_FerryDecline
+	msgbox HalunaSternhafen_Text_FerryGo, MSGBOX_DEFAULT
+	closemessage
+	warp MAP_HALUNA_STERNENATOLL, 14, 17
+	waitstate
+	release
+	end
+
+HalunaSternhafen_EventScript_FerryDecline::
+	msgbox HalunaSternhafen_Text_FerryDecline, MSGBOX_DEFAULT
+	release
 	end
 
 HalunaSternhafen_EventScript_Fisherman::
@@ -2201,6 +2220,19 @@ HalunaSternhafen_EventScript_Kid::
 HalunaSternhafen_EventScript_OldMan::
 	msgbox HalunaSternhafen_Text_OldMan, MSGBOX_NPC
 	end
+
+HalunaSternhafen_Text_FerryOffer:
+	.string "Ah, der neue CHAMP! Mein Boot\\n"
+	.string "fährt jetzt zum STERNENATOLL.\\p"
+	.string "Dort leben Pokémon, die man sonst\\n"
+	.string "nirgends sieht. Willst du mit?$"
+
+HalunaSternhafen_Text_FerryGo:
+	.string "Leinen los! Halt dich gut fest!$"
+
+HalunaSternhafen_Text_FerryDecline:
+	.string "Kein Problem. Ich warte hier,\\n"
+	.string "wann immer du bereit bist.$"
 
 HalunaSternhafen_Text_TownSign:
 	.string "STERNHAFEN\\n"
@@ -4813,6 +4845,132 @@ HalunaPerlendorf_Arena_Text_ClaraPost:
 	.string "größten Hammer von allen.$"
 """
 
+
+# --------------------------------------------------------------------------
+# Post-Game: Sternenatoll - Atoll fuer Champions, Faehre ab Sternhafen
+# --------------------------------------------------------------------------
+def sternenatoll():
+    W, H = 30, 24
+    c = Canvas(W, H, SAND)
+    c.rect(0, 0, W, 2, forest)
+    c.rect(0, 2, 2, 15, forest)
+    c.rect(W - 2, 2, 2, 15, forest)
+    c.rect(2, 2, W - 4, 15, GRASS)          # grassy inside of the atoll, sandy beach only in the south
+    c.stamp(4, 3, POKECENTER)               # door (5, 6)
+    c.stamp(9, 3, MART)                     # door (10, 6)
+    c.stamp(20, 3, HOUSE_SMALL)             # door (21, 6)
+    # a lagoon in the middle of the atoll
+    patch(c, 10, 9, 10, 5, POND)
+    for x, y in ((4, 10), (24, 10), (7, 14), (23, 14), (16, 7), (6, 9), (22, 9)):
+        c.set(x, y, FLOWERS)
+    for x, y in ((2, 16), (26, 16)):
+        c.set(x, y, BOULDER)
+    c.set(15, 6, SIGN)
+    # beach and the ferry jetty in the south
+    c.rect(0, 19, W, 1, SHORE_TOP)
+    c.rect(0, 20, W, H - 20, WATER)
+    c.stamp(13, 19, DOCK)
+    border = [[WATER, WATER], [WATER, WATER]]
+
+    obj = [
+        npc("OBJ_EVENT_GFX_SAILOR", 15, 18, "MOVEMENT_TYPE_FACE_DOWN", 0, 0, "HalunaSternenatoll_EventScript_Sailor"),
+        npc("OBJ_EVENT_GFX_COOLTRAINER_M", 8, 11, "MOVEMENT_TYPE_WANDER_UP_AND_DOWN", 0, 2, "HalunaSternenatoll_EventScript_Cooltrainer"),
+        npc("OBJ_EVENT_GFX_EXPERT_F", 22, 12, "MOVEMENT_TYPE_FACE_LEFT", 0, 0, "HalunaSternenatoll_EventScript_Expert"),
+    ]
+    bg = [
+        sign(15, 6, "HalunaSternenatoll_EventScript_Sign"),
+        sign(6, 6, "Common_EventScript_ShowPokemonCenterSign", facing="BG_EVENT_PLAYER_FACING_NORTH"),
+    ]
+    return dict(
+        name="HalunaSternenatoll", id="MAP_HALUNA_STERNENATOLL",
+        mapsec="MAPSEC_HALUNA_STERNENATOLL", music="MUS_HALUNA_TOWN", map_type="MAP_TYPE_TOWN",
+        secondary="gTileset_Dewford", canvas=c, border=border, weather="WEATHER_SUNNY_CLOUDS",
+        objects=obj, bg=bg, connections=[],
+        warps=[door(5, 6, "MAP_HALUNA_STERNENATOLL_POKEMON_CENTER_1F"),
+               door(10, 6, "MAP_HALUNA_STERNENATOLL_MART"),
+               door(21, 6, "MAP_HALUNA_STERNENATOLL_HOUSE1")],
+        scripts=STERNENATOLL_SCRIPTS,
+    )
+
+
+STERNENATOLL_SCRIPTS = """HalunaSternenatoll_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, HalunaSternenatoll_OnTransition
+	.byte 0
+
+HalunaSternenatoll_OnTransition:
+	setflag FLAG_VISITED_HALUNA_STERNENATOLL
+	end
+
+HalunaSternenatoll_EventScript_Sign::
+	msgbox HalunaSternenatoll_Text_Sign, MSGBOX_SIGN
+	end
+
+HalunaSternenatoll_EventScript_Sailor::
+	lock
+	faceplayer
+	msgbox HalunaSternenatoll_Text_Sailor, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, HalunaSternenatoll_EventScript_SailorStay
+	closemessage
+	warp MAP_HALUNA_STERNHAFEN, 26, 6
+	waitstate
+	release
+	end
+
+HalunaSternenatoll_EventScript_SailorStay::
+	msgbox HalunaSternenatoll_Text_SailorStay, MSGBOX_DEFAULT
+	release
+	end
+
+HalunaSternenatoll_EventScript_Cooltrainer::
+	msgbox HalunaSternenatoll_Text_Cooltrainer, MSGBOX_NPC
+	end
+
+HalunaSternenatoll_EventScript_Expert::
+	msgbox HalunaSternenatoll_Text_Expert, MSGBOX_NPC
+	end
+
+HalunaSternenatoll_Text_Sign:
+	.string "STERNENATOLL\\n"
+	.string "“Nur für Champions.”$"
+
+HalunaSternenatoll_Text_Sailor:
+	.string "Zurück nach Sternhafen?$"
+
+HalunaSternenatoll_Text_SailorStay:
+	.string "Gut, ich warte am Steg.$"
+
+HalunaSternenatoll_Text_Cooltrainer:
+	.string "Hinter dem Atoll liegt ein uralter\\n"
+	.string "Wald. Dort leben Drachen-Pokémon\\l"
+	.string "wie vor tausend Jahren!$"
+
+HalunaSternenatoll_Text_Expert:
+	.string "Man sagt, die vier Wächter des\\n"
+	.string "Archipels schlafen in einem Schrein\\l"
+	.string "auf dieser Insel.$"
+"""
+
+
+def sternenatoll_interiors():
+    town, sec, mus = "MAP_HALUNA_STERNENATOLL", "MAPSEC_HALUNA_STERNENATOLL", "MUS_HALUNA_TOWN"
+    pc = nurse_room("HalunaSternenatoll_PokemonCenter_1F", "MAP_HALUNA_STERNENATOLL_POKEMON_CENTER_1F",
+                    town, 0, sec, "MUS_POKE_CENTER", "HEAL_LOCATION_HALUNA_STERNENATOLL", "OBJ_EVENT_GFX_COOLTRAINER_F",
+                    s("Hier treffen sich die stärksten", "Trainer des ganzen Archipels!"))
+    P = "HalunaSternenatoll_Mart"
+    mart = interior(P, "MAP_HALUNA_STERNENATOLL_MART", "OldaleTown_Mart", town, 1, sec, "MUS_POKE_MART",
+                    [npc("OBJ_EVENT_GFX_MART_EMPLOYEE", 1, 3, "MOVEMENT_TYPE_FACE_RIGHT", 0, 0, P + "_EventScript_Clerk"),
+                     npc("OBJ_EVENT_GFX_MAN_3", 9, 4, "MOVEMENT_TYPE_FACE_UP", 0, 0, P + "_EventScript_Npc")],
+                    scripts=mart_scripts(P, ["ULTRA_BALL", "DUSK_BALL", "QUICK_BALL", "TIMER_BALL", "FULL_RESTORE",
+                                             "MAX_POTION", "MAX_REVIVE", "FULL_HEAL", "MAX_REPEL",
+                                             "RARE_CANDY", "PP_UP", "HP_UP", "PROTEIN", "CALCIUM"],
+                                         s("Hier gibt es Ware, die man nur", "als Champion bekommt!")))
+    h1 = talk_room("HalunaSternenatoll_House1", "MAP_HALUNA_STERNENATOLL_HOUSE1", "DewfordTown_House1",
+                   town, 2, sec, mus, [
+        ("OBJ_EVENT_GFX_OLD_MAN", 3, 3, "MOVEMENT_TYPE_FACE_DOWN",
+         s("Mein Großvater hat die Tapu", "noch mit eigenen Augen gesehen.", "Sie beschützen unsere Inseln.")),
+    ])
+    return [pc, mart, h1]
+
 def duenenposten_interiors():
     town, sec, mus = "MAP_HALUNA_DUENENPOSTEN", "MAPSEC_HALUNA_DUENENPOSTEN", "MUS_HALUNA_TOWN"
     pc = nurse_room("HalunaDuenenposten_PokemonCenter_1F", "MAP_HALUNA_DUENENPOSTEN_POKEMON_CENTER_1F",
@@ -5071,8 +5229,8 @@ def write_map_json(m, layout_id):
             f.write(text)
 
 
-MAPS = [muschelbucht, route1, palmenhain, route2, korallenriff, aschental, route3, glutkrater, thermalstadt, route4, fallhoehe, route5, lianendorf, dschungelruinen, route6, duenenposten, route7, sternhafen, salzhoehle, salzhoehle_kammer, route8, himmelspfad, gipfelliga, perlendorf, route9, mondgrotte, bluetenhain, route10, sturmfels, route11, glasstrand, route12]
-INTERIORS = [muschelbucht_interiors, palmenhain_interiors, aschental_interiors, thermalstadt_interiors, fallhoehe_interiors, lianendorf_interiors, duenenposten_interiors, sternhafen_interiors, gipfelliga_interiors, perlendorf_interiors, bluetenhain_interiors]
+MAPS = [muschelbucht, route1, palmenhain, route2, korallenriff, aschental, route3, glutkrater, thermalstadt, route4, fallhoehe, route5, lianendorf, dschungelruinen, route6, duenenposten, route7, sternhafen, salzhoehle, salzhoehle_kammer, route8, himmelspfad, gipfelliga, perlendorf, route9, mondgrotte, bluetenhain, route10, sturmfels, route11, glasstrand, route12, sternenatoll]
+INTERIORS = [muschelbucht_interiors, palmenhain_interiors, aschental_interiors, thermalstadt_interiors, fallhoehe_interiors, lianendorf_interiors, duenenposten_interiors, sternhafen_interiors, gipfelliga_interiors, perlendorf_interiors, bluetenhain_interiors, sternenatoll_interiors]
 
 HEAL_LOCATIONS = [
     {"id": "HEAL_LOCATION_HALUNA_MUSCHELBUCHT", "map": "MAP_HALUNA_MUSCHELBUCHT", "x": 4, "y": 14,
@@ -5108,6 +5266,9 @@ HEAL_LOCATIONS = [
     {"id": "HEAL_LOCATION_HALUNA_BLUETENHAIN", "map": "MAP_HALUNA_BLUETENHAIN", "x": 10, "y": 12,
      "respawn_map": "MAP_HALUNA_BLUETENHAIN_POKEMON_CENTER_1F",
      "respawn_npc": "LOCALID_HALUNA_BLUETENHAIN_POKEMON_CENTER_1F_NURSE"},
+    {"id": "HEAL_LOCATION_HALUNA_STERNENATOLL", "map": "MAP_HALUNA_STERNENATOLL", "x": 5, "y": 7,
+     "respawn_map": "MAP_HALUNA_STERNENATOLL_POKEMON_CENTER_1F",
+     "respawn_npc": "LOCALID_HALUNA_STERNENATOLL_POKEMON_CENTER_1F_NURSE"},
 ]
 
 

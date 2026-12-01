@@ -15,7 +15,26 @@ HalunaSternhafen_EventScript_ParkSign::
 	end
 
 HalunaSternhafen_EventScript_FerrySailor::
-	msgbox HalunaSternhafen_Text_FerrySailor, MSGBOX_NPC
+	lock
+	faceplayer
+	goto_if_set FLAG_IS_CHAMPION, HalunaSternhafen_EventScript_FerryOffer
+	msgbox HalunaSternhafen_Text_FerrySailor, MSGBOX_DEFAULT
+	release
+	end
+
+HalunaSternhafen_EventScript_FerryOffer::
+	msgbox HalunaSternhafen_Text_FerryOffer, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, HalunaSternhafen_EventScript_FerryDecline
+	msgbox HalunaSternhafen_Text_FerryGo, MSGBOX_DEFAULT
+	closemessage
+	warp MAP_HALUNA_STERNENATOLL, 14, 17
+	waitstate
+	release
+	end
+
+HalunaSternhafen_EventScript_FerryDecline::
+	msgbox HalunaSternhafen_Text_FerryDecline, MSGBOX_DEFAULT
+	release
 	end
 
 HalunaSternhafen_EventScript_Fisherman::
@@ -37,6 +56,19 @@ HalunaSternhafen_EventScript_Kid::
 HalunaSternhafen_EventScript_OldMan::
 	msgbox HalunaSternhafen_Text_OldMan, MSGBOX_NPC
 	end
+
+HalunaSternhafen_Text_FerryOffer:
+	.string "Ah, der neue CHAMP! Mein Boot\n"
+	.string "fährt jetzt zum STERNENATOLL.\p"
+	.string "Dort leben Pokémon, die man sonst\n"
+	.string "nirgends sieht. Willst du mit?$"
+
+HalunaSternhafen_Text_FerryGo:
+	.string "Leinen los! Halt dich gut fest!$"
+
+HalunaSternhafen_Text_FerryDecline:
+	.string "Kein Problem. Ich warte hier,\n"
+	.string "wann immer du bereit bist.$"
 
 HalunaSternhafen_Text_TownSign:
 	.string "STERNHAFEN\n"
