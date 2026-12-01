@@ -2712,7 +2712,28 @@ def gipfelliga_interiors():
     nurse["local_id"] = "LOCALID_HALUNA_GIPFELLIGA_HALLE_NURSE"
     scripts = mart_scripts(P, ["ULTRA_BALL", "HYPER_POTION", "MAX_POTION", "FULL_RESTORE", "FULL_HEAL",
                                "REVIVE", "MAX_REPEL"],
-                           s("Die Top Vier warten noch auf", "ihren ersten Herausforderer.", "Komm mit acht Orden wieder!"))
+                           s("Nur wer alle acht Orden des", "Archipels besitzt, darf zu den", "TOP VIER."))
+    # the guards step away (hidden by FLAG_TEMP_1) once the player has all eight badges
+    scripts = scripts.replace(f"{P}_MapScripts::\n\t.byte 0\n", f"""{P}_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, {P}_OnTransition
+	.byte 0
+
+{P}_OnTransition:
+	setrespawn HEAL_LOCATION_HALUNA_GIPFELLIGA
+	goto_if_unset FLAG_BADGE01_GET, {P}_EventScript_End
+	goto_if_unset FLAG_BADGE02_GET, {P}_EventScript_End
+	goto_if_unset FLAG_BADGE03_GET, {P}_EventScript_End
+	goto_if_unset FLAG_BADGE04_GET, {P}_EventScript_End
+	goto_if_unset FLAG_BADGE05_GET, {P}_EventScript_End
+	goto_if_unset FLAG_BADGE06_GET, {P}_EventScript_End
+	goto_if_unset FLAG_BADGE07_GET, {P}_EventScript_End
+	goto_if_unset FLAG_BADGE08_GET, {P}_EventScript_End
+	setflag FLAG_TEMP_1
+	setflag FLAG_ENTERED_ELITE_FOUR
+{P}_EventScript_End:
+	end
+""", 1)
+    assert "_OnTransition" in scripts
     scripts += """
 HalunaGipfelliga_Halle_EventScript_Nurse::
 	setvar VAR_0x800B, LOCALID_HALUNA_GIPFELLIGA_HALLE_NURSE
@@ -2726,8 +2747,9 @@ HalunaGipfelliga_Halle_EventScript_Nurse::
                     "MUS_VICTORY_ROAD",
                     [nurse,
                      npc("OBJ_EVENT_GFX_MART_EMPLOYEE", 16, 2, "MOVEMENT_TYPE_FACE_DOWN", 0, 0, P + "_EventScript_Clerk"),
-                     npc("OBJ_EVENT_GFX_MAN_3", 9, 2, "MOVEMENT_TYPE_FACE_DOWN", 0, 0, P + "_EventScript_Npc"),
-                     npc("OBJ_EVENT_GFX_MAN_3", 10, 2, "MOVEMENT_TYPE_FACE_DOWN", 0, 0, P + "_EventScript_Npc")],
+                     npc("OBJ_EVENT_GFX_MAN_3", 9, 2, "MOVEMENT_TYPE_FACE_DOWN", 0, 0, P + "_EventScript_Npc", flag="FLAG_TEMP_1"),
+                     npc("OBJ_EVENT_GFX_MAN_3", 10, 2, "MOVEMENT_TYPE_FACE_DOWN", 0, 0, P + "_EventScript_Npc", flag="FLAG_TEMP_1")],
+                    links={"MAP_EVER_GRANDE_CITY_HALL5": "MAP_EVER_GRANDE_CITY_HALL5"},
                     scripts=scripts)
     return [pc, hall]
 

@@ -133,6 +133,23 @@ TRAINERS = {
     "TRAINER_BRIANNA": trainer("CLARA", "Parasol Lady", "Parasol Lady", "Female", "Female", [
         ("Tinkatuff", 50), ("Whimsicott", 51), ("Azumarill", 51),
     ], ai="Check Bad Move"),
+    # Gipfelliga - Top Vier und Champ
+    "TRAINER_SIDNEY": trainer("NOX", "Elite Four", "Cooltrainer M", "Male", "Elite Four", [
+        ("Zoroark", 61), ("Obstagoon", 61), ("Grimmsnarl", 62), ("Mabosstiff", 62), ("Kingambit", 63, "Sitrus Berry"),
+    ], items=["Full Restore", "Full Restore"]),
+    "TRAINER_PHOEBE": trainer("MARA", "Elite Four", "Hex Maniac", "Female", "Elite Four", [
+        ("Palossand", 62), ("Dhelmise", 62), ("Houndstone", 63), ("Ceruledge", 63), ("Gholdengo", 64, "Sitrus Berry"),
+    ], items=["Full Restore", "Full Restore"]),
+    "TRAINER_GLACIA": trainer("BOREA", "Elite Four", "Expert F", "Female", "Elite Four", [
+        ("Frosmoth", 62), ("Crabominable", 62), ("Avalugg", 63), ("Cetitan", 63), ("Baxcalibur", 64, "Sitrus Berry"),
+    ], items=["Full Restore", "Full Restore"]),
+    "TRAINER_DRAKE": trainer("DRACO", "Elite Four", "Dragon Tamer", "Male", "Elite Four", [
+        ("Drampa", 63), ("Haxorus", 63), ("Goodra", 64), ("Dragapult", 64), ("Kommo-o", 65, "Sitrus Berry"),
+    ], items=["Full Restore", "Full Restore"]),
+    "TRAINER_WALLACE": trainer("AURELIA", "Champion", "Cooltrainer F", "Female", "Female", [
+        ("Golisopod", 64), ("Salazzle", 64), ("Bewear", 65), ("Togekiss", 65), ("Garchomp", 65),
+        ("Primarina", 66, "Sitrus Berry"),
+    ], items=["Full Restore", "Full Restore", "Full Restore", "Full Restore"]),
 }
 
 

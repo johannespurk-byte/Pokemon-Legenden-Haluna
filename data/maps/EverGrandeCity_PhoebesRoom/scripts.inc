@@ -59,26 +59,15 @@ EverGrandeCity_PhoebesRoom_EventScript_Defeated::
 	end
 
 EverGrandeCity_PhoebesRoom_Text_IntroSpeech:
-	.string "Ahahaha!\p"
-	.string "I'm PHOEBE of the ELITE FOUR.\n"
-	.string "I did my training on MT. PYRE.\p"
-	.string "While I trained, I gained the ability\n"
-	.string "to commune with GHOST-type POKéMON.\p"
-	.string "Yes, the bond I developed with POKéMON\n"
-	.string "is extremely tight.\p"
-	.string "So, come on, just try and see if you can\n"
-	.string "even inflict damage on my POKéMON!$"
-
+	.string "Hallo… Ich bin MARA von den\n"
+	.string "TOP VIER.\p"
+	.string "In den Dschungelruinen habe ich\n"
+	.string "mit den Geistern gesprochen.\l"
+	.string "Sie haben mir ihre Kraft geliehen.\p"
+	.string "Spürst du sie schon?$"
 EverGrandeCity_PhoebesRoom_Text_Defeat:
-	.string "Oh, darn.\n"
-	.string "I've gone and lost.$"
-
+	.string "Die Geister sind verstummt…\n"
+	.string "Du hast gewonnen.$"
 EverGrandeCity_PhoebesRoom_Text_PostBattleSpeech:
-	.string "There's a definite bond between you\n"
-	.string "and your POKéMON, too.\p"
-	.string "I didn't recognize it, so it's only\n"
-	.string "natural that I lost.\p"
-	.string "Yup, I'd like to see how far your bond\n"
-	.string "will carry you.\p"
-	.string "Go ahead, move on to the next room.$"
-
+	.string "Die Geister flüstern deinen Namen.\n"
+	.string "Geh weiter, sie begleiten dich!$"

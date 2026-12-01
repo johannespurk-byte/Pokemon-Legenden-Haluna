@@ -1,5 +1,21 @@
 HalunaGipfelliga_Halle_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, HalunaGipfelliga_Halle_OnTransition
 	.byte 0
+
+HalunaGipfelliga_Halle_OnTransition:
+	setrespawn HEAL_LOCATION_HALUNA_GIPFELLIGA
+	goto_if_unset FLAG_BADGE01_GET, HalunaGipfelliga_Halle_EventScript_End
+	goto_if_unset FLAG_BADGE02_GET, HalunaGipfelliga_Halle_EventScript_End
+	goto_if_unset FLAG_BADGE03_GET, HalunaGipfelliga_Halle_EventScript_End
+	goto_if_unset FLAG_BADGE04_GET, HalunaGipfelliga_Halle_EventScript_End
+	goto_if_unset FLAG_BADGE05_GET, HalunaGipfelliga_Halle_EventScript_End
+	goto_if_unset FLAG_BADGE06_GET, HalunaGipfelliga_Halle_EventScript_End
+	goto_if_unset FLAG_BADGE07_GET, HalunaGipfelliga_Halle_EventScript_End
+	goto_if_unset FLAG_BADGE08_GET, HalunaGipfelliga_Halle_EventScript_End
+	setflag FLAG_TEMP_1
+	setflag FLAG_ENTERED_ELITE_FOUR
+HalunaGipfelliga_Halle_EventScript_End:
+	end
 
 HalunaGipfelliga_Halle_EventScript_Clerk::
 	lock
@@ -27,9 +43,9 @@ HalunaGipfelliga_Halle_EventScript_Npc::
 	end
 
 HalunaGipfelliga_Halle_Text_Npc:
-	.string "Die Top Vier warten noch auf\n"
-	.string "ihren ersten Herausforderer.\l"
-	.string "Komm mit acht Orden wieder!$"
+	.string "Nur wer alle acht Orden des\n"
+	.string "Archipels besitzt, darf zu den\l"
+	.string "TOP VIER.$"
 
 HalunaGipfelliga_Halle_EventScript_Nurse::
 	setvar VAR_0x800B, LOCALID_HALUNA_GIPFELLIGA_HALLE_NURSE

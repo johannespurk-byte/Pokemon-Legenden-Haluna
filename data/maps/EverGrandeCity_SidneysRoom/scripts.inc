@@ -65,23 +65,17 @@ EverGrandeCity_SidneysRoom_EventScript_Defeated::
 	end
 
 EverGrandeCity_SidneysRoom_Text_IntroSpeech:
-	.string "Welcome, challenger!\n"
-	.string "I'm SIDNEY of the ELITE FOUR.\p"
-	.string "I like that look you're giving me.\n"
-	.string "I guess you'll give me a good match.\l"
-	.string "That's good! Looking real good!\p"
-	.string "All right! You and me, let's enjoy\n"
-	.string "a battle that can only be staged\l"
-	.string "here in the POKéMON LEAGUE!$"
-
+	.string "Willkommen auf dem Gipfel!\n"
+	.string "Ich bin NOX von den TOP VIER.\p"
+	.string "Hier oben ist die Nacht am dunkelsten.\n"
+	.string "Und meine Pokémon lieben die\l"
+	.string "Dunkelheit!\p"
+	.string "Zeig mir, ob du im Schatten\n"
+	.string "bestehen kannst!$"
 EverGrandeCity_SidneysRoom_Text_Defeat:
-	.string "Well, how do you like that? I lost!\n"
-	.string "Eh, it was fun, so it doesn't matter.$"
-
+	.string "Na sowas, das Licht hat gewonnen!\n"
+	.string "Aber es hat Spaß gemacht.$"
 EverGrandeCity_SidneysRoom_Text_PostBattleSpeech:
-	.string "Well, listen to what this loser has\n"
-	.string "to say.\p"
-	.string "You've got what it takes to go far.\n"
-	.string "Now, go on to the next room and enjoy\l"
-	.string "your next battle!$"
-
+	.string "Du hast das Zeug dazu, ganz nach\n"
+	.string "oben zu kommen.\p"
+	.string "Geh weiter in den nächsten Raum!$"

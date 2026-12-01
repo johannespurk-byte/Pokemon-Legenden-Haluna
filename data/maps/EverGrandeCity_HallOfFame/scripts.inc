@@ -49,14 +49,14 @@ EverGrandeCity_HallOfFame_EventScript_EnterHallOfFame::
 	end
 
 EverGrandeCity_HallOfFame_EventScript_GameClearMale::
-	setrespawn HEAL_LOCATION_LITTLEROOT_TOWN_BRENDANS_HOUSE_2F
+	setrespawn HEAL_LOCATION_HALUNA_MUSCHELBUCHT
 	fadescreenspeed FADE_TO_BLACK, 24
 	special GameClear
 	releaseall
 	end
 
 EverGrandeCity_HallOfFame_EventScript_GameClearFemale::
-	setrespawn HEAL_LOCATION_LITTLEROOT_TOWN_MAYS_HOUSE_2F
+	setrespawn HEAL_LOCATION_HALUNA_MUSCHELBUCHT
 	fadescreenspeed FADE_TO_BLACK, 24
 	special GameClear
 	releaseall
@@ -80,16 +80,9 @@ EverGrandeCity_HallOfFame_Movement_WalkIntoHallOfFame2:
 	step_end
 
 EverGrandeCity_HallOfFame_Text_HereWeHonorLeagueChampions:
-	.string "WALLACE: This room…\p"
-	.string "This is where we keep records of\n"
-	.string "POKéMON that prevailed through\l"
-	.string "harsh battles.\p"
-	.string "It is here that the LEAGUE CHAMPIONS\n"
-	.string "are honored.$"
-
+	.string "AURELIA: Dies ist die Ruhmeshalle.\p"
+	.string "Hier werden die Pokémon geehrt,\n"
+	.string "die die Gipfelliga bezwungen haben.$"
 EverGrandeCity_HallOfFame_Text_LetsRecordYouAndYourPartnersNames:
-	.string "WALLACE: Come on, let's record your\n"
-	.string "name as a TRAINER who triumphed over\l"
-	.string "the POKéMON LEAGUE, and the names of\l"
-	.string "the partners who battled with you.$"
-
+	.string "AURELIA: Lass uns deinen Namen und\n"
+	.string "die deiner Partner festhalten!$"
