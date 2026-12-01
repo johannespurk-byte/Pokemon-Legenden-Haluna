@@ -1,0 +1,28 @@
+# Pokémon Legenden Haluna – Story
+
+Die Story wird Kapitel für Kapitel eingebaut. Fortschritt steht in `VAR_HALUNA_STORY`.
+
+## Figuren
+
+- **Professor Marino**: Pokémon-Forscher in Muschelbucht. Er gibt den Starter.
+- **Jonah**: freundlicher Rivale, Nachbarskind aus Muschelbucht.
+  - Er nimmt das Alola-Pokémon mit Typvorteil gegen deinen Starter. Hast du Pflanze gewählt, nimmt er Flamiau, bei Feuer Robball, bei Wasser Bauz.
+  - Er kämpft fünfmal mit dir. Gespeichert wird das in `VAR_HALUNA_STARTER`: 0 = Pflanze, 1 = Feuer, 2 = Wasser.
+- **Team Ebbe**: will das Meer zurückdrängen.
+  - Ihr Ziel: Korallen und Salz abbauen und neues Land für eine Firmen-Insel gewinnen.
+  - Erkennungszeichen sind graue Seemannsjacken.
+  - Rüpel: „Ebbe-Rüpel“.
+  - Admiralin: **Marina**.
+  - Anführer: **Kapitän Grauwal**.
+
+## Kapitel
+
+| Nr. | Ort | Ereignis | Stand |
+|---|---|---|---|
+| 1 | Muschelbucht | Jonah wartet im Labor. Nach der Starterwahl kommt der erste Kampf. Eine Niederlage endet nicht im Bildschirm-aus. | gebaut |
+| 2 | Korallenriff / Palmenhain | Ebbe-Rüpel bohren im Riff. Ein Rüpel sperrt den Steg von Palmenhain zu Route 2, bis du die Rüpel am Riff besiegt hast. Danach kämpft Jonah in Palmenhain (Kampf 2). | offen |
+| 3 | Thermalstadt / Glutkrater | Team Ebbe will mit der Hitze des Kraters Meerwasser verdampfen. Admiralin Marina kämpft im Glutkrater. Bis dahin sperrt ein Rüpel den Weg nach Route 4. | offen |
+| 4 | Dschungelruinen / Lianendorf | Team Ebbe sucht in den Ruinen den „Gezeitenstein“. Jonah kämpft in Lianendorf (Kampf 3). | offen |
+| 5 | Salzhöhle (Versteck) / Sternhafen | In der Salzhöhle liegt das Versteck von Team Ebbe. Showdown gegen Marina und Kapitän Grauwal. Bis dahin blockieren Ebbe-Boote Route 8. Jonah kämpft danach in Sternhafen (Kampf 4). | offen |
+| 6 | Himmelspfad | Letzter Kampf gegen Jonah vor der Gipfelliga (Kampf 5). | offen |
+| Post-Game | Wächterschrein | Die Kapus beruhigen das Meer, Grauwal entschuldigt sich am Sternenatoll. | offen |

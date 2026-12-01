@@ -35,14 +35,17 @@ HalunaMuschelbucht_Strandlabor_EventScript_Region0::
 
 HalunaMuschelbucht_Strandlabor_EventScript_Give0_0::
 	givemon SPECIES_ROWLET, 5
+	setvar VAR_HALUNA_STARTER, 0
 	goto HalunaMuschelbucht_Strandlabor_EventScript_ReceivedStarter
 
 HalunaMuschelbucht_Strandlabor_EventScript_Give0_1::
 	givemon SPECIES_LITTEN, 5
+	setvar VAR_HALUNA_STARTER, 1
 	goto HalunaMuschelbucht_Strandlabor_EventScript_ReceivedStarter
 
 HalunaMuschelbucht_Strandlabor_EventScript_Give0_2::
 	givemon SPECIES_POPPLIO, 5
+	setvar VAR_HALUNA_STARTER, 2
 	goto HalunaMuschelbucht_Strandlabor_EventScript_ReceivedStarter
 
 HalunaMuschelbucht_Strandlabor_EventScript_Region1::
@@ -57,14 +60,17 @@ HalunaMuschelbucht_Strandlabor_EventScript_Region1::
 
 HalunaMuschelbucht_Strandlabor_EventScript_Give1_0::
 	givemon SPECIES_BULBASAUR, 5
+	setvar VAR_HALUNA_STARTER, 0
 	goto HalunaMuschelbucht_Strandlabor_EventScript_ReceivedStarter
 
 HalunaMuschelbucht_Strandlabor_EventScript_Give1_1::
 	givemon SPECIES_CHARMANDER, 5
+	setvar VAR_HALUNA_STARTER, 1
 	goto HalunaMuschelbucht_Strandlabor_EventScript_ReceivedStarter
 
 HalunaMuschelbucht_Strandlabor_EventScript_Give1_2::
 	givemon SPECIES_SQUIRTLE, 5
+	setvar VAR_HALUNA_STARTER, 2
 	goto HalunaMuschelbucht_Strandlabor_EventScript_ReceivedStarter
 
 HalunaMuschelbucht_Strandlabor_EventScript_Region2::
@@ -79,14 +85,17 @@ HalunaMuschelbucht_Strandlabor_EventScript_Region2::
 
 HalunaMuschelbucht_Strandlabor_EventScript_Give2_0::
 	givemon SPECIES_CHIKORITA, 5
+	setvar VAR_HALUNA_STARTER, 0
 	goto HalunaMuschelbucht_Strandlabor_EventScript_ReceivedStarter
 
 HalunaMuschelbucht_Strandlabor_EventScript_Give2_1::
 	givemon SPECIES_CYNDAQUIL, 5
+	setvar VAR_HALUNA_STARTER, 1
 	goto HalunaMuschelbucht_Strandlabor_EventScript_ReceivedStarter
 
 HalunaMuschelbucht_Strandlabor_EventScript_Give2_2::
 	givemon SPECIES_TOTODILE, 5
+	setvar VAR_HALUNA_STARTER, 2
 	goto HalunaMuschelbucht_Strandlabor_EventScript_ReceivedStarter
 
 HalunaMuschelbucht_Strandlabor_EventScript_Region3::
@@ -101,14 +110,17 @@ HalunaMuschelbucht_Strandlabor_EventScript_Region3::
 
 HalunaMuschelbucht_Strandlabor_EventScript_Give3_0::
 	givemon SPECIES_TREECKO, 5
+	setvar VAR_HALUNA_STARTER, 0
 	goto HalunaMuschelbucht_Strandlabor_EventScript_ReceivedStarter
 
 HalunaMuschelbucht_Strandlabor_EventScript_Give3_1::
 	givemon SPECIES_TORCHIC, 5
+	setvar VAR_HALUNA_STARTER, 1
 	goto HalunaMuschelbucht_Strandlabor_EventScript_ReceivedStarter
 
 HalunaMuschelbucht_Strandlabor_EventScript_Give3_2::
 	givemon SPECIES_MUDKIP, 5
+	setvar VAR_HALUNA_STARTER, 2
 	goto HalunaMuschelbucht_Strandlabor_EventScript_ReceivedStarter
 
 HalunaMuschelbucht_Strandlabor_EventScript_Region4::
@@ -123,14 +135,17 @@ HalunaMuschelbucht_Strandlabor_EventScript_Region4::
 
 HalunaMuschelbucht_Strandlabor_EventScript_Give4_0::
 	givemon SPECIES_TURTWIG, 5
+	setvar VAR_HALUNA_STARTER, 0
 	goto HalunaMuschelbucht_Strandlabor_EventScript_ReceivedStarter
 
 HalunaMuschelbucht_Strandlabor_EventScript_Give4_1::
 	givemon SPECIES_CHIMCHAR, 5
+	setvar VAR_HALUNA_STARTER, 1
 	goto HalunaMuschelbucht_Strandlabor_EventScript_ReceivedStarter
 
 HalunaMuschelbucht_Strandlabor_EventScript_Give4_2::
 	givemon SPECIES_PIPLUP, 5
+	setvar VAR_HALUNA_STARTER, 2
 	goto HalunaMuschelbucht_Strandlabor_EventScript_ReceivedStarter
 
 HalunaMuschelbucht_Strandlabor_EventScript_Region5::
@@ -145,14 +160,17 @@ HalunaMuschelbucht_Strandlabor_EventScript_Region5::
 
 HalunaMuschelbucht_Strandlabor_EventScript_Give5_0::
 	givemon SPECIES_SNIVY, 5
+	setvar VAR_HALUNA_STARTER, 0
 	goto HalunaMuschelbucht_Strandlabor_EventScript_ReceivedStarter
 
 HalunaMuschelbucht_Strandlabor_EventScript_Give5_1::
 	givemon SPECIES_TEPIG, 5
+	setvar VAR_HALUNA_STARTER, 1
 	goto HalunaMuschelbucht_Strandlabor_EventScript_ReceivedStarter
 
 HalunaMuschelbucht_Strandlabor_EventScript_Give5_2::
 	givemon SPECIES_OSHAWOTT, 5
+	setvar VAR_HALUNA_STARTER, 2
 	goto HalunaMuschelbucht_Strandlabor_EventScript_ReceivedStarter
 
 HalunaMuschelbucht_Strandlabor_EventScript_Region6::
@@ -167,14 +185,17 @@ HalunaMuschelbucht_Strandlabor_EventScript_Region6::
 
 HalunaMuschelbucht_Strandlabor_EventScript_Give6_0::
 	givemon SPECIES_CHESPIN, 5
+	setvar VAR_HALUNA_STARTER, 0
 	goto HalunaMuschelbucht_Strandlabor_EventScript_ReceivedStarter
 
 HalunaMuschelbucht_Strandlabor_EventScript_Give6_1::
 	givemon SPECIES_FENNEKIN, 5
+	setvar VAR_HALUNA_STARTER, 1
 	goto HalunaMuschelbucht_Strandlabor_EventScript_ReceivedStarter
 
 HalunaMuschelbucht_Strandlabor_EventScript_Give6_2::
 	givemon SPECIES_FROAKIE, 5
+	setvar VAR_HALUNA_STARTER, 2
 	goto HalunaMuschelbucht_Strandlabor_EventScript_ReceivedStarter
 
 HalunaMuschelbucht_Strandlabor_EventScript_Region7::
@@ -189,14 +210,17 @@ HalunaMuschelbucht_Strandlabor_EventScript_Region7::
 
 HalunaMuschelbucht_Strandlabor_EventScript_Give7_0::
 	givemon SPECIES_GROOKEY, 5
+	setvar VAR_HALUNA_STARTER, 0
 	goto HalunaMuschelbucht_Strandlabor_EventScript_ReceivedStarter
 
 HalunaMuschelbucht_Strandlabor_EventScript_Give7_1::
 	givemon SPECIES_SCORBUNNY, 5
+	setvar VAR_HALUNA_STARTER, 1
 	goto HalunaMuschelbucht_Strandlabor_EventScript_ReceivedStarter
 
 HalunaMuschelbucht_Strandlabor_EventScript_Give7_2::
 	givemon SPECIES_SOBBLE, 5
+	setvar VAR_HALUNA_STARTER, 2
 	goto HalunaMuschelbucht_Strandlabor_EventScript_ReceivedStarter
 
 HalunaMuschelbucht_Strandlabor_EventScript_Region8::
@@ -211,14 +235,17 @@ HalunaMuschelbucht_Strandlabor_EventScript_Region8::
 
 HalunaMuschelbucht_Strandlabor_EventScript_Give8_0::
 	givemon SPECIES_SPRIGATITO, 5
+	setvar VAR_HALUNA_STARTER, 0
 	goto HalunaMuschelbucht_Strandlabor_EventScript_ReceivedStarter
 
 HalunaMuschelbucht_Strandlabor_EventScript_Give8_1::
 	givemon SPECIES_FUECOCO, 5
+	setvar VAR_HALUNA_STARTER, 1
 	goto HalunaMuschelbucht_Strandlabor_EventScript_ReceivedStarter
 
 HalunaMuschelbucht_Strandlabor_EventScript_Give8_2::
 	givemon SPECIES_QUAXLY, 5
+	setvar VAR_HALUNA_STARTER, 2
 	goto HalunaMuschelbucht_Strandlabor_EventScript_ReceivedStarter
 
 HalunaMuschelbucht_Strandlabor_EventScript_Region9::
@@ -233,14 +260,17 @@ HalunaMuschelbucht_Strandlabor_EventScript_Region9::
 
 HalunaMuschelbucht_Strandlabor_EventScript_Give9_0::
 	givemon SPECIES_PIKACHU, 5
+	setvar VAR_HALUNA_STARTER, 0
 	goto HalunaMuschelbucht_Strandlabor_EventScript_ReceivedStarter
 
 HalunaMuschelbucht_Strandlabor_EventScript_Give9_1::
 	givemon SPECIES_EEVEE, 5
+	setvar VAR_HALUNA_STARTER, 1
 	goto HalunaMuschelbucht_Strandlabor_EventScript_ReceivedStarter
 
 HalunaMuschelbucht_Strandlabor_EventScript_Give9_2::
 	givemon SPECIES_VULPIX_ALOLA, 5
+	setvar VAR_HALUNA_STARTER, 2
 	goto HalunaMuschelbucht_Strandlabor_EventScript_ReceivedStarter
 
 HalunaMuschelbucht_Strandlabor_Text_WhichRegion:
@@ -380,6 +410,46 @@ HalunaMuschelbucht_Strandlabor_EventScript_ReceivedStarter::
 	msgbox HalunaMuschelbucht_Strandlabor_Text_Gifts, MSGBOX_DEFAULT
 	giveitem ITEM_POKE_BALL, 5
 	msgbox HalunaMuschelbucht_Strandlabor_Text_GoodLuck, MSGBOX_DEFAULT
+	goto HalunaMuschelbucht_Strandlabor_EventScript_RivalBattle
+	end
+
+@ Jonah takes the Alola starter with the type advantage and battles right away.
+@ An early-rival battle: losing does not black out.
+HalunaMuschelbucht_Strandlabor_EventScript_RivalBattle::
+	msgbox HalunaMuschelbucht_Strandlabor_Text_RivalChallenge, MSGBOX_DEFAULT
+	switch VAR_HALUNA_STARTER
+	case 0, HalunaMuschelbucht_Strandlabor_EventScript_RivalFire
+	case 1, HalunaMuschelbucht_Strandlabor_EventScript_RivalWater
+	goto HalunaMuschelbucht_Strandlabor_EventScript_RivalGrass
+
+HalunaMuschelbucht_Strandlabor_EventScript_RivalFire::
+	trainerbattle_earlyrival TRAINER_BRENDAN_ROUTE_103_TORCHIC, 1, HalunaMuschelbucht_Strandlabor_Text_RivalDefeat, HalunaMuschelbucht_Strandlabor_Text_RivalVictory
+	goto HalunaMuschelbucht_Strandlabor_EventScript_RivalAfterBattle
+
+HalunaMuschelbucht_Strandlabor_EventScript_RivalWater::
+	trainerbattle_earlyrival TRAINER_BRENDAN_ROUTE_103_MUDKIP, 1, HalunaMuschelbucht_Strandlabor_Text_RivalDefeat, HalunaMuschelbucht_Strandlabor_Text_RivalVictory
+	goto HalunaMuschelbucht_Strandlabor_EventScript_RivalAfterBattle
+
+HalunaMuschelbucht_Strandlabor_EventScript_RivalGrass::
+	trainerbattle_earlyrival TRAINER_BRENDAN_ROUTE_103_TREECKO, 1, HalunaMuschelbucht_Strandlabor_Text_RivalDefeat, HalunaMuschelbucht_Strandlabor_Text_RivalVictory
+	goto HalunaMuschelbucht_Strandlabor_EventScript_RivalAfterBattle
+
+HalunaMuschelbucht_Strandlabor_EventScript_RivalAfterBattle::
+	msgbox HalunaMuschelbucht_Strandlabor_Text_RivalAfter, MSGBOX_DEFAULT
+	setvar VAR_HALUNA_STORY, 2
+	release
+	end
+
+HalunaMuschelbucht_Strandlabor_EventScript_Rival::
+	lock
+	faceplayer
+	goto_if_set FLAG_HALUNA_RECEIVED_STARTER, HalunaMuschelbucht_Strandlabor_EventScript_RivalLater
+	msgbox HalunaMuschelbucht_Strandlabor_Text_RivalWaiting, MSGBOX_DEFAULT
+	release
+	end
+
+HalunaMuschelbucht_Strandlabor_EventScript_RivalLater::
+	msgbox HalunaMuschelbucht_Strandlabor_Text_RivalLater, MSGBOX_DEFAULT
 	release
 	end
 
@@ -420,6 +490,37 @@ HalunaMuschelbucht_Strandlabor_Text_GoodLuck:
 HalunaMuschelbucht_Strandlabor_Text_After:
 	.string "Wie geht es deinem Partner?\n"
 	.string "Erkunde ruhig die ganze Korallinsel!$"
+
+HalunaMuschelbucht_Strandlabor_Text_RivalWaiting:
+	.string "JONAH: Hey, {PLAYER}! Ich bin auch\n"
+	.string "hier, um mein erstes Pokémon zu\l"
+	.string "holen. Du darfst zuerst wählen!$"
+
+HalunaMuschelbucht_Strandlabor_Text_RivalChallenge:
+	.string "JONAH: Super Wahl, {PLAYER}!\p"
+	.string "Dann nehme ich eins von Professor\n"
+	.string "Marinos Alola-Pokémon. Und zwar\l"
+	.string "das, das gegen deins gut ist!\p"
+	.string "Lass uns gleich testen, wer der\n"
+	.string "bessere Trainer ist!$"
+
+HalunaMuschelbucht_Strandlabor_Text_RivalDefeat:
+	.string "Wow, du bist ja echt gut!$"
+
+HalunaMuschelbucht_Strandlabor_Text_RivalVictory:
+	.string "Ha! Diesmal habe ich gewonnen!$"
+
+HalunaMuschelbucht_Strandlabor_Text_RivalAfter:
+	.string "JONAH: Das war ein toller erster\n"
+	.string "Kampf!\p"
+	.string "Ich will alle Inseln bereisen und\n"
+	.string "die Gipfelliga besiegen.\l"
+	.string "Wir sehen uns unterwegs, {PLAYER}!$"
+
+HalunaMuschelbucht_Strandlabor_Text_RivalLater:
+	.string "JONAH: Ich trainiere noch ein\n"
+	.string "bisschen hier im Labor. Geh ruhig\l"
+	.string "schon vor!$"
 
 HalunaMuschelbucht_Strandlabor_Text_Aide:
 	.string "Auf diesen Inseln laufen wilde\n"

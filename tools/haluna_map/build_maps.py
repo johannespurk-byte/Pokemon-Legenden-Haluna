@@ -884,7 +884,8 @@ def muschelbucht_interiors():
     lab = interior("HalunaMuschelbucht_Strandlabor", "MAP_HALUNA_MUSCHELBUCHT_STRANDLABOR",
                    "LittlerootTown_ProfessorBirchsLab", town, 2, sec, "MUS_BIRCH_LAB",
                    [npc("OBJ_EVENT_GFX_SCIENTIST_1", 6, 4, "MOVEMENT_TYPE_FACE_DOWN", 0, 0, "HalunaMuschelbucht_Strandlabor_EventScript_Professor"),
-                    npc("OBJ_EVENT_GFX_SCIENTIST_2", 9, 8, "MOVEMENT_TYPE_WANDER_AROUND", 1, 1, "HalunaMuschelbucht_Strandlabor_EventScript_Aide")],
+                    npc("OBJ_EVENT_GFX_SCIENTIST_2", 9, 8, "MOVEMENT_TYPE_WANDER_AROUND", 1, 1, "HalunaMuschelbucht_Strandlabor_EventScript_Aide"),
+                    npc("OBJ_EVENT_GFX_BOY_1", 4, 5, "MOVEMENT_TYPE_FACE_RIGHT", 0, 0, "HalunaMuschelbucht_Strandlabor_EventScript_Rival")],
                    scripts=LAB_SCRIPTS)
     pc = nurse_room("HalunaMuschelbucht_PokemonCenter_1F", "MAP_HALUNA_MUSCHELBUCHT_POKEMON_CENTER_1F",
                     town, 3, sec, "MUS_POKE_CENTER", "HEAL_LOCATION_HALUNA_MUSCHELBUCHT", "OBJ_EVENT_GFX_FAT_MAN",
@@ -947,6 +948,7 @@ def _starter_scripts():
         for j, (species, _) in enumerate(mons):
             out += [f"{P}_EventScript_Give{i}_{j}::",
                     f"\tgivemon SPECIES_{species}, 5",
+                    f"\tsetvar VAR_HALUNA_STARTER, {j}",
                     f"\tgoto {P}_EventScript_ReceivedStarter", ""]
     out += [f"{P}_Text_WhichRegion:", '\t.string "Aus welcher Region soll dein\\n"',
             '\t.string "Partner stammen?$"', ""]
@@ -981,6 +983,46 @@ HalunaMuschelbucht_Strandlabor_EventScript_Professor::
 	msgbox HalunaMuschelbucht_Strandlabor_Text_Gifts, MSGBOX_DEFAULT
 	giveitem ITEM_POKE_BALL, 5
 	msgbox HalunaMuschelbucht_Strandlabor_Text_GoodLuck, MSGBOX_DEFAULT
+	goto HalunaMuschelbucht_Strandlabor_EventScript_RivalBattle
+	end
+
+@ Jonah takes the Alola starter with the type advantage and battles right away.
+@ An early-rival battle: losing does not black out.
+HalunaMuschelbucht_Strandlabor_EventScript_RivalBattle::
+	msgbox HalunaMuschelbucht_Strandlabor_Text_RivalChallenge, MSGBOX_DEFAULT
+	switch VAR_HALUNA_STARTER
+	case 0, HalunaMuschelbucht_Strandlabor_EventScript_RivalFire
+	case 1, HalunaMuschelbucht_Strandlabor_EventScript_RivalWater
+	goto HalunaMuschelbucht_Strandlabor_EventScript_RivalGrass
+
+HalunaMuschelbucht_Strandlabor_EventScript_RivalFire::
+	trainerbattle_earlyrival TRAINER_BRENDAN_ROUTE_103_TORCHIC, 1, HalunaMuschelbucht_Strandlabor_Text_RivalDefeat, HalunaMuschelbucht_Strandlabor_Text_RivalVictory
+	goto HalunaMuschelbucht_Strandlabor_EventScript_RivalAfterBattle
+
+HalunaMuschelbucht_Strandlabor_EventScript_RivalWater::
+	trainerbattle_earlyrival TRAINER_BRENDAN_ROUTE_103_MUDKIP, 1, HalunaMuschelbucht_Strandlabor_Text_RivalDefeat, HalunaMuschelbucht_Strandlabor_Text_RivalVictory
+	goto HalunaMuschelbucht_Strandlabor_EventScript_RivalAfterBattle
+
+HalunaMuschelbucht_Strandlabor_EventScript_RivalGrass::
+	trainerbattle_earlyrival TRAINER_BRENDAN_ROUTE_103_TREECKO, 1, HalunaMuschelbucht_Strandlabor_Text_RivalDefeat, HalunaMuschelbucht_Strandlabor_Text_RivalVictory
+	goto HalunaMuschelbucht_Strandlabor_EventScript_RivalAfterBattle
+
+HalunaMuschelbucht_Strandlabor_EventScript_RivalAfterBattle::
+	msgbox HalunaMuschelbucht_Strandlabor_Text_RivalAfter, MSGBOX_DEFAULT
+	setvar VAR_HALUNA_STORY, 2
+	release
+	end
+
+HalunaMuschelbucht_Strandlabor_EventScript_Rival::
+	lock
+	faceplayer
+	goto_if_set FLAG_HALUNA_RECEIVED_STARTER, HalunaMuschelbucht_Strandlabor_EventScript_RivalLater
+	msgbox HalunaMuschelbucht_Strandlabor_Text_RivalWaiting, MSGBOX_DEFAULT
+	release
+	end
+
+HalunaMuschelbucht_Strandlabor_EventScript_RivalLater::
+	msgbox HalunaMuschelbucht_Strandlabor_Text_RivalLater, MSGBOX_DEFAULT
 	release
 	end
 
@@ -1021,6 +1063,37 @@ HalunaMuschelbucht_Strandlabor_Text_GoodLuck:
 HalunaMuschelbucht_Strandlabor_Text_After:
 	.string "Wie geht es deinem Partner?\\n"
 	.string "Erkunde ruhig die ganze Korallinsel!$"
+
+HalunaMuschelbucht_Strandlabor_Text_RivalWaiting:
+	.string "JONAH: Hey, {PLAYER}! Ich bin auch\\n"
+	.string "hier, um mein erstes Pokémon zu\\l"
+	.string "holen. Du darfst zuerst wählen!$"
+
+HalunaMuschelbucht_Strandlabor_Text_RivalChallenge:
+	.string "JONAH: Super Wahl, {PLAYER}!\\p"
+	.string "Dann nehme ich eins von Professor\\n"
+	.string "Marinos Alola-Pokémon. Und zwar\\l"
+	.string "das, das gegen deins gut ist!\\p"
+	.string "Lass uns gleich testen, wer der\\n"
+	.string "bessere Trainer ist!$"
+
+HalunaMuschelbucht_Strandlabor_Text_RivalDefeat:
+	.string "Wow, du bist ja echt gut!$"
+
+HalunaMuschelbucht_Strandlabor_Text_RivalVictory:
+	.string "Ha! Diesmal habe ich gewonnen!$"
+
+HalunaMuschelbucht_Strandlabor_Text_RivalAfter:
+	.string "JONAH: Das war ein toller erster\\n"
+	.string "Kampf!\\p"
+	.string "Ich will alle Inseln bereisen und\\n"
+	.string "die Gipfelliga besiegen.\\l"
+	.string "Wir sehen uns unterwegs, {PLAYER}!$"
+
+HalunaMuschelbucht_Strandlabor_Text_RivalLater:
+	.string "JONAH: Ich trainiere noch ein\\n"
+	.string "bisschen hier im Labor. Geh ruhig\\l"
+	.string "schon vor!$"
 
 HalunaMuschelbucht_Strandlabor_Text_Aide:
 	.string "Auf diesen Inseln laufen wilde\\n"
