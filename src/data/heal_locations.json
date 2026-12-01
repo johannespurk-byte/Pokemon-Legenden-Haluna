@@ -397,6 +397,14 @@
       "y": 18,
       "respawn_map": "MAP_HALUNA_LIANENDORF_POKEMON_CENTER_1F",
       "respawn_npc": "LOCALID_HALUNA_LIANENDORF_POKEMON_CENTER_1F_NURSE"
+    },
+    {
+      "id": "HEAL_LOCATION_HALUNA_DUENENPOSTEN",
+      "map": "MAP_HALUNA_DUENENPOSTEN",
+      "x": 3,
+      "y": 7,
+      "respawn_map": "MAP_HALUNA_DUENENPOSTEN_POKEMON_CENTER_1F",
+      "respawn_npc": "LOCALID_HALUNA_DUENENPOSTEN_POKEMON_CENTER_1F_NURSE"
     }
   ]
 }

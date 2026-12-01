@@ -194,6 +194,16 @@ def jungle(x, y):
     return typ(0x0C6) if (x * 3 + y * 5) % 3 == 0 else typ(0x0C7)
 
 
+# --- Sichelinsel pieces (gTileset_General + gTileset_Mauville: desert) ---
+MAU = read_layout("MauvilleCity", 40, 20)
+DESERT_SAND = typ(0x251)                  # deep desert sand (encounters)
+DESERT_ROCK = typ(0x071)                  # rocky plateau (blocks movement)
+DESERT_PC = cut(MAU, 21, 2, 4, 4)         # door at local (1, 3)
+DESERT_MART = cut(MAU, 22, 11, 4, 4)      # door at local (1, 3)
+DESERT_HOUSE_A = cut(MAU, 18, 11, 4, 4)   # door at local (1, 3)
+DESERT_HOUSE_B = cut(MAU, 31, 11, 4, 4)   # door at local (1, 3)
+
+
 def ash_forest(x, y):
     if y % 2 == 0:
         return typ(0x26D + (x % 2))
@@ -1735,7 +1745,8 @@ def route6():
         mapsec="MAPSEC_HALUNA_ROUTE_6", music="MUS_HALUNA_ROUTE", map_type="MAP_TYPE_ROUTE",
         secondary="gTileset_Dewford", canvas=c, border=border,
         objects=obj, warps=[], bg=[],
-        connections=[{"map": "MAP_HALUNA_LIANENDORF", "offset": -14, "direction": "right"}],
+        connections=[{"map": "MAP_HALUNA_LIANENDORF", "offset": -14, "direction": "right"},
+                     {"map": "MAP_HALUNA_DUENENPOSTEN", "offset": -6, "direction": "left"}],
         scripts=ROUTE6_SCRIPTS,
     )
 
@@ -1768,6 +1779,130 @@ HalunaRoute6_Text_Fisherman:
 	.string "Heute hat ein Agiluza angebissen.\\n"
 	.string "Es war schneller als meine Angel!$"
 """
+
+
+# --------------------------------------------------------------------------
+# Duenenposten - Wuestenposten an einer Oase im Osten der Sichelinsel
+# --------------------------------------------------------------------------
+def duenenposten():
+    W, H = 32, 26
+    c = Canvas(W, H, GRASS)
+    # rocky plateau around the outpost, open to the west (Route 7, y 9-12)
+    c.rect(0, 0, W, 2, DESERT_ROCK)
+    c.rect(0, 2, 1, 7, DESERT_ROCK)
+    c.rect(0, 13, 1, 3, DESERT_ROCK)
+    c.rect(W - 1, 2, 1, 14, DESERT_ROCK)
+    # dunes at the edge (encounters, as on the routes)
+    c.rect(1, 2, 1, 7, DESERT_SAND)
+    c.rect(27, 2, 4, 5, DESERT_SAND)
+    # sand roads: west exit -> across the outpost -> beach, plus squares in front of the buildings
+    roads = (cells_rect(0, 9, 11, 4) | cells_rect(22, 9, 3, 7) | cells_rect(2, 7, 9, 2)
+             | cells_rect(22, 7, 9, 2) | cells_rect(7, 12, 4, 4) | cells_rect(11, 16, 11, 1))
+    autotile(c, roads, SAND_PATCH)
+    # the oasis: a pond with palms on the grass
+    patch(c, 13, 9, 7, 5, POND)
+    for x, y in ((12, 8), (20, 8), (12, 14), (20, 14)):
+        c.set(x, y, forest(x, y))
+    # buildings
+    c.stamp(2, 3, DESERT_PC)                    # door (3, 6)
+    c.stamp(7, 3, DESERT_MART)                  # door (8, 6)
+    c.stamp(22, 3, DESERT_HOUSE_A)              # door (23, 6)
+    c.stamp(25, 9, DESERT_HOUSE_B)              # door (26, 12)
+    c.set(4, 9, SIGN)
+    # beach and the sea in the south (Route 6 arrives from the east)
+    for x in range(W):
+        c.set(x, 16, SAND_PATCH[0][1])
+    c.rect(0, 17, W, 2, SAND)
+    c.rect(0, 19, W, 1, SHORE_TOP)
+    c.rect(0, 20, W, H - 20, WATER)
+    border = [[DESERT_ROCK, DESERT_ROCK], [DESERT_ROCK, DESERT_ROCK]]
+
+    obj = [
+        npc("OBJ_EVENT_GFX_HIKER", 10, 10, "MOVEMENT_TYPE_WANDER_UP_AND_DOWN", 0, 2, "HalunaDuenenposten_EventScript_Hiker"),
+        npc("OBJ_EVENT_GFX_WOMAN_5", 18, 16, "MOVEMENT_TYPE_FACE_UP", 0, 0, "HalunaDuenenposten_EventScript_Woman"),
+        npc("OBJ_EVENT_GFX_SAILOR", 28, 18, "MOVEMENT_TYPE_FACE_DOWN", 0, 0, "HalunaDuenenposten_EventScript_Sailor"),
+    ]
+    bg = [
+        sign(4, 9, "HalunaDuenenposten_EventScript_TownSign"),
+        sign(4, 6, "Common_EventScript_ShowPokemonCenterSign", facing="BG_EVENT_PLAYER_FACING_NORTH"),
+        sign(9, 6, "Common_EventScript_ShowPokemartSign", facing="BG_EVENT_PLAYER_FACING_NORTH"),
+    ]
+    return dict(
+        name="HalunaDuenenposten", id="MAP_HALUNA_DUENENPOSTEN",
+        mapsec="MAPSEC_HALUNA_DUENENPOSTEN", music="MUS_HALUNA_TOWN", map_type="MAP_TYPE_TOWN",
+        secondary="gTileset_Mauville", canvas=c, border=border, weather="WEATHER_SUNNY",
+        objects=obj, bg=bg,
+        warps=[door(3, 6, "MAP_HALUNA_DUENENPOSTEN_POKEMON_CENTER_1F"),
+               door(8, 6, "MAP_HALUNA_DUENENPOSTEN_MART"),
+               door(23, 6, "MAP_HALUNA_DUENENPOSTEN_HOUSE1"),
+               door(26, 12, "MAP_HALUNA_DUENENPOSTEN_HOUSE2")],
+        connections=[{"map": "MAP_HALUNA_ROUTE_6", "offset": 6, "direction": "right"}],
+        scripts=DUENENPOSTEN_SCRIPTS,
+    )
+
+
+DUENENPOSTEN_SCRIPTS = """HalunaDuenenposten_MapScripts::
+	.byte 0
+
+HalunaDuenenposten_EventScript_TownSign::
+	msgbox HalunaDuenenposten_Text_TownSign, MSGBOX_SIGN
+	end
+
+HalunaDuenenposten_EventScript_Hiker::
+	msgbox HalunaDuenenposten_Text_Hiker, MSGBOX_NPC
+	end
+
+HalunaDuenenposten_EventScript_Woman::
+	msgbox HalunaDuenenposten_Text_Woman, MSGBOX_NPC
+	end
+
+HalunaDuenenposten_EventScript_Sailor::
+	msgbox HalunaDuenenposten_Text_Sailor, MSGBOX_NPC
+	end
+
+HalunaDuenenposten_Text_TownSign:
+	.string "DÜNENPOSTEN\\n"
+	.string "“Die letzte Oase vor der Wüste.”$"
+
+HalunaDuenenposten_Text_Hiker:
+	.string "Westlich von hier beginnt die\\n"
+	.string "Wüste von Route 7. Nimm genug\\l"
+	.string "Wasser mit!$"
+
+HalunaDuenenposten_Text_Woman:
+	.string "In der Oase leben Felino.\\n"
+	.string "Die sind giftig, aber sehr\\l"
+	.string "gemütlich.$"
+
+HalunaDuenenposten_Text_Sailor:
+	.string "Die Fähre nach Lianendorf fährt\\n"
+	.string "über Route 6 nach Osten.$"
+"""
+
+
+def duenenposten_interiors():
+    town, sec, mus = "MAP_HALUNA_DUENENPOSTEN", "MAPSEC_HALUNA_DUENENPOSTEN", "MUS_HALUNA_TOWN"
+    pc = nurse_room("HalunaDuenenposten_PokemonCenter_1F", "MAP_HALUNA_DUENENPOSTEN_POKEMON_CENTER_1F",
+                    town, 0, sec, "MUS_POKE_CENTER", "HEAL_LOCATION_HALUNA_DUENENPOSTEN", "OBJ_EVENT_GFX_CAMPER",
+                    s("Im Sand der Wüste graben sich", "Pokémon ein. Man sieht nur ihre", "Augen herausschauen!"))
+    P = "HalunaDuenenposten_Mart"
+    mart = interior(P, "MAP_HALUNA_DUENENPOSTEN_MART", "MauvilleCity_Mart", town, 1, sec, "MUS_POKE_MART",
+                    [npc("OBJ_EVENT_GFX_MART_EMPLOYEE", 1, 3, "MOVEMENT_TYPE_FACE_RIGHT", 0, 0, P + "_EventScript_Clerk"),
+                     npc("OBJ_EVENT_GFX_MAN_3", 7, 5, "MOVEMENT_TYPE_WANDER_AROUND", 1, 1, P + "_EventScript_Npc")],
+                    scripts=mart_scripts(P, ["POKE_BALL", "GREAT_BALL", "ULTRA_BALL", "SUPER_POTION", "HYPER_POTION",
+                                             "FULL_HEAL", "REVIVE", "ESCAPE_ROPE", "SUPER_REPEL", "MAX_REPEL"],
+                                         s("In der Wüste ist ein Hypertrank", "Gold wert. Na ja, fast.")))
+    h1 = talk_room("HalunaDuenenposten_House1", "MAP_HALUNA_DUENENPOSTEN_HOUSE1", "MauvilleCity_House2",
+                   town, 2, sec, mus, [
+        ("OBJ_EVENT_GFX_OLD_MAN", 3, 3, "MOVEMENT_TYPE_FACE_DOWN",
+         s("Früher führte eine Karawane", "durch die Wüste bis nach", "Sternhafen. Heute nimmt man das", "Fahrrad.")),
+    ])
+    h2 = talk_room("HalunaDuenenposten_House2", "MAP_HALUNA_DUENENPOSTEN_HOUSE2", "MauvilleCity_House1",
+                   town, 3, sec, mus, [
+        ("OBJ_EVENT_GFX_GIRL_3", 4, 4, "MOVEMENT_TYPE_WANDER_AROUND",
+         s("Ich habe ein Knattox in den", "Dünen gesehen. Es fuhr schneller", "als jedes Auto!")),
+    ])
+    return [pc, mart, h1, h2]
 
 
 def lianendorf_interiors():
@@ -2003,8 +2138,8 @@ def write_map_json(m, layout_id):
             f.write(text)
 
 
-MAPS = [muschelbucht, route1, palmenhain, route2, korallenriff, aschental, route3, glutkrater, thermalstadt, route4, fallhoehe, route5, lianendorf, dschungelruinen, route6]
-INTERIORS = [muschelbucht_interiors, palmenhain_interiors, aschental_interiors, thermalstadt_interiors, fallhoehe_interiors, lianendorf_interiors]
+MAPS = [muschelbucht, route1, palmenhain, route2, korallenriff, aschental, route3, glutkrater, thermalstadt, route4, fallhoehe, route5, lianendorf, dschungelruinen, route6, duenenposten]
+INTERIORS = [muschelbucht_interiors, palmenhain_interiors, aschental_interiors, thermalstadt_interiors, fallhoehe_interiors, lianendorf_interiors, duenenposten_interiors]
 
 HEAL_LOCATIONS = [
     {"id": "HEAL_LOCATION_HALUNA_MUSCHELBUCHT", "map": "MAP_HALUNA_MUSCHELBUCHT", "x": 4, "y": 14,
@@ -2025,6 +2160,9 @@ HEAL_LOCATIONS = [
     {"id": "HEAL_LOCATION_HALUNA_LIANENDORF", "map": "MAP_HALUNA_LIANENDORF", "x": 10, "y": 18,
      "respawn_map": "MAP_HALUNA_LIANENDORF_POKEMON_CENTER_1F",
      "respawn_npc": "LOCALID_HALUNA_LIANENDORF_POKEMON_CENTER_1F_NURSE"},
+    {"id": "HEAL_LOCATION_HALUNA_DUENENPOSTEN", "map": "MAP_HALUNA_DUENENPOSTEN", "x": 3, "y": 7,
+     "respawn_map": "MAP_HALUNA_DUENENPOSTEN_POKEMON_CENTER_1F",
+     "respawn_npc": "LOCALID_HALUNA_DUENENPOSTEN_POKEMON_CENTER_1F_NURSE"},
 ]
 
 

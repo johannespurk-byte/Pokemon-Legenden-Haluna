@@ -18,6 +18,11 @@
       "map": "MAP_HALUNA_LIANENDORF",
       "offset": -14,
       "direction": "right"
+    },
+    {
+      "map": "MAP_HALUNA_DUENENPOSTEN",
+      "offset": -6,
+      "direction": "left"
     }
   ],
   "object_events": [

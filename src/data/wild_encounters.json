@@ -38047,6 +38047,95 @@
               }
             ]
           }
+        },
+        {
+          "map": "MAP_HALUNA_DUENENPOSTEN",
+          "base_label": "gHalunaDuenenposten",
+          "water_mons": {
+            "encounter_rate": 4,
+            "mons": [
+              {
+                "min_level": 34,
+                "max_level": 38,
+                "species": "SPECIES_WOOPER_PALDEA"
+              },
+              {
+                "min_level": 34,
+                "max_level": 38,
+                "species": "SPECIES_BARBOACH"
+              },
+              {
+                "min_level": 34,
+                "max_level": 38,
+                "species": "SPECIES_ARAQUANID"
+              },
+              {
+                "min_level": 34,
+                "max_level": 38,
+                "species": "SPECIES_TADBULB"
+              },
+              {
+                "min_level": 34,
+                "max_level": 38,
+                "species": "SPECIES_DEWPIDER"
+              }
+            ]
+          },
+          "fishing_mons": {
+            "encounter_rate": 30,
+            "mons": [
+              {
+                "min_level": 10,
+                "max_level": 15,
+                "species": "SPECIES_WISHIWASHI"
+              },
+              {
+                "min_level": 10,
+                "max_level": 15,
+                "species": "SPECIES_CHEWTLE"
+              },
+              {
+                "min_level": 20,
+                "max_level": 30,
+                "species": "SPECIES_BARBOACH"
+              },
+              {
+                "min_level": 20,
+                "max_level": 30,
+                "species": "SPECIES_STUNFISK_GALAR"
+              },
+              {
+                "min_level": 20,
+                "max_level": 30,
+                "species": "SPECIES_FEEBAS"
+              },
+              {
+                "min_level": 30,
+                "max_level": 40,
+                "species": "SPECIES_WHISCASH"
+              },
+              {
+                "min_level": 30,
+                "max_level": 40,
+                "species": "SPECIES_STUNFISK_GALAR"
+              },
+              {
+                "min_level": 30,
+                "max_level": 40,
+                "species": "SPECIES_BASCULIN_WHITE_STRIPED"
+              },
+              {
+                "min_level": 30,
+                "max_level": 40,
+                "species": "SPECIES_DREDNAW"
+              },
+              {
+                "min_level": 30,
+                "max_level": 40,
+                "species": "SPECIES_MILOTIC"
+              }
+            ]
+          }
         }
       ]
     },
