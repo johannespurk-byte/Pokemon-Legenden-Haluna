@@ -125,6 +125,11 @@ CHARACTERS = [
          bottom_style="skirt", shoes=C("f5f5f0"), accent=C("f5f5f0"), extras=["cap", "coat", "scarf"],
          text="Admiralin von Team Ebbe. Weiße Kapitänsmütze, dunkelblauer Uniformmantel mit weißem "
               "Halstuch und lange marineblaue Haare. Kühl und berechnend."),
+    dict(key="grauwal", name="Kapitän Grauwal", role="Team Ebbe · Anführer",
+         skin=SKIN_M, hair=C("a8a8b0"), hair_style="short", top=C("3a4250"), bottom=C("2a2f3a"),
+         bottom_style="pants", shoes=C("1a1a1a"), accent=C("1f2a44"), extras=["cap", "coat", "beard"],
+         text="Anführer von Team Ebbe. Breiter Seemann mit grauem Vollbart, dunkler Kapitänsmütze "
+              "und langem grauem Kapitänsmantel. Will dem Meer Land abringen."),
     dict(key="aurelia", name="Aurelia", role="Champ",
          skin=SKIN_M, hair=C("ffcf5a"), hair_style="long", top=C("f5f5f0"), bottom=C("f5f5f0"),
          bottom_style="robe", shoes=C("ffcf5a"), accent=C("ffb000"), extras=["cape", "crown"],

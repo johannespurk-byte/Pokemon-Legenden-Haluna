@@ -311,6 +311,203 @@ HalunaStory_Lianendorf_Text_JonahAfter:
 	.string "Ich fahre schon mal vor. Wir sehen\n"
 	.string "uns dort!$"
 
+@ ---------------------------------------------------------------- Kapitel 5: Versteck in der Salzhoehle / Sternhafen
+HalunaStory_Sternhafen_Block::
+	lockall
+	msgbox HalunaStory_Sternhafen_Text_Block, MSGBOX_DEFAULT
+	closemessage
+	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkDown
+	waitmovement 0
+	releaseall
+	end
+
+HalunaStory_Sternhafen_Guard::
+	msgbox HalunaStory_Sternhafen_Text_Block, MSGBOX_NPC
+	end
+
+HalunaStory_Hideout_Grunt1::
+	trainerbattle_single TRAINER_GRUNT_AQUA_HIDEOUT_1, HalunaStory_Hideout_Text_Grunt1Intro, HalunaStory_Hideout_Text_GruntDefeat
+	msgbox HalunaStory_Hideout_Text_Grunt1Post, MSGBOX_AUTOCLOSE
+	end
+
+HalunaStory_Hideout_Grunt2::
+	trainerbattle_single TRAINER_GRUNT_AQUA_HIDEOUT_2, HalunaStory_Hideout_Text_Grunt2Intro, HalunaStory_Hideout_Text_GruntDefeat
+	msgbox HalunaStory_Hideout_Text_Grunt2Post, MSGBOX_AUTOCLOSE
+	end
+
+HalunaStory_Hideout_Grunt3::
+	trainerbattle_single TRAINER_GRUNT_AQUA_HIDEOUT_3, HalunaStory_Hideout_Text_Grunt3Intro, HalunaStory_Hideout_Text_GruntDefeat
+	msgbox HalunaStory_Hideout_Text_Grunt3Post, MSGBOX_AUTOCLOSE
+	end
+
+HalunaStory_Hideout_Marina::
+	lock
+	faceplayer
+	msgbox HalunaStory_Hideout_Text_MarinaIntro, MSGBOX_DEFAULT
+	trainerbattle_no_intro TRAINER_SHELLY_SEAFLOOR_CAVERN, HalunaStory_Hideout_Text_MarinaDefeat
+	msgbox HalunaStory_Hideout_Text_MarinaAfter, MSGBOX_DEFAULT
+	closemessage
+	fadescreen FADE_TO_BLACK
+	removeobject LOCALID_HALUNA_HIDEOUT_MARINA
+	setflag FLAG_HALUNA_MARINA_2
+	fadescreen FADE_FROM_BLACK
+	release
+	end
+
+HalunaStory_Hideout_Grauwal::
+	lock
+	faceplayer
+	msgbox HalunaStory_Hideout_Text_GrauwalIntro, MSGBOX_DEFAULT
+	trainerbattle_no_intro TRAINER_ARCHIE, HalunaStory_Hideout_Text_GrauwalDefeat
+	msgbox HalunaStory_Hideout_Text_GrauwalAfter, MSGBOX_DEFAULT
+	closemessage
+	fadescreen FADE_TO_BLACK
+	removeobject LOCALID_HALUNA_HIDEOUT_GRAUWAL
+	removeobject LOCALID_HALUNA_HIDEOUT_GRUNT_3
+	setflag FLAG_HALUNA_HIDEOUT_DONE
+	setflag FLAG_HALUNA_MARINA_2
+	setvar VAR_HALUNA_HIDEOUT, 1
+	fadescreen FADE_FROM_BLACK
+	msgbox HalunaStory_Hideout_Text_Gone, MSGBOX_DEFAULT
+	release
+	end
+
+HalunaStory_Sternhafen_Text_Block:
+	.string "EBBE-RÜPEL: Hier fährt niemand\n"
+	.string "raus! Unsere Boote sperren den\l"
+	.string "Hafen.\p"
+	.string "Befehl von Kapitän GRAUWAL aus\n"
+	.string "unserem Versteck in der Salzhöhle!$"
+
+HalunaStory_Hideout_Text_Grunt1Intro:
+	.string "Ein Eindringling im Versteck!\n"
+	.string "Alarm! Alarm!$"
+
+HalunaStory_Hideout_Text_GruntDefeat:
+	.string "Das wird der Kapitän nicht mögen…$"
+
+HalunaStory_Hideout_Text_Grunt1Post:
+	.string "Aus dem Salz hier bauen wir Dämme.\n"
+	.string "Damit halten wir das Meer zurück!$"
+
+HalunaStory_Hideout_Text_Grunt2Intro:
+	.string "Du kommst nicht an Admiralin\n"
+	.string "MARINA vorbei!$"
+
+HalunaStory_Hideout_Text_Grunt2Post:
+	.string "Die Admiralin bewacht den Gang zur\n"
+	.string "Kristallkammer.$"
+
+HalunaStory_Hideout_Text_Grunt3Intro:
+	.string "Hinter mir wartet Kapitän\n"
+	.string "GRAUWAL. Keinen Schritt weiter!$"
+
+HalunaStory_Hideout_Text_Grunt3Post:
+	.string "Der Kapitän hat den Stein schon in\n"
+	.string "der Hand…$"
+
+HalunaStory_Hideout_Text_MarinaIntro:
+	.string "MARINA: Du schon wieder.\p"
+	.string "Kapitän GRAUWAL setzt gerade den\n"
+	.string "GEZEITENSTEIN ein. Dann weicht das\l"
+	.string "Meer für immer zurück!\p"
+	.string "Diesmal halte ich dich auf!$"
+
+HalunaStory_Hideout_Text_MarinaDefeat:
+	.string "Schon wieder verloren…$"
+
+HalunaStory_Hideout_Text_MarinaAfter:
+	.string "MARINA: Geh nur. Der Kapitän wird\n"
+	.string "dir zeigen, wie stark das Meer\l"
+	.string "wirklich ist.$"
+
+HalunaStory_Hideout_Text_GrauwalIntro:
+	.string "GRAUWAL: So, du bist also das Kind,\n"
+	.string "das meine Pläne durchkreuzt.\p"
+	.string "Ich bin Kapitän GRAUWAL. Vierzig\n"
+	.string "Jahre bin ich zur See gefahren.\p"
+	.string "Das Meer hat mir alles genommen.\n"
+	.string "Jetzt nehme ich mir Land zurück!\p"
+	.string "Mit dem GEZEITENSTEIN lenke ich\n"
+	.string "Ebbe und Flut. Zeig mir, ob du\l"
+	.string "stärker bist als die Gezeiten!$"
+
+HalunaStory_Hideout_Text_GrauwalDefeat:
+	.string "Die Flut… kehrt zurück.$"
+
+HalunaStory_Hideout_Text_GrauwalAfter:
+	.string "GRAUWAL: Der Stein antwortet mir\n"
+	.string "nicht. Er gehorcht nur den\l"
+	.string "Wächtern des Archipels.\p"
+	.string "Vielleicht… habe ich das Meer nie\n"
+	.string "verstanden.\p"
+	.string "Team Ebbe gibt auf. Unsere Boote\n"
+	.string "verlassen Sternhafen noch heute.$"
+
+HalunaStory_Hideout_Text_Gone:
+	.string "Team Ebbe hat das Versteck\n"
+	.string "verlassen. Der Hafen von Sternhafen\l"
+	.string "ist wieder frei!$"
+
+HalunaStory_Sternhafen_Jonah::
+	lock
+	faceplayer
+	goto_if_unset FLAG_HALUNA_HIDEOUT_DONE, HalunaStory_Sternhafen_JonahWaiting
+	msgbox HalunaStory_Sternhafen_Text_JonahChallenge, MSGBOX_DEFAULT
+	switch VAR_HALUNA_STARTER
+	case 0, HalunaStory_Sternhafen_JonahFire
+	case 1, HalunaStory_Sternhafen_JonahWater
+	goto HalunaStory_Sternhafen_JonahGrass
+
+HalunaStory_Sternhafen_JonahFire::
+	trainerbattle_no_intro TRAINER_BRENDAN_RUSTBORO_TORCHIC, HalunaStory_Sternhafen_Text_JonahDefeat
+	goto HalunaStory_Sternhafen_JonahAfter
+
+HalunaStory_Sternhafen_JonahWater::
+	trainerbattle_no_intro TRAINER_BRENDAN_RUSTBORO_MUDKIP, HalunaStory_Sternhafen_Text_JonahDefeat
+	goto HalunaStory_Sternhafen_JonahAfter
+
+HalunaStory_Sternhafen_JonahGrass::
+	trainerbattle_no_intro TRAINER_BRENDAN_RUSTBORO_TREECKO, HalunaStory_Sternhafen_Text_JonahDefeat
+	goto HalunaStory_Sternhafen_JonahAfter
+
+HalunaStory_Sternhafen_JonahAfter::
+	msgbox HalunaStory_Sternhafen_Text_JonahAfter, MSGBOX_DEFAULT
+	closemessage
+	fadescreen FADE_TO_BLACK
+	removeobject LOCALID_HALUNA_STERNHAFEN_JONAH
+	setflag FLAG_HALUNA_JONAH_4
+	fadescreen FADE_FROM_BLACK
+	release
+	end
+
+HalunaStory_Sternhafen_JonahWaiting::
+	msgbox HalunaStory_Sternhafen_Text_JonahWaiting, MSGBOX_DEFAULT
+	release
+	end
+
+HalunaStory_Sternhafen_Text_JonahWaiting:
+	.string "JONAH: {PLAYER}, du bist auch hier!\n"
+	.string "Team Ebbe sperrt den Hafen.\p"
+	.string "Ihr Versteck soll in der Salzhöhle\n"
+	.string "sein. Der Eingang liegt in der\l"
+	.string "Wüste auf Route 7.$"
+
+HalunaStory_Sternhafen_Text_JonahChallenge:
+	.string "JONAH: Du hast Kapitän GRAUWAL\n"
+	.string "besiegt? Du bist unglaublich!\p"
+	.string "Bevor du zur Himmelsinsel fährst,\n"
+	.string "will ich es noch einmal wissen!$"
+
+HalunaStory_Sternhafen_Text_JonahDefeat:
+	.string "Wow… Du bist bereit für die Liga!$"
+
+HalunaStory_Sternhafen_Text_JonahAfter:
+	.string "JONAH: Hinter Route 8 liegt die\n"
+	.string "Himmelsinsel mit der Gipfelliga.\p"
+	.string "Ich trainiere am Himmelspfad. Wir\n"
+	.string "sehen uns dort, {PLAYER}!$"
+
 @ ---------------------------------------------------------------- Kapitel 2: Palmenhain
 HalunaStory_Palmenhain_Sailor::
 	lock

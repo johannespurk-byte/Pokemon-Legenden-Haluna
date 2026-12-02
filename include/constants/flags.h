@@ -73,9 +73,9 @@
 #define FLAG_HALUNA_CRATER_CLEARED 0x33 // Haluna story: Admiral Marina beaten in the Glutkrater
 #define FLAG_HALUNA_RUINS_DONE 0x34 // Haluna story: Team Ebbe stole the Gezeitenstein in the Dschungelruinen
 #define FLAG_HALUNA_JONAH_3 0x35 // Haluna story: third rival battle in Lianendorf done
-#define FLAG_UNUSED_0x036    0x36 // Unused Flag
-#define FLAG_UNUSED_0x037    0x37 // Unused Flag
-#define FLAG_UNUSED_0x038    0x38 // Unused Flag
+#define FLAG_HALUNA_HIDEOUT_DONE 0x36 // Haluna story: Captain Grauwal beaten in the Salzhoehle hideout
+#define FLAG_HALUNA_JONAH_4 0x37 // Haluna story: fourth rival battle in Sternhafen done
+#define FLAG_HALUNA_MARINA_2 0x38 // Haluna story: Marina beaten a second time in the Salzhoehle
 #define FLAG_UNUSED_0x039    0x39 // Unused Flag
 #define FLAG_UNUSED_0x03A    0x3A // Unused Flag
 #define FLAG_UNUSED_0x03B    0x3B // Unused Flag

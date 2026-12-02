@@ -41,6 +41,7 @@ SLOTS = {
     "ebbe_m": ("aqua_grunt_m", "team_aqua/aqua_member_m", "AquaMemberM"),
     "ebbe_f": ("aqua_grunt_f", "team_aqua/aqua_member_f", "AquaMemberF"),
     "marina": ("aqua_admin_f", "team_magma/magma_member_f", "MagmaMemberF"),
+    "grauwal": ("aqua_leader_archie", "team_aqua/archie", "Archie"),
     "professor": (None, "prof_birch", "ProfBirch"),
 }
 
