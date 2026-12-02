@@ -508,6 +508,109 @@ HalunaStory_Sternhafen_Text_JonahAfter:
 	.string "Ich trainiere am Himmelspfad. Wir\n"
 	.string "sehen uns dort, {PLAYER}!$"
 
+@ ---------------------------------------------------------------- Kapitel 6: Himmelspfad
+HalunaStory_Himmelspfad_Jonah::
+	lockall
+	applymovement LOCALID_HALUNA_HIMMELSPFAD_JONAH, Common_Movement_FacePlayer
+	waitmovement 0
+	msgbox HalunaStory_Himmelspfad_Text_JonahChallenge, MSGBOX_DEFAULT
+	switch VAR_HALUNA_STARTER
+	case 0, HalunaStory_Himmelspfad_JonahFire
+	case 1, HalunaStory_Himmelspfad_JonahWater
+	goto HalunaStory_Himmelspfad_JonahGrass
+
+HalunaStory_Himmelspfad_JonahFire::
+	trainerbattle_no_intro TRAINER_BRENDAN_LILYCOVE_TORCHIC, HalunaStory_Himmelspfad_Text_JonahDefeat
+	goto HalunaStory_Himmelspfad_JonahAfter
+
+HalunaStory_Himmelspfad_JonahWater::
+	trainerbattle_no_intro TRAINER_BRENDAN_LILYCOVE_MUDKIP, HalunaStory_Himmelspfad_Text_JonahDefeat
+	goto HalunaStory_Himmelspfad_JonahAfter
+
+HalunaStory_Himmelspfad_JonahGrass::
+	trainerbattle_no_intro TRAINER_BRENDAN_LILYCOVE_TREECKO, HalunaStory_Himmelspfad_Text_JonahDefeat
+	goto HalunaStory_Himmelspfad_JonahAfter
+
+HalunaStory_Himmelspfad_JonahAfter::
+	msgbox HalunaStory_Himmelspfad_Text_JonahAfter, MSGBOX_DEFAULT
+	closemessage
+	fadescreen FADE_TO_BLACK
+	removeobject LOCALID_HALUNA_HIMMELSPFAD_JONAH
+	setflag FLAG_HALUNA_JONAH_5
+	setvar VAR_HALUNA_STORY, 3
+	fadescreen FADE_FROM_BLACK
+	releaseall
+	end
+
+HalunaStory_Himmelspfad_Text_JonahChallenge:
+	.string "JONAH: Da bist du ja, {PLAYER}!\p"
+	.string "Seit Muschelbucht sind wir\n"
+	.string "zusammen gereist. Jede Insel, jede\l"
+	.string "Arena, sogar Team Ebbe…\p"
+	.string "Bevor du in die Gipfelliga gehst,\n"
+	.string "will ich ein letztes Mal gegen\l"
+	.string "dich kämpfen. Mit allem, was ich\l"
+	.string "habe!$"
+
+HalunaStory_Himmelspfad_Text_JonahDefeat:
+	.string "Du bist einfach der Beste!$"
+
+HalunaStory_Himmelspfad_Text_JonahAfter:
+	.string "JONAH: Ich habe verloren, aber\n"
+	.string "ich bin stolz auf dich.\p"
+	.string "Geh jetzt zur Gipfelliga und werde\n"
+	.string "CHAMP des Haluna-Archipels!\p"
+	.string "Ich warte unten in Muschelbucht\n"
+	.string "und feuere dich an!$"
+
+@ ---------------------------------------------------------------- Post-Game: Sternenatoll
+HalunaStory_Atoll_Grauwal::
+	lock
+	faceplayer
+	goto_if_set FLAG_HALUNA_GRAUWAL_GIFT, HalunaStory_Atoll_GrauwalAfter
+	msgbox HalunaStory_Atoll_Text_Grauwal, MSGBOX_DEFAULT
+	giveitem ITEM_MASTER_BALL
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
+	setflag FLAG_HALUNA_GRAUWAL_GIFT
+	msgbox HalunaStory_Atoll_Text_GrauwalGift, MSGBOX_DEFAULT
+	release
+	end
+
+HalunaStory_Atoll_GrauwalAfter::
+	msgbox HalunaStory_Atoll_Text_GrauwalAfter, MSGBOX_DEFAULT
+	release
+	end
+
+HalunaStory_Atoll_Marina::
+	msgbox HalunaStory_Atoll_Text_Marina, MSGBOX_NPC
+	end
+
+HalunaStory_Atoll_Text_Grauwal:
+	.string "GRAUWAL: Ah, der neue CHAMP.\p"
+	.string "Ich wollte dem Meer Land abringen.\n"
+	.string "Dabei hätte ich fast zerstört,\l"
+	.string "was den Archipel ausmacht.\p"
+	.string "Es tut mir leid. Team Ebbe hilft\n"
+	.string "jetzt, die Korallenriffe zu heilen.\p"
+	.string "Nimm das. Im WÄCHTERSCHREIN hinter\n"
+	.string "dem Urzeitwald wirst du es\l"
+	.string "brauchen.$"
+
+HalunaStory_Atoll_Text_GrauwalGift:
+	.string "GRAUWAL: Die vier Wächter haben den\n"
+	.string "GEZEITENSTEIN zu sich genommen.\p"
+	.string "Wenn sie dich als würdig ansehen,\n"
+	.string "beruhigt sich das Meer für immer.$"
+
+HalunaStory_Atoll_Text_GrauwalAfter:
+	.string "GRAUWAL: Das Meer gibt und nimmt.\n"
+	.string "Das habe ich jetzt verstanden.$"
+
+HalunaStory_Atoll_Text_Marina:
+	.string "MARINA: Wir haben unsere grauen\n"
+	.string "Jacken abgelegt. Jetzt pflanzen\l"
+	.string "wir Korallen statt sie abzubauen.$"
+
 @ ---------------------------------------------------------------- Kapitel 2: Palmenhain
 HalunaStory_Palmenhain_Sailor::
 	lock

@@ -76,8 +76,8 @@
 #define FLAG_HALUNA_HIDEOUT_DONE 0x36 // Haluna story: Captain Grauwal beaten in the Salzhoehle hideout
 #define FLAG_HALUNA_JONAH_4 0x37 // Haluna story: fourth rival battle in Sternhafen done
 #define FLAG_HALUNA_MARINA_2 0x38 // Haluna story: Marina beaten a second time in the Salzhoehle
-#define FLAG_UNUSED_0x039    0x39 // Unused Flag
-#define FLAG_UNUSED_0x03A    0x3A // Unused Flag
+#define FLAG_HALUNA_JONAH_5 0x39 // Haluna story: final rival battle on the Himmelspfad done
+#define FLAG_HALUNA_GRAUWAL_GIFT 0x3A // Haluna story: Grauwal's gift on the Sternenatoll received
 #define FLAG_UNUSED_0x03B    0x3B // Unused Flag
 #define FLAG_UNUSED_0x03C    0x3C // Unused Flag
 #define FLAG_UNUSED_0x03D    0x3D // Unused Flag
