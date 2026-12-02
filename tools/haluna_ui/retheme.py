@@ -51,6 +51,21 @@ THEME = {
     "graphics/trainer_card/bronze.pal": ([(25, 30, CORAL), (120, 50, TURQUOISE)], None),
     "graphics/trainer_card/copper.pal": ([(15, 30, SAND), (120, 50, TURQUOISE)], None),
     "graphics/trainer_card/silver.pal": ([(200, 60, OCEAN), (120, 50, TURQUOISE)], None),
+    # Pokemon Center: lagoon-turquoise walls, coral counter; Mart: sandy floor, sea-blue fittings
+    "data/tilesets/secondary/pokemon_center/palettes/06.pal": ([(25, 22, TURQUOISE), (255, 35, CORAL)], None),
+    "data/tilesets/secondary/pokemon_center/palettes/07.pal": ([(25, 22, TURQUOISE), (255, 35, CORAL)], None),
+    "data/tilesets/secondary/pokemon_center/palettes/08.pal": ([(25, 22, TURQUOISE), (255, 35, CORAL)], None),
+    "data/tilesets/secondary/pokemon_center/palettes/09.pal": ([(25, 22, TURQUOISE), (255, 35, CORAL)], None),
+    "data/tilesets/secondary/pokemon_center/palettes/10.pal": ([(25, 22, TURQUOISE), (255, 35, CORAL)], None),
+    "data/tilesets/secondary/pokemon_center/palettes/11.pal": ([(25, 22, TURQUOISE), (255, 35, CORAL)], None),
+    "data/tilesets/secondary/pokemon_center/palettes/12.pal": ([(25, 22, TURQUOISE), (255, 35, CORAL)], None),
+    "data/tilesets/secondary/shop/palettes/06.pal": ([(130, 40, TURQUOISE)], None),
+    "data/tilesets/secondary/shop/palettes/07.pal": ([(130, 40, TURQUOISE)], None),
+    "data/tilesets/secondary/shop/palettes/08.pal": ([(130, 40, TURQUOISE)], None),
+    "data/tilesets/secondary/shop/palettes/09.pal": ([(130, 40, TURQUOISE)], None),
+    "data/tilesets/secondary/shop/palettes/10.pal": ([(130, 40, TURQUOISE)], None),
+    "data/tilesets/secondary/shop/palettes/11.pal": ([(130, 40, TURQUOISE)], None),
+    "data/tilesets/secondary/shop/palettes/12.pal": ([(130, 40, TURQUOISE)], None),
 }
 
 
