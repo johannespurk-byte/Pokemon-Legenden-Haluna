@@ -5565,8 +5565,9 @@ def write_map_json(m, layout_id):
     sys.path.insert(0, path("tools", "haluna_trainers"))
     from route_trainers import objects_for
     sys.path.insert(0, path("tools", "haluna_story"))
-    from story import objects_for as story_objects_for
+    from story import objects_for as story_objects_for, coords_for as story_coords_for
     m["objects"] = list(m["objects"]) + objects_for(m["id"]) + story_objects_for(m["id"])
+    m["coords"] = list(m.get("coords", [])) + story_coords_for(m["id"])
     map_dir = path("data", "maps", m["name"])
     os.makedirs(map_dir, exist_ok=True)
     indoor = m.get("map_type") == "MAP_TYPE_INDOOR"

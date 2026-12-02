@@ -106,7 +106,7 @@ class Painter:
         return im
 
 
-LONG_SLEEVES = ("ebbe_m", "ebbe_f", "nox", "koralia", "falko", "borea", "draco", "selene", "mara", "aurelia", "professor")
+LONG_SLEEVES = ("marina", "ebbe_m", "ebbe_f", "nox", "koralia", "falko", "borea", "draco", "selene", "mara", "aurelia", "professor")
 
 # viewer's left arm, viewer's right arm
 POSES = {
@@ -116,7 +116,7 @@ POSES = {
     "rocco": ("hip", "down"), "selene": ("orb", "down"), "perla": ("ball", "hip"),
     "nox": ("cross", "cross"), "mara": ("down", "lantern"), "borea": ("hip", "ball"),
     "draco": ("cross", "cross"), "aurelia": ("point", "hip"),
-    "ebbe_m": ("hip", "point"), "ebbe_f": ("point", "hip"),
+    "ebbe_m": ("hip", "point"), "ebbe_f": ("point", "hip"), "marina": ("cross", "cross"),
 }
 
 

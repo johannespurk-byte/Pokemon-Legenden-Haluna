@@ -120,6 +120,11 @@ CHARACTERS = [
          bottom_style="skirt", shoes=C("1a1a1a"), accent=C("1f2a44"), extras=["cap", "scarf"],
          text="Graue Seemannsjacke, dunkelblauer Rock, Pferdeschwanz und dieselbe Schirmmütze "
               "mit Wellen-Emblem."),
+    dict(key="marina", name="Marina", role="Team Ebbe · Admiralin",
+         skin=SKIN_L, hair=C("23356b"), hair_style="long", top=C("1f2a44"), bottom=C("1f2a44"),
+         bottom_style="skirt", shoes=C("f5f5f0"), accent=C("f5f5f0"), extras=["cap", "coat", "scarf"],
+         text="Admiralin von Team Ebbe. Weiße Kapitänsmütze, dunkelblauer Uniformmantel mit weißem "
+              "Halstuch und lange marineblaue Haare. Kühl und berechnend."),
     dict(key="aurelia", name="Aurelia", role="Champ",
          skin=SKIN_M, hair=C("ffcf5a"), hair_style="long", top=C("f5f5f0"), bottom=C("f5f5f0"),
          bottom_style="robe", shoes=C("ffcf5a"), accent=C("ffb000"), extras=["cape", "crown"],

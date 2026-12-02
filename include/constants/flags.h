@@ -70,7 +70,7 @@
 #define FLAG_HALUNA_MET_TAPU_FINI 0x30 // Pokemon Legenden Haluna: guardian in the Waechterschrein
 #define FLAG_HALUNA_REEF_CLEARED 0x31 // Haluna story: Team Ebbe driven out of the Korallenriff
 #define FLAG_HALUNA_JONAH_2 0x32 // Haluna story: second rival battle in Palmenhain done
-#define FLAG_UNUSED_0x033    0x33 // Unused Flag
+#define FLAG_HALUNA_CRATER_CLEARED 0x33 // Haluna story: Admiral Marina beaten in the Glutkrater
 #define FLAG_UNUSED_0x034    0x34 // Unused Flag
 #define FLAG_UNUSED_0x035    0x35 // Unused Flag
 #define FLAG_UNUSED_0x036    0x36 // Unused Flag

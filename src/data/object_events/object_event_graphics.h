@@ -75,6 +75,7 @@ const u16 gObjectEventPal_HalunaRival[] = INCGFX_U16("graphics/object_events/pic
 const u16 gObjectEventPal_HalunaProfessor[] = INCGFX_U16("graphics/object_events/pics/people/prof_birch.png", ".gbapal");
 const u16 gObjectEventPal_HalunaEbbe_M[] = INCGFX_U16("graphics/object_events/pics/people/team_aqua/aqua_member_m.png", ".gbapal");
 const u16 gObjectEventPal_HalunaEbbe_F[] = INCGFX_U16("graphics/object_events/pics/people/team_aqua/aqua_member_f.png", ".gbapal");
+const u16 gObjectEventPal_HalunaMarina[] = INCGFX_U16("graphics/object_events/pics/people/team_magma/magma_member_f.png", ".gbapal");
 const u16 gObjectEventPal_Npc1[] = INCGFX_U16("graphics/object_events/palettes/npc_1.pal", ".gbapal");
 const u16 gObjectEventPal_Npc2[] = INCGFX_U16("graphics/object_events/palettes/npc_2.pal", ".gbapal");
 const u16 gObjectEventPal_Npc3[] = INCGFX_U16("graphics/object_events/palettes/npc_3.pal", ".gbapal");

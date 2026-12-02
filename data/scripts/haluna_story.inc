@@ -76,6 +76,107 @@ HalunaStory_Reef_Text_Gone:
 	.string "Team Ebbe hat das Korallenriff\n"
 	.string "verlassen. Das Riff ist gerettet!$"
 
+@ ---------------------------------------------------------------- Kapitel 3: Thermalstadt / Glutkrater
+HalunaStory_Thermal_Block::
+	lockall
+	msgbox HalunaStory_Thermal_Text_Block, MSGBOX_DEFAULT
+	closemessage
+	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkUp
+	waitmovement 0
+	releaseall
+	end
+
+HalunaStory_Thermal_Guard::
+	msgbox HalunaStory_Thermal_Text_Block, MSGBOX_NPC
+	end
+
+HalunaStory_Crater_Grunt1::
+	trainerbattle_single TRAINER_GRUNT_MT_CHIMNEY_1, HalunaStory_Crater_Text_Grunt1Intro, HalunaStory_Crater_Text_Grunt1Defeat
+	msgbox HalunaStory_Crater_Text_Grunt1Post, MSGBOX_AUTOCLOSE
+	end
+
+HalunaStory_Crater_Grunt2::
+	trainerbattle_single TRAINER_GRUNT_JAGGED_PASS, HalunaStory_Crater_Text_Grunt2Intro, HalunaStory_Crater_Text_Grunt2Defeat
+	msgbox HalunaStory_Crater_Text_Grunt2Post, MSGBOX_AUTOCLOSE
+	end
+
+HalunaStory_Crater_Marina::
+	lock
+	faceplayer
+	msgbox HalunaStory_Crater_Text_MarinaIntro, MSGBOX_DEFAULT
+	trainerbattle_no_intro TRAINER_SHELLY_WEATHER_INSTITUTE, HalunaStory_Crater_Text_MarinaDefeat
+	msgbox HalunaStory_Crater_Text_MarinaAfter, MSGBOX_DEFAULT
+	closemessage
+	fadescreen FADE_TO_BLACK
+	removeobject LOCALID_HALUNA_CRATER_GRUNT_1
+	removeobject LOCALID_HALUNA_CRATER_GRUNT_2
+	removeobject LOCALID_HALUNA_CRATER_MARINA
+	setflag FLAG_HALUNA_CRATER_CLEARED
+	setvar VAR_HALUNA_CRATER, 1
+	fadescreen FADE_FROM_BLACK
+	msgbox HalunaStory_Crater_Text_Gone, MSGBOX_DEFAULT
+	release
+	end
+
+HalunaStory_Thermal_Text_Block:
+	.string "EBBE-RÜPEL: Halt! Der Hafen ist\n"
+	.string "gesperrt! Befehl von Admiralin\l"
+	.string "MARINA.\p"
+	.string "Sie ist oben im Glutkrater. Da\n"
+	.string "hast du nichts verloren!$"
+
+HalunaStory_Crater_Text_Grunt1Intro:
+	.string "Die Hitze hier oben ist perfekt.\n"
+	.string "Damit verdampfen wir das Meer!$"
+
+HalunaStory_Crater_Text_Grunt1Defeat:
+	.string "Ich habe mich verbrannt!$"
+
+HalunaStory_Crater_Text_Grunt1Post:
+	.string "Admiralin MARINA steht am Lavasee.\n"
+	.string "Die schaffst du nie!$"
+
+HalunaStory_Crater_Text_Grunt2Intro:
+	.string "Noch so ein Kind? Diesmal lassen\n"
+	.string "wir dich nicht durch!$"
+
+HalunaStory_Crater_Text_Grunt2Defeat:
+	.string "Ich schmelze dahin…$"
+
+HalunaStory_Crater_Text_Grunt2Post:
+	.string "Ohne Wasser gibt es mehr Land.\n"
+	.string "Ist doch logisch, oder?$"
+
+HalunaStory_Crater_Text_MarinaIntro:
+	.string "MARINA: Du bist also das Kind, das\n"
+	.string "unsere Leute am Korallenriff\l"
+	.string "vertrieben hat.\p"
+	.string "Ich bin MARINA, Admiralin von\n"
+	.string "TEAM EBBE.\p"
+	.string "Kapitän GRAUWAL will das Meer\n"
+	.string "zurückdrängen, damit der Archipel\l"
+	.string "wachsen kann.\p"
+	.string "Die Hitze dieses Kraters ist der\n"
+	.string "Schlüssel. Ich lasse dich nicht\l"
+	.string "stören!$"
+
+HalunaStory_Crater_Text_MarinaDefeat:
+	.string "Du bist stärker, als ich dachte…$"
+
+HalunaStory_Crater_Text_MarinaAfter:
+	.string "MARINA: Der Krater ist zu heiß für\n"
+	.string "unsere Maschinen. Rückzug!\p"
+	.string "Aber unser Plan ist nicht vorbei.\n"
+	.string "In den alten Ruinen des Nebelwalds\l"
+	.string "liegt der GEZEITENSTEIN…\p"
+	.string "Mit ihm beherrscht man Ebbe und\n"
+	.string "Flut. Wir sehen uns wieder!$"
+
+HalunaStory_Crater_Text_Gone:
+	.string "Team Ebbe hat den Glutkrater\n"
+	.string "verlassen. Auch der Hafen von\l"
+	.string "Thermalstadt ist wieder frei!$"
+
 @ ---------------------------------------------------------------- Kapitel 2: Palmenhain
 HalunaStory_Palmenhain_Sailor::
 	lock
