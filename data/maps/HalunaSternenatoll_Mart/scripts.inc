@@ -18,15 +18,16 @@ HalunaSternenatoll_Mart_Items:
 	.2byte ITEM_QUICK_BALL
 	.2byte ITEM_TIMER_BALL
 	.2byte ITEM_FULL_RESTORE
-	.2byte ITEM_MAX_POTION
 	.2byte ITEM_MAX_REVIVE
-	.2byte ITEM_FULL_HEAL
 	.2byte ITEM_MAX_REPEL
 	.2byte ITEM_RARE_CANDY
 	.2byte ITEM_PP_UP
 	.2byte ITEM_HP_UP
 	.2byte ITEM_PROTEIN
 	.2byte ITEM_CALCIUM
+	.2byte ITEM_DAWN_STONE
+	.2byte ITEM_ICE_STONE
+	.2byte ITEM_DRAGON_SCALE
 	pokemartlistend
 
 HalunaSternenatoll_Mart_EventScript_Npc::

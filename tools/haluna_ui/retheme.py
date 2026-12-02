@@ -44,6 +44,13 @@ THEME = {
     "graphics/pokemon_storage/interface.pal": ([(200, 45, TURQUOISE)], None),
     "graphics/pokemon_storage/box_selection_popup.pal": ([(30, 30, TURQUOISE)], None),
     "graphics/pokemon_storage/display_menu.pal": ([(80, 45, TURQUOISE)], None),
+    # Trainer card: lagoon-turquoise card, coral card for the girl, the star ranks become
+    # coral (1 star), sand (2), sea blue (3); gold stays gold
+    "graphics/trainer_card/green.pal": ([(120, 50, TURQUOISE)], None),
+    "graphics/trainer_card/female_bg.pal": ([(330, 45, CORAL), (120, 50, TURQUOISE)], None),
+    "graphics/trainer_card/bronze.pal": ([(25, 30, CORAL), (120, 50, TURQUOISE)], None),
+    "graphics/trainer_card/copper.pal": ([(15, 30, SAND), (120, 50, TURQUOISE)], None),
+    "graphics/trainer_card/silver.pal": ([(200, 60, OCEAN), (120, 50, TURQUOISE)], None),
 }
 
 

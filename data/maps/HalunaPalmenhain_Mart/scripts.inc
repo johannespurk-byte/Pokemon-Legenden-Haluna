@@ -14,11 +14,14 @@ HalunaPalmenhain_Mart_EventScript_Clerk::
 	.align 2
 HalunaPalmenhain_Mart_Items:
 	.2byte ITEM_POKE_BALL
+	.2byte ITEM_NET_BALL
 	.2byte ITEM_POTION
 	.2byte ITEM_ANTIDOTE
 	.2byte ITEM_PARALYZE_HEAL
 	.2byte ITEM_AWAKENING
 	.2byte ITEM_REPEL
+	.2byte ITEM_ESCAPE_ROPE
+	.2byte ITEM_WATER_STONE
 	pokemartlistend
 
 HalunaPalmenhain_Mart_EventScript_Boy::

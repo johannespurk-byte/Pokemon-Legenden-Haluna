@@ -15,16 +15,16 @@ HalunaThermalstadt_Mart_EventScript_Clerk::
 HalunaThermalstadt_Mart_Items:
 	.2byte ITEM_POKE_BALL
 	.2byte ITEM_GREAT_BALL
-	.2byte ITEM_POTION
 	.2byte ITEM_SUPER_POTION
-	.2byte ITEM_ANTIDOTE
 	.2byte ITEM_BURN_HEAL
 	.2byte ITEM_ICE_HEAL
 	.2byte ITEM_PARALYZE_HEAL
 	.2byte ITEM_AWAKENING
 	.2byte ITEM_ESCAPE_ROPE
-	.2byte ITEM_REPEL
 	.2byte ITEM_SUPER_REPEL
+	.2byte ITEM_LAVA_COOKIE
+	.2byte ITEM_X_SP_ATK
+	.2byte ITEM_FIRE_STONE
 	pokemartlistend
 
 HalunaThermalstadt_Mart_EventScript_Npc::

@@ -1102,7 +1102,35 @@ HalunaMuschelbucht_Strandlabor_Text_Aide:
 """
 
 
+
+# Shop inventories: basic goods grow with the journey, plus a local speciality
+# (the evolution stone of the island and goods that fit the place).
+SHOP_ITEMS = {
+    "HalunaPalmenhain_Mart": ["POKE_BALL", "NET_BALL", "POTION", "ANTIDOTE", "PARALYZE_HEAL", "AWAKENING",
+                              "REPEL", "ESCAPE_ROPE", "WATER_STONE"],
+    "HalunaAschental_Mart": ["POKE_BALL", "GREAT_BALL", "HEAL_BALL", "POTION", "SUPER_POTION", "ANTIDOTE",
+                             "BURN_HEAL", "PARALYZE_HEAL", "AWAKENING", "REPEL", "X_ATTACK", "X_DEFENSE"],
+    "HalunaThermalstadt_Mart": ["POKE_BALL", "GREAT_BALL", "SUPER_POTION", "BURN_HEAL", "ICE_HEAL",
+                                "PARALYZE_HEAL", "AWAKENING", "ESCAPE_ROPE", "SUPER_REPEL", "LAVA_COOKIE",
+                                "X_SP_ATK", "FIRE_STONE"],
+    "HalunaFallhoehe_Mart": ["POKE_BALL", "GREAT_BALL", "NET_BALL", "QUICK_BALL", "SUPER_POTION", "ANTIDOTE",
+                             "PARALYZE_HEAL", "AWAKENING", "ESCAPE_ROPE", "SUPER_REPEL", "X_SPEED", "LEAF_STONE"],
+    "HalunaDuenenposten_Mart": ["GREAT_BALL", "ULTRA_BALL", "DUSK_BALL", "SUPER_POTION", "HYPER_POTION",
+                                "FULL_HEAL", "REVIVE", "ESCAPE_ROPE", "SUPER_REPEL", "ETHER", "SUN_STONE",
+                                "THUNDER_STONE"],
+    "HalunaSternhafen_Mart": ["GREAT_BALL", "ULTRA_BALL", "NET_BALL", "DIVE_BALL", "LUXURY_BALL",
+                              "HYPER_POTION", "FULL_HEAL", "REVIVE", "MAX_REPEL", "ETHER", "MOON_STONE"],
+    "HalunaBluetenhain_Mart": ["GREAT_BALL", "ULTRA_BALL", "NEST_BALL", "HEAL_BALL", "SUPER_POTION",
+                               "HYPER_POTION", "FULL_HEAL", "REVIVE", "SUPER_REPEL", "SHINY_STONE"],
+    "HalunaGipfelliga_Halle": ["ULTRA_BALL", "QUICK_BALL", "HYPER_POTION", "MAX_POTION", "FULL_RESTORE",
+                               "FULL_HEAL", "REVIVE", "MAX_REVIVE", "ELIXIR", "MAX_REPEL"],
+    "HalunaSternenatoll_Mart": ["ULTRA_BALL", "DUSK_BALL", "QUICK_BALL", "TIMER_BALL", "FULL_RESTORE",
+                                "MAX_REVIVE", "MAX_REPEL", "RARE_CANDY", "PP_UP", "HP_UP", "PROTEIN",
+                                "CALCIUM", "DAWN_STONE", "ICE_STONE", "DRAGON_SCALE"],
+}
+
 def mart_scripts(prefix, items, text):
+    items = SHOP_ITEMS.get(prefix, items)
     lines = "\n".join(f"\t.2byte ITEM_{i}" for i in items)
     return f"""{prefix}_MapScripts::
 	.byte 0
@@ -1172,13 +1200,7 @@ HalunaPalmenhain_Mart_EventScript_Clerk::
 
 	.align 2
 HalunaPalmenhain_Mart_Items:
-	.2byte ITEM_POKE_BALL
-	.2byte ITEM_POTION
-	.2byte ITEM_ANTIDOTE
-	.2byte ITEM_PARALYZE_HEAL
-	.2byte ITEM_AWAKENING
-	.2byte ITEM_REPEL
-	pokemartlistend
+""" + "".join(f"\t.2byte ITEM_{x}\n" for x in SHOP_ITEMS["HalunaPalmenhain_Mart"]) + """	pokemartlistend
 
 HalunaPalmenhain_Mart_EventScript_Boy::
 	msgbox HalunaPalmenhain_Mart_Text_Boy, MSGBOX_NPC

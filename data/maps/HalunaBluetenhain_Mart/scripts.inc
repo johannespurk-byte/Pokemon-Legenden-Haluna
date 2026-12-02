@@ -13,16 +13,16 @@ HalunaBluetenhain_Mart_EventScript_Clerk::
 
 	.align 2
 HalunaBluetenhain_Mart_Items:
-	.2byte ITEM_POKE_BALL
 	.2byte ITEM_GREAT_BALL
 	.2byte ITEM_ULTRA_BALL
 	.2byte ITEM_NEST_BALL
+	.2byte ITEM_HEAL_BALL
 	.2byte ITEM_SUPER_POTION
 	.2byte ITEM_HYPER_POTION
 	.2byte ITEM_FULL_HEAL
 	.2byte ITEM_REVIVE
 	.2byte ITEM_SUPER_REPEL
-	.2byte ITEM_MAX_REPEL
+	.2byte ITEM_SHINY_STONE
 	pokemartlistend
 
 HalunaBluetenhain_Mart_EventScript_Npc::
