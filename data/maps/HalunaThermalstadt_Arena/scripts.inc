@@ -25,6 +25,12 @@ HalunaThermalstadt_Arena_EventScript_GiveTM::
 	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
 	setflag FLAG_RECEIVED_TM_OVERHEAT
 	msgbox HalunaThermalstadt_Arena_Text_ExplainTM, MSGBOX_DEFAULT
+	goto_if_set FLAG_RECEIVED_HM_FLY, HalunaThermalstadt_Arena_EventScript_End
+	giveitem ITEM_HM_FLY
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
+	setflag FLAG_RECEIVED_HM_FLY
+	msgbox HalunaThermalstadt_Arena_Text_ExplainHM, MSGBOX_DEFAULT
+HalunaThermalstadt_Arena_EventScript_End::
 	release
 	end
 
@@ -93,6 +99,11 @@ HalunaThermalstadt_Arena_Text_ExplainTM:
 	.string "Feuerwalze, die Gegner verbrennt!\p"
 	.string "Im Süden liegt die Nebelwaldinsel.\n"
 	.string "Dort wartet die nächste Arena!$"
+
+HalunaThermalstadt_Arena_Text_ExplainHM:
+	.string "Nimm auch FLIEGEN mit. Damit\n"
+	.string "reist du zu jeder Stadt, die du\l"
+	.string "schon besucht hast!$"
 
 HalunaThermalstadt_Arena_Text_LeaderPostBattle:
 	.string "Entspann dich in den heißen\n"

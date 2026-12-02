@@ -25,6 +25,12 @@ HalunaAschental_Arena_EventScript_GiveTM::
 	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
 	setflag FLAG_RECEIVED_TM_BULK_UP
 	msgbox HalunaAschental_Arena_Text_ExplainTM, MSGBOX_DEFAULT
+	goto_if_set FLAG_RECEIVED_HM_ROCK_SMASH, HalunaAschental_Arena_EventScript_End
+	giveitem ITEM_HM_ROCK_SMASH
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
+	setflag FLAG_RECEIVED_HM_ROCK_SMASH
+	msgbox HalunaAschental_Arena_Text_ExplainHM, MSGBOX_DEFAULT
+HalunaAschental_Arena_EventScript_End::
 	release
 	end
 
@@ -93,6 +99,11 @@ HalunaAschental_Arena_Text_ExplainTM:
 	.string "von unten an!\p"
 	.string "Die nächste Arena wartet in\n"
 	.string "Thermalstadt. Viel Glück!$"
+
+HalunaAschental_Arena_Text_ExplainHM:
+	.string "Und das hier ist ZERTRÜMMERER.\n"
+	.string "Damit zerschlägst du Felsen. Oft\l"
+	.string "stecken wilde Pokémon darin!$"
 
 HalunaAschental_Arena_Text_LeaderPostBattle:
 	.string "In Thermalstadt brennt es noch\n"
