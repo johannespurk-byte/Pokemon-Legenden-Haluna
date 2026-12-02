@@ -71,8 +71,8 @@
 #define FLAG_HALUNA_REEF_CLEARED 0x31 // Haluna story: Team Ebbe driven out of the Korallenriff
 #define FLAG_HALUNA_JONAH_2 0x32 // Haluna story: second rival battle in Palmenhain done
 #define FLAG_HALUNA_CRATER_CLEARED 0x33 // Haluna story: Admiral Marina beaten in the Glutkrater
-#define FLAG_UNUSED_0x034    0x34 // Unused Flag
-#define FLAG_UNUSED_0x035    0x35 // Unused Flag
+#define FLAG_HALUNA_RUINS_DONE 0x34 // Haluna story: Team Ebbe stole the Gezeitenstein in the Dschungelruinen
+#define FLAG_HALUNA_JONAH_3 0x35 // Haluna story: third rival battle in Lianendorf done
 #define FLAG_UNUSED_0x036    0x36 // Unused Flag
 #define FLAG_UNUSED_0x037    0x37 // Unused Flag
 #define FLAG_UNUSED_0x038    0x38 // Unused Flag

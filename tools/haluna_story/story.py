@@ -28,6 +28,10 @@ GRUNTS = {
     # Kapitel 3 - Glutkrater
     "TRAINER_GRUNT_MT_CHIMNEY_1": ("GRUNT", "Aqua Grunt M", "Male", [("Wimpod", 19), ("Skrelp", 19)]),
     "TRAINER_GRUNT_JAGGED_PASS": ("GRUNT", "Aqua Grunt F", "Female", [("Mareanie", 19), ("Wishiwashi", 20)]),
+    # Kapitel 4 - Dschungelruinen
+    "TRAINER_GRUNT_MT_PYRE_1": ("GRUNT", "Aqua Grunt M", "Male", [("Sandygast", 27), ("Mareanie", 28)]),
+    "TRAINER_GRUNT_MT_PYRE_2": ("GRUNT", "Aqua Grunt F", "Female", [("Golett", 28), ("Dhelmise", 29)]),
+    "TRAINER_GRUNT_MT_PYRE_3": ("GRUNT", "Aqua Grunt M", "Male", [("Bruxish", 29), ("Palossand", 30), ("Toxapex", 30)]),
 }
 
 # Team Ebbe leaders: id -> (name, class, pic, gender, items, party)
@@ -67,6 +71,18 @@ OBJECTS = {
     "MAP_HALUNA_THERMALSTADT": [
         obj("OBJ_EVENT_GFX_AQUA_MEMBER_M", 14, 22, "MOVEMENT_TYPE_FACE_UP", "HalunaStory_Thermal_Guard",
             "FLAG_HALUNA_CRATER_CLEARED", "LOCALID_HALUNA_THERMAL_GUARD"),
+    ],
+    "MAP_HALUNA_DSCHUNGELRUINEN": [
+        obj("OBJ_EVENT_GFX_AQUA_MEMBER_M", 10, 17, "MOVEMENT_TYPE_LOOK_AROUND", "HalunaStory_Ruins_Grunt1",
+            "FLAG_HALUNA_RUINS_DONE", "LOCALID_HALUNA_RUINS_GRUNT_1", trainer=True, sight=3),
+        obj("OBJ_EVENT_GFX_AQUA_MEMBER_F", 5, 5, "MOVEMENT_TYPE_LOOK_AROUND", "HalunaStory_Ruins_Grunt2",
+            "FLAG_HALUNA_RUINS_DONE", "LOCALID_HALUNA_RUINS_GRUNT_2", trainer=True, sight=3),
+        obj("OBJ_EVENT_GFX_AQUA_MEMBER_M", 13, 4, "MOVEMENT_TYPE_FACE_UP", "HalunaStory_Ruins_Leader",
+            "FLAG_HALUNA_RUINS_DONE", "LOCALID_HALUNA_RUINS_LEADER"),
+    ],
+    "MAP_HALUNA_LIANENDORF": [
+        obj("OBJ_EVENT_GFX_WALLY", 16, 19, "MOVEMENT_TYPE_FACE_DOWN", "HalunaStory_Lianendorf_Jonah",
+            "FLAG_HALUNA_JONAH_3", "LOCALID_HALUNA_LIANENDORF_JONAH"),
     ],
     "MAP_HALUNA_PALMENHAIN": [
         obj("OBJ_EVENT_GFX_WALLY", 18, 11, "MOVEMENT_TYPE_FACE_DOWN", "HalunaStory_Palmenhain_Jonah",
@@ -269,6 +285,140 @@ HalunaStory_Crater_Text_Gone:
 	.string "Team Ebbe hat den Glutkrater\n"
 	.string "verlassen. Auch der Hafen von\l"
 	.string "Thermalstadt ist wieder frei!$"
+
+@ ---------------------------------------------------------------- Kapitel 4: Dschungelruinen / Lianendorf
+HalunaStory_Ruins_Grunt1::
+	trainerbattle_single TRAINER_GRUNT_MT_PYRE_1, HalunaStory_Ruins_Text_Grunt1Intro, HalunaStory_Ruins_Text_Grunt1Defeat
+	msgbox HalunaStory_Ruins_Text_Grunt1Post, MSGBOX_AUTOCLOSE
+	end
+
+HalunaStory_Ruins_Grunt2::
+	trainerbattle_single TRAINER_GRUNT_MT_PYRE_2, HalunaStory_Ruins_Text_Grunt2Intro, HalunaStory_Ruins_Text_Grunt2Defeat
+	msgbox HalunaStory_Ruins_Text_Grunt2Post, MSGBOX_AUTOCLOSE
+	end
+
+HalunaStory_Ruins_Leader::
+	lock
+	faceplayer
+	msgbox HalunaStory_Ruins_Text_LeaderIntro, MSGBOX_DEFAULT
+	trainerbattle_no_intro TRAINER_GRUNT_MT_PYRE_3, HalunaStory_Ruins_Text_LeaderDefeat
+	msgbox HalunaStory_Ruins_Text_LeaderAfter, MSGBOX_DEFAULT
+	closemessage
+	fadescreen FADE_TO_BLACK
+	removeobject LOCALID_HALUNA_RUINS_GRUNT_1
+	removeobject LOCALID_HALUNA_RUINS_GRUNT_2
+	removeobject LOCALID_HALUNA_RUINS_LEADER
+	setflag FLAG_HALUNA_RUINS_DONE
+	fadescreen FADE_FROM_BLACK
+	msgbox HalunaStory_Ruins_Text_Gone, MSGBOX_DEFAULT
+	release
+	end
+
+HalunaStory_Ruins_Text_Grunt1Intro:
+	.string "Diese Ruinen gehören jetzt Team\n"
+	.string "Ebbe! Verschwinde!$"
+
+HalunaStory_Ruins_Text_Grunt1Defeat:
+	.string "Verschüttet wie die alten Ruinen…$"
+
+HalunaStory_Ruins_Text_Grunt1Post:
+	.string "Wir suchen etwas Wertvolles. Mehr\n"
+	.string "verrate ich nicht!$"
+
+HalunaStory_Ruins_Text_Grunt2Intro:
+	.string "Die Geister hier machen mir Angst.\n"
+	.string "Du aber nicht!$"
+
+HalunaStory_Ruins_Text_Grunt2Defeat:
+	.string "Buuh… Ich gebe auf!$"
+
+HalunaStory_Ruins_Text_Grunt2Post:
+	.string "Unser Truppführer ist ganz hinten\n"
+	.string "in der großen Halle.$"
+
+HalunaStory_Ruins_Text_LeaderIntro:
+	.string "Endlich! Hier in der Wand liegt er:\n"
+	.string "der GEZEITENSTEIN!\p"
+	.string "Mit diesem Stein kann Kapitän\n"
+	.string "GRAUWAL Ebbe und Flut lenken.\p"
+	.string "Und du willst uns aufhalten?\n"
+	.string "Das wollen wir sehen!$"
+
+HalunaStory_Ruins_Text_LeaderDefeat:
+	.string "Egal! Ich habe, was ich wollte!$"
+
+HalunaStory_Ruins_Text_LeaderAfter:
+	.string "Du hast gewonnen, aber der Stein\n"
+	.string "gehört uns!\p"
+	.string "Wir bringen ihn zu Kapitän GRAUWAL\n"
+	.string "in unser Versteck auf der\l"
+	.string "Sichelinsel. Viel Glück beim\l"
+	.string "Suchen!$"
+
+HalunaStory_Ruins_Text_Gone:
+	.string "Team Ebbe ist mit dem\n"
+	.string "GEZEITENSTEIN geflohen!$"
+
+HalunaStory_Lianendorf_Jonah::
+	lock
+	faceplayer
+	goto_if_unset FLAG_HALUNA_RUINS_DONE, HalunaStory_Lianendorf_JonahWaiting
+	msgbox HalunaStory_Lianendorf_Text_JonahChallenge, MSGBOX_DEFAULT
+	switch VAR_HALUNA_STARTER
+	case 0, HalunaStory_Lianendorf_JonahFire
+	case 1, HalunaStory_Lianendorf_JonahWater
+	goto HalunaStory_Lianendorf_JonahGrass
+
+HalunaStory_Lianendorf_JonahFire::
+	trainerbattle_no_intro TRAINER_BRENDAN_ROUTE_119_TORCHIC, HalunaStory_Lianendorf_Text_JonahDefeat
+	goto HalunaStory_Lianendorf_JonahAfter
+
+HalunaStory_Lianendorf_JonahWater::
+	trainerbattle_no_intro TRAINER_BRENDAN_ROUTE_119_MUDKIP, HalunaStory_Lianendorf_Text_JonahDefeat
+	goto HalunaStory_Lianendorf_JonahAfter
+
+HalunaStory_Lianendorf_JonahGrass::
+	trainerbattle_no_intro TRAINER_BRENDAN_ROUTE_119_TREECKO, HalunaStory_Lianendorf_Text_JonahDefeat
+	goto HalunaStory_Lianendorf_JonahAfter
+
+HalunaStory_Lianendorf_JonahAfter::
+	msgbox HalunaStory_Lianendorf_Text_JonahAfter, MSGBOX_DEFAULT
+	closemessage
+	fadescreen FADE_TO_BLACK
+	removeobject LOCALID_HALUNA_LIANENDORF_JONAH
+	setflag FLAG_HALUNA_JONAH_3
+	fadescreen FADE_FROM_BLACK
+	release
+	end
+
+HalunaStory_Lianendorf_JonahWaiting::
+	msgbox HalunaStory_Lianendorf_Text_JonahWaiting, MSGBOX_DEFAULT
+	release
+	end
+
+HalunaStory_Lianendorf_Text_JonahWaiting:
+	.string "JONAH: {PLAYER}! Ich habe Leute in\n"
+	.string "grauen Jacken gesehen. Sie sind in\l"
+	.string "die Dschungelruinen gegangen!\p"
+	.string "Der Eingang liegt auf Route 5.\n"
+	.string "Sei vorsichtig!$"
+
+HalunaStory_Lianendorf_Text_JonahChallenge:
+	.string "JONAH: Team Ebbe hat einen Stein\n"
+	.string "aus den Ruinen gestohlen? So ein\l"
+	.string "Mist!\p"
+	.string "Dann müssen wir beide noch stärker\n"
+	.string "werden. Los, ein Trainingskampf!$"
+
+HalunaStory_Lianendorf_Text_JonahDefeat:
+	.string "Du wirst immer besser, {PLAYER}!$"
+
+HalunaStory_Lianendorf_Text_JonahAfter:
+	.string "JONAH: Ich habe Boote von Team\n"
+	.string "Ebbe gesehen. Sie fuhren nach\l"
+	.string "Westen, zur Sichelinsel.\p"
+	.string "Ich fahre schon mal vor. Wir sehen\n"
+	.string "uns dort!$"
 
 @ ---------------------------------------------------------------- Kapitel 2: Palmenhain
 HalunaStory_Palmenhain_Sailor::
