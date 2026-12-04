@@ -1,5 +1,6 @@
 #include "global.h"
 #include "reshow_battle_screen.h"
+#include "battle_island_power.h"
 #include "battle.h"
 #include "palette.h"
 #include "pokemon.h"
@@ -154,6 +155,7 @@ static void CB2_ReshowBattleScreenAfterMenu(void)
             }
 
             ActionSelectionCreateCursorAt(gActionSelectionCursor[gBattlerInMenuId], 0);
+            IslandPower_CreateGauges();   // Haluna: Inselkraft-Leiste
 
             if (gWirelessCommType != 0 && gReceivedRemoteLinkPlayers)
             {

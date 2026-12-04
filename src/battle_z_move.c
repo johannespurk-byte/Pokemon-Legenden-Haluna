@@ -1,5 +1,6 @@
 #include "global.h"
 #include "malloc.h"
+#include "battle_island_power.h"
 #include "battle.h"
 #include "pokemon.h"
 #include "battle_ai_record.h"
@@ -115,6 +116,11 @@ bool32 CanUseZMove(enum BattlerId battler)
     enum HoldEffect holdEffect = GetBattlerHoldEffectIgnoreNegation(battler);
     enum BattlerPosition position = GetBattlerPosition(battler);
 
+    // Haluna: a full Inselkraft-Leiste allows the island power (a Z-Move) without crystal or ring
+    if (!TESTING && IslandPower_IsReady(battler)
+     && (GetActiveGimmick(battler) == GIMMICK_NONE || GetActiveGimmick(battler) == GIMMICK_ULTRA_BURST))
+        return TRUE;
+
     // Check if Player has Z-Power Ring.
     if (!TESTING && (position == B_POSITION_PLAYER_LEFT
         || (!(gBattleTypeFlags & BATTLE_TYPE_MULTI) && position == B_POSITION_PLAYER_RIGHT))
@@ -156,6 +162,10 @@ enum Move GetUsableZMove(enum BattlerId battler, enum Move move)
             return GetTypeBasedZMove(move);
     }
 
+    // Haluna: island power turns any damaging move into the island power move of its type
+    if (!TESTING && IslandPower_IsReady(battler) && move != MOVE_NONE && !IsBattleMoveStatus(move))
+        return GetTypeBasedZMove(move);
+
     return MOVE_NONE;
 }
 
@@ -180,6 +190,10 @@ bool32 IsViableZMove(enum BattlerId battler, enum Move move)
         if (gBattleMons[battler].moves[moveSlotIndex] == move && gBattleMons[battler].pp[moveSlotIndex] == 0)
             return FALSE;
     }
+
+    // Haluna: with a full Inselkraft-Leiste every damaging move qualifies
+    if (!TESTING && IslandPower_IsReady(battler) && move != MOVE_NONE && !IsBattleMoveStatus(move))
+        return TRUE;
 
     enum BattlerPosition position = GetBattlerPosition(battler);
     // Check if Player has Z-Power Ring.

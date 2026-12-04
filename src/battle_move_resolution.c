@@ -1,4 +1,5 @@
 #include "global.h"
+#include "battle_island_power.h"
 #include "battle.h"
 #include "battle_arena.h"
 #include "battle_environment.h"
@@ -3058,6 +3059,7 @@ static bool32 TryMoveDamageUpdate(struct BattleCalcValues *cv)
             hpLost = hpBefore - gBattleMons[cv->battlerDef].hp;
             if (hpLost != 0)
                 gBattleStruct->innardsOutHpLost[cv->battlerDef] += hpLost;
+            IslandPower_OnDamage(cv->battlerAtk, cv->battlerDef, hpLost);   // Haluna
 
             gProtectStructs[cv->battlerDef].assuranceDoubled = TRUE;
             gProtectStructs[cv->battlerDef].revengeDoubled |= 1u << cv->battlerAtk;

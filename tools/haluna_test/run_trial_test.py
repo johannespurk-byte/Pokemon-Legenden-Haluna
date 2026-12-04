@@ -33,6 +33,8 @@ def p(*a):
 def patch():
     if PILOT_NAME == "trial":
         patch_trial()
+    if PILOT_NAME in ("trial", "battle"):
+        no_level_scaling()
     s = open(p("src/main.c")).read()
     a = "    u16 keyInput = REG_KEYINPUT ^ KEYS_MASK;\n"
     assert a in s
@@ -50,6 +52,9 @@ def patch_trial():
     s = s.replace(a, "SetWarpDestination(MAP_GROUP(MAP_HALUNA_PALMENHAIN_ARENA), "
                      "MAP_NUM(MAP_HALUNA_PALMENHAIN_ARENA), WARP_ID_NONE, 5, 18);")
     open(p("src/new_game.c"), "w").write(s)
+
+
+def no_level_scaling():
     # without level scaling the level 100 test Mewtwo meets the trial at its real levels
     s = open(p("include/config/level_scaling.h")).read()
     a = "#define B_LEVEL_SCALING_ENABLED         (!TESTING)"
