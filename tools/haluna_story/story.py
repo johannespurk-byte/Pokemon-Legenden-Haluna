@@ -52,7 +52,7 @@ LEADERS = {
 def obj(gfx, x, y, move, script, flag="0", local_id=None, trainer=None, sight=0):
     o = {"graphics_id": gfx, "x": x, "y": y, "elevation": 3, "movement_type": move,
          "movement_range_x": 0, "movement_range_y": 0,
-         "trainer_type": "TRAINER_TYPE_NORMAL" if trainer else "TRAINER_TYPE_NONE",
+         "trainer_type": "TRAINER_TYPE_SEE_ALL_DIRECTIONS" if trainer else "TRAINER_TYPE_NONE",   # see in all directions
          "trainer_sight_or_berry_tree_id": str(sight), "script": script, "flag": flag}
     if local_id:
         o["local_id"] = local_id
