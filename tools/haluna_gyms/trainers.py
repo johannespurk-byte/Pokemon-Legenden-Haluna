@@ -84,7 +84,7 @@ TRAINERS = {
     ], ai="Check Bad Move"),
     # Arena 5 - Lianendorf, Pflanze
     "TRAINER_WATTSON_1": trainer("FLORA", "Island Queen", "Leader Wattson", "Female", "Female", [
-        ("Shiinotic", 35), ("Lurantis", 36), ("Comfey", 36), ("Tsareena", 38, "Sitrus Berry"),
+        ("Shiinotic", 35), ("Lilligant", 36), ("Comfey", 36), ("Tsareena", 38, "Sitrus Berry"),
     ], items=["Hyper Potion", "Hyper Potion"]),
     "TRAINER_SHAWN": trainer("JONAS", "Bug Maniac", "Bug Maniac", "Male", "Suspicious", [
         ("Morelull", 33), ("Fomantis", 34),
@@ -123,7 +123,7 @@ TRAINERS = {
     ], ai="Check Bad Move"),
     # Arena 8 - Perlendorf, Fee
     "TRAINER_JUAN_1": trainer("PERLA", "Island Queen", "Leader Juan", "Female", "Female", [
-        ("Tinkaton", 52), ("Mimikyu", 53), ("Florges", 53), ("Sylveon", 55, "Sitrus Berry"),
+        ("Tinkaton", 52), ("Grimmsnarl", 53), ("Florges", 53), ("Sylveon", 55, "Sitrus Berry"),
     ], items=["Full Restore", "Full Restore"]),
     "TRAINER_ANDREA": trainer("AMELIE", "Beauty", "Beauty", "Female", "Female", [
         ("Aromatisse", 50), ("Slurpuff", 51),

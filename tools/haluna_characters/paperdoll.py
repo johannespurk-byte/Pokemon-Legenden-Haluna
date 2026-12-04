@@ -58,6 +58,13 @@ CHARACTERS = {
     # island queens and kings (grand trials)
     "koralia": ("dawn", "serena", {"hat": H("f4f0e4"), "hair": H("e8645a"), "skin": H("d89a70"),
                                    "top": H("2aa8c8"), "bottom": H("1a4f8a"), "accent": H("ff8a7a")}),
+    "sandro": ("hilbert", "lucas", {"hat": H("c89a50"), "hair": H("3a2a20"), "skin": H("c88a60"), "top": H("a8743c"), "bottom": H("4a3a2a"), "accent": H("e8c040")}),
+    "helios": ("guzma", "magma_oras", {"hat": H("e84020"), "hair": H("d83a1a"), "skin": H("d89a70"), "top": H("e86a20"), "bottom": H("3a2a2a"), "accent": H("ffd040")}),
+    "falko": ("calem", "hilbert", {"hat": H("f4f4f0"), "hair": H("e8e8f0"), "skin": H("f0b888"), "top": H("4aa0e0"), "bottom": H("2a4a8a"), "accent": H("ffffff")}),
+    "flora": ("hilda", "leaf", {"hat": H("f0d060"), "hair": H("3a7a3a"), "skin": H("e8b088"), "top": H("58a848"), "bottom": H("2a5a2a"), "accent": H("f070a0")}),
+    "rocco": ("maxie", "cyrus", {"hat": H("808890"), "hair": H("5a5a60"), "skin": H("c89070"), "top": H("7a7066"), "bottom": H("3a3634"), "accent": H("d0a040")}),
+    "selene": ("hilda", "hilda", {"hat": H("7a4ab0"), "hair": H("2a2050"), "skin": H("f0c0a0"), "top": H("8a5ac8"), "bottom": H("2a2050"), "accent": H("f0d060")}),
+    "perla": ("leaf", "dawn", {"hat": H("ffffff"), "hair": H("f4c8e0"), "skin": H("f6c8a8"), "top": H("f890c0"), "bottom": H("fbe8f0"), "accent": H("ffffff")}),
 }
 
 # target sheets of the NPCs (9 frames, 16x32)
@@ -69,7 +76,16 @@ NPC_SHEETS = {
     "marina": "team_magma/magma_member_f",
     "grauwal": "team_aqua/archie",
     "koralia": "gym_leaders/roxanne",
+    "sandro": "gym_leaders/brawly",
+    "helios": "gym_leaders/flannery",
+    "falko": "gym_leaders/winona",
+    "flora": "gym_leaders/wattson",
+    "rocco": "gym_leaders/norman",
+    "selene": "gym_leaders/tate",
+    "perla": "gym_leaders/juan",
 }
+# sheets whose graphics info only uses the three standing frames (all others: 9 frames)
+NPC_FRAMES = {"gym_leaders/" + n: 3 for n in ("roxanne", "brawly", "flannery", "winona", "wattson", "tate")}
 
 # the player: builder states (from the head template) -> Emerald sheet name
 STATE_SHEETS = [("bike", "mach_bike"), ("surf", "surfing"), ("fish", "fishing"), ("fieldmove", "field_move")]
@@ -184,12 +200,13 @@ def main():
         preview.append((key, frames, pal))
     for key, sheet in NPC_SHEETS.items():
         frames, pal = compose(key)
-        save_sheet(frames[:9], pal, os.path.join(PEOPLE, sheet + ".png"))
+        save_sheet(frames[:NPC_FRAMES.get(sheet, 9)], pal, os.path.join(PEOPLE, sheet + ".png"))
         preview.append((key, frames, pal))
     # preview: front, side, back of every character, 4x
     names = {"player_m": "Spieler", "player_f": "Spielerin", "rival": "Jonah", "professor": "Marino",
              "ebbe_m": "Ebbe-Ruepel", "ebbe_f": "Ebbe-Ruepelin", "marina": "Marina", "grauwal": "Grauwal",
-             "koralia": "Koralia"}
+             "koralia": "Koralia", "sandro": "Sandro", "helios": "Helios", "falko": "Falko", "flora": "Flora",
+             "rocco": "Rocco", "selene": "Selene", "perla": "Perla"}
     cell = 3 * 16 * 4 + 16
     rows = (len(preview) + 3) // 4
     sheet = Image.new("RGB", (cell * 4, rows * (32 * 4 + 24)), (34, 40, 52))

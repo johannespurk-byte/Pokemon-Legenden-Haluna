@@ -37,6 +37,13 @@ FRONT = {
     "marina": ("aqua_f", "aqua_grunt_f.png", None),
     "grauwal": ("giovanni", "leader_giovanni_frlg.png", "leader_giovanni_frlg.pal"),
     "koralia": ("serena", "serena.png", None),
+    "sandro": ("lucas", "lucas.png", None),
+    "helios": ("magma_oras", "magma_grunt_m.png", None),
+    "falko": ("hilbert", "hilbert.png", None),
+    "flora": ("leaf", "leaf.png", None),
+    "rocco": ("cyrus", "cyrus.png", None),
+    "selene": ("hilda", "hilda.png", None),
+    "perla": ("dawn", "dawn.png", None),
 }
 BACK = {
     "player_m": ("elio", "elio_back.png"),
@@ -52,6 +59,13 @@ TARGET_FRONT = {
     "marina": ("aqua_admin_f", None),
     "grauwal": ("aqua_leader_archie", None),
     "koralia": ("leader_roxanne", None),
+    "sandro": ("leader_brawly", None),
+    "helios": ("leader_flannery", None),
+    "falko": ("leader_winona", None),
+    "flora": ("leader_wattson", None),
+    "rocco": ("leader_norman", None),
+    "selene": ("leader_tate_and_liza", None),
+    "perla": ("leader_juan", None),
 }
 TARGET_BACK = {"player_m": "brendan", "player_f": "may"}
 # hand fixes: palette index -> role value (role << 2 | shade)
@@ -142,16 +156,21 @@ def main():
             back.save(os.path.join(ROOT, "graphics", "trainers", "back_pics", TARGET_BACK[key] + ".png"))
         preview.append((key, front, back))
     names = {"player_m": "Spieler", "player_f": "Spielerin", "rival": "Jonah", "ebbe_m": "Ebbe-Ruepel",
-             "ebbe_f": "Ebbe-Ruepelin", "marina": "Marina", "grauwal": "Grauwal", "koralia": "Koralia"}
-    sheet = Image.new("RGB", (len(preview) * 136 + 8, 2 * 136 + 24), (34, 40, 52))
+             "ebbe_f": "Ebbe-Ruepelin", "marina": "Marina", "grauwal": "Grauwal", "koralia": "Koralia",
+             "sandro": "Sandro", "helios": "Helios", "falko": "Falko", "flora": "Flora", "rocco": "Rocco",
+             "selene": "Selene", "perla": "Perla"}
+    per_row = 8
+    rows = (len(preview) + per_row - 1) // per_row
+    sheet = Image.new("RGB", (per_row * 136 + 8, rows * (2 * 136 + 24)), (34, 40, 52))
     d = ImageDraw.Draw(sheet)
     for i, (key, front, back) in enumerate(preview):
+        x, y = 8 + (i % per_row) * 136, (i // per_row) * (2 * 136 + 24)
         f = rgba(front).resize((128, 128), Image.NEAREST)
-        sheet.paste(f, (8 + i * 136, 8), f)
+        sheet.paste(f, (x, y + 8), f)
         if back is not None:
             b = rgba(back.crop((0, 0, 64, 64))).resize((128, 128), Image.NEAREST)
-            sheet.paste(b, (8 + i * 136, 140), b)
-        d.text((8 + i * 136, 274), names[key], fill=(240, 240, 240))
+            sheet.paste(b, (x, y + 140), b)
+        d.text((x, y + 274), names[key], fill=(240, 240, 240))
     sheet.save(os.path.join(ROOT, "docs", "haluna_battle_pics.png"))
     print("battle pics:", len(preview))
 

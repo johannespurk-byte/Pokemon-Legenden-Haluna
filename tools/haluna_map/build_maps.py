@@ -17,6 +17,7 @@ written when it does not exist yet (so hand-written scripts are kept).
 """
 import json
 import os
+import re
 import struct
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
@@ -3772,6 +3773,193 @@ def gym_trainer(gfx, src, script):
     return o
 
 
+# Island trials (islands 2-8): the gym guide becomes the trial captain, the three gym trainers
+# are the captain's trial, then the totem Pokemon waits two steps in front of the king / queen.
+# island n -> map prefix, town, king / queen, title, defeated flag, trial trainers, captain name,
+# captain graphics, name of the trial group, totem species, level, aura (atk, def, spe, spa, spd)
+ISLAND_TRIALS = {
+    "HalunaAschental_Arena": (2, "Aschental", "SANDRO", "Inselkönig", "FLAG_DEFEATED_DEWFORD_GYM",
+                              ("TRAINER_TAKAO", "TRAINER_JOCELYN", "TRAINER_LAURA"), "BALDUR",
+                              "OBJ_EVENT_GFX_BLACK_BELT", "Aschenwanderer", "PALOSSAND", 21, (0, 1, 0, 0, 0),
+                              "Aschesand wirbelt am Altar auf…"),
+    "HalunaThermalstadt_Arena": (3, "Thermalstadt", "HELIOS", "Inselkönig", "FLAG_DEFEATED_LAVARIDGE_GYM",
+                                 ("TRAINER_COLE", "TRAINER_GERALD", "TRAINER_AXLE"), "KIANA",
+                                 "OBJ_EVENT_GFX_GIRL_3", "Glutwächter", "SALAZZLE", 27, (0, 0, 0, 0, 1),
+                                 "Giftiger Dampf steigt auf…"),
+    "HalunaFallhoehe_Arena": (4, "Fallhöhe", "FALKO", "Inselkönig", "FLAG_DEFEATED_FORTREE_GYM",
+                              ("TRAINER_JARED", "TRAINER_FLINT", "TRAINER_ASHLEY"), "AURO",
+                              "OBJ_EVENT_GFX_EXPERT_M", "Windreiter", "BRAVIARY", 33, (1, 0, 0, 0, 0),
+                              "Ein Sturm fegt über den Altar…"),
+    "HalunaLianendorf_Arena": (5, "Lianendorf", "FLORA", "Inselkönigin", "FLAG_DEFEATED_MAUVILLE_GYM",
+                               ("TRAINER_SHAWN", "TRAINER_VIVIAN", "TRAINER_BEN"), "MAILE",
+                               "OBJ_EVENT_GFX_POKEFAN_F", "Lianengärtner", "LURANTIS", 39, (1, 1, 0, 0, 0),
+                               "Blütenblätter wirbeln umher…"),
+    "HalunaDuenenposten_Arena": (6, "Dünenposten", "ROCCO", "Inselkönig", "FLAG_DEFEATED_PETALBURG_GYM",
+                                 ("TRAINER_RANDALL", "TRAINER_MARY", "TRAINER_PARKER"), "KOA",
+                                 "OBJ_EVENT_GFX_MAN_4", "Felshüter", "STONJOURNER", 45, (0, 1, 0, 0, 0),
+                                 "Der Boden am Altar bebt…"),
+    "HalunaSternhafen_Arena": (7, "Sternhafen", "SELENE", "Inselkönigin", "FLAG_DEFEATED_MOSSDEEP_GYM",
+                               ("TRAINER_PRESTON", "TRAINER_MAURA", "TRAINER_SAMANTHA"), "NOA",
+                               "OBJ_EVENT_GFX_EXPERT_F", "Sterndeuter", "GARDEVOIR", 51, (0, 0, 0, 1, 1),
+                               "Die Sterne über dem Altar glühen…"),
+    "HalunaPerlendorf_Arena": (8, "Perlendorf", "PERLA", "Inselkönigin", "FLAG_DEFEATED_SOOTOPOLIS_GYM",
+                               ("TRAINER_ANDREA", "TRAINER_CRISSY", "TRAINER_BRIANNA"), "LANI",
+                               "OBJ_EVENT_GFX_WOMAN_3", "Perlentaucher", "MIMIKYU", 56, (1, 1, 1, 0, 0),
+                               "Ein Schatten huscht vorbei…"),
+}
+STAT_NAMES = ("ANGR", "VERT", "INIT", "SP.ANGR", "SP.VERT")
+
+
+def trial_objects(P, objs, leader, guide):
+    """guide -> captain, plus the totem Pokemon two steps in front of the king / queen"""
+    t = ISLAND_TRIALS[P]
+    for o in objs:
+        if o["script"] == P + "_EventScript_Guide":
+            o["graphics_id"] = t[7]
+            o["script"] = P + "_EventScript_Captain"
+    totem = npc(f"OBJ_EVENT_GFX_SPECIES({t[9]})", leader["x"], leader["y"] + 2, "MOVEMENT_TYPE_FACE_DOWN",
+                0, 0, P + "_EventScript_Totem", elevation=leader["elevation"], flag=f"FLAG_HALUNA_TRIAL_{t[0]}")
+    return objs + [totem]
+
+
+def trial_scripts(P, scripts):
+    """turns gym scripts into an island trial: captain + totem before the grand trial"""
+    n, town, king, title, defeated, trainers, captain, _, group, species, level, aura, omen = ISLAND_TRIALS[P]
+    trial = f"FLAG_HALUNA_TRIAL_{n}"
+    lead = P + "_EventScript_Leader::\n"
+    assert lead in scripts
+    scripts = scripts.replace(lead, lead + f"\tgoto_if_unset {trial}, {P}_EventScript_LeaderWait\n", 1)
+    # the guide's type hint (without the greeting) and the after-text go to the captain
+    m = re.search(rf"^{P}_Text_Guide:\n((?:\t\.string .*\n?)+)", scripts, re.M)
+    hint = [l for l in m.group(1).splitlines() if l.strip()]
+    hint = hint[1:] if "angehender Champ" in hint[0] else hint
+    hint = "\n".join(hint)
+    m2 = re.search(rf"^{P}_Text_GuideAfter:\n((?:\t\.string .*\n?)+)", scripts, re.M)
+    after = m2.group(1).rstrip("\n")
+    for lab in ("EventScript_GuideAfter", "EventScript_Guide", "Text_GuideAfter", "Text_Guide"):
+        scripts = re.sub(rf"^{P}_{lab}:+\n(?:.+\n?)*?(?=\n|\Z)", "", scripts, flags=re.M)
+    scripts = re.sub(r"\n{3,}", "\n\n", scripts).rstrip("\n") + "\n"
+    checks = "".join(f"\tgoto_if_not_defeated {tr}, {P}_EventScript_{{dest}}\n" for tr in trainers)
+    boost = ", ".join(str(v) for v in aura)
+    stats = [STAT_NAMES[i] for i, v in enumerate(aura) if v]
+    aura_txt = stats[0] if len(stats) == 1 else ", ".join(stats[:-1]) + " und " + stats[-1]
+    nom = "die" if title.endswith("in") else "der"
+    return scripts + f"""
+@ ---- island trial: Captain {captain} ----
+{P}_EventScript_Captain::
+	lock
+	faceplayer
+	goto_if_set {defeated}, {P}_EventScript_CaptainAfter
+	goto_if_set {trial}, {P}_EventScript_CaptainTrialDone
+{checks.format(dest="CaptainStart")}	msgbox {P}_Text_CaptainAltar, MSGBOX_DEFAULT
+	release
+	end
+
+{P}_EventScript_CaptainStart::
+	msgbox {P}_Text_Captain, MSGBOX_DEFAULT
+	release
+	end
+
+{P}_EventScript_CaptainTrialDone::
+	msgbox {P}_Text_CaptainTrialDone, MSGBOX_DEFAULT
+	release
+	end
+
+{P}_EventScript_CaptainAfter::
+	msgbox {P}_Text_CaptainAfter, MSGBOX_DEFAULT
+	release
+	end
+
+{P}_EventScript_LeaderWait::
+	msgbox {P}_Text_LeaderWait, MSGBOX_NPC
+	end
+
+@ ---- the totem Pokemon at the altar ----
+{P}_EventScript_Totem::
+	lock
+{checks.format(dest="TotemWait")}	msgbox {P}_Text_TotemAppears, MSGBOX_DEFAULT
+	waitse
+	playmoncry SPECIES_{species}, CRY_MODE_ENCOUNTER
+	delay 40
+	waitmoncry
+	setflag FLAG_HALUNA_TOTEM_BATTLE
+	settotemboost B_POSITION_OPPONENT_LEFT, {boost}
+	setwildbattle SPECIES_{species}, {level}
+	setflag FLAG_SYS_CTRL_OBJ_DELETE
+	dowildbattle
+	clearflag FLAG_SYS_CTRL_OBJ_DELETE
+	clearflag FLAG_HALUNA_TOTEM_BATTLE
+	specialvar VAR_RESULT, GetBattleOutcome
+	goto_if_eq VAR_RESULT, B_OUTCOME_PLAYER_TELEPORTED, {P}_EventScript_TotemStay
+	setflag {trial}
+	fadescreen FADE_TO_BLACK
+	removeobject VAR_LAST_TALKED
+	fadescreen FADE_FROM_BLACK
+	msgbox {P}_Text_TrialCleared, MSGBOX_DEFAULT
+	release
+	end
+
+{P}_EventScript_TotemWait::
+	msgbox {P}_Text_TotemWait, MSGBOX_DEFAULT
+	release
+	end
+
+{P}_EventScript_TotemStay::
+	release
+	end
+
+{P}_Text_Captain:
+	.string "Willkommen! Ich bin Captain\\n"
+	.string "{captain}.\\p"
+	.string "Hier beginnt die INSELPRÜFUNG\\n"
+	.string "von {town}!\\p"
+	.string "Besiege die drei {group} in\\n"
+	.string "dieser Halle. Dann ruf am Altar\\l"
+	.string "das HERRSCHER-POKéMON herbei.\\p"
+{hint}
+
+{P}_Text_CaptainAltar:
+	.string "Die drei {group}\\n"
+	.string "sind geschlagen!\\p"
+	.string "Geh jetzt zum Altar ganz hinten.\\n"
+	.string "Das HERRSCHER-POKéMON wartet!\\p"
+	.string "Pass auf: Eine Aura stärkt\\n"
+	.string "{aura_txt}!\\p"
+	.string "Fliehen kannst du nicht!$"
+
+{P}_Text_CaptainTrialDone:
+	.string "Du hast meine Prüfung bestanden!\\p"
+	.string "Jetzt wartet die GROSSE PRÜFUNG:\\n"
+	.string "{title} {king}!$"
+
+{P}_Text_CaptainAfter:
+{after}
+
+{P}_Text_TotemWait:
+	.string "Eine mächtige Aura liegt über dem\\n"
+	.string "Altar…\\p"
+	.string "Besiege zuerst die drei\\n"
+	.string "{group} von Captain {captain}!$"
+
+{P}_Text_TotemAppears:
+	.string "{omen}\\p"
+	.string "Das HERRSCHER-POKéMON erscheint!$"
+
+{P}_Text_TrialCleared:
+	.string "Das HERRSCHER-POKéMON zieht sich\\n"
+	.string "zurück.\\p"
+	.string "Die INSELPRÜFUNG von {town}\\n"
+	.string "ist bestanden!$"
+
+{P}_Text_LeaderWait:
+	.string "Ich bin {king}, {nom} {title}\\n"
+	.string "von {town}.\\p"
+	.string "Die GROSSE PRÜFUNG gibt es erst,\\n"
+	.string "wenn du die Prüfung von Captain\\l"
+	.string "{captain} bestanden hast!$"
+"""
+
+
 def palmenhain_arena():
     """Island trial of Palmenhain: Captain MARLIN's trial (three trial trainers, then the totem
     Pokemon at the altar), then the grand trial against island queen KORALIA."""
@@ -4039,7 +4227,8 @@ def aschental_arena():
             gym_trainer("OBJ_EVENT_GFX_CAMPER", laura, P + "_EventScript_Tim"),
             gym_trainer("OBJ_EVENT_GFX_MAN_2", guide, P + "_EventScript_Guide")]
     return interior(P, "MAP_HALUNA_ASCHENTAL_ARENA", "DewfordTown_Gym", "MAP_HALUNA_ASCHENTAL", 4,
-                    "MAPSEC_HALUNA_ASCHENTAL", "MUS_GYM", objs, scripts=ASCHENTAL_ARENA_SCRIPTS)
+                    "MAPSEC_HALUNA_ASCHENTAL", "MUS_GYM", trial_objects(P, objs, leader, guide),
+                    scripts=trial_scripts(P, ASCHENTAL_ARENA_SCRIPTS))
 
 
 ASCHENTAL_ARENA_SCRIPTS = """HalunaAschental_Arena_MapScripts::
@@ -4203,7 +4392,8 @@ def thermalstadt_arena():
             gym_trainer("OBJ_EVENT_GFX_MAN_2", guide, P + "_EventScript_Guide"),
             gym_trainer("OBJ_EVENT_GFX_HIKER", marc, P + "_EventScript_Karl")]
     return interior(P, "MAP_HALUNA_THERMALSTADT_ARENA", "RustboroCity_Gym", "MAP_HALUNA_THERMALSTADT", 4,
-                    "MAPSEC_HALUNA_THERMALSTADT", "MUS_GYM", objs, scripts=THERMALSTADT_ARENA_SCRIPTS)
+                    "MAPSEC_HALUNA_THERMALSTADT", "MUS_GYM", trial_objects(P, objs, leader, guide),
+                    scripts=trial_scripts(P, THERMALSTADT_ARENA_SCRIPTS))
 
 
 THERMALSTADT_ARENA_SCRIPTS = """HalunaThermalstadt_Arena_MapScripts::
@@ -4366,7 +4556,8 @@ def fallhoehe_arena():
             gym_trainer("OBJ_EVENT_GFX_WOMAN_5", ashley, P + "_EventScript_Mira"),
             gym_trainer("OBJ_EVENT_GFX_MAN_2", guide, P + "_EventScript_Guide")]
     return interior(P, "MAP_HALUNA_FALLHOEHE_ARENA", "FortreeCity_Gym", "MAP_HALUNA_FALLHOEHE", 4,
-                    "MAPSEC_HALUNA_FALLHOEHE", "MUS_GYM", objs, scripts=FALLHOEHE_ARENA_SCRIPTS)
+                    "MAPSEC_HALUNA_FALLHOEHE", "MUS_GYM", trial_objects(P, objs, leader, guide),
+                    scripts=trial_scripts(P, FALLHOEHE_ARENA_SCRIPTS))
 
 
 FALLHOEHE_ARENA_SCRIPTS = """HalunaFallhoehe_Arena_MapScripts::
@@ -4512,7 +4703,8 @@ def lianendorf_arena():
             gym_trainer("OBJ_EVENT_GFX_CAMPER", laura, P + "_EventScript_Lukas"),
             gym_trainer("OBJ_EVENT_GFX_MAN_2", guide, P + "_EventScript_Guide")]
     return interior(P, "MAP_HALUNA_LIANENDORF_ARENA", "DewfordTown_Gym", "MAP_HALUNA_LIANENDORF", 4,
-                    "MAPSEC_HALUNA_LIANENDORF", "MUS_GYM", objs, scripts=LIANENDORF_ARENA_SCRIPTS)
+                    "MAPSEC_HALUNA_LIANENDORF", "MUS_GYM", trial_objects(P, objs, leader, guide),
+                    scripts=trial_scripts(P, LIANENDORF_ARENA_SCRIPTS))
 
 
 LIANENDORF_ARENA_SCRIPTS = """HalunaLianendorf_Arena_MapScripts::
@@ -4666,7 +4858,8 @@ def duenenposten_arena():
             gym_trainer("OBJ_EVENT_GFX_MAN_2", guide, P + "_EventScript_Guide"),
             gym_trainer("OBJ_EVENT_GFX_HIKER", marc, P + "_EventScript_Emil")]
     return interior(P, "MAP_HALUNA_DUENENPOSTEN_ARENA", "RustboroCity_Gym", "MAP_HALUNA_DUENENPOSTEN", 4,
-                    "MAPSEC_HALUNA_DUENENPOSTEN", "MUS_GYM", objs, scripts=DUENENPOSTEN_ARENA_SCRIPTS)
+                    "MAPSEC_HALUNA_DUENENPOSTEN", "MUS_GYM", trial_objects(P, objs, leader, guide),
+                    scripts=trial_scripts(P, DUENENPOSTEN_ARENA_SCRIPTS))
 
 
 DUENENPOSTEN_ARENA_SCRIPTS = """HalunaDuenenposten_Arena_MapScripts::
@@ -4819,7 +5012,8 @@ def sternhafen_arena():
             gym_trainer("OBJ_EVENT_GFX_HEX_MANIAC", laura, P + "_EventScript_Iris"),
             gym_trainer("OBJ_EVENT_GFX_MAN_2", guide, P + "_EventScript_Guide")]
     return interior(P, "MAP_HALUNA_STERNHAFEN_ARENA", "DewfordTown_Gym", "MAP_HALUNA_STERNHAFEN", 5,
-                    "MAPSEC_HALUNA_STERNHAFEN", "MUS_GYM", objs, scripts=STERNHAFEN_ARENA_SCRIPTS)
+                    "MAPSEC_HALUNA_STERNHAFEN", "MUS_GYM", trial_objects(P, objs, leader, guide),
+                    scripts=trial_scripts(P, STERNHAFEN_ARENA_SCRIPTS))
 
 
 STERNHAFEN_ARENA_SCRIPTS = """HalunaSternhafen_Arena_MapScripts::
@@ -4969,7 +5163,8 @@ def perlendorf_arena():
             gym_trainer("OBJ_EVENT_GFX_MAN_2", guide, P + "_EventScript_Guide"),
             gym_trainer("OBJ_EVENT_GFX_WOMAN_2", marc, P + "_EventScript_Clara")]
     return interior(P, "MAP_HALUNA_PERLENDORF_ARENA", "RustboroCity_Gym", "MAP_HALUNA_PERLENDORF", 5,
-                    "MAPSEC_HALUNA_PERLENDORF", "MUS_GYM", objs, scripts=PERLENDORF_ARENA_SCRIPTS)
+                    "MAPSEC_HALUNA_PERLENDORF", "MUS_GYM", trial_objects(P, objs, leader, guide),
+                    scripts=trial_scripts(P, PERLENDORF_ARENA_SCRIPTS))
 
 
 PERLENDORF_ARENA_SCRIPTS = """HalunaPerlendorf_Arena_MapScripts::

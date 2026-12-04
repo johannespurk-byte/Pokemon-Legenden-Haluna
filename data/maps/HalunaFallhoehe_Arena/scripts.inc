@@ -2,6 +2,7 @@ HalunaFallhoehe_Arena_MapScripts::
 	.byte 0
 
 HalunaFallhoehe_Arena_EventScript_Leader::
+	goto_if_unset FLAG_HALUNA_TRIAL_4, HalunaFallhoehe_Arena_EventScript_LeaderWait
 	trainerbattle_single TRAINER_WINONA_1, HalunaFallhoehe_Arena_Text_LeaderIntro, HalunaFallhoehe_Arena_Text_LeaderDefeat, HalunaFallhoehe_Arena_EventScript_LeaderDefeated, NO_MUSIC
 	goto_if_unset FLAG_RECEIVED_TM_AERIAL_ACE, HalunaFallhoehe_Arena_EventScript_GiveTM
 	msgbox HalunaFallhoehe_Arena_Text_LeaderPostBattle, MSGBOX_DEFAULT
@@ -42,30 +43,6 @@ HalunaFallhoehe_Arena_EventScript_Mira::
 	trainerbattle_single TRAINER_ASHLEY, HalunaFallhoehe_Arena_Text_MiraIntro, HalunaFallhoehe_Arena_Text_MiraDefeat
 	msgbox HalunaFallhoehe_Arena_Text_MiraPost, MSGBOX_AUTOCLOSE
 	end
-
-HalunaFallhoehe_Arena_EventScript_Guide::
-	lock
-	faceplayer
-	goto_if_set FLAG_DEFEATED_FORTREE_GYM, HalunaFallhoehe_Arena_EventScript_GuideAfter
-	msgbox HalunaFallhoehe_Arena_Text_Guide, MSGBOX_DEFAULT
-	release
-	end
-
-HalunaFallhoehe_Arena_EventScript_GuideAfter::
-	msgbox HalunaFallhoehe_Arena_Text_GuideAfter, MSGBOX_DEFAULT
-	release
-	end
-
-HalunaFallhoehe_Arena_Text_Guide:
-	.string "Hey, angehender Champ!\p"
-	.string "Inselkönig FALKO trainiert seine\n"
-	.string "Flug-Pokémon am Wasserfall.\p"
-	.string "Elektro-, Eis- und Gestein-\n"
-	.string "Attacken holen sie vom Himmel!$"
-
-HalunaFallhoehe_Arena_Text_GuideAfter:
-	.string "Du hast FALKO besiegt! Jetzt\n"
-	.string "fliegst du ganz oben mit!$"
 
 HalunaFallhoehe_Arena_Text_LeaderIntro:
 	.string "Ich bin FALKO. Jeden Morgen fliege\n"
@@ -127,3 +104,126 @@ HalunaFallhoehe_Arena_Text_MiraDefeat:
 
 HalunaFallhoehe_Arena_Text_MiraPost:
 	.string "Wablu sind weich wie Wolken.$"
+
+@ ---- island trial: Captain AURO ----
+HalunaFallhoehe_Arena_EventScript_Captain::
+	lock
+	faceplayer
+	goto_if_set FLAG_DEFEATED_FORTREE_GYM, HalunaFallhoehe_Arena_EventScript_CaptainAfter
+	goto_if_set FLAG_HALUNA_TRIAL_4, HalunaFallhoehe_Arena_EventScript_CaptainTrialDone
+	goto_if_not_defeated TRAINER_JARED, HalunaFallhoehe_Arena_EventScript_CaptainStart
+	goto_if_not_defeated TRAINER_FLINT, HalunaFallhoehe_Arena_EventScript_CaptainStart
+	goto_if_not_defeated TRAINER_ASHLEY, HalunaFallhoehe_Arena_EventScript_CaptainStart
+	msgbox HalunaFallhoehe_Arena_Text_CaptainAltar, MSGBOX_DEFAULT
+	release
+	end
+
+HalunaFallhoehe_Arena_EventScript_CaptainStart::
+	msgbox HalunaFallhoehe_Arena_Text_Captain, MSGBOX_DEFAULT
+	release
+	end
+
+HalunaFallhoehe_Arena_EventScript_CaptainTrialDone::
+	msgbox HalunaFallhoehe_Arena_Text_CaptainTrialDone, MSGBOX_DEFAULT
+	release
+	end
+
+HalunaFallhoehe_Arena_EventScript_CaptainAfter::
+	msgbox HalunaFallhoehe_Arena_Text_CaptainAfter, MSGBOX_DEFAULT
+	release
+	end
+
+HalunaFallhoehe_Arena_EventScript_LeaderWait::
+	msgbox HalunaFallhoehe_Arena_Text_LeaderWait, MSGBOX_NPC
+	end
+
+@ ---- the totem Pokemon at the altar ----
+HalunaFallhoehe_Arena_EventScript_Totem::
+	lock
+	goto_if_not_defeated TRAINER_JARED, HalunaFallhoehe_Arena_EventScript_TotemWait
+	goto_if_not_defeated TRAINER_FLINT, HalunaFallhoehe_Arena_EventScript_TotemWait
+	goto_if_not_defeated TRAINER_ASHLEY, HalunaFallhoehe_Arena_EventScript_TotemWait
+	msgbox HalunaFallhoehe_Arena_Text_TotemAppears, MSGBOX_DEFAULT
+	waitse
+	playmoncry SPECIES_BRAVIARY, CRY_MODE_ENCOUNTER
+	delay 40
+	waitmoncry
+	setflag FLAG_HALUNA_TOTEM_BATTLE
+	settotemboost B_POSITION_OPPONENT_LEFT, 1, 0, 0, 0, 0
+	setwildbattle SPECIES_BRAVIARY, 33
+	setflag FLAG_SYS_CTRL_OBJ_DELETE
+	dowildbattle
+	clearflag FLAG_SYS_CTRL_OBJ_DELETE
+	clearflag FLAG_HALUNA_TOTEM_BATTLE
+	specialvar VAR_RESULT, GetBattleOutcome
+	goto_if_eq VAR_RESULT, B_OUTCOME_PLAYER_TELEPORTED, HalunaFallhoehe_Arena_EventScript_TotemStay
+	setflag FLAG_HALUNA_TRIAL_4
+	fadescreen FADE_TO_BLACK
+	removeobject VAR_LAST_TALKED
+	fadescreen FADE_FROM_BLACK
+	msgbox HalunaFallhoehe_Arena_Text_TrialCleared, MSGBOX_DEFAULT
+	release
+	end
+
+HalunaFallhoehe_Arena_EventScript_TotemWait::
+	msgbox HalunaFallhoehe_Arena_Text_TotemWait, MSGBOX_DEFAULT
+	release
+	end
+
+HalunaFallhoehe_Arena_EventScript_TotemStay::
+	release
+	end
+
+HalunaFallhoehe_Arena_Text_Captain:
+	.string "Willkommen! Ich bin Captain\n"
+	.string "AURO.\p"
+	.string "Hier beginnt die INSELPRÜFUNG\n"
+	.string "von Fallhöhe!\p"
+	.string "Besiege die drei Windreiter in\n"
+	.string "dieser Halle. Dann ruf am Altar\l"
+	.string "das HERRSCHER-POKéMON herbei.\p"
+	.string "Inselkönig FALKO trainiert seine\n"
+	.string "Flug-Pokémon am Wasserfall.\p"
+	.string "Elektro-, Eis- und Gestein-\n"
+	.string "Attacken holen sie vom Himmel!$"
+
+HalunaFallhoehe_Arena_Text_CaptainAltar:
+	.string "Die drei Windreiter\n"
+	.string "sind geschlagen!\p"
+	.string "Geh jetzt zum Altar ganz hinten.\n"
+	.string "Das HERRSCHER-POKéMON wartet!\p"
+	.string "Pass auf: Eine Aura stärkt\n"
+	.string "ANGR!\p"
+	.string "Fliehen kannst du nicht!$"
+
+HalunaFallhoehe_Arena_Text_CaptainTrialDone:
+	.string "Du hast meine Prüfung bestanden!\p"
+	.string "Jetzt wartet die GROSSE PRÜFUNG:\n"
+	.string "Inselkönig FALKO!$"
+
+HalunaFallhoehe_Arena_Text_CaptainAfter:
+	.string "Du hast FALKO besiegt! Jetzt\n"
+	.string "fliegst du ganz oben mit!$"
+
+HalunaFallhoehe_Arena_Text_TotemWait:
+	.string "Eine mächtige Aura liegt über dem\n"
+	.string "Altar…\p"
+	.string "Besiege zuerst die drei\n"
+	.string "Windreiter von Captain AURO!$"
+
+HalunaFallhoehe_Arena_Text_TotemAppears:
+	.string "Ein Sturm fegt über den Altar…\p"
+	.string "Das HERRSCHER-POKéMON erscheint!$"
+
+HalunaFallhoehe_Arena_Text_TrialCleared:
+	.string "Das HERRSCHER-POKéMON zieht sich\n"
+	.string "zurück.\p"
+	.string "Die INSELPRÜFUNG von Fallhöhe\n"
+	.string "ist bestanden!$"
+
+HalunaFallhoehe_Arena_Text_LeaderWait:
+	.string "Ich bin FALKO, der Inselkönig\n"
+	.string "von Fallhöhe.\p"
+	.string "Die GROSSE PRÜFUNG gibt es erst,\n"
+	.string "wenn du die Prüfung von Captain\l"
+	.string "AURO bestanden hast!$"

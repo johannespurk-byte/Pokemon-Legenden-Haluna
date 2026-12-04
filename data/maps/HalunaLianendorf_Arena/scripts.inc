@@ -2,6 +2,7 @@ HalunaLianendorf_Arena_MapScripts::
 	.byte 0
 
 HalunaLianendorf_Arena_EventScript_Leader::
+	goto_if_unset FLAG_HALUNA_TRIAL_5, HalunaLianendorf_Arena_EventScript_LeaderWait
 	trainerbattle_single TRAINER_WATTSON_1, HalunaLianendorf_Arena_Text_LeaderIntro, HalunaLianendorf_Arena_Text_LeaderDefeat, HalunaLianendorf_Arena_EventScript_LeaderDefeated, NO_MUSIC
 	goto_if_unset FLAG_RECEIVED_TM_SHOCK_WAVE, HalunaLianendorf_Arena_EventScript_GiveTM
 	msgbox HalunaLianendorf_Arena_Text_LeaderPostBattle, MSGBOX_DEFAULT
@@ -42,31 +43,6 @@ HalunaLianendorf_Arena_EventScript_Lukas::
 	trainerbattle_single TRAINER_BEN, HalunaLianendorf_Arena_Text_LukasIntro, HalunaLianendorf_Arena_Text_LukasDefeat
 	msgbox HalunaLianendorf_Arena_Text_LukasPost, MSGBOX_AUTOCLOSE
 	end
-
-HalunaLianendorf_Arena_EventScript_Guide::
-	lock
-	faceplayer
-	goto_if_set FLAG_DEFEATED_MAUVILLE_GYM, HalunaLianendorf_Arena_EventScript_GuideAfter
-	msgbox HalunaLianendorf_Arena_Text_Guide, MSGBOX_DEFAULT
-	release
-	end
-
-HalunaLianendorf_Arena_EventScript_GuideAfter::
-	msgbox HalunaLianendorf_Arena_Text_GuideAfter, MSGBOX_DEFAULT
-	release
-	end
-
-HalunaLianendorf_Arena_Text_Guide:
-	.string "Hey, angehender Champ!\p"
-	.string "Inselkönigin FLORA ist die\n"
-	.string "Gärtnerin des Nebelwalds.\p"
-	.string "Feuer-, Flug-, Eis- und Käfer-\n"
-	.string "Attacken lassen ihre Pflanzen\l"
-	.string "welken!$"
-
-HalunaLianendorf_Arena_Text_GuideAfter:
-	.string "Du hast FLORA besiegt! Der\n"
-	.string "Dschungel verneigt sich vor dir!$"
 
 HalunaLianendorf_Arena_Text_LeaderIntro:
 	.string "Willkommen in meinem Garten! Ich\n"
@@ -132,3 +108,127 @@ HalunaLianendorf_Arena_Text_LukasDefeat:
 HalunaLianendorf_Arena_Text_LukasPost:
 	.string "Respektiere die Natur. Dann\n"
 	.string "respektiert sie dich auch.$"
+
+@ ---- island trial: Captain MAILE ----
+HalunaLianendorf_Arena_EventScript_Captain::
+	lock
+	faceplayer
+	goto_if_set FLAG_DEFEATED_MAUVILLE_GYM, HalunaLianendorf_Arena_EventScript_CaptainAfter
+	goto_if_set FLAG_HALUNA_TRIAL_5, HalunaLianendorf_Arena_EventScript_CaptainTrialDone
+	goto_if_not_defeated TRAINER_SHAWN, HalunaLianendorf_Arena_EventScript_CaptainStart
+	goto_if_not_defeated TRAINER_VIVIAN, HalunaLianendorf_Arena_EventScript_CaptainStart
+	goto_if_not_defeated TRAINER_BEN, HalunaLianendorf_Arena_EventScript_CaptainStart
+	msgbox HalunaLianendorf_Arena_Text_CaptainAltar, MSGBOX_DEFAULT
+	release
+	end
+
+HalunaLianendorf_Arena_EventScript_CaptainStart::
+	msgbox HalunaLianendorf_Arena_Text_Captain, MSGBOX_DEFAULT
+	release
+	end
+
+HalunaLianendorf_Arena_EventScript_CaptainTrialDone::
+	msgbox HalunaLianendorf_Arena_Text_CaptainTrialDone, MSGBOX_DEFAULT
+	release
+	end
+
+HalunaLianendorf_Arena_EventScript_CaptainAfter::
+	msgbox HalunaLianendorf_Arena_Text_CaptainAfter, MSGBOX_DEFAULT
+	release
+	end
+
+HalunaLianendorf_Arena_EventScript_LeaderWait::
+	msgbox HalunaLianendorf_Arena_Text_LeaderWait, MSGBOX_NPC
+	end
+
+@ ---- the totem Pokemon at the altar ----
+HalunaLianendorf_Arena_EventScript_Totem::
+	lock
+	goto_if_not_defeated TRAINER_SHAWN, HalunaLianendorf_Arena_EventScript_TotemWait
+	goto_if_not_defeated TRAINER_VIVIAN, HalunaLianendorf_Arena_EventScript_TotemWait
+	goto_if_not_defeated TRAINER_BEN, HalunaLianendorf_Arena_EventScript_TotemWait
+	msgbox HalunaLianendorf_Arena_Text_TotemAppears, MSGBOX_DEFAULT
+	waitse
+	playmoncry SPECIES_LURANTIS, CRY_MODE_ENCOUNTER
+	delay 40
+	waitmoncry
+	setflag FLAG_HALUNA_TOTEM_BATTLE
+	settotemboost B_POSITION_OPPONENT_LEFT, 1, 1, 0, 0, 0
+	setwildbattle SPECIES_LURANTIS, 39
+	setflag FLAG_SYS_CTRL_OBJ_DELETE
+	dowildbattle
+	clearflag FLAG_SYS_CTRL_OBJ_DELETE
+	clearflag FLAG_HALUNA_TOTEM_BATTLE
+	specialvar VAR_RESULT, GetBattleOutcome
+	goto_if_eq VAR_RESULT, B_OUTCOME_PLAYER_TELEPORTED, HalunaLianendorf_Arena_EventScript_TotemStay
+	setflag FLAG_HALUNA_TRIAL_5
+	fadescreen FADE_TO_BLACK
+	removeobject VAR_LAST_TALKED
+	fadescreen FADE_FROM_BLACK
+	msgbox HalunaLianendorf_Arena_Text_TrialCleared, MSGBOX_DEFAULT
+	release
+	end
+
+HalunaLianendorf_Arena_EventScript_TotemWait::
+	msgbox HalunaLianendorf_Arena_Text_TotemWait, MSGBOX_DEFAULT
+	release
+	end
+
+HalunaLianendorf_Arena_EventScript_TotemStay::
+	release
+	end
+
+HalunaLianendorf_Arena_Text_Captain:
+	.string "Willkommen! Ich bin Captain\n"
+	.string "MAILE.\p"
+	.string "Hier beginnt die INSELPRÜFUNG\n"
+	.string "von Lianendorf!\p"
+	.string "Besiege die drei Lianengärtner in\n"
+	.string "dieser Halle. Dann ruf am Altar\l"
+	.string "das HERRSCHER-POKéMON herbei.\p"
+	.string "Inselkönigin FLORA ist die\n"
+	.string "Gärtnerin des Nebelwalds.\p"
+	.string "Feuer-, Flug-, Eis- und Käfer-\n"
+	.string "Attacken lassen ihre Pflanzen\l"
+	.string "welken!$"
+
+HalunaLianendorf_Arena_Text_CaptainAltar:
+	.string "Die drei Lianengärtner\n"
+	.string "sind geschlagen!\p"
+	.string "Geh jetzt zum Altar ganz hinten.\n"
+	.string "Das HERRSCHER-POKéMON wartet!\p"
+	.string "Pass auf: Eine Aura stärkt\n"
+	.string "ANGR und VERT!\p"
+	.string "Fliehen kannst du nicht!$"
+
+HalunaLianendorf_Arena_Text_CaptainTrialDone:
+	.string "Du hast meine Prüfung bestanden!\p"
+	.string "Jetzt wartet die GROSSE PRÜFUNG:\n"
+	.string "Inselkönigin FLORA!$"
+
+HalunaLianendorf_Arena_Text_CaptainAfter:
+	.string "Du hast FLORA besiegt! Der\n"
+	.string "Dschungel verneigt sich vor dir!$"
+
+HalunaLianendorf_Arena_Text_TotemWait:
+	.string "Eine mächtige Aura liegt über dem\n"
+	.string "Altar…\p"
+	.string "Besiege zuerst die drei\n"
+	.string "Lianengärtner von Captain MAILE!$"
+
+HalunaLianendorf_Arena_Text_TotemAppears:
+	.string "Blütenblätter wirbeln umher…\p"
+	.string "Das HERRSCHER-POKéMON erscheint!$"
+
+HalunaLianendorf_Arena_Text_TrialCleared:
+	.string "Das HERRSCHER-POKéMON zieht sich\n"
+	.string "zurück.\p"
+	.string "Die INSELPRÜFUNG von Lianendorf\n"
+	.string "ist bestanden!$"
+
+HalunaLianendorf_Arena_Text_LeaderWait:
+	.string "Ich bin FLORA, die Inselkönigin\n"
+	.string "von Lianendorf.\p"
+	.string "Die GROSSE PRÜFUNG gibt es erst,\n"
+	.string "wenn du die Prüfung von Captain\l"
+	.string "MAILE bestanden hast!$"

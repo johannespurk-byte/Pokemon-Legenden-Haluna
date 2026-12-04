@@ -2,6 +2,7 @@ HalunaAschental_Arena_MapScripts::
 	.byte 0
 
 HalunaAschental_Arena_EventScript_Leader::
+	goto_if_unset FLAG_HALUNA_TRIAL_2, HalunaAschental_Arena_EventScript_LeaderWait
 	trainerbattle_single TRAINER_BRAWLY_1, HalunaAschental_Arena_Text_LeaderIntro, HalunaAschental_Arena_Text_LeaderDefeat, HalunaAschental_Arena_EventScript_LeaderDefeated, NO_MUSIC
 	goto_if_unset FLAG_RECEIVED_TM_BULK_UP, HalunaAschental_Arena_EventScript_GiveTM
 	msgbox HalunaAschental_Arena_Text_LeaderPostBattle, MSGBOX_DEFAULT
@@ -48,30 +49,6 @@ HalunaAschental_Arena_EventScript_Tim::
 	trainerbattle_single TRAINER_LAURA, HalunaAschental_Arena_Text_TimIntro, HalunaAschental_Arena_Text_TimDefeat
 	msgbox HalunaAschental_Arena_Text_TimPost, MSGBOX_AUTOCLOSE
 	end
-
-HalunaAschental_Arena_EventScript_Guide::
-	lock
-	faceplayer
-	goto_if_set FLAG_DEFEATED_DEWFORD_GYM, HalunaAschental_Arena_EventScript_GuideAfter
-	msgbox HalunaAschental_Arena_Text_Guide, MSGBOX_DEFAULT
-	release
-	end
-
-HalunaAschental_Arena_EventScript_GuideAfter::
-	msgbox HalunaAschental_Arena_Text_GuideAfter, MSGBOX_DEFAULT
-	release
-	end
-
-HalunaAschental_Arena_Text_Guide:
-	.string "Hey, angehender Champ!\p"
-	.string "Inselkönig SANDRO kämpft mit\n"
-	.string "Boden-Pokémon.\p"
-	.string "Wasser-, Pflanzen- und Eis-Attacken\n"
-	.string "helfen dir hier am meisten!$"
-
-HalunaAschental_Arena_Text_GuideAfter:
-	.string "Du hast SANDRO besiegt! Die\n"
-	.string "Asche hat dich nicht aufgehalten!$"
 
 HalunaAschental_Arena_Text_LeaderIntro:
 	.string "Ich bin SANDRO, Inselkönig von\n"
@@ -142,3 +119,126 @@ HalunaAschental_Arena_Text_TimDefeat:
 HalunaAschental_Arena_Text_TimPost:
 	.string "Knacklion buddelt Fallen. Pass\n"
 	.string "auf, wo du hintrittst!$"
+
+@ ---- island trial: Captain BALDUR ----
+HalunaAschental_Arena_EventScript_Captain::
+	lock
+	faceplayer
+	goto_if_set FLAG_DEFEATED_DEWFORD_GYM, HalunaAschental_Arena_EventScript_CaptainAfter
+	goto_if_set FLAG_HALUNA_TRIAL_2, HalunaAschental_Arena_EventScript_CaptainTrialDone
+	goto_if_not_defeated TRAINER_TAKAO, HalunaAschental_Arena_EventScript_CaptainStart
+	goto_if_not_defeated TRAINER_JOCELYN, HalunaAschental_Arena_EventScript_CaptainStart
+	goto_if_not_defeated TRAINER_LAURA, HalunaAschental_Arena_EventScript_CaptainStart
+	msgbox HalunaAschental_Arena_Text_CaptainAltar, MSGBOX_DEFAULT
+	release
+	end
+
+HalunaAschental_Arena_EventScript_CaptainStart::
+	msgbox HalunaAschental_Arena_Text_Captain, MSGBOX_DEFAULT
+	release
+	end
+
+HalunaAschental_Arena_EventScript_CaptainTrialDone::
+	msgbox HalunaAschental_Arena_Text_CaptainTrialDone, MSGBOX_DEFAULT
+	release
+	end
+
+HalunaAschental_Arena_EventScript_CaptainAfter::
+	msgbox HalunaAschental_Arena_Text_CaptainAfter, MSGBOX_DEFAULT
+	release
+	end
+
+HalunaAschental_Arena_EventScript_LeaderWait::
+	msgbox HalunaAschental_Arena_Text_LeaderWait, MSGBOX_NPC
+	end
+
+@ ---- the totem Pokemon at the altar ----
+HalunaAschental_Arena_EventScript_Totem::
+	lock
+	goto_if_not_defeated TRAINER_TAKAO, HalunaAschental_Arena_EventScript_TotemWait
+	goto_if_not_defeated TRAINER_JOCELYN, HalunaAschental_Arena_EventScript_TotemWait
+	goto_if_not_defeated TRAINER_LAURA, HalunaAschental_Arena_EventScript_TotemWait
+	msgbox HalunaAschental_Arena_Text_TotemAppears, MSGBOX_DEFAULT
+	waitse
+	playmoncry SPECIES_PALOSSAND, CRY_MODE_ENCOUNTER
+	delay 40
+	waitmoncry
+	setflag FLAG_HALUNA_TOTEM_BATTLE
+	settotemboost B_POSITION_OPPONENT_LEFT, 0, 1, 0, 0, 0
+	setwildbattle SPECIES_PALOSSAND, 21
+	setflag FLAG_SYS_CTRL_OBJ_DELETE
+	dowildbattle
+	clearflag FLAG_SYS_CTRL_OBJ_DELETE
+	clearflag FLAG_HALUNA_TOTEM_BATTLE
+	specialvar VAR_RESULT, GetBattleOutcome
+	goto_if_eq VAR_RESULT, B_OUTCOME_PLAYER_TELEPORTED, HalunaAschental_Arena_EventScript_TotemStay
+	setflag FLAG_HALUNA_TRIAL_2
+	fadescreen FADE_TO_BLACK
+	removeobject VAR_LAST_TALKED
+	fadescreen FADE_FROM_BLACK
+	msgbox HalunaAschental_Arena_Text_TrialCleared, MSGBOX_DEFAULT
+	release
+	end
+
+HalunaAschental_Arena_EventScript_TotemWait::
+	msgbox HalunaAschental_Arena_Text_TotemWait, MSGBOX_DEFAULT
+	release
+	end
+
+HalunaAschental_Arena_EventScript_TotemStay::
+	release
+	end
+
+HalunaAschental_Arena_Text_Captain:
+	.string "Willkommen! Ich bin Captain\n"
+	.string "BALDUR.\p"
+	.string "Hier beginnt die INSELPRÜFUNG\n"
+	.string "von Aschental!\p"
+	.string "Besiege die drei Aschenwanderer in\n"
+	.string "dieser Halle. Dann ruf am Altar\l"
+	.string "das HERRSCHER-POKéMON herbei.\p"
+	.string "Inselkönig SANDRO kämpft mit\n"
+	.string "Boden-Pokémon.\p"
+	.string "Wasser-, Pflanzen- und Eis-Attacken\n"
+	.string "helfen dir hier am meisten!$"
+
+HalunaAschental_Arena_Text_CaptainAltar:
+	.string "Die drei Aschenwanderer\n"
+	.string "sind geschlagen!\p"
+	.string "Geh jetzt zum Altar ganz hinten.\n"
+	.string "Das HERRSCHER-POKéMON wartet!\p"
+	.string "Pass auf: Eine Aura stärkt\n"
+	.string "VERT!\p"
+	.string "Fliehen kannst du nicht!$"
+
+HalunaAschental_Arena_Text_CaptainTrialDone:
+	.string "Du hast meine Prüfung bestanden!\p"
+	.string "Jetzt wartet die GROSSE PRÜFUNG:\n"
+	.string "Inselkönig SANDRO!$"
+
+HalunaAschental_Arena_Text_CaptainAfter:
+	.string "Du hast SANDRO besiegt! Die\n"
+	.string "Asche hat dich nicht aufgehalten!$"
+
+HalunaAschental_Arena_Text_TotemWait:
+	.string "Eine mächtige Aura liegt über dem\n"
+	.string "Altar…\p"
+	.string "Besiege zuerst die drei\n"
+	.string "Aschenwanderer von Captain BALDUR!$"
+
+HalunaAschental_Arena_Text_TotemAppears:
+	.string "Aschesand wirbelt am Altar auf…\p"
+	.string "Das HERRSCHER-POKéMON erscheint!$"
+
+HalunaAschental_Arena_Text_TrialCleared:
+	.string "Das HERRSCHER-POKéMON zieht sich\n"
+	.string "zurück.\p"
+	.string "Die INSELPRÜFUNG von Aschental\n"
+	.string "ist bestanden!$"
+
+HalunaAschental_Arena_Text_LeaderWait:
+	.string "Ich bin SANDRO, der Inselkönig\n"
+	.string "von Aschental.\p"
+	.string "Die GROSSE PRÜFUNG gibt es erst,\n"
+	.string "wenn du die Prüfung von Captain\l"
+	.string "BALDUR bestanden hast!$"

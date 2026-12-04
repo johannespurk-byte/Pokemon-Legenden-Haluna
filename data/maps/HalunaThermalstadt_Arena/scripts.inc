@@ -2,6 +2,7 @@ HalunaThermalstadt_Arena_MapScripts::
 	.byte 0
 
 HalunaThermalstadt_Arena_EventScript_Leader::
+	goto_if_unset FLAG_HALUNA_TRIAL_3, HalunaThermalstadt_Arena_EventScript_LeaderWait
 	trainerbattle_single TRAINER_FLANNERY_1, HalunaThermalstadt_Arena_Text_LeaderIntro, HalunaThermalstadt_Arena_Text_LeaderDefeat, HalunaThermalstadt_Arena_EventScript_LeaderDefeated, NO_MUSIC
 	goto_if_unset FLAG_RECEIVED_TM_OVERHEAT, HalunaThermalstadt_Arena_EventScript_GiveTM
 	msgbox HalunaThermalstadt_Arena_Text_LeaderPostBattle, MSGBOX_DEFAULT
@@ -48,30 +49,6 @@ HalunaThermalstadt_Arena_EventScript_Karl::
 	trainerbattle_single TRAINER_AXLE, HalunaThermalstadt_Arena_Text_KarlIntro, HalunaThermalstadt_Arena_Text_KarlDefeat
 	msgbox HalunaThermalstadt_Arena_Text_KarlPost, MSGBOX_AUTOCLOSE
 	end
-
-HalunaThermalstadt_Arena_EventScript_Guide::
-	lock
-	faceplayer
-	goto_if_set FLAG_DEFEATED_LAVARIDGE_GYM, HalunaThermalstadt_Arena_EventScript_GuideAfter
-	msgbox HalunaThermalstadt_Arena_Text_Guide, MSGBOX_DEFAULT
-	release
-	end
-
-HalunaThermalstadt_Arena_EventScript_GuideAfter::
-	msgbox HalunaThermalstadt_Arena_Text_GuideAfter, MSGBOX_DEFAULT
-	release
-	end
-
-HalunaThermalstadt_Arena_Text_Guide:
-	.string "Hey, angehender Champ!\p"
-	.string "Inselkönig HELIOS ist heißer als\n"
-	.string "jede Quelle in der Stadt.\p"
-	.string "Wasser-, Boden- und Gestein-\n"
-	.string "Attacken kühlen ihn ab!$"
-
-HalunaThermalstadt_Arena_Text_GuideAfter:
-	.string "Unglaublich! Du hast HELIOS\n"
-	.string "gelöscht!$"
 
 HalunaThermalstadt_Arena_Text_LeaderIntro:
 	.string "Ich bin HELIOS! Das Feuer des\n"
@@ -141,3 +118,126 @@ HalunaThermalstadt_Arena_Text_KarlDefeat:
 HalunaThermalstadt_Arena_Text_KarlPost:
 	.string "Qurtel raucht mehr als jeder\n"
 	.string "Schornstein hier.$"
+
+@ ---- island trial: Captain KIANA ----
+HalunaThermalstadt_Arena_EventScript_Captain::
+	lock
+	faceplayer
+	goto_if_set FLAG_DEFEATED_LAVARIDGE_GYM, HalunaThermalstadt_Arena_EventScript_CaptainAfter
+	goto_if_set FLAG_HALUNA_TRIAL_3, HalunaThermalstadt_Arena_EventScript_CaptainTrialDone
+	goto_if_not_defeated TRAINER_COLE, HalunaThermalstadt_Arena_EventScript_CaptainStart
+	goto_if_not_defeated TRAINER_GERALD, HalunaThermalstadt_Arena_EventScript_CaptainStart
+	goto_if_not_defeated TRAINER_AXLE, HalunaThermalstadt_Arena_EventScript_CaptainStart
+	msgbox HalunaThermalstadt_Arena_Text_CaptainAltar, MSGBOX_DEFAULT
+	release
+	end
+
+HalunaThermalstadt_Arena_EventScript_CaptainStart::
+	msgbox HalunaThermalstadt_Arena_Text_Captain, MSGBOX_DEFAULT
+	release
+	end
+
+HalunaThermalstadt_Arena_EventScript_CaptainTrialDone::
+	msgbox HalunaThermalstadt_Arena_Text_CaptainTrialDone, MSGBOX_DEFAULT
+	release
+	end
+
+HalunaThermalstadt_Arena_EventScript_CaptainAfter::
+	msgbox HalunaThermalstadt_Arena_Text_CaptainAfter, MSGBOX_DEFAULT
+	release
+	end
+
+HalunaThermalstadt_Arena_EventScript_LeaderWait::
+	msgbox HalunaThermalstadt_Arena_Text_LeaderWait, MSGBOX_NPC
+	end
+
+@ ---- the totem Pokemon at the altar ----
+HalunaThermalstadt_Arena_EventScript_Totem::
+	lock
+	goto_if_not_defeated TRAINER_COLE, HalunaThermalstadt_Arena_EventScript_TotemWait
+	goto_if_not_defeated TRAINER_GERALD, HalunaThermalstadt_Arena_EventScript_TotemWait
+	goto_if_not_defeated TRAINER_AXLE, HalunaThermalstadt_Arena_EventScript_TotemWait
+	msgbox HalunaThermalstadt_Arena_Text_TotemAppears, MSGBOX_DEFAULT
+	waitse
+	playmoncry SPECIES_SALAZZLE, CRY_MODE_ENCOUNTER
+	delay 40
+	waitmoncry
+	setflag FLAG_HALUNA_TOTEM_BATTLE
+	settotemboost B_POSITION_OPPONENT_LEFT, 0, 0, 0, 0, 1
+	setwildbattle SPECIES_SALAZZLE, 27
+	setflag FLAG_SYS_CTRL_OBJ_DELETE
+	dowildbattle
+	clearflag FLAG_SYS_CTRL_OBJ_DELETE
+	clearflag FLAG_HALUNA_TOTEM_BATTLE
+	specialvar VAR_RESULT, GetBattleOutcome
+	goto_if_eq VAR_RESULT, B_OUTCOME_PLAYER_TELEPORTED, HalunaThermalstadt_Arena_EventScript_TotemStay
+	setflag FLAG_HALUNA_TRIAL_3
+	fadescreen FADE_TO_BLACK
+	removeobject VAR_LAST_TALKED
+	fadescreen FADE_FROM_BLACK
+	msgbox HalunaThermalstadt_Arena_Text_TrialCleared, MSGBOX_DEFAULT
+	release
+	end
+
+HalunaThermalstadt_Arena_EventScript_TotemWait::
+	msgbox HalunaThermalstadt_Arena_Text_TotemWait, MSGBOX_DEFAULT
+	release
+	end
+
+HalunaThermalstadt_Arena_EventScript_TotemStay::
+	release
+	end
+
+HalunaThermalstadt_Arena_Text_Captain:
+	.string "Willkommen! Ich bin Captain\n"
+	.string "KIANA.\p"
+	.string "Hier beginnt die INSELPRÜFUNG\n"
+	.string "von Thermalstadt!\p"
+	.string "Besiege die drei Glutwächter in\n"
+	.string "dieser Halle. Dann ruf am Altar\l"
+	.string "das HERRSCHER-POKéMON herbei.\p"
+	.string "Inselkönig HELIOS ist heißer als\n"
+	.string "jede Quelle in der Stadt.\p"
+	.string "Wasser-, Boden- und Gestein-\n"
+	.string "Attacken kühlen ihn ab!$"
+
+HalunaThermalstadt_Arena_Text_CaptainAltar:
+	.string "Die drei Glutwächter\n"
+	.string "sind geschlagen!\p"
+	.string "Geh jetzt zum Altar ganz hinten.\n"
+	.string "Das HERRSCHER-POKéMON wartet!\p"
+	.string "Pass auf: Eine Aura stärkt\n"
+	.string "SP.VERT!\p"
+	.string "Fliehen kannst du nicht!$"
+
+HalunaThermalstadt_Arena_Text_CaptainTrialDone:
+	.string "Du hast meine Prüfung bestanden!\p"
+	.string "Jetzt wartet die GROSSE PRÜFUNG:\n"
+	.string "Inselkönig HELIOS!$"
+
+HalunaThermalstadt_Arena_Text_CaptainAfter:
+	.string "Unglaublich! Du hast HELIOS\n"
+	.string "gelöscht!$"
+
+HalunaThermalstadt_Arena_Text_TotemWait:
+	.string "Eine mächtige Aura liegt über dem\n"
+	.string "Altar…\p"
+	.string "Besiege zuerst die drei\n"
+	.string "Glutwächter von Captain KIANA!$"
+
+HalunaThermalstadt_Arena_Text_TotemAppears:
+	.string "Giftiger Dampf steigt auf…\p"
+	.string "Das HERRSCHER-POKéMON erscheint!$"
+
+HalunaThermalstadt_Arena_Text_TrialCleared:
+	.string "Das HERRSCHER-POKéMON zieht sich\n"
+	.string "zurück.\p"
+	.string "Die INSELPRÜFUNG von Thermalstadt\n"
+	.string "ist bestanden!$"
+
+HalunaThermalstadt_Arena_Text_LeaderWait:
+	.string "Ich bin HELIOS, der Inselkönig\n"
+	.string "von Thermalstadt.\p"
+	.string "Die GROSSE PRÜFUNG gibt es erst,\n"
+	.string "wenn du die Prüfung von Captain\l"
+	.string "KIANA bestanden hast!$"

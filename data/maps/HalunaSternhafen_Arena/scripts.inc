@@ -2,6 +2,7 @@ HalunaSternhafen_Arena_MapScripts::
 	.byte 0
 
 HalunaSternhafen_Arena_EventScript_Leader::
+	goto_if_unset FLAG_HALUNA_TRIAL_7, HalunaSternhafen_Arena_EventScript_LeaderWait
 	trainerbattle_single TRAINER_TATE_AND_LIZA_1, HalunaSternhafen_Arena_Text_LeaderIntro, HalunaSternhafen_Arena_Text_LeaderDefeat, HalunaSternhafen_Arena_EventScript_LeaderDefeated, NO_MUSIC
 	goto_if_unset FLAG_RECEIVED_TM_CALM_MIND, HalunaSternhafen_Arena_EventScript_GiveTM
 	msgbox HalunaSternhafen_Arena_Text_LeaderPostBattle, MSGBOX_DEFAULT
@@ -42,30 +43,6 @@ HalunaSternhafen_Arena_EventScript_Iris::
 	trainerbattle_single TRAINER_SAMANTHA, HalunaSternhafen_Arena_Text_IrisIntro, HalunaSternhafen_Arena_Text_IrisDefeat
 	msgbox HalunaSternhafen_Arena_Text_IrisPost, MSGBOX_AUTOCLOSE
 	end
-
-HalunaSternhafen_Arena_EventScript_Guide::
-	lock
-	faceplayer
-	goto_if_set FLAG_DEFEATED_MOSSDEEP_GYM, HalunaSternhafen_Arena_EventScript_GuideAfter
-	msgbox HalunaSternhafen_Arena_Text_Guide, MSGBOX_DEFAULT
-	release
-	end
-
-HalunaSternhafen_Arena_EventScript_GuideAfter::
-	msgbox HalunaSternhafen_Arena_Text_GuideAfter, MSGBOX_DEFAULT
-	release
-	end
-
-HalunaSternhafen_Arena_Text_Guide:
-	.string "Hey, angehender Champ!\p"
-	.string "Inselkönigin SELENE liest die\n"
-	.string "Zukunft in den Sternen.\p"
-	.string "Käfer-, Geist- und Unlicht-\n"
-	.string "Attacken überraschen sie!$"
-
-HalunaSternhafen_Arena_Text_GuideAfter:
-	.string "Du hast SELENE besiegt! Das\n"
-	.string "hat sie wohl nicht kommen sehen!$"
 
 HalunaSternhafen_Arena_Text_LeaderIntro:
 	.string "Ich bin SELENE. Ich wusste, dass\n"
@@ -131,3 +108,126 @@ HalunaSternhafen_Arena_Text_IrisDefeat:
 HalunaSternhafen_Arena_Text_IrisPost:
 	.string "Nachts glitzern die Sterne im\n"
 	.string "Hafenbecken. Hihihi…$"
+
+@ ---- island trial: Captain NOA ----
+HalunaSternhafen_Arena_EventScript_Captain::
+	lock
+	faceplayer
+	goto_if_set FLAG_DEFEATED_MOSSDEEP_GYM, HalunaSternhafen_Arena_EventScript_CaptainAfter
+	goto_if_set FLAG_HALUNA_TRIAL_7, HalunaSternhafen_Arena_EventScript_CaptainTrialDone
+	goto_if_not_defeated TRAINER_PRESTON, HalunaSternhafen_Arena_EventScript_CaptainStart
+	goto_if_not_defeated TRAINER_MAURA, HalunaSternhafen_Arena_EventScript_CaptainStart
+	goto_if_not_defeated TRAINER_SAMANTHA, HalunaSternhafen_Arena_EventScript_CaptainStart
+	msgbox HalunaSternhafen_Arena_Text_CaptainAltar, MSGBOX_DEFAULT
+	release
+	end
+
+HalunaSternhafen_Arena_EventScript_CaptainStart::
+	msgbox HalunaSternhafen_Arena_Text_Captain, MSGBOX_DEFAULT
+	release
+	end
+
+HalunaSternhafen_Arena_EventScript_CaptainTrialDone::
+	msgbox HalunaSternhafen_Arena_Text_CaptainTrialDone, MSGBOX_DEFAULT
+	release
+	end
+
+HalunaSternhafen_Arena_EventScript_CaptainAfter::
+	msgbox HalunaSternhafen_Arena_Text_CaptainAfter, MSGBOX_DEFAULT
+	release
+	end
+
+HalunaSternhafen_Arena_EventScript_LeaderWait::
+	msgbox HalunaSternhafen_Arena_Text_LeaderWait, MSGBOX_NPC
+	end
+
+@ ---- the totem Pokemon at the altar ----
+HalunaSternhafen_Arena_EventScript_Totem::
+	lock
+	goto_if_not_defeated TRAINER_PRESTON, HalunaSternhafen_Arena_EventScript_TotemWait
+	goto_if_not_defeated TRAINER_MAURA, HalunaSternhafen_Arena_EventScript_TotemWait
+	goto_if_not_defeated TRAINER_SAMANTHA, HalunaSternhafen_Arena_EventScript_TotemWait
+	msgbox HalunaSternhafen_Arena_Text_TotemAppears, MSGBOX_DEFAULT
+	waitse
+	playmoncry SPECIES_GARDEVOIR, CRY_MODE_ENCOUNTER
+	delay 40
+	waitmoncry
+	setflag FLAG_HALUNA_TOTEM_BATTLE
+	settotemboost B_POSITION_OPPONENT_LEFT, 0, 0, 0, 1, 1
+	setwildbattle SPECIES_GARDEVOIR, 51
+	setflag FLAG_SYS_CTRL_OBJ_DELETE
+	dowildbattle
+	clearflag FLAG_SYS_CTRL_OBJ_DELETE
+	clearflag FLAG_HALUNA_TOTEM_BATTLE
+	specialvar VAR_RESULT, GetBattleOutcome
+	goto_if_eq VAR_RESULT, B_OUTCOME_PLAYER_TELEPORTED, HalunaSternhafen_Arena_EventScript_TotemStay
+	setflag FLAG_HALUNA_TRIAL_7
+	fadescreen FADE_TO_BLACK
+	removeobject VAR_LAST_TALKED
+	fadescreen FADE_FROM_BLACK
+	msgbox HalunaSternhafen_Arena_Text_TrialCleared, MSGBOX_DEFAULT
+	release
+	end
+
+HalunaSternhafen_Arena_EventScript_TotemWait::
+	msgbox HalunaSternhafen_Arena_Text_TotemWait, MSGBOX_DEFAULT
+	release
+	end
+
+HalunaSternhafen_Arena_EventScript_TotemStay::
+	release
+	end
+
+HalunaSternhafen_Arena_Text_Captain:
+	.string "Willkommen! Ich bin Captain\n"
+	.string "NOA.\p"
+	.string "Hier beginnt die INSELPRÜFUNG\n"
+	.string "von Sternhafen!\p"
+	.string "Besiege die drei Sterndeuter in\n"
+	.string "dieser Halle. Dann ruf am Altar\l"
+	.string "das HERRSCHER-POKéMON herbei.\p"
+	.string "Inselkönigin SELENE liest die\n"
+	.string "Zukunft in den Sternen.\p"
+	.string "Käfer-, Geist- und Unlicht-\n"
+	.string "Attacken überraschen sie!$"
+
+HalunaSternhafen_Arena_Text_CaptainAltar:
+	.string "Die drei Sterndeuter\n"
+	.string "sind geschlagen!\p"
+	.string "Geh jetzt zum Altar ganz hinten.\n"
+	.string "Das HERRSCHER-POKéMON wartet!\p"
+	.string "Pass auf: Eine Aura stärkt\n"
+	.string "SP.ANGR und SP.VERT!\p"
+	.string "Fliehen kannst du nicht!$"
+
+HalunaSternhafen_Arena_Text_CaptainTrialDone:
+	.string "Du hast meine Prüfung bestanden!\p"
+	.string "Jetzt wartet die GROSSE PRÜFUNG:\n"
+	.string "Inselkönigin SELENE!$"
+
+HalunaSternhafen_Arena_Text_CaptainAfter:
+	.string "Du hast SELENE besiegt! Das\n"
+	.string "hat sie wohl nicht kommen sehen!$"
+
+HalunaSternhafen_Arena_Text_TotemWait:
+	.string "Eine mächtige Aura liegt über dem\n"
+	.string "Altar…\p"
+	.string "Besiege zuerst die drei\n"
+	.string "Sterndeuter von Captain NOA!$"
+
+HalunaSternhafen_Arena_Text_TotemAppears:
+	.string "Die Sterne über dem Altar glühen…\p"
+	.string "Das HERRSCHER-POKéMON erscheint!$"
+
+HalunaSternhafen_Arena_Text_TrialCleared:
+	.string "Das HERRSCHER-POKéMON zieht sich\n"
+	.string "zurück.\p"
+	.string "Die INSELPRÜFUNG von Sternhafen\n"
+	.string "ist bestanden!$"
+
+HalunaSternhafen_Arena_Text_LeaderWait:
+	.string "Ich bin SELENE, die Inselkönigin\n"
+	.string "von Sternhafen.\p"
+	.string "Die GROSSE PRÜFUNG gibt es erst,\n"
+	.string "wenn du die Prüfung von Captain\l"
+	.string "NOA bestanden hast!$"
