@@ -21,6 +21,7 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 sys.path.insert(0, os.path.dirname(__file__))
 from design_sheet import CHARACTERS, draw_figure, shade, C  # noqa: E402
 from portrait import Painter, portrait  # noqa: E402
+from paperdoll import NPC_SHEETS as PAPERDOLL_NPCS  # noqa: E402
 
 # key -> (front pic file, overworld file, graphics info name)
 SLOTS = {
@@ -331,7 +332,8 @@ def recolour_player():
     """Haluna colours for the player in every sheet; the trainer-card picture becomes the portrait."""
     by_key = {c["key"]: c for c in CHARACTERS}
     for name, key in (("brendan", "player_m"), ("may", "player_f")):
-        for pal_path in (f"graphics/object_events/palettes/{name}.pal", f"graphics/trainers/palettes/{name}.pal"):
+        # the overworld palettes come from tools/haluna_characters/paperdoll.py now
+        for pal_path in (f"graphics/trainers/palettes/{name}.pal",):
             p = os.path.join(ROOT, pal_path)
             pal = read_jasc(p)
             for i, h in PLAYER_RECOLOUR[name].items():
@@ -354,6 +356,8 @@ def main():
                 pal = img.getpalette()[:48]
                 write_jasc(os.path.join(ROOT, PAL_FILES[front]), [tuple(pal[i:i + 3]) for i in range(0, 48, 3)])
         ow_path = os.path.join(ROOT, "graphics", "object_events", "pics", "people", ow + ".png")
+        if key in PAPERDOLL_NPCS:   # built with the character builder (paperdoll.py)
+            continue
         frames = Image.open(ow_path).width // 16
         overworld_sheet(ch, frames).save(ow_path)
     register_palettes()
