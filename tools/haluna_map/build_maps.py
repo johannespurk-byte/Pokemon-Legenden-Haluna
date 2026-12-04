@@ -2879,8 +2879,8 @@ def gipfelliga():
     for (x, y) in floor:
         c.set(x, y, GRASS)
     # flower beds left and right of the path
-    beds = (cells_rect(4, 11, 9, 14) | cells_rect(20, 11, 8, 6) | cells_rect(26, 17, 2, 8)
-            | cells_rect(20, 24, 6, 1))
+    # (they end at row 23: rows 24+ are seen from the Himmelspfad and may only use primary tiles)
+    beds = (cells_rect(4, 11, 9, 13) | cells_rect(20, 11, 8, 6) | cells_rect(26, 17, 2, 7))
     for (x, y) in beds:
         c.set(x, y, E[0x288 + (y - x + 2) % 8])
     # brick path from the Himmelspfad up to the league, with a branch to the Pokemon Center
@@ -2910,7 +2910,7 @@ def gipfelliga():
         warps=[door(16, 5, "MAP_HALUNA_GIPFELLIGA_HALLE"),
                door(22, 21, "MAP_HALUNA_GIPFELLIGA_POKEMON_CENTER_1F")],
         connections=[{"map": "MAP_HALUNA_HIMMELSPFAD", "offset": 0, "direction": "down"}],
-        scripts=GIPFELLIGA_SCRIPTS,
+        scripts=GIPFELLIGA_SCRIPTS, ground_elevation=3,
     )
 
 
@@ -5826,6 +5826,14 @@ def write_map(m):
         return
     c = m["canvas"]
     fix_secondary_blocks(c, m["secondary"], m["name"])
+    if m.get("ground_elevation") is not None:
+        # Ever Grande's town tiles are elevation 7; the player arrives at 3 from the connected
+        # map and could not step onto them. Walkable tiles get one common height.
+        for y in range(c.h):
+            for x in range(c.w):
+                v = c.g[y][x]
+                if (v >> 10) & 3 == 0 and (v >> 12) not in (0, 15):
+                    c.g[y][x] = (v & 0xFFF) | (m["ground_elevation"] << 12)
     lay_dir = path("data", "layouts", m["name"])
     os.makedirs(lay_dir, exist_ok=True)
     with open(os.path.join(lay_dir, "map.bin"), "wb") as f:
@@ -5960,8 +5968,15 @@ def write_heal_locations():
 
 
 if __name__ == "__main__":
-    for fn in MAPS:
-        write_map(fn())
+    import seams
+    outdoor = [fn() for fn in MAPS]
+    for m in outdoor:
+        if m.get("canvas") is not None:
+            fix_secondary_blocks(m["canvas"], m["secondary"], m["name"])
+    for line in seams.fix_seams(outdoor, TYPICAL):
+        print(line)
+    for m in outdoor:
+        write_map(m)
     for fn in INTERIORS:
         for m in fn():
             write_map(m)

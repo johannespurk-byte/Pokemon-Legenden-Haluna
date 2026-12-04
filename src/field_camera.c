@@ -412,9 +412,14 @@ void CameraUpdateNoObjectRefresh(void)
 
     if (deltaX != 0 || deltaY != 0)
     {
+        const struct Tileset *oldSecondary = gMapHeader.mapLayout->secondaryTileset;
         CameraMove(deltaX, deltaY);
         AddCameraTileOffset(&sFieldCameraOffset, deltaX * 2, deltaY * 2);
         RedrawMapSlicesForCameraUpdate(&sFieldCameraOffset, deltaX * 2, deltaY * 2);
+        // Haluna: across a map connection with another secondary tileset, the rows of the new map
+        // that were already on screen were drawn with the old map's metatiles: draw them again.
+        if (gMapHeader.mapLayout->secondaryTileset != oldSecondary)
+            DrawWholeMapView();
     }
 
     AddCameraPixelOffset(&sFieldCameraOffset, movementSpeedX, movementSpeedY);
@@ -475,12 +480,16 @@ void CameraUpdate(void)
 
     if (deltaX != 0 || deltaY != 0)
     {
+        const struct Tileset *oldSecondary = gMapHeader.mapLayout->secondaryTileset;
         CameraMove(deltaX, deltaY);
         UpdateObjectEventsForCameraUpdate(deltaX, deltaY);
         RotatingGatePuzzleCameraUpdate(deltaX, deltaY);
         SetBerryTreesSeen();
         AddCameraTileOffset(&sFieldCameraOffset, deltaX * 2, deltaY * 2);
         RedrawMapSlicesForCameraUpdate(&sFieldCameraOffset, deltaX * 2, deltaY * 2);
+        // Haluna: see CameraUpdateNoObjectRefresh
+        if (gMapHeader.mapLayout->secondaryTileset != oldSecondary)
+            DrawWholeMapView();
         TryDespawnOWEsCrossingMapConnection();
     }
 

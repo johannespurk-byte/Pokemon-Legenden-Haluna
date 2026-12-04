@@ -88,10 +88,27 @@ def main():
 
 
 def run_only():
-    with open(LOG, "w") as f:   # streamed, so a hanging run can be watched with tail -f
-        r = subprocess.run(["timeout", "600", p("tools/mgba/mgba-rom-test"), "-l15", "-Rr0", TEST_ROM],
-                           cwd=ROOT, stdout=f, stderr=subprocess.STDOUT, text=True)
-    out = open(LOG).read()
+    # streamed, so a hanging run can be watched with tail -f. A crashed ROM spams
+    # "Illegal opcode" forever: stop it then, and never let the log grow past 300 MB.
+    crashed = False
+    with open(LOG, "w") as f:
+        proc = subprocess.Popen(["timeout", "600", p("tools/mgba/mgba-rom-test"), "-l15", "-Rr0", TEST_ROM],
+                                cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
+                                errors="replace")
+        size = illegal = 0
+        for line in proc.stdout:
+            f.write(line)
+            size += len(line)
+            if "Illegal opcode" in line or "Jumped to invalid address" in line:
+                illegal += 1
+            if illegal > 50 or size > 300_000_000:
+                crashed = illegal > 50
+                f.write("RUNNER: stopped - " + ("ROM CRASHED (illegal opcodes)" if crashed else "log too big") + "\n")
+                proc.kill()
+                break
+        proc.wait()
+    r = subprocess.CompletedProcess(proc.args, 99 if crashed else proc.returncode)
+    out = open(LOG, errors="replace").read()
     syms = {}
     if os.path.exists(TEST_ELF):   # name the logged callback addresses
         nm = subprocess.run(["arm-none-eabi-nm", TEST_ELF], capture_output=True, text=True).stdout
@@ -100,7 +117,8 @@ def run_only():
             syms[int(a, 16) | 1] = name.split(" ")[-1]
             syms[int(a, 16)] = name.split(" ")[-1]
     out = re.sub(r"0x(0[0-9a-f]{7})", lambda m: syms.get(int(m.group(1), 16), m.group(0)), out)
-    lines = [l for l in out.splitlines() if "GBA Debug" in l or "[WARN]" in l or "STEP" in l]
+    lines = [l for l in out.splitlines() if ("GBA Debug" in l and "DUMP" not in l) or "[WARN]" in l
+             or "STEP" in l or "RUNNER" in l]
     print("\n".join(lines) if lines else out[-4000:])
     print("exit code", r.returncode, "- full log:", LOG)
     return r.returncode
