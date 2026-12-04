@@ -105,6 +105,15 @@ def write_gbapal(path, pals):
                 f.write(struct.pack("<H", gba(c)))
 
 
+def write_jasc(path, pals):
+    """The committed source of a .gbapal (*.gbapal is gitignored; make builds it from the .pal)."""
+    cols = [c for p in pals for c in p]
+    with open(path, "w", newline="\r\n") as f:
+        f.write("JASC-PAL\n0100\n%d\n" % len(cols))
+        for c in cols:
+            f.write("%d %d %d\n" % tuple(c[:3]))
+
+
 # ---------------------------------------------------------------- tiles
 class Layer:
     """An indexed canvas plus a palette number per 8x8 tile."""
@@ -682,6 +691,7 @@ def main():
     save_map(os.path.join(OUT, "layer2.bin"), *ml2)
     for kind in ("night", "dawn", "day"):
         write_gbapal(os.path.join(OUT, f"bg_{kind}.gbapal"), palette_set(kind))
+        write_jasc(os.path.join(OUT, f"bg_{kind}.pal"), palette_set(kind))
     # sprites
     gsheet = sum((guardian(k) for k in ("elec", "psy", "grass", "water")), [])
     save_sprite(os.path.join(OUT, "guardians.png"), gsheet, GUARD_PAL)
