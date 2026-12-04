@@ -64,7 +64,7 @@ HalunaAschental_Arena_EventScript_GuideAfter::
 
 HalunaAschental_Arena_Text_Guide:
 	.string "Hey, angehender Champ!\p"
-	.string "Arenaleiter SANDRO kämpft mit\n"
+	.string "Inselkönig SANDRO kämpft mit\n"
 	.string "Boden-Pokémon.\p"
 	.string "Wasser-, Pflanzen- und Eis-Attacken\n"
 	.string "helfen dir hier am meisten!$"
@@ -74,8 +74,8 @@ HalunaAschental_Arena_Text_GuideAfter:
 	.string "Asche hat dich nicht aufgehalten!$"
 
 HalunaAschental_Arena_Text_LeaderIntro:
-	.string "Ich bin SANDRO, Leiter der Arena\n"
-	.string "von Aschental.\p"
+	.string "Ich bin SANDRO, Inselkönig von\n"
+	.string "Aschental.\p"
 	.string "Unter der Asche liegt fester Boden.\n"
 	.string "Genau wie meine Pokémon!\p"
 	.string "Zeig mir, ob du standhaft bist!$"
@@ -85,19 +85,19 @@ HalunaAschental_Arena_Text_LeaderDefeat:
 	.string "noch. Gut gemacht!$"
 
 HalunaAschental_Arena_Text_ReceivedBadge:
-	.string "{PLAYER} erhält den ASCHEORDEN\n"
+	.string "{PLAYER} erhält das ASCHESIEGEL\n"
 	.string "von SANDRO.$"
 
 HalunaAschental_Arena_Text_BadgeInfo:
-	.string "Mit dem ASCHEORDEN gehorchen dir\n"
-	.string "Pokémon bis Level 26.\p"
+	.string "Mit dem ASCHESIEGEL gehorchen\n"
+	.string "dir Pokémon bis Level 26.\p"
 	.string "Nimm das hier auch mit!$"
 
 HalunaAschental_Arena_Text_ExplainTM:
 	.string "Das ist SCHAUFLER. Dein Pokémon\n"
 	.string "gräbt sich ein und greift danach\l"
 	.string "von unten an!\p"
-	.string "Die nächste Arena wartet in\n"
+	.string "Die nächste Prüfung wartet in\n"
 	.string "Thermalstadt. Viel Glück!$"
 
 HalunaAschental_Arena_Text_ExplainHM:

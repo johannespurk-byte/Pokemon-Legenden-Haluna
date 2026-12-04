@@ -58,7 +58,7 @@ HalunaFallhoehe_Arena_EventScript_GuideAfter::
 
 HalunaFallhoehe_Arena_Text_Guide:
 	.string "Hey, angehender Champ!\p"
-	.string "Arenaleiter FALKO trainiert seine\n"
+	.string "Inselkönig FALKO trainiert seine\n"
 	.string "Flug-Pokémon am Wasserfall.\p"
 	.string "Elektro-, Eis- und Gestein-\n"
 	.string "Attacken holen sie vom Himmel!$"
@@ -78,19 +78,19 @@ HalunaFallhoehe_Arena_Text_LeaderDefeat:
 	.string "hast gewonnen!$"
 
 HalunaFallhoehe_Arena_Text_ReceivedBadge:
-	.string "{PLAYER} erhält den NEBELORDEN\n"
+	.string "{PLAYER} erhält das NEBELSIEGEL\n"
 	.string "von FALKO.$"
 
 HalunaFallhoehe_Arena_Text_BadgeInfo:
-	.string "Mit dem NEBELORDEN gehorchen dir\n"
-	.string "Pokémon bis Level 38.\p"
+	.string "Mit dem NEBELSIEGEL gehorchen\n"
+	.string "dir Pokémon bis Level 38.\p"
 	.string "Nimm das hier auch mit!$"
 
 HalunaFallhoehe_Arena_Text_ExplainTM:
 	.string "Das ist AERO-ASS. Diese Attacke\n"
 	.string "trifft immer, schnell wie der Wind!\p"
 	.string "Im Westen, in Lianendorf, wartet\n"
-	.string "die nächste Arena!$"
+	.string "die nächste Prüfung!$"
 
 HalunaFallhoehe_Arena_Text_LeaderPostBattle:
 	.string "Wenn der Nebel sich lichtet, sieht\n"

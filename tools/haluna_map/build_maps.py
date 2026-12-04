@@ -2749,7 +2749,7 @@ HalunaHimmelspfad_EventScript_Expert::
 HalunaHimmelspfad_Text_Sign:
 	.string "HIMMELSPFAD\\n"
 	.string "Norden: GIPFELLIGA\\l"
-	.string "Nur für Trainer mit acht Orden!$"
+	.string "Nur für Trainer mit acht Siegeln!$"
 
 HalunaHimmelspfad_Text_Hiker:
 	.string "Je höher man steigt, desto dichter\\n"
@@ -2882,7 +2882,7 @@ def gipfelliga_interiors():
     nurse["local_id"] = "LOCALID_HALUNA_GIPFELLIGA_HALLE_NURSE"
     scripts = mart_scripts(P, ["ULTRA_BALL", "HYPER_POTION", "MAX_POTION", "FULL_RESTORE", "FULL_HEAL",
                                "REVIVE", "MAX_REPEL"],
-                           s("Nur wer alle acht Orden des", "Archipels besitzt, darf zu den", "TOP VIER."))
+                           s("Nur wer alle acht Inselsiegel des", "Archipels besitzt, darf zu den", "TOP VIER."))
     # the guards step away (hidden by FLAG_TEMP_1) once the player has all eight badges
     scripts = scripts.replace(f"{P}_MapScripts::\n\t.byte 0\n", f"""{P}_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, {P}_OnTransition
@@ -3773,15 +3773,20 @@ def gym_trainer(gfx, src, script):
 
 
 def palmenhain_arena():
+    """Island trial of Palmenhain: Captain MARLIN's trial (three trial trainers, then the totem
+    Pokemon at the altar), then the grand trial against island queen KORALIA."""
     P = "HalunaPalmenhain_Arena"
     with open(path("data", "maps", "RustboroCity_Gym", "map.json"), encoding="utf-8") as f:
         src = json.load(f)["object_events"]
     leader, josh, tommy, guide, marc = src
+    totem = npc("OBJ_EVENT_GFX_SPECIES(ARAQUANID)", 5, 4, "MOVEMENT_TYPE_FACE_DOWN", 0, 0,
+                P + "_EventScript_Totem", elevation=leader["elevation"], flag="FLAG_HALUNA_TRIAL_1")
     objs = [gym_trainer("OBJ_EVENT_GFX_ROXANNE", leader, P + "_EventScript_Leader"),
             gym_trainer("OBJ_EVENT_GFX_SAILOR", josh, P + "_EventScript_Jannik"),
             gym_trainer("OBJ_EVENT_GFX_TUBER_F", tommy, P + "_EventScript_Lotta"),
-            gym_trainer("OBJ_EVENT_GFX_MAN_2", guide, P + "_EventScript_Guide"),
-            gym_trainer("OBJ_EVENT_GFX_FISHERMAN", marc, P + "_EventScript_Bernd")]
+            gym_trainer("OBJ_EVENT_GFX_SWIMMER_M", guide, P + "_EventScript_Captain"),
+            gym_trainer("OBJ_EVENT_GFX_FISHERMAN", marc, P + "_EventScript_Bernd"),
+            totem]
     return interior(P, "MAP_HALUNA_PALMENHAIN_ARENA", "RustboroCity_Gym", "MAP_HALUNA_PALMENHAIN", 3,
                     "MAPSEC_HALUNA_PALMENHAIN", "MUS_GYM", objs, scripts=PALMENHAIN_ARENA_SCRIPTS)
 
@@ -3789,11 +3794,17 @@ def palmenhain_arena():
 PALMENHAIN_ARENA_SCRIPTS = """HalunaPalmenhain_Arena_MapScripts::
 	.byte 0
 
+@ ---- grand trial: island queen KORALIA ----
 HalunaPalmenhain_Arena_EventScript_Leader::
+	goto_if_unset FLAG_HALUNA_TRIAL_1, HalunaPalmenhain_Arena_EventScript_LeaderWait
 	trainerbattle_single TRAINER_ROXANNE_1, HalunaPalmenhain_Arena_Text_LeaderIntro, HalunaPalmenhain_Arena_Text_LeaderDefeat, HalunaPalmenhain_Arena_EventScript_LeaderDefeated, NO_MUSIC
 	goto_if_unset FLAG_RECEIVED_TM_ROCK_TOMB, HalunaPalmenhain_Arena_EventScript_GiveTM
 	msgbox HalunaPalmenhain_Arena_Text_LeaderPostBattle, MSGBOX_DEFAULT
 	release
+	end
+
+HalunaPalmenhain_Arena_EventScript_LeaderWait::
+	msgbox HalunaPalmenhain_Arena_Text_LeaderWait, MSGBOX_NPC
 	end
 
 HalunaPalmenhain_Arena_EventScript_LeaderDefeated::
@@ -3816,6 +3827,72 @@ HalunaPalmenhain_Arena_EventScript_GiveTM::
 	release
 	end
 
+@ ---- island trial: Captain MARLIN ----
+HalunaPalmenhain_Arena_EventScript_Captain::
+	lock
+	faceplayer
+	goto_if_set FLAG_DEFEATED_RUSTBORO_GYM, HalunaPalmenhain_Arena_EventScript_CaptainAfter
+	goto_if_set FLAG_HALUNA_TRIAL_1, HalunaPalmenhain_Arena_EventScript_CaptainTrialDone
+	goto_if_not_defeated TRAINER_JOSH, HalunaPalmenhain_Arena_EventScript_CaptainStart
+	goto_if_not_defeated TRAINER_TOMMY, HalunaPalmenhain_Arena_EventScript_CaptainStart
+	goto_if_not_defeated TRAINER_MARC, HalunaPalmenhain_Arena_EventScript_CaptainStart
+	msgbox HalunaPalmenhain_Arena_Text_CaptainAltar, MSGBOX_DEFAULT
+	release
+	end
+
+HalunaPalmenhain_Arena_EventScript_CaptainStart::
+	msgbox HalunaPalmenhain_Arena_Text_Captain, MSGBOX_DEFAULT
+	release
+	end
+
+HalunaPalmenhain_Arena_EventScript_CaptainTrialDone::
+	msgbox HalunaPalmenhain_Arena_Text_CaptainTrialDone, MSGBOX_DEFAULT
+	release
+	end
+
+HalunaPalmenhain_Arena_EventScript_CaptainAfter::
+	msgbox HalunaPalmenhain_Arena_Text_CaptainAfter, MSGBOX_DEFAULT
+	release
+	end
+
+@ ---- the totem Pokemon at the altar ----
+HalunaPalmenhain_Arena_EventScript_Totem::
+	lock
+	goto_if_not_defeated TRAINER_JOSH, HalunaPalmenhain_Arena_EventScript_TotemWait
+	goto_if_not_defeated TRAINER_TOMMY, HalunaPalmenhain_Arena_EventScript_TotemWait
+	goto_if_not_defeated TRAINER_MARC, HalunaPalmenhain_Arena_EventScript_TotemWait
+	msgbox HalunaPalmenhain_Arena_Text_TotemAppears, MSGBOX_DEFAULT
+	waitse
+	playmoncry SPECIES_ARAQUANID, CRY_MODE_ENCOUNTER
+	delay 40
+	waitmoncry
+	setflag FLAG_HALUNA_TOTEM_BATTLE
+	settotemboost B_POSITION_OPPONENT_LEFT, 0, 1, 0, 0, 1
+	setwildbattle SPECIES_ARAQUANID, 15
+	setflag FLAG_SYS_CTRL_OBJ_DELETE
+	dowildbattle
+	clearflag FLAG_SYS_CTRL_OBJ_DELETE
+	clearflag FLAG_HALUNA_TOTEM_BATTLE
+	specialvar VAR_RESULT, GetBattleOutcome
+	goto_if_eq VAR_RESULT, B_OUTCOME_PLAYER_TELEPORTED, HalunaPalmenhain_Arena_EventScript_TotemStay
+	setflag FLAG_HALUNA_TRIAL_1
+	fadescreen FADE_TO_BLACK
+	removeobject VAR_LAST_TALKED
+	fadescreen FADE_FROM_BLACK
+	msgbox HalunaPalmenhain_Arena_Text_TrialCleared, MSGBOX_DEFAULT
+	release
+	end
+
+HalunaPalmenhain_Arena_EventScript_TotemWait::
+	msgbox HalunaPalmenhain_Arena_Text_TotemWait, MSGBOX_DEFAULT
+	release
+	end
+
+HalunaPalmenhain_Arena_EventScript_TotemStay::
+	release
+	end
+
+@ ---- trial trainers ----
 HalunaPalmenhain_Arena_EventScript_Jannik::
 	trainerbattle_single TRAINER_JOSH, HalunaPalmenhain_Arena_Text_JannikIntro, HalunaPalmenhain_Arena_Text_JannikDefeat
 	msgbox HalunaPalmenhain_Arena_Text_JannikPost, MSGBOX_AUTOCLOSE
@@ -3831,71 +3908,98 @@ HalunaPalmenhain_Arena_EventScript_Bernd::
 	msgbox HalunaPalmenhain_Arena_Text_BerndPost, MSGBOX_AUTOCLOSE
 	end
 
-HalunaPalmenhain_Arena_EventScript_Guide::
-	lock
-	faceplayer
-	goto_if_set FLAG_DEFEATED_RUSTBORO_GYM, HalunaPalmenhain_Arena_EventScript_GuideAfter
-	msgbox HalunaPalmenhain_Arena_Text_Guide, MSGBOX_DEFAULT
-	release
-	end
-
-HalunaPalmenhain_Arena_EventScript_GuideAfter::
-	msgbox HalunaPalmenhain_Arena_Text_GuideAfter, MSGBOX_DEFAULT
-	release
-	end
-
-HalunaPalmenhain_Arena_Text_Guide:
-	.string "Hey, angehender Champ!\\p"
-	.string "Arenaleiterin KORALIA setzt auf\\n"
-	.string "Wasser-Pokémon.\\p"
+HalunaPalmenhain_Arena_Text_Captain:
+	.string "Willkommen! Ich bin Captain\\n"
+	.string "MARLIN.\\p"
+	.string "Hier beginnt die INSELPRÜFUNG\\n"
+	.string "von Palmenhain!\\p"
+	.string "Besiege die drei Wellenreiter in\\n"
+	.string "dieser Halle. Dann ruf am Altar\\l"
+	.string "das HERRSCHER-POKéMON herbei.\\p"
 	.string "Pflanzen- und Elektro-Attacken\\n"
 	.string "sind hier Gold wert!$"
 
-HalunaPalmenhain_Arena_Text_GuideAfter:
-	.string "Wahnsinn! Du hast KORALIA\\n"
-	.string "geschlagen! Weiter so!$"
+HalunaPalmenhain_Arena_Text_CaptainAltar:
+	.string "Alle drei Wellenreiter geschlagen!\\p"
+	.string "Geh jetzt zum Altar ganz hinten.\\n"
+	.string "Das HERRSCHER-POKéMON wartet!\\p"
+	.string "Pass auf: Eine Aura stärkt es,\\n"
+	.string "und fliehen kannst du nicht!$"
+
+HalunaPalmenhain_Arena_Text_CaptainTrialDone:
+	.string "Du hast meine Prüfung bestanden!\\p"
+	.string "Jetzt wartet die GROSSE PRÜFUNG:\\n"
+	.string "Inselkönigin KORALIA!$"
+
+HalunaPalmenhain_Arena_Text_CaptainAfter:
+	.string "Das KORALLENSIEGEL! Du bist\\n"
+	.string "bereit für die nächste Insel!$"
+
+HalunaPalmenhain_Arena_Text_TotemWait:
+	.string "Eine mächtige Aura liegt über dem\\n"
+	.string "Altar…\\p"
+	.string "Besiege zuerst die drei Wellen-\\n"
+	.string "reiter von Captain MARLIN!$"
+
+HalunaPalmenhain_Arena_Text_TotemAppears:
+	.string "Das Wasser am Altar schäumt auf…\\p"
+	.string "Das HERRSCHER-POKéMON erscheint!$"
+
+HalunaPalmenhain_Arena_Text_TrialCleared:
+	.string "Das HERRSCHER-POKéMON zieht sich\\n"
+	.string "ins Riff zurück.\\p"
+	.string "Die INSELPRÜFUNG von Palmenhain\\n"
+	.string "ist bestanden!$"
+
+HalunaPalmenhain_Arena_Text_LeaderWait:
+	.string "Ich bin KORALIA, die Inselkönigin\\n"
+	.string "von Palmenhain.\\p"
+	.string "Die GROSSE PRÜFUNG gibt es erst,\\n"
+	.string "wenn du die Prüfung von Captain\\l"
+	.string "MARLIN bestanden hast!$"
 
 HalunaPalmenhain_Arena_Text_LeaderIntro:
-	.string "Willkommen in der Arena von\\n"
-	.string "Palmenhain! Ich bin KORALIA.\\p"
+	.string "Du hast das HERRSCHER-POKéMON\\n"
+	.string "bezwungen! Nicht schlecht.\\p"
+	.string "Ich bin KORALIA, die Inselkönigin\\n"
+	.string "von Palmenhain.\\p"
 	.string "Meine Pokémon sind mit den Wellen\\n"
 	.string "des Korallenriffs aufgewachsen.\\p"
-	.string "Mal sehen, ob du gegen die Flut\\n"
-	.string "bestehen kannst!$"
+	.string "Die GROSSE PRÜFUNG beginnt!$"
 
 HalunaPalmenhain_Arena_Text_LeaderDefeat:
 	.string "Die Flut ist zurückgegangen…\\n"
 	.string "Du hast gewonnen!$"
 
 HalunaPalmenhain_Arena_Text_ReceivedBadge:
-	.string "{PLAYER} erhält den KORALLENORDEN\\n"
+	.string "{PLAYER} erhält das KORALLENSIEGEL\\n"
 	.string "von KORALIA.$"
 
 HalunaPalmenhain_Arena_Text_BadgeInfo:
-	.string "Mit dem KORALLENORDEN gehorchen dir\\n"
-	.string "Pokémon bis Level 20.\\p"
+	.string "Mit dem KORALLENSIEGEL gehorchen\\n"
+	.string "dir Pokémon bis Level 20.\\p"
 	.string "Und das hier nimmst du auch mit!$"
 
 HalunaPalmenhain_Arena_Text_ExplainTM:
 	.string "Das ist WASSERPULS. Die Welle kann\\n"
 	.string "deinen Gegner sogar verwirren!\\p"
 	.string "Auf der Glutinsel wartet die\\n"
-	.string "nächste Arena. Viel Glück!$"
+	.string "nächste Inselprüfung. Viel Glück!$"
 
 HalunaPalmenhain_Arena_Text_LeaderPostBattle:
 	.string "Folge den Wellen nach Osten, bis\\n"
 	.string "zur Glutinsel!$"
 
 HalunaPalmenhain_Arena_Text_JannikIntro:
-	.string "Ahoi! Wer zu KORALIA will, muss\\n"
-	.string "erst an mir vorbei!$"
+	.string "Ahoi! Ich bin ein Wellenreiter\\n"
+	.string "von Captain MARLIN. Los geht's!$"
 
 HalunaPalmenhain_Arena_Text_JannikDefeat:
 	.string "Mann über Bord!$"
 
 HalunaPalmenhain_Arena_Text_JannikPost:
-	.string "KORALIA ist noch viel stärker als\\n"
-	.string "ich. Pass auf!$"
+	.string "Das HERRSCHER-POKéMON ist noch\\n"
+	.string "viel stärker als ich. Pass auf!$"
 
 HalunaPalmenhain_Arena_Text_LottaIntro:
 	.string "Mein Schwimmring und ich sind\\n"
@@ -3906,7 +4010,7 @@ HalunaPalmenhain_Arena_Text_LottaDefeat:
 
 HalunaPalmenhain_Arena_Text_LottaPost:
 	.string "Wenn ich groß bin, werde ich\\n"
-	.string "Arenaleiterin!$"
+	.string "Inselkönigin!$"
 
 HalunaPalmenhain_Arena_Text_BerndIntro:
 	.string "Heute hat noch nichts angebissen.\\n"
@@ -3917,7 +4021,7 @@ HalunaPalmenhain_Arena_Text_BerndDefeat:
 
 HalunaPalmenhain_Arena_Text_BerndPost:
 	.string "Geduld ist alles. Beim Angeln und\\n"
-	.string "beim Kämpfen.$"
+	.string "bei der Inselprüfung.$"
 """
 
 
@@ -4004,7 +4108,7 @@ HalunaAschental_Arena_EventScript_GuideAfter::
 
 HalunaAschental_Arena_Text_Guide:
 	.string "Hey, angehender Champ!\\p"
-	.string "Arenaleiter SANDRO kämpft mit\\n"
+	.string "Inselkönig SANDRO kämpft mit\\n"
 	.string "Boden-Pokémon.\\p"
 	.string "Wasser-, Pflanzen- und Eis-Attacken\\n"
 	.string "helfen dir hier am meisten!$"
@@ -4014,8 +4118,8 @@ HalunaAschental_Arena_Text_GuideAfter:
 	.string "Asche hat dich nicht aufgehalten!$"
 
 HalunaAschental_Arena_Text_LeaderIntro:
-	.string "Ich bin SANDRO, Leiter der Arena\\n"
-	.string "von Aschental.\\p"
+	.string "Ich bin SANDRO, Inselkönig von\\n"
+	.string "Aschental.\\p"
 	.string "Unter der Asche liegt fester Boden.\\n"
 	.string "Genau wie meine Pokémon!\\p"
 	.string "Zeig mir, ob du standhaft bist!$"
@@ -4025,19 +4129,19 @@ HalunaAschental_Arena_Text_LeaderDefeat:
 	.string "noch. Gut gemacht!$"
 
 HalunaAschental_Arena_Text_ReceivedBadge:
-	.string "{PLAYER} erhält den ASCHEORDEN\\n"
+	.string "{PLAYER} erhält das ASCHESIEGEL\\n"
 	.string "von SANDRO.$"
 
 HalunaAschental_Arena_Text_BadgeInfo:
-	.string "Mit dem ASCHEORDEN gehorchen dir\\n"
-	.string "Pokémon bis Level 26.\\p"
+	.string "Mit dem ASCHESIEGEL gehorchen\\n"
+	.string "dir Pokémon bis Level 26.\\p"
 	.string "Nimm das hier auch mit!$"
 
 HalunaAschental_Arena_Text_ExplainTM:
 	.string "Das ist SCHAUFLER. Dein Pokémon\\n"
 	.string "gräbt sich ein und greift danach\\l"
 	.string "von unten an!\\p"
-	.string "Die nächste Arena wartet in\\n"
+	.string "Die nächste Prüfung wartet in\\n"
 	.string "Thermalstadt. Viel Glück!$"
 
 HalunaAschental_Arena_Text_ExplainHM:
@@ -4168,7 +4272,7 @@ HalunaThermalstadt_Arena_EventScript_GuideAfter::
 
 HalunaThermalstadt_Arena_Text_Guide:
 	.string "Hey, angehender Champ!\\p"
-	.string "Arenaleiter HELIOS ist heißer als\\n"
+	.string "Inselkönig HELIOS ist heißer als\\n"
 	.string "jede Quelle in der Stadt.\\p"
 	.string "Wasser-, Boden- und Gestein-\\n"
 	.string "Attacken kühlen ihn ab!$"
@@ -4188,12 +4292,12 @@ HalunaThermalstadt_Arena_Text_LeaderDefeat:
 	.string "Fürs Erste!$"
 
 HalunaThermalstadt_Arena_Text_ReceivedBadge:
-	.string "{PLAYER} erhält den GLUTORDEN\\n"
+	.string "{PLAYER} erhält das GLUTSIEGEL\\n"
 	.string "von HELIOS.$"
 
 HalunaThermalstadt_Arena_Text_BadgeInfo:
-	.string "Mit dem GLUTORDEN gehorchen dir\\n"
-	.string "Pokémon bis Level 32.\\p"
+	.string "Mit dem GLUTSIEGEL gehorchen\\n"
+	.string "dir Pokémon bis Level 32.\\p"
 	.string "Und außerhalb von Kämpfen kannst\\n"
 	.string "du jetzt FLIEGEN einsetzen!\\p"
 	.string "Nimm das hier auch mit!$"
@@ -4202,7 +4306,7 @@ HalunaThermalstadt_Arena_Text_ExplainTM:
 	.string "Das ist FLAMMENWURF. Eine echte\\n"
 	.string "Feuerwalze, die Gegner verbrennt!\\p"
 	.string "Im Süden liegt die Nebelwaldinsel.\\n"
-	.string "Dort wartet die nächste Arena!$"
+	.string "Dort wartet die nächste Prüfung!$"
 
 HalunaThermalstadt_Arena_Text_ExplainHM:
 	.string "Nimm auch FLIEGEN mit. Damit\\n"
@@ -4325,7 +4429,7 @@ HalunaFallhoehe_Arena_EventScript_GuideAfter::
 
 HalunaFallhoehe_Arena_Text_Guide:
 	.string "Hey, angehender Champ!\\p"
-	.string "Arenaleiter FALKO trainiert seine\\n"
+	.string "Inselkönig FALKO trainiert seine\\n"
 	.string "Flug-Pokémon am Wasserfall.\\p"
 	.string "Elektro-, Eis- und Gestein-\\n"
 	.string "Attacken holen sie vom Himmel!$"
@@ -4345,19 +4449,19 @@ HalunaFallhoehe_Arena_Text_LeaderDefeat:
 	.string "hast gewonnen!$"
 
 HalunaFallhoehe_Arena_Text_ReceivedBadge:
-	.string "{PLAYER} erhält den NEBELORDEN\\n"
+	.string "{PLAYER} erhält das NEBELSIEGEL\\n"
 	.string "von FALKO.$"
 
 HalunaFallhoehe_Arena_Text_BadgeInfo:
-	.string "Mit dem NEBELORDEN gehorchen dir\\n"
-	.string "Pokémon bis Level 38.\\p"
+	.string "Mit dem NEBELSIEGEL gehorchen\\n"
+	.string "dir Pokémon bis Level 38.\\p"
 	.string "Nimm das hier auch mit!$"
 
 HalunaFallhoehe_Arena_Text_ExplainTM:
 	.string "Das ist AERO-ASS. Diese Attacke\\n"
 	.string "trifft immer, schnell wie der Wind!\\p"
 	.string "Im Westen, in Lianendorf, wartet\\n"
-	.string "die nächste Arena!$"
+	.string "die nächste Prüfung!$"
 
 HalunaFallhoehe_Arena_Text_LeaderPostBattle:
 	.string "Wenn der Nebel sich lichtet, sieht\\n"
@@ -4471,7 +4575,7 @@ HalunaLianendorf_Arena_EventScript_GuideAfter::
 
 HalunaLianendorf_Arena_Text_Guide:
 	.string "Hey, angehender Champ!\\p"
-	.string "Arenaleiterin FLORA ist die\\n"
+	.string "Inselkönigin FLORA ist die\\n"
 	.string "Gärtnerin des Nebelwalds.\\p"
 	.string "Feuer-, Flug-, Eis- und Käfer-\\n"
 	.string "Attacken lassen ihre Pflanzen\\l"
@@ -4494,19 +4598,19 @@ HalunaLianendorf_Arena_Text_LeaderDefeat:
 	.string "Aber sie blühen wieder!$"
 
 HalunaLianendorf_Arena_Text_ReceivedBadge:
-	.string "{PLAYER} erhält den LIANENORDEN\\n"
+	.string "{PLAYER} erhält das LIANENSIEGEL\\n"
 	.string "von FLORA.$"
 
 HalunaLianendorf_Arena_Text_BadgeInfo:
-	.string "Mit dem LIANENORDEN gehorchen dir\\n"
-	.string "Pokémon bis Level 44.\\p"
+	.string "Mit dem LIANENSIEGEL gehorchen\\n"
+	.string "dir Pokémon bis Level 44.\\p"
 	.string "Nimm das hier auch mit!$"
 
 HalunaLianendorf_Arena_Text_ExplainTM:
 	.string "Das ist GIGASAUGER. Damit saugt\\n"
 	.string "dein Pokémon dem Gegner Kraft ab\\l"
 	.string "und heilt sich dabei!\\p"
-	.string "Die nächste Arena liegt auf der\\n"
+	.string "Die nächste Prüfung liegt auf der\\n"
 	.string "Sichelinsel, in Dünenposten.$"
 
 HalunaLianendorf_Arena_Text_LeaderPostBattle:
@@ -4625,7 +4729,7 @@ HalunaDuenenposten_Arena_EventScript_GuideAfter::
 
 HalunaDuenenposten_Arena_Text_Guide:
 	.string "Hey, angehender Champ!\\p"
-	.string "Arenaleiter ROCCO ist hart wie\\n"
+	.string "Inselkönig ROCCO ist hart wie\\n"
 	.string "der Fels der Wüste.\\p"
 	.string "Wasser-, Pflanzen-, Kampf-, Boden-\\n"
 	.string "und Stahl-Attacken knacken ihn!$"
@@ -4647,19 +4751,20 @@ HalunaDuenenposten_Arena_Text_LeaderDefeat:
 	.string "geschlagen.$"
 
 HalunaDuenenposten_Arena_Text_ReceivedBadge:
-	.string "{PLAYER} erhält den DÜNENORDEN\\n"
+	.string "{PLAYER} erhält das DÜNENSIEGEL\\n"
 	.string "von ROCCO.$"
 
 HalunaDuenenposten_Arena_Text_BadgeInfo:
-	.string "Mit dem DÜNENORDEN gehorchen dir\\n"
-	.string "Pokémon bis Level 50.\\p"
+	.string "Mit dem DÜNENSIEGEL gehorchen\\n"
+	.string "dir Pokémon bis Level 50.\\p"
 	.string "Nimm das hier auch mit!$"
 
 HalunaDuenenposten_Arena_Text_ExplainTM:
 	.string "Das ist FELSGRAB. Es trifft den\\n"
 	.string "Gegner und macht ihn langsamer!\\p"
-	.string "In Sternhafen wartet die nächste\\n"
-	.string "Arena. Durch die Wüste nach Norden!$"
+	.string "Durch die Wüste im Norden, in\\n"
+	.string "Sternhafen, wartet die nächste\\l"
+	.string "Prüfung!$"
 
 HalunaDuenenposten_Arena_Text_LeaderPostBattle:
 	.string "Unter dem Sand von Route 7 liegen\\n"
@@ -4777,7 +4882,7 @@ HalunaSternhafen_Arena_EventScript_GuideAfter::
 
 HalunaSternhafen_Arena_Text_Guide:
 	.string "Hey, angehender Champ!\\p"
-	.string "Arenaleiterin SELENE liest die\\n"
+	.string "Inselkönigin SELENE liest die\\n"
 	.string "Zukunft in den Sternen.\\p"
 	.string "Käfer-, Geist- und Unlicht-\\n"
 	.string "Attacken überraschen sie!$"
@@ -4799,18 +4904,18 @@ HalunaSternhafen_Arena_Text_LeaderDefeat:
 	.string "Du hast gewonnen.$"
 
 HalunaSternhafen_Arena_Text_ReceivedBadge:
-	.string "{PLAYER} erhält den STERNENORDEN\\n"
+	.string "{PLAYER} erhält das STERNENSIEGEL\\n"
 	.string "von SELENE.$"
 
 HalunaSternhafen_Arena_Text_BadgeInfo:
-	.string "Mit dem STERNENORDEN gehorchen dir\\n"
-	.string "Pokémon bis Level 55.\\p"
+	.string "Mit dem STERNENSIEGEL gehorchen\\n"
+	.string "dir Pokémon bis Level 55.\\p"
 	.string "Nimm das hier auch mit!$"
 
 HalunaSternhafen_Arena_Text_ExplainTM:
 	.string "Das ist PSYCHOKINESE. Eine starke\\n"
 	.string "Attacke aus reiner Gedankenkraft!\\p"
-	.string "Der letzte Orden wartet in\\n"
+	.string "Das letzte Siegel wartet in\\n"
 	.string "Perlendorf, östlich der\\l"
 	.string "Himmelsinsel.$"
 
@@ -4927,14 +5032,14 @@ HalunaPerlendorf_Arena_EventScript_GuideAfter::
 
 HalunaPerlendorf_Arena_Text_Guide:
 	.string "Hey, angehender Champ!\\p"
-	.string "PERLA ist die stärkste Leiterin\\n"
+	.string "PERLA ist die stärkste Königin\\n"
 	.string "des Archipels. Ihre Fee-Pokémon\\l"
 	.string "sind zäher, als sie aussehen.\\p"
 	.string "Gift- und Stahl-Attacken helfen\\n"
 	.string "dir hier am meisten!$"
 
 HalunaPerlendorf_Arena_Text_GuideAfter:
-	.string "Alle acht Orden! Jetzt wartet\\n"
+	.string "Alle acht Siegel! Jetzt wartet\\n"
 	.string "nur noch die Gipfelliga!$"
 
 HalunaPerlendorf_Arena_Text_LeaderIntro:
@@ -4951,21 +5056,21 @@ HalunaPerlendorf_Arena_Text_LeaderDefeat:
 	.string "heller als jede Perle.$"
 
 HalunaPerlendorf_Arena_Text_ReceivedBadge:
-	.string "{PLAYER} erhält den PERLENORDEN\\n"
+	.string "{PLAYER} erhält das PERLENSIEGEL\\n"
 	.string "von PERLA.$"
 
 HalunaPerlendorf_Arena_Text_BadgeInfo:
-	.string "Mit dem PERLENORDEN gehorcht dir\\n"
-	.string "jedes Pokémon bis zur Liga.\\p"
+	.string "Mit dem PERLENSIEGEL gehorcht\\n"
+	.string "dir jedes Pokémon bis zur Liga.\\p"
 	.string "Nimm das hier auch mit!$"
 
 HalunaPerlendorf_Arena_Text_ExplainTM:
 	.string "Das ist GEDANKENGUT. Es stärkt\\n"
 	.string "Spezial-Angriff und Spezial-\\l"
 	.string "Verteidigung.\\p"
-	.string "Mit allen acht Orden darfst du die\\n"
-	.string "Gipfelliga auf der Himmelsinsel\\l"
-	.string "herausfordern!$"
+	.string "Mit allen acht Siegeln darfst du\\n"
+	.string "die Gipfelliga auf der\\l"
+	.string "Himmelsinsel herausfordern!$"
 
 HalunaPerlendorf_Arena_Text_LeaderPostBattle:
 	.string "Die Gipfelliga wartet. Ich glaube\\n"

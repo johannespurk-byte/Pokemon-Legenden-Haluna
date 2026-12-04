@@ -541,7 +541,7 @@ HalunaRouteTrainer_Gabrielle1_Text_Defeat:
 	.string "Mir geht die Luft aus…$"
 
 HalunaRouteTrainer_Gabrielle1_Text_Post:
-	.string "Acht Orden und ein starkes Team.\n"
+	.string "Acht Siegel und ein starkes Team.\n"
 	.string "Mehr braucht man nicht.$"
 
 HalunaRouteTrainer_Marcel_EventScript::

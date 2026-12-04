@@ -46,7 +46,7 @@ HalunaGipfelliga_Halle_EventScript_Npc::
 	end
 
 HalunaGipfelliga_Halle_Text_Npc:
-	.string "Nur wer alle acht Orden des\n"
+	.string "Nur wer alle acht Inselsiegel des\n"
 	.string "Archipels besitzt, darf zu den\l"
 	.string "TOP VIER.$"
 

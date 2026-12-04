@@ -11,7 +11,8 @@ are the standardised sheets of Gangster Outbreak's tools/paperdoll/generate.py
   0 transparent | 1 outline | 2-3 skin | 4-6 hair | 7-8 hat | 9 accent | 10-12 top | 13-14 bottom | 15 white
 
 Outputs:
-  - NPC sheets (9 frames) for Jonah, Professor Marino, the Team Ebbe grunts, Marina and Grauwal
+  - NPC sheets (9 frames) for Jonah, Professor Marino, the Team Ebbe grunts, Marina, Grauwal
+    and the island kings / queens
   - the player (Brendan/May slots): walking, running, bike, surf, fishing and field-move sheets
     from the builder; acro bike, underwater, watering and decorating keep their shapes and are
     re-indexed to the new palette
@@ -54,6 +55,9 @@ CHARACTERS = {
                                         "top": H("8a96a4"), "bottom": H("3a4250"), "accent": H("2fb5b0")}),
     "grauwal": ("archie", "giovanni", {"hat": H("40444c"), "hair": H("b0b4b8"), "skin": H("d89a70"),
                                        "top": H("3a3e48"), "bottom": H("20263a"), "accent": H("e8c040")}),
+    # island queens and kings (grand trials)
+    "koralia": ("dawn", "serena", {"hat": H("f4f0e4"), "hair": H("e8645a"), "skin": H("d89a70"),
+                                   "top": H("2aa8c8"), "bottom": H("1a4f8a"), "accent": H("ff8a7a")}),
 }
 
 # target sheets of the NPCs (9 frames, 16x32)
@@ -64,6 +68,7 @@ NPC_SHEETS = {
     "ebbe_f": "team_aqua/aqua_member_f",
     "marina": "team_magma/magma_member_f",
     "grauwal": "team_aqua/archie",
+    "koralia": "gym_leaders/roxanne",
 }
 
 # the player: builder states (from the head template) -> Emerald sheet name
@@ -183,9 +188,11 @@ def main():
         preview.append((key, frames, pal))
     # preview: front, side, back of every character, 4x
     names = {"player_m": "Spieler", "player_f": "Spielerin", "rival": "Jonah", "professor": "Marino",
-             "ebbe_m": "Ebbe-Ruepel", "ebbe_f": "Ebbe-Ruepelin", "marina": "Marina", "grauwal": "Grauwal"}
+             "ebbe_m": "Ebbe-Ruepel", "ebbe_f": "Ebbe-Ruepelin", "marina": "Marina", "grauwal": "Grauwal",
+             "koralia": "Koralia"}
     cell = 3 * 16 * 4 + 16
-    sheet = Image.new("RGB", (cell * 4, 2 * (32 * 4 + 24)), (34, 40, 52))
+    rows = (len(preview) + 3) // 4
+    sheet = Image.new("RGB", (cell * 4, rows * (32 * 4 + 24)), (34, 40, 52))
     d = ImageDraw.Draw(sheet)
     for i, (key, frames, pal) in enumerate(preview):
         ox, oy = (i % 4) * cell + 8, (i // 4) * (32 * 4 + 24) + 4

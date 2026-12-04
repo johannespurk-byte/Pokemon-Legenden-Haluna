@@ -64,7 +64,7 @@ HalunaThermalstadt_Arena_EventScript_GuideAfter::
 
 HalunaThermalstadt_Arena_Text_Guide:
 	.string "Hey, angehender Champ!\p"
-	.string "Arenaleiter HELIOS ist heißer als\n"
+	.string "Inselkönig HELIOS ist heißer als\n"
 	.string "jede Quelle in der Stadt.\p"
 	.string "Wasser-, Boden- und Gestein-\n"
 	.string "Attacken kühlen ihn ab!$"
@@ -84,12 +84,12 @@ HalunaThermalstadt_Arena_Text_LeaderDefeat:
 	.string "Fürs Erste!$"
 
 HalunaThermalstadt_Arena_Text_ReceivedBadge:
-	.string "{PLAYER} erhält den GLUTORDEN\n"
+	.string "{PLAYER} erhält das GLUTSIEGEL\n"
 	.string "von HELIOS.$"
 
 HalunaThermalstadt_Arena_Text_BadgeInfo:
-	.string "Mit dem GLUTORDEN gehorchen dir\n"
-	.string "Pokémon bis Level 32.\p"
+	.string "Mit dem GLUTSIEGEL gehorchen\n"
+	.string "dir Pokémon bis Level 32.\p"
 	.string "Und außerhalb von Kämpfen kannst\n"
 	.string "du jetzt FLIEGEN einsetzen!\p"
 	.string "Nimm das hier auch mit!$"
@@ -98,7 +98,7 @@ HalunaThermalstadt_Arena_Text_ExplainTM:
 	.string "Das ist FLAMMENWURF. Eine echte\n"
 	.string "Feuerwalze, die Gegner verbrennt!\p"
 	.string "Im Süden liegt die Nebelwaldinsel.\n"
-	.string "Dort wartet die nächste Arena!$"
+	.string "Dort wartet die nächste Prüfung!$"
 
 HalunaThermalstadt_Arena_Text_ExplainHM:
 	.string "Nimm auch FLIEGEN mit. Damit\n"

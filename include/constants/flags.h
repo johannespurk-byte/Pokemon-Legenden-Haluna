@@ -43,6 +43,9 @@
 #define FLAG_TEMP_1E     (TEMP_FLAGS_START + 0x1E)
 #define FLAG_TEMP_1F     (TEMP_FLAGS_START + 0x1F)
 #define TEMP_FLAGS_END   FLAG_TEMP_1F
+
+// Haluna: set during a totem battle (no running, no catching). A temp flag, so a whiteout clears it.
+#define FLAG_HALUNA_TOTEM_BATTLE FLAG_TEMP_1F
 #define NUM_TEMP_FLAGS   (TEMP_FLAGS_END - TEMP_FLAGS_START + 1)
 
 #if IS_FRLG
@@ -78,14 +81,14 @@
 #define FLAG_HALUNA_MARINA_2 0x38 // Haluna story: Marina beaten a second time in the Salzhoehle
 #define FLAG_HALUNA_JONAH_5 0x39 // Haluna story: final rival battle on the Himmelspfad done
 #define FLAG_HALUNA_GRAUWAL_GIFT 0x3A // Haluna story: Grauwal's gift on the Sternenatoll received
-#define FLAG_UNUSED_0x03B    0x3B // Unused Flag
-#define FLAG_UNUSED_0x03C    0x3C // Unused Flag
-#define FLAG_UNUSED_0x03D    0x3D // Unused Flag
-#define FLAG_UNUSED_0x03E    0x3E // Unused Flag
-#define FLAG_UNUSED_0x03F    0x3F // Unused Flag
-#define FLAG_UNUSED_0x040    0x40 // Unused Flag
-#define FLAG_UNUSED_0x041    0x41 // Unused Flag
-#define FLAG_UNUSED_0x042    0x42 // Unused Flag
+#define FLAG_HALUNA_TRIAL_1 0x3B // Haluna: island trial 1 done (totem Pokemon beaten)
+#define FLAG_HALUNA_TRIAL_2 0x3C // Haluna: island trial 2 done (totem Pokemon beaten)
+#define FLAG_HALUNA_TRIAL_3 0x3D // Haluna: island trial 3 done (totem Pokemon beaten)
+#define FLAG_HALUNA_TRIAL_4 0x3E // Haluna: island trial 4 done (totem Pokemon beaten)
+#define FLAG_HALUNA_TRIAL_5 0x3F // Haluna: island trial 5 done (totem Pokemon beaten)
+#define FLAG_HALUNA_TRIAL_6 0x40 // Haluna: island trial 6 done (totem Pokemon beaten)
+#define FLAG_HALUNA_TRIAL_7 0x41 // Haluna: island trial 7 done (totem Pokemon beaten)
+#define FLAG_HALUNA_TRIAL_8 0x42 // Haluna: island trial 8 done (totem Pokemon beaten)
 #define FLAG_UNUSED_0x043    0x43 // Unused Flag
 #define FLAG_UNUSED_0x044    0x44 // Unused Flag
 #define FLAG_UNUSED_0x045    0x45 // Unused Flag

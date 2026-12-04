@@ -58,7 +58,7 @@ HalunaLianendorf_Arena_EventScript_GuideAfter::
 
 HalunaLianendorf_Arena_Text_Guide:
 	.string "Hey, angehender Champ!\p"
-	.string "Arenaleiterin FLORA ist die\n"
+	.string "Inselkönigin FLORA ist die\n"
 	.string "Gärtnerin des Nebelwalds.\p"
 	.string "Feuer-, Flug-, Eis- und Käfer-\n"
 	.string "Attacken lassen ihre Pflanzen\l"
@@ -81,19 +81,19 @@ HalunaLianendorf_Arena_Text_LeaderDefeat:
 	.string "Aber sie blühen wieder!$"
 
 HalunaLianendorf_Arena_Text_ReceivedBadge:
-	.string "{PLAYER} erhält den LIANENORDEN\n"
+	.string "{PLAYER} erhält das LIANENSIEGEL\n"
 	.string "von FLORA.$"
 
 HalunaLianendorf_Arena_Text_BadgeInfo:
-	.string "Mit dem LIANENORDEN gehorchen dir\n"
-	.string "Pokémon bis Level 44.\p"
+	.string "Mit dem LIANENSIEGEL gehorchen\n"
+	.string "dir Pokémon bis Level 44.\p"
 	.string "Nimm das hier auch mit!$"
 
 HalunaLianendorf_Arena_Text_ExplainTM:
 	.string "Das ist GIGASAUGER. Damit saugt\n"
 	.string "dein Pokémon dem Gegner Kraft ab\l"
 	.string "und heilt sich dabei!\p"
-	.string "Die nächste Arena liegt auf der\n"
+	.string "Die nächste Prüfung liegt auf der\n"
 	.string "Sichelinsel, in Dünenposten.$"
 
 HalunaLianendorf_Arena_Text_LeaderPostBattle:

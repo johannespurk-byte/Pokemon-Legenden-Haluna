@@ -58,7 +58,7 @@ HalunaSternhafen_Arena_EventScript_GuideAfter::
 
 HalunaSternhafen_Arena_Text_Guide:
 	.string "Hey, angehender Champ!\p"
-	.string "Arenaleiterin SELENE liest die\n"
+	.string "Inselkönigin SELENE liest die\n"
 	.string "Zukunft in den Sternen.\p"
 	.string "Käfer-, Geist- und Unlicht-\n"
 	.string "Attacken überraschen sie!$"
@@ -80,18 +80,18 @@ HalunaSternhafen_Arena_Text_LeaderDefeat:
 	.string "Du hast gewonnen.$"
 
 HalunaSternhafen_Arena_Text_ReceivedBadge:
-	.string "{PLAYER} erhält den STERNENORDEN\n"
+	.string "{PLAYER} erhält das STERNENSIEGEL\n"
 	.string "von SELENE.$"
 
 HalunaSternhafen_Arena_Text_BadgeInfo:
-	.string "Mit dem STERNENORDEN gehorchen dir\n"
-	.string "Pokémon bis Level 55.\p"
+	.string "Mit dem STERNENSIEGEL gehorchen\n"
+	.string "dir Pokémon bis Level 55.\p"
 	.string "Nimm das hier auch mit!$"
 
 HalunaSternhafen_Arena_Text_ExplainTM:
 	.string "Das ist PSYCHOKINESE. Eine starke\n"
 	.string "Attacke aus reiner Gedankenkraft!\p"
-	.string "Der letzte Orden wartet in\n"
+	.string "Das letzte Siegel wartet in\n"
 	.string "Perlendorf, östlich der\l"
 	.string "Himmelsinsel.$"
 

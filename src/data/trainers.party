@@ -4818,7 +4818,7 @@ IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
 === TRAINER_ROXANNE_1 ===
 Name: KORALIA
-Class: Leader
+Class: Island Queen
 Pic: Leader Roxanne
 Gender: Female
 Music: Female
@@ -4870,7 +4870,7 @@ IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
 === TRAINER_WATTSON_1 ===
 Name: FLORA
-Class: Leader
+Class: Island Queen
 Pic: Leader Wattson
 Gender: Female
 Music: Female
@@ -4974,7 +4974,7 @@ IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
 === TRAINER_TATE_AND_LIZA_1 ===
 Name: SELENE
-Class: Leader
+Class: Island Queen
 Pic: Leader Tate And Liza
 Gender: Female
 Music: Female
@@ -5000,7 +5000,7 @@ IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
 === TRAINER_JUAN_1 ===
 Name: PERLA
-Class: Leader
+Class: Island Queen
 Pic: Leader Juan
 Gender: Female
 Music: Female

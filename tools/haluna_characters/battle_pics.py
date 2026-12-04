@@ -36,6 +36,7 @@ FRONT = {
     "ebbe_f": ("rocket_f", "rocket_grunt_f_frlg.png", "rocket_grunt_f_frlg.pal"),
     "marina": ("aqua_f", "aqua_grunt_f.png", None),
     "grauwal": ("giovanni", "leader_giovanni_frlg.png", "leader_giovanni_frlg.pal"),
+    "koralia": ("serena", "serena.png", None),
 }
 BACK = {
     "player_m": ("elio", "elio_back.png"),
@@ -50,6 +51,7 @@ TARGET_FRONT = {
     "ebbe_f": ("aqua_grunt_f", None),
     "marina": ("aqua_admin_f", None),
     "grauwal": ("aqua_leader_archie", None),
+    "koralia": ("leader_roxanne", None),
 }
 TARGET_BACK = {"player_m": "brendan", "player_f": "may"}
 # hand fixes: palette index -> role value (role << 2 | shade)
@@ -140,7 +142,7 @@ def main():
             back.save(os.path.join(ROOT, "graphics", "trainers", "back_pics", TARGET_BACK[key] + ".png"))
         preview.append((key, front, back))
     names = {"player_m": "Spieler", "player_f": "Spielerin", "rival": "Jonah", "ebbe_m": "Ebbe-Ruepel",
-             "ebbe_f": "Ebbe-Ruepelin", "marina": "Marina", "grauwal": "Grauwal"}
+             "ebbe_f": "Ebbe-Ruepelin", "marina": "Marina", "grauwal": "Grauwal", "koralia": "Koralia"}
     sheet = Image.new("RGB", (len(preview) * 136 + 8, 2 * 136 + 24), (34, 40, 52))
     d = ImageDraw.Draw(sheet)
     for i, (key, front, back) in enumerate(preview):

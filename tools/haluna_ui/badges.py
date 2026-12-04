@@ -2,8 +2,8 @@
 """
 The eight Haluna badges for the trainer card (graphics/trainer_card/badges.png, 8 x 16x16).
 
-1 Korallenorden  2 Ascheorden  3 Glutorden  4 Nebelorden
-5 Lianenorden    6 Duenenorden 7 Sternenorden 8 Perlenorden
+1 Korallensiegel  2 Aschesiegel  3 Glutsiegel  4 Nebelsiegel
+5 Lianensiegel    6 Duenensiegel 7 Sternensiegel 8 Perlensiegel
 
 Run from the repository root:  python3 tools/haluna_ui/badges.py
 """

@@ -217,7 +217,7 @@ ROUTES = {
         t("TRAINER_GABRIELLE_1", "ALINA", "ace_f", 26, 19, "LEFT", 3, [("Salazzle", 48), ("Mimikyu", 48), ("Ribombee", 49)],
           ["Ich trainiere hier oben jeden Tag.", "Die Luft ist dünn, aber klar!"],
           ["Mir geht die Luft aus…"],
-          ["Acht Orden und ein starkes Team.", "Mehr braucht man nicht."]),
+          ["Acht Siegel und ein starkes Team.", "Mehr braucht man nicht."]),
         t("TRAINER_MARCEL", "GORM", "dragon", 22, 11, "LEFT", 3, [("Shelgon", 49), ("Zweilous", 49), ("Dragonair", 50)],
           ["Die Drachen des Himmelspfads", "fürchten niemanden!"],
           ["Meine Drachen verneigen sich."],

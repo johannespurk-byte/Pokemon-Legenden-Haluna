@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """
-Haluna gym leaders and gym trainers.
+Haluna island kings / queens (grand trials) and the trainers of the island trials.
+Kings use the class Leader (shown as INSELKOENIG), queens the class Island Queen.
 
 The Haluna gyms reuse the trainer ids of the Hoenn gyms (so the boss level
 scaling rules and Common_EventScript_SetGymTrainers keep working) but get new
@@ -30,7 +31,7 @@ def trainer(name, cls, pic, gender, music, mons, items=None, ai="Basic Trainer")
 
 # Arena 1 - Palmenhain, Wasser
 TRAINERS = {
-    "TRAINER_ROXANNE_1": trainer("KORALIA", "Leader", "Leader Roxanne", "Female", "Female", [
+    "TRAINER_ROXANNE_1": trainer("KORALIA", "Island Queen", "Leader Roxanne", "Female", "Female", [
         ("Wiglett", 12), ("Finizen", 12), ("Dewpider", 13), ("Clauncher", 14, "Sitrus Berry"),
     ], items=["Potion", "Potion"]),
     "TRAINER_JOSH": trainer("JANNIK", "Sailor", "Sailor", "Male", "Male", [
@@ -82,7 +83,7 @@ TRAINERS = {
         ("Swablu", 28), ("Cutiefly", 28), ("Trumbeak", 29),
     ], ai="Check Bad Move"),
     # Arena 5 - Lianendorf, Pflanze
-    "TRAINER_WATTSON_1": trainer("FLORA", "Leader", "Leader Wattson", "Female", "Female", [
+    "TRAINER_WATTSON_1": trainer("FLORA", "Island Queen", "Leader Wattson", "Female", "Female", [
         ("Shiinotic", 35), ("Lurantis", 36), ("Comfey", 36), ("Tsareena", 38, "Sitrus Berry"),
     ], items=["Hyper Potion", "Hyper Potion"]),
     "TRAINER_SHAWN": trainer("JONAS", "Bug Maniac", "Bug Maniac", "Male", "Suspicious", [
@@ -108,7 +109,7 @@ TRAINERS = {
         ("Archen", 39), ("Tirtouga", 40),
     ], ai="Check Bad Move"),
     # Arena 7 - Sternhafen, Psycho
-    "TRAINER_TATE_AND_LIZA_1": trainer("SELENE", "Leader", "Leader Tate And Liza", "Female", "Female", [
+    "TRAINER_TATE_AND_LIZA_1": trainer("SELENE", "Island Queen", "Leader Tate And Liza", "Female", "Female", [
         ("Oranguru", 47), ("Bruxish", 47), ("Hatterene", 48), ("Espathra", 50, "Sitrus Berry"),
     ], items=["Hyper Potion", "Full Restore"]),
     "TRAINER_PRESTON": trainer("VIKTOR", "Psychic", "Psychic M", "Male", "Intense", [
@@ -121,7 +122,7 @@ TRAINERS = {
         ("Flittle", 45), ("Rabsca", 46), ("Munna", 45),
     ], ai="Check Bad Move"),
     # Arena 8 - Perlendorf, Fee
-    "TRAINER_JUAN_1": trainer("PERLA", "Leader", "Leader Juan", "Female", "Female", [
+    "TRAINER_JUAN_1": trainer("PERLA", "Island Queen", "Leader Juan", "Female", "Female", [
         ("Tinkaton", 52), ("Mimikyu", 53), ("Florges", 53), ("Sylveon", 55, "Sitrus Berry"),
     ], items=["Full Restore", "Full Restore"]),
     "TRAINER_ANDREA": trainer("AMELIE", "Beauty", "Beauty", "Female", "Female", [

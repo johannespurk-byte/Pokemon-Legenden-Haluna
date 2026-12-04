@@ -20,7 +20,7 @@ HalunaHimmelspfad_EventScript_Expert::
 HalunaHimmelspfad_Text_Sign:
 	.string "HIMMELSPFAD\n"
 	.string "Norden: GIPFELLIGA\l"
-	.string "Nur für Trainer mit acht Orden!$"
+	.string "Nur für Trainer mit acht Siegeln!$"
 
 HalunaHimmelspfad_Text_Hiker:
 	.string "Je höher man steigt, desto dichter\n"

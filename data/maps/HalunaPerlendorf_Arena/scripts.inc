@@ -58,14 +58,14 @@ HalunaPerlendorf_Arena_EventScript_GuideAfter::
 
 HalunaPerlendorf_Arena_Text_Guide:
 	.string "Hey, angehender Champ!\p"
-	.string "PERLA ist die stärkste Leiterin\n"
+	.string "PERLA ist die stärkste Königin\n"
 	.string "des Archipels. Ihre Fee-Pokémon\l"
 	.string "sind zäher, als sie aussehen.\p"
 	.string "Gift- und Stahl-Attacken helfen\n"
 	.string "dir hier am meisten!$"
 
 HalunaPerlendorf_Arena_Text_GuideAfter:
-	.string "Alle acht Orden! Jetzt wartet\n"
+	.string "Alle acht Siegel! Jetzt wartet\n"
 	.string "nur noch die Gipfelliga!$"
 
 HalunaPerlendorf_Arena_Text_LeaderIntro:
@@ -82,21 +82,21 @@ HalunaPerlendorf_Arena_Text_LeaderDefeat:
 	.string "heller als jede Perle.$"
 
 HalunaPerlendorf_Arena_Text_ReceivedBadge:
-	.string "{PLAYER} erhält den PERLENORDEN\n"
+	.string "{PLAYER} erhält das PERLENSIEGEL\n"
 	.string "von PERLA.$"
 
 HalunaPerlendorf_Arena_Text_BadgeInfo:
-	.string "Mit dem PERLENORDEN gehorcht dir\n"
-	.string "jedes Pokémon bis zur Liga.\p"
+	.string "Mit dem PERLENSIEGEL gehorcht\n"
+	.string "dir jedes Pokémon bis zur Liga.\p"
 	.string "Nimm das hier auch mit!$"
 
 HalunaPerlendorf_Arena_Text_ExplainTM:
 	.string "Das ist GEDANKENGUT. Es stärkt\n"
 	.string "Spezial-Angriff und Spezial-\l"
 	.string "Verteidigung.\p"
-	.string "Mit allen acht Orden darfst du die\n"
-	.string "Gipfelliga auf der Himmelsinsel\l"
-	.string "herausfordern!$"
+	.string "Mit allen acht Siegeln darfst du\n"
+	.string "die Gipfelliga auf der\l"
+	.string "Himmelsinsel herausfordern!$"
 
 HalunaPerlendorf_Arena_Text_LeaderPostBattle:
 	.string "Die Gipfelliga wartet. Ich glaube\n"

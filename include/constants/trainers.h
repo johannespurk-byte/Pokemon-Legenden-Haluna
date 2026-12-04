@@ -521,6 +521,7 @@ enum TrainerClassID
     TRAINER_CLASS_RUIN_MANIAC_FRLG,
     TRAINER_CLASS_LADY_FRLG,
     TRAINER_CLASS_PAINTER_FRLG,
+    TRAINER_CLASS_ISLAND_QUEEN,     // Pokemon Legenden Haluna: island queens (kings use TRAINER_CLASS_LEADER)
 
     TRAINER_CLASS_COUNT,
 };

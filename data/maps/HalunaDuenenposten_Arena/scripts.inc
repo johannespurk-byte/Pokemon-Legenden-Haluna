@@ -58,7 +58,7 @@ HalunaDuenenposten_Arena_EventScript_GuideAfter::
 
 HalunaDuenenposten_Arena_Text_Guide:
 	.string "Hey, angehender Champ!\p"
-	.string "Arenaleiter ROCCO ist hart wie\n"
+	.string "Inselkönig ROCCO ist hart wie\n"
 	.string "der Fels der Wüste.\p"
 	.string "Wasser-, Pflanzen-, Kampf-, Boden-\n"
 	.string "und Stahl-Attacken knacken ihn!$"
@@ -80,19 +80,20 @@ HalunaDuenenposten_Arena_Text_LeaderDefeat:
 	.string "geschlagen.$"
 
 HalunaDuenenposten_Arena_Text_ReceivedBadge:
-	.string "{PLAYER} erhält den DÜNENORDEN\n"
+	.string "{PLAYER} erhält das DÜNENSIEGEL\n"
 	.string "von ROCCO.$"
 
 HalunaDuenenposten_Arena_Text_BadgeInfo:
-	.string "Mit dem DÜNENORDEN gehorchen dir\n"
-	.string "Pokémon bis Level 50.\p"
+	.string "Mit dem DÜNENSIEGEL gehorchen\n"
+	.string "dir Pokémon bis Level 50.\p"
 	.string "Nimm das hier auch mit!$"
 
 HalunaDuenenposten_Arena_Text_ExplainTM:
 	.string "Das ist FELSGRAB. Es trifft den\n"
 	.string "Gegner und macht ihn langsamer!\p"
-	.string "In Sternhafen wartet die nächste\n"
-	.string "Arena. Durch die Wüste nach Norden!$"
+	.string "Durch die Wüste im Norden, in\n"
+	.string "Sternhafen, wartet die nächste\l"
+	.string "Prüfung!$"
 
 HalunaDuenenposten_Arena_Text_LeaderPostBattle:
 	.string "Unter dem Sand von Route 7 liegen\n"

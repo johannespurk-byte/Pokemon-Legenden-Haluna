@@ -695,7 +695,7 @@ HalunaStory_Himmelspfad_Text_JonahChallenge:
 	.string "JONAH: Da bist du ja, {PLAYER}!\p"
 	.string "Seit Muschelbucht sind wir\n"
 	.string "zusammen gereist. Jede Insel, jede\l"
-	.string "Arena, sogar Team Ebbe…\p"
+	.string "Prüfung, sogar Team Ebbe…\p"
 	.string "Bevor du in die Gipfelliga gehst,\n"
 	.string "will ich ein letztes Mal gegen\l"
 	.string "dich kämpfen. Mit allem, was ich\l"
@@ -798,7 +798,7 @@ HalunaStory_Palmenhain_Text_SailorThanks:
 	.string "Damit kommst du übers Meer!$"
 
 HalunaStory_Palmenhain_Text_SailorSurf:
-	.string "Das ist SURFER. Mit dem ORDEN von\n"
+	.string "Das ist SURFER. Mit dem SIEGEL von\n"
 	.string "KORALIA darfst du es außerhalb von\l"
 	.string "Kämpfen einsetzen.\p"
 	.string "Route 2 führt östlich übers Meer\n"
