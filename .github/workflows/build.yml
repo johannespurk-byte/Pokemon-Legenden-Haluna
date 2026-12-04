@@ -1,11 +1,9 @@
 name: CI
 
 # Pokemon Legenden Haluna: only the Emerald ROM is built.
+# No automatic runs on push / pull request (GitHub Actions minutes are not available for this
+# private repo); start it by hand under Actions -> CI -> Run workflow if needed.
 on:
-  push:
-    branches:
-      - master
-  pull_request:
   workflow_dispatch:
 
 env:
