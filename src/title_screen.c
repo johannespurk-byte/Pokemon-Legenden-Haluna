@@ -22,6 +22,7 @@
 #include "gpu_regs.h"
 #include "trig.h"
 #include "graphics.h"
+#include "haluna_intro.h"
 #include "constants/rgb.h"
 #include "constants/songs.h"
 
@@ -561,11 +562,181 @@ static void VBlankCB(void)
     SetGpuReg(REG_OFFSET_BG1VOFS, gBattle_BG1_Y);
 }
 
+// ---------------------------------------------------------------- Pokemon Legenden Haluna title screen
+// The island scene from the intro (src/haluna_intro.c) with the Haluna logo dropping in.
+
+#define HALUNA_ISLAND_X 200
+#define HALUNA_LOGO_DROP 96
+
+static u16 sHalunaLogoVofs;
+static void (*sHalunaNextCB)(void);
+
+#define tHFrame data[0]
+#define tHState data[1]
+#define tHMusic data[2]
+
+static void VBlankCB_HalunaTitle(void)
+{
+    LoadOam();
+    ProcessSpriteCopyRequests();
+    TransferPlttBuffer();
+    ScanlineEffect_InitHBlankDmaTransfer();
+    SetGpuReg(REG_OFFSET_BG0VOFS, sHalunaLogoVofs);
+}
+
+static void MainCB2_HalunaTitle(void)
+{
+    RunTasks();
+    AnimateSprites();
+    BuildOamBuffer();
+    UpdatePaletteFade();
+}
+
+static void CB2_HalunaTitleExit(void)
+{
+    if (!UpdatePaletteFade())
+    {
+        ScanlineEffect_Stop();
+        SetMainCallback2(sHalunaNextCB);
+    }
+}
+
+static void HalunaTitle_Leave(void (*next)(void), u32 fadeColor, bool32 fadeMusic)
+{
+    if (fadeMusic)
+        FadeOutBGM(4);
+    BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, fadeColor);
+    sHalunaNextCB = next;
+    SetMainCallback2(CB2_HalunaTitleExit);
+}
+
+static void HalunaTitle_ShowBanners(void)
+{
+    CreatePressStartBanner(START_BANNER_X, 116);
+    CreateCopyrightBanner(START_BANNER_X, 148);
+    if (QUICKSTART && QUICKSTART_HUD)
+        CreateQuickstartHud();
+}
+
+static void Task_HalunaTitle(u8 taskId)
+{
+    s16 *data = gTasks[taskId].data;
+    u16 f = tHFrame++;
+
+    HalunaScene_UpdateScroll(f + 1350, HALUNA_ISLAND_X, 1);
+    HalunaScene_AnimatePalettes(f);
+
+    // the intro's last chord rings out before the title theme starts
+    if (!tHMusic && (f > 150 || (gMPlayInfo_BGM.status & 0xFFFF) == 0))
+    {
+        m4aSongNumStart(MUS_TITLE);
+        tHMusic = TRUE;
+        gHalunaTitleWaitForIntroSong = FALSE;
+    }
+
+    if (tHState == 0)
+    {
+        // logo falls in, then bounces once
+        if (JOY_NEW(A_B_START_SELECT) && f < 48)
+            tHFrame = f = 48;
+        if (f < 32)
+            sHalunaLogoVofs = HALUNA_LOGO_DROP - HALUNA_LOGO_DROP * f * f / (32 * 32);
+        else if (f < 48)
+            sHalunaLogoVofs = (u16)(-Sin((f - 32) * 8, 6));
+        else
+        {
+            sHalunaLogoVofs = 0;
+            HalunaTitle_ShowBanners();
+            HalunaScene_CreateBoat(40, 112);
+            tHState = 1;
+        }
+        return;
+    }
+
+    if (QUICKSTART && JOY_NEW(SELECT_BUTTON))
+        Quickstart();
+
+    if (JOY_NEW(A_BUTTON) || JOY_NEW(START_BUTTON))
+        HalunaTitle_Leave(CB2_GoToMainMenu, RGB_WHITEALPHA, TRUE);
+    else if (JOY_HELD(CLEAR_SAVE_BUTTON_COMBO) == CLEAR_SAVE_BUTTON_COMBO)
+        HalunaTitle_Leave(CB2_GoToClearSaveDataScreen, RGB_BLACK, FALSE);
+    else if (JOY_HELD(RESET_RTC_BUTTON_COMBO) == RESET_RTC_BUTTON_COMBO && CanResetRTC() == TRUE)
+        HalunaTitle_Leave(CB2_GoToResetRtcScreen, RGB_BLACK, TRUE);
+    else if (JOY_HELD(BERRY_UPDATE_BUTTON_COMBO) == BERRY_UPDATE_BUTTON_COMBO)
+        HalunaTitle_Leave(CB2_GoToBerryFixScreen, RGB_BLACK, TRUE);
+    else
+    {
+        if (f % 240 == 120)
+            HalunaScene_CreateBird(DISPLAY_WIDTH + 8, 84 + (f / 240 % 3) * 8, -1);
+        if (f % 240 == 136)
+            HalunaScene_CreateBird(DISPLAY_WIDTH + 8, 92 + (f / 240 % 3) * 8, -1);
+        // when the theme has played once, go back to the intro
+        if (tHMusic && f > 200 && (gMPlayInfo_BGM.status & 0xFFFF) == 0)
+            HalunaTitle_Leave(CB2_GoToCopyrightScreen, RGB_WHITEALPHA, FALSE);
+    }
+}
+
+static void CB2_InitHalunaTitle(void)
+{
+    switch (gMain.state)
+    {
+    default:
+    case 0:
+        SetVBlankCallback(NULL);
+        SetGpuReg(REG_OFFSET_BLDCNT, 0);
+        SetGpuReg(REG_OFFSET_BLDALPHA, 0);
+        SetGpuReg(REG_OFFSET_BLDY, 0);
+        SetGpuReg(REG_OFFSET_DISPCNT, 0);
+        DmaFill16(3, 0, (void *)VRAM, VRAM_SIZE);
+        DmaFill32(3, 0, (void *)OAM, OAM_SIZE);
+        DmaFill16(3, 0, (void *)(PLTT + 2), PLTT_SIZE - 2);
+        ResetPaletteFade();
+        gMain.state = 1;
+        break;
+    case 1:
+        ScanlineEffect_Stop();
+        ResetTasks();
+        ResetSpriteData();
+        FreeAllSpritePalettes();
+        HalunaScene_LoadBgs();
+        HalunaScene_LoadSprites();
+        LoadCompressedSpriteSheet(&sSpriteSheet_PressStart[0]);
+        LoadSpritePalette(&sSpritePalette_PressStart[0]);
+        gMain.state = 2;
+        break;
+    case 2:
+    {
+        u8 taskId = CreateTask(Task_HalunaTitle, 0);
+        gTasks[taskId].tHMusic = gHalunaTitleWaitForIntroSong ? FALSE : TRUE;
+        if (gTasks[taskId].tHMusic)
+            m4aSongNumStart(MUS_TITLE);
+        sHalunaLogoVofs = HALUNA_LOGO_DROP;
+        SetGpuReg(REG_OFFSET_BG0VOFS, sHalunaLogoVofs);
+        BeginNormalPaletteFade(PALETTES_ALL, 1, 16, 0, RGB_WHITEALPHA);
+        EnableInterrupts(INTR_FLAG_VBLANK);
+        SetVBlankCallback(VBlankCB_HalunaTitle);
+        SetGpuReg(REG_OFFSET_DISPCNT, DISPCNT_MODE_0 | DISPCNT_OBJ_1D_MAP | DISPCNT_OBJ_ON
+                                    | DISPCNT_BG0_ON | DISPCNT_BG1_ON | DISPCNT_BG2_ON | DISPCNT_BG3_ON);
+        SetMainCallback2(MainCB2_HalunaTitle);
+        break;
+    }
+    }
+}
+
+#undef tHFrame
+#undef tHState
+#undef tHMusic
+
 void CB2_InitTitleScreen(void)
 {
     if (IS_FRLG)
     {
         CB2_InitTitleScreenFrlg();
+        return;
+    }
+    if (TRUE)   // Pokemon Legenden Haluna
+    {
+        CB2_InitHalunaTitle();
         return;
     }
     switch (gMain.state)
