@@ -22,15 +22,18 @@
 #include "constants/map_groups.h"
 #include "constants/species.h"
 #include "gba/isagbprint.h"
+#include "option_menu.h"
+#include "text.h"
 #include "../tools/haluna_test/screendump.h"
 
 #define LOG(...) MgbaPrintf(MGBA_LOG_WARN, __VA_ARGS__)
 
-enum { MODE_BOOT, MODE_SCENE, MODE_MENU, MODE_DEXNAV, MODE_VIAL, MODE_DONE };
+enum { MODE_BOOT, MODE_SCENE, MODE_MENU, MODE_DEXNAV, MODE_VIAL, MODE_TEMPO, MODE_LEAGUE, MODE_DONE };
 static EWRAM_DATA struct {
     u32 frame, modeFrames, quiet, lastHash;
     u8 mode, opened, op;
     u32 lastCb;
+    s16 x0;
 } sT = {0};
 
 static struct ObjectEvent *Player(void) { return &gObjectEvents[gPlayerAvatar.objectEventId]; }
@@ -217,8 +220,58 @@ u16 HalunaAutotest_Keys(u16 real)
         {
             HealPlayerParty();   // like a Pokemon Center
             LOG("after center heal: charges %d", VarGet(VAR_HALUNA_VIAL_CHARGES));
-            sT.mode = MODE_DONE; sT.modeFrames = 0;
+            sT.mode = MODE_TEMPO; sT.modeFrames = 0;
         }
+        break;
+    }
+
+    case MODE_TEMPO:   // auto-run (no B = run, B = walk), text speed option, options menu
+    {
+        u32 f = sT.modeFrames;
+        if (f == 1)
+        {
+            LOG("text speed option %d (3 = instant), instant=%d", gSaveBlock2Ptr->optionsTextSpeed, IsPlayerTextSpeedInstant());
+            FlagSet(FLAG_SYS_B_DASH);   // running shoes (from the professor)
+            SetWarpDestination(MAP_GROUP(MAP_HALUNA_ROUTE_1), MAP_NUM(MAP_HALUNA_ROUTE_1), WARP_ID_NONE, 4, 9);   // open row
+            DoWarp();
+        }
+        if (f < 300) break;
+        f -= 300;
+        if (f == 0) sT.x0 = PX();
+        if (f < 32) keys = DPAD_RIGHT | B_BUTTON;
+        if (f == 60) { LOG("tempo: 32 frames right holding B (walk): %d tiles (from x %d)", PX() - sT.x0, sT.x0); sT.x0 = PX(); }
+        if (f >= 70 && f < 102) keys = DPAD_RIGHT;
+        if (f == 130) LOG("tempo: 32 frames right without B (auto-run): %d tiles", PX() - sT.x0);
+        if (f == 140) { gMain.savedCallback = CB2_ReturnToFieldContinueScriptPlayMapMusic; SetMainCallback2(CB2_InitOptionMenu); }
+        if (f == 250) ScreenDump("options");
+        if (f > 260) { sT.mode = MODE_LEAGUE; sT.modeFrames = 0; }
+        break;
+    }
+
+    case MODE_LEAGUE:   // top of the Himmelspfad, walk up across the map edge into the Gipfelliga
+    {
+        u32 f = sT.modeFrames;
+        if (f == 1)
+        {
+            SetWarpDestination(MAP_GROUP(MAP_HALUNA_HIMMELSPFAD), MAP_NUM(MAP_HALUNA_HIMMELSPFAD), WARP_ID_NONE, 17, 2);
+            DoWarp();
+        }
+        if (f < 300) break;
+        f -= 300;
+        if (f == 0)
+        {
+            LOG("league: at map %d.%d %d,%d elevation %d", gSaveBlock1Ptr->location.mapGroup, gSaveBlock1Ptr->location.mapNum, PX(), PY(), Player()->currentElevation);
+            ScreenDump("league_before");   // the Gipfelliga strip seen from the Himmelspfad
+        }
+        if (f > 0 && f < 80) keys = DPAD_UP;
+        if (f == 120)
+        {
+            bool32 in = gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_HALUNA_GIPFELLIGA)
+                     && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_HALUNA_GIPFELLIGA);
+            LOG("league: after walking up: %s at %d,%d elevation %d", in ? "IN THE GIPFELLIGA" : "still outside", PX(), PY(), Player()->currentElevation);
+            ScreenDump("league");
+        }
+        if (f > 130) { sT.mode = MODE_DONE; sT.modeFrames = 0; }
         break;
     }
 
