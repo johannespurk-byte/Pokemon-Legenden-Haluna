@@ -36,6 +36,7 @@ FRONT = {
     "ebbe_f": ("rocket_f", "rocket_grunt_f_frlg.png", "rocket_grunt_f_frlg.pal"),
     "marina": ("aqua_f", "aqua_grunt_f.png", None),
     "grauwal": ("giovanni", "leader_giovanni_frlg.png", "leader_giovanni_frlg.pal"),
+    "professor": ("giovanni", "leader_giovanni_frlg.png", "leader_giovanni_frlg.pal"),
     "koralia": ("serena", "serena.png", None),
     "sandro": ("lucas", "lucas.png", None),
     "helios": ("magma_oras", "magma_grunt_m.png", None),
@@ -63,6 +64,7 @@ TARGET_FRONT = {
     "ebbe_f": ("aqua_grunt_f", None),
     "marina": ("aqua_admin_f", None),
     "grauwal": ("aqua_leader_archie", None),
+    "professor": ("graphics/birch_speech/birch.png", None),   # the new-game speech picture
     "koralia": ("leader_roxanne", None),
     "sandro": ("leader_brawly", None),
     "helios": ("leader_flannery", None),
@@ -155,18 +157,21 @@ def main():
     for key in FRONT:
         front, back = build(key)
         name, palpath = TARGET_FRONT[key]
-        dst = os.path.join(ROOT, "graphics", "trainers", "front_pics", name + ".png")
-        if palpath:
+        dst = (os.path.join(ROOT, name) if "/" in name
+               else os.path.join(ROOT, "graphics", "trainers", "front_pics", name + ".png"))
+        if "/" in name:   # direct sprite graphics: 16-colour palette in the png
+            front.save(dst, bits=4)
+        elif palpath:
             front.save(dst)
             pal = front.getpalette()[:48]
             write_jasc(os.path.join(ROOT, palpath), [tuple(pal[i:i + 3]) for i in range(0, 48, 3)])
-        else:
+        elif not "/" in name:
             front.save(dst)
         if back is not None:
             back.save(os.path.join(ROOT, "graphics", "trainers", "back_pics", TARGET_BACK[key] + ".png"))
         preview.append((key, front, back))
     names = {"player_m": "Spieler", "player_f": "Spielerin", "rival": "Jonah", "ebbe_m": "Ebbe-Ruepel",
-             "ebbe_f": "Ebbe-Ruepelin", "marina": "Marina", "grauwal": "Grauwal", "koralia": "Koralia",
+             "ebbe_f": "Ebbe-Ruepelin", "marina": "Marina", "grauwal": "Grauwal", "professor": "Marino", "koralia": "Koralia",
              "sandro": "Sandro", "helios": "Helios", "falko": "Falko", "flora": "Flora", "rocco": "Rocco",
              "selene": "Selene", "perla": "Perla", "nox": "Nox", "mara": "Mara", "borea": "Borea",
              "draco": "Draco", "aurelia": "Aurelia"}

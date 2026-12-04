@@ -43,6 +43,9 @@ void HealPlayerParty(void)
     if (OW_PC_HEAL >= GEN_8)
         HealPlayerBoxes();
 
+    // Haluna: the Poke-Phiole refills whenever the whole party is healed (Pokemon Center, home)
+    VarSet(VAR_HALUNA_VIAL_CHARGES, POKE_VIAL_CHARGES);
+
     // Recharge Tera Orb, if possible.
     if (!IsTeraOrbCharged() && CheckBagHasItem(ITEM_TERA_ORB, 1))
         FlagSet(B_FLAG_TERA_ORB_CHARGED);

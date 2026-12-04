@@ -1052,9 +1052,15 @@ enum __attribute__((packed)) Item
     ITEM_TATSUGIRINITE = 872,
     ITEM_GLIMMORANITE = 873,
 
+    // Pokemon Legenden Haluna
+    ITEM_POKE_VIAL = 874,
+
     ITEMS_COUNT,
     ITEM_FIELD_ARROW = ITEMS_COUNT,
 };
+
+// Haluna: charges of the Poke-Phiole (refilled whenever the party is healed at a Pokemon Center)
+#define POKE_VIAL_CHARGES 3
 
 // A special item id associated with "Cancel"/"Exit" etc. in a list of items or decorations
 // Its icon is defined at ITEMS_COUNT as the "return to field" arrow

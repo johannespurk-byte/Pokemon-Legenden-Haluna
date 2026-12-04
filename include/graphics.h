@@ -1549,6 +1549,8 @@ extern const u32 gItemIcon_DNASplicers[];
 extern const u16 gItemIconPalette_DNASplicers[];
 extern const u32 gItemIcon_ZygardeCube[];
 extern const u16 gItemIconPalette_ZygardeCube[];
+extern const u32 gItemIcon_PokeVial[];      // Haluna
+extern const u16 gItemIconPalette_PokeVial[];
 extern const u32 gItemIcon_PrisonBottle[];
 extern const u16 gItemIconPalette_PrisonBottle[];
 extern const u32 gItemIcon_NecrozmaFuser[];

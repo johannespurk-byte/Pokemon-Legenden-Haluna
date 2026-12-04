@@ -549,6 +549,7 @@
 #define MUS_HALUNA_TOWN             610 // Pokemon Legenden ALOLA (tools/haluna_music)
 #define MUS_HALUNA_ROUTE            611 // Pokemon Legenden ALOLA (tools/haluna_music)
 #define MUS_HALUNA_VS_WILD          612 // Pokemon Legenden ALOLA (tools/haluna_music)
+#define MUS_HALUNA_OPENING          613 // Pokemon Legenden ALOLA (tools/haluna_music)
 
 #define MUS_ROUTE118                0x7FFF  // Map is split into 2 music sections. controlled by GetCurrLocationDefaultMusic().
 

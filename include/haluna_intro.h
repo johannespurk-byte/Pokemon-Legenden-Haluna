@@ -5,6 +5,7 @@
 // island scene that the title screen reuses.
 
 void CB2_HalunaIntro(void);
+void CB2_HalunaOpening(void);   // src/haluna_opening.c, played after the copyright screen
 
 // Title screen helpers
 void HalunaScene_LoadBgs(void);          // tiles, tilemaps, day palettes, BG control registers

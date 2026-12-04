@@ -12,16 +12,21 @@
 #include "pokemon.h"
 #include "script.h"
 #include "script_pokemon_util.h"
+#include "field_screen_effect.h"
+#include "item.h"
+#include "constants/items.h"
+#include "constants/vars.h"
 #include "string_util.h"
 #include "constants/characters.h"
 #include "constants/flags.h"
 #include "constants/map_groups.h"
 #include "constants/species.h"
 #include "gba/isagbprint.h"
+#include "../tools/haluna_test/screendump.h"
 
 #define LOG(...) MgbaPrintf(MGBA_LOG_WARN, __VA_ARGS__)
 
-enum { MODE_BOOT, MODE_SCENE, MODE_MENU, MODE_DONE };
+enum { MODE_BOOT, MODE_SCENE, MODE_MENU, MODE_DEXNAV, MODE_VIAL, MODE_DONE };
 static EWRAM_DATA struct {
     u32 frame, modeFrames, quiet, lastHash;
     u8 mode, opened, op;
@@ -146,7 +151,9 @@ u16 HalunaAutotest_Keys(u16 real)
     case MODE_MENU:
         if (sT.op >= ARRAY_COUNT(sOps))
         {
-            sT.mode = MODE_DONE; sT.modeFrames = 0;
+            FlagSet(FLAG_HALUNA_DEXNAV_GET);
+            FlagSet(FLAG_HALUNA_DEXNAV_DETECTOR);
+            sT.mode = MODE_DEXNAV; sT.modeFrames = 0;
             break;
         }
         if (sT.modeFrames >= sOps[sT.op].at && sT.modeFrames < sOps[sT.op].at + 4u)
@@ -160,6 +167,60 @@ u16 HalunaAutotest_Keys(u16 real)
             sT.op++;
         }
         break;
+
+    case MODE_DEXNAV:   // warp to Route 1 (wild Pokemon there), then open the DexNav from the start menu
+    {
+        u32 f = sT.modeFrames;
+        if (f == 1)
+        {
+            SetWarpDestination(MAP_GROUP(MAP_HALUNA_ROUTE_1), MAP_NUM(MAP_HALUNA_ROUTE_1), WARP_ID_NONE, 14, 20);
+            DoWarp();
+        }
+        if (f < 300) break;
+        f -= 300;
+        if (f == 0) LOG("on route 1: map %d.%d at %d,%d", gSaveBlock1Ptr->location.mapGroup, gSaveBlock1Ptr->location.mapNum, PX(), PY());
+        if (f == 30) ScreenDump("startmenu_dexnav");
+        if (f < 4) keys = START_BUTTON;
+        else if (f >= 40 && f < 44) keys = A_BUTTON;
+        else if (f == 260) { LOG("dexnav open? callback2 0x%08x", (u32)gMain.callback2); ScreenDump("dexnav"); }
+        else if (f >= 280 && f < 284) keys = B_BUTTON;
+        else if (f >= 330 && f < 334) keys = B_BUTTON;   // close the start menu again
+        else if (f == 500) { LOG("after dexnav: callback2 0x%08x", (u32)gMain.callback2); ScreenDump("after_dexnav"); }
+        else if (f > 510) { sT.mode = MODE_VIAL; sT.modeFrames = 0; }
+        break;
+    }
+
+    case MODE_VIAL:   // Poke-Phiole on SELECT: heal with 1 charge, then try with 0 charges
+    {
+        u32 f = sT.modeFrames;
+        struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][0];
+        if (f == 1)
+        {
+            u16 hp = 1;
+            AddBagItem(ITEM_POKE_VIAL, 1);
+            gSaveBlock1Ptr->registeredItem = ITEM_POKE_VIAL;
+            VarSet(VAR_HALUNA_VIAL_CHARGES, 1);
+            SetMonData(mon, MON_DATA_HP, &hp);
+            LOG("vial: hp %d/%d charges %d", GetMonData(mon, MON_DATA_HP), GetMonData(mon, MON_DATA_MAX_HP), VarGet(VAR_HALUNA_VIAL_CHARGES));
+        }
+        if ((f >= 10 && f < 14) || (f >= 50 && f < 54)) keys = B_BUTTON;   // close the open start menu
+        if (f == 100) LOG("menu closed? locked=%d", ArePlayerFieldControlsLocked());
+        if (f >= 110 && f < 114) keys = SELECT_BUTTON;
+        if (f == 190) { LogText(); ScreenDump("vial_used"); }
+        if (f >= 200 && f < 204) keys = A_BUTTON;
+        if (f == 260)
+            LOG("vial: hp %d/%d charges %d", GetMonData(mon, MON_DATA_HP), GetMonData(mon, MON_DATA_MAX_HP), VarGet(VAR_HALUNA_VIAL_CHARGES));
+        if (f >= 270 && f < 274) keys = SELECT_BUTTON;
+        if (f == 350) { LogText(); ScreenDump("vial_empty"); }
+        if (f >= 360 && f < 364) keys = A_BUTTON;
+        if (f == 420)
+        {
+            HealPlayerParty();   // like a Pokemon Center
+            LOG("after center heal: charges %d", VarGet(VAR_HALUNA_VIAL_CHARGES));
+            sT.mode = MODE_DONE; sT.modeFrames = 0;
+        }
+        break;
+    }
 
     case MODE_DONE:
         LOG("DONE: player at %d,%d, party count %d", PX(), PY(), CalculatePlayerPartyCount());

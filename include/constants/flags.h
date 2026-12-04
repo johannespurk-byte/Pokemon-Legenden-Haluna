@@ -90,9 +90,9 @@
 #define FLAG_HALUNA_TRIAL_7 0x41 // Haluna: island trial 7 done (totem Pokemon beaten)
 #define FLAG_HALUNA_TRIAL_8 0x42 // Haluna: island trial 8 done (totem Pokemon beaten)
 #define FLAG_HALUNA_WOKE_UP 0x43 // Haluna: the player got out of bed at the start of the game
-#define FLAG_UNUSED_0x044    0x44 // Unused Flag
-#define FLAG_UNUSED_0x045    0x45 // Unused Flag
-#define FLAG_UNUSED_0x046    0x46 // Unused Flag
+#define FLAG_HALUNA_DEXNAV_SEARCHING 0x44 // Haluna DexNav: searching for a Pokemon
+#define FLAG_HALUNA_DEXNAV_GET 0x45 // Haluna DexNav: received from Professor Marino (start menu entry)
+#define FLAG_HALUNA_DEXNAV_DETECTOR 0x46 // Haluna DexNav: hidden Pokemon can be found
 #define FLAG_UNUSED_0x047    0x47 // Unused Flag
 #define FLAG_UNUSED_0x048    0x48 // Unused Flag
 #define FLAG_UNUSED_0x049    0x49 // Unused Flag

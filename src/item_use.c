@@ -272,6 +272,38 @@ void ItemUseOutOfBattle_ExpShare(u8 taskId)
 #endif
 }
 
+// Pokemon Legenden Haluna: Poke-Phiole
+static const u8 sText_PokeVialUsed[] = _("Dein Team wurde vollständig geheilt!\nLadungen übrig: {STR_VAR_1}/{STR_VAR_2}");
+static const u8 sText_PokeVialEmpty[] = _("Die POKé-PHIOLE ist leer.\nIm POKéMON-CENTER lädt sie sich auf.");
+
+void ItemUseOutOfBattle_PokeVial(u8 taskId)
+{
+    u32 charges = VarGet(VAR_HALUNA_VIAL_CHARGES);
+    const u8 *text;
+
+    if (charges == 0)
+    {
+        PlaySE(SE_FAILURE);
+        text = sText_PokeVialEmpty;
+    }
+    else
+    {
+        u32 i;
+        for (i = 0; i < gPartiesCount[B_TRAINER_PLAYER]; i++)
+            HealPokemon(&gParties[B_TRAINER_PLAYER][i]);
+        VarSet(VAR_HALUNA_VIAL_CHARGES, --charges);
+        PlaySE(SE_USE_ITEM);
+        ConvertIntToDecimalStringN(gStringVar1, charges, STR_CONV_MODE_LEFT_ALIGN, 1);
+        ConvertIntToDecimalStringN(gStringVar2, POKE_VIAL_CHARGES, STR_CONV_MODE_LEFT_ALIGN, 1);
+        StringExpandPlaceholders(gStringVar4, sText_PokeVialUsed);
+        text = gStringVar4;
+    }
+    if (!gTasks[taskId].data[2]) // registered key item used in the overworld
+        DisplayItemMessageOnField(taskId, text, Task_CloseCantUseKeyItemMessage);
+    else
+        DisplayItemMessage(taskId, FONT_NORMAL, text, CloseItemMessage);
+}
+
 void ItemUseOutOfBattle_Bike(u8 taskId)
 {
     s16 *data = gTasks[taskId].data;

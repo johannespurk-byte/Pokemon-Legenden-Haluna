@@ -1044,7 +1044,17 @@ HalunaMuschelbucht_Strandlabor_EventScript_Professor::
 	playfanfare MUS_OBTAIN_ITEM
 	msgbox HalunaMuschelbucht_Strandlabor_Text_NationalDex, MSGBOX_DEFAULT
 	waitfanfare
+	setflag FLAG_HALUNA_DEXNAV_GET
+	setflag FLAG_HALUNA_DEXNAV_DETECTOR
+	playfanfare MUS_OBTAIN_ITEM
+	msgbox HalunaMuschelbucht_Strandlabor_Text_DexNav, MSGBOX_DEFAULT
+	waitfanfare
 	giveitem ITEM_POKE_BALL, 5
+	msgbox HalunaMuschelbucht_Strandlabor_Text_QuickBalls, MSGBOX_DEFAULT
+	giveitem ITEM_QUICK_BALL, 20
+	msgbox HalunaMuschelbucht_Strandlabor_Text_PokeVial, MSGBOX_DEFAULT
+	setvar VAR_HALUNA_VIAL_CHARGES, POKE_VIAL_CHARGES
+	giveitem ITEM_POKE_VIAL
 	msgbox HalunaMuschelbucht_Strandlabor_Text_ShinyCharm, MSGBOX_DEFAULT
 	giveitem ITEM_SHINY_CHARM
 	msgbox HalunaMuschelbucht_Strandlabor_Text_GoodLuck, MSGBOX_DEFAULT
@@ -1124,6 +1134,26 @@ HalunaMuschelbucht_Strandlabor_Text_NationalDex:
 	.string "den NATIONALEN MODUS gestellt.\\p"
 	.string "Auf Haluna leben Pokémon aus allen\\n"
 	.string "Regionen der Welt!$"
+
+HalunaMuschelbucht_Strandlabor_Text_DexNav:
+	.string "{PLAYER} hat den DEXNAV erhalten!\\p"
+	.string "Mit dem DEXNAV im Menü siehst du,\\n"
+	.string "welche Pokémon hier leben.\\p"
+	.string "Wähle eins aus und drücke R, dann\\n"
+	.string "spürst du es im hohen Gras auf!$"
+
+HalunaMuschelbucht_Strandlabor_Text_QuickBalls:
+	.string "Und weil die Pokémon auf Haluna\\n"
+	.string "so flink sind, bekommst du noch\\l"
+	.string "20 FLOTTBÄLLE dazu!\\p"
+	.string "Wirf sie gleich zu Beginn eines\\n"
+	.string "Kampfes, dann wirken sie am besten!$"
+
+HalunaMuschelbucht_Strandlabor_Text_PokeVial:
+	.string "Diese POKé-PHIOLE heilt dein ganzes\\n"
+	.string "Team, wo immer du bist!\\p"
+	.string "Sie hat drei Ladungen. In jedem\\n"
+	.string "POKéMON-CENTER füllt sie sich wieder.$"
 
 HalunaMuschelbucht_Strandlabor_Text_ShinyCharm:
 	.string "Und das hier ist der SCHILLERPIN.\\p"

@@ -1794,6 +1794,9 @@ const u16 gItemIconPalette_DNASplicers[] = INCGFX_U16("graphics/items/icon_palet
 const u32 gItemIcon_ZygardeCube[] = INCGFX_U32("graphics/items/icons/zygarde_cube.png", ".4bpp.smol");
 const u16 gItemIconPalette_ZygardeCube[] = INCGFX_U16("graphics/items/icon_palettes/zygarde_cube.pal", ".gbapal");
 
+const u32 gItemIcon_PokeVial[] = INCGFX_U32("graphics/items/icons/poke_vial.png", ".4bpp.smol");   // Haluna
+const u16 gItemIconPalette_PokeVial[] = INCGFX_U16("graphics/items/icon_palettes/poke_vial.pal", ".gbapal");
+
 const u32 gItemIcon_PrisonBottle[] = INCGFX_U32("graphics/items/icons/prison_bottle.png", ".4bpp.smol");
 const u16 gItemIconPalette_PrisonBottle[] = INCGFX_U16("graphics/items/icon_palettes/prison_bottle.pal", ".gbapal");
 

@@ -234,12 +234,13 @@ const struct ItemInfo gItemsInfo[] =
 
     [ITEM_QUICK_BALL] =
     {
-        .name = ITEM_NAME("Quick Ball"),
+        .name = ITEM_NAME("Flottball"),
+        .pluralName = ITEM_PLURAL_NAME("Flottbälle"),
         .price = 1000,
         .description = COMPOUND_STRING(
-            "A Ball that works\n"
-            "better at the\n"
-            "start of a battle."),
+            "Ein Ball, der zu\n"
+            "Kampfbeginn besser\n"
+            "funktioniert."),
         .pocket = POCKET_POKE_BALLS,
         .type = ITEM_USE_BAG_MENU,
         .battleUsage = EFFECT_ITEM_THROW_BALL,
@@ -13877,6 +13878,23 @@ const struct ItemInfo gItemsInfo[] =
         .fieldUseFunc = ItemUseOutOfBattle_ZygardeCube,
         .iconPic = gItemIcon_ZygardeCube,
         .iconPalette = gItemIconPalette_ZygardeCube,
+    },
+
+    // Pokemon Legenden Haluna: heals the whole party, recharged at Pokemon Centers
+    [ITEM_POKE_VIAL] =
+    {
+        .name = ITEM_NAME("Poké-Phiole"),
+        .price = 0,
+        .importance = 1,
+        .description = COMPOUND_STRING(
+            "Heilt das ganze\n"
+            "Team. Lädt sich im\n"
+            "POKéMON-CENTER auf."),
+        .pocket = POCKET_KEY_ITEMS,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_PokeVial,
+        .iconPic = gItemIcon_PokeVial,
+        .iconPalette = gItemIconPalette_PokeVial,
     },
 
     [ITEM_PRISON_BOTTLE] =
