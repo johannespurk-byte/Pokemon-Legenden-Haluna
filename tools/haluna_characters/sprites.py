@@ -22,6 +22,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 from design_sheet import CHARACTERS, draw_figure, shade, C  # noqa: E402
 from portrait import Painter, portrait  # noqa: E402
 from paperdoll import NPC_SHEETS as PAPERDOLL_NPCS  # noqa: E402
+from battle_pics import FRONT as PAPERDOLL_PICS  # noqa: E402
 
 # key -> (front pic file, overworld file, graphics info name)
 SLOTS = {
@@ -346,10 +347,10 @@ def recolour_player():
 
 def main():
     by_key = {c["key"]: c for c in CHARACTERS}
-    recolour_player()
+    # the player's pictures and palettes come from paperdoll.py / battle_pics.py now
     for key, (front, ow, _) in SLOTS.items():
         ch = by_key[key]
-        if front:
+        if front and key not in PAPERDOLL_PICS:
             img = front_pic(ch)
             img.save(os.path.join(ROOT, "graphics", "trainers", "front_pics", front + ".png"))
             if front in PAL_FILES:
