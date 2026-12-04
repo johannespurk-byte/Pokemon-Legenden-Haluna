@@ -44,6 +44,11 @@ FRONT = {
     "rocco": ("cyrus", "cyrus.png", None),
     "selene": ("hilda", "hilda.png", None),
     "perla": ("dawn", "dawn.png", None),
+    "nox": ("piers", "piers.png", None),
+    "mara": ("magma_f", "magma_grunt_f.png", None),
+    "borea": ("rosa", "rosa.png", None),
+    "draco": ("maxie", "magma_leader_maxie.png", None),
+    "aurelia": ("gloria", "gloria.png", None),
 }
 BACK = {
     "player_m": ("elio", "elio_back.png"),
@@ -66,6 +71,11 @@ TARGET_FRONT = {
     "rocco": ("leader_norman", None),
     "selene": ("leader_tate_and_liza", None),
     "perla": ("leader_juan", None),
+    "nox": ("elite_four_sidney", None),
+    "mara": ("elite_four_phoebe", None),
+    "borea": ("elite_four_glacia", None),
+    "draco": ("elite_four_drake", None),
+    "aurelia": ("champion_wallace", None),
 }
 TARGET_BACK = {"player_m": "brendan", "player_f": "may"}
 # hand fixes: palette index -> role value (role << 2 | shade)
@@ -158,7 +168,8 @@ def main():
     names = {"player_m": "Spieler", "player_f": "Spielerin", "rival": "Jonah", "ebbe_m": "Ebbe-Ruepel",
              "ebbe_f": "Ebbe-Ruepelin", "marina": "Marina", "grauwal": "Grauwal", "koralia": "Koralia",
              "sandro": "Sandro", "helios": "Helios", "falko": "Falko", "flora": "Flora", "rocco": "Rocco",
-             "selene": "Selene", "perla": "Perla"}
+             "selene": "Selene", "perla": "Perla", "nox": "Nox", "mara": "Mara", "borea": "Borea",
+             "draco": "Draco", "aurelia": "Aurelia"}
     per_row = 8
     rows = (len(preview) + per_row - 1) // per_row
     sheet = Image.new("RGB", (per_row * 136 + 8, rows * (2 * 136 + 24)), (34, 40, 52))

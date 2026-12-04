@@ -136,21 +136,21 @@ TRAINERS = {
     ], ai="Check Bad Move"),
     # Gipfelliga - Top Vier und Champ
     "TRAINER_SIDNEY": trainer("NOX", "Elite Four", "Elite Four Sidney", "Male", "Elite Four", [
-        ("Zoroark", 61), ("Obstagoon", 61), ("Grimmsnarl", 62), ("Mabosstiff", 62), ("Kingambit", 63, "Sitrus Berry"),
-    ], items=["Full Restore", "Full Restore"]),
+        ("Honchkrow", 61), ("Zoroark", 61), ("Obstagoon", 61), ("Grimmsnarl", 62), ("Mabosstiff", 62), ("Kingambit", 63, "Sitrus Berry"),
+    ], items=["Full Restore", "Full Restore"], ai="Smart Trainer"),
     "TRAINER_PHOEBE": trainer("MARA", "Elite Four", "Elite Four Phoebe", "Female", "Elite Four", [
-        ("Palossand", 62), ("Dhelmise", 62), ("Houndstone", 63), ("Ceruledge", 63), ("Gholdengo", 64, "Sitrus Berry"),
-    ], items=["Full Restore", "Full Restore"]),
+        ("Gengar", 62), ("Palossand", 62), ("Dhelmise", 62), ("Houndstone", 63), ("Ceruledge", 63), ("Gholdengo", 64, "Sitrus Berry"),
+    ], items=["Full Restore", "Full Restore"], ai="Smart Trainer"),
     "TRAINER_GLACIA": trainer("BOREA", "Elite Four", "Elite Four Glacia", "Female", "Elite Four", [
-        ("Frosmoth", 62), ("Crabominable", 62), ("Avalugg", 63), ("Cetitan", 63), ("Baxcalibur", 64, "Sitrus Berry"),
-    ], items=["Full Restore", "Full Restore"]),
+        ("Weavile", 62), ("Frosmoth", 62), ("Crabominable", 62), ("Avalugg", 63), ("Cetitan", 63), ("Baxcalibur", 64, "Sitrus Berry"),
+    ], items=["Full Restore", "Full Restore"], ai="Smart Trainer"),
     "TRAINER_DRAKE": trainer("DRACO", "Elite Four", "Elite Four Drake", "Male", "Elite Four", [
-        ("Drampa", 63), ("Haxorus", 63), ("Goodra", 64), ("Dragapult", 64), ("Kommo-o", 65, "Sitrus Berry"),
-    ], items=["Full Restore", "Full Restore"]),
+        ("Noivern", 63), ("Drampa", 63), ("Haxorus", 63), ("Goodra", 64), ("Dragapult", 64), ("Kommo-o", 65, "Sitrus Berry"),
+    ], items=["Full Restore", "Full Restore"], ai="Smart Trainer"),
     "TRAINER_WALLACE": trainer("AURELIA", "Champion", "Champion Wallace", "Female", "Female", [
         ("Golisopod", 64), ("Salazzle", 64), ("Bewear", 65), ("Togekiss", 65), ("Garchomp", 65),
         ("Primarina", 66, "Sitrus Berry"),
-    ], items=["Full Restore", "Full Restore", "Full Restore", "Full Restore"]),
+    ], items=["Full Restore", "Full Restore", "Full Restore", "Full Restore"], ai="Smart Trainer"),
 }
 
 

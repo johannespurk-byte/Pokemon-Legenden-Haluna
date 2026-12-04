@@ -65,6 +65,12 @@ CHARACTERS = {
     "rocco": ("maxie", "cyrus", {"hat": H("808890"), "hair": H("5a5a60"), "skin": H("c89070"), "top": H("7a7066"), "bottom": H("3a3634"), "accent": H("d0a040")}),
     "selene": ("hilda", "hilda", {"hat": H("7a4ab0"), "hair": H("2a2050"), "skin": H("f0c0a0"), "top": H("8a5ac8"), "bottom": H("2a2050"), "accent": H("f0d060")}),
     "perla": ("leaf", "dawn", {"hat": H("ffffff"), "hair": H("f4c8e0"), "skin": H("f6c8a8"), "top": H("f890c0"), "bottom": H("fbe8f0"), "accent": H("ffffff")}),
+    # Gipfelliga: Top Vier and champion
+    "nox": ("guzma", "piers", {"hat": H("2a2a34"), "hair": H("e8e8f0"), "skin": H("c8a080"), "top": H("34303c"), "bottom": H("1a1a22"), "accent": H("c83040")}),
+    "mara": ("yell_f", "magma_f", {"hat": H("5a3a7a"), "hair": H("8a6ab8"), "skin": H("e8d8e8"), "top": H("3a2a4a"), "bottom": H("2a1a3a"), "accent": H("70e0c0")}),
+    "borea": ("leaf", "rosa", {"hat": H("e8f4ff"), "hair": H("a8d8f0"), "skin": H("f4dcd0"), "top": H("f4f8ff"), "bottom": H("6ab0e0"), "accent": H("40a0d0")}),
+    "draco": ("lysandre", "maxie", {"hat": H("2a5a4a"), "hair": H("6a2a8a"), "skin": H("d8a078"), "top": H("2a6a5a"), "bottom": H("20302a"), "accent": H("e0b030")}),
+    "aurelia": ("gloria", "gloria", {"hat": H("f8f4e8"), "hair": H("7a4a30"), "skin": H("e8b088"), "top": H("f8f4e8"), "bottom": H("2fb5b0"), "accent": H("e8c040")}),
 }
 
 # target sheets of the NPCs (9 frames, 16x32)
@@ -83,9 +89,15 @@ NPC_SHEETS = {
     "rocco": "gym_leaders/norman",
     "selene": "gym_leaders/tate",
     "perla": "gym_leaders/juan",
+    "nox": "elite_four/sidney",
+    "mara": "elite_four/phoebe",
+    "borea": "elite_four/glacia",
+    "draco": "elite_four/drake",
+    "aurelia": "wallace",
 }
 # sheets whose graphics info only uses the three standing frames (all others: 9 frames)
 NPC_FRAMES = {"gym_leaders/" + n: 3 for n in ("roxanne", "brawly", "flannery", "winona", "wattson", "tate")}
+NPC_FRAMES.update({"elite_four/" + n: 3 for n in ("sidney", "phoebe", "glacia", "drake")})
 
 # the player: builder states (from the head template) -> Emerald sheet name
 STATE_SHEETS = [("bike", "mach_bike"), ("surf", "surfing"), ("fish", "fishing"), ("fieldmove", "field_move")]
@@ -206,7 +218,8 @@ def main():
     names = {"player_m": "Spieler", "player_f": "Spielerin", "rival": "Jonah", "professor": "Marino",
              "ebbe_m": "Ebbe-Ruepel", "ebbe_f": "Ebbe-Ruepelin", "marina": "Marina", "grauwal": "Grauwal",
              "koralia": "Koralia", "sandro": "Sandro", "helios": "Helios", "falko": "Falko", "flora": "Flora",
-             "rocco": "Rocco", "selene": "Selene", "perla": "Perla"}
+             "rocco": "Rocco", "selene": "Selene", "perla": "Perla", "nox": "Nox", "mara": "Mara",
+             "borea": "Borea", "draco": "Draco", "aurelia": "Aurelia"}
     cell = 3 * 16 * 4 + 16
     rows = (len(preview) + 3) // 4
     sheet = Image.new("RGB", (cell * 4, rows * (32 * 4 + 24)), (34, 40, 52))
