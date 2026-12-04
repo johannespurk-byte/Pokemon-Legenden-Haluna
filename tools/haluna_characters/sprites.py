@@ -45,6 +45,15 @@ SLOTS = {
     "marina": ("aqua_admin_f", "team_magma/magma_member_f", "MagmaMemberF"),
     "grauwal": ("aqua_leader_archie", "team_aqua/archie", "Archie"),
     "professor": (None, "prof_birch", "ProfBirch"),
+    # trial captains (overworld only, built in paperdoll.py)
+    "marlin": (None, "frontier_brains/tucker", "Tucker"),
+    "baldur": (None, "frontier_brains/brandon", "Brandon"),
+    "kiana": (None, "frontier_brains/anabel", "Anabel"),
+    "auro": (None, "frontier_brains/spenser", "Spenser"),
+    "maile": (None, "frontier_brains/greta", "Greta"),
+    "koa": (None, "frontier_brains/noland", "Noland"),
+    "noa": (None, "frontier_brains/lucy", "Lucy"),
+    "lani": (None, "scott", "Scott"),
 }
 
 # Front pics whose palette lives in a separate .pal file (not in the png)
@@ -349,6 +358,8 @@ def main():
     by_key = {c["key"]: c for c in CHARACTERS}
     # the player's pictures and palettes come from paperdoll.py / battle_pics.py now
     for key, (front, ow, _) in SLOTS.items():
+        if key not in by_key:      # builder-only characters (trial captains)
+            continue
         ch = by_key[key]
         if front and key not in PAPERDOLL_PICS:
             img = front_pic(ch)

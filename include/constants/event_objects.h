@@ -626,11 +626,19 @@ enum
 #define OBJ_EVENT_PAL_TAG_HALUNA_DRACO            0x118B
 #define OBJ_EVENT_PAL_TAG_HALUNA_AURELIA          0x118C
 #define OBJ_EVENT_PAL_TAG_HALUNA_RIVAL            0x118D
-#define OBJ_EVENT_PAL_TAG_HALUNA_PROFESSOR        0x118E
+#define OBJ_EVENT_PAL_TAG_HALUNA_PROFESSOR        0x119B
 #define OBJ_EVENT_PAL_TAG_HALUNA_EBBE_M           0x118E
 #define OBJ_EVENT_PAL_TAG_HALUNA_EBBE_F           0x118F
 #define OBJ_EVENT_PAL_TAG_HALUNA_MARINA           0x1190
 #define OBJ_EVENT_PAL_TAG_HALUNA_GRAUWAL          0x1191
+#define OBJ_EVENT_PAL_TAG_HALUNA_MARLIN           0x1193
+#define OBJ_EVENT_PAL_TAG_HALUNA_BALDUR           0x1194
+#define OBJ_EVENT_PAL_TAG_HALUNA_KIANA            0x1195
+#define OBJ_EVENT_PAL_TAG_HALUNA_AURO             0x1196
+#define OBJ_EVENT_PAL_TAG_HALUNA_MAILE            0x1197
+#define OBJ_EVENT_PAL_TAG_HALUNA_KOA              0x1198
+#define OBJ_EVENT_PAL_TAG_HALUNA_NOA              0x1199
+#define OBJ_EVENT_PAL_TAG_HALUNA_LANI             0x119A
 #define OBJ_EVENT_PAL_TAG_NONE                    0x11FF
 
 // This + localId is used as the tileTag

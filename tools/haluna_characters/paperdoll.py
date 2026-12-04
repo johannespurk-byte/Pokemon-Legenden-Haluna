@@ -71,6 +71,15 @@ CHARACTERS = {
     "borea": ("leaf", "rosa", {"hat": H("e8f4ff"), "hair": H("a8d8f0"), "skin": H("f4dcd0"), "top": H("f4f8ff"), "bottom": H("6ab0e0"), "accent": H("40a0d0")}),
     "draco": ("lysandre", "maxie", {"hat": H("2a5a4a"), "hair": H("6a2a8a"), "skin": H("d8a078"), "top": H("2a6a5a"), "bottom": H("20302a"), "accent": H("e0b030")}),
     "aurelia": ("gloria", "gloria", {"hat": H("f8f4e8"), "hair": H("7a4a30"), "skin": H("e8b088"), "top": H("f8f4e8"), "bottom": H("2fb5b0"), "accent": H("e8c040")}),
+    # trial captains (overworld only)
+    "marlin": ("victor", "elio", {"hat": H("2a8ac8"), "hair": H("2a2a3a"), "skin": H("c88a60"), "top": H("8ad8f0"), "bottom": H("1a4a7a"), "accent": H("ffffff")}),
+    "baldur": ("nate", "hilbert", {"hat": H("8a5a2a"), "hair": H("2a1a10"), "skin": H("b07850"), "top": H("c8904a"), "bottom": H("5a4030"), "accent": H("8a5a2a")}),
+    "kiana": ("hilda", "selene", {"hat": H("ffd040"), "hair": H("d83020"), "skin": H("d89a70"), "top": H("ff8a40"), "bottom": H("5a2a2a"), "accent": H("ffffff")}),
+    "auro": ("lucas", "nate", {"hat": H("f4f4f0"), "hair": H("d8c070"), "skin": H("f0b888"), "top": H("70c0f0"), "bottom": H("f4f4f0"), "accent": H("2a6ab0")}),
+    "maile": ("rosa", "gloria", {"hat": H("f070a0"), "hair": H("2a6a3a"), "skin": H("c88a60"), "top": H("a8e070"), "bottom": H("3a7a3a"), "accent": H("ffffff")}),
+    "koa": ("calem", "victor", {"hat": H("e0b030"), "hair": H("3a3a3a"), "skin": H("b07850"), "top": H("b0a090"), "bottom": H("4a4440"), "accent": H("d0a040")}),
+    "noa": ("serena", "hilda", {"hat": H("f0a0d0"), "hair": H("b070e0"), "skin": H("f4d0b8"), "top": H("d090f0"), "bottom": H("4a2a6a"), "accent": H("ffffff")}),
+    "lani": ("dawn", "leaf", {"hat": H("ffffff"), "hair": H("f8b0c8"), "skin": H("d89a70"), "top": H("fff0f8"), "bottom": H("f080b0"), "accent": H("ffd0e0")}),
 }
 
 # target sheets of the NPCs (9 frames, 16x32)
@@ -94,6 +103,14 @@ NPC_SHEETS = {
     "borea": "elite_four/glacia",
     "draco": "elite_four/drake",
     "aurelia": "wallace",
+    "marlin": "frontier_brains/tucker",
+    "baldur": "frontier_brains/brandon",
+    "kiana": "frontier_brains/anabel",
+    "auro": "frontier_brains/spenser",
+    "maile": "frontier_brains/greta",
+    "koa": "frontier_brains/noland",
+    "noa": "frontier_brains/lucy",
+    "lani": "scott",
 }
 # sheets whose graphics info only uses the three standing frames (all others: 9 frames)
 NPC_FRAMES = {"gym_leaders/" + n: 3 for n in ("roxanne", "brawly", "flannery", "winona", "wattson", "tate")}
@@ -219,7 +236,8 @@ def main():
              "ebbe_m": "Ebbe-Ruepel", "ebbe_f": "Ebbe-Ruepelin", "marina": "Marina", "grauwal": "Grauwal",
              "koralia": "Koralia", "sandro": "Sandro", "helios": "Helios", "falko": "Falko", "flora": "Flora",
              "rocco": "Rocco", "selene": "Selene", "perla": "Perla", "nox": "Nox", "mara": "Mara",
-             "borea": "Borea", "draco": "Draco", "aurelia": "Aurelia"}
+             "borea": "Borea", "draco": "Draco", "aurelia": "Aurelia",
+             "marlin": "Marlin", "baldur": "Baldur", "kiana": "Kiana", "auro": "Auro", "maile": "Maile", "koa": "Koa", "noa": "Noa", "lani": "Lani"}
     cell = 3 * 16 * 4 + 16
     rows = (len(preview) + 3) // 4
     sheet = Image.new("RGB", (cell * 4, rows * (32 * 4 + 24)), (34, 40, 52))
