@@ -2,8 +2,11 @@ HalunaThermalstadt_Arena_MapScripts::
 	.byte 0
 
 HalunaThermalstadt_Arena_EventScript_Leader::
-	goto_if_unset FLAG_HALUNA_TRIAL_3, HalunaThermalstadt_Arena_EventScript_LeaderWait
-	trainerbattle_single TRAINER_FLANNERY_1, HalunaThermalstadt_Arena_Text_LeaderIntro, HalunaThermalstadt_Arena_Text_LeaderDefeat, HalunaThermalstadt_Arena_EventScript_LeaderDefeated, NO_MUSIC
+	goto_if_not_defeated TRAINER_COLE, HalunaThermalstadt_Arena_EventScript_LeaderWait
+	goto_if_not_defeated TRAINER_GERALD, HalunaThermalstadt_Arena_EventScript_LeaderWait
+	goto_if_not_defeated TRAINER_AXLE, HalunaThermalstadt_Arena_EventScript_LeaderWait
+	trainerbattle_single TRAINER_FLANNERY_1, HalunaThermalstadt_Arena_Text_LeaderIntro, HalunaThermalstadt_Arena_Text_LeaderDefeat, HalunaThermalstadt_Arena_EventScript_LeaderBeaten, NO_MUSIC
+	goto_if_unset FLAG_DEFEATED_LAVARIDGE_GYM, HalunaThermalstadt_Arena_EventScript_LeaderBeaten
 	goto_if_unset FLAG_RECEIVED_TM_OVERHEAT, HalunaThermalstadt_Arena_EventScript_GiveTM
 	msgbox HalunaThermalstadt_Arena_Text_LeaderPostBattle, MSGBOX_DEFAULT
 	release
@@ -119,15 +122,24 @@ HalunaThermalstadt_Arena_Text_KarlPost:
 	.string "Qurtel raucht mehr als jeder\n"
 	.string "Schornstein hier.$"
 
+HalunaThermalstadt_Arena_EventScript_LeaderWait::
+	msgbox HalunaThermalstadt_Arena_Text_LeaderWait, MSGBOX_NPC
+	end
+
+HalunaThermalstadt_Arena_EventScript_LeaderBeaten::
+	msgbox HalunaThermalstadt_Arena_Text_LeaderBeaten, MSGBOX_DEFAULT
+	release
+	end
+
 @ ---- island trial: Captain KIANA ----
 HalunaThermalstadt_Arena_EventScript_Captain::
 	lock
 	faceplayer
 	goto_if_set FLAG_DEFEATED_LAVARIDGE_GYM, HalunaThermalstadt_Arena_EventScript_CaptainAfter
-	goto_if_set FLAG_HALUNA_TRIAL_3, HalunaThermalstadt_Arena_EventScript_CaptainTrialDone
 	goto_if_not_defeated TRAINER_COLE, HalunaThermalstadt_Arena_EventScript_CaptainStart
 	goto_if_not_defeated TRAINER_GERALD, HalunaThermalstadt_Arena_EventScript_CaptainStart
 	goto_if_not_defeated TRAINER_AXLE, HalunaThermalstadt_Arena_EventScript_CaptainStart
+	goto_if_not_defeated TRAINER_FLANNERY_1, HalunaThermalstadt_Arena_EventScript_CaptainKing
 	msgbox HalunaThermalstadt_Arena_Text_CaptainAltar, MSGBOX_DEFAULT
 	release
 	end
@@ -137,8 +149,8 @@ HalunaThermalstadt_Arena_EventScript_CaptainStart::
 	release
 	end
 
-HalunaThermalstadt_Arena_EventScript_CaptainTrialDone::
-	msgbox HalunaThermalstadt_Arena_Text_CaptainTrialDone, MSGBOX_DEFAULT
+HalunaThermalstadt_Arena_EventScript_CaptainKing::
+	msgbox HalunaThermalstadt_Arena_Text_CaptainKing, MSGBOX_DEFAULT
 	release
 	end
 
@@ -147,16 +159,13 @@ HalunaThermalstadt_Arena_EventScript_CaptainAfter::
 	release
 	end
 
-HalunaThermalstadt_Arena_EventScript_LeaderWait::
-	msgbox HalunaThermalstadt_Arena_Text_LeaderWait, MSGBOX_NPC
-	end
-
 @ ---- the totem Pokemon at the altar ----
 HalunaThermalstadt_Arena_EventScript_Totem::
 	lock
 	goto_if_not_defeated TRAINER_COLE, HalunaThermalstadt_Arena_EventScript_TotemWait
 	goto_if_not_defeated TRAINER_GERALD, HalunaThermalstadt_Arena_EventScript_TotemWait
 	goto_if_not_defeated TRAINER_AXLE, HalunaThermalstadt_Arena_EventScript_TotemWait
+	goto_if_not_defeated TRAINER_FLANNERY_1, HalunaThermalstadt_Arena_EventScript_TotemWaitKing
 	msgbox HalunaThermalstadt_Arena_Text_TotemAppears, MSGBOX_DEFAULT
 	waitse
 	playmoncry SPECIES_SALAZZLE, CRY_MODE_ENCOUNTER
@@ -176,11 +185,16 @@ HalunaThermalstadt_Arena_EventScript_Totem::
 	removeobject VAR_LAST_TALKED
 	fadescreen FADE_FROM_BLACK
 	msgbox HalunaThermalstadt_Arena_Text_TrialCleared, MSGBOX_DEFAULT
-	release
+	goto HalunaThermalstadt_Arena_EventScript_LeaderDefeated
 	end
 
 HalunaThermalstadt_Arena_EventScript_TotemWait::
 	msgbox HalunaThermalstadt_Arena_Text_TotemWait, MSGBOX_DEFAULT
+	release
+	end
+
+HalunaThermalstadt_Arena_EventScript_TotemWaitKing::
+	msgbox HalunaThermalstadt_Arena_Text_TotemWaitKing, MSGBOX_DEFAULT
 	release
 	end
 
@@ -193,27 +207,31 @@ HalunaThermalstadt_Arena_Text_Captain:
 	.string "KIANA.\p"
 	.string "Hier beginnt die INSELPRÜFUNG\n"
 	.string "von Thermalstadt!\p"
-	.string "Besiege die drei Glutwächter in\n"
-	.string "dieser Halle. Dann ruf am Altar\l"
-	.string "das HERRSCHER-POKéMON herbei.\p"
+	.string "Besiege zuerst die drei\n"
+	.string "Glutwächter in dieser Halle.\p"
+	.string "Dann fordere Inselkönig\n"
+	.string "HELIOS heraus.\p"
+	.string "Zum Schluss wartet am Altar das\n"
+	.string "HERRSCHER-POKéMON!\p"
 	.string "Inselkönig HELIOS ist heißer als\n"
 	.string "jede Quelle in der Stadt.\p"
 	.string "Wasser-, Boden- und Gestein-\n"
 	.string "Attacken kühlen ihn ab!$"
 
-HalunaThermalstadt_Arena_Text_CaptainAltar:
+HalunaThermalstadt_Arena_Text_CaptainKing:
 	.string "Die drei Glutwächter\n"
 	.string "sind geschlagen!\p"
-	.string "Geh jetzt zum Altar ganz hinten.\n"
-	.string "Das HERRSCHER-POKéMON wartet!\p"
+	.string "Jetzt wartet Inselkönig HELIOS.\n"
+	.string "Er kämpft mit sechs Pokémon\l"
+	.string "und durchschaut jeden Trick!$"
+
+HalunaThermalstadt_Arena_Text_CaptainAltar:
+	.string "Du hast HELIOS besiegt!\p"
+	.string "Jetzt fehlt nur noch das\n"
+	.string "HERRSCHER-POKéMON am Altar.\p"
 	.string "Pass auf: Eine Aura stärkt\n"
 	.string "SP.VERT!\p"
 	.string "Fliehen kannst du nicht!$"
-
-HalunaThermalstadt_Arena_Text_CaptainTrialDone:
-	.string "Du hast meine Prüfung bestanden!\p"
-	.string "Jetzt wartet die GROSSE PRÜFUNG:\n"
-	.string "Inselkönig HELIOS!$"
 
 HalunaThermalstadt_Arena_Text_CaptainAfter:
 	.string "Unglaublich! Du hast HELIOS\n"
@@ -224,6 +242,12 @@ HalunaThermalstadt_Arena_Text_TotemWait:
 	.string "Altar…\p"
 	.string "Besiege zuerst die drei\n"
 	.string "Glutwächter von Captain KIANA!$"
+
+HalunaThermalstadt_Arena_Text_TotemWaitKing:
+	.string "Eine mächtige Aura liegt über dem\n"
+	.string "Altar…\p"
+	.string "Das HERRSCHER-POKéMON erscheint\n"
+	.string "erst, wenn HELIOS besiegt ist!$"
 
 HalunaThermalstadt_Arena_Text_TotemAppears:
 	.string "Giftiger Dampf steigt auf…\p"
@@ -238,6 +262,14 @@ HalunaThermalstadt_Arena_Text_TrialCleared:
 HalunaThermalstadt_Arena_Text_LeaderWait:
 	.string "Ich bin HELIOS, der Inselkönig\n"
 	.string "von Thermalstadt.\p"
-	.string "Die GROSSE PRÜFUNG gibt es erst,\n"
-	.string "wenn du die Prüfung von Captain\l"
-	.string "KIANA bestanden hast!$"
+	.string "Besiege zuerst die drei\n"
+	.string "Glutwächter von Captain\l"
+	.string "KIANA. Dann kämpfen wir!$"
+
+HalunaThermalstadt_Arena_Text_LeaderBeaten:
+	.string "Stark! Doch deine Prüfung ist noch\n"
+	.string "nicht vorbei.\p"
+	.string "Am Altar wartet das\n"
+	.string "HERRSCHER-POKéMON.\p"
+	.string "Besiegst du es, gehört mein\n"
+	.string "Siegel dir!$"

@@ -2,8 +2,11 @@ HalunaLianendorf_Arena_MapScripts::
 	.byte 0
 
 HalunaLianendorf_Arena_EventScript_Leader::
-	goto_if_unset FLAG_HALUNA_TRIAL_5, HalunaLianendorf_Arena_EventScript_LeaderWait
-	trainerbattle_single TRAINER_WATTSON_1, HalunaLianendorf_Arena_Text_LeaderIntro, HalunaLianendorf_Arena_Text_LeaderDefeat, HalunaLianendorf_Arena_EventScript_LeaderDefeated, NO_MUSIC
+	goto_if_not_defeated TRAINER_SHAWN, HalunaLianendorf_Arena_EventScript_LeaderWait
+	goto_if_not_defeated TRAINER_VIVIAN, HalunaLianendorf_Arena_EventScript_LeaderWait
+	goto_if_not_defeated TRAINER_BEN, HalunaLianendorf_Arena_EventScript_LeaderWait
+	trainerbattle_single TRAINER_WATTSON_1, HalunaLianendorf_Arena_Text_LeaderIntro, HalunaLianendorf_Arena_Text_LeaderDefeat, HalunaLianendorf_Arena_EventScript_LeaderBeaten, NO_MUSIC
+	goto_if_unset FLAG_DEFEATED_MAUVILLE_GYM, HalunaLianendorf_Arena_EventScript_LeaderBeaten
 	goto_if_unset FLAG_RECEIVED_TM_SHOCK_WAVE, HalunaLianendorf_Arena_EventScript_GiveTM
 	msgbox HalunaLianendorf_Arena_Text_LeaderPostBattle, MSGBOX_DEFAULT
 	release
@@ -109,15 +112,24 @@ HalunaLianendorf_Arena_Text_LukasPost:
 	.string "Respektiere die Natur. Dann\n"
 	.string "respektiert sie dich auch.$"
 
+HalunaLianendorf_Arena_EventScript_LeaderWait::
+	msgbox HalunaLianendorf_Arena_Text_LeaderWait, MSGBOX_NPC
+	end
+
+HalunaLianendorf_Arena_EventScript_LeaderBeaten::
+	msgbox HalunaLianendorf_Arena_Text_LeaderBeaten, MSGBOX_DEFAULT
+	release
+	end
+
 @ ---- island trial: Captain MAILE ----
 HalunaLianendorf_Arena_EventScript_Captain::
 	lock
 	faceplayer
 	goto_if_set FLAG_DEFEATED_MAUVILLE_GYM, HalunaLianendorf_Arena_EventScript_CaptainAfter
-	goto_if_set FLAG_HALUNA_TRIAL_5, HalunaLianendorf_Arena_EventScript_CaptainTrialDone
 	goto_if_not_defeated TRAINER_SHAWN, HalunaLianendorf_Arena_EventScript_CaptainStart
 	goto_if_not_defeated TRAINER_VIVIAN, HalunaLianendorf_Arena_EventScript_CaptainStart
 	goto_if_not_defeated TRAINER_BEN, HalunaLianendorf_Arena_EventScript_CaptainStart
+	goto_if_not_defeated TRAINER_WATTSON_1, HalunaLianendorf_Arena_EventScript_CaptainKing
 	msgbox HalunaLianendorf_Arena_Text_CaptainAltar, MSGBOX_DEFAULT
 	release
 	end
@@ -127,8 +139,8 @@ HalunaLianendorf_Arena_EventScript_CaptainStart::
 	release
 	end
 
-HalunaLianendorf_Arena_EventScript_CaptainTrialDone::
-	msgbox HalunaLianendorf_Arena_Text_CaptainTrialDone, MSGBOX_DEFAULT
+HalunaLianendorf_Arena_EventScript_CaptainKing::
+	msgbox HalunaLianendorf_Arena_Text_CaptainKing, MSGBOX_DEFAULT
 	release
 	end
 
@@ -137,16 +149,13 @@ HalunaLianendorf_Arena_EventScript_CaptainAfter::
 	release
 	end
 
-HalunaLianendorf_Arena_EventScript_LeaderWait::
-	msgbox HalunaLianendorf_Arena_Text_LeaderWait, MSGBOX_NPC
-	end
-
 @ ---- the totem Pokemon at the altar ----
 HalunaLianendorf_Arena_EventScript_Totem::
 	lock
 	goto_if_not_defeated TRAINER_SHAWN, HalunaLianendorf_Arena_EventScript_TotemWait
 	goto_if_not_defeated TRAINER_VIVIAN, HalunaLianendorf_Arena_EventScript_TotemWait
 	goto_if_not_defeated TRAINER_BEN, HalunaLianendorf_Arena_EventScript_TotemWait
+	goto_if_not_defeated TRAINER_WATTSON_1, HalunaLianendorf_Arena_EventScript_TotemWaitKing
 	msgbox HalunaLianendorf_Arena_Text_TotemAppears, MSGBOX_DEFAULT
 	waitse
 	playmoncry SPECIES_LURANTIS, CRY_MODE_ENCOUNTER
@@ -166,11 +175,16 @@ HalunaLianendorf_Arena_EventScript_Totem::
 	removeobject VAR_LAST_TALKED
 	fadescreen FADE_FROM_BLACK
 	msgbox HalunaLianendorf_Arena_Text_TrialCleared, MSGBOX_DEFAULT
-	release
+	goto HalunaLianendorf_Arena_EventScript_LeaderDefeated
 	end
 
 HalunaLianendorf_Arena_EventScript_TotemWait::
 	msgbox HalunaLianendorf_Arena_Text_TotemWait, MSGBOX_DEFAULT
+	release
+	end
+
+HalunaLianendorf_Arena_EventScript_TotemWaitKing::
+	msgbox HalunaLianendorf_Arena_Text_TotemWaitKing, MSGBOX_DEFAULT
 	release
 	end
 
@@ -183,28 +197,32 @@ HalunaLianendorf_Arena_Text_Captain:
 	.string "MAILE.\p"
 	.string "Hier beginnt die INSELPRÜFUNG\n"
 	.string "von Lianendorf!\p"
-	.string "Besiege die drei Lianengärtner in\n"
-	.string "dieser Halle. Dann ruf am Altar\l"
-	.string "das HERRSCHER-POKéMON herbei.\p"
+	.string "Besiege zuerst die drei\n"
+	.string "Lianengärtner in dieser Halle.\p"
+	.string "Dann fordere Inselkönigin\n"
+	.string "FLORA heraus.\p"
+	.string "Zum Schluss wartet am Altar das\n"
+	.string "HERRSCHER-POKéMON!\p"
 	.string "Inselkönigin FLORA ist die\n"
 	.string "Gärtnerin des Nebelwalds.\p"
 	.string "Feuer-, Flug-, Eis- und Käfer-\n"
 	.string "Attacken lassen ihre Pflanzen\l"
 	.string "welken!$"
 
-HalunaLianendorf_Arena_Text_CaptainAltar:
+HalunaLianendorf_Arena_Text_CaptainKing:
 	.string "Die drei Lianengärtner\n"
 	.string "sind geschlagen!\p"
-	.string "Geh jetzt zum Altar ganz hinten.\n"
-	.string "Das HERRSCHER-POKéMON wartet!\p"
+	.string "Jetzt wartet Inselkönigin FLORA.\n"
+	.string "Sie kämpft mit sechs Pokémon\l"
+	.string "und durchschaut jeden Trick!$"
+
+HalunaLianendorf_Arena_Text_CaptainAltar:
+	.string "Du hast FLORA besiegt!\p"
+	.string "Jetzt fehlt nur noch das\n"
+	.string "HERRSCHER-POKéMON am Altar.\p"
 	.string "Pass auf: Eine Aura stärkt\n"
 	.string "ANGR und VERT!\p"
 	.string "Fliehen kannst du nicht!$"
-
-HalunaLianendorf_Arena_Text_CaptainTrialDone:
-	.string "Du hast meine Prüfung bestanden!\p"
-	.string "Jetzt wartet die GROSSE PRÜFUNG:\n"
-	.string "Inselkönigin FLORA!$"
 
 HalunaLianendorf_Arena_Text_CaptainAfter:
 	.string "Du hast FLORA besiegt! Der\n"
@@ -215,6 +233,12 @@ HalunaLianendorf_Arena_Text_TotemWait:
 	.string "Altar…\p"
 	.string "Besiege zuerst die drei\n"
 	.string "Lianengärtner von Captain MAILE!$"
+
+HalunaLianendorf_Arena_Text_TotemWaitKing:
+	.string "Eine mächtige Aura liegt über dem\n"
+	.string "Altar…\p"
+	.string "Das HERRSCHER-POKéMON erscheint\n"
+	.string "erst, wenn FLORA besiegt ist!$"
 
 HalunaLianendorf_Arena_Text_TotemAppears:
 	.string "Blütenblätter wirbeln umher…\p"
@@ -229,6 +253,14 @@ HalunaLianendorf_Arena_Text_TrialCleared:
 HalunaLianendorf_Arena_Text_LeaderWait:
 	.string "Ich bin FLORA, die Inselkönigin\n"
 	.string "von Lianendorf.\p"
-	.string "Die GROSSE PRÜFUNG gibt es erst,\n"
-	.string "wenn du die Prüfung von Captain\l"
-	.string "MAILE bestanden hast!$"
+	.string "Besiege zuerst die drei\n"
+	.string "Lianengärtner von Captain\l"
+	.string "MAILE. Dann kämpfen wir!$"
+
+HalunaLianendorf_Arena_Text_LeaderBeaten:
+	.string "Stark! Doch deine Prüfung ist noch\n"
+	.string "nicht vorbei.\p"
+	.string "Am Altar wartet das\n"
+	.string "HERRSCHER-POKéMON.\p"
+	.string "Besiegst du es, gehört mein\n"
+	.string "Siegel dir!$"

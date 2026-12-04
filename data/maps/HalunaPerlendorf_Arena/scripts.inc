@@ -2,8 +2,11 @@ HalunaPerlendorf_Arena_MapScripts::
 	.byte 0
 
 HalunaPerlendorf_Arena_EventScript_Leader::
-	goto_if_unset FLAG_HALUNA_TRIAL_8, HalunaPerlendorf_Arena_EventScript_LeaderWait
-	trainerbattle_single TRAINER_JUAN_1, HalunaPerlendorf_Arena_Text_LeaderIntro, HalunaPerlendorf_Arena_Text_LeaderDefeat, HalunaPerlendorf_Arena_EventScript_LeaderDefeated, NO_MUSIC
+	goto_if_not_defeated TRAINER_ANDREA, HalunaPerlendorf_Arena_EventScript_LeaderWait
+	goto_if_not_defeated TRAINER_CRISSY, HalunaPerlendorf_Arena_EventScript_LeaderWait
+	goto_if_not_defeated TRAINER_BRIANNA, HalunaPerlendorf_Arena_EventScript_LeaderWait
+	trainerbattle_single TRAINER_JUAN_1, HalunaPerlendorf_Arena_Text_LeaderIntro, HalunaPerlendorf_Arena_Text_LeaderDefeat, HalunaPerlendorf_Arena_EventScript_LeaderBeaten, NO_MUSIC
+	goto_if_unset FLAG_DEFEATED_SOOTOPOLIS_GYM, HalunaPerlendorf_Arena_EventScript_LeaderBeaten
 	goto_if_unset FLAG_RECEIVED_TM_WATER_PULSE, HalunaPerlendorf_Arena_EventScript_GiveTM
 	msgbox HalunaPerlendorf_Arena_Text_LeaderPostBattle, MSGBOX_DEFAULT
 	release
@@ -111,15 +114,24 @@ HalunaPerlendorf_Arena_Text_ClaraPost:
 	.string "PERLAs Granforgita hat den\n"
 	.string "größten Hammer von allen.$"
 
+HalunaPerlendorf_Arena_EventScript_LeaderWait::
+	msgbox HalunaPerlendorf_Arena_Text_LeaderWait, MSGBOX_NPC
+	end
+
+HalunaPerlendorf_Arena_EventScript_LeaderBeaten::
+	msgbox HalunaPerlendorf_Arena_Text_LeaderBeaten, MSGBOX_DEFAULT
+	release
+	end
+
 @ ---- island trial: Captain LANI ----
 HalunaPerlendorf_Arena_EventScript_Captain::
 	lock
 	faceplayer
 	goto_if_set FLAG_DEFEATED_SOOTOPOLIS_GYM, HalunaPerlendorf_Arena_EventScript_CaptainAfter
-	goto_if_set FLAG_HALUNA_TRIAL_8, HalunaPerlendorf_Arena_EventScript_CaptainTrialDone
 	goto_if_not_defeated TRAINER_ANDREA, HalunaPerlendorf_Arena_EventScript_CaptainStart
 	goto_if_not_defeated TRAINER_CRISSY, HalunaPerlendorf_Arena_EventScript_CaptainStart
 	goto_if_not_defeated TRAINER_BRIANNA, HalunaPerlendorf_Arena_EventScript_CaptainStart
+	goto_if_not_defeated TRAINER_JUAN_1, HalunaPerlendorf_Arena_EventScript_CaptainKing
 	msgbox HalunaPerlendorf_Arena_Text_CaptainAltar, MSGBOX_DEFAULT
 	release
 	end
@@ -129,8 +141,8 @@ HalunaPerlendorf_Arena_EventScript_CaptainStart::
 	release
 	end
 
-HalunaPerlendorf_Arena_EventScript_CaptainTrialDone::
-	msgbox HalunaPerlendorf_Arena_Text_CaptainTrialDone, MSGBOX_DEFAULT
+HalunaPerlendorf_Arena_EventScript_CaptainKing::
+	msgbox HalunaPerlendorf_Arena_Text_CaptainKing, MSGBOX_DEFAULT
 	release
 	end
 
@@ -139,16 +151,13 @@ HalunaPerlendorf_Arena_EventScript_CaptainAfter::
 	release
 	end
 
-HalunaPerlendorf_Arena_EventScript_LeaderWait::
-	msgbox HalunaPerlendorf_Arena_Text_LeaderWait, MSGBOX_NPC
-	end
-
 @ ---- the totem Pokemon at the altar ----
 HalunaPerlendorf_Arena_EventScript_Totem::
 	lock
 	goto_if_not_defeated TRAINER_ANDREA, HalunaPerlendorf_Arena_EventScript_TotemWait
 	goto_if_not_defeated TRAINER_CRISSY, HalunaPerlendorf_Arena_EventScript_TotemWait
 	goto_if_not_defeated TRAINER_BRIANNA, HalunaPerlendorf_Arena_EventScript_TotemWait
+	goto_if_not_defeated TRAINER_JUAN_1, HalunaPerlendorf_Arena_EventScript_TotemWaitKing
 	msgbox HalunaPerlendorf_Arena_Text_TotemAppears, MSGBOX_DEFAULT
 	waitse
 	playmoncry SPECIES_MIMIKYU, CRY_MODE_ENCOUNTER
@@ -168,11 +177,16 @@ HalunaPerlendorf_Arena_EventScript_Totem::
 	removeobject VAR_LAST_TALKED
 	fadescreen FADE_FROM_BLACK
 	msgbox HalunaPerlendorf_Arena_Text_TrialCleared, MSGBOX_DEFAULT
-	release
+	goto HalunaPerlendorf_Arena_EventScript_LeaderDefeated
 	end
 
 HalunaPerlendorf_Arena_EventScript_TotemWait::
 	msgbox HalunaPerlendorf_Arena_Text_TotemWait, MSGBOX_DEFAULT
+	release
+	end
+
+HalunaPerlendorf_Arena_EventScript_TotemWaitKing::
+	msgbox HalunaPerlendorf_Arena_Text_TotemWaitKing, MSGBOX_DEFAULT
 	release
 	end
 
@@ -185,28 +199,32 @@ HalunaPerlendorf_Arena_Text_Captain:
 	.string "LANI.\p"
 	.string "Hier beginnt die INSELPRÜFUNG\n"
 	.string "von Perlendorf!\p"
-	.string "Besiege die drei Perlentaucher in\n"
-	.string "dieser Halle. Dann ruf am Altar\l"
-	.string "das HERRSCHER-POKéMON herbei.\p"
+	.string "Besiege zuerst die drei\n"
+	.string "Perlentaucher in dieser Halle.\p"
+	.string "Dann fordere Inselkönigin\n"
+	.string "PERLA heraus.\p"
+	.string "Zum Schluss wartet am Altar das\n"
+	.string "HERRSCHER-POKéMON!\p"
 	.string "PERLA ist die stärkste Königin\n"
 	.string "des Archipels. Ihre Fee-Pokémon\l"
 	.string "sind zäher, als sie aussehen.\p"
 	.string "Gift- und Stahl-Attacken helfen\n"
 	.string "dir hier am meisten!$"
 
-HalunaPerlendorf_Arena_Text_CaptainAltar:
+HalunaPerlendorf_Arena_Text_CaptainKing:
 	.string "Die drei Perlentaucher\n"
 	.string "sind geschlagen!\p"
-	.string "Geh jetzt zum Altar ganz hinten.\n"
-	.string "Das HERRSCHER-POKéMON wartet!\p"
+	.string "Jetzt wartet Inselkönigin PERLA.\n"
+	.string "Sie kämpft mit sechs Pokémon\l"
+	.string "und durchschaut jeden Trick!$"
+
+HalunaPerlendorf_Arena_Text_CaptainAltar:
+	.string "Du hast PERLA besiegt!\p"
+	.string "Jetzt fehlt nur noch das\n"
+	.string "HERRSCHER-POKéMON am Altar.\p"
 	.string "Pass auf: Eine Aura stärkt\n"
 	.string "ANGR, VERT und INIT!\p"
 	.string "Fliehen kannst du nicht!$"
-
-HalunaPerlendorf_Arena_Text_CaptainTrialDone:
-	.string "Du hast meine Prüfung bestanden!\p"
-	.string "Jetzt wartet die GROSSE PRÜFUNG:\n"
-	.string "Inselkönigin PERLA!$"
 
 HalunaPerlendorf_Arena_Text_CaptainAfter:
 	.string "Alle acht Siegel! Jetzt wartet\n"
@@ -217,6 +235,12 @@ HalunaPerlendorf_Arena_Text_TotemWait:
 	.string "Altar…\p"
 	.string "Besiege zuerst die drei\n"
 	.string "Perlentaucher von Captain LANI!$"
+
+HalunaPerlendorf_Arena_Text_TotemWaitKing:
+	.string "Eine mächtige Aura liegt über dem\n"
+	.string "Altar…\p"
+	.string "Das HERRSCHER-POKéMON erscheint\n"
+	.string "erst, wenn PERLA besiegt ist!$"
 
 HalunaPerlendorf_Arena_Text_TotemAppears:
 	.string "Ein Schatten huscht vorbei…\p"
@@ -231,6 +255,14 @@ HalunaPerlendorf_Arena_Text_TrialCleared:
 HalunaPerlendorf_Arena_Text_LeaderWait:
 	.string "Ich bin PERLA, die Inselkönigin\n"
 	.string "von Perlendorf.\p"
-	.string "Die GROSSE PRÜFUNG gibt es erst,\n"
-	.string "wenn du die Prüfung von Captain\l"
-	.string "LANI bestanden hast!$"
+	.string "Besiege zuerst die drei\n"
+	.string "Perlentaucher von Captain\l"
+	.string "LANI. Dann kämpfen wir!$"
+
+HalunaPerlendorf_Arena_Text_LeaderBeaten:
+	.string "Stark! Doch deine Prüfung ist noch\n"
+	.string "nicht vorbei.\p"
+	.string "Am Altar wartet das\n"
+	.string "HERRSCHER-POKéMON.\p"
+	.string "Besiegst du es, gehört mein\n"
+	.string "Siegel dir!$"

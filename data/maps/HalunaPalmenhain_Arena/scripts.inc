@@ -1,17 +1,15 @@
 HalunaPalmenhain_Arena_MapScripts::
 	.byte 0
 
-@ ---- grand trial: island queen KORALIA ----
 HalunaPalmenhain_Arena_EventScript_Leader::
-	goto_if_unset FLAG_HALUNA_TRIAL_1, HalunaPalmenhain_Arena_EventScript_LeaderWait
-	trainerbattle_single TRAINER_ROXANNE_1, HalunaPalmenhain_Arena_Text_LeaderIntro, HalunaPalmenhain_Arena_Text_LeaderDefeat, HalunaPalmenhain_Arena_EventScript_LeaderDefeated, NO_MUSIC
+	goto_if_not_defeated TRAINER_JOSH, HalunaPalmenhain_Arena_EventScript_LeaderWait
+	goto_if_not_defeated TRAINER_TOMMY, HalunaPalmenhain_Arena_EventScript_LeaderWait
+	goto_if_not_defeated TRAINER_MARC, HalunaPalmenhain_Arena_EventScript_LeaderWait
+	trainerbattle_single TRAINER_ROXANNE_1, HalunaPalmenhain_Arena_Text_LeaderIntro, HalunaPalmenhain_Arena_Text_LeaderDefeat, HalunaPalmenhain_Arena_EventScript_LeaderBeaten, NO_MUSIC
+	goto_if_unset FLAG_DEFEATED_RUSTBORO_GYM, HalunaPalmenhain_Arena_EventScript_LeaderBeaten
 	goto_if_unset FLAG_RECEIVED_TM_ROCK_TOMB, HalunaPalmenhain_Arena_EventScript_GiveTM
 	msgbox HalunaPalmenhain_Arena_Text_LeaderPostBattle, MSGBOX_DEFAULT
 	release
-	end
-
-HalunaPalmenhain_Arena_EventScript_LeaderWait::
-	msgbox HalunaPalmenhain_Arena_Text_LeaderWait, MSGBOX_NPC
 	end
 
 HalunaPalmenhain_Arena_EventScript_LeaderDefeated::
@@ -34,72 +32,6 @@ HalunaPalmenhain_Arena_EventScript_GiveTM::
 	release
 	end
 
-@ ---- island trial: Captain MARLIN ----
-HalunaPalmenhain_Arena_EventScript_Captain::
-	lock
-	faceplayer
-	goto_if_set FLAG_DEFEATED_RUSTBORO_GYM, HalunaPalmenhain_Arena_EventScript_CaptainAfter
-	goto_if_set FLAG_HALUNA_TRIAL_1, HalunaPalmenhain_Arena_EventScript_CaptainTrialDone
-	goto_if_not_defeated TRAINER_JOSH, HalunaPalmenhain_Arena_EventScript_CaptainStart
-	goto_if_not_defeated TRAINER_TOMMY, HalunaPalmenhain_Arena_EventScript_CaptainStart
-	goto_if_not_defeated TRAINER_MARC, HalunaPalmenhain_Arena_EventScript_CaptainStart
-	msgbox HalunaPalmenhain_Arena_Text_CaptainAltar, MSGBOX_DEFAULT
-	release
-	end
-
-HalunaPalmenhain_Arena_EventScript_CaptainStart::
-	msgbox HalunaPalmenhain_Arena_Text_Captain, MSGBOX_DEFAULT
-	release
-	end
-
-HalunaPalmenhain_Arena_EventScript_CaptainTrialDone::
-	msgbox HalunaPalmenhain_Arena_Text_CaptainTrialDone, MSGBOX_DEFAULT
-	release
-	end
-
-HalunaPalmenhain_Arena_EventScript_CaptainAfter::
-	msgbox HalunaPalmenhain_Arena_Text_CaptainAfter, MSGBOX_DEFAULT
-	release
-	end
-
-@ ---- the totem Pokemon at the altar ----
-HalunaPalmenhain_Arena_EventScript_Totem::
-	lock
-	goto_if_not_defeated TRAINER_JOSH, HalunaPalmenhain_Arena_EventScript_TotemWait
-	goto_if_not_defeated TRAINER_TOMMY, HalunaPalmenhain_Arena_EventScript_TotemWait
-	goto_if_not_defeated TRAINER_MARC, HalunaPalmenhain_Arena_EventScript_TotemWait
-	msgbox HalunaPalmenhain_Arena_Text_TotemAppears, MSGBOX_DEFAULT
-	waitse
-	playmoncry SPECIES_ARAQUANID, CRY_MODE_ENCOUNTER
-	delay 40
-	waitmoncry
-	setflag FLAG_HALUNA_TOTEM_BATTLE
-	settotemboost B_POSITION_OPPONENT_LEFT, 0, 1, 0, 0, 1
-	setwildbattle SPECIES_ARAQUANID, 15
-	setflag FLAG_SYS_CTRL_OBJ_DELETE
-	dowildbattle
-	clearflag FLAG_SYS_CTRL_OBJ_DELETE
-	clearflag FLAG_HALUNA_TOTEM_BATTLE
-	specialvar VAR_RESULT, GetBattleOutcome
-	goto_if_eq VAR_RESULT, B_OUTCOME_PLAYER_TELEPORTED, HalunaPalmenhain_Arena_EventScript_TotemStay
-	setflag FLAG_HALUNA_TRIAL_1
-	fadescreen FADE_TO_BLACK
-	removeobject VAR_LAST_TALKED
-	fadescreen FADE_FROM_BLACK
-	msgbox HalunaPalmenhain_Arena_Text_TrialCleared, MSGBOX_DEFAULT
-	release
-	end
-
-HalunaPalmenhain_Arena_EventScript_TotemWait::
-	msgbox HalunaPalmenhain_Arena_Text_TotemWait, MSGBOX_DEFAULT
-	release
-	end
-
-HalunaPalmenhain_Arena_EventScript_TotemStay::
-	release
-	end
-
-@ ---- trial trainers ----
 HalunaPalmenhain_Arena_EventScript_Jannik::
 	trainerbattle_single TRAINER_JOSH, HalunaPalmenhain_Arena_Text_JannikIntro, HalunaPalmenhain_Arena_Text_JannikDefeat
 	msgbox HalunaPalmenhain_Arena_Text_JannikPost, MSGBOX_AUTOCLOSE
@@ -115,59 +47,9 @@ HalunaPalmenhain_Arena_EventScript_Bernd::
 	msgbox HalunaPalmenhain_Arena_Text_BerndPost, MSGBOX_AUTOCLOSE
 	end
 
-HalunaPalmenhain_Arena_Text_Captain:
-	.string "Willkommen! Ich bin Captain\n"
-	.string "MARLIN.\p"
-	.string "Hier beginnt die INSELPRÜFUNG\n"
-	.string "von Palmenhain!\p"
-	.string "Besiege die drei Wellenreiter in\n"
-	.string "dieser Halle. Dann ruf am Altar\l"
-	.string "das HERRSCHER-POKéMON herbei.\p"
-	.string "Pflanzen- und Elektro-Attacken\n"
-	.string "sind hier Gold wert!$"
-
-HalunaPalmenhain_Arena_Text_CaptainAltar:
-	.string "Alle drei Wellenreiter geschlagen!\p"
-	.string "Geh jetzt zum Altar ganz hinten.\n"
-	.string "Das HERRSCHER-POKéMON wartet!\p"
-	.string "Pass auf: Eine Aura stärkt es,\n"
-	.string "und fliehen kannst du nicht!$"
-
-HalunaPalmenhain_Arena_Text_CaptainTrialDone:
-	.string "Du hast meine Prüfung bestanden!\p"
-	.string "Jetzt wartet die GROSSE PRÜFUNG:\n"
-	.string "Inselkönigin KORALIA!$"
-
-HalunaPalmenhain_Arena_Text_CaptainAfter:
-	.string "Das KORALLENSIEGEL! Du bist\n"
-	.string "bereit für die nächste Insel!$"
-
-HalunaPalmenhain_Arena_Text_TotemWait:
-	.string "Eine mächtige Aura liegt über dem\n"
-	.string "Altar…\p"
-	.string "Besiege zuerst die drei Wellen-\n"
-	.string "reiter von Captain MARLIN!$"
-
-HalunaPalmenhain_Arena_Text_TotemAppears:
-	.string "Das Wasser am Altar schäumt auf…\p"
-	.string "Das HERRSCHER-POKéMON erscheint!$"
-
-HalunaPalmenhain_Arena_Text_TrialCleared:
-	.string "Das HERRSCHER-POKéMON zieht sich\n"
-	.string "ins Riff zurück.\p"
-	.string "Die INSELPRÜFUNG von Palmenhain\n"
-	.string "ist bestanden!$"
-
-HalunaPalmenhain_Arena_Text_LeaderWait:
-	.string "Ich bin KORALIA, die Inselkönigin\n"
-	.string "von Palmenhain.\p"
-	.string "Die GROSSE PRÜFUNG gibt es erst,\n"
-	.string "wenn du die Prüfung von Captain\l"
-	.string "MARLIN bestanden hast!$"
-
 HalunaPalmenhain_Arena_Text_LeaderIntro:
-	.string "Du hast das HERRSCHER-POKéMON\n"
-	.string "bezwungen! Nicht schlecht.\p"
+	.string "Du hast die Wellenreiter von\n"
+	.string "Captain MARLIN geschlagen!\p"
 	.string "Ich bin KORALIA, die Inselkönigin\n"
 	.string "von Palmenhain.\p"
 	.string "Meine Pokémon sind mit den Wellen\n"
@@ -229,3 +111,155 @@ HalunaPalmenhain_Arena_Text_BerndDefeat:
 HalunaPalmenhain_Arena_Text_BerndPost:
 	.string "Geduld ist alles. Beim Angeln und\n"
 	.string "bei der Inselprüfung.$"
+
+HalunaPalmenhain_Arena_EventScript_LeaderWait::
+	msgbox HalunaPalmenhain_Arena_Text_LeaderWait, MSGBOX_NPC
+	end
+
+HalunaPalmenhain_Arena_EventScript_LeaderBeaten::
+	msgbox HalunaPalmenhain_Arena_Text_LeaderBeaten, MSGBOX_DEFAULT
+	release
+	end
+
+@ ---- island trial: Captain MARLIN ----
+HalunaPalmenhain_Arena_EventScript_Captain::
+	lock
+	faceplayer
+	goto_if_set FLAG_DEFEATED_RUSTBORO_GYM, HalunaPalmenhain_Arena_EventScript_CaptainAfter
+	goto_if_not_defeated TRAINER_JOSH, HalunaPalmenhain_Arena_EventScript_CaptainStart
+	goto_if_not_defeated TRAINER_TOMMY, HalunaPalmenhain_Arena_EventScript_CaptainStart
+	goto_if_not_defeated TRAINER_MARC, HalunaPalmenhain_Arena_EventScript_CaptainStart
+	goto_if_not_defeated TRAINER_ROXANNE_1, HalunaPalmenhain_Arena_EventScript_CaptainKing
+	msgbox HalunaPalmenhain_Arena_Text_CaptainAltar, MSGBOX_DEFAULT
+	release
+	end
+
+HalunaPalmenhain_Arena_EventScript_CaptainStart::
+	msgbox HalunaPalmenhain_Arena_Text_Captain, MSGBOX_DEFAULT
+	release
+	end
+
+HalunaPalmenhain_Arena_EventScript_CaptainKing::
+	msgbox HalunaPalmenhain_Arena_Text_CaptainKing, MSGBOX_DEFAULT
+	release
+	end
+
+HalunaPalmenhain_Arena_EventScript_CaptainAfter::
+	msgbox HalunaPalmenhain_Arena_Text_CaptainAfter, MSGBOX_DEFAULT
+	release
+	end
+
+@ ---- the totem Pokemon at the altar ----
+HalunaPalmenhain_Arena_EventScript_Totem::
+	lock
+	goto_if_not_defeated TRAINER_JOSH, HalunaPalmenhain_Arena_EventScript_TotemWait
+	goto_if_not_defeated TRAINER_TOMMY, HalunaPalmenhain_Arena_EventScript_TotemWait
+	goto_if_not_defeated TRAINER_MARC, HalunaPalmenhain_Arena_EventScript_TotemWait
+	goto_if_not_defeated TRAINER_ROXANNE_1, HalunaPalmenhain_Arena_EventScript_TotemWaitKing
+	msgbox HalunaPalmenhain_Arena_Text_TotemAppears, MSGBOX_DEFAULT
+	waitse
+	playmoncry SPECIES_ARAQUANID, CRY_MODE_ENCOUNTER
+	delay 40
+	waitmoncry
+	setflag FLAG_HALUNA_TOTEM_BATTLE
+	settotemboost B_POSITION_OPPONENT_LEFT, 0, 1, 0, 0, 1
+	setwildbattle SPECIES_ARAQUANID, 15
+	setflag FLAG_SYS_CTRL_OBJ_DELETE
+	dowildbattle
+	clearflag FLAG_SYS_CTRL_OBJ_DELETE
+	clearflag FLAG_HALUNA_TOTEM_BATTLE
+	specialvar VAR_RESULT, GetBattleOutcome
+	goto_if_eq VAR_RESULT, B_OUTCOME_PLAYER_TELEPORTED, HalunaPalmenhain_Arena_EventScript_TotemStay
+	setflag FLAG_HALUNA_TRIAL_1
+	fadescreen FADE_TO_BLACK
+	removeobject VAR_LAST_TALKED
+	fadescreen FADE_FROM_BLACK
+	msgbox HalunaPalmenhain_Arena_Text_TrialCleared, MSGBOX_DEFAULT
+	goto HalunaPalmenhain_Arena_EventScript_LeaderDefeated
+	end
+
+HalunaPalmenhain_Arena_EventScript_TotemWait::
+	msgbox HalunaPalmenhain_Arena_Text_TotemWait, MSGBOX_DEFAULT
+	release
+	end
+
+HalunaPalmenhain_Arena_EventScript_TotemWaitKing::
+	msgbox HalunaPalmenhain_Arena_Text_TotemWaitKing, MSGBOX_DEFAULT
+	release
+	end
+
+HalunaPalmenhain_Arena_EventScript_TotemStay::
+	release
+	end
+
+HalunaPalmenhain_Arena_Text_Captain:
+	.string "Willkommen! Ich bin Captain\n"
+	.string "MARLIN.\p"
+	.string "Hier beginnt die INSELPRÜFUNG\n"
+	.string "von Palmenhain!\p"
+	.string "Besiege zuerst die drei\n"
+	.string "Wellenreiter in dieser Halle.\p"
+	.string "Dann fordere Inselkönigin\n"
+	.string "KORALIA heraus.\p"
+	.string "Zum Schluss wartet am Altar das\n"
+	.string "HERRSCHER-POKéMON!\p"
+	.string "Inselkönigin KORALIA setzt auf\n"
+	.string "Wasser-Pokémon.\p"
+	.string "Pflanzen- und Elektro-Attacken\n"
+	.string "sind hier Gold wert!$"
+
+HalunaPalmenhain_Arena_Text_CaptainKing:
+	.string "Die drei Wellenreiter\n"
+	.string "sind geschlagen!\p"
+	.string "Jetzt wartet Inselkönigin KORALIA.\n"
+	.string "Sie kämpft mit sechs Pokémon\l"
+	.string "und durchschaut jeden Trick!$"
+
+HalunaPalmenhain_Arena_Text_CaptainAltar:
+	.string "Du hast KORALIA besiegt!\p"
+	.string "Jetzt fehlt nur noch das\n"
+	.string "HERRSCHER-POKéMON am Altar.\p"
+	.string "Pass auf: Eine Aura stärkt\n"
+	.string "VERT und SP.VERT!\p"
+	.string "Fliehen kannst du nicht!$"
+
+HalunaPalmenhain_Arena_Text_CaptainAfter:
+	.string "Das KORALLENSIEGEL! Du bist\n"
+	.string "bereit für die nächste Insel!$"
+
+HalunaPalmenhain_Arena_Text_TotemWait:
+	.string "Eine mächtige Aura liegt über dem\n"
+	.string "Altar…\p"
+	.string "Besiege zuerst die drei\n"
+	.string "Wellenreiter von Captain MARLIN!$"
+
+HalunaPalmenhain_Arena_Text_TotemWaitKing:
+	.string "Eine mächtige Aura liegt über dem\n"
+	.string "Altar…\p"
+	.string "Das HERRSCHER-POKéMON erscheint\n"
+	.string "erst, wenn KORALIA besiegt ist!$"
+
+HalunaPalmenhain_Arena_Text_TotemAppears:
+	.string "Das Wasser am Altar schäumt auf…\p"
+	.string "Das HERRSCHER-POKéMON erscheint!$"
+
+HalunaPalmenhain_Arena_Text_TrialCleared:
+	.string "Das HERRSCHER-POKéMON zieht sich\n"
+	.string "zurück.\p"
+	.string "Die INSELPRÜFUNG von Palmenhain\n"
+	.string "ist bestanden!$"
+
+HalunaPalmenhain_Arena_Text_LeaderWait:
+	.string "Ich bin KORALIA, die Inselkönigin\n"
+	.string "von Palmenhain.\p"
+	.string "Besiege zuerst die drei\n"
+	.string "Wellenreiter von Captain\l"
+	.string "MARLIN. Dann kämpfen wir!$"
+
+HalunaPalmenhain_Arena_Text_LeaderBeaten:
+	.string "Stark! Doch deine Prüfung ist noch\n"
+	.string "nicht vorbei.\p"
+	.string "Am Altar wartet das\n"
+	.string "HERRSCHER-POKéMON.\p"
+	.string "Besiegst du es, gehört mein\n"
+	.string "Siegel dir!$"

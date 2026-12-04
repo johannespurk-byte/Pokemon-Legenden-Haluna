@@ -3773,11 +3773,16 @@ def gym_trainer(gfx, src, script):
     return o
 
 
-# Island trials (islands 2-8): the gym guide becomes the trial captain, the three gym trainers
-# are the captain's trial, then the totem Pokemon waits two steps in front of the king / queen.
+# Island trials: the gym guide becomes the trial captain, the three gym trainers are the captain's
+# trial, then the king / queen (six Pokemon, smart AI), then the totem Pokemon two steps in front of
+# them; beating the totem gives the seal.
 # island n -> map prefix, town, king / queen, title, defeated flag, trial trainers, captain name,
 # captain graphics, name of the trial group, totem species, level, aura (atk, def, spe, spa, spd)
 ISLAND_TRIALS = {
+    "HalunaPalmenhain_Arena": (1, "Palmenhain", "KORALIA", "Inselkönigin", "FLAG_DEFEATED_RUSTBORO_GYM",
+                               ("TRAINER_JOSH", "TRAINER_TOMMY", "TRAINER_MARC"), "MARLIN",
+                               "OBJ_EVENT_GFX_SWIMMER_M", "Wellenreiter", "ARAQUANID", 15, (0, 1, 0, 0, 1),
+                               "Das Wasser am Altar schäumt auf…"),
     "HalunaAschental_Arena": (2, "Aschental", "SANDRO", "Inselkönig", "FLAG_DEFEATED_DEWFORD_GYM",
                               ("TRAINER_TAKAO", "TRAINER_JOCELYN", "TRAINER_LAURA"), "BALDUR",
                               "OBJ_EVENT_GFX_BLACK_BELT", "Aschenwanderer", "PALOSSAND", 21, (0, 1, 0, 0, 0),
@@ -3823,35 +3828,53 @@ def trial_objects(P, objs, leader, guide):
 
 
 def trial_scripts(P, scripts):
-    """turns gym scripts into an island trial: captain + totem before the grand trial"""
+    """turns gym scripts into an island trial:
+    captain's three trial trainers -> king / queen (six Pokemon, smart AI) -> totem Pokemon -> seal"""
     n, town, king, title, defeated, trainers, captain, _, group, species, level, aura, omen = ISLAND_TRIALS[P]
     trial = f"FLAG_HALUNA_TRIAL_{n}"
+    king_id = re.search(rf"^{P}_EventScript_Leader::\n(?:.*\n)*?\ttrainerbattle_single (\w+),", scripts, re.M).group(1)
+    checks = "".join(f"\tgoto_if_not_defeated {tr}, {P}_EventScript_{{dest}}\n" for tr in trainers)
+    # king / queen: only after the three trial trainers; beating them opens the altar, the seal
+    # comes with the totem (the old badge script LeaderDefeated runs after the totem battle)
     lead = P + "_EventScript_Leader::\n"
     assert lead in scripts
-    scripts = scripts.replace(lead, lead + f"\tgoto_if_unset {trial}, {P}_EventScript_LeaderWait\n", 1)
+    scripts = scripts.replace(lead, lead + checks.format(dest="LeaderWait"), 1)
+    old = f"{P}_EventScript_LeaderDefeated, NO_MUSIC\n"
+    assert old in scripts
+    scripts = scripts.replace(old, f"{P}_EventScript_LeaderBeaten, NO_MUSIC\n"
+                                   f"\tgoto_if_unset {defeated}, {P}_EventScript_LeaderBeaten\n", 1)
     # the guide's type hint (without the greeting) and the after-text go to the captain
     m = re.search(rf"^{P}_Text_Guide:\n((?:\t\.string .*\n?)+)", scripts, re.M)
     hint = [l for l in m.group(1).splitlines() if l.strip()]
-    hint = hint[1:] if "angehender Champ" in hint[0] else hint
-    hint = "\n".join(hint)
+    hint = "\n".join(hint[1:] if "angehender Champ" in hint[0] else hint)
     m2 = re.search(rf"^{P}_Text_GuideAfter:\n((?:\t\.string .*\n?)+)", scripts, re.M)
     after = m2.group(1).rstrip("\n")
     for lab in ("EventScript_GuideAfter", "EventScript_Guide", "Text_GuideAfter", "Text_Guide"):
         scripts = re.sub(rf"^{P}_{lab}:+\n(?:.+\n?)*?(?=\n|\Z)", "", scripts, flags=re.M)
     scripts = re.sub(r"\n{3,}", "\n\n", scripts).rstrip("\n") + "\n"
-    checks = "".join(f"\tgoto_if_not_defeated {tr}, {P}_EventScript_{{dest}}\n" for tr in trainers)
     boost = ", ".join(str(v) for v in aura)
     stats = [STAT_NAMES[i] for i, v in enumerate(aura) if v]
     aura_txt = stats[0] if len(stats) == 1 else ", ".join(stats[:-1]) + " und " + stats[-1]
-    nom = "die" if title.endswith("in") else "der"
+    queen = title.endswith("in")
+    nom = "die" if queen else "der"
+    pron = "Sie" if queen else "Er"
     return scripts + f"""
+{P}_EventScript_LeaderWait::
+	msgbox {P}_Text_LeaderWait, MSGBOX_NPC
+	end
+
+{P}_EventScript_LeaderBeaten::
+	msgbox {P}_Text_LeaderBeaten, MSGBOX_DEFAULT
+	release
+	end
+
 @ ---- island trial: Captain {captain} ----
 {P}_EventScript_Captain::
 	lock
 	faceplayer
 	goto_if_set {defeated}, {P}_EventScript_CaptainAfter
-	goto_if_set {trial}, {P}_EventScript_CaptainTrialDone
-{checks.format(dest="CaptainStart")}	msgbox {P}_Text_CaptainAltar, MSGBOX_DEFAULT
+{checks.format(dest="CaptainStart")}	goto_if_not_defeated {king_id}, {P}_EventScript_CaptainKing
+	msgbox {P}_Text_CaptainAltar, MSGBOX_DEFAULT
 	release
 	end
 
@@ -3860,8 +3883,8 @@ def trial_scripts(P, scripts):
 	release
 	end
 
-{P}_EventScript_CaptainTrialDone::
-	msgbox {P}_Text_CaptainTrialDone, MSGBOX_DEFAULT
+{P}_EventScript_CaptainKing::
+	msgbox {P}_Text_CaptainKing, MSGBOX_DEFAULT
 	release
 	end
 
@@ -3870,14 +3893,11 @@ def trial_scripts(P, scripts):
 	release
 	end
 
-{P}_EventScript_LeaderWait::
-	msgbox {P}_Text_LeaderWait, MSGBOX_NPC
-	end
-
 @ ---- the totem Pokemon at the altar ----
 {P}_EventScript_Totem::
 	lock
-{checks.format(dest="TotemWait")}	msgbox {P}_Text_TotemAppears, MSGBOX_DEFAULT
+{checks.format(dest="TotemWait")}	goto_if_not_defeated {king_id}, {P}_EventScript_TotemWaitKing
+	msgbox {P}_Text_TotemAppears, MSGBOX_DEFAULT
 	waitse
 	playmoncry SPECIES_{species}, CRY_MODE_ENCOUNTER
 	delay 40
@@ -3896,11 +3916,16 @@ def trial_scripts(P, scripts):
 	removeobject VAR_LAST_TALKED
 	fadescreen FADE_FROM_BLACK
 	msgbox {P}_Text_TrialCleared, MSGBOX_DEFAULT
-	release
+	goto {P}_EventScript_LeaderDefeated
 	end
 
 {P}_EventScript_TotemWait::
 	msgbox {P}_Text_TotemWait, MSGBOX_DEFAULT
+	release
+	end
+
+{P}_EventScript_TotemWaitKing::
+	msgbox {P}_Text_TotemWaitKing, MSGBOX_DEFAULT
 	release
 	end
 
@@ -3913,24 +3938,28 @@ def trial_scripts(P, scripts):
 	.string "{captain}.\\p"
 	.string "Hier beginnt die INSELPRÜFUNG\\n"
 	.string "von {town}!\\p"
-	.string "Besiege die drei {group} in\\n"
-	.string "dieser Halle. Dann ruf am Altar\\l"
-	.string "das HERRSCHER-POKéMON herbei.\\p"
+	.string "Besiege zuerst die drei\\n"
+	.string "{group} in dieser Halle.\\p"
+	.string "Dann fordere {title}\\n"
+	.string "{king} heraus.\\p"
+	.string "Zum Schluss wartet am Altar das\\n"
+	.string "HERRSCHER-POKéMON!\\p"
 {hint}
 
-{P}_Text_CaptainAltar:
+{P}_Text_CaptainKing:
 	.string "Die drei {group}\\n"
 	.string "sind geschlagen!\\p"
-	.string "Geh jetzt zum Altar ganz hinten.\\n"
-	.string "Das HERRSCHER-POKéMON wartet!\\p"
+	.string "Jetzt wartet {title} {king}.\\n"
+	.string "{pron} kämpft mit sechs Pokémon\\l"
+	.string "und durchschaut jeden Trick!$"
+
+{P}_Text_CaptainAltar:
+	.string "Du hast {king} besiegt!\\p"
+	.string "Jetzt fehlt nur noch das\\n"
+	.string "HERRSCHER-POKéMON am Altar.\\p"
 	.string "Pass auf: Eine Aura stärkt\\n"
 	.string "{aura_txt}!\\p"
 	.string "Fliehen kannst du nicht!$"
-
-{P}_Text_CaptainTrialDone:
-	.string "Du hast meine Prüfung bestanden!\\p"
-	.string "Jetzt wartet die GROSSE PRÜFUNG:\\n"
-	.string "{title} {king}!$"
 
 {P}_Text_CaptainAfter:
 {after}
@@ -3940,6 +3969,12 @@ def trial_scripts(P, scripts):
 	.string "Altar…\\p"
 	.string "Besiege zuerst die drei\\n"
 	.string "{group} von Captain {captain}!$"
+
+{P}_Text_TotemWaitKing:
+	.string "Eine mächtige Aura liegt über dem\\n"
+	.string "Altar…\\p"
+	.string "Das HERRSCHER-POKéMON erscheint\\n"
+	.string "erst, wenn {king} besiegt ist!$"
 
 {P}_Text_TotemAppears:
 	.string "{omen}\\p"
@@ -3954,45 +3989,44 @@ def trial_scripts(P, scripts):
 {P}_Text_LeaderWait:
 	.string "Ich bin {king}, {nom} {title}\\n"
 	.string "von {town}.\\p"
-	.string "Die GROSSE PRÜFUNG gibt es erst,\\n"
-	.string "wenn du die Prüfung von Captain\\l"
-	.string "{captain} bestanden hast!$"
+	.string "Besiege zuerst die drei\\n"
+	.string "{group} von Captain\\l"
+	.string "{captain}. Dann kämpfen wir!$"
+
+{P}_Text_LeaderBeaten:
+	.string "Stark! Doch deine Prüfung ist noch\\n"
+	.string "nicht vorbei.\\p"
+	.string "Am Altar wartet das\\n"
+	.string "HERRSCHER-POKéMON.\\p"
+	.string "Besiegst du es, gehört mein\\n"
+	.string "Siegel dir!$"
 """
 
 
 def palmenhain_arena():
-    """Island trial of Palmenhain: Captain MARLIN's trial (three trial trainers, then the totem
-    Pokemon at the altar), then the grand trial against island queen KORALIA."""
+    """Island trial of Palmenhain (see ISLAND_TRIALS)."""
     P = "HalunaPalmenhain_Arena"
     with open(path("data", "maps", "RustboroCity_Gym", "map.json"), encoding="utf-8") as f:
         src = json.load(f)["object_events"]
     leader, josh, tommy, guide, marc = src
-    totem = npc("OBJ_EVENT_GFX_SPECIES(ARAQUANID)", 5, 4, "MOVEMENT_TYPE_FACE_DOWN", 0, 0,
-                P + "_EventScript_Totem", elevation=leader["elevation"], flag="FLAG_HALUNA_TRIAL_1")
     objs = [gym_trainer("OBJ_EVENT_GFX_ROXANNE", leader, P + "_EventScript_Leader"),
             gym_trainer("OBJ_EVENT_GFX_SAILOR", josh, P + "_EventScript_Jannik"),
             gym_trainer("OBJ_EVENT_GFX_TUBER_F", tommy, P + "_EventScript_Lotta"),
-            gym_trainer("OBJ_EVENT_GFX_SWIMMER_M", guide, P + "_EventScript_Captain"),
-            gym_trainer("OBJ_EVENT_GFX_FISHERMAN", marc, P + "_EventScript_Bernd"),
-            totem]
+            gym_trainer("OBJ_EVENT_GFX_MAN_2", guide, P + "_EventScript_Guide"),
+            gym_trainer("OBJ_EVENT_GFX_FISHERMAN", marc, P + "_EventScript_Bernd")]
     return interior(P, "MAP_HALUNA_PALMENHAIN_ARENA", "RustboroCity_Gym", "MAP_HALUNA_PALMENHAIN", 3,
-                    "MAPSEC_HALUNA_PALMENHAIN", "MUS_GYM", objs, scripts=PALMENHAIN_ARENA_SCRIPTS)
+                    "MAPSEC_HALUNA_PALMENHAIN", "MUS_GYM", trial_objects(P, objs, leader, guide),
+                    scripts=trial_scripts(P, PALMENHAIN_ARENA_SCRIPTS))
 
 
 PALMENHAIN_ARENA_SCRIPTS = """HalunaPalmenhain_Arena_MapScripts::
 	.byte 0
 
-@ ---- grand trial: island queen KORALIA ----
 HalunaPalmenhain_Arena_EventScript_Leader::
-	goto_if_unset FLAG_HALUNA_TRIAL_1, HalunaPalmenhain_Arena_EventScript_LeaderWait
 	trainerbattle_single TRAINER_ROXANNE_1, HalunaPalmenhain_Arena_Text_LeaderIntro, HalunaPalmenhain_Arena_Text_LeaderDefeat, HalunaPalmenhain_Arena_EventScript_LeaderDefeated, NO_MUSIC
 	goto_if_unset FLAG_RECEIVED_TM_ROCK_TOMB, HalunaPalmenhain_Arena_EventScript_GiveTM
 	msgbox HalunaPalmenhain_Arena_Text_LeaderPostBattle, MSGBOX_DEFAULT
 	release
-	end
-
-HalunaPalmenhain_Arena_EventScript_LeaderWait::
-	msgbox HalunaPalmenhain_Arena_Text_LeaderWait, MSGBOX_NPC
 	end
 
 HalunaPalmenhain_Arena_EventScript_LeaderDefeated::
@@ -4015,72 +4049,6 @@ HalunaPalmenhain_Arena_EventScript_GiveTM::
 	release
 	end
 
-@ ---- island trial: Captain MARLIN ----
-HalunaPalmenhain_Arena_EventScript_Captain::
-	lock
-	faceplayer
-	goto_if_set FLAG_DEFEATED_RUSTBORO_GYM, HalunaPalmenhain_Arena_EventScript_CaptainAfter
-	goto_if_set FLAG_HALUNA_TRIAL_1, HalunaPalmenhain_Arena_EventScript_CaptainTrialDone
-	goto_if_not_defeated TRAINER_JOSH, HalunaPalmenhain_Arena_EventScript_CaptainStart
-	goto_if_not_defeated TRAINER_TOMMY, HalunaPalmenhain_Arena_EventScript_CaptainStart
-	goto_if_not_defeated TRAINER_MARC, HalunaPalmenhain_Arena_EventScript_CaptainStart
-	msgbox HalunaPalmenhain_Arena_Text_CaptainAltar, MSGBOX_DEFAULT
-	release
-	end
-
-HalunaPalmenhain_Arena_EventScript_CaptainStart::
-	msgbox HalunaPalmenhain_Arena_Text_Captain, MSGBOX_DEFAULT
-	release
-	end
-
-HalunaPalmenhain_Arena_EventScript_CaptainTrialDone::
-	msgbox HalunaPalmenhain_Arena_Text_CaptainTrialDone, MSGBOX_DEFAULT
-	release
-	end
-
-HalunaPalmenhain_Arena_EventScript_CaptainAfter::
-	msgbox HalunaPalmenhain_Arena_Text_CaptainAfter, MSGBOX_DEFAULT
-	release
-	end
-
-@ ---- the totem Pokemon at the altar ----
-HalunaPalmenhain_Arena_EventScript_Totem::
-	lock
-	goto_if_not_defeated TRAINER_JOSH, HalunaPalmenhain_Arena_EventScript_TotemWait
-	goto_if_not_defeated TRAINER_TOMMY, HalunaPalmenhain_Arena_EventScript_TotemWait
-	goto_if_not_defeated TRAINER_MARC, HalunaPalmenhain_Arena_EventScript_TotemWait
-	msgbox HalunaPalmenhain_Arena_Text_TotemAppears, MSGBOX_DEFAULT
-	waitse
-	playmoncry SPECIES_ARAQUANID, CRY_MODE_ENCOUNTER
-	delay 40
-	waitmoncry
-	setflag FLAG_HALUNA_TOTEM_BATTLE
-	settotemboost B_POSITION_OPPONENT_LEFT, 0, 1, 0, 0, 1
-	setwildbattle SPECIES_ARAQUANID, 15
-	setflag FLAG_SYS_CTRL_OBJ_DELETE
-	dowildbattle
-	clearflag FLAG_SYS_CTRL_OBJ_DELETE
-	clearflag FLAG_HALUNA_TOTEM_BATTLE
-	specialvar VAR_RESULT, GetBattleOutcome
-	goto_if_eq VAR_RESULT, B_OUTCOME_PLAYER_TELEPORTED, HalunaPalmenhain_Arena_EventScript_TotemStay
-	setflag FLAG_HALUNA_TRIAL_1
-	fadescreen FADE_TO_BLACK
-	removeobject VAR_LAST_TALKED
-	fadescreen FADE_FROM_BLACK
-	msgbox HalunaPalmenhain_Arena_Text_TrialCleared, MSGBOX_DEFAULT
-	release
-	end
-
-HalunaPalmenhain_Arena_EventScript_TotemWait::
-	msgbox HalunaPalmenhain_Arena_Text_TotemWait, MSGBOX_DEFAULT
-	release
-	end
-
-HalunaPalmenhain_Arena_EventScript_TotemStay::
-	release
-	end
-
-@ ---- trial trainers ----
 HalunaPalmenhain_Arena_EventScript_Jannik::
 	trainerbattle_single TRAINER_JOSH, HalunaPalmenhain_Arena_Text_JannikIntro, HalunaPalmenhain_Arena_Text_JannikDefeat
 	msgbox HalunaPalmenhain_Arena_Text_JannikPost, MSGBOX_AUTOCLOSE
@@ -4096,59 +4064,9 @@ HalunaPalmenhain_Arena_EventScript_Bernd::
 	msgbox HalunaPalmenhain_Arena_Text_BerndPost, MSGBOX_AUTOCLOSE
 	end
 
-HalunaPalmenhain_Arena_Text_Captain:
-	.string "Willkommen! Ich bin Captain\\n"
-	.string "MARLIN.\\p"
-	.string "Hier beginnt die INSELPRÜFUNG\\n"
-	.string "von Palmenhain!\\p"
-	.string "Besiege die drei Wellenreiter in\\n"
-	.string "dieser Halle. Dann ruf am Altar\\l"
-	.string "das HERRSCHER-POKéMON herbei.\\p"
-	.string "Pflanzen- und Elektro-Attacken\\n"
-	.string "sind hier Gold wert!$"
-
-HalunaPalmenhain_Arena_Text_CaptainAltar:
-	.string "Alle drei Wellenreiter geschlagen!\\p"
-	.string "Geh jetzt zum Altar ganz hinten.\\n"
-	.string "Das HERRSCHER-POKéMON wartet!\\p"
-	.string "Pass auf: Eine Aura stärkt es,\\n"
-	.string "und fliehen kannst du nicht!$"
-
-HalunaPalmenhain_Arena_Text_CaptainTrialDone:
-	.string "Du hast meine Prüfung bestanden!\\p"
-	.string "Jetzt wartet die GROSSE PRÜFUNG:\\n"
-	.string "Inselkönigin KORALIA!$"
-
-HalunaPalmenhain_Arena_Text_CaptainAfter:
-	.string "Das KORALLENSIEGEL! Du bist\\n"
-	.string "bereit für die nächste Insel!$"
-
-HalunaPalmenhain_Arena_Text_TotemWait:
-	.string "Eine mächtige Aura liegt über dem\\n"
-	.string "Altar…\\p"
-	.string "Besiege zuerst die drei Wellen-\\n"
-	.string "reiter von Captain MARLIN!$"
-
-HalunaPalmenhain_Arena_Text_TotemAppears:
-	.string "Das Wasser am Altar schäumt auf…\\p"
-	.string "Das HERRSCHER-POKéMON erscheint!$"
-
-HalunaPalmenhain_Arena_Text_TrialCleared:
-	.string "Das HERRSCHER-POKéMON zieht sich\\n"
-	.string "ins Riff zurück.\\p"
-	.string "Die INSELPRÜFUNG von Palmenhain\\n"
-	.string "ist bestanden!$"
-
-HalunaPalmenhain_Arena_Text_LeaderWait:
-	.string "Ich bin KORALIA, die Inselkönigin\\n"
-	.string "von Palmenhain.\\p"
-	.string "Die GROSSE PRÜFUNG gibt es erst,\\n"
-	.string "wenn du die Prüfung von Captain\\l"
-	.string "MARLIN bestanden hast!$"
-
 HalunaPalmenhain_Arena_Text_LeaderIntro:
-	.string "Du hast das HERRSCHER-POKéMON\\n"
-	.string "bezwungen! Nicht schlecht.\\p"
+	.string "Du hast die Wellenreiter von\\n"
+	.string "Captain MARLIN geschlagen!\\p"
 	.string "Ich bin KORALIA, die Inselkönigin\\n"
 	.string "von Palmenhain.\\p"
 	.string "Meine Pokémon sind mit den Wellen\\n"
@@ -4210,6 +4128,17 @@ HalunaPalmenhain_Arena_Text_BerndDefeat:
 HalunaPalmenhain_Arena_Text_BerndPost:
 	.string "Geduld ist alles. Beim Angeln und\\n"
 	.string "bei der Inselprüfung.$"
+
+HalunaPalmenhain_Arena_Text_Guide:
+	.string "Hey, angehender Champ!\\p"
+	.string "Inselkönigin KORALIA setzt auf\\n"
+	.string "Wasser-Pokémon.\\p"
+	.string "Pflanzen- und Elektro-Attacken\\n"
+	.string "sind hier Gold wert!$"
+
+HalunaPalmenhain_Arena_Text_GuideAfter:
+	.string "Das KORALLENSIEGEL! Du bist\\n"
+	.string "bereit für die nächste Insel!$"
 """
 
 

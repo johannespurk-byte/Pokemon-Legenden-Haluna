@@ -32,8 +32,8 @@ def trainer(name, cls, pic, gender, music, mons, items=None, ai="Basic Trainer")
 # Arena 1 - Palmenhain, Wasser
 TRAINERS = {
     "TRAINER_ROXANNE_1": trainer("KORALIA", "Island Queen", "Leader Roxanne", "Female", "Female", [
-        ("Wiglett", 12), ("Finizen", 12), ("Dewpider", 13), ("Clauncher", 14, "Sitrus Berry"),
-    ], items=["Potion", "Potion"]),
+        ("Wiglett", 12), ("Finizen", 12), ("Dewpider", 13), ("Wingull", 12), ("Wimpod", 13), ("Clauncher", 14, "Sitrus Berry"),
+    ], items=["Potion", "Potion"], ai="Smart Trainer"),
     "TRAINER_JOSH": trainer("JANNIK", "Sailor", "Sailor", "Male", "Male", [
         ("Wingull", 10), ("Arrokuda", 11),
     ], ai="Check Bad Move"),
@@ -45,8 +45,8 @@ TRAINERS = {
     ], ai="Check Bad Move"),
     # Arena 2 - Aschental, Boden
     "TRAINER_BRAWLY_1": trainer("SANDRO", "Leader", "Leader Brawly", "Male", "Male", [
-        ("Sandile", 17), ("Hippopotas", 18), ("Drilbur", 18), ("Mudbray", 20, "Sitrus Berry"),
-    ], items=["Super Potion", "Super Potion"]),
+        ("Sandile", 17), ("Hippopotas", 18), ("Drilbur", 18), ("Wooper", 18), ("Gligar", 19), ("Mudbray", 20, "Sitrus Berry"),
+    ], items=["Super Potion", "Super Potion"], ai="Smart Trainer"),
     "TRAINER_TAKAO": trainer("HUGO", "Hiker", "Hiker", "Male", "Hiker", [
         ("Diglett", 16), ("Drilbur", 17),
     ], ai="Check Bad Move"),
@@ -58,8 +58,8 @@ TRAINERS = {
     ], ai="Check Bad Move"),
     # Arena 3 - Thermalstadt, Feuer
     "TRAINER_FLANNERY_1": trainer("HELIOS", "Leader", "Leader Flannery", "Male", "Male", [
-        ("Salandit", 24), ("Litleo", 24), ("Charcadet", 25), ("Turtonator", 26, "Sitrus Berry"),
-    ], items=["Super Potion", "Super Potion"]),
+        ("Salandit", 24), ("Litleo", 24), ("Charcadet", 25), ("Ponyta", 24), ("Growlithe", 25), ("Turtonator", 26, "Sitrus Berry"),
+    ], items=["Super Potion", "Super Potion"], ai="Smart Trainer"),
     "TRAINER_COLE": trainer("FINN", "Kindler", "Kindler", "Male", "Hiker", [
         ("Sizzlipede", 22), ("Rolycoly", 23),
     ], ai="Check Bad Move"),
@@ -71,8 +71,8 @@ TRAINERS = {
     ], ai="Check Bad Move"),
     # Arena 4 - Fallhoehe, Flug
     "TRAINER_WINONA_1": trainer("FALKO", "Leader", "Leader Winona", "Male", "Male", [
-        ("Corvisquire", 30), ("Oricorio", 30), ("Hawlucha", 31), ("Toucannon", 32, "Sitrus Berry"),
-    ], items=["Hyper Potion", "Hyper Potion"]),
+        ("Corvisquire", 30), ("Oricorio", 30), ("Hawlucha", 31), ("Swellow", 30), ("Skarmory", 31), ("Toucannon", 32, "Sitrus Berry"),
+    ], items=["Hyper Potion", "Hyper Potion"], ai="Smart Trainer"),
     "TRAINER_JARED": trainer("PAUL", "Bird Keeper", "Bird Keeper", "Male", "Cool", [
         ("Pikipek", 28), ("Rufflet", 29),
     ], ai="Check Bad Move"),
@@ -84,8 +84,8 @@ TRAINERS = {
     ], ai="Check Bad Move"),
     # Arena 5 - Lianendorf, Pflanze
     "TRAINER_WATTSON_1": trainer("FLORA", "Island Queen", "Leader Wattson", "Female", "Female", [
-        ("Shiinotic", 35), ("Lilligant", 36), ("Comfey", 36), ("Tsareena", 38, "Sitrus Berry"),
-    ], items=["Hyper Potion", "Hyper Potion"]),
+        ("Shiinotic", 35), ("Lilligant", 36), ("Comfey", 36), ("Dhelmise", 36), ("Gogoat", 37), ("Tsareena", 38, "Sitrus Berry"),
+    ], items=["Hyper Potion", "Hyper Potion"], ai="Smart Trainer"),
     "TRAINER_SHAWN": trainer("JONAS", "Bug Maniac", "Bug Maniac", "Male", "Suspicious", [
         ("Morelull", 33), ("Fomantis", 34),
     ], ai="Check Bad Move"),
@@ -97,8 +97,8 @@ TRAINERS = {
     ], ai="Check Bad Move"),
     # Arena 6 - Duenenposten, Gestein
     "TRAINER_NORMAN_1": trainer("ROCCO", "Leader", "Leader Norman", "Male", "Male", [
-        ("Carbink", 41), ("Garganacl", 42), ("Glimmora", 42), ("Lycanroc", 44, "Sitrus Berry"),
-    ], items=["Hyper Potion", "Hyper Potion"]),
+        ("Carbink", 41), ("Garganacl", 42), ("Glimmora", 42), ("Aerodactyl", 42), ("Rhyperior", 43), ("Lycanroc", 44, "Sitrus Berry"),
+    ], items=["Hyper Potion", "Hyper Potion"], ai="Smart Trainer"),
     "TRAINER_RANDALL": trainer("ODA", "Hiker", "Hiker", "Male", "Hiker", [
         ("Boldore", 39), ("Naclstack", 40),
     ], ai="Check Bad Move"),
@@ -110,8 +110,8 @@ TRAINERS = {
     ], ai="Check Bad Move"),
     # Arena 7 - Sternhafen, Psycho
     "TRAINER_TATE_AND_LIZA_1": trainer("SELENE", "Island Queen", "Leader Tate And Liza", "Female", "Female", [
-        ("Oranguru", 47), ("Bruxish", 47), ("Hatterene", 48), ("Espathra", 50, "Sitrus Berry"),
-    ], items=["Hyper Potion", "Full Restore"]),
+        ("Oranguru", 47), ("Bruxish", 47), ("Hatterene", 48), ("Bronzong", 47), ("Alakazam", 48), ("Espathra", 50, "Sitrus Berry"),
+    ], items=["Hyper Potion", "Full Restore"], ai="Smart Trainer"),
     "TRAINER_PRESTON": trainer("VIKTOR", "Psychic", "Psychic M", "Male", "Intense", [
         ("Kadabra", 45), ("Meowstic", 46),
     ], ai="Check Bad Move"),
@@ -123,8 +123,8 @@ TRAINERS = {
     ], ai="Check Bad Move"),
     # Arena 8 - Perlendorf, Fee
     "TRAINER_JUAN_1": trainer("PERLA", "Island Queen", "Leader Juan", "Female", "Female", [
-        ("Tinkaton", 52), ("Grimmsnarl", 53), ("Florges", 53), ("Sylveon", 55, "Sitrus Berry"),
-    ], items=["Full Restore", "Full Restore"]),
+        ("Tinkaton", 52), ("Grimmsnarl", 53), ("Florges", 53), ("Azumarill", 52), ("Togekiss", 53), ("Sylveon", 55, "Sitrus Berry"),
+    ], items=["Full Restore", "Full Restore"], ai="Smart Trainer"),
     "TRAINER_ANDREA": trainer("AMELIE", "Beauty", "Beauty", "Female", "Female", [
         ("Aromatisse", 50), ("Slurpuff", 51),
     ], ai="Check Bad Move"),

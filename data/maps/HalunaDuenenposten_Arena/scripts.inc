@@ -2,8 +2,11 @@ HalunaDuenenposten_Arena_MapScripts::
 	.byte 0
 
 HalunaDuenenposten_Arena_EventScript_Leader::
-	goto_if_unset FLAG_HALUNA_TRIAL_6, HalunaDuenenposten_Arena_EventScript_LeaderWait
-	trainerbattle_single TRAINER_NORMAN_1, HalunaDuenenposten_Arena_Text_LeaderIntro, HalunaDuenenposten_Arena_Text_LeaderDefeat, HalunaDuenenposten_Arena_EventScript_LeaderDefeated, NO_MUSIC
+	goto_if_not_defeated TRAINER_RANDALL, HalunaDuenenposten_Arena_EventScript_LeaderWait
+	goto_if_not_defeated TRAINER_MARY, HalunaDuenenposten_Arena_EventScript_LeaderWait
+	goto_if_not_defeated TRAINER_PARKER, HalunaDuenenposten_Arena_EventScript_LeaderWait
+	trainerbattle_single TRAINER_NORMAN_1, HalunaDuenenposten_Arena_Text_LeaderIntro, HalunaDuenenposten_Arena_Text_LeaderDefeat, HalunaDuenenposten_Arena_EventScript_LeaderBeaten, NO_MUSIC
+	goto_if_unset FLAG_DEFEATED_PETALBURG_GYM, HalunaDuenenposten_Arena_EventScript_LeaderBeaten
 	goto_if_unset FLAG_RECEIVED_TM_FACADE, HalunaDuenenposten_Arena_EventScript_GiveTM
 	msgbox HalunaDuenenposten_Arena_Text_LeaderPostBattle, MSGBOX_DEFAULT
 	release
@@ -109,15 +112,24 @@ HalunaDuenenposten_Arena_Text_EmilPost:
 	.string "Vielleicht liegen in der Salzhöhle\n"
 	.string "noch mehr Fossilien.$"
 
+HalunaDuenenposten_Arena_EventScript_LeaderWait::
+	msgbox HalunaDuenenposten_Arena_Text_LeaderWait, MSGBOX_NPC
+	end
+
+HalunaDuenenposten_Arena_EventScript_LeaderBeaten::
+	msgbox HalunaDuenenposten_Arena_Text_LeaderBeaten, MSGBOX_DEFAULT
+	release
+	end
+
 @ ---- island trial: Captain KOA ----
 HalunaDuenenposten_Arena_EventScript_Captain::
 	lock
 	faceplayer
 	goto_if_set FLAG_DEFEATED_PETALBURG_GYM, HalunaDuenenposten_Arena_EventScript_CaptainAfter
-	goto_if_set FLAG_HALUNA_TRIAL_6, HalunaDuenenposten_Arena_EventScript_CaptainTrialDone
 	goto_if_not_defeated TRAINER_RANDALL, HalunaDuenenposten_Arena_EventScript_CaptainStart
 	goto_if_not_defeated TRAINER_MARY, HalunaDuenenposten_Arena_EventScript_CaptainStart
 	goto_if_not_defeated TRAINER_PARKER, HalunaDuenenposten_Arena_EventScript_CaptainStart
+	goto_if_not_defeated TRAINER_NORMAN_1, HalunaDuenenposten_Arena_EventScript_CaptainKing
 	msgbox HalunaDuenenposten_Arena_Text_CaptainAltar, MSGBOX_DEFAULT
 	release
 	end
@@ -127,8 +139,8 @@ HalunaDuenenposten_Arena_EventScript_CaptainStart::
 	release
 	end
 
-HalunaDuenenposten_Arena_EventScript_CaptainTrialDone::
-	msgbox HalunaDuenenposten_Arena_Text_CaptainTrialDone, MSGBOX_DEFAULT
+HalunaDuenenposten_Arena_EventScript_CaptainKing::
+	msgbox HalunaDuenenposten_Arena_Text_CaptainKing, MSGBOX_DEFAULT
 	release
 	end
 
@@ -137,16 +149,13 @@ HalunaDuenenposten_Arena_EventScript_CaptainAfter::
 	release
 	end
 
-HalunaDuenenposten_Arena_EventScript_LeaderWait::
-	msgbox HalunaDuenenposten_Arena_Text_LeaderWait, MSGBOX_NPC
-	end
-
 @ ---- the totem Pokemon at the altar ----
 HalunaDuenenposten_Arena_EventScript_Totem::
 	lock
 	goto_if_not_defeated TRAINER_RANDALL, HalunaDuenenposten_Arena_EventScript_TotemWait
 	goto_if_not_defeated TRAINER_MARY, HalunaDuenenposten_Arena_EventScript_TotemWait
 	goto_if_not_defeated TRAINER_PARKER, HalunaDuenenposten_Arena_EventScript_TotemWait
+	goto_if_not_defeated TRAINER_NORMAN_1, HalunaDuenenposten_Arena_EventScript_TotemWaitKing
 	msgbox HalunaDuenenposten_Arena_Text_TotemAppears, MSGBOX_DEFAULT
 	waitse
 	playmoncry SPECIES_STONJOURNER, CRY_MODE_ENCOUNTER
@@ -166,11 +175,16 @@ HalunaDuenenposten_Arena_EventScript_Totem::
 	removeobject VAR_LAST_TALKED
 	fadescreen FADE_FROM_BLACK
 	msgbox HalunaDuenenposten_Arena_Text_TrialCleared, MSGBOX_DEFAULT
-	release
+	goto HalunaDuenenposten_Arena_EventScript_LeaderDefeated
 	end
 
 HalunaDuenenposten_Arena_EventScript_TotemWait::
 	msgbox HalunaDuenenposten_Arena_Text_TotemWait, MSGBOX_DEFAULT
+	release
+	end
+
+HalunaDuenenposten_Arena_EventScript_TotemWaitKing::
+	msgbox HalunaDuenenposten_Arena_Text_TotemWaitKing, MSGBOX_DEFAULT
 	release
 	end
 
@@ -183,27 +197,31 @@ HalunaDuenenposten_Arena_Text_Captain:
 	.string "KOA.\p"
 	.string "Hier beginnt die INSELPRÜFUNG\n"
 	.string "von Dünenposten!\p"
-	.string "Besiege die drei Felshüter in\n"
-	.string "dieser Halle. Dann ruf am Altar\l"
-	.string "das HERRSCHER-POKéMON herbei.\p"
+	.string "Besiege zuerst die drei\n"
+	.string "Felshüter in dieser Halle.\p"
+	.string "Dann fordere Inselkönig\n"
+	.string "ROCCO heraus.\p"
+	.string "Zum Schluss wartet am Altar das\n"
+	.string "HERRSCHER-POKéMON!\p"
 	.string "Inselkönig ROCCO ist hart wie\n"
 	.string "der Fels der Wüste.\p"
 	.string "Wasser-, Pflanzen-, Kampf-, Boden-\n"
 	.string "und Stahl-Attacken knacken ihn!$"
 
-HalunaDuenenposten_Arena_Text_CaptainAltar:
+HalunaDuenenposten_Arena_Text_CaptainKing:
 	.string "Die drei Felshüter\n"
 	.string "sind geschlagen!\p"
-	.string "Geh jetzt zum Altar ganz hinten.\n"
-	.string "Das HERRSCHER-POKéMON wartet!\p"
+	.string "Jetzt wartet Inselkönig ROCCO.\n"
+	.string "Er kämpft mit sechs Pokémon\l"
+	.string "und durchschaut jeden Trick!$"
+
+HalunaDuenenposten_Arena_Text_CaptainAltar:
+	.string "Du hast ROCCO besiegt!\p"
+	.string "Jetzt fehlt nur noch das\n"
+	.string "HERRSCHER-POKéMON am Altar.\p"
 	.string "Pass auf: Eine Aura stärkt\n"
 	.string "VERT!\p"
 	.string "Fliehen kannst du nicht!$"
-
-HalunaDuenenposten_Arena_Text_CaptainTrialDone:
-	.string "Du hast meine Prüfung bestanden!\p"
-	.string "Jetzt wartet die GROSSE PRÜFUNG:\n"
-	.string "Inselkönig ROCCO!$"
 
 HalunaDuenenposten_Arena_Text_CaptainAfter:
 	.string "Du hast ROCCO zerbröselt!\n"
@@ -214,6 +232,12 @@ HalunaDuenenposten_Arena_Text_TotemWait:
 	.string "Altar…\p"
 	.string "Besiege zuerst die drei\n"
 	.string "Felshüter von Captain KOA!$"
+
+HalunaDuenenposten_Arena_Text_TotemWaitKing:
+	.string "Eine mächtige Aura liegt über dem\n"
+	.string "Altar…\p"
+	.string "Das HERRSCHER-POKéMON erscheint\n"
+	.string "erst, wenn ROCCO besiegt ist!$"
 
 HalunaDuenenposten_Arena_Text_TotemAppears:
 	.string "Der Boden am Altar bebt…\p"
@@ -228,6 +252,14 @@ HalunaDuenenposten_Arena_Text_TrialCleared:
 HalunaDuenenposten_Arena_Text_LeaderWait:
 	.string "Ich bin ROCCO, der Inselkönig\n"
 	.string "von Dünenposten.\p"
-	.string "Die GROSSE PRÜFUNG gibt es erst,\n"
-	.string "wenn du die Prüfung von Captain\l"
-	.string "KOA bestanden hast!$"
+	.string "Besiege zuerst die drei\n"
+	.string "Felshüter von Captain\l"
+	.string "KOA. Dann kämpfen wir!$"
+
+HalunaDuenenposten_Arena_Text_LeaderBeaten:
+	.string "Stark! Doch deine Prüfung ist noch\n"
+	.string "nicht vorbei.\p"
+	.string "Am Altar wartet das\n"
+	.string "HERRSCHER-POKéMON.\p"
+	.string "Besiegst du es, gehört mein\n"
+	.string "Siegel dir!$"

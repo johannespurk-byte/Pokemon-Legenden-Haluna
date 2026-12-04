@@ -2,8 +2,11 @@ HalunaSternhafen_Arena_MapScripts::
 	.byte 0
 
 HalunaSternhafen_Arena_EventScript_Leader::
-	goto_if_unset FLAG_HALUNA_TRIAL_7, HalunaSternhafen_Arena_EventScript_LeaderWait
-	trainerbattle_single TRAINER_TATE_AND_LIZA_1, HalunaSternhafen_Arena_Text_LeaderIntro, HalunaSternhafen_Arena_Text_LeaderDefeat, HalunaSternhafen_Arena_EventScript_LeaderDefeated, NO_MUSIC
+	goto_if_not_defeated TRAINER_PRESTON, HalunaSternhafen_Arena_EventScript_LeaderWait
+	goto_if_not_defeated TRAINER_MAURA, HalunaSternhafen_Arena_EventScript_LeaderWait
+	goto_if_not_defeated TRAINER_SAMANTHA, HalunaSternhafen_Arena_EventScript_LeaderWait
+	trainerbattle_single TRAINER_TATE_AND_LIZA_1, HalunaSternhafen_Arena_Text_LeaderIntro, HalunaSternhafen_Arena_Text_LeaderDefeat, HalunaSternhafen_Arena_EventScript_LeaderBeaten, NO_MUSIC
+	goto_if_unset FLAG_DEFEATED_MOSSDEEP_GYM, HalunaSternhafen_Arena_EventScript_LeaderBeaten
 	goto_if_unset FLAG_RECEIVED_TM_CALM_MIND, HalunaSternhafen_Arena_EventScript_GiveTM
 	msgbox HalunaSternhafen_Arena_Text_LeaderPostBattle, MSGBOX_DEFAULT
 	release
@@ -109,15 +112,24 @@ HalunaSternhafen_Arena_Text_IrisPost:
 	.string "Nachts glitzern die Sterne im\n"
 	.string "Hafenbecken. Hihihi…$"
 
+HalunaSternhafen_Arena_EventScript_LeaderWait::
+	msgbox HalunaSternhafen_Arena_Text_LeaderWait, MSGBOX_NPC
+	end
+
+HalunaSternhafen_Arena_EventScript_LeaderBeaten::
+	msgbox HalunaSternhafen_Arena_Text_LeaderBeaten, MSGBOX_DEFAULT
+	release
+	end
+
 @ ---- island trial: Captain NOA ----
 HalunaSternhafen_Arena_EventScript_Captain::
 	lock
 	faceplayer
 	goto_if_set FLAG_DEFEATED_MOSSDEEP_GYM, HalunaSternhafen_Arena_EventScript_CaptainAfter
-	goto_if_set FLAG_HALUNA_TRIAL_7, HalunaSternhafen_Arena_EventScript_CaptainTrialDone
 	goto_if_not_defeated TRAINER_PRESTON, HalunaSternhafen_Arena_EventScript_CaptainStart
 	goto_if_not_defeated TRAINER_MAURA, HalunaSternhafen_Arena_EventScript_CaptainStart
 	goto_if_not_defeated TRAINER_SAMANTHA, HalunaSternhafen_Arena_EventScript_CaptainStart
+	goto_if_not_defeated TRAINER_TATE_AND_LIZA_1, HalunaSternhafen_Arena_EventScript_CaptainKing
 	msgbox HalunaSternhafen_Arena_Text_CaptainAltar, MSGBOX_DEFAULT
 	release
 	end
@@ -127,8 +139,8 @@ HalunaSternhafen_Arena_EventScript_CaptainStart::
 	release
 	end
 
-HalunaSternhafen_Arena_EventScript_CaptainTrialDone::
-	msgbox HalunaSternhafen_Arena_Text_CaptainTrialDone, MSGBOX_DEFAULT
+HalunaSternhafen_Arena_EventScript_CaptainKing::
+	msgbox HalunaSternhafen_Arena_Text_CaptainKing, MSGBOX_DEFAULT
 	release
 	end
 
@@ -137,16 +149,13 @@ HalunaSternhafen_Arena_EventScript_CaptainAfter::
 	release
 	end
 
-HalunaSternhafen_Arena_EventScript_LeaderWait::
-	msgbox HalunaSternhafen_Arena_Text_LeaderWait, MSGBOX_NPC
-	end
-
 @ ---- the totem Pokemon at the altar ----
 HalunaSternhafen_Arena_EventScript_Totem::
 	lock
 	goto_if_not_defeated TRAINER_PRESTON, HalunaSternhafen_Arena_EventScript_TotemWait
 	goto_if_not_defeated TRAINER_MAURA, HalunaSternhafen_Arena_EventScript_TotemWait
 	goto_if_not_defeated TRAINER_SAMANTHA, HalunaSternhafen_Arena_EventScript_TotemWait
+	goto_if_not_defeated TRAINER_TATE_AND_LIZA_1, HalunaSternhafen_Arena_EventScript_TotemWaitKing
 	msgbox HalunaSternhafen_Arena_Text_TotemAppears, MSGBOX_DEFAULT
 	waitse
 	playmoncry SPECIES_GARDEVOIR, CRY_MODE_ENCOUNTER
@@ -166,11 +175,16 @@ HalunaSternhafen_Arena_EventScript_Totem::
 	removeobject VAR_LAST_TALKED
 	fadescreen FADE_FROM_BLACK
 	msgbox HalunaSternhafen_Arena_Text_TrialCleared, MSGBOX_DEFAULT
-	release
+	goto HalunaSternhafen_Arena_EventScript_LeaderDefeated
 	end
 
 HalunaSternhafen_Arena_EventScript_TotemWait::
 	msgbox HalunaSternhafen_Arena_Text_TotemWait, MSGBOX_DEFAULT
+	release
+	end
+
+HalunaSternhafen_Arena_EventScript_TotemWaitKing::
+	msgbox HalunaSternhafen_Arena_Text_TotemWaitKing, MSGBOX_DEFAULT
 	release
 	end
 
@@ -183,27 +197,31 @@ HalunaSternhafen_Arena_Text_Captain:
 	.string "NOA.\p"
 	.string "Hier beginnt die INSELPRÜFUNG\n"
 	.string "von Sternhafen!\p"
-	.string "Besiege die drei Sterndeuter in\n"
-	.string "dieser Halle. Dann ruf am Altar\l"
-	.string "das HERRSCHER-POKéMON herbei.\p"
+	.string "Besiege zuerst die drei\n"
+	.string "Sterndeuter in dieser Halle.\p"
+	.string "Dann fordere Inselkönigin\n"
+	.string "SELENE heraus.\p"
+	.string "Zum Schluss wartet am Altar das\n"
+	.string "HERRSCHER-POKéMON!\p"
 	.string "Inselkönigin SELENE liest die\n"
 	.string "Zukunft in den Sternen.\p"
 	.string "Käfer-, Geist- und Unlicht-\n"
 	.string "Attacken überraschen sie!$"
 
-HalunaSternhafen_Arena_Text_CaptainAltar:
+HalunaSternhafen_Arena_Text_CaptainKing:
 	.string "Die drei Sterndeuter\n"
 	.string "sind geschlagen!\p"
-	.string "Geh jetzt zum Altar ganz hinten.\n"
-	.string "Das HERRSCHER-POKéMON wartet!\p"
+	.string "Jetzt wartet Inselkönigin SELENE.\n"
+	.string "Sie kämpft mit sechs Pokémon\l"
+	.string "und durchschaut jeden Trick!$"
+
+HalunaSternhafen_Arena_Text_CaptainAltar:
+	.string "Du hast SELENE besiegt!\p"
+	.string "Jetzt fehlt nur noch das\n"
+	.string "HERRSCHER-POKéMON am Altar.\p"
 	.string "Pass auf: Eine Aura stärkt\n"
 	.string "SP.ANGR und SP.VERT!\p"
 	.string "Fliehen kannst du nicht!$"
-
-HalunaSternhafen_Arena_Text_CaptainTrialDone:
-	.string "Du hast meine Prüfung bestanden!\p"
-	.string "Jetzt wartet die GROSSE PRÜFUNG:\n"
-	.string "Inselkönigin SELENE!$"
 
 HalunaSternhafen_Arena_Text_CaptainAfter:
 	.string "Du hast SELENE besiegt! Das\n"
@@ -214,6 +232,12 @@ HalunaSternhafen_Arena_Text_TotemWait:
 	.string "Altar…\p"
 	.string "Besiege zuerst die drei\n"
 	.string "Sterndeuter von Captain NOA!$"
+
+HalunaSternhafen_Arena_Text_TotemWaitKing:
+	.string "Eine mächtige Aura liegt über dem\n"
+	.string "Altar…\p"
+	.string "Das HERRSCHER-POKéMON erscheint\n"
+	.string "erst, wenn SELENE besiegt ist!$"
 
 HalunaSternhafen_Arena_Text_TotemAppears:
 	.string "Die Sterne über dem Altar glühen…\p"
@@ -228,6 +252,14 @@ HalunaSternhafen_Arena_Text_TrialCleared:
 HalunaSternhafen_Arena_Text_LeaderWait:
 	.string "Ich bin SELENE, die Inselkönigin\n"
 	.string "von Sternhafen.\p"
-	.string "Die GROSSE PRÜFUNG gibt es erst,\n"
-	.string "wenn du die Prüfung von Captain\l"
-	.string "NOA bestanden hast!$"
+	.string "Besiege zuerst die drei\n"
+	.string "Sterndeuter von Captain\l"
+	.string "NOA. Dann kämpfen wir!$"
+
+HalunaSternhafen_Arena_Text_LeaderBeaten:
+	.string "Stark! Doch deine Prüfung ist noch\n"
+	.string "nicht vorbei.\p"
+	.string "Am Altar wartet das\n"
+	.string "HERRSCHER-POKéMON.\p"
+	.string "Besiegst du es, gehört mein\n"
+	.string "Siegel dir!$"

@@ -2,8 +2,11 @@ HalunaAschental_Arena_MapScripts::
 	.byte 0
 
 HalunaAschental_Arena_EventScript_Leader::
-	goto_if_unset FLAG_HALUNA_TRIAL_2, HalunaAschental_Arena_EventScript_LeaderWait
-	trainerbattle_single TRAINER_BRAWLY_1, HalunaAschental_Arena_Text_LeaderIntro, HalunaAschental_Arena_Text_LeaderDefeat, HalunaAschental_Arena_EventScript_LeaderDefeated, NO_MUSIC
+	goto_if_not_defeated TRAINER_TAKAO, HalunaAschental_Arena_EventScript_LeaderWait
+	goto_if_not_defeated TRAINER_JOCELYN, HalunaAschental_Arena_EventScript_LeaderWait
+	goto_if_not_defeated TRAINER_LAURA, HalunaAschental_Arena_EventScript_LeaderWait
+	trainerbattle_single TRAINER_BRAWLY_1, HalunaAschental_Arena_Text_LeaderIntro, HalunaAschental_Arena_Text_LeaderDefeat, HalunaAschental_Arena_EventScript_LeaderBeaten, NO_MUSIC
+	goto_if_unset FLAG_DEFEATED_DEWFORD_GYM, HalunaAschental_Arena_EventScript_LeaderBeaten
 	goto_if_unset FLAG_RECEIVED_TM_BULK_UP, HalunaAschental_Arena_EventScript_GiveTM
 	msgbox HalunaAschental_Arena_Text_LeaderPostBattle, MSGBOX_DEFAULT
 	release
@@ -120,15 +123,24 @@ HalunaAschental_Arena_Text_TimPost:
 	.string "Knacklion buddelt Fallen. Pass\n"
 	.string "auf, wo du hintrittst!$"
 
+HalunaAschental_Arena_EventScript_LeaderWait::
+	msgbox HalunaAschental_Arena_Text_LeaderWait, MSGBOX_NPC
+	end
+
+HalunaAschental_Arena_EventScript_LeaderBeaten::
+	msgbox HalunaAschental_Arena_Text_LeaderBeaten, MSGBOX_DEFAULT
+	release
+	end
+
 @ ---- island trial: Captain BALDUR ----
 HalunaAschental_Arena_EventScript_Captain::
 	lock
 	faceplayer
 	goto_if_set FLAG_DEFEATED_DEWFORD_GYM, HalunaAschental_Arena_EventScript_CaptainAfter
-	goto_if_set FLAG_HALUNA_TRIAL_2, HalunaAschental_Arena_EventScript_CaptainTrialDone
 	goto_if_not_defeated TRAINER_TAKAO, HalunaAschental_Arena_EventScript_CaptainStart
 	goto_if_not_defeated TRAINER_JOCELYN, HalunaAschental_Arena_EventScript_CaptainStart
 	goto_if_not_defeated TRAINER_LAURA, HalunaAschental_Arena_EventScript_CaptainStart
+	goto_if_not_defeated TRAINER_BRAWLY_1, HalunaAschental_Arena_EventScript_CaptainKing
 	msgbox HalunaAschental_Arena_Text_CaptainAltar, MSGBOX_DEFAULT
 	release
 	end
@@ -138,8 +150,8 @@ HalunaAschental_Arena_EventScript_CaptainStart::
 	release
 	end
 
-HalunaAschental_Arena_EventScript_CaptainTrialDone::
-	msgbox HalunaAschental_Arena_Text_CaptainTrialDone, MSGBOX_DEFAULT
+HalunaAschental_Arena_EventScript_CaptainKing::
+	msgbox HalunaAschental_Arena_Text_CaptainKing, MSGBOX_DEFAULT
 	release
 	end
 
@@ -148,16 +160,13 @@ HalunaAschental_Arena_EventScript_CaptainAfter::
 	release
 	end
 
-HalunaAschental_Arena_EventScript_LeaderWait::
-	msgbox HalunaAschental_Arena_Text_LeaderWait, MSGBOX_NPC
-	end
-
 @ ---- the totem Pokemon at the altar ----
 HalunaAschental_Arena_EventScript_Totem::
 	lock
 	goto_if_not_defeated TRAINER_TAKAO, HalunaAschental_Arena_EventScript_TotemWait
 	goto_if_not_defeated TRAINER_JOCELYN, HalunaAschental_Arena_EventScript_TotemWait
 	goto_if_not_defeated TRAINER_LAURA, HalunaAschental_Arena_EventScript_TotemWait
+	goto_if_not_defeated TRAINER_BRAWLY_1, HalunaAschental_Arena_EventScript_TotemWaitKing
 	msgbox HalunaAschental_Arena_Text_TotemAppears, MSGBOX_DEFAULT
 	waitse
 	playmoncry SPECIES_PALOSSAND, CRY_MODE_ENCOUNTER
@@ -177,11 +186,16 @@ HalunaAschental_Arena_EventScript_Totem::
 	removeobject VAR_LAST_TALKED
 	fadescreen FADE_FROM_BLACK
 	msgbox HalunaAschental_Arena_Text_TrialCleared, MSGBOX_DEFAULT
-	release
+	goto HalunaAschental_Arena_EventScript_LeaderDefeated
 	end
 
 HalunaAschental_Arena_EventScript_TotemWait::
 	msgbox HalunaAschental_Arena_Text_TotemWait, MSGBOX_DEFAULT
+	release
+	end
+
+HalunaAschental_Arena_EventScript_TotemWaitKing::
+	msgbox HalunaAschental_Arena_Text_TotemWaitKing, MSGBOX_DEFAULT
 	release
 	end
 
@@ -194,27 +208,31 @@ HalunaAschental_Arena_Text_Captain:
 	.string "BALDUR.\p"
 	.string "Hier beginnt die INSELPRÜFUNG\n"
 	.string "von Aschental!\p"
-	.string "Besiege die drei Aschenwanderer in\n"
-	.string "dieser Halle. Dann ruf am Altar\l"
-	.string "das HERRSCHER-POKéMON herbei.\p"
+	.string "Besiege zuerst die drei\n"
+	.string "Aschenwanderer in dieser Halle.\p"
+	.string "Dann fordere Inselkönig\n"
+	.string "SANDRO heraus.\p"
+	.string "Zum Schluss wartet am Altar das\n"
+	.string "HERRSCHER-POKéMON!\p"
 	.string "Inselkönig SANDRO kämpft mit\n"
 	.string "Boden-Pokémon.\p"
 	.string "Wasser-, Pflanzen- und Eis-Attacken\n"
 	.string "helfen dir hier am meisten!$"
 
-HalunaAschental_Arena_Text_CaptainAltar:
+HalunaAschental_Arena_Text_CaptainKing:
 	.string "Die drei Aschenwanderer\n"
 	.string "sind geschlagen!\p"
-	.string "Geh jetzt zum Altar ganz hinten.\n"
-	.string "Das HERRSCHER-POKéMON wartet!\p"
+	.string "Jetzt wartet Inselkönig SANDRO.\n"
+	.string "Er kämpft mit sechs Pokémon\l"
+	.string "und durchschaut jeden Trick!$"
+
+HalunaAschental_Arena_Text_CaptainAltar:
+	.string "Du hast SANDRO besiegt!\p"
+	.string "Jetzt fehlt nur noch das\n"
+	.string "HERRSCHER-POKéMON am Altar.\p"
 	.string "Pass auf: Eine Aura stärkt\n"
 	.string "VERT!\p"
 	.string "Fliehen kannst du nicht!$"
-
-HalunaAschental_Arena_Text_CaptainTrialDone:
-	.string "Du hast meine Prüfung bestanden!\p"
-	.string "Jetzt wartet die GROSSE PRÜFUNG:\n"
-	.string "Inselkönig SANDRO!$"
 
 HalunaAschental_Arena_Text_CaptainAfter:
 	.string "Du hast SANDRO besiegt! Die\n"
@@ -225,6 +243,12 @@ HalunaAschental_Arena_Text_TotemWait:
 	.string "Altar…\p"
 	.string "Besiege zuerst die drei\n"
 	.string "Aschenwanderer von Captain BALDUR!$"
+
+HalunaAschental_Arena_Text_TotemWaitKing:
+	.string "Eine mächtige Aura liegt über dem\n"
+	.string "Altar…\p"
+	.string "Das HERRSCHER-POKéMON erscheint\n"
+	.string "erst, wenn SANDRO besiegt ist!$"
 
 HalunaAschental_Arena_Text_TotemAppears:
 	.string "Aschesand wirbelt am Altar auf…\p"
@@ -239,6 +263,14 @@ HalunaAschental_Arena_Text_TrialCleared:
 HalunaAschental_Arena_Text_LeaderWait:
 	.string "Ich bin SANDRO, der Inselkönig\n"
 	.string "von Aschental.\p"
-	.string "Die GROSSE PRÜFUNG gibt es erst,\n"
-	.string "wenn du die Prüfung von Captain\l"
-	.string "BALDUR bestanden hast!$"
+	.string "Besiege zuerst die drei\n"
+	.string "Aschenwanderer von Captain\l"
+	.string "BALDUR. Dann kämpfen wir!$"
+
+HalunaAschental_Arena_Text_LeaderBeaten:
+	.string "Stark! Doch deine Prüfung ist noch\n"
+	.string "nicht vorbei.\p"
+	.string "Am Altar wartet das\n"
+	.string "HERRSCHER-POKéMON.\p"
+	.string "Besiegst du es, gehört mein\n"
+	.string "Siegel dir!$"
