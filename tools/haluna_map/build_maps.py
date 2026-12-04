@@ -873,7 +873,7 @@ def muschelbucht_interiors():
                       "LittlerootTown_BrendansHouse_2F", town, 0, sec, "MUS_LITTLEROOT", [],
                       bg=[sign(0, 1, "LittlerootTown_BrendansHouse_2F_EventScript_PC", facing="BG_EVENT_PLAYER_FACING_NORTH")],
                       links={"MAP_LITTLEROOT_TOWN_BRENDANS_HOUSE_1F": "MAP_HALUNA_MUSCHELBUCHT_SPIELERHAUS_1F"},
-                      scripts="HalunaMuschelbucht_Spielerhaus_2F_MapScripts::\n\t.byte 0\n")
+                      scripts=BEDROOM_SCRIPTS)
     house2["warps"] = [door(7, 1, "MAP_HALUNA_MUSCHELBUCHT_SPIELERHAUS_1F", 2)]
     neighbour = talk_room("HalunaMuschelbucht_Nachbarhaus", "MAP_HALUNA_MUSCHELBUCHT_NACHBARHAUS",
                           "DewfordTown_House2", town, 1, sec, mus, [
@@ -963,6 +963,64 @@ def _starter_scripts():
 STARTER_SCRIPTS = _starter_scripts()
 
 
+# A new game starts in bed (1,4): the player wakes up and hops out of bed once.
+BEDROOM_SCRIPTS = """HalunaMuschelbucht_Spielerhaus_2F_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, HalunaMuschelbucht_Spielerhaus_2F_OnTransition
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, HalunaMuschelbucht_Spielerhaus_2F_OnFrame
+	.byte 0
+
+HalunaMuschelbucht_Spielerhaus_2F_OnTransition:
+	goto_if_set FLAG_HALUNA_WOKE_UP, HalunaMuschelbucht_Spielerhaus_2F_EventScript_Awake
+	setvar VAR_TEMP_1, 1
+HalunaMuschelbucht_Spielerhaus_2F_EventScript_Awake::
+	end
+
+HalunaMuschelbucht_Spielerhaus_2F_OnFrame:
+	map_script_2 VAR_TEMP_1, 1, HalunaMuschelbucht_Spielerhaus_2F_EventScript_WakeUp
+	.2byte 0
+
+HalunaMuschelbucht_Spielerhaus_2F_EventScript_WakeUp::
+	lockall
+	delay 40
+	applymovement LOCALID_PLAYER, HalunaMuschelbucht_Spielerhaus_2F_Movement_Stretch
+	waitmovement 0
+	msgbox HalunaMuschelbucht_Spielerhaus_2F_Text_WakeUp, MSGBOX_DEFAULT
+	closemessage
+	playse SE_LEDGE
+	applymovement LOCALID_PLAYER, HalunaMuschelbucht_Spielerhaus_2F_Movement_OutOfBed
+	waitmovement 0
+	msgbox HalunaMuschelbucht_Spielerhaus_2F_Text_Today, MSGBOX_DEFAULT
+	setflag FLAG_HALUNA_WOKE_UP
+	setvar VAR_TEMP_1, 0
+	releaseall
+	end
+
+HalunaMuschelbucht_Spielerhaus_2F_Movement_Stretch:
+	face_left
+	delay_16
+	face_right
+	delay_16
+	face_down
+	delay_8
+	step_end
+
+HalunaMuschelbucht_Spielerhaus_2F_Movement_OutOfBed:
+	jump_right
+	face_down
+	step_end
+
+HalunaMuschelbucht_Spielerhaus_2F_Text_WakeUp:
+	.string "Gääähn…\\p"
+	.string "Die Sonne scheint schon ins Zimmer.\\n"
+	.string "Zeit aufzustehen!$"
+
+HalunaMuschelbucht_Spielerhaus_2F_Text_Today:
+	.string "Heute ist der große Tag!\\p"
+	.string "Professor Marino wartet im\\n"
+	.string "Strandlabor auf mich.$"
+"""
+
+
 LAB_SCRIPTS = """HalunaMuschelbucht_Strandlabor_MapScripts::
 	.byte 0
 
@@ -982,7 +1040,13 @@ HalunaMuschelbucht_Strandlabor_EventScript_Professor::
 	setflag FLAG_SYS_B_DASH
 	setvar VAR_HALUNA_STORY, 1
 	msgbox HalunaMuschelbucht_Strandlabor_Text_Gifts, MSGBOX_DEFAULT
+	special EnableNationalPokedex
+	playfanfare MUS_OBTAIN_ITEM
+	msgbox HalunaMuschelbucht_Strandlabor_Text_NationalDex, MSGBOX_DEFAULT
+	waitfanfare
 	giveitem ITEM_POKE_BALL, 5
+	msgbox HalunaMuschelbucht_Strandlabor_Text_ShinyCharm, MSGBOX_DEFAULT
+	giveitem ITEM_SHINY_CHARM
 	msgbox HalunaMuschelbucht_Strandlabor_Text_GoodLuck, MSGBOX_DEFAULT
 	goto HalunaMuschelbucht_Strandlabor_EventScript_RivalBattle
 	end
@@ -1054,6 +1118,18 @@ HalunaMuschelbucht_Strandlabor_Text_Gifts:
 	.string "Nimm auch diesen POKéDEX und ein\\n"
 	.string "paar POKéBÄLLE mit. Damit kannst du\\l"
 	.string "die wilden Pokémon fangen!$"
+
+HalunaMuschelbucht_Strandlabor_Text_NationalDex:
+	.string "Ich habe deinen POKéDEX gleich auf\\n"
+	.string "den NATIONALEN MODUS gestellt.\\p"
+	.string "Auf Haluna leben Pokémon aus allen\\n"
+	.string "Regionen der Welt!$"
+
+HalunaMuschelbucht_Strandlabor_Text_ShinyCharm:
+	.string "Und das hier ist der SCHILLERPIN.\\p"
+	.string "Mit ihm triffst du öfter auf\\n"
+	.string "schillernde Pokémon. Pass gut\\l"
+	.string "darauf auf!$"
 
 HalunaMuschelbucht_Strandlabor_Text_GoodLuck:
 	.string "Die Pokémon laufen hier frei herum.\\n"

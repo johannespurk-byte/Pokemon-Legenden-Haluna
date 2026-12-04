@@ -8,15 +8,20 @@ rebuilds the normal ROM and runs the test ROM in tools/mgba/mgba-rom-test. The p
 every text box, battle and flag state.
 
 Run from the repository root:  python3 tools/haluna_test/run_trial_test.py
+                               python3 tools/haluna_test/run_trial_test.py --pilot start
+("--pilot start" runs autotest_start.c on an unchanged new game: bed, wake-up scene, PC-BOX.)
 """
 import os
+import re
 import shutil
 import subprocess
 import sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
-TEST_ROM = os.path.join(ROOT, "build", "haluna_trial_test.gba")
-LOG = os.path.join(ROOT, "build", "haluna_trial_test.log")
+PILOT_NAME = sys.argv[sys.argv.index("--pilot") + 1] if "--pilot" in sys.argv else "trial"
+TEST_ROM = os.path.join(ROOT, "build", f"haluna_{PILOT_NAME}_test.gba")
+TEST_ELF = os.path.join(ROOT, "build", f"haluna_{PILOT_NAME}_test.elf")
+LOG = os.path.join(ROOT, "build", f"haluna_{PILOT_NAME}_test.log")
 FILES = ["src/new_game.c", "src/main.c", "include/config/level_scaling.h"]
 PILOT = "src/haluna_autotest.c"
 
@@ -26,25 +31,30 @@ def p(*a):
 
 
 def patch():
-    s = open(p("src/new_game.c")).read()
-    a = ("SetWarpDestination(MAP_GROUP(MAP_HALUNA_MUSCHELBUCHT_SPIELERHAUS_2F), "
-         "MAP_NUM(MAP_HALUNA_MUSCHELBUCHT_SPIELERHAUS_2F), WARP_ID_NONE, 4, 2);")
-    assert a in s, "new game warp not found"
-    s = s.replace(a, "SetWarpDestination(MAP_GROUP(MAP_HALUNA_PALMENHAIN_ARENA), "
-                     "MAP_NUM(MAP_HALUNA_PALMENHAIN_ARENA), WARP_ID_NONE, 5, 18);")
-    open(p("src/new_game.c"), "w").write(s)
+    if PILOT_NAME == "trial":
+        patch_trial()
     s = open(p("src/main.c")).read()
     a = "    u16 keyInput = REG_KEYINPUT ^ KEYS_MASK;\n"
     assert a in s
     s = s.replace(a, a + "    keyInput = HalunaAutotest_Keys(keyInput);\n", 1)
     s = s.replace("static void ReadKeys(void);\n", "static void ReadKeys(void);\nu16 HalunaAutotest_Keys(u16 real);\n", 1)
     open(p("src/main.c"), "w").write(s)
+    shutil.copy(p(f"tools/haluna_test/autotest_{PILOT_NAME}.c"), p(PILOT))
+
+
+def patch_trial():
+    s = open(p("src/new_game.c")).read()
+    a = ("SetWarpDestination(MAP_GROUP(MAP_HALUNA_MUSCHELBUCHT_SPIELERHAUS_2F), "
+         "MAP_NUM(MAP_HALUNA_MUSCHELBUCHT_SPIELERHAUS_2F), WARP_ID_NONE, 1, 4);")
+    assert a in s, "new game warp not found"
+    s = s.replace(a, "SetWarpDestination(MAP_GROUP(MAP_HALUNA_PALMENHAIN_ARENA), "
+                     "MAP_NUM(MAP_HALUNA_PALMENHAIN_ARENA), WARP_ID_NONE, 5, 18);")
+    open(p("src/new_game.c"), "w").write(s)
     # without level scaling the level 100 test Mewtwo meets the trial at its real levels
     s = open(p("include/config/level_scaling.h")).read()
     a = "#define B_LEVEL_SCALING_ENABLED         (!TESTING)"
     assert a in s
     open(p("include/config/level_scaling.h"), "w").write(s.replace(a, "#define B_LEVEL_SCALING_ENABLED         FALSE"))
-    shutil.copy(p("tools/haluna_test/autotest_trial.c"), p(PILOT))
 
 
 def make():
@@ -60,6 +70,7 @@ def main():
         patch()
         make()
         shutil.copy(p("pokeemerald.gba"), TEST_ROM)
+        shutil.copy(p("pokeemerald.elf"), TEST_ELF)
     finally:
         for f, t in backup.items():
             open(p(f), "w").write(t)
@@ -76,6 +87,14 @@ def run_only():
         r = subprocess.run(["timeout", "600", p("tools/mgba/mgba-rom-test"), "-l15", "-Rr0", TEST_ROM],
                            cwd=ROOT, stdout=f, stderr=subprocess.STDOUT, text=True)
     out = open(LOG).read()
+    syms = {}
+    if os.path.exists(TEST_ELF):   # name the logged callback addresses
+        nm = subprocess.run(["arm-none-eabi-nm", TEST_ELF], capture_output=True, text=True).stdout
+        for l in nm.splitlines():
+            a, _, name = l.partition(" ")
+            syms[int(a, 16) | 1] = name.split(" ")[-1]
+            syms[int(a, 16)] = name.split(" ")[-1]
+    out = re.sub(r"0x(0[0-9a-f]{7})", lambda m: syms.get(int(m.group(1), 16), m.group(0)), out)
     lines = [l for l in out.splitlines() if "GBA Debug" in l or "[WARN]" in l or "STEP" in l]
     print("\n".join(lines) if lines else out[-4000:])
     print("exit code", r.returncode, "- full log:", LOG)

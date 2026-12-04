@@ -547,6 +547,7 @@ EWRAM_DATA static bool8 sInPartyMenu = 0;
 EWRAM_DATA static u8 sCurrentBoxOption = 0;
 EWRAM_DATA static u8 sDepositBoxId = 0;
 EWRAM_DATA static u8 sWhichToReshow = 0;
+EWRAM_DATA static bool8 sOpenedFromParty = FALSE;   // Haluna: boxes opened from the party menu
 EWRAM_DATA static u8 sLastUsedBox = 0;
 EWRAM_DATA static enum Item sMovingItemId = ITEM_NONE;
 EWRAM_DATA static struct Pokemon sSavedMovingMon = {0};
@@ -1664,6 +1665,13 @@ static void CreateMainMenu(u8 whichMenu, s16 *windowIdPtr)
 
 static void CB2_ExitPokeStorage(void)
 {
+    if (sOpenedFromParty)
+    {
+        // back to the party menu, which itself returns to the open start menu
+        sOpenedFromParty = FALSE;
+        SetMainCallback2(CB2_PartyMenuFromStartMenu);
+        return;
+    }
     sPreviousBoxOption = GetCurrentBoxOption();
     gFieldCallback = FieldTask_ReturnToPcMenu;
     SetMainCallback2(CB2_ReturnToField);
@@ -10088,6 +10096,12 @@ void UpdateSpeciesSpritePSS(struct BoxPokemon *boxMon)
         }
     }
     sJustOpenedBag = FALSE;
+}
+
+void CB2_OpenPcBoxFromParty(void)
+{
+    sOpenedFromParty = TRUE;
+    EnterPokeStorage(OPTION_MOVE_MONS);
 }
 
 void ChooseMonFromStorage(void)

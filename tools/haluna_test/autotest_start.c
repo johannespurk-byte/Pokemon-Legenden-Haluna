@@ -1,0 +1,170 @@
+// Pokemon Legenden Haluna - headless autopilot for the start of a new game.
+// Only compiled into the test ROM made by tools/haluna_test/run_trial_test.py --pilot start:
+// checks that a new game starts in bed in the bedroom and the wake-up scene plays, then opens
+// the party menu from the start menu, picks PC-BOX, closes the boxes again and checks that
+// the game is back in the party menu. Callbacks are logged as addresses; the runner names them.
+#include "global.h"
+#include "main.h"
+#include "event_data.h"
+#include "event_object_movement.h"
+#include "fieldmap.h"
+#include "overworld.h"
+#include "pokemon.h"
+#include "script.h"
+#include "script_pokemon_util.h"
+#include "string_util.h"
+#include "constants/characters.h"
+#include "constants/flags.h"
+#include "constants/map_groups.h"
+#include "constants/species.h"
+#include "gba/isagbprint.h"
+
+#define LOG(...) MgbaPrintf(MGBA_LOG_WARN, __VA_ARGS__)
+
+enum { MODE_BOOT, MODE_SCENE, MODE_MENU, MODE_DONE };
+static EWRAM_DATA struct {
+    u32 frame, modeFrames, quiet, lastHash;
+    u8 mode, opened, op;
+    u32 lastCb;
+} sT = {0};
+
+static struct ObjectEvent *Player(void) { return &gObjectEvents[gPlayerAvatar.objectEventId]; }
+static s16 PX(void) { return Player()->currentCoords.x - MAP_OFFSET; }
+static s16 PY(void) { return Player()->currentCoords.y - MAP_OFFSET; }
+
+static void Decode(const u8 *s, char *out, u32 max)
+{
+    u32 n = 0;
+    for (; *s != EOS && n + 1 < max; s++)
+    {
+        u8 c = *s;
+        char o = '?';
+        if (c == 0) o = ' ';
+        else if (c >= 0xBB && c <= 0xD4) o = 'A' + (c - 0xBB);
+        else if (c >= 0xD5 && c <= 0xEE) o = 'a' + (c - 0xD5);
+        else if (c >= 0xA1 && c <= 0xAA) o = '0' + (c - 0xA1);
+        else if (c == 0xAB) o = '!';
+        else if (c == 0xAD) o = '.';
+        else if (c == 0xB8) o = ',';
+        else if (c == 0xFE || c == 0xFA || c == 0xFB) o = ' ';
+        else if (c == 0xFC || c == 0xFD) { s++; continue; }
+        out[n++] = o;
+    }
+    out[n] = 0;
+}
+
+static void LogText(void)
+{
+    char buf[200];
+    u32 h = 5381, i;
+    for (i = 0; i < 400 && gStringVar4[i] != EOS; i++)
+        h = h * 33 + gStringVar4[i];
+    if (h == sT.lastHash)
+        return;
+    sT.lastHash = h;
+    Decode(gStringVar4, buf, sizeof(buf));
+    if (buf[0])
+        LOG("    text: \"%s\"", buf);
+}
+
+static void Exit(u32 code)
+{
+    register u32 r0 asm("r0") = code;
+    asm volatile("swi 0x3" :: "r" (r0));
+}
+
+// timed button script for the menus: {frame offset, keys, log tag}
+struct Op { u16 at; u16 keys; const char *tag; };
+static const struct Op sOps[] = {
+    {  0, START_BUTTON, "open start menu"},
+    { 40, A_BUTTON,     "start menu: first entry (POKEMON)"},
+    {160, A_BUTTON,     "party: select first mon"},
+    {200, DPAD_DOWN,    NULL},
+    {215, DPAD_DOWN,    NULL},
+    {230, A_BUTTON,     "action menu: third entry (PC-BOX)"},
+    {500, 0,            "in the boxes?"},
+    {510, B_BUTTON,     "box: B"},
+    {580, B_BUTTON,     "box: B (exit prompt)"},
+    {800, 0,            "back in the party menu?"},
+    {810, B_BUTTON,     "party: B"},
+    {900, B_BUTTON,     "start menu: B"},
+    {1000, 0,           "back in the field?"},
+};
+
+u16 HalunaAutotest_Keys(u16 real)
+{
+    u16 keys = 0;
+    (void)real;
+    if (!sT.opened) { MgbaOpen(); sT.opened = TRUE; LOG("Haluna start autotest"); }
+    sT.frame++; sT.modeFrames++;
+    if (sT.frame > 60000) { LOG("TIMEOUT mode=%d", sT.mode); Exit(1); }
+
+    if ((u32)gMain.callback2 != sT.lastCb)
+    {
+        sT.lastCb = (u32)gMain.callback2;
+        if (sT.mode != MODE_BOOT)
+            LOG("  callback2 -> 0x%08x", sT.lastCb);
+    }
+
+    switch (sT.mode)
+    {
+    case MODE_BOOT:
+        if (gMain.callback2 == CB2_Overworld
+         && gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_HALUNA_MUSCHELBUCHT_SPIELERHAUS_2F)
+         && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_HALUNA_MUSCHELBUCHT_SPIELERHAUS_2F))
+        {
+            LOG("new game: bedroom at %d,%d facing %d after %d frames, woke_up=%d", PX(), PY(),
+                Player()->facingDirection, sT.frame, FlagGet(FLAG_HALUNA_WOKE_UP));
+            sT.mode = MODE_SCENE; sT.modeFrames = 0; sT.quiet = 0;
+            break;
+        }
+        if (sT.frame < 900)
+            keys = (sT.frame % 20 < 4) ? START_BUTTON : 0;
+        else if (sT.frame % 240 >= 120 && sT.frame % 240 < 124)
+            keys = START_BUTTON;
+        else
+            keys = (sT.frame % 20 < 4) ? A_BUTTON : 0;
+        break;
+
+    case MODE_SCENE:
+        if (ArePlayerFieldControlsLocked())
+        {
+            LogText();
+            sT.quiet = 0;
+            keys = (sT.modeFrames % 24 < 4) ? A_BUTTON : 0;
+        }
+        else if (++sT.quiet > 90)
+        {
+            LOG("scene over: player at %d,%d facing %d, woke_up=%d", PX(), PY(), Player()->facingDirection,
+                FlagGet(FLAG_HALUNA_WOKE_UP));
+            ScriptGiveMon(SPECIES_PIKACHU, 5, ITEM_NONE);
+            FlagSet(FLAG_SYS_POKEMON_GET);
+            sT.mode = MODE_MENU; sT.modeFrames = 0; sT.op = 0;
+        }
+        break;
+
+    case MODE_MENU:
+        if (sT.op >= ARRAY_COUNT(sOps))
+        {
+            sT.mode = MODE_DONE; sT.modeFrames = 0;
+            break;
+        }
+        if (sT.modeFrames >= sOps[sT.op].at && sT.modeFrames < sOps[sT.op].at + 4u)
+        {
+            keys = sOps[sT.op].keys;
+            if (sT.modeFrames == sOps[sT.op].at && sOps[sT.op].tag)
+                LOG("[%d] %s  (callback2 0x%08x)", sOps[sT.op].at, sOps[sT.op].tag, (u32)gMain.callback2);
+        }
+        else if (sT.modeFrames >= sOps[sT.op].at + 4u)
+        {
+            sT.op++;
+        }
+        break;
+
+    case MODE_DONE:
+        LOG("DONE: player at %d,%d, party count %d", PX(), PY(), CalculatePlayerPartyCount());
+        Exit(0);
+        break;
+    }
+    return keys;
+}

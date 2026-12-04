@@ -408,7 +408,13 @@ HalunaMuschelbucht_Strandlabor_EventScript_ReceivedStarter::
 	setflag FLAG_SYS_B_DASH
 	setvar VAR_HALUNA_STORY, 1
 	msgbox HalunaMuschelbucht_Strandlabor_Text_Gifts, MSGBOX_DEFAULT
+	special EnableNationalPokedex
+	playfanfare MUS_OBTAIN_ITEM
+	msgbox HalunaMuschelbucht_Strandlabor_Text_NationalDex, MSGBOX_DEFAULT
+	waitfanfare
 	giveitem ITEM_POKE_BALL, 5
+	msgbox HalunaMuschelbucht_Strandlabor_Text_ShinyCharm, MSGBOX_DEFAULT
+	giveitem ITEM_SHINY_CHARM
 	msgbox HalunaMuschelbucht_Strandlabor_Text_GoodLuck, MSGBOX_DEFAULT
 	goto HalunaMuschelbucht_Strandlabor_EventScript_RivalBattle
 	end
@@ -480,6 +486,18 @@ HalunaMuschelbucht_Strandlabor_Text_Gifts:
 	.string "Nimm auch diesen POKéDEX und ein\n"
 	.string "paar POKéBÄLLE mit. Damit kannst du\l"
 	.string "die wilden Pokémon fangen!$"
+
+HalunaMuschelbucht_Strandlabor_Text_NationalDex:
+	.string "Ich habe deinen POKéDEX gleich auf\n"
+	.string "den NATIONALEN MODUS gestellt.\p"
+	.string "Auf Haluna leben Pokémon aus allen\n"
+	.string "Regionen der Welt!$"
+
+HalunaMuschelbucht_Strandlabor_Text_ShinyCharm:
+	.string "Und das hier ist der SCHILLERPIN.\p"
+	.string "Mit ihm triffst du öfter auf\n"
+	.string "schillernde Pokémon. Pass gut\l"
+	.string "darauf auf!$"
 
 HalunaMuschelbucht_Strandlabor_Text_GoodLuck:
 	.string "Die Pokémon laufen hier frei herum.\n"

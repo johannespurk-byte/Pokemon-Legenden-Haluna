@@ -140,8 +140,8 @@ static void WarpToTruck(void)
         SetWarpDestination(MAP_GROUP(MAP_PALLET_TOWN_PLAYERS_HOUSE_2F), MAP_NUM(MAP_PALLET_TOWN_PLAYERS_HOUSE_2F), WARP_ID_NONE, 6, 6);
     else
     {
-        // Pokemon Legenden ALOLA: the journey starts in the player's room in Muschelbucht
-        SetWarpDestination(MAP_GROUP(MAP_HALUNA_MUSCHELBUCHT_SPIELERHAUS_2F), MAP_NUM(MAP_HALUNA_MUSCHELBUCHT_SPIELERHAUS_2F), WARP_ID_NONE, 4, 2);
+        // Pokemon Legenden ALOLA: the journey starts in bed, in the player's room in Muschelbucht
+        SetWarpDestination(MAP_GROUP(MAP_HALUNA_MUSCHELBUCHT_SPIELERHAUS_2F), MAP_NUM(MAP_HALUNA_MUSCHELBUCHT_SPIELERHAUS_2F), WARP_ID_NONE, 1, 4);   // in bed
         SetLastHealLocationWarp(HEAL_LOCATION_HALUNA_MUSCHELBUCHT);
     }
     WarpIntoMap();
