@@ -26,3 +26,24 @@ Die Story wird Kapitel für Kapitel eingebaut. Fortschritt steht in `VAR_HALUNA_
 | 5 | Salzhöhle (Versteck) / Sternhafen | Ebbe-Boote sperren die Slipanlage von Sternhafen (kein Weg nach Route 8). In der Salzhöhle warten zwei Rüpel und Marina vor dem Gang zur Kristallkammer. Dort warten ein Rüpel und Kapitän Grauwal. Nach seinem Sieg gibt Team Ebbe auf, der Hafen ist frei, und Jonah kämpft in Sternhafen (Kampf 4). | gebaut |
 | 6 | Himmelspfad | Jonah hält dich auf dem Gipfelweg an und kämpft ein letztes Mal (Kampf 5). Danach geht es zur Gipfelliga. | gebaut |
 | Post-Game | Sternenatoll / Wächterschrein | Grauwal und Marina entschuldigen sich am Sternenatoll. Grauwal schenkt einen Meisterball für die vier Kapus im Wächterschrein. | gebaut |
+
+## Namen im Spiel (Englisch)
+
+Seit der Übersetzung ins Englische heißen Orte, Gruppen und Begriffe im Spiel so:
+
+| Deutsch | Im Spiel |
+|---|---|
+| Muschelbucht / Strand-Labor | Shellcove / Beach Lab |
+| Palmenhain / Korallenriff / Korallinsel | Palmgrove / Coral Reef / Coral Isle |
+| Glutinsel / Aschental / Glutkrater / Thermalstadt | Ember Isle / Ashvale / Ember Crater / Thermal City |
+| Nebelwaldinsel / Fallhöhe / Lianendorf / Dschungelruinen | Mistwood Isle / Falltop / Vineville / Jungle Ruins |
+| Sichelinsel / Dünenposten / Sternhafen / Salzhöhle | Sickle Isle / Dune Post / Starhaven / Salt Cave |
+| Himmelsinsel / Himmelspfad / Gipfelliga | Sky Isle / Sky Path / Summit League |
+| Perlendorf / Mondgrotte / Blütenhain / Sturmfels / Glasstrand | Pearlton / Moon Grotto / Bloomgrove / Stormrock / Glass Beach |
+| Sternenatoll / Urzeitwald / Wächterschrein | Star Atoll / Primeval Forest / Guardian Shrine |
+| Team Ebbe / Ebbe-Rüpel / Admiralin Marina / Kapitän Grauwal | Team Ebb / Ebb Grunt / Admin Marina / Captain Graywhale |
+| Gezeitenstein | Tide Stone |
+| Inselkönig/-in / Inselprüfung / Herrscher-Pokémon / Top Vier | Island King/Queen / Island Trial / Totem Pokémon / Elite Four |
+| Inselkraft / Insel-Ansturm | Island Power / Island Rush |
+| Poké-Phiole / Schillerpin / Flottball | Poké Vial / Shiny Charm / Quick Ball |
+| Siegel (z. B. Korallensiegel) | Seal (z. B. Coral Seal) |

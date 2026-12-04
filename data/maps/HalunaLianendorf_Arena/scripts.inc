@@ -48,69 +48,66 @@ HalunaLianendorf_Arena_EventScript_Lukas::
 	end
 
 HalunaLianendorf_Arena_Text_LeaderIntro:
-	.string "Willkommen in meinem Garten! Ich\n"
-	.string "bin FLORA.\p"
-	.string "Jede Liane in diesem Dorf habe ich\n"
-	.string "mit meinen Pokémon gezogen.\p"
-	.string "Mal sehen, ob du Wurzeln schlägst\n"
-	.string "oder verwelkst!$"
+	.string "Welcome to my garden! I'm FLORA.\p"
+	.string "I grew every vine in this village\n"
+	.string "together with my Pokémon.\p"
+	.string "Let's see if you take root or wilt!$"
 
 HalunaLianendorf_Arena_Text_LeaderDefeat:
-	.string "Meine Blüten sind verwelkt…\n"
-	.string "Aber sie blühen wieder!$"
+	.string "My blossoms have wilted… But they will\n"
+	.string "bloom again!$"
 
 HalunaLianendorf_Arena_Text_ReceivedBadge:
-	.string "{PLAYER} erhält das LIANENSIEGEL\n"
-	.string "von FLORA.$"
+	.string "{PLAYER} received the VINE SEAL from\n"
+	.string "FLORA.$"
 
 HalunaLianendorf_Arena_Text_BadgeInfo:
-	.string "Mit dem LIANENSIEGEL gehorchen\n"
-	.string "dir Pokémon bis Level 44.\p"
-	.string "Nimm das hier auch mit!$"
+	.string "With the VINE SEAL, Pokémon up to level\n"
+	.string "44 will obey you.\p"
+	.string "Take this with you, too!$"
 
 HalunaLianendorf_Arena_Text_ExplainTM:
-	.string "Das ist GIGASAUGER. Damit saugt\n"
-	.string "dein Pokémon dem Gegner Kraft ab\l"
-	.string "und heilt sich dabei!\p"
-	.string "Die nächste Prüfung liegt auf der\n"
-	.string "Sichelinsel, in Dünenposten.$"
+	.string "That's GIGA DRAIN. Your Pokémon drains\n"
+	.string "the foe's strength and heals itself!\p"
+	.string "The next trial is on Sickle Isle, in Dune\n"
+	.string "Post.$"
 
 HalunaLianendorf_Arena_Text_LeaderPostBattle:
-	.string "In der Wüste wachsen kaum\n"
-	.string "Pflanzen. Nimm genug Wasser mit!$"
+	.string "Hardly any plants grow in the desert.\n"
+	.string "Take plenty of water!$"
 
 HalunaLianendorf_Arena_Text_JonasIntro:
-	.string "Hier krabbelt und wächst es\n"
-	.string "überall. Herrlich!$"
+	.string "Everything crawls and grows here.\n"
+	.string "Wonderful!$"
 
 HalunaLianendorf_Arena_Text_JonasDefeat:
-	.string "Zertrampelt…$"
+	.string "Trampled…$"
 
 HalunaLianendorf_Arena_Text_JonasPost:
-	.string "Mantidea tarnen sich als Blüten.\n"
-	.string "Hast du eins bemerkt?$"
+	.string "Lurantis disguise themselves as\n"
+	.string "flowers. Did you spot one?$"
 
 HalunaLianendorf_Arena_Text_RosaIntro:
-	.string "Riechst du die Blumen? Sie\n"
-	.string "machen dich ganz schläfrig…$"
+	.string "Can you smell the flowers? They make\n"
+	.string "you so sleepy…$"
 
 HalunaLianendorf_Arena_Text_RosaDefeat:
-	.string "Oh! Du bist ja hellwach!$"
+	.string "Oh! You're wide awake!$"
 
 HalunaLianendorf_Arena_Text_RosaPost:
-	.string "FLORA hat mir gezeigt, wie man\n"
-	.string "Kräutertee macht.$"
+	.string "FLORA showed me how to make herbal\n"
+	.string "tea.$"
 
 HalunaLianendorf_Arena_Text_LukasIntro:
-	.string "Ich schütze den Nebelwald! Zeig,\n"
-	.string "dass du ihn verdienst!$"
+	.string "I protect the Mistwood! Prove that you\n"
+	.string "deserve it!$"
 
 HalunaLianendorf_Arena_Text_LukasDefeat:
-	.string "Du darfst passieren.$"
+	.string "You may pass.$"
 
 HalunaLianendorf_Arena_Text_LukasPost:
-	.string "Respektiere die Natur. Dann\n"
-	.string "respektiert sie dich auch.$"
+	.string "Respect nature, and nature will\n"
+	.string "respect you.$"
 
 HalunaLianendorf_Arena_EventScript_LeaderWait::
 	msgbox HalunaLianendorf_Arena_Text_LeaderWait, MSGBOX_NPC
@@ -193,74 +190,64 @@ HalunaLianendorf_Arena_EventScript_TotemStay::
 	end
 
 HalunaLianendorf_Arena_Text_Captain:
-	.string "Willkommen! Ich bin Captain\n"
-	.string "MAILE.\p"
-	.string "Hier beginnt die INSELPRÜFUNG\n"
-	.string "von Lianendorf!\p"
-	.string "Besiege zuerst die drei\n"
-	.string "Lianengärtner in dieser Halle.\p"
-	.string "Dann fordere Inselkönigin\n"
-	.string "FLORA heraus.\p"
-	.string "Zum Schluss wartet am Altar das\n"
-	.string "HERRSCHER-POKéMON!\p"
-	.string "Inselkönigin FLORA ist die\n"
-	.string "Gärtnerin des Nebelwalds.\p"
-	.string "Feuer-, Flug-, Eis- und Käfer-\n"
-	.string "Attacken lassen ihre Pflanzen\l"
-	.string "welken!$"
+	.string "Welcome! I'm Captain MAILE.\p"
+	.string "This is where the ISLAND TRIAL of\n"
+	.string "Vineville begins!\p"
+	.string "First, defeat the three Vine Gardeners\n"
+	.string "in this hall.\p"
+	.string "Then challenge Island Queen FLORA.\p"
+	.string "Finally, the TOTEM POKéMON awaits at\n"
+	.string "the altar!\p"
+	.string "Island Queen FLORA is the gardener of\n"
+	.string "the Mistwood.\p"
+	.string "Fire, Flying, Ice and Bug moves will make\n"
+	.string "her plants wilt!$"
 
 HalunaLianendorf_Arena_Text_CaptainKing:
-	.string "Die drei Lianengärtner\n"
-	.string "sind geschlagen!\p"
-	.string "Jetzt wartet Inselkönigin FLORA.\n"
-	.string "Sie kämpft mit sechs Pokémon\l"
-	.string "und durchschaut jeden Trick!$"
+	.string "The three Vine Gardeners have been\n"
+	.string "beaten!\p"
+	.string "Now Island Queen FLORA awaits. She\n"
+	.string "battles with six Pokémon and sees\l"
+	.string "through every trick!$"
 
 HalunaLianendorf_Arena_Text_CaptainAltar:
-	.string "Du hast FLORA besiegt!\p"
-	.string "Jetzt fehlt nur noch das\n"
-	.string "HERRSCHER-POKéMON am Altar.\p"
-	.string "Pass auf: Eine Aura stärkt\n"
-	.string "ANGR und VERT!\p"
-	.string "Fliehen kannst du nicht!$"
+	.string "You defeated FLORA!\p"
+	.string "Now only the TOTEM POKéMON at the\n"
+	.string "altar is left.\p"
+	.string "Careful: an aura boosts its ATK and\n"
+	.string "DEF!\p"
+	.string "You can't run away!$"
 
 HalunaLianendorf_Arena_Text_CaptainAfter:
-	.string "Du hast FLORA besiegt! Der\n"
-	.string "Dschungel verneigt sich vor dir!$"
+	.string "You defeated FLORA! The jungle bows to\n"
+	.string "you!$"
 
 HalunaLianendorf_Arena_Text_TotemWait:
-	.string "Eine mächtige Aura liegt über dem\n"
-	.string "Altar…\p"
-	.string "Besiege zuerst die drei\n"
-	.string "Lianengärtner von Captain MAILE!$"
+	.string "A mighty aura hangs over the altar…\p"
+	.string "First, defeat Captain MAILE's three\n"
+	.string "Vine Gardeners!$"
 
 HalunaLianendorf_Arena_Text_TotemWaitKing:
-	.string "Eine mächtige Aura liegt über dem\n"
-	.string "Altar…\p"
-	.string "Das HERRSCHER-POKéMON erscheint\n"
-	.string "erst, wenn FLORA besiegt ist!$"
+	.string "A mighty aura hangs over the altar…\p"
+	.string "The TOTEM POKéMON only appears once\n"
+	.string "FLORA is defeated!$"
 
 HalunaLianendorf_Arena_Text_TotemAppears:
-	.string "Blütenblätter wirbeln umher…\p"
-	.string "Das HERRSCHER-POKéMON erscheint!$"
+	.string "Petals whirl through the air…\p"
+	.string "The TOTEM POKéMON appears!$"
 
 HalunaLianendorf_Arena_Text_TrialCleared:
-	.string "Das HERRSCHER-POKéMON zieht sich\n"
-	.string "zurück.\p"
-	.string "Die INSELPRÜFUNG von Lianendorf\n"
-	.string "ist bestanden!$"
+	.string "The TOTEM POKéMON withdraws.\p"
+	.string "You have passed the ISLAND TRIAL of\n"
+	.string "Vineville!$"
 
 HalunaLianendorf_Arena_Text_LeaderWait:
-	.string "Ich bin FLORA, die Inselkönigin\n"
-	.string "von Lianendorf.\p"
-	.string "Besiege zuerst die drei\n"
-	.string "Lianengärtner von Captain\l"
-	.string "MAILE. Dann kämpfen wir!$"
+	.string "I'm FLORA, the Island Queen of\n"
+	.string "Vineville.\p"
+	.string "First, defeat Captain MAILE's three\n"
+	.string "Vine Gardeners. Then we'll battle!$"
 
 HalunaLianendorf_Arena_Text_LeaderBeaten:
-	.string "Stark! Doch deine Prüfung ist noch\n"
-	.string "nicht vorbei.\p"
-	.string "Am Altar wartet das\n"
-	.string "HERRSCHER-POKéMON.\p"
-	.string "Besiegst du es, gehört mein\n"
-	.string "Siegel dir!$"
+	.string "Strong! But your trial isn't over yet.\p"
+	.string "The TOTEM POKéMON awaits at the altar.\p"
+	.string "Defeat it, and my seal is yours!$"

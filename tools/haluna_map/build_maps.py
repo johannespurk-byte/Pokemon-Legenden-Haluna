@@ -439,32 +439,33 @@ HalunaMuschelbucht_Movement_StepLeft:
 	step_end
 
 HalunaMuschelbucht_Text_NoPokemon:
-	.string "Draußen laufen überall wilde\\n"
-	.string "Pokémon herum! Hol dir erst eins\\l"
-	.string "bei Professor Marino im Strand-Labor.$"
+	.string "Wild Pokémon are roaming around\\n"
+	.string "everywhere out there! Get one from\\l"
+	.string "Professor Marino at the Beach Lab\\l"
+	.string "first.$"
 
 HalunaMuschelbucht_Text_TownSign:
-	.string "MUSCHELBUCHT\\n"
-	.string "“Wo die Wellen jede Reise beginnen.”$"
+	.string "SHELLCOVE\\n"
+	.string "“Where the waves begin every journey.”$"
 
 HalunaMuschelbucht_Text_LabSign:
-	.string "STRAND-LABOR\\n"
-	.string "Forschung über die Pokémon der Inseln.$"
+	.string "BEACH LAB\\n"
+	.string "Researching the Pokémon of the\\l"
+	.string "islands.$"
 
 HalunaMuschelbucht_Text_Woman:
-	.string "Riechst du das Meer? Auf der\\n"
-	.string "Korallinsel ist jeder Morgen ein\\l"
-	.string "kleiner Urlaub.$"
+	.string "Can you smell the sea? On Coral Isle,\\n"
+	.string "every morning is a little vacation.$"
 
 HalunaMuschelbucht_Text_Fisherman:
-	.string "Hier am Steg beißen Wishiwashi.\\n"
-	.string "Allein sind sie klein, aber im\\l"
-	.string "Schwarm … pass bloß auf!$"
+	.string "Wishiwashi bite here at the pier. Alone\\n"
+	.string "they're small, but in a school… watch\\l"
+	.string "out!$"
 
 HalunaMuschelbucht_Text_Boy:
-	.string "Im hohen Gras nördlich vom Dorf\\n"
-	.string "laufen die Pokémon ganz offen\\l"
-	.string "herum. Manche rennen sogar weg!$"
+	.string "In the tall grass north of the village,\\n"
+	.string "Pokémon roam out in the open. Some\\l"
+	.string "even run away!$"
 """
 
 
@@ -527,13 +528,12 @@ HalunaRoute1_EventScript_BugCatcher::
 
 HalunaRoute1_Text_Sign:
 	.string "ROUTE 1\\n"
-	.string "Süden: MUSCHELBUCHT\\l"
-	.string "Osten: PALMENHAIN$"
+	.string "South: SHELLCOVE\\l"
+	.string "East: PALMGROVE$"
 
 HalunaRoute1_Text_BugCatcher:
-	.string "Peppeck fliegt weg, sobald es mich\\n"
-	.string "sieht. Aber Mangunior rennt direkt\\l"
-	.string "auf mich zu!$"
+	.string "Pikipek flies away as soon as it sees\\n"
+	.string "me. But Yungoos runs straight at me!$"
 """
 
 
@@ -623,22 +623,20 @@ HalunaPalmenhain_EventScript_Girl::
 	end
 
 HalunaPalmenhain_Text_TownSign:
-	.string "PALMENHAIN\\n"
-	.string "“Wo Blumen und Palmen tanzen.”$"
+	.string "PALMGROVE\\n"
+	.string "“Where flowers and palms dance.”$"
 
 HalunaPalmenhain_Text_OldWoman:
-	.string "In meiner Blumenwiese wohnt ein\\n"
-	.string "scheues Curelei. Es flieht, sobald\\l"
-	.string "jemand näher kommt.$"
+	.string "A shy Comfey lives in my flower meadow.\\n"
+	.string "It flees as soon as anyone comes near.$"
 
 HalunaPalmenhain_Text_Sailor:
-	.string "Östlich von hier liegt Route 2.\\n"
-	.string "Ohne Surfer kommst du aber nicht\\l"
-	.string "bis zur Glutinsel.$"
+	.string "Route 2 lies east of here. But without\\n"
+	.string "Surf, you can't reach Ember Isle.$"
 
 HalunaPalmenhain_Text_Girl:
-	.string "Die Palmen hier sind älter als das\\n"
-	.string "ganze Dorf!$"
+	.string "The palms here are older than the whole\\n"
+	.string "village!$"
 """
 
 
@@ -685,13 +683,13 @@ HalunaRoute2_EventScript_SwimmerF::
 	end
 
 HalunaRoute2_Text_SwimmerM:
-	.string "Siehst du die Rauchwolke im Osten?\\n"
-	.string "Das ist der Vulkan der Glutinsel!$"
+	.string "See the smoke cloud to the east?\\n"
+	.string "That's the volcano on Ember Isle!$"
 
 HalunaRoute2_Text_SwimmerF:
-	.string "Wenn das Wasser plötzlich brodelt,\\n"
-	.string "ist ein ganzer Schwarm Wishiwashi\\l"
-	.string "in der Nähe. Lieber weiterschwimmen!$"
+	.string "When the water suddenly bubbles, a\\n"
+	.string "whole school of Wishiwashi is nearby.\\l"
+	.string "Better keep swimming!$"
 """
 
 
@@ -762,18 +760,17 @@ HalunaKorallenriff_EventScript_Hiker::
 	end
 
 HalunaKorallenriff_Text_Sign:
-	.string "KORALLENRIFF\\n"
-	.string "Bitte die Korallen nicht betreten!$"
+	.string "CORAL REEF\\n"
+	.string "Please don't step on the coral!$"
 
 HalunaKorallenriff_Text_Fisherman:
-	.string "Zwischen den Riffsteinen leben\\n"
-	.string "Corasonn und Mareanie. Mit etwas\\l"
-	.string "Glück beißt sogar ein Dhelmise an!$"
+	.string "Corsola and Mareanie live among the\\n"
+	.string "reef rocks. With some luck, even a\\l"
+	.string "Dhelmise bites!$"
 
 HalunaKorallenriff_Text_Hiker:
-	.string "Im Dünengras verstecken sich\\n"
-	.string "Wimpod. Die rennen weg, bevor man\\l"
-	.string "überhaupt hallo sagen kann!$"
+	.string "Wimpod hide in the dune grass. They run\\n"
+	.string "off before you can even say hello!$"
 """
 
 
@@ -866,7 +863,7 @@ def muschelbucht_interiors():
     house1 = talk_room("HalunaMuschelbucht_Spielerhaus_1F", "MAP_HALUNA_MUSCHELBUCHT_SPIELERHAUS_1F",
                        "LittlerootTown_BrendansHouse_1F", town, 0, sec, "MUS_LITTLEROOT", [
         ("OBJ_EVENT_GFX_MOM", 2, 6, "MOVEMENT_TYPE_FACE_RIGHT",
-         s("Na, Schatz? Der Professor im", "Strand-Labor hat nach dir gefragt.", "Geh doch mal vorbei!")),
+         s("Hi, sweetie! The professor at the Beach", "Lab was asking about you. Why don't", "you stop by?")),
     ])
     house1["warps"].append(door(8, 2, "MAP_HALUNA_MUSCHELBUCHT_SPIELERHAUS_2F"))
     house2 = interior("HalunaMuschelbucht_Spielerhaus_2F", "MAP_HALUNA_MUSCHELBUCHT_SPIELERHAUS_2F",
@@ -878,9 +875,9 @@ def muschelbucht_interiors():
     neighbour = talk_room("HalunaMuschelbucht_Nachbarhaus", "MAP_HALUNA_MUSCHELBUCHT_NACHBARHAUS",
                           "DewfordTown_House2", town, 1, sec, mus, [
         ("OBJ_EVENT_GFX_WOMAN_3", 6, 5, "MOVEMENT_TYPE_WANDER_AROUND",
-         s("Mein Mann fährt jeden Morgen mit", "dem Boot zur Glutinsel. Von dort", "bringt er heiße Quellsteine mit.")),
+         s("Every morning my husband takes the", "boat to Ember Isle. He brings back hot", "spring stones from there.")),
         ("OBJ_EVENT_GFX_LITTLE_GIRL", 2, 3, "MOVEMENT_TYPE_FACE_DOWN",
-         s("Ich will auch mal ein Pokémon!", "Am liebsten ein Pikipek!")),
+         s("I want a Pokémon too! Preferably a", "Pikipek!")),
     ])
     lab = interior("HalunaMuschelbucht_Strandlabor", "MAP_HALUNA_MUSCHELBUCHT_STRANDLABOR",
                    "LittlerootTown_ProfessorBirchsLab", town, 2, sec, "MUS_BIRCH_LAB",
@@ -890,7 +887,7 @@ def muschelbucht_interiors():
                    scripts=LAB_SCRIPTS)
     pc = nurse_room("HalunaMuschelbucht_PokemonCenter_1F", "MAP_HALUNA_MUSCHELBUCHT_POKEMON_CENTER_1F",
                     town, 3, sec, "MUS_POKE_CENTER", "HEAL_LOCATION_HALUNA_MUSCHELBUCHT", "OBJ_EVENT_GFX_FAT_MAN",
-                    s("Ich warte hier auf die Fähre nach", "Palmenhain. Oder war es die Fähre", "zurück? Ich bin ganz verwirrt."))
+                    s("I'm waiting for the ferry to Palmgrove.", "Or was it the ferry back? I'm all", "confused."))
     return [house1, house2, neighbour, lab, pc]
 
 
@@ -898,16 +895,16 @@ def palmenhain_interiors():
     town, sec, mus = "MAP_HALUNA_PALMENHAIN", "MAPSEC_HALUNA_PALMENHAIN", "MUS_HALUNA_TOWN"
     pc = nurse_room("HalunaPalmenhain_PokemonCenter_1F", "MAP_HALUNA_PALMENHAIN_POKEMON_CENTER_1F",
                     town, 0, sec, "MUS_POKE_CENTER", "HEAL_LOCATION_HALUNA_PALMENHAIN", "OBJ_EVENT_GFX_GIRL_3",
-                    s("Meine Pokémon lieben die Blumen", "hier. Sie riechen nach Sommer!"))
+                    s("My Pokémon love the flowers here. They", "smell like summer!"))
     mart = interior("HalunaPalmenhain_Mart", "MAP_HALUNA_PALMENHAIN_MART", "OldaleTown_Mart", town, 1, sec, "MUS_POKE_MART",
                     [npc("OBJ_EVENT_GFX_MART_EMPLOYEE", 1, 3, "MOVEMENT_TYPE_FACE_RIGHT", 0, 0, "HalunaPalmenhain_Mart_EventScript_Clerk"),
                      npc("OBJ_EVENT_GFX_BOY_1", 9, 4, "MOVEMENT_TYPE_FACE_UP", 0, 0, "HalunaPalmenhain_Mart_EventScript_Boy")],
                     scripts=MART_SCRIPTS)
     h1 = talk_room("HalunaPalmenhain_House1", "MAP_HALUNA_PALMENHAIN_HOUSE1", "DewfordTown_House1", town, 2, sec, mus, [
         ("OBJ_EVENT_GFX_OLD_MAN", 3, 3, "MOVEMENT_TYPE_FACE_DOWN",
-         s("Früher gab es auf der Korallinsel", "nur Palmen und Muscheln. Heute gibt", "es sogar einen Mart!")),
+         s("There used to be nothing but palms and", "shells on Coral Isle. Now there's even a", "Mart!")),
         ("OBJ_EVENT_GFX_WOMAN_2", 6, 3, "MOVEMENT_TYPE_WANDER_AROUND",
-         s("Mein Opa erzählt jeden Tag", "dieselbe Geschichte.")),
+         s("My grandpa tells the same story every", "day.")),
     ])
     return [pc, mart, h1, palmenhain_arena()]
 
@@ -1010,14 +1007,14 @@ HalunaMuschelbucht_Spielerhaus_2F_Movement_OutOfBed:
 	step_end
 
 HalunaMuschelbucht_Spielerhaus_2F_Text_WakeUp:
-	.string "Gääähn…\\p"
-	.string "Die Sonne scheint schon ins Zimmer.\\n"
-	.string "Zeit aufzustehen!$"
+	.string "Yaaawn…\\p"
+	.string "The sun is already shining into the\\n"
+	.string "room. Time to get up!$"
 
 HalunaMuschelbucht_Spielerhaus_2F_Text_Today:
-	.string "Heute ist der große Tag!\\p"
-	.string "Professor Marino wartet im\\n"
-	.string "Strandlabor auf mich.$"
+	.string "Today is the big day!\\p"
+	.string "Professor Marino is waiting for me at\\n"
+	.string "the Beach Lab.$"
 """
 
 
@@ -1111,101 +1108,98 @@ HalunaMuschelbucht_Strandlabor_EventScript_Aide::
 	end
 
 HalunaMuschelbucht_Strandlabor_Text_Intro:
-	.string "Ah, da bist du ja! Ich bin Professor\\n"
-	.string "Marino und erforsche die Pokémon\\l"
-	.string "des Haluna-Archipels.\\p"
-	.string "Jede Reise auf den fünf Inseln\\n"
-	.string "beginnt mit einem Partner.\\l"
-	.string "Such dir einen aus!$"
+	.string "Ah, there you are! I'm Professor\\n"
+	.string "Marino, and I study the Pokémon of the\\l"
+	.string "Haluna Archipelago.\\p"
+	.string "Every journey across the five islands\\n"
+	.string "begins with a partner.\\l"
+	.string "Pick one!$"
 
 HalunaMuschelbucht_Strandlabor_Text_Which:
-	.string "Welches Pokémon wählst du?$"
+	.string "Which Pokémon will you choose?$"
 
 HalunaMuschelbucht_Strandlabor_Text_Received:
-	.string "{PLAYER} hat ein Pokémon erhalten!$"
+	.string "{PLAYER} received a Pokémon!$"
 
 HalunaMuschelbucht_Strandlabor_Text_Gifts:
-	.string "Nimm auch diesen POKéDEX und ein\\n"
-	.string "paar POKéBÄLLE mit. Damit kannst du\\l"
-	.string "die wilden Pokémon fangen!$"
+	.string "Take this POKéDEX and a few POKé\\n"
+	.string "BALLS, too. With them you can catch\\l"
+	.string "wild Pokémon!$"
 
 HalunaMuschelbucht_Strandlabor_Text_NationalDex:
-	.string "Ich habe deinen POKéDEX gleich auf\\n"
-	.string "den NATIONALEN MODUS gestellt.\\p"
-	.string "Auf Haluna leben Pokémon aus allen\\n"
-	.string "Regionen der Welt!$"
+	.string "I've already set your POKéDEX to\\n"
+	.string "NATIONAL MODE.\\p"
+	.string "Pokémon from every region of the world\\n"
+	.string "live on Haluna!$"
 
 HalunaMuschelbucht_Strandlabor_Text_DexNav:
-	.string "{PLAYER} hat den DEXNAV erhalten!\\p"
-	.string "Mit dem DEXNAV im Menü siehst du,\\n"
-	.string "welche Pokémon hier leben.\\p"
-	.string "Wähle eins aus und drücke R, dann\\n"
-	.string "spürst du es im hohen Gras auf!$"
+	.string "{PLAYER} received the DEXNAV!\\p"
+	.string "With the DEXNAV in the menu, you can\\n"
+	.string "see which Pokémon live nearby.\\p"
+	.string "Pick one and press R to track it down in\\n"
+	.string "the tall grass!$"
 
 HalunaMuschelbucht_Strandlabor_Text_QuickBalls:
-	.string "Und weil die Pokémon auf Haluna\\n"
-	.string "so flink sind, bekommst du noch\\l"
-	.string "20 FLOTTBÄLLE dazu!\\p"
-	.string "Wirf sie gleich zu Beginn eines\\n"
-	.string "Kampfes, dann wirken sie am besten!$"
+	.string "And since the Pokémon on Haluna are so\\n"
+	.string "nimble, you also get 20 QUICK BALLS!\\p"
+	.string "Throw them right at the start of a\\n"
+	.string "battle. That's when they work best!$"
 
 HalunaMuschelbucht_Strandlabor_Text_PokeVial:
-	.string "Diese POKé-PHIOLE heilt dein ganzes\\n"
-	.string "Team, wo immer du bist!\\p"
-	.string "Sie hat drei Ladungen. In jedem\\n"
-	.string "POKéMON-CENTER füllt sie sich wieder.$"
+	.string "This POKé VIAL heals your whole team,\\n"
+	.string "wherever you are!\\p"
+	.string "It has three charges. It refills at\\n"
+	.string "every POKéMON CENTER.$"
 
 HalunaMuschelbucht_Strandlabor_Text_ShinyCharm:
-	.string "Und das hier ist der SCHILLERPIN.\\p"
-	.string "Mit ihm triffst du öfter auf\\n"
-	.string "schillernde Pokémon. Pass gut\\l"
-	.string "darauf auf!$"
+	.string "And this is the SHINY CHARM.\\p"
+	.string "With it, you'll meet shiny Pokémon more\\n"
+	.string "often. Take good care of it!$"
 
 HalunaMuschelbucht_Strandlabor_Text_GoodLuck:
-	.string "Die Pokémon laufen hier frei herum.\\n"
-	.string "Manche fliehen, andere greifen an.\\p"
-	.string "Geh über Route 1 nach Palmenhain.\\n"
-	.string "Viel Glück, {PLAYER}!$"
+	.string "Pokémon roam freely here. Some flee,\\n"
+	.string "others attack.\\p"
+	.string "Take Route 1 to Palmgrove. Good luck,\\n"
+	.string "{PLAYER}!$"
 
 HalunaMuschelbucht_Strandlabor_Text_After:
-	.string "Wie geht es deinem Partner?\\n"
-	.string "Erkunde ruhig die ganze Korallinsel!$"
+	.string "How's your partner doing? Feel free to\\n"
+	.string "explore all of Coral Isle!$"
 
 HalunaMuschelbucht_Strandlabor_Text_RivalWaiting:
-	.string "JONAH: Hey, {PLAYER}! Ich bin auch\\n"
-	.string "hier, um mein erstes Pokémon zu\\l"
-	.string "holen. Du darfst zuerst wählen!$"
+	.string "JONAH: Hey, {PLAYER}! I'm here to get my\\n"
+	.string "first Pokémon too. You can choose\\l"
+	.string "first!$"
 
 HalunaMuschelbucht_Strandlabor_Text_RivalChallenge:
-	.string "JONAH: Super Wahl, {PLAYER}!\\p"
-	.string "Dann nehme ich eins von Professor\\n"
-	.string "Marinos Alola-Pokémon. Und zwar\\l"
-	.string "das, das gegen deins gut ist!\\p"
-	.string "Lass uns gleich testen, wer der\\n"
-	.string "bessere Trainer ist!$"
+	.string "JONAH: Great choice, {PLAYER}!\\p"
+	.string "Then I'll take one of Professor\\n"
+	.string "Marino's Alola Pokémon. The one that's\\l"
+	.string "good against yours!\\p"
+	.string "Let's find out right now who's the\\n"
+	.string "better Trainer!$"
 
 HalunaMuschelbucht_Strandlabor_Text_RivalDefeat:
-	.string "Wow, du bist ja echt gut!$"
+	.string "Wow, you're really good!$"
 
 HalunaMuschelbucht_Strandlabor_Text_RivalVictory:
-	.string "Ha! Diesmal habe ich gewonnen!$"
+	.string "Ha! I won this time!$"
 
 HalunaMuschelbucht_Strandlabor_Text_RivalAfter:
-	.string "JONAH: Das war ein toller erster\\n"
-	.string "Kampf!\\p"
-	.string "Ich will alle Inseln bereisen und\\n"
-	.string "die Gipfelliga besiegen.\\l"
-	.string "Wir sehen uns unterwegs, {PLAYER}!$"
+	.string "JONAH: That was an awesome first\\n"
+	.string "battle!\\p"
+	.string "I want to travel all the islands and\\n"
+	.string "beat the Summit League. See you on the\\l"
+	.string "road, {PLAYER}!$"
 
 HalunaMuschelbucht_Strandlabor_Text_RivalLater:
-	.string "JONAH: Ich trainiere noch ein\\n"
-	.string "bisschen hier im Labor. Geh ruhig\\l"
-	.string "schon vor!$"
+	.string "JONAH: I'm going to train here in the\\n"
+	.string "lab a bit longer. Go on ahead!$"
 
 HalunaMuschelbucht_Strandlabor_Text_Aide:
-	.string "Auf diesen Inseln laufen wilde\\n"
-	.string "Pokémon frei herum. Man sieht sie,\\l"
-	.string "bevor man kämpft!$"
+	.string "On these islands, wild Pokémon roam\\n"
+	.string "freely. You can see them before you\\l"
+	.string "battle!$"
 """
 
 
@@ -1269,25 +1263,25 @@ def aschental_interiors():
     town, sec, mus = "MAP_HALUNA_ASCHENTAL", "MAPSEC_HALUNA_ASCHENTAL", "MUS_FALLARBOR"
     pc = nurse_room("HalunaAschental_PokemonCenter_1F", "MAP_HALUNA_ASCHENTAL_POKEMON_CENTER_1F",
                     town, 0, sec, "MUS_POKE_CENTER", "HEAL_LOCATION_HALUNA_ASCHENTAL", "OBJ_EVENT_GFX_HIKER",
-                    s("Die heißen Quellen in Thermalstadt", "heilen angeblich jede Müdigkeit.", "Ich glaube eher an Schwester Joy!"))
+                    s("They say the hot springs in Thermal", "City cure any tiredness. I'd rather", "trust Nurse Joy!"))
     P = "HalunaAschental_Mart"
     mart = interior(P, "MAP_HALUNA_ASCHENTAL_MART", "FallarborTown_Mart", town, 1, sec, "MUS_POKE_MART",
                     [npc("OBJ_EVENT_GFX_MART_EMPLOYEE", 1, 3, "MOVEMENT_TYPE_FACE_RIGHT", 0, 0, P + "_EventScript_Clerk"),
                      npc("OBJ_EVENT_GFX_WOMAN_5", 7, 5, "MOVEMENT_TYPE_WANDER_AROUND", 1, 1, P + "_EventScript_Npc")],
                     scripts=mart_scripts(P, ["POKE_BALL", "GREAT_BALL", "POTION", "SUPER_POTION", "ANTIDOTE",
                                              "BURN_HEAL", "PARALYZE_HEAL", "AWAKENING", "REPEL"],
-                                         s("Gegen die Feuer-Pokémon am Vulkan", "brauchst du Feuerheiler.")))
+                                         s("Against the Fire Pokémon on the", "volcano, you'll need Burn Heals.")))
     h1 = talk_room("HalunaAschental_House1", "MAP_HALUNA_ASCHENTAL_HOUSE1", "FallarborTown_MoveRelearnersHouse",
                    town, 2, sec, mus, [
         ("OBJ_EVENT_GFX_WOMAN_4", 3, 3, "MOVEMENT_TYPE_WANDER_AROUND",
-         s("Jeden Morgen fege ich die Asche", "vom Fensterbrett. Jeden Abend", "liegt sie wieder da.")),
+         s("Every morning I sweep the ash off the", "windowsill. Every evening it's back", "again.")),
     ])
     h2 = talk_room("HalunaAschental_House2", "MAP_HALUNA_ASCHENTAL_HOUSE2", "FallarborTown_CozmosHouse",
                    town, 3, sec, mus, [
         ("OBJ_EVENT_GFX_SCIENTIST_1", 4, 4, "MOVEMENT_TYPE_FACE_DOWN",
-         s("Ich messe die Beben des Vulkans.", "Seit ein paar Tagen grollt er", "lauter als sonst ...")),
+         s("I measure the volcano's tremors. For a", "few days now it's been rumbling louder", "than usual…")),
         ("OBJ_EVENT_GFX_LITTLE_BOY", 6, 6, "MOVEMENT_TYPE_WANDER_AROUND",
-         s("Papa sagt, im Glutkrater wohnt", "ein riesiges Turtonator!")),
+         s("Dad says a giant Turtonator lives in", "Ember Crater!")),
     ])
     return [pc, mart, h1, h2, aschental_arena()]
 
@@ -1314,8 +1308,8 @@ HalunaPalmenhain_Mart_EventScript_Boy::
 	end
 
 HalunaPalmenhain_Mart_Text_Boy:
-	.string "Mit Schutz-Spray kommst du an den\\n"
-	.string "Pokémon im Gras einfach vorbei.$"
+	.string "With a Repel, you can walk right past\\n"
+	.string "the Pokémon in the grass.$"
 """
 
 
@@ -1399,22 +1393,22 @@ HalunaAschental_EventScript_Sailor::
 	end
 
 HalunaAschental_Text_TownSign:
-	.string "ASCHENTAL\\n"
-	.string "“Am Fuß des grollenden Berges.”$"
+	.string "ASHVALE\\n"
+	.string "“At the foot of the rumbling mountain.”$"
 
 HalunaAschental_Text_OldMan:
-	.string "Der Vulkan spuckt jeden Tag ein\\n"
-	.string "bisschen Asche. Unsere Dächer sind\\l"
-	.string "deshalb alle aus Stroh!$"
+	.string "The volcano spits out a little ash\\n"
+	.string "every day. That's why all our roofs are\\l"
+	.string "made of straw!$"
 
 HalunaAschental_Text_Hiker:
-	.string "Östlich von hier führt Route 3 an\\n"
-	.string "den Glutkrater vorbei bis nach\\l"
-	.string "Thermalstadt. Pass auf Salandit auf!$"
+	.string "East of here, Route 3 runs past Ember\\n"
+	.string "Crater all the way to Thermal City.\\l"
+	.string "Watch out for Salandit!$"
 
 HalunaAschental_Text_Sailor:
-	.string "Mit dem Boot sind es nur ein paar\\n"
-	.string "Stunden bis Palmenhain.$"
+	.string "By boat it's only a few hours to\\n"
+	.string "Palmgrove.$"
 """
 
 
@@ -1478,13 +1472,13 @@ HalunaRoute3_EventScript_Hiker::
 
 HalunaRoute3_Text_Sign:
 	.string "ROUTE 3\\n"
-	.string "Norden: GLUTKRATER\\l"
-	.string "Osten: THERMALSTADT$"
+	.string "North: EMBER CRATER\\l"
+	.string "East: THERMAL CITY$"
 
 HalunaRoute3_Text_Hiker:
-	.string "Im Aschegras laufen Pampuli herum.\\n"
-	.string "Die rennen direkt auf dich zu,\\l"
-	.string "wenn sie dich sehen!$"
+	.string "Mudbray roam the ash grass. They\\n"
+	.string "charge straight at you when they see\\l"
+	.string "you!$"
 """
 
 
@@ -1544,9 +1538,9 @@ HalunaGlutkrater_EventScript_Hiker::
 	end
 
 HalunaGlutkrater_Text_Hiker:
-	.string "Puh, ist das heiß hier! Am Lavasee\\n"
-	.string "habe ich ein Turtonator schlafen\\l"
-	.string "sehen. Weck es bloß nicht auf!$"
+	.string "Phew, it's hot in here! I saw a\\n"
+	.string "Turtonator sleeping by the lava lake.\\l"
+	.string "Don't wake it up!$"
 """
 
 
@@ -1640,26 +1634,25 @@ HalunaThermalstadt_EventScript_Girl::
 	end
 
 HalunaThermalstadt_Text_CitySign:
-	.string "THERMALSTADT\\n"
-	.string "“Heiße Quellen für Mensch und Pokémon.”$"
+	.string "THERMAL CITY\\n"
+	.string "“Hot springs for people and Pokémon.”$"
 
 HalunaThermalstadt_Text_Bather:
-	.string "Ahhh ... Die Quellen werden direkt\\n"
-	.string "vom Vulkan geheizt. Herrlich!$"
+	.string "Ahhh… The springs are heated directly\\n"
+	.string "by the volcano. Wonderful!$"
 
 HalunaThermalstadt_Text_Gentleman:
-	.string "Thermalstadt ist der berühmteste\\n"
-	.string "Kurort des Haluna-Archipels.\\l"
-	.string "Sogar Pokémon kommen zum Baden!$"
+	.string "Thermal City is the most famous spa\\n"
+	.string "town in the Haluna Archipelago. Even\\l"
+	.string "Pokémon come to bathe!$"
 
 HalunaThermalstadt_Text_Sailor:
-	.string "Südlich von hier liegt Route 4.\\n"
-	.string "Dahinter der Nebel über der\\l"
-	.string "Nebelwaldinsel.$"
+	.string "Route 4 lies south of here. Beyond it,\\n"
+	.string "the mist over Mistwood Isle.$"
 
 HalunaThermalstadt_Text_Girl:
-	.string "Ein Togedemaru hat sich in der\\n"
-	.string "Quelle eingerollt und schläft!$"
+	.string "A Togedemaru curled up in the spring\\n"
+	.string "and fell asleep!$"
 """
 
 
@@ -1710,19 +1703,18 @@ HalunaRoute4_EventScript_Fisherman::
 	end
 
 HalunaRoute4_Text_SwimmerF:
-	.string "Je weiter du nach Süden schwimmst,\\n"
-	.string "desto dichter wird der Nebel.\\l"
-	.string "Dahinter liegt die Nebelwaldinsel!$"
+	.string "The farther south you swim, the thicker\\n"
+	.string "the mist gets. Mistwood Isle lies\\l"
+	.string "beyond it!$"
 
 HalunaRoute4_Text_SwimmerM:
-	.string "Vorhin hat mich ein Wattrel\\n"
-	.string "überholt. Im Wasser, nicht in\\l"
-	.string "der Luft!$"
+	.string "A Wattrel overtook me earlier. In the\\n"
+	.string "water, not in the air!$"
 
 HalunaRoute4_Text_Fisherman:
-	.string "Hier draußen beißt manchmal ein\\n"
-	.string "riesiges Dondozo an. Ich warte\\l"
-	.string "schon seit drei Tagen ...$"
+	.string "Out here a giant Dondozo bites\\n"
+	.string "sometimes. I've been waiting for three\\l"
+	.string "days…$"
 """
 
 
@@ -1810,21 +1802,21 @@ HalunaFallhoehe_EventScript_Sailor::
 	end
 
 HalunaFallhoehe_Text_TownSign:
-	.string "FALLHÖHE\\n"
-	.string "“Wo der Nebel vom Wasserfall kommt.”$"
+	.string "FALLTOP\\n"
+	.string "“Where the mist comes from the falls.”$"
 
 HalunaFallhoehe_Text_Fisherman:
-	.string "Im Becken unter dem Wasserfall\\n"
-	.string "schwimmen sogar Barschuft!$"
+	.string "Even Basculin swim in the pool below\\n"
+	.string "the waterfall!$"
 
 HalunaFallhoehe_Text_Girl:
-	.string "Der Nebel hier kommt vom Wasserfall.\\n"
-	.string "Im Wald dahinter wird er noch\\l"
-	.string "dichter. Verlauf dich nicht!$"
+	.string "The mist here comes from the waterfall.\\n"
+	.string "In the forest behind it, it gets even\\l"
+	.string "thicker. Don't get lost!$"
 
 HalunaFallhoehe_Text_Sailor:
-	.string "Die Fähre zurück nach Thermalstadt\\n"
-	.string "fährt, sobald sich der Nebel lichtet.$"
+	.string "The ferry back to Thermal City leaves\\n"
+	.string "as soon as the mist clears.$"
 """
 
 
@@ -1888,17 +1880,17 @@ HalunaRoute5_EventScript_Picnicker::
 
 HalunaRoute5_Text_Sign:
 	.string "ROUTE 5\\n"
-	.string "Osten: FALLHÖHE\\l"
-	.string "Süden: LIANENDORF$"
+	.string "East: FALLTOP\\l"
+	.string "South: VINEVILLE$"
 
 HalunaRoute5_Text_BugCatcher:
-	.string "Im Dschungelgras sitzen Imantis.\\n"
-	.string "Die sehen aus wie Blätter, bis sie\\l"
-	.string "dich plötzlich anschauen!$"
+	.string "Fomantis sit in the jungle grass. They\\n"
+	.string "look like leaves until they suddenly\\l"
+	.string "stare at you!$"
 
 HalunaRoute5_Text_Picnicker:
-	.string "An diesem Teich trinken nachts die\\n"
-	.string "Pokémon aus dem ganzen Wald.$"
+	.string "At night, Pokémon from the whole\\n"
+	.string "forest drink at this pond.$"
 """
 
 
@@ -1985,23 +1977,22 @@ HalunaLianendorf_EventScript_Sailor::
 	end
 
 HalunaLianendorf_Text_TownSign:
-	.string "LIANENDORF\\n"
-	.string "“Wir wohnen mit den Pokémon in\\l"
-	.string "den Baumkronen.”$"
+	.string "VINEVILLE\\n"
+	.string "“We live with the Pokémon\\l"
+	.string "in the treetops.”$"
 
 HalunaLianendorf_Text_Boy:
-	.string "Ich kann schneller klettern als\\n"
-	.string "ein Passimian! Na gut, fast.$"
+	.string "I can climb faster than a Passimian!\\n"
+	.string "Well, almost.$"
 
 HalunaLianendorf_Text_Woman:
-	.string "Im Dschungel südlich vom Dorf\\n"
-	.string "liegen alte Ruinen. Dort spukt es\\l"
-	.string "angeblich ...$"
+	.string "There are old ruins in the jungle south\\n"
+	.string "of the village. They say they're\\l"
+	.string "haunted…$"
 
 HalunaLianendorf_Text_Sailor:
-	.string "Westlich von hier liegt Route 6.\\n"
-	.string "Sie führt übers Meer bis zur\\l"
-	.string "Sichelinsel.$"
+	.string "West of here lies Route 6. It leads\\n"
+	.string "across the sea to Sickle Isle.$"
 """
 
 
@@ -2052,17 +2043,16 @@ HalunaRoute6_EventScript_Fisherman::
 	end
 
 HalunaRoute6_Text_SwimmerF:
-	.string "Im Westen siehst du schon die\\n"
-	.string "gelben Dünen der Sichelinsel!$"
+	.string "To the west you can already see the\\n"
+	.string "yellow dunes of Sickle Isle!$"
 
 HalunaRoute6_Text_SwimmerM:
-	.string "Unter mir ist gerade ein riesiger\\n"
-	.string "Schatten vorbeigeschwommen.\\l"
-	.string "Ich schwimme jetzt schneller!$"
+	.string "A giant shadow just swam past beneath\\n"
+	.string "me. I'm swimming faster now!$"
 
 HalunaRoute6_Text_Fisherman:
-	.string "Heute hat ein Agiluza angebissen.\\n"
-	.string "Es war schneller als meine Angel!$"
+	.string "A Finizen bit today. It was faster than\\n"
+	.string "my rod!$"
 """
 
 
@@ -2154,22 +2144,20 @@ HalunaDuenenposten_EventScript_Sailor::
 	end
 
 HalunaDuenenposten_Text_TownSign:
-	.string "DÜNENPOSTEN\\n"
-	.string "“Die letzte Oase vor der Wüste.”$"
+	.string "DUNE POST\\n"
+	.string "“The last oasis before the desert.”$"
 
 HalunaDuenenposten_Text_Hiker:
-	.string "Westlich von hier beginnt die\\n"
-	.string "Wüste von Route 7. Nimm genug\\l"
-	.string "Wasser mit!$"
+	.string "West of here, the desert of Route 7\\n"
+	.string "begins. Take plenty of water!$"
 
 HalunaDuenenposten_Text_Woman:
-	.string "In der Oase leben Felino.\\n"
-	.string "Die sind giftig, aber sehr\\l"
-	.string "gemütlich.$"
+	.string "Paldean Wooper live in the oasis.\\n"
+	.string "They're poisonous, but very laid-back.$"
 
 HalunaDuenenposten_Text_Sailor:
-	.string "Die Fähre nach Lianendorf fährt\\n"
-	.string "über Route 6 nach Osten.$"
+	.string "The ferry to Vineville goes east across\\n"
+	.string "Route 6.$"
 """
 
 
@@ -2233,18 +2221,17 @@ HalunaRoute7_EventScript_RuinManiac::
 
 HalunaRoute7_Text_Sign:
 	.string "ROUTE 7\\n"
-	.string "Norden: STERNHAFEN\\l"
-	.string "Osten: DÜNENPOSTEN$"
+	.string "North: STARHAVEN\\l"
+	.string "East: DUNE POST$"
 
 HalunaRoute7_Text_Camper:
-	.string "Der Sand ist so heiß, dass ich\\n"
-	.string "Eier darin kochen könnte.\\l"
-	.string "Ein Paprabeli hat es probiert!$"
+	.string "The sand is so hot I could cook eggs in\\n"
+	.string "it. A Capsakid tried it!$"
 
 HalunaRoute7_Text_RuinManiac:
-	.string "Unter diesen Dünen liegt angeblich\\n"
-	.string "ein riesiges Schlurm. Wenn es sich\\l"
-	.string "bewegt, bebt die ganze Wüste!$"
+	.string "They say a giant Orthworm lies beneath\\n"
+	.string "these dunes. When it moves, the whole\\l"
+	.string "desert shakes!$"
 """
 
 
@@ -2467,55 +2454,54 @@ HalunaSternhafen_EventScript_OldMan::
 	end
 
 HalunaSternhafen_Text_FerryOffer:
-	.string "Ah, der neue CHAMP! Mein Boot\\n"
-	.string "fährt jetzt zum STERNENATOLL.\\p"
-	.string "Dort leben Pokémon, die man sonst\\n"
-	.string "nirgends sieht. Willst du mit?$"
+	.string "Ah, the new CHAMPION! My boat now sails\\n"
+	.string "to STAR ATOLL.\\p"
+	.string "Pokémon live there that you can't see\\n"
+	.string "anywhere else. Want to come along?$"
 
 HalunaSternhafen_Text_FerryGo:
-	.string "Leinen los! Halt dich gut fest!$"
+	.string "Cast off! Hold on tight!$"
 
 HalunaSternhafen_Text_FerryDecline:
-	.string "Kein Problem. Ich warte hier,\\n"
-	.string "wann immer du bereit bist.$"
+	.string "No problem. I'll wait here whenever\\n"
+	.string "you're ready.$"
 
 HalunaSternhafen_Text_TownSign:
-	.string "STERNHAFEN\\n"
-	.string "“Wo Schiffe den Sternen folgen.”$"
+	.string "STARHAVEN\\n"
+	.string "“Where ships follow the stars.”$"
 
 HalunaSternhafen_Text_ParkSign:
-	.string "STERNPARK\\n"
-	.string "Bitte keine wilden Pokémon füttern!$"
+	.string "STAR PARK\\n"
+	.string "Please don't feed the wild Pokémon!$"
 
 HalunaSternhafen_Text_FerrySailor:
-	.string "Hinter dem Hafen beginnt Route 8.\\n"
-	.string "Ganz im Osten ragt die Himmelsinsel\\l"
-	.string "aus dem Meer. Nur wer surfen kann,\\l"
-	.string "kommt dorthin!$"
+	.string "Route 8 begins behind the harbor. Far\\n"
+	.string "to the east, Sky Isle rises from the\\l"
+	.string "sea. Only those who can surf get there!$"
 
 HalunaSternhafen_Text_Fisherman:
-	.string "Im Hafenbecken beißen Agiluza und\\n"
-	.string "Nigiragi. Manchmal sogar ein\\l"
-	.string "Riesenfisch!$"
+	.string "Finizen and Tatsugiri bite in the\\n"
+	.string "harbor basin. Sometimes even a huge\\l"
+	.string "fish!$"
 
 HalunaSternhafen_Text_Merchant:
-	.string "Frische Beeren vom Markt! Leider\\n"
-	.string "hat ein Squawkabilly die besten\\l"
-	.string "schon gestohlen.$"
+	.string "Fresh Berries from the market! Sadly, a\\n"
+	.string "Squawkabilly already stole the best\\l"
+	.string "ones.$"
 
 HalunaSternhafen_Text_Woman:
-	.string "Nachts spiegeln sich die Sterne im\\n"
-	.string "Hafenbecken. Daher hat die Stadt\\l"
-	.string "ihren Namen.$"
+	.string "At night the stars are reflected in the\\n"
+	.string "harbor basin. That's how the city got\\l"
+	.string "its name.$"
 
 HalunaSternhafen_Text_Kid:
-	.string "Im Sternpark leben Alola-Mauzi.\\n"
-	.string "Sie klauen mir immer die Snacks!$"
+	.string "Alolan Meowth live in Star Park. They\\n"
+	.string "always steal my snacks!$"
 
 HalunaSternhafen_Text_OldMan:
-	.string "Im Süden liegt die Wüste. Im Westen\\n"
-	.string "an der Küste soll es eine Höhle aus\\l"
-	.string "reinem Salz geben.$"
+	.string "The desert lies to the south. On the\\n"
+	.string "coast to the west, there's said to be a\\l"
+	.string "cave of pure salt.$"
 """
 
 
@@ -2523,7 +2509,7 @@ def sternhafen_interiors():
     town, sec, mus = "MAP_HALUNA_STERNHAFEN", "MAPSEC_HALUNA_STERNHAFEN", "MUS_HALUNA_TOWN"
     pc = nurse_room("HalunaSternhafen_PokemonCenter_1F", "MAP_HALUNA_STERNHAFEN_POKEMON_CENTER_1F",
                     town, 0, sec, "MUS_POKE_CENTER", "HEAL_LOCATION_HALUNA_STERNHAFEN", "OBJ_EVENT_GFX_SAILOR",
-                    s("Seeleute aus dem ganzen Archipel", "lassen hier ihre Pokémon heilen.", "Es riecht immer nach Meer!"))
+                    s("Sailors from all over the archipelago", "have their Pokémon healed here. It", "always smells like the sea!"))
     P = "HalunaSternhafen_Mart"
     mart = interior(P, "MAP_HALUNA_STERNHAFEN_MART", "SlateportCity_Mart", town, 1, sec, "MUS_POKE_MART",
                     [npc("OBJ_EVENT_GFX_MART_EMPLOYEE", 1, 3, "MOVEMENT_TYPE_FACE_RIGHT", 0, 0, P + "_EventScript_Clerk"),
@@ -2531,25 +2517,25 @@ def sternhafen_interiors():
                     scripts=mart_scripts(P, ["POKE_BALL", "GREAT_BALL", "ULTRA_BALL", "NET_BALL", "DIVE_BALL",
                                              "SUPER_POTION", "HYPER_POTION", "FULL_HEAL", "REVIVE",
                                              "ESCAPE_ROPE", "SUPER_REPEL", "MAX_REPEL"],
-                                         s("Tauchbälle und Netzbälle sind", "hier der Renner. Logisch, bei", "so viel Wasser!")))
+                                         s("Dive Balls and Net Balls are the", "bestsellers here. Makes sense, with all", "this water!")))
     hall = talk_room("HalunaSternhafen_Hafenhalle", "MAP_HALUNA_STERNHAFEN_HAFENHALLE", "SlateportCity_SternsShipyard_1F",
                      town, 2, sec, mus, [
         ("OBJ_EVENT_GFX_SCIENTIST_1", 10, 7, "MOVEMENT_TYPE_FACE_DOWN",
-         s("Wir bauen hier ein Schiff, das", "eines Tages bis zur Himmelsinsel", "segeln soll. Noch fehlt der Mast.")),
+         s("We're building a ship here that will one", "day sail to Sky Isle. It still needs a", "mast.")),
         ("OBJ_EVENT_GFX_SAILOR", 12, 11, "MOVEMENT_TYPE_WANDER_AROUND",
-         s("Ein Mantax hat unser letztes", "Boot bis in den Hafen gezogen.", "Ganz ohne Segel!")),
+         s("A Mantine towed our last boat all the", "way into the harbor. Without any sails!")),
     ])
     h1 = talk_room("HalunaSternhafen_House1", "MAP_HALUNA_STERNHAFEN_HOUSE1", "SlateportCity_PokemonFanClub",
                    town, 3, sec, mus, [
         ("OBJ_EVENT_GFX_BEAUTY", 6, 2, "MOVEMENT_TYPE_FACE_DOWN",
-         s("Willkommen im Sternenclub! Wir", "beobachten nachts den Himmel über", "dem Hafen.")),
+         s("Welcome to the Star Club! At night we", "watch the sky above the harbor.")),
         ("OBJ_EVENT_GFX_GIRL_3", 3, 9, "MOVEMENT_TYPE_WANDER_AROUND",
-         s("Letzte Woche fiel ein Meteno vom", "Himmel! Es lag mitten auf dem", "Marktplatz.")),
+         s("Last week a Minior fell from the sky! It", "landed right in the middle of the", "marketplace.")),
     ])
     h2 = talk_room("HalunaSternhafen_House2", "MAP_HALUNA_STERNHAFEN_HOUSE2", "SlateportCity_House",
                    town, 4, sec, mus, [
         ("OBJ_EVENT_GFX_FISHERMAN", 4, 4, "MOVEMENT_TYPE_FACE_DOWN",
-         s("Mit der Superangel habe ich im", "Hafen ein Quabbel gefangen. Oder", "es hat mich gefangen.")),
+         s("I caught a Frillish in the harbor with", "my Super Rod. Or maybe it caught me.")),
     ])
     return [pc, mart, hall, h1, h2, sternhafen_arena()]
 
@@ -2628,14 +2614,13 @@ HalunaSalzhoehle_EventScript_Fisherman::
 	end
 
 HalunaSalzhoehle_Text_Hiker:
-	.string "Die Wände hier sind aus reinem\\n"
-	.string "Salz. Leck lieber nicht daran,\\l"
-	.string "ich habe es schon probiert…$"
+	.string "The walls here are pure salt. Better not\\n"
+	.string "lick them. I already tried…$"
 
 HalunaSalzhoehle_Text_Fisherman:
-	.string "Der Salzsee ist so salzig, dass\\n"
-	.string "man fast darauf laufen kann. Und\\l"
-	.string "trotzdem beißt hier etwas an!$"
+	.string "The salt lake is so salty you can almost\\n"
+	.string "walk on it. And still something bites\\l"
+	.string "here!$"
 """
 
 
@@ -2687,10 +2672,10 @@ HalunaSalzhoehleKammer_EventScript_Scientist::
 	end
 
 HalunaSalzhoehleKammer_Text_Scientist:
-	.string "Diese Kristalle sind Salz, das\\n"
-	.string "über Jahrtausende gewachsen ist.\\p"
-	.string "Die Pokémon hier fressen davon.\\n"
-	.string "Deshalb sind sie so robust!$"
+	.string "These crystals are salt that has grown\\n"
+	.string "over thousands of years.\\p"
+	.string "The Pokémon here eat it. That's why\\n"
+	.string "they're so sturdy!$"
 """
 
 
@@ -2749,24 +2734,21 @@ HalunaRoute8_EventScript_Tuber::
 	end
 
 HalunaRoute8_Text_SwimmerM:
-	.string "Mitten auf dem Meer liegt ein Riff.\\n"
-	.string "Nur durch drei Lücken kommt man\\l"
-	.string "auf die andere Seite!$"
+	.string "There's a reef in the middle of the sea.\\n"
+	.string "You can only get to the other side\\l"
+	.string "through three gaps!$"
 
 HalunaRoute8_Text_SwimmerF:
-	.string "Ich schwimme jeden Tag ein Stück\\n"
-	.string "näher an die Himmelsinsel heran.\\l"
-	.string "Irgendwann schaffe ich es!$"
+	.string "Every day I swim a little closer to Sky\\n"
+	.string "Isle. Someday I'll make it!$"
 
 HalunaRoute8_Text_Fisherman:
-	.string "Hier draußen beißen Dragalge an.\\n"
-	.string "Und wenn du richtig Glück hast,\\l"
-	.string "sogar ein Dratini!$"
+	.string "Dragalge bite out here. And if you're\\n"
+	.string "really lucky, even a Dratini!$"
 
 HalunaRoute8_Text_Tuber:
-	.string "Von dieser Sandbank aus sieht man\\n"
-	.string "die Wolken um den Gipfel der\\l"
-	.string "Himmelsinsel!$"
+	.string "From this sandbank you can see the\\n"
+	.string "clouds around the peak of Sky Isle!$"
 """
 
 
@@ -2854,24 +2836,22 @@ HalunaHimmelspfad_EventScript_Expert::
 	end
 
 HalunaHimmelspfad_Text_Sign:
-	.string "HIMMELSPFAD\\n"
-	.string "Norden: GIPFELLIGA\\l"
-	.string "Nur für Trainer mit acht Siegeln!$"
+	.string "SKY PATH\\n"
+	.string "North: SUMMIT LEAGUE\\l"
+	.string "Only for Trainers with eight seals!$"
 
 HalunaHimmelspfad_Text_Hiker:
-	.string "Je höher man steigt, desto dichter\\n"
-	.string "wird der Nebel. Und desto stärker\\l"
-	.string "werden die Pokémon!$"
+	.string "The higher you climb, the thicker the\\n"
+	.string "mist gets. And the stronger the\\l"
+	.string "Pokémon!$"
 
 HalunaHimmelspfad_Text_BlackBelt:
-	.string "Ich trainiere hier mit einem\\n"
-	.string "Grandiras. Seine Schuppen klingen\\l"
-	.string "wie Becken beim Kampf!$"
+	.string "I train here with a Kommo-o. Its scales\\n"
+	.string "clang like cymbals in battle!$"
 
 HalunaHimmelspfad_Text_Expert:
-	.string "In diesem Bergsee leben Dratini.\\n"
-	.string "Man sagt, sie seien vom Himmel\\l"
-	.string "gefallen wie Meteno.$"
+	.string "Dratini live in this mountain lake. They\\n"
+	.string "say they fell from the sky, like Minior.$"
 """
 
 
@@ -2959,23 +2939,22 @@ HalunaGipfelliga_EventScript_OldMan::
 	end
 
 HalunaGipfelliga_Text_Sign:
-	.string "GIPFELLIGA\\n"
-	.string "“Über den Wolken wartet der Titel.”$"
+	.string "SUMMIT LEAGUE\\n"
+	.string "“Above the clouds, the title awaits.”$"
 
 HalunaGipfelliga_Text_CooltrainerM:
-	.string "Ich habe alle fünf Inseln bereist,\\n"
-	.string "um hier oben zu stehen. Und jetzt\\l"
-	.string "zittern mir die Knie…$"
+	.string "I traveled all five islands to stand up\\n"
+	.string "here. And now my knees are shaking…$"
 
 HalunaGipfelliga_Text_CooltrainerF:
-	.string "Die Blumen hier oben blühen das\\n"
-	.string "ganze Jahr. Die Wolken geben ihnen\\l"
-	.string "genug Wasser.$"
+	.string "The flowers up here bloom all year\\n"
+	.string "round. The clouds give them enough\\l"
+	.string "water.$"
 
 HalunaGipfelliga_Text_OldMan:
-	.string "Von hier oben sieht man das ganze\\n"
-	.string "Haluna-Archipel. Jede Insel hat\\l"
-	.string "ihre eigenen Pokémon!$"
+	.string "From up here you can see the whole\\n"
+	.string "Haluna Archipelago. Every island has\\l"
+	.string "its own Pokémon!$"
 """
 
 
@@ -2983,13 +2962,13 @@ def gipfelliga_interiors():
     town, sec = "MAP_HALUNA_GIPFELLIGA", "MAPSEC_HALUNA_GIPFELLIGA"
     pc = nurse_room("HalunaGipfelliga_PokemonCenter_1F", "MAP_HALUNA_GIPFELLIGA_POKEMON_CENTER_1F",
                     town, 1, sec, "MUS_POKE_CENTER", "HEAL_LOCATION_HALUNA_GIPFELLIGA", "OBJ_EVENT_GFX_COOLTRAINER_F",
-                    s("Wer die Gipfelliga herausfordert,", "sollte vorher gut ausruhen.", "Hier oben ist die Luft dünn!"))
+                    s("Anyone challenging the Summit League", "should rest well first. The air is thin", "up here!"))
     P = "HalunaGipfelliga_Halle"
     nurse = npc("OBJ_EVENT_GFX_NURSE", 3, 2, "MOVEMENT_TYPE_FACE_DOWN", 0, 0, P + "_EventScript_Nurse")
     nurse["local_id"] = "LOCALID_HALUNA_GIPFELLIGA_HALLE_NURSE"
     scripts = mart_scripts(P, ["ULTRA_BALL", "HYPER_POTION", "MAX_POTION", "FULL_RESTORE", "FULL_HEAL",
                                "REVIVE", "MAX_REPEL"],
-                           s("Nur wer alle acht Inselsiegel des", "Archipels besitzt, darf zu den", "TOP VIER."))
+                           s("Only those who hold all eight island", "seals of the archipelago may face the", "ELITE FOUR."))
     # the guards step away (hidden by FLAG_TEMP_1) once the player has all eight badges
     scripts = scripts.replace(f"{P}_MapScripts::\n\t.byte 0\n", f"""{P}_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, {P}_OnTransition
@@ -3121,28 +3100,27 @@ HalunaPerlendorf_EventScript_Hiker::
 	end
 
 HalunaPerlendorf_Text_TownSign:
-	.string "PERLENDORF\\n"
-	.string "“Jede Welle bringt eine Perle.”$"
+	.string "PEARLTON\\n"
+	.string "“Every wave brings a pearl.”$"
 
 HalunaPerlendorf_Text_Diver:
-	.string "Ich tauche jeden Morgen nach\\n"
-	.string "Perlen. Die Perlu hier helfen mir\\l"
-	.string "beim Suchen!$"
+	.string "I dive for pearls every morning. The\\n"
+	.string "Clamperl here help me search!$"
 
 HalunaPerlendorf_Text_OldWoman:
-	.string "Früher kamen Händler von allen\\n"
-	.string "Inseln, um unsere Perlen zu kaufen.\\l"
-	.string "Heute kommen nur noch Trainer.$"
+	.string "Merchants used to come from every\\n"
+	.string "island to buy our pearls. Today only\\l"
+	.string "Trainers come.$"
 
 HalunaPerlendorf_Text_Boy:
-	.string "Im hohen Gras wohnen Krabbox! Sie\\n"
-	.string "boxen gegen die Palmen, bis die\\l"
-	.string "Kokosnüsse fallen.$"
+	.string "Crabrawler live in the tall grass! They\\n"
+	.string "punch the palm trees until the\\l"
+	.string "coconuts fall.$"
 
 HalunaPerlendorf_Text_Hiker:
-	.string "In der Höhle da drüben leuchtet\\n"
-	.string "nachts etwas wie der Mond. Man\\l"
-	.string "nennt sie die Mondgrotte.$"
+	.string "At night, something glows like the moon\\n"
+	.string "in that cave over there. People call it\\l"
+	.string "the Moon Grotto.$"
 """
 
 
@@ -3150,25 +3128,25 @@ def perlendorf_interiors():
     town, sec, mus = "MAP_HALUNA_PERLENDORF", "MAPSEC_HALUNA_PERLENDORF", "MUS_HALUNA_TOWN"
     pc = nurse_room("HalunaPerlendorf_PokemonCenter_1F", "MAP_HALUNA_PERLENDORF_POKEMON_CENTER_1F",
                     town, 0, sec, "MUS_POKE_CENTER", "HEAL_LOCATION_HALUNA_PERLENDORF", "OBJ_EVENT_GFX_SWIMMER_F",
-                    s("Nach dem Tauchen ruhen sich meine", "Pokémon hier aus. Schwester Joy", "kennt uns schon alle!"))
+                    s("After diving, my Pokémon rest here.", "Nurse Joy knows all of us already!"))
     h1 = talk_room("HalunaPerlendorf_House1", "MAP_HALUNA_PERLENDORF_HOUSE1", "DewfordTown_House1",
                    town, 1, sec, mus, [
         ("OBJ_EVENT_GFX_FISHERMAN", 3, 3, "MOVEMENT_TYPE_FACE_DOWN",
-         s("Liebiskus schwimmen immer zu", "zweit. Wenn du eines siehst, ist", "das andere nicht weit!")),
+         s("Alomomola always swim in pairs. If you", "see one, the other isn't far away!")),
     ])
     hall = talk_room("HalunaPerlendorf_Perlenhalle", "MAP_HALUNA_PERLENDORF_PERLENHALLE", "DewfordTown_Hall",
                      town, 2, sec, mus, [
         ("OBJ_EVENT_GFX_BEAUTY", 5, 2, "MOVEMENT_TYPE_FACE_DOWN",
-         s("Willkommen in der Perlenhalle!", "Hier zeigen wir die schönsten", "Perlen des Archipels.")),
+         s("Welcome to Pearl Hall! Here we display", "the most beautiful pearls of the", "archipelago.")),
         ("OBJ_EVENT_GFX_OLD_MAN", 9, 3, "MOVEMENT_TYPE_FACE_DOWN",
-         s("Diese riesige Perle hat ein Perlu", "über hundert Jahre lang gehütet.", "Sie leuchtet sogar im Dunkeln!")),
+         s("A Clamperl guarded this giant pearl for", "over a hundred years. It even glows in", "the dark!")),
         ("OBJ_EVENT_GFX_TWIN", 12, 3, "MOVEMENT_TYPE_WANDER_AROUND",
-         s("Ich will auch Perlentaucherin", "werden! Aber erst lerne ich", "schwimmen.")),
+         s("I want to be a pearl diver too! But", "first I'm learning to swim.")),
     ])
     h2 = talk_room("HalunaPerlendorf_House2", "MAP_HALUNA_PERLENDORF_HOUSE2", "DewfordTown_House2",
                    town, 3, sec, mus, [
         ("OBJ_EVENT_GFX_WOMAN_2", 2, 3, "MOVEMENT_TYPE_FACE_DOWN",
-         s("Mein Corasonn hat sich in die", "Lagune verliebt. Es will gar nicht", "mehr nach Hause kommen.")),
+         s("My Corsola fell in love with the lagoon.", "It doesn't want to come home anymore.")),
     ])
     return [pc, h1, hall, h2, perlendorf_arena()]
 
@@ -3227,24 +3205,22 @@ HalunaRoute9_EventScript_Tuber::
 	end
 
 HalunaRoute9_Text_SwimmerF:
-	.string "Die Felsen hier bilden einen\\n"
-	.string "Kanal. Folge ihm, dann kommst du\\l"
-	.string "sicher nach Perlendorf!$"
+	.string "The rocks here form a channel. Follow it\\n"
+	.string "and you'll safely reach Pearlton!$"
 
 HalunaRoute9_Text_SwimmerM:
-	.string "Nachts leuchten hier Lampi unter\\n"
-	.string "Wasser. Es sieht aus wie ein\\l"
-	.string "Sternenhimmel im Meer!$"
+	.string "At night, Chinchou glow underwater\\n"
+	.string "here. It looks like a starry sky in the\\l"
+	.string "sea!$"
 
 HalunaRoute9_Text_Fisherman:
-	.string "Mit der Superangel habe ich hier\\n"
-	.string "schon ein Wailord gesehen. Gefangen\\l"
-	.string "habe ich es natürlich nicht…$"
+	.string "I once saw a Wailord here with my Super\\n"
+	.string "Rod. I didn't catch it, of course…$"
 
 HalunaRoute9_Text_Tuber:
-	.string "Ich warte auf die Ebbe. Dann kann\\n"
-	.string "ich bis nach Perlendorf laufen!\\l"
-	.string "…Glaube ich.$"
+	.string "I'm waiting for low tide. Then I can\\n"
+	.string "walk all the way to Pearlton!\\l"
+	.string "…I think.$"
 """
 
 
@@ -3317,14 +3293,13 @@ HalunaMondgrotte_EventScript_HexManiac::
 	end
 
 HalunaMondgrotte_Text_Psychic:
-	.string "Diese kleine Insel liegt genau in\\n"
-	.string "der Mitte des Mondsees. Bei\\l"
-	.string "Vollmond tanzen hier Piepi!$"
+	.string "This little island lies right in the\\n"
+	.string "middle of Moon Lake. At full moon,\\l"
+	.string "Clefairy dance here!$"
 
 HalunaMondgrotte_Text_HexManiac:
-	.string "Hihihi… In der Dunkelheit leuchten\\n"
-	.string "Lunastein und Sonnfel. Aber nie\\l"
-	.string "beide gleichzeitig…$"
+	.string "Hehehe… In the darkness, Lunatone and\\n"
+	.string "Solrock glow. But never both at once…$"
 """
 
 
@@ -3424,28 +3399,25 @@ HalunaBluetenhain_EventScript_Girl::
 	end
 
 HalunaBluetenhain_Text_TownSign:
-	.string "BLÜTENHAIN\\n"
-	.string "“Hier blüht es das ganze Jahr.”$"
+	.string "BLOOMGROVE\\n"
+	.string "“Where flowers bloom all year round.”$"
 
 HalunaBluetenhain_Text_Lass:
-	.string "Jede Blume hier hat ihr eigenes\\n"
-	.string "Flabébé. Ich habe schon fünf\\l"
-	.string "Farben gezählt!$"
+	.string "Every flower here has its own Flabébé.\\n"
+	.string "I've counted five colors already!$"
 
 HalunaBluetenhain_Text_OldWoman:
-	.string "Im Teich wachsen Seerosen. Darauf\\n"
-	.string "sitzen manchmal Loturzel und\\l"
-	.string "sonnen sich.$"
+	.string "Water lilies grow in the pond. Sometimes\\n"
+	.string "Lotad sit on them and sunbathe.$"
 
 HalunaBluetenhain_Text_BugCatcher:
-	.string "In den Blumenwiesen leben Wommel!\\n"
-	.string "Sie sind winzig, aber stechen\\l"
-	.string "ganz schön zu.$"
+	.string "Cutiefly live in the flower meadows!\\n"
+	.string "They're tiny, but their sting really\\l"
+	.string "hurts.$"
 
 HalunaBluetenhain_Text_Girl:
-	.string "Ein Curelei hat mir einen\\n"
-	.string "Blumenkranz geschenkt. Ich trage\\l"
-	.string "ihn jeden Tag!$"
+	.string "A Comfey gave me a flower wreath. I\\n"
+	.string "wear it every day!$"
 """
 
 
@@ -3453,23 +3425,23 @@ def bluetenhain_interiors():
     town, sec, mus = "MAP_HALUNA_BLUETENHAIN", "MAPSEC_HALUNA_BLUETENHAIN", "MUS_HALUNA_TOWN"
     pc = nurse_room("HalunaBluetenhain_PokemonCenter_1F", "MAP_HALUNA_BLUETENHAIN_POKEMON_CENTER_1F",
                     town, 0, sec, "MUS_POKE_CENTER", "HEAL_LOCATION_HALUNA_BLUETENHAIN", "OBJ_EVENT_GFX_LASS",
-                    s("Schwester Joy stellt jeden Tag", "frische Blumen auf den Tresen.", "Das beruhigt die Pokémon!"))
+                    s("Nurse Joy puts fresh flowers on the", "counter every day. It calms the", "Pokémon!"))
     P = "HalunaBluetenhain_Mart"
     mart = interior(P, "MAP_HALUNA_BLUETENHAIN_MART", "PetalburgCity_Mart", town, 1, sec, "MUS_POKE_MART",
                     [npc("OBJ_EVENT_GFX_MART_EMPLOYEE", 1, 3, "MOVEMENT_TYPE_FACE_RIGHT", 0, 0, P + "_EventScript_Clerk"),
                      npc("OBJ_EVENT_GFX_WOMAN_2", 5, 5, "MOVEMENT_TYPE_WANDER_AROUND", 1, 1, P + "_EventScript_Npc")],
                     scripts=mart_scripts(P, ["POKE_BALL", "GREAT_BALL", "ULTRA_BALL", "NEST_BALL", "SUPER_POTION",
                                              "HYPER_POTION", "FULL_HEAL", "REVIVE", "SUPER_REPEL", "MAX_REPEL"],
-                                         s("Nestbälle fangen junge Pokémon", "besonders gut. Perfekt für die", "Blumenwiesen!")))
+                                         s("Nest Balls work especially well on", "young Pokémon. Perfect for the flower", "meadows!")))
     h1 = talk_room("HalunaBluetenhain_House1", "MAP_HALUNA_BLUETENHAIN_HOUSE1", "PetalburgCity_House1",
                    town, 2, sec, mus, [
         ("OBJ_EVENT_GFX_OLD_MAN", 3, 3, "MOVEMENT_TYPE_FACE_DOWN",
-         s("Ich züchte Blumen, seit ich ein", "kleiner Junge war. Mein Fruyal", "hilft mir beim Gießen.")),
+         s("I've grown flowers since I was a little", "boy. My Tsareena helps me water them.")),
     ])
     h2 = talk_room("HalunaBluetenhain_House2", "MAP_HALUNA_BLUETENHAIN_HOUSE2", "PetalburgCity_House2",
                    town, 3, sec, mus, [
         ("OBJ_EVENT_GFX_WOMAN_5", 4, 4, "MOVEMENT_TYPE_WANDER_AROUND",
-         s("Hisui-Silvarro tanzen nur im", "Morgentau. Steh früh auf, wenn", "du eines sehen willst!")),
+         s("Hisuian Decidueye only dance in the", "morning dew. Get up early if you want to", "see one!")),
     ])
     return [pc, mart, h1, h2]
 
@@ -3519,18 +3491,17 @@ HalunaRoute10_EventScript_Picnicker::
 	end
 
 HalunaRoute10_Text_SwimmerF:
-	.string "Riechst du das? Der Wind trägt den\\n"
-	.string "Blumenduft von Blütenhain bis\\l"
-	.string "aufs Meer hinaus!$"
+	.string "Can you smell that? The wind carries\\n"
+	.string "the scent of flowers from Bloomgrove\\l"
+	.string "all the way out to sea!$"
 
 HalunaRoute10_Text_SwimmerM:
-	.string "Liebiskus schwimmen hier in\\n"
-	.string "Herzform. Na ja, fast.$"
+	.string "Alomomola swim around here in a heart\\n"
+	.string "shape. Well, almost.$"
 
 HalunaRoute10_Text_Picnicker:
-	.string "Ein Picknick auf einer Sandbank!\\n"
-	.string "Nur die Wingull wollen ständig\\l"
-	.string "mein Sandwich klauen.$"
+	.string "A picnic on a sandbank! Only the Wingull\\n"
+	.string "keep trying to steal my sandwich.$"
 """
 
 
@@ -3651,14 +3622,14 @@ HalunaSturmfels_EventScript_Hiker::
 	end
 
 HalunaSturmfels_Text_Scientist:
-	.string "Über Sturmfels blitzt es fast\\n"
-	.string "jeden Tag. Die Elektro-Pokémon hier\\l"
-	.string "laden sich an den Blitzen auf!$"
+	.string "Lightning strikes over Stormrock\\n"
+	.string "almost every day. The Electric Pokémon\\l"
+	.string "here charge up on it!$"
 
 HalunaSturmfels_Text_Hiker:
-	.string "Bei diesem Wetter fliegen nur\\n"
-	.string "Kramurx und Krarmor. Selbst die\\l"
-	.string "Wingull bleiben zu Hause.$"
+	.string "In weather like this, only Murkrow and\\n"
+	.string "Corviknight fly. Even the Wingull stay\\l"
+	.string "home.$"
 """
 
 
@@ -3706,18 +3677,18 @@ HalunaRoute11_EventScript_SwimmerF::
 	end
 
 HalunaRoute11_Text_SwimmerM:
-	.string "Siehst du die dunklen Wolken im\\n"
-	.string "Süden? Darunter liegt Sturmfels.\\l"
-	.string "Dort hört der Regen nie auf!$"
+	.string "See the dark clouds to the south?\\n"
+	.string "Stormrock lies beneath them. The rain\\l"
+	.string "never stops there!$"
 
 HalunaRoute11_Text_Fisherman:
-	.string "Bei Gewitter beißen hier Eelektrik\\n"
-	.string "an. Der Schlag an der Angel ist\\l"
-	.string "nicht von schlechten Eltern!$"
+	.string "Eelektrik bite here during\\n"
+	.string "thunderstorms. The shock on the rod is\\l"
+	.string "no joke!$"
 
 HalunaRoute11_Text_SwimmerF:
-	.string "Im Regen zu schwimmen ist herrlich!\\n"
-	.string "Nass bin ich ja sowieso.$"
+	.string "Swimming in the rain is wonderful! I'm\\n"
+	.string "wet anyway.$"
 """
 
 
@@ -3789,19 +3760,17 @@ HalunaGlasstrand_EventScript_Picnicker::
 	end
 
 HalunaGlasstrand_Text_Camper:
-	.string "Der Strand hier besteht aus\\n"
-	.string "Vulkanglas. Bei Sonnenuntergang\\l"
-	.string "funkelt er wie tausend Sterne!$"
+	.string "This beach is made of volcanic glass. At\\n"
+	.string "sunset it sparkles like a thousand\\l"
+	.string "stars!$"
 
 HalunaGlasstrand_Text_Fisherman:
-	.string "Die Lagune ist warm wie eine\\n"
-	.string "Badewanne. Die Pokémon darin sind\\l"
-	.string "trotzdem ganz schön bissig!$"
+	.string "The lagoon is as warm as a bathtub. The\\n"
+	.string "Pokémon in it still bite, though!$"
 
 HalunaGlasstrand_Text_Picnicker:
-	.string "Vorsicht in der Asche! Dort\\n"
-	.string "verstecken sich Grillchita. Die\\l"
-	.string "sind heißer als mein Tee!$"
+	.string "Careful in the ash! Sizzlipede hide\\n"
+	.string "there. They're hotter than my tea!$"
 """
 
 
@@ -3849,17 +3818,17 @@ HalunaRoute12_EventScript_SwimmerM::
 	end
 
 HalunaRoute12_Text_SwimmerF:
-	.string "Das Wasser wird wärmer, je näher\\n"
-	.string "man dem Glasstrand kommt. Fast wie\\l"
-	.string "in einer heißen Quelle!$"
+	.string "The water gets warmer the closer you\\n"
+	.string "get to Glass Beach. Almost like a hot\\l"
+	.string "spring!$"
 
 HalunaRoute12_Text_Tuber:
-	.string "Siehst du die Rauchwolke im Süden?\\n"
-	.string "Da liegt eine kleine Vulkaninsel!$"
+	.string "See the smoke cloud to the south?\\n"
+	.string "There's a little volcanic island there!$"
 
 HalunaRoute12_Text_SwimmerM:
-	.string "Hier schwimmen Garstella herum.\\n"
-	.string "Fass bloß nicht ihre Stacheln an!$"
+	.string "Mareanie swim around here. Don't touch\\n"
+	.string "their spikes!$"
 """
 
 
@@ -3886,40 +3855,40 @@ def gym_trainer(gfx, src, script):
 # island n -> map prefix, town, king / queen, title, defeated flag, trial trainers, captain name,
 # captain graphics, name of the trial group, totem species, level, aura (atk, def, spe, spa, spd)
 ISLAND_TRIALS = {
-    "HalunaPalmenhain_Arena": (1, "Palmenhain", "KORALIA", "Inselkönigin", "FLAG_DEFEATED_RUSTBORO_GYM",
+    "HalunaPalmenhain_Arena": (1, "Palmgrove", "KORALIA", "Island Queen", "FLAG_DEFEATED_RUSTBORO_GYM",
                                ("TRAINER_JOSH", "TRAINER_TOMMY", "TRAINER_MARC"), "MARLIN",
-                               "OBJ_EVENT_GFX_TUCKER", "Wellenreiter", "ARAQUANID", 15, (0, 1, 0, 0, 1),
-                               "Das Wasser am Altar schäumt auf…"),
-    "HalunaAschental_Arena": (2, "Aschental", "SANDRO", "Inselkönig", "FLAG_DEFEATED_DEWFORD_GYM",
+                               "OBJ_EVENT_GFX_TUCKER", "Wave Riders", "ARAQUANID", 15, (0, 1, 0, 0, 1),
+                               "The water at the altar foams up…"),
+    "HalunaAschental_Arena": (2, "Ashvale", "SANDRO", "Island King", "FLAG_DEFEATED_DEWFORD_GYM",
                               ("TRAINER_TAKAO", "TRAINER_JOCELYN", "TRAINER_LAURA"), "BALDUR",
-                              "OBJ_EVENT_GFX_BRANDON", "Aschenwanderer", "PALOSSAND", 21, (0, 1, 0, 0, 0),
-                              "Aschesand wirbelt am Altar auf…"),
-    "HalunaThermalstadt_Arena": (3, "Thermalstadt", "HELIOS", "Inselkönig", "FLAG_DEFEATED_LAVARIDGE_GYM",
+                              "OBJ_EVENT_GFX_BRANDON", "Ash Walkers", "PALOSSAND", 21, (0, 1, 0, 0, 0),
+                              "Ashen sand swirls up at the altar…"),
+    "HalunaThermalstadt_Arena": (3, "Thermal City", "HELIOS", "Island King", "FLAG_DEFEATED_LAVARIDGE_GYM",
                                  ("TRAINER_COLE", "TRAINER_GERALD", "TRAINER_AXLE"), "KIANA",
-                                 "OBJ_EVENT_GFX_ANABEL", "Glutwächter", "SALAZZLE", 27, (0, 0, 0, 0, 1),
-                                 "Giftiger Dampf steigt auf…"),
-    "HalunaFallhoehe_Arena": (4, "Fallhöhe", "FALKO", "Inselkönig", "FLAG_DEFEATED_FORTREE_GYM",
+                                 "OBJ_EVENT_GFX_ANABEL", "Ember Guards", "SALAZZLE", 27, (0, 0, 0, 0, 1),
+                                 "Toxic steam rises up…"),
+    "HalunaFallhoehe_Arena": (4, "Falltop", "FALKO", "Island King", "FLAG_DEFEATED_FORTREE_GYM",
                               ("TRAINER_JARED", "TRAINER_FLINT", "TRAINER_ASHLEY"), "AURO",
-                              "OBJ_EVENT_GFX_SPENSER", "Windreiter", "BRAVIARY", 33, (1, 0, 0, 0, 0),
-                              "Ein Sturm fegt über den Altar…"),
-    "HalunaLianendorf_Arena": (5, "Lianendorf", "FLORA", "Inselkönigin", "FLAG_DEFEATED_MAUVILLE_GYM",
+                              "OBJ_EVENT_GFX_SPENSER", "Wind Riders", "BRAVIARY", 33, (1, 0, 0, 0, 0),
+                              "A storm sweeps over the altar…"),
+    "HalunaLianendorf_Arena": (5, "Vineville", "FLORA", "Island Queen", "FLAG_DEFEATED_MAUVILLE_GYM",
                                ("TRAINER_SHAWN", "TRAINER_VIVIAN", "TRAINER_BEN"), "MAILE",
-                               "OBJ_EVENT_GFX_GRETA", "Lianengärtner", "LURANTIS", 39, (1, 1, 0, 0, 0),
-                               "Blütenblätter wirbeln umher…"),
-    "HalunaDuenenposten_Arena": (6, "Dünenposten", "ROCCO", "Inselkönig", "FLAG_DEFEATED_PETALBURG_GYM",
+                               "OBJ_EVENT_GFX_GRETA", "Vine Gardeners", "LURANTIS", 39, (1, 1, 0, 0, 0),
+                               "Petals whirl through the air…"),
+    "HalunaDuenenposten_Arena": (6, "Dune Post", "ROCCO", "Island King", "FLAG_DEFEATED_PETALBURG_GYM",
                                  ("TRAINER_RANDALL", "TRAINER_MARY", "TRAINER_PARKER"), "KOA",
-                                 "OBJ_EVENT_GFX_NOLAND", "Felshüter", "STONJOURNER", 45, (0, 1, 0, 0, 0),
-                                 "Der Boden am Altar bebt…"),
-    "HalunaSternhafen_Arena": (7, "Sternhafen", "SELENE", "Inselkönigin", "FLAG_DEFEATED_MOSSDEEP_GYM",
+                                 "OBJ_EVENT_GFX_NOLAND", "Rock Keepers", "STONJOURNER", 45, (0, 1, 0, 0, 0),
+                                 "The ground at the altar trembles…"),
+    "HalunaSternhafen_Arena": (7, "Starhaven", "SELENE", "Island Queen", "FLAG_DEFEATED_MOSSDEEP_GYM",
                                ("TRAINER_PRESTON", "TRAINER_MAURA", "TRAINER_SAMANTHA"), "NOA",
-                               "OBJ_EVENT_GFX_LUCY", "Sterndeuter", "GARDEVOIR", 51, (0, 0, 0, 1, 1),
-                               "Die Sterne über dem Altar glühen…"),
-    "HalunaPerlendorf_Arena": (8, "Perlendorf", "PERLA", "Inselkönigin", "FLAG_DEFEATED_SOOTOPOLIS_GYM",
+                               "OBJ_EVENT_GFX_LUCY", "Stargazers", "GARDEVOIR", 51, (0, 0, 0, 1, 1),
+                               "The stars above the altar glow…"),
+    "HalunaPerlendorf_Arena": (8, "Pearlton", "PERLA", "Island Queen", "FLAG_DEFEATED_SOOTOPOLIS_GYM",
                                ("TRAINER_ANDREA", "TRAINER_CRISSY", "TRAINER_BRIANNA"), "LANI",
-                               "OBJ_EVENT_GFX_SCOTT", "Perlentaucher", "MIMIKYU", 56, (1, 1, 1, 0, 0),
-                               "Ein Schatten huscht vorbei…"),
+                               "OBJ_EVENT_GFX_SCOTT", "Pearl Divers", "MIMIKYU", 56, (1, 1, 1, 0, 0),
+                               "A shadow darts past…"),
 }
-STAT_NAMES = ("ANGR", "VERT", "INIT", "SP.ANGR", "SP.VERT")
+STAT_NAMES = ("ATK", "DEF", "SPEED", "SP. ATK", "SP. DEF")
 
 
 def trial_objects(P, objs, leader, guide):
@@ -3953,7 +3922,7 @@ def trial_scripts(P, scripts):
     # the guide's type hint (without the greeting) and the after-text go to the captain
     m = re.search(rf"^{P}_Text_Guide:\n((?:\t\.string .*\n?)+)", scripts, re.M)
     hint = [l for l in m.group(1).splitlines() if l.strip()]
-    hint = "\n".join(hint[1:] if "angehender Champ" in hint[0] else hint)
+    hint = "\n".join(hint[1:] if "future Champ" in hint[0] else hint)
     m2 = re.search(rf"^{P}_Text_GuideAfter:\n((?:\t\.string .*\n?)+)", scripts, re.M)
     after = m2.group(1).rstrip("\n")
     for lab in ("EventScript_GuideAfter", "EventScript_Guide", "Text_GuideAfter", "Text_Guide"):
@@ -3961,10 +3930,9 @@ def trial_scripts(P, scripts):
     scripts = re.sub(r"\n{3,}", "\n\n", scripts).rstrip("\n") + "\n"
     boost = ", ".join(str(v) for v in aura)
     stats = [STAT_NAMES[i] for i, v in enumerate(aura) if v]
-    aura_txt = stats[0] if len(stats) == 1 else ", ".join(stats[:-1]) + " und " + stats[-1]
-    queen = title.endswith("in")
-    nom = "die" if queen else "der"
-    pron = "Sie" if queen else "Er"
+    aura_txt = stats[0] if len(stats) == 1 else ", ".join(stats[:-1]) + " and " + stats[-1]
+    queen = title.endswith("Queen")
+    pron = "She" if queen else "He"
     return scripts + f"""
 {P}_EventScript_LeaderWait::
 	msgbox {P}_Text_LeaderWait, MSGBOX_NPC
@@ -4041,72 +4009,68 @@ def trial_scripts(P, scripts):
 	end
 
 {P}_Text_Captain:
-	.string "Willkommen! Ich bin Captain\\n"
+	.string "Welcome! I'm Captain\\n"
 	.string "{captain}.\\p"
-	.string "Hier beginnt die INSELPRÜFUNG\\n"
-	.string "von {town}!\\p"
-	.string "Besiege zuerst die drei\\n"
-	.string "{group} in dieser Halle.\\p"
-	.string "Dann fordere {title}\\n"
-	.string "{king} heraus.\\p"
-	.string "Zum Schluss wartet am Altar das\\n"
-	.string "HERRSCHER-POKéMON!\\p"
+	.string "This is where the ISLAND TRIAL\\n"
+	.string "of {town} begins!\\p"
+	.string "First, defeat the three\\n"
+	.string "{group} in this hall.\\p"
+	.string "Then challenge {title}\\n"
+	.string "{king}.\\p"
+	.string "Finally, the TOTEM POKéMON\\n"
+	.string "awaits at the altar!\\p"
 {hint}
 
 {P}_Text_CaptainKing:
-	.string "Die drei {group}\\n"
-	.string "sind geschlagen!\\p"
-	.string "Jetzt wartet {title} {king}.\\n"
-	.string "{pron} kämpft mit sechs Pokémon\\l"
-	.string "und durchschaut jeden Trick!$"
+	.string "The three {group}\\n"
+	.string "have been beaten!\\p"
+	.string "Now {title} {king} awaits.\\n"
+	.string "{pron} battles with six Pokémon\\l"
+	.string "and sees through every trick!$"
 
 {P}_Text_CaptainAltar:
-	.string "Du hast {king} besiegt!\\p"
-	.string "Jetzt fehlt nur noch das\\n"
-	.string "HERRSCHER-POKéMON am Altar.\\p"
-	.string "Pass auf: Eine Aura stärkt\\n"
+	.string "You defeated {king}!\\p"
+	.string "Now only the TOTEM POKéMON at\\n"
+	.string "the altar is left.\\p"
+	.string "Careful: an aura boosts its\\n"
 	.string "{aura_txt}!\\p"
-	.string "Fliehen kannst du nicht!$"
+	.string "You can't run away!$"
 
 {P}_Text_CaptainAfter:
 {after}
 
 {P}_Text_TotemWait:
-	.string "Eine mächtige Aura liegt über dem\\n"
-	.string "Altar…\\p"
-	.string "Besiege zuerst die drei\\n"
-	.string "{group} von Captain {captain}!$"
+	.string "A mighty aura hangs over the\\n"
+	.string "altar…\\p"
+	.string "First, defeat Captain {captain}'s\\n"
+	.string "three {group}!$"
 
 {P}_Text_TotemWaitKing:
-	.string "Eine mächtige Aura liegt über dem\\n"
-	.string "Altar…\\p"
-	.string "Das HERRSCHER-POKéMON erscheint\\n"
-	.string "erst, wenn {king} besiegt ist!$"
+	.string "A mighty aura hangs over the\\n"
+	.string "altar…\\p"
+	.string "The TOTEM POKéMON only appears\\n"
+	.string "once {king} is defeated!$"
 
 {P}_Text_TotemAppears:
 	.string "{omen}\\p"
-	.string "Das HERRSCHER-POKéMON erscheint!$"
+	.string "The TOTEM POKéMON appears!$"
 
 {P}_Text_TrialCleared:
-	.string "Das HERRSCHER-POKéMON zieht sich\\n"
-	.string "zurück.\\p"
-	.string "Die INSELPRÜFUNG von {town}\\n"
-	.string "ist bestanden!$"
+	.string "The TOTEM POKéMON withdraws.\\p"
+	.string "You have passed the ISLAND\\n"
+	.string "TRIAL of {town}!$"
 
 {P}_Text_LeaderWait:
-	.string "Ich bin {king}, {nom} {title}\\n"
-	.string "von {town}.\\p"
-	.string "Besiege zuerst die drei\\n"
-	.string "{group} von Captain\\l"
-	.string "{captain}. Dann kämpfen wir!$"
+	.string "I'm {king}, the {title}\\n"
+	.string "of {town}.\\p"
+	.string "First, defeat Captain {captain}'s\\n"
+	.string "three {group}.\\l"
+	.string "Then we'll battle!$"
 
 {P}_Text_LeaderBeaten:
-	.string "Stark! Doch deine Prüfung ist noch\\n"
-	.string "nicht vorbei.\\p"
-	.string "Am Altar wartet das\\n"
-	.string "HERRSCHER-POKéMON.\\p"
-	.string "Besiegst du es, gehört mein\\n"
-	.string "Siegel dir!$"
+	.string "Strong! But your trial isn't over yet.\\p"
+	.string "The TOTEM POKéMON awaits at the altar.\\p"
+	.string "Defeat it, and my seal is yours!$"
 """
 
 
@@ -4172,80 +4136,76 @@ HalunaPalmenhain_Arena_EventScript_Bernd::
 	end
 
 HalunaPalmenhain_Arena_Text_LeaderIntro:
-	.string "Du hast die Wellenreiter von\\n"
-	.string "Captain MARLIN geschlagen!\\p"
-	.string "Ich bin KORALIA, die Inselkönigin\\n"
-	.string "von Palmenhain.\\p"
-	.string "Meine Pokémon sind mit den Wellen\\n"
-	.string "des Korallenriffs aufgewachsen.\\p"
-	.string "Die GROSSE PRÜFUNG beginnt!$"
+	.string "You beat Captain MARLIN's Wave Riders!\\p"
+	.string "I'm KORALIA, the Island Queen of\\n"
+	.string "Palmgrove.\\p"
+	.string "My Pokémon grew up with the waves of\\n"
+	.string "the Coral Reef.\\p"
+	.string "The GRAND TRIAL begins!$"
 
 HalunaPalmenhain_Arena_Text_LeaderDefeat:
-	.string "Die Flut ist zurückgegangen…\\n"
-	.string "Du hast gewonnen!$"
+	.string "The tide has gone out… You win!$"
 
 HalunaPalmenhain_Arena_Text_ReceivedBadge:
-	.string "{PLAYER} erhält das KORALLENSIEGEL\\n"
-	.string "von KORALIA.$"
+	.string "{PLAYER} received the CORAL SEAL from\\n"
+	.string "KORALIA.$"
 
 HalunaPalmenhain_Arena_Text_BadgeInfo:
-	.string "Mit dem KORALLENSIEGEL gehorchen\\n"
-	.string "dir Pokémon bis Level 20.\\p"
-	.string "Und das hier nimmst du auch mit!$"
+	.string "With the CORAL SEAL, Pokémon up to\\n"
+	.string "level 20 will obey you.\\p"
+	.string "And take this with you, too!$"
 
 HalunaPalmenhain_Arena_Text_ExplainTM:
-	.string "Das ist WASSERPULS. Die Welle kann\\n"
-	.string "deinen Gegner sogar verwirren!\\p"
-	.string "Auf der Glutinsel wartet die\\n"
-	.string "nächste Inselprüfung. Viel Glück!$"
+	.string "That's WATER PULSE. The wave can even\\n"
+	.string "confuse your foe!\\p"
+	.string "The next island trial awaits on Ember\\n"
+	.string "Isle. Good luck!$"
 
 HalunaPalmenhain_Arena_Text_LeaderPostBattle:
-	.string "Folge den Wellen nach Osten, bis\\n"
-	.string "zur Glutinsel!$"
+	.string "Follow the waves east, all the way to\\n"
+	.string "Ember Isle!$"
 
 HalunaPalmenhain_Arena_Text_JannikIntro:
-	.string "Ahoi! Ich bin ein Wellenreiter\\n"
-	.string "von Captain MARLIN. Los geht's!$"
+	.string "Ahoy! I'm one of Captain MARLIN's Wave\\n"
+	.string "Riders. Here we go!$"
 
 HalunaPalmenhain_Arena_Text_JannikDefeat:
-	.string "Mann über Bord!$"
+	.string "Man overboard!$"
 
 HalunaPalmenhain_Arena_Text_JannikPost:
-	.string "Das HERRSCHER-POKéMON ist noch\\n"
-	.string "viel stärker als ich. Pass auf!$"
+	.string "The TOTEM POKéMON is way stronger than\\n"
+	.string "me. Be careful!$"
 
 HalunaPalmenhain_Arena_Text_LottaIntro:
-	.string "Mein Schwimmring und ich sind\\n"
-	.string "unschlagbar!$"
+	.string "My swim ring and I are unbeatable!$"
 
 HalunaPalmenhain_Arena_Text_LottaDefeat:
-	.string "Blubb… die Luft ist raus.$"
+	.string "Blub… I'm out of air.$"
 
 HalunaPalmenhain_Arena_Text_LottaPost:
-	.string "Wenn ich groß bin, werde ich\\n"
-	.string "Inselkönigin!$"
+	.string "When I grow up, I'll be an Island Queen!$"
 
 HalunaPalmenhain_Arena_Text_BerndIntro:
-	.string "Heute hat noch nichts angebissen.\\n"
-	.string "Vielleicht beißt du ja an?$"
+	.string "Nothing's biting today. Maybe you'll\\n"
+	.string "take the bait?$"
 
 HalunaPalmenhain_Arena_Text_BerndDefeat:
-	.string "Der Fang ist mir entwischt!$"
+	.string "My catch got away!$"
 
 HalunaPalmenhain_Arena_Text_BerndPost:
-	.string "Geduld ist alles. Beim Angeln und\\n"
-	.string "bei der Inselprüfung.$"
+	.string "Patience is everything. In fishing and\\n"
+	.string "in the island trial.$"
 
 HalunaPalmenhain_Arena_Text_Guide:
-	.string "Hey, angehender Champ!\\p"
-	.string "Inselkönigin KORALIA setzt auf\\n"
-	.string "Wasser-Pokémon.\\p"
-	.string "Pflanzen- und Elektro-Attacken\\n"
-	.string "sind hier Gold wert!$"
+	.string "Hey, future Champ!\\p"
+	.string "Island Queen KORALIA relies on Water\\n"
+	.string "Pokémon.\\p"
+	.string "Grass and Electric moves are worth\\n"
+	.string "their weight in gold here!$"
 
 HalunaPalmenhain_Arena_Text_GuideAfter:
-	.string "Das KORALLENSIEGEL! Du bist\\n"
-	.string "bereit für die nächste Insel!$"
+	.string "The CORAL SEAL! You're ready for the\\n"
+	.string "next island!$"
 """
 
 
@@ -4332,85 +4292,81 @@ HalunaAschental_Arena_EventScript_GuideAfter::
 	end
 
 HalunaAschental_Arena_Text_Guide:
-	.string "Hey, angehender Champ!\\p"
-	.string "Inselkönig SANDRO kämpft mit\\n"
-	.string "Boden-Pokémon.\\p"
-	.string "Wasser-, Pflanzen- und Eis-Attacken\\n"
-	.string "helfen dir hier am meisten!$"
+	.string "Hey, future Champ!\\p"
+	.string "Island King SANDRO battles with\\n"
+	.string "Ground-type Pokémon.\\p"
+	.string "Water, Grass and Ice moves will help you\\n"
+	.string "the most here!$"
 
 HalunaAschental_Arena_Text_GuideAfter:
-	.string "Du hast SANDRO besiegt! Die\\n"
-	.string "Asche hat dich nicht aufgehalten!$"
+	.string "You defeated SANDRO! Not even the ash\\n"
+	.string "could stop you!$"
 
 HalunaAschental_Arena_Text_LeaderIntro:
-	.string "Ich bin SANDRO, Inselkönig von\\n"
-	.string "Aschental.\\p"
-	.string "Unter der Asche liegt fester Boden.\\n"
-	.string "Genau wie meine Pokémon!\\p"
-	.string "Zeig mir, ob du standhaft bist!$"
+	.string "I'm SANDRO, Island King of Ashvale.\\p"
+	.string "Under the ash lies solid ground. Just\\n"
+	.string "like my Pokémon!\\p"
+	.string "Show me how steadfast you are!$"
 
 HalunaAschental_Arena_Text_LeaderDefeat:
-	.string "Der Boden bebt… aber du stehst\\n"
-	.string "noch. Gut gemacht!$"
+	.string "The ground is shaking… but you're still\\n"
+	.string "standing. Well done!$"
 
 HalunaAschental_Arena_Text_ReceivedBadge:
-	.string "{PLAYER} erhält das ASCHESIEGEL\\n"
-	.string "von SANDRO.$"
+	.string "{PLAYER} received the ASH SEAL from\\n"
+	.string "SANDRO.$"
 
 HalunaAschental_Arena_Text_BadgeInfo:
-	.string "Mit dem ASCHESIEGEL gehorchen\\n"
-	.string "dir Pokémon bis Level 26.\\p"
-	.string "Nimm das hier auch mit!$"
+	.string "With the ASH SEAL, Pokémon up to level\\n"
+	.string "26 will obey you.\\p"
+	.string "Take this with you, too!$"
 
 HalunaAschental_Arena_Text_ExplainTM:
-	.string "Das ist SCHAUFLER. Dein Pokémon\\n"
-	.string "gräbt sich ein und greift danach\\l"
-	.string "von unten an!\\p"
-	.string "Die nächste Prüfung wartet in\\n"
-	.string "Thermalstadt. Viel Glück!$"
+	.string "That's DIG. Your Pokémon burrows\\n"
+	.string "underground and then strikes from\\l"
+	.string "below!\\p"
+	.string "The next trial awaits in Thermal City.\\n"
+	.string "Good luck!$"
 
 HalunaAschental_Arena_Text_ExplainHM:
-	.string "Und das hier ist ZERTRÜMMERER.\\n"
-	.string "Damit zerschlägst du Felsen. Oft\\l"
-	.string "stecken wilde Pokémon darin!$"
+	.string "And this is ROCK SMASH. It shatters\\n"
+	.string "boulders. Wild Pokémon often hide\\l"
+	.string "inside!$"
 
 HalunaAschental_Arena_Text_LeaderPostBattle:
-	.string "In Thermalstadt brennt es noch\\n"
-	.string "heißer. Bleib standhaft!$"
+	.string "It burns even hotter in Thermal City.\\n"
+	.string "Stay steadfast!$"
 
 HalunaAschental_Arena_Text_HugoIntro:
-	.string "Ich grabe mich durch jeden Berg!\\n"
-	.string "Auch durch dich!$"
+	.string "I dig my way through every mountain!\\n"
+	.string "Through you, too!$"
 
 HalunaAschental_Arena_Text_HugoDefeat:
-	.string "Verschüttet…$"
+	.string "Buried…$"
 
 HalunaAschental_Arena_Text_HugoPost:
-	.string "SANDRO hat mir beigebracht, nie\\n"
-	.string "aufzugeben.$"
+	.string "SANDRO taught me never to give up.$"
 
 HalunaAschental_Arena_Text_EllaIntro:
-	.string "Asche im Haar ist ganz normal\\n"
-	.string "hier. Los gehts!$"
+	.string "Ash in your hair is totally normal here.\\n"
+	.string "Let's go!$"
 
 HalunaAschental_Arena_Text_EllaDefeat:
-	.string "Puh, jetzt brauche ich eine\\n"
-	.string "Dusche!$"
+	.string "Phew, now I need a shower!$"
 
 HalunaAschental_Arena_Text_EllaPost:
-	.string "Die heißen Quellen in Thermalstadt\\n"
-	.string "sind gut gegen Asche.$"
+	.string "The hot springs in Thermal City are\\n"
+	.string "great for washing off ash.$"
 
 HalunaAschental_Arena_Text_TimIntro:
-	.string "Meine Pokémon lieben den weichen\\n"
-	.string "Sand!$"
+	.string "My Pokémon love the soft sand!$"
 
 HalunaAschental_Arena_Text_TimDefeat:
-	.string "Im Sand verlaufen…$"
+	.string "Lost in the sand…$"
 
 HalunaAschental_Arena_Text_TimPost:
-	.string "Knacklion buddelt Fallen. Pass\\n"
-	.string "auf, wo du hintrittst!$"
+	.string "Trapinch dig pitfalls. Watch where you\\n"
+	.string "step!$"
 """
 
 
@@ -4497,84 +4453,80 @@ HalunaThermalstadt_Arena_EventScript_GuideAfter::
 	end
 
 HalunaThermalstadt_Arena_Text_Guide:
-	.string "Hey, angehender Champ!\\p"
-	.string "Inselkönig HELIOS ist heißer als\\n"
-	.string "jede Quelle in der Stadt.\\p"
-	.string "Wasser-, Boden- und Gestein-\\n"
-	.string "Attacken kühlen ihn ab!$"
+	.string "Hey, future Champ!\\p"
+	.string "Island King HELIOS is hotter than any\\n"
+	.string "spring in the city.\\p"
+	.string "Water, Ground and Rock moves will cool\\n"
+	.string "him down!$"
 
 HalunaThermalstadt_Arena_Text_GuideAfter:
-	.string "Unglaublich! Du hast HELIOS\\n"
-	.string "gelöscht!$"
+	.string "Incredible! You put out HELIOS!$"
 
 HalunaThermalstadt_Arena_Text_LeaderIntro:
-	.string "Ich bin HELIOS! Das Feuer des\\n"
-	.string "Glutkraters brennt in mir.\\p"
-	.string "Meine Pokémon wurden in der Lava\\n"
-	.string "geschmiedet. Spürst du die Hitze?$"
+	.string "I'm HELIOS! The fire of Ember Crater\\n"
+	.string "burns within me.\\p"
+	.string "My Pokémon were forged in lava. Can you\\n"
+	.string "feel the heat?$"
 
 HalunaThermalstadt_Arena_Text_LeaderDefeat:
-	.string "Meine Flamme ist erloschen…\\n"
-	.string "Fürs Erste!$"
+	.string "My flame has gone out… For now!$"
 
 HalunaThermalstadt_Arena_Text_ReceivedBadge:
-	.string "{PLAYER} erhält das GLUTSIEGEL\\n"
-	.string "von HELIOS.$"
+	.string "{PLAYER} received the EMBER SEAL from\\n"
+	.string "HELIOS.$"
 
 HalunaThermalstadt_Arena_Text_BadgeInfo:
-	.string "Mit dem GLUTSIEGEL gehorchen\\n"
-	.string "dir Pokémon bis Level 32.\\p"
-	.string "Und außerhalb von Kämpfen kannst\\n"
-	.string "du jetzt FLIEGEN einsetzen!\\p"
-	.string "Nimm das hier auch mit!$"
+	.string "With the EMBER SEAL, Pokémon up to\\n"
+	.string "level 32 will obey you.\\p"
+	.string "And now you can use FLY outside of\\n"
+	.string "battle!\\p"
+	.string "Take this with you, too!$"
 
 HalunaThermalstadt_Arena_Text_ExplainTM:
-	.string "Das ist FLAMMENWURF. Eine echte\\n"
-	.string "Feuerwalze, die Gegner verbrennt!\\p"
-	.string "Im Süden liegt die Nebelwaldinsel.\\n"
-	.string "Dort wartet die nächste Prüfung!$"
+	.string "That's FLAMETHROWER. A real wall of\\n"
+	.string "fire that burns the foe!\\p"
+	.string "Mistwood Isle lies to the south. The\\n"
+	.string "next trial awaits there!$"
 
 HalunaThermalstadt_Arena_Text_ExplainHM:
-	.string "Nimm auch FLIEGEN mit. Damit\\n"
-	.string "reist du zu jeder Stadt, die du\\l"
-	.string "schon besucht hast!$"
+	.string "Take FLY with you, too. With it, you can\\n"
+	.string "travel to any town you've already\\l"
+	.string "visited!$"
 
 HalunaThermalstadt_Arena_Text_LeaderPostBattle:
-	.string "Entspann dich in den heißen\\n"
-	.string "Quellen, bevor du weiterziehst!$"
+	.string "Relax in the hot springs before you\\n"
+	.string "move on!$"
 
 HalunaThermalstadt_Arena_Text_FinnIntro:
-	.string "Ich jongliere mit Feuer! Und\\n"
-	.string "gleich auch mit dir!$"
+	.string "I juggle fire! And soon you, too!$"
 
 HalunaThermalstadt_Arena_Text_FinnDefeat:
-	.string "Autsch, verbrannt!$"
+	.string "Ouch, burned!$"
 
 HalunaThermalstadt_Arena_Text_FinnPost:
-	.string "HELIOS ist noch viel heißer als\\n"
-	.string "ich!$"
+	.string "HELIOS is way hotter than me!$"
 
 HalunaThermalstadt_Arena_Text_LenaIntro:
-	.string "Nach dem Bad in der Quelle bin\\n"
-	.string "ich voll aufgewärmt!$"
+	.string "After a soak in the spring, I'm all\\n"
+	.string "warmed up!$"
 
 HalunaThermalstadt_Arena_Text_LenaDefeat:
-	.string "Jetzt brauche ich noch ein Bad!$"
+	.string "Now I need another bath!$"
 
 HalunaThermalstadt_Arena_Text_LenaPost:
-	.string "Fynx ist so süß, oder? Und es\\n"
-	.string "beißt nicht. Meistens.$"
+	.string "Fennekin is so cute, right? And it\\n"
+	.string "doesn't bite. Usually.$"
 
 HalunaThermalstadt_Arena_Text_KarlIntro:
-	.string "Ich habe Kohle im Rucksack. Für\\n"
-	.string "meine Pokémon!$"
+	.string "I've got coal in my backpack. For my\\n"
+	.string "Pokémon!$"
 
 HalunaThermalstadt_Arena_Text_KarlDefeat:
-	.string "Asche zu Asche…$"
+	.string "Ashes to ashes…$"
 
 HalunaThermalstadt_Arena_Text_KarlPost:
-	.string "Qurtel raucht mehr als jeder\\n"
-	.string "Schornstein hier.$"
+	.string "Torkoal smokes more than any chimney\\n"
+	.string "around here.$"
 """
 
 
@@ -4655,76 +4607,74 @@ HalunaFallhoehe_Arena_EventScript_GuideAfter::
 	end
 
 HalunaFallhoehe_Arena_Text_Guide:
-	.string "Hey, angehender Champ!\\p"
-	.string "Inselkönig FALKO trainiert seine\\n"
-	.string "Flug-Pokémon am Wasserfall.\\p"
-	.string "Elektro-, Eis- und Gestein-\\n"
-	.string "Attacken holen sie vom Himmel!$"
+	.string "Hey, future Champ!\\p"
+	.string "Island King FALKO trains his Flying\\n"
+	.string "Pokémon at the waterfall.\\p"
+	.string "Electric, Ice and Rock moves will bring\\n"
+	.string "them down from the sky!$"
 
 HalunaFallhoehe_Arena_Text_GuideAfter:
-	.string "Du hast FALKO besiegt! Jetzt\\n"
-	.string "fliegst du ganz oben mit!$"
+	.string "You defeated FALKO! Now you're flying\\n"
+	.string "high!$"
 
 HalunaFallhoehe_Arena_Text_LeaderIntro:
-	.string "Ich bin FALKO. Jeden Morgen fliege\\n"
-	.string "ich mit meinen Pokémon durch den\\l"
-	.string "Nebel über dem Wasserfall.\\p"
-	.string "Kannst du mit dem Wind mithalten?$"
+	.string "I'm FALKO. Every morning I fly with my\\n"
+	.string "Pokémon through the mist above the\\l"
+	.string "waterfall.\\p"
+	.string "Can you keep up with the wind?$"
 
 HalunaFallhoehe_Arena_Text_LeaderDefeat:
-	.string "Der Wind hat sich gedreht… Du\\n"
-	.string "hast gewonnen!$"
+	.string "The wind has turned… You win!$"
 
 HalunaFallhoehe_Arena_Text_ReceivedBadge:
-	.string "{PLAYER} erhält das NEBELSIEGEL\\n"
-	.string "von FALKO.$"
+	.string "{PLAYER} received the MIST SEAL from\\n"
+	.string "FALKO.$"
 
 HalunaFallhoehe_Arena_Text_BadgeInfo:
-	.string "Mit dem NEBELSIEGEL gehorchen\\n"
-	.string "dir Pokémon bis Level 38.\\p"
-	.string "Nimm das hier auch mit!$"
+	.string "With the MIST SEAL, Pokémon up to level\\n"
+	.string "38 will obey you.\\p"
+	.string "Take this with you, too!$"
 
 HalunaFallhoehe_Arena_Text_ExplainTM:
-	.string "Das ist AERO-ASS. Diese Attacke\\n"
-	.string "trifft immer, schnell wie der Wind!\\p"
-	.string "Im Westen, in Lianendorf, wartet\\n"
-	.string "die nächste Prüfung!$"
+	.string "That's AERIAL ACE. This move never\\n"
+	.string "misses, fast as the wind!\\p"
+	.string "In the west, in Vineville, the next trial\\n"
+	.string "awaits!$"
 
 HalunaFallhoehe_Arena_Text_LeaderPostBattle:
-	.string "Wenn der Nebel sich lichtet, sieht\\n"
-	.string "man die Himmelsinsel. Dein Ziel!$"
+	.string "When the mist clears, you can see Sky\\n"
+	.string "Isle. That's your goal!$"
 
 HalunaFallhoehe_Arena_Text_PaulIntro:
-	.string "Meine Vögel sehen dich schon von\\n"
-	.string "Weitem!$"
+	.string "My birds can see you from far away!$"
 
 HalunaFallhoehe_Arena_Text_PaulDefeat:
-	.string "Bruchlandung!$"
+	.string "Crash landing!$"
 
 HalunaFallhoehe_Arena_Text_PaulPost:
-	.string "Die Hecken hier sind wie ein\\n"
-	.string "Labyrinth. Nicht verlaufen!$"
+	.string "The hedges here are like a maze. Don't\\n"
+	.string "get lost!$"
 
 HalunaFallhoehe_Arena_Text_TobiIntro:
-	.string "Ich zelte jede Nacht am\\n"
-	.string "Wasserfall. Ich bin topfit!$"
+	.string "I camp by the waterfall every night.\\n"
+	.string "I'm in top shape!$"
 
 HalunaFallhoehe_Arena_Text_TobiDefeat:
-	.string "Zelt abgebaut…$"
+	.string "Tent packed up…$"
 
 HalunaFallhoehe_Arena_Text_TobiPost:
-	.string "Dartiri wird mal ein richtig\\n"
-	.string "starkes Pokémon!$"
+	.string "Fletchling will become a really strong\\n"
+	.string "Pokémon one day!$"
 
 HalunaFallhoehe_Arena_Text_MiraIntro:
-	.string "Mein Schirm schützt mich vor dem\\n"
-	.string "Sprühnebel. Und vor dir!$"
+	.string "My umbrella protects me from the spray.\\n"
+	.string "And from you!$"
 
 HalunaFallhoehe_Arena_Text_MiraDefeat:
-	.string "Mein Schirm ist umgeklappt!$"
+	.string "My umbrella flipped inside out!$"
 
 HalunaFallhoehe_Arena_Text_MiraPost:
-	.string "Wablu sind weich wie Wolken.$"
+	.string "Swablu are as soft as clouds.$"
 """
 
 
@@ -4802,81 +4752,77 @@ HalunaLianendorf_Arena_EventScript_GuideAfter::
 	end
 
 HalunaLianendorf_Arena_Text_Guide:
-	.string "Hey, angehender Champ!\\p"
-	.string "Inselkönigin FLORA ist die\\n"
-	.string "Gärtnerin des Nebelwalds.\\p"
-	.string "Feuer-, Flug-, Eis- und Käfer-\\n"
-	.string "Attacken lassen ihre Pflanzen\\l"
-	.string "welken!$"
+	.string "Hey, future Champ!\\p"
+	.string "Island Queen FLORA is the gardener of\\n"
+	.string "the Mistwood.\\p"
+	.string "Fire, Flying, Ice and Bug moves will make\\n"
+	.string "her plants wilt!$"
 
 HalunaLianendorf_Arena_Text_GuideAfter:
-	.string "Du hast FLORA besiegt! Der\\n"
-	.string "Dschungel verneigt sich vor dir!$"
+	.string "You defeated FLORA! The jungle bows to\\n"
+	.string "you!$"
 
 HalunaLianendorf_Arena_Text_LeaderIntro:
-	.string "Willkommen in meinem Garten! Ich\\n"
-	.string "bin FLORA.\\p"
-	.string "Jede Liane in diesem Dorf habe ich\\n"
-	.string "mit meinen Pokémon gezogen.\\p"
-	.string "Mal sehen, ob du Wurzeln schlägst\\n"
-	.string "oder verwelkst!$"
+	.string "Welcome to my garden! I'm FLORA.\\p"
+	.string "I grew every vine in this village\\n"
+	.string "together with my Pokémon.\\p"
+	.string "Let's see if you take root or wilt!$"
 
 HalunaLianendorf_Arena_Text_LeaderDefeat:
-	.string "Meine Blüten sind verwelkt…\\n"
-	.string "Aber sie blühen wieder!$"
+	.string "My blossoms have wilted… But they will\\n"
+	.string "bloom again!$"
 
 HalunaLianendorf_Arena_Text_ReceivedBadge:
-	.string "{PLAYER} erhält das LIANENSIEGEL\\n"
-	.string "von FLORA.$"
+	.string "{PLAYER} received the VINE SEAL from\\n"
+	.string "FLORA.$"
 
 HalunaLianendorf_Arena_Text_BadgeInfo:
-	.string "Mit dem LIANENSIEGEL gehorchen\\n"
-	.string "dir Pokémon bis Level 44.\\p"
-	.string "Nimm das hier auch mit!$"
+	.string "With the VINE SEAL, Pokémon up to level\\n"
+	.string "44 will obey you.\\p"
+	.string "Take this with you, too!$"
 
 HalunaLianendorf_Arena_Text_ExplainTM:
-	.string "Das ist GIGASAUGER. Damit saugt\\n"
-	.string "dein Pokémon dem Gegner Kraft ab\\l"
-	.string "und heilt sich dabei!\\p"
-	.string "Die nächste Prüfung liegt auf der\\n"
-	.string "Sichelinsel, in Dünenposten.$"
+	.string "That's GIGA DRAIN. Your Pokémon drains\\n"
+	.string "the foe's strength and heals itself!\\p"
+	.string "The next trial is on Sickle Isle, in Dune\\n"
+	.string "Post.$"
 
 HalunaLianendorf_Arena_Text_LeaderPostBattle:
-	.string "In der Wüste wachsen kaum\\n"
-	.string "Pflanzen. Nimm genug Wasser mit!$"
+	.string "Hardly any plants grow in the desert.\\n"
+	.string "Take plenty of water!$"
 
 HalunaLianendorf_Arena_Text_JonasIntro:
-	.string "Hier krabbelt und wächst es\\n"
-	.string "überall. Herrlich!$"
+	.string "Everything crawls and grows here.\\n"
+	.string "Wonderful!$"
 
 HalunaLianendorf_Arena_Text_JonasDefeat:
-	.string "Zertrampelt…$"
+	.string "Trampled…$"
 
 HalunaLianendorf_Arena_Text_JonasPost:
-	.string "Mantidea tarnen sich als Blüten.\\n"
-	.string "Hast du eins bemerkt?$"
+	.string "Lurantis disguise themselves as\\n"
+	.string "flowers. Did you spot one?$"
 
 HalunaLianendorf_Arena_Text_RosaIntro:
-	.string "Riechst du die Blumen? Sie\\n"
-	.string "machen dich ganz schläfrig…$"
+	.string "Can you smell the flowers? They make\\n"
+	.string "you so sleepy…$"
 
 HalunaLianendorf_Arena_Text_RosaDefeat:
-	.string "Oh! Du bist ja hellwach!$"
+	.string "Oh! You're wide awake!$"
 
 HalunaLianendorf_Arena_Text_RosaPost:
-	.string "FLORA hat mir gezeigt, wie man\\n"
-	.string "Kräutertee macht.$"
+	.string "FLORA showed me how to make herbal\\n"
+	.string "tea.$"
 
 HalunaLianendorf_Arena_Text_LukasIntro:
-	.string "Ich schütze den Nebelwald! Zeig,\\n"
-	.string "dass du ihn verdienst!$"
+	.string "I protect the Mistwood! Prove that you\\n"
+	.string "deserve it!$"
 
 HalunaLianendorf_Arena_Text_LukasDefeat:
-	.string "Du darfst passieren.$"
+	.string "You may pass.$"
 
 HalunaLianendorf_Arena_Text_LukasPost:
-	.string "Respektiere die Natur. Dann\\n"
-	.string "respektiert sie dich auch.$"
+	.string "Respect nature, and nature will\\n"
+	.string "respect you.$"
 """
 
 
@@ -4957,80 +4903,75 @@ HalunaDuenenposten_Arena_EventScript_GuideAfter::
 	end
 
 HalunaDuenenposten_Arena_Text_Guide:
-	.string "Hey, angehender Champ!\\p"
-	.string "Inselkönig ROCCO ist hart wie\\n"
-	.string "der Fels der Wüste.\\p"
-	.string "Wasser-, Pflanzen-, Kampf-, Boden-\\n"
-	.string "und Stahl-Attacken knacken ihn!$"
+	.string "Hey, future Champ!\\p"
+	.string "Island King ROCCO is as hard as the\\n"
+	.string "rock of the desert.\\p"
+	.string "Water, Grass, Fighting, Ground and\\n"
+	.string "Steel moves will crack him!$"
 
 HalunaDuenenposten_Arena_Text_GuideAfter:
-	.string "Du hast ROCCO zerbröselt!\\n"
-	.string "Unglaublich!$"
+	.string "You crumbled ROCCO! Incredible!$"
 
 HalunaDuenenposten_Arena_Text_LeaderIntro:
-	.string "Ich bin ROCCO. Ich habe jahrelang\\n"
-	.string "die Felsen der Wüste erforscht.\\p"
-	.string "Meine Pokémon sind so alt wie die\\n"
-	.string "Sichelinsel selbst.\\p"
-	.string "Zeig mir, ob du sie ins Wanken\\n"
-	.string "bringst!$"
+	.string "I'm ROCCO. I spent years studying the\\n"
+	.string "rocks of the desert.\\p"
+	.string "My Pokémon are as old as Sickle Isle\\n"
+	.string "itself.\\p"
+	.string "Show me if you can make them waver!$"
 
 HalunaDuenenposten_Arena_Text_LeaderDefeat:
-	.string "Steinschlag! Ich gebe mich\\n"
-	.string "geschlagen.$"
+	.string "Rockslide! I admit defeat.$"
 
 HalunaDuenenposten_Arena_Text_ReceivedBadge:
-	.string "{PLAYER} erhält das DÜNENSIEGEL\\n"
-	.string "von ROCCO.$"
+	.string "{PLAYER} received the DUNE SEAL from\\n"
+	.string "ROCCO.$"
 
 HalunaDuenenposten_Arena_Text_BadgeInfo:
-	.string "Mit dem DÜNENSIEGEL gehorchen\\n"
-	.string "dir Pokémon bis Level 50.\\p"
-	.string "Nimm das hier auch mit!$"
+	.string "With the DUNE SEAL, Pokémon up to level\\n"
+	.string "50 will obey you.\\p"
+	.string "Take this with you, too!$"
 
 HalunaDuenenposten_Arena_Text_ExplainTM:
-	.string "Das ist FELSGRAB. Es trifft den\\n"
-	.string "Gegner und macht ihn langsamer!\\p"
-	.string "Durch die Wüste im Norden, in\\n"
-	.string "Sternhafen, wartet die nächste\\l"
-	.string "Prüfung!$"
+	.string "That's ROCK TOMB. It hits the foe and\\n"
+	.string "slows it down!\\p"
+	.string "Through the desert to the north, in\\n"
+	.string "Starhaven, the next trial awaits!$"
 
 HalunaDuenenposten_Arena_Text_LeaderPostBattle:
-	.string "Unter dem Sand von Route 7 liegen\\n"
-	.string "noch viele Geheimnisse.$"
+	.string "Many secrets still lie beneath the sand\\n"
+	.string "of Route 7.$"
 
 HalunaDuenenposten_Arena_Text_OdaIntro:
-	.string "Ich klopfe jeden Stein ab. Mal\\n"
-	.string "sehen, wie hart du bist!$"
+	.string "I tap every stone. Let's see how tough\\n"
+	.string "you are!$"
 
 HalunaDuenenposten_Arena_Text_OdaDefeat:
-	.string "Weicher als gedacht… ich!$"
+	.string "Softer than I thought… me!$"
 
 HalunaDuenenposten_Arena_Text_OdaPost:
-	.string "Sedimantur haben Salz in der\\n"
-	.string "Rüstung. Das macht sie zäh.$"
+	.string "Naclstack have salt in their armor.\\n"
+	.string "That makes them tough.$"
 
 HalunaDuenenposten_Arena_Text_GretaIntro:
-	.string "Mein Wuffels buddelt am liebsten\\n"
-	.string "im Sand!$"
+	.string "My Rockruff loves digging in the sand!$"
 
 HalunaDuenenposten_Arena_Text_GretaDefeat:
-	.string "Sand im Getriebe!$"
+	.string "Sand in the gears!$"
 
 HalunaDuenenposten_Arena_Text_GretaPost:
-	.string "Meteno sind vom Himmel gefallen.\\n"
-	.string "Wusstest du das?$"
+	.string "Minior fell from the sky. Did you know\\n"
+	.string "that?$"
 
 HalunaDuenenposten_Arena_Text_EmilIntro:
-	.string "Ich habe Fossilien in der Wüste\\n"
-	.string "gefunden. Und wiederbelebt!$"
+	.string "I found fossils in the desert. And\\n"
+	.string "brought them back to life!$"
 
 HalunaDuenenposten_Arena_Text_EmilDefeat:
-	.string "Wieder ausgestorben…$"
+	.string "Extinct again…$"
 
 HalunaDuenenposten_Arena_Text_EmilPost:
-	.string "Vielleicht liegen in der Salzhöhle\\n"
-	.string "noch mehr Fossilien.$"
+	.string "Maybe there are more fossils in the\\n"
+	.string "Salt Cave.$"
 """
 
 
@@ -5111,80 +5052,76 @@ HalunaSternhafen_Arena_EventScript_GuideAfter::
 	end
 
 HalunaSternhafen_Arena_Text_Guide:
-	.string "Hey, angehender Champ!\\p"
-	.string "Inselkönigin SELENE liest die\\n"
-	.string "Zukunft in den Sternen.\\p"
-	.string "Käfer-, Geist- und Unlicht-\\n"
-	.string "Attacken überraschen sie!$"
+	.string "Hey, future Champ!\\p"
+	.string "Island Queen SELENE reads the future\\n"
+	.string "in the stars.\\p"
+	.string "Bug, Ghost and Dark moves will catch\\n"
+	.string "her by surprise!$"
 
 HalunaSternhafen_Arena_Text_GuideAfter:
-	.string "Du hast SELENE besiegt! Das\\n"
-	.string "hat sie wohl nicht kommen sehen!$"
+	.string "You defeated SELENE! She probably\\n"
+	.string "didn't see that coming!$"
 
 HalunaSternhafen_Arena_Text_LeaderIntro:
-	.string "Ich bin SELENE. Ich wusste, dass\\n"
-	.string "du heute kommst.\\p"
-	.string "Die Sterne über dem Hafen haben\\n"
-	.string "es mir verraten.\\p"
-	.string "Aber wie dieser Kampf ausgeht…\\n"
-	.string "das zeigen sie mir nicht!$"
+	.string "I'm SELENE. I knew you would come\\n"
+	.string "today.\\p"
+	.string "The stars above the harbor told me.\\p"
+	.string "But how this battle ends… that they\\n"
+	.string "won't show me!$"
 
 HalunaSternhafen_Arena_Text_LeaderDefeat:
-	.string "Das stand nicht in den Sternen…\\n"
-	.string "Du hast gewonnen.$"
+	.string "That wasn't written in the stars… You\\n"
+	.string "win.$"
 
 HalunaSternhafen_Arena_Text_ReceivedBadge:
-	.string "{PLAYER} erhält das STERNENSIEGEL\\n"
-	.string "von SELENE.$"
+	.string "{PLAYER} received the STAR SEAL from\\n"
+	.string "SELENE.$"
 
 HalunaSternhafen_Arena_Text_BadgeInfo:
-	.string "Mit dem STERNENSIEGEL gehorchen\\n"
-	.string "dir Pokémon bis Level 55.\\p"
-	.string "Nimm das hier auch mit!$"
+	.string "With the STAR SEAL, Pokémon up to level\\n"
+	.string "55 will obey you.\\p"
+	.string "Take this with you, too!$"
 
 HalunaSternhafen_Arena_Text_ExplainTM:
-	.string "Das ist PSYCHOKINESE. Eine starke\\n"
-	.string "Attacke aus reiner Gedankenkraft!\\p"
-	.string "Das letzte Siegel wartet in\\n"
-	.string "Perlendorf, östlich der\\l"
-	.string "Himmelsinsel.$"
+	.string "That's PSYCHIC. A powerful attack\\n"
+	.string "made of pure mind power!\\p"
+	.string "The last seal awaits in Pearlton, east\\n"
+	.string "of Sky Isle.$"
 
 HalunaSternhafen_Arena_Text_LeaderPostBattle:
-	.string "Ich sehe einen Champion in deiner\\n"
-	.string "Zukunft. Vielleicht.$"
+	.string "I see a Champion in your future. Maybe.$"
 
 HalunaSternhafen_Arena_Text_ViktorIntro:
-	.string "Ich habe deinen Zug schon\\n"
-	.string "vorhergesehen!$"
+	.string "I already foresaw your move!$"
 
 HalunaSternhafen_Arena_Text_ViktorDefeat:
-	.string "Diesen Zug nicht…$"
+	.string "Not that move…$"
 
 HalunaSternhafen_Arena_Text_ViktorPost:
-	.string "Psiaugon kann Gedanken lesen.\\n"
-	.string "Meins liest gerade deine!$"
+	.string "Espathra can read minds. Mine is\\n"
+	.string "reading yours right now!$"
 
 HalunaSternhafen_Arena_Text_LunaIntro:
-	.string "Die Sterne sagen, du verlierst!\\n"
-	.string "Glaube ich jedenfalls.$"
+	.string "The stars say you'll lose! At least I\\n"
+	.string "think so.$"
 
 HalunaSternhafen_Arena_Text_LunaDefeat:
-	.string "Die Sterne haben gelogen!$"
+	.string "The stars lied!$"
 
 HalunaSternhafen_Arena_Text_LunaPost:
-	.string "SELENE sieht wirklich alles.\\n"
-	.string "Fast alles.$"
+	.string "SELENE really sees everything. Almost\\n"
+	.string "everything.$"
 
 HalunaSternhafen_Arena_Text_IrisIntro:
-	.string "Hihihi… Ich spüre eine starke\\n"
-	.string "Aura um dich herum…$"
+	.string "Hehehe… I sense a strong aura around\\n"
+	.string "you…$"
 
 HalunaSternhafen_Arena_Text_IrisDefeat:
-	.string "Die Aura war zu stark…$"
+	.string "The aura was too strong…$"
 
 HalunaSternhafen_Arena_Text_IrisPost:
-	.string "Nachts glitzern die Sterne im\\n"
-	.string "Hafenbecken. Hihihi…$"
+	.string "At night the stars glitter in the\\n"
+	.string "harbor basin. Hehehe…$"
 """
 
 
@@ -5262,83 +5199,81 @@ HalunaPerlendorf_Arena_EventScript_GuideAfter::
 	end
 
 HalunaPerlendorf_Arena_Text_Guide:
-	.string "Hey, angehender Champ!\\p"
-	.string "PERLA ist die stärkste Königin\\n"
-	.string "des Archipels. Ihre Fee-Pokémon\\l"
-	.string "sind zäher, als sie aussehen.\\p"
-	.string "Gift- und Stahl-Attacken helfen\\n"
-	.string "dir hier am meisten!$"
+	.string "Hey, future Champ!\\p"
+	.string "PERLA is the strongest queen of the\\n"
+	.string "archipelago. Her Fairy Pokémon are\\l"
+	.string "tougher than they look.\\p"
+	.string "Poison and Steel moves will help you\\n"
+	.string "the most here!$"
 
 HalunaPerlendorf_Arena_Text_GuideAfter:
-	.string "Alle acht Siegel! Jetzt wartet\\n"
-	.string "nur noch die Gipfelliga!$"
+	.string "All eight seals! Now only the Summit\\n"
+	.string "League awaits!$"
 
 HalunaPerlendorf_Arena_Text_LeaderIntro:
-	.string "Willkommen, ich bin PERLA.\\p"
-	.string "Eine Perle wächst über viele\\n"
-	.string "Jahre in der Muschel, ganz still.\\p"
-	.string "So ist auch die Stärke meiner\\n"
-	.string "Pokémon gewachsen.\\p"
-	.string "Zeig mir, ob du bereit für die\\n"
-	.string "Gipfelliga bist!$"
+	.string "Welcome, I'm PERLA.\\p"
+	.string "A pearl grows in its shell for many\\n"
+	.string "years, in total silence.\\p"
+	.string "That's how the strength of my Pokémon\\n"
+	.string "grew, too.\\p"
+	.string "Show me if you're ready for the Summit\\n"
+	.string "League!$"
 
 HalunaPerlendorf_Arena_Text_LeaderDefeat:
-	.string "Wie wunderschön… Du glänzt\\n"
-	.string "heller als jede Perle.$"
+	.string "How beautiful… You shine brighter than\\n"
+	.string "any pearl.$"
 
 HalunaPerlendorf_Arena_Text_ReceivedBadge:
-	.string "{PLAYER} erhält das PERLENSIEGEL\\n"
-	.string "von PERLA.$"
+	.string "{PLAYER} received the PEARL SEAL from\\n"
+	.string "PERLA.$"
 
 HalunaPerlendorf_Arena_Text_BadgeInfo:
-	.string "Mit dem PERLENSIEGEL gehorcht\\n"
-	.string "dir jedes Pokémon bis zur Liga.\\p"
-	.string "Nimm das hier auch mit!$"
+	.string "With the PEARL SEAL, every Pokémon will\\n"
+	.string "obey you all the way to the League.\\p"
+	.string "Take this with you, too!$"
 
 HalunaPerlendorf_Arena_Text_ExplainTM:
-	.string "Das ist GEDANKENGUT. Es stärkt\\n"
-	.string "Spezial-Angriff und Spezial-\\l"
-	.string "Verteidigung.\\p"
-	.string "Mit allen acht Siegeln darfst du\\n"
-	.string "die Gipfelliga auf der\\l"
-	.string "Himmelsinsel herausfordern!$"
+	.string "That's CALM MIND. It raises Special\\n"
+	.string "Attack and Special Defense.\\p"
+	.string "With all eight seals, you may challenge\\n"
+	.string "the Summit League on Sky Isle!$"
 
 HalunaPerlendorf_Arena_Text_LeaderPostBattle:
-	.string "Die Gipfelliga wartet. Ich glaube\\n"
-	.string "an dich!$"
+	.string "The Summit League awaits. I believe in\\n"
+	.string "you!$"
 
 HalunaPerlendorf_Arena_Text_AmelieIntro:
-	.string "Riechst du das? Mein Parfum macht\\n"
-	.string "meine Pokémon unwiderstehlich!$"
+	.string "Can you smell that? My perfume makes\\n"
+	.string "my Pokémon irresistible!$"
 
 HalunaPerlendorf_Arena_Text_AmelieDefeat:
-	.string "Verduftet…$"
+	.string "Evaporated…$"
 
 HalunaPerlendorf_Arena_Text_AmeliePost:
-	.string "PERLA taucht jeden Morgen nach\\n"
-	.string "Perlen. Ganz ohne Tauchflasche!$"
+	.string "PERLA dives for pearls every morning.\\n"
+	.string "Without any air tank!$"
 
 HalunaPerlendorf_Arena_Text_BellaIntro:
-	.string "Fee-Pokémon sind süß UND stark.\\n"
-	.string "Pass auf!$"
+	.string "Fairy Pokémon are cute AND strong.\\n"
+	.string "Watch out!$"
 
 HalunaPerlendorf_Arena_Text_BellaDefeat:
-	.string "Gar nicht süß, dieser Ausgang!$"
+	.string "That ending wasn't cute at all!$"
 
 HalunaPerlendorf_Arena_Text_BellaPost:
-	.string "Backel riecht nach frischem Brot.\\n"
-	.string "Ich bekomme immer Hunger.$"
+	.string "Fidough smells like fresh bread. It\\n"
+	.string "always makes me hungry.$"
 
 HalunaPerlendorf_Arena_Text_ClaraIntro:
-	.string "Unterschätz nie ein kleines\\n"
-	.string "Pokémon mit einem großen Hammer!$"
+	.string "Never underestimate a small Pokémon\\n"
+	.string "with a big hammer!$"
 
 HalunaPerlendorf_Arena_Text_ClaraDefeat:
-	.string "Daneben gehämmert!$"
+	.string "Missed with my hammer!$"
 
 HalunaPerlendorf_Arena_Text_ClaraPost:
-	.string "PERLAs Granforgita hat den\\n"
-	.string "größten Hammer von allen.$"
+	.string "PERLA's Tinkaton has the biggest\\n"
+	.string "hammer of them all.$"
 """
 
 
@@ -5428,24 +5363,24 @@ HalunaSternenatoll_EventScript_Expert::
 	end
 
 HalunaSternenatoll_Text_Sign:
-	.string "STERNENATOLL\\n"
-	.string "“Nur für Champions.”$"
+	.string "STAR ATOLL\\n"
+	.string "“For Champions only.”$"
 
 HalunaSternenatoll_Text_Sailor:
-	.string "Zurück nach Sternhafen?$"
+	.string "Back to Starhaven?$"
 
 HalunaSternenatoll_Text_SailorStay:
-	.string "Gut, ich warte am Steg.$"
+	.string "All right, I'll wait at the pier.$"
 
 HalunaSternenatoll_Text_Cooltrainer:
-	.string "Hinter dem Atoll liegt ein uralter\\n"
-	.string "Wald. Dort leben Drachen-Pokémon\\l"
-	.string "wie vor tausend Jahren!$"
+	.string "Beyond the atoll lies an ancient\\n"
+	.string "forest. Dragon Pokémon live there just\\l"
+	.string "like a thousand years ago!$"
 
 HalunaSternenatoll_Text_Expert:
-	.string "Man sagt, die vier Wächter des\\n"
-	.string "Archipels schlafen in einem Schrein\\l"
-	.string "auf dieser Insel.$"
+	.string "They say the four guardians of the\\n"
+	.string "archipelago sleep in a shrine on this\\l"
+	.string "island.$"
 """
 
 
@@ -5453,7 +5388,7 @@ def sternenatoll_interiors():
     town, sec, mus = "MAP_HALUNA_STERNENATOLL", "MAPSEC_HALUNA_STERNENATOLL", "MUS_HALUNA_TOWN"
     pc = nurse_room("HalunaSternenatoll_PokemonCenter_1F", "MAP_HALUNA_STERNENATOLL_POKEMON_CENTER_1F",
                     town, 0, sec, "MUS_POKE_CENTER", "HEAL_LOCATION_HALUNA_STERNENATOLL", "OBJ_EVENT_GFX_COOLTRAINER_F",
-                    s("Hier treffen sich die stärksten", "Trainer des ganzen Archipels!"))
+                    s("The strongest Trainers of the whole", "archipelago meet here!"))
     P = "HalunaSternenatoll_Mart"
     mart = interior(P, "MAP_HALUNA_STERNENATOLL_MART", "OldaleTown_Mart", town, 1, sec, "MUS_POKE_MART",
                     [npc("OBJ_EVENT_GFX_MART_EMPLOYEE", 1, 3, "MOVEMENT_TYPE_FACE_RIGHT", 0, 0, P + "_EventScript_Clerk"),
@@ -5461,11 +5396,11 @@ def sternenatoll_interiors():
                     scripts=mart_scripts(P, ["ULTRA_BALL", "DUSK_BALL", "QUICK_BALL", "TIMER_BALL", "FULL_RESTORE",
                                              "MAX_POTION", "MAX_REVIVE", "FULL_HEAL", "MAX_REPEL",
                                              "RARE_CANDY", "PP_UP", "HP_UP", "PROTEIN", "CALCIUM"],
-                                         s("Hier gibt es Ware, die man nur", "als Champion bekommt!")))
+                                         s("We sell goods here that only Champions", "can get!")))
     h1 = talk_room("HalunaSternenatoll_House1", "MAP_HALUNA_STERNENATOLL_HOUSE1", "DewfordTown_House1",
                    town, 2, sec, mus, [
         ("OBJ_EVENT_GFX_OLD_MAN", 3, 3, "MOVEMENT_TYPE_FACE_DOWN",
-         s("Mein Großvater hat die Tapu", "noch mit eigenen Augen gesehen.", "Sie beschützen unsere Inseln.")),
+         s("My grandfather saw the Tapu with his", "own eyes. They protect our islands.")),
     ])
     return [pc, mart, h1]
 
@@ -5530,20 +5465,20 @@ HalunaUrzeitwald_EventScript_Cooltrainer::
 	end
 
 HalunaUrzeitwald_Text_Sign:
-	.string "URZEITWALD\\n"
-	.string "Achtung: wilde Drachen-Pokémon!$"
+	.string "PRIMEVAL FOREST\\n"
+	.string "Warning: wild Dragon Pokémon!$"
 
 HalunaUrzeitwald_Text_Researcher:
-	.string "Dieser Wald hat sich seit Urzeiten\\n"
-	.string "nicht verändert. Hier leben die\\l"
-	.string "Vorfahren der stärksten Drachen.\\p"
-	.string "Mit etwas Glück siehst du sogar\\n"
-	.string "ein Dragoran oder Despotar!$"
+	.string "This forest hasn't changed since\\n"
+	.string "ancient times. The ancestors of the\\l"
+	.string "strongest dragons live here.\\p"
+	.string "With a bit of luck, you might even see a\\n"
+	.string "Dragonite or Tyranitar!$"
 
 HalunaUrzeitwald_Text_Cooltrainer:
-	.string "Ganz im Norden steht ein alter\\n"
-	.string "Steinhügel. Er ist verschlossen,\\l"
-	.string "aber man hört etwas darin…$"
+	.string "Far to the north stands an old stone\\n"
+	.string "mound. It's sealed, but you can hear\\l"
+	.string "something inside…$"
 """
 
 
@@ -5696,35 +5631,35 @@ HalunaWaechterschrein_EventScript_Priestess::
 	end
 
 HalunaWaechterschrein_Text_Priestess:
-	.string "Willkommen im Wächterschrein.\\p"
-	.string "Hier ruhen die vier Kapu, die\\n"
-	.string "Wächter des Haluna-Archipels.\\p"
-	.string "Sie kämpfen nur gegen Trainer, die\\n"
-	.string "die Gipfelliga bezwungen haben.\\l"
-	.string "Zeig ihnen deine Stärke!$"
+	.string "Welcome to the Guardian Shrine.\\p"
+	.string "Here rest the four Tapu, the guardians\\n"
+	.string "of the Haluna Archipelago.\\p"
+	.string "They only battle Trainers who have\\n"
+	.string "conquered the Summit League. Show\\l"
+	.string "them your strength!$"
 """
 
 def duenenposten_interiors():
     town, sec, mus = "MAP_HALUNA_DUENENPOSTEN", "MAPSEC_HALUNA_DUENENPOSTEN", "MUS_HALUNA_TOWN"
     pc = nurse_room("HalunaDuenenposten_PokemonCenter_1F", "MAP_HALUNA_DUENENPOSTEN_POKEMON_CENTER_1F",
                     town, 0, sec, "MUS_POKE_CENTER", "HEAL_LOCATION_HALUNA_DUENENPOSTEN", "OBJ_EVENT_GFX_CAMPER",
-                    s("Im Sand der Wüste graben sich", "Pokémon ein. Man sieht nur ihre", "Augen herausschauen!"))
+                    s("Pokémon bury themselves in the desert", "sand. You can only see their eyes", "peeking out!"))
     P = "HalunaDuenenposten_Mart"
     mart = interior(P, "MAP_HALUNA_DUENENPOSTEN_MART", "MauvilleCity_Mart", town, 1, sec, "MUS_POKE_MART",
                     [npc("OBJ_EVENT_GFX_MART_EMPLOYEE", 1, 3, "MOVEMENT_TYPE_FACE_RIGHT", 0, 0, P + "_EventScript_Clerk"),
                      npc("OBJ_EVENT_GFX_MAN_3", 7, 5, "MOVEMENT_TYPE_WANDER_AROUND", 1, 1, P + "_EventScript_Npc")],
                     scripts=mart_scripts(P, ["POKE_BALL", "GREAT_BALL", "ULTRA_BALL", "SUPER_POTION", "HYPER_POTION",
                                              "FULL_HEAL", "REVIVE", "ESCAPE_ROPE", "SUPER_REPEL", "MAX_REPEL"],
-                                         s("In der Wüste ist ein Hypertrank", "Gold wert. Na ja, fast.")))
+                                         s("In the desert, a Hyper Potion is worth", "its weight in gold. Well, almost.")))
     h1 = talk_room("HalunaDuenenposten_House1", "MAP_HALUNA_DUENENPOSTEN_HOUSE1", "MauvilleCity_House2",
                    town, 2, sec, mus, [
         ("OBJ_EVENT_GFX_OLD_MAN", 3, 3, "MOVEMENT_TYPE_FACE_DOWN",
-         s("Früher führte eine Karawane", "durch die Wüste bis nach", "Sternhafen. Heute nimmt man das", "Fahrrad.")),
+         s("A caravan used to cross the desert all", "the way to Starhaven. Today people", "take a bike.")),
     ])
     h2 = talk_room("HalunaDuenenposten_House2", "MAP_HALUNA_DUENENPOSTEN_HOUSE2", "MauvilleCity_House1",
                    town, 3, sec, mus, [
         ("OBJ_EVENT_GFX_GIRL_3", 4, 4, "MOVEMENT_TYPE_WANDER_AROUND",
-         s("Ich habe ein Knattox in den", "Dünen gesehen. Es fuhr schneller", "als jedes Auto!")),
+         s("I saw a Varoom in the dunes. It was", "faster than any car!")),
     ])
     return [pc, mart, h1, h2, duenenposten_arena()]
 
@@ -5733,21 +5668,21 @@ def lianendorf_interiors():
     town, sec, mus = "MAP_HALUNA_LIANENDORF", "MAPSEC_HALUNA_LIANENDORF", "MUS_HALUNA_TOWN"
     pc = nurse_room("HalunaLianendorf_PokemonCenter_1F", "MAP_HALUNA_LIANENDORF_POKEMON_CENTER_1F",
                     town, 0, sec, "MUS_POKE_CENTER", "HEAL_LOCATION_HALUNA_LIANENDORF", "OBJ_EVENT_GFX_HIKER",
-                    s("Die Baumhäuser sind durch Lianen", "verbunden. Nachts schaukeln dort", "die Tukanon hin und her."))
+                    s("The treehouses are connected by vines.", "At night, Toucannon swing back and", "forth on them."))
     h1 = talk_room("HalunaLianendorf_House1", "MAP_HALUNA_LIANENDORF_HOUSE1", "FortreeCity_House3",
                    town, 1, sec, mus, [
         ("OBJ_EVENT_GFX_OLD_WOMAN", 3, 2, "MOVEMENT_TYPE_FACE_DOWN",
-         s("Ein Curelei bringt mir jeden", "Morgen frische Blumen. Wie lieb!")),
+         s("A Comfey brings me fresh flowers every", "morning. How sweet!")),
     ])
     h2 = talk_room("HalunaLianendorf_House2", "MAP_HALUNA_LIANENDORF_HOUSE2", "FortreeCity_House4",
                    town, 2, sec, mus, [
         ("OBJ_EVENT_GFX_MAN_1", 4, 3, "MOVEMENT_TYPE_WANDER_AROUND",
-         s("Squawkabilly klauen hier alles,", "was glänzt. Sogar meine Brille!")),
+         s("Squawkabilly steal anything shiny", "around here. Even my glasses!")),
     ])
     h3 = talk_room("HalunaLianendorf_House3", "MAP_HALUNA_LIANENDORF_HOUSE3", "FortreeCity_House5",
                    town, 3, sec, mus, [
         ("OBJ_EVENT_GFX_LITTLE_GIRL", 3, 3, "MOVEMENT_TYPE_WANDER_AROUND",
-         s("Von unserem Baumhaus aus sieht", "man bei klarer Sicht die", "Himmelsinsel!")),
+         s("On a clear day you can see Sky Isle", "from our treehouse!")),
     ])
     return [pc, h1, h2, h3, lianendorf_arena()]
 
@@ -5805,14 +5740,14 @@ HalunaDschungelruinen_EventScript_Hiker::
 	end
 
 HalunaDschungelruinen_Text_HexManiac:
-	.string "Hihihi ... Hörst du das Klirren?\\n"
-	.string "Das sind die Zwirrlicht in ihren\\l"
-	.string "Teetassen. Sie mögen Besuch!$"
+	.string "Hehehe… Do you hear that clinking?\\n"
+	.string "That's the Sinistea in their teacups.\\l"
+	.string "They like visitors!$"
 
 HalunaDschungelruinen_Text_Hiker:
-	.string "Diese Hallen hat ein altes Volk\\n"
-	.string "gebaut, lange vor den Dörfern.\\l"
-	.string "Jetzt wohnen hier nur noch Geister.$"
+	.string "An ancient people built these halls,\\n"
+	.string "long before the villages. Now only\\l"
+	.string "ghosts live here.$"
 """
 
 
@@ -5820,23 +5755,23 @@ def fallhoehe_interiors():
     town, sec, mus = "MAP_HALUNA_FALLHOEHE", "MAPSEC_HALUNA_FALLHOEHE", "MUS_HALUNA_TOWN"
     pc = nurse_room("HalunaFallhoehe_PokemonCenter_1F", "MAP_HALUNA_FALLHOEHE_POKEMON_CENTER_1F",
                     town, 0, sec, "MUS_POKE_CENTER", "HEAL_LOCATION_HALUNA_FALLHOEHE", "OBJ_EVENT_GFX_BUG_CATCHER",
-                    s("In den Ruinen im Süden spukt es.", "Ich habe ein Zwirrlicht in einer", "alten Teetasse gesehen!"))
+                    s("The ruins to the south are haunted. I", "saw a Sinistea in an old teacup!"))
     P = "HalunaFallhoehe_Mart"
     mart = interior(P, "MAP_HALUNA_FALLHOEHE_MART", "FortreeCity_Mart", town, 1, sec, "MUS_POKE_MART",
                     [npc("OBJ_EVENT_GFX_MART_EMPLOYEE", 1, 3, "MOVEMENT_TYPE_FACE_RIGHT", 0, 0, P + "_EventScript_Clerk"),
                      npc("OBJ_EVENT_GFX_WOMAN_2", 7, 5, "MOVEMENT_TYPE_WANDER_AROUND", 1, 1, P + "_EventScript_Npc")],
                     scripts=mart_scripts(P, ["POKE_BALL", "GREAT_BALL", "NET_BALL", "DUSK_BALL", "SUPER_POTION",
                                              "ANTIDOTE", "PARALYZE_HEAL", "AWAKENING", "ESCAPE_ROPE", "SUPER_REPEL"],
-                                         s("Netzbälle sind super gegen die", "Käfer- und Wasser-Pokémon hier.")))
+                                         s("Net Balls are great against the Bug and", "Water Pokémon around here.")))
     h1 = talk_room("HalunaFallhoehe_House1", "MAP_HALUNA_FALLHOEHE_HOUSE1", "FortreeCity_House1",
                    town, 2, sec, mus, [
         ("OBJ_EVENT_GFX_OLD_MAN", 3, 2, "MOVEMENT_TYPE_FACE_DOWN",
-         s("Von hier oben höre ich den", "Wasserfall die ganze Nacht.", "Das beste Schlaflied der Welt!")),
+         s("Up here I hear the waterfall all night", "long. The best lullaby in the world!")),
     ])
     h2 = talk_room("HalunaFallhoehe_House2", "MAP_HALUNA_FALLHOEHE_HOUSE2", "FortreeCity_House2",
                    town, 3, sec, mus, [
         ("OBJ_EVENT_GFX_GIRL_2", 4, 3, "MOVEMENT_TYPE_WANDER_AROUND",
-         s("Mein Bruder klettert jeden Tag auf", "die Lianen in Lianendorf. Ich", "bleibe lieber hier unten!")),
+         s("My brother climbs the vines in Vineville", "every day. I'd rather stay down here!")),
     ])
     return [pc, mart, h1, h2, fallhoehe_arena()]
 
@@ -5845,7 +5780,7 @@ def thermalstadt_interiors():
     town, sec, mus = "MAP_HALUNA_THERMALSTADT", "MAPSEC_HALUNA_THERMALSTADT", "MUS_OLDALE"
     pc = nurse_room("HalunaThermalstadt_PokemonCenter_1F", "MAP_HALUNA_THERMALSTADT_POKEMON_CENTER_1F",
                     town, 0, sec, "MUS_POKE_CENTER", "HEAL_LOCATION_HALUNA_THERMALSTADT", "OBJ_EVENT_GFX_EXPERT_M",
-                    s("Nach einem Bad in den Quellen und", "einer Runde bei Schwester Joy sind", "meine Pokémon wie neu!"))
+                    s("After a soak in the springs and a visit", "to Nurse Joy, my Pokémon are as good as", "new!"))
     P = "HalunaThermalstadt_Mart"
     mart = interior(P, "MAP_HALUNA_THERMALSTADT_MART", "LavaridgeTown_Mart", town, 1, sec, "MUS_POKE_MART",
                     [npc("OBJ_EVENT_GFX_MART_EMPLOYEE", 1, 3, "MOVEMENT_TYPE_FACE_RIGHT", 0, 0, P + "_EventScript_Clerk"),
@@ -5853,16 +5788,16 @@ def thermalstadt_interiors():
                     scripts=mart_scripts(P, ["POKE_BALL", "GREAT_BALL", "POTION", "SUPER_POTION", "ANTIDOTE",
                                              "BURN_HEAL", "ICE_HEAL", "PARALYZE_HEAL", "AWAKENING", "ESCAPE_ROPE",
                                              "REPEL", "SUPER_REPEL"],
-                                         s("Ein Fluchtseil ist Pflicht, wenn man", "in den Glutkrater will.")))
+                                         s("An Escape Rope is a must if you're", "heading into Ember Crater.")))
     h1 = talk_room("HalunaThermalstadt_House1", "MAP_HALUNA_THERMALSTADT_HOUSE1", "LavaridgeTown_HerbShop",
                    town, 2, sec, mus, [
         ("OBJ_EVENT_GFX_OLD_WOMAN", 4, 3, "MOVEMENT_TYPE_FACE_DOWN",
-         s("Hier verkaufe ich bald Kräuter", "aus dem Nebelwald. Sie sind bitter,", "aber sie helfen!")),
+         s("Soon I'll be selling herbs from the", "Mistwood here. They're bitter, but they", "help!")),
     ])
     h2 = talk_room("HalunaThermalstadt_House2", "MAP_HALUNA_THERMALSTADT_HOUSE2", "LavaridgeTown_House",
                    town, 3, sec, mus, [
         ("OBJ_EVENT_GFX_MAN_1", 3, 3, "MOVEMENT_TYPE_WANDER_AROUND",
-         s("Wusstest du, dass Togedemaru", "Strom aus den heißen Quellen", "speichern kann? Na ja, fast.")),
+         s("Did you know Togedemaru can store", "electricity from the hot springs? Well,", "almost.")),
     ])
     return [pc, mart, h1, h2, thermalstadt_arena()]
 

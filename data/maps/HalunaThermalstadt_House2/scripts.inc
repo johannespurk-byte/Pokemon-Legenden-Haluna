@@ -6,6 +6,6 @@ HalunaThermalstadt_House2_EventScript_Npc1::
 	end
 
 HalunaThermalstadt_House2_Text_Npc1:
-	.string "Wusstest du, dass Togedemaru\n"
-	.string "Strom aus den heißen Quellen\l"
-	.string "speichern kann? Na ja, fast.$"
+	.string "Did you know Togedemaru can store\n"
+	.string "electricity from the hot springs? Well,\l"
+	.string "almost.$"

@@ -14,15 +14,15 @@ HalunaRoute11_EventScript_SwimmerF::
 	end
 
 HalunaRoute11_Text_SwimmerM:
-	.string "Siehst du die dunklen Wolken im\n"
-	.string "Süden? Darunter liegt Sturmfels.\l"
-	.string "Dort hört der Regen nie auf!$"
+	.string "See the dark clouds to the south?\n"
+	.string "Stormrock lies beneath them. The rain\l"
+	.string "never stops there!$"
 
 HalunaRoute11_Text_Fisherman:
-	.string "Bei Gewitter beißen hier Eelektrik\n"
-	.string "an. Der Schlag an der Angel ist\l"
-	.string "nicht von schlechten Eltern!$"
+	.string "Eelektrik bite here during\n"
+	.string "thunderstorms. The shock on the rod is\l"
+	.string "no joke!$"
 
 HalunaRoute11_Text_SwimmerF:
-	.string "Im Regen zu schwimmen ist herrlich!\n"
-	.string "Nass bin ich ja sowieso.$"
+	.string "Swimming in the rain is wonderful! I'm\n"
+	.string "wet anyway.$"

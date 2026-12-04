@@ -23,20 +23,19 @@ HalunaGipfelliga_EventScript_OldMan::
 	end
 
 HalunaGipfelliga_Text_Sign:
-	.string "GIPFELLIGA\n"
-	.string "“Über den Wolken wartet der Titel.”$"
+	.string "SUMMIT LEAGUE\n"
+	.string "“Above the clouds, the title awaits.”$"
 
 HalunaGipfelliga_Text_CooltrainerM:
-	.string "Ich habe alle fünf Inseln bereist,\n"
-	.string "um hier oben zu stehen. Und jetzt\l"
-	.string "zittern mir die Knie…$"
+	.string "I traveled all five islands to stand up\n"
+	.string "here. And now my knees are shaking…$"
 
 HalunaGipfelliga_Text_CooltrainerF:
-	.string "Die Blumen hier oben blühen das\n"
-	.string "ganze Jahr. Die Wolken geben ihnen\l"
-	.string "genug Wasser.$"
+	.string "The flowers up here bloom all year\n"
+	.string "round. The clouds give them enough\l"
+	.string "water.$"
 
 HalunaGipfelliga_Text_OldMan:
-	.string "Von hier oben sieht man das ganze\n"
-	.string "Haluna-Archipel. Jede Insel hat\l"
-	.string "ihre eigenen Pokémon!$"
+	.string "From up here you can see the whole\n"
+	.string "Haluna Archipelago. Every island has\l"
+	.string "its own Pokémon!$"

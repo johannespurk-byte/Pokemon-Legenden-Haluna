@@ -35,5 +35,5 @@ HalunaSternenatoll_Mart_EventScript_Npc::
 	end
 
 HalunaSternenatoll_Mart_Text_Npc:
-	.string "Hier gibt es Ware, die man nur\n"
-	.string "als Champion bekommt!$"
+	.string "We sell goods here that only Champions\n"
+	.string "can get!$"

@@ -10,10 +10,10 @@ HalunaRoute2_EventScript_SwimmerF::
 	end
 
 HalunaRoute2_Text_SwimmerM:
-	.string "Siehst du die Rauchwolke im Osten?\n"
-	.string "Das ist der Vulkan der Glutinsel!$"
+	.string "See the smoke cloud to the east?\n"
+	.string "That's the volcano on Ember Isle!$"
 
 HalunaRoute2_Text_SwimmerF:
-	.string "Wenn das Wasser plötzlich brodelt,\n"
-	.string "ist ein ganzer Schwarm Wishiwashi\l"
-	.string "in der Nähe. Lieber weiterschwimmen!$"
+	.string "When the water suddenly bubbles, a\n"
+	.string "whole school of Wishiwashi is nearby.\l"
+	.string "Better keep swimming!$"

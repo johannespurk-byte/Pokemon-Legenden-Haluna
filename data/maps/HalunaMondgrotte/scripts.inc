@@ -10,11 +10,10 @@ HalunaMondgrotte_EventScript_HexManiac::
 	end
 
 HalunaMondgrotte_Text_Psychic:
-	.string "Diese kleine Insel liegt genau in\n"
-	.string "der Mitte des Mondsees. Bei\l"
-	.string "Vollmond tanzen hier Piepi!$"
+	.string "This little island lies right in the\n"
+	.string "middle of Moon Lake. At full moon,\l"
+	.string "Clefairy dance here!$"
 
 HalunaMondgrotte_Text_HexManiac:
-	.string "Hihihi… In der Dunkelheit leuchten\n"
-	.string "Lunastein und Sonnfel. Aber nie\l"
-	.string "beide gleichzeitig…$"
+	.string "Hehehe… In the darkness, Lunatone and\n"
+	.string "Solrock glow. But never both at once…$"

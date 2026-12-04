@@ -80,9 +80,9 @@ EverGrandeCity_HallOfFame_Movement_WalkIntoHallOfFame2:
 	step_end
 
 EverGrandeCity_HallOfFame_Text_HereWeHonorLeagueChampions:
-	.string "AURELIA: Dies ist die Ruhmeshalle.\p"
-	.string "Hier werden die Pokémon geehrt,\n"
-	.string "die die Gipfelliga bezwungen haben.$"
+	.string "AURELIA: This is the Hall of Fame.\p"
+	.string "Here we honor the Pokémon\n"
+	.string "that conquered the Summit League.$"
 EverGrandeCity_HallOfFame_Text_LetsRecordYouAndYourPartnersNames:
-	.string "AURELIA: Lass uns deinen Namen und\n"
-	.string "die deiner Partner festhalten!$"
+	.string "AURELIA: Let's record your name and\n"
+	.string "the names of your partners!$"

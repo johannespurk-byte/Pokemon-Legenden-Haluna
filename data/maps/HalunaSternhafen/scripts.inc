@@ -58,52 +58,51 @@ HalunaSternhafen_EventScript_OldMan::
 	end
 
 HalunaSternhafen_Text_FerryOffer:
-	.string "Ah, der neue CHAMP! Mein Boot\n"
-	.string "fährt jetzt zum STERNENATOLL.\p"
-	.string "Dort leben Pokémon, die man sonst\n"
-	.string "nirgends sieht. Willst du mit?$"
+	.string "Ah, the new CHAMPION! My boat now sails\n"
+	.string "to STAR ATOLL.\p"
+	.string "Pokémon live there that you can't see\n"
+	.string "anywhere else. Want to come along?$"
 
 HalunaSternhafen_Text_FerryGo:
-	.string "Leinen los! Halt dich gut fest!$"
+	.string "Cast off! Hold on tight!$"
 
 HalunaSternhafen_Text_FerryDecline:
-	.string "Kein Problem. Ich warte hier,\n"
-	.string "wann immer du bereit bist.$"
+	.string "No problem. I'll wait here whenever\n"
+	.string "you're ready.$"
 
 HalunaSternhafen_Text_TownSign:
-	.string "STERNHAFEN\n"
-	.string "“Wo Schiffe den Sternen folgen.”$"
+	.string "STARHAVEN\n"
+	.string "“Where ships follow the stars.”$"
 
 HalunaSternhafen_Text_ParkSign:
-	.string "STERNPARK\n"
-	.string "Bitte keine wilden Pokémon füttern!$"
+	.string "STAR PARK\n"
+	.string "Please don't feed the wild Pokémon!$"
 
 HalunaSternhafen_Text_FerrySailor:
-	.string "Hinter dem Hafen beginnt Route 8.\n"
-	.string "Ganz im Osten ragt die Himmelsinsel\l"
-	.string "aus dem Meer. Nur wer surfen kann,\l"
-	.string "kommt dorthin!$"
+	.string "Route 8 begins behind the harbor. Far\n"
+	.string "to the east, Sky Isle rises from the\l"
+	.string "sea. Only those who can surf get there!$"
 
 HalunaSternhafen_Text_Fisherman:
-	.string "Im Hafenbecken beißen Agiluza und\n"
-	.string "Nigiragi. Manchmal sogar ein\l"
-	.string "Riesenfisch!$"
+	.string "Finizen and Tatsugiri bite in the\n"
+	.string "harbor basin. Sometimes even a huge\l"
+	.string "fish!$"
 
 HalunaSternhafen_Text_Merchant:
-	.string "Frische Beeren vom Markt! Leider\n"
-	.string "hat ein Squawkabilly die besten\l"
-	.string "schon gestohlen.$"
+	.string "Fresh Berries from the market! Sadly, a\n"
+	.string "Squawkabilly already stole the best\l"
+	.string "ones.$"
 
 HalunaSternhafen_Text_Woman:
-	.string "Nachts spiegeln sich die Sterne im\n"
-	.string "Hafenbecken. Daher hat die Stadt\l"
-	.string "ihren Namen.$"
+	.string "At night the stars are reflected in the\n"
+	.string "harbor basin. That's how the city got\l"
+	.string "its name.$"
 
 HalunaSternhafen_Text_Kid:
-	.string "Im Sternpark leben Alola-Mauzi.\n"
-	.string "Sie klauen mir immer die Snacks!$"
+	.string "Alolan Meowth live in Star Park. They\n"
+	.string "always steal my snacks!$"
 
 HalunaSternhafen_Text_OldMan:
-	.string "Im Süden liegt die Wüste. Im Westen\n"
-	.string "an der Küste soll es eine Höhle aus\l"
-	.string "reinem Salz geben.$"
+	.string "The desert lies to the south. On the\n"
+	.string "coast to the west, there's said to be a\l"
+	.string "cave of pure salt.$"

@@ -65,17 +65,17 @@ EverGrandeCity_SidneysRoom_EventScript_Defeated::
 	end
 
 EverGrandeCity_SidneysRoom_Text_IntroSpeech:
-	.string "Willkommen auf dem Gipfel!\n"
-	.string "Ich bin NOX von den TOP VIER.\p"
-	.string "Hier oben ist die Nacht am dunkelsten.\n"
-	.string "Und meine Pokémon lieben die\l"
-	.string "Dunkelheit!\p"
-	.string "Zeig mir, ob du im Schatten\n"
-	.string "bestehen kannst!$"
+	.string "Welcome to the summit!\n"
+	.string "I'm NOX of the ELITE FOUR.\p"
+	.string "Up here, the night is darkest.\n"
+	.string "And my Pokémon love the\l"
+	.string "darkness!\p"
+	.string "Show me if you can hold your\n"
+	.string "own in the shadows!$"
 EverGrandeCity_SidneysRoom_Text_Defeat:
-	.string "Na sowas, das Licht hat gewonnen!\n"
-	.string "Aber es hat Spaß gemacht.$"
+	.string "Well, well, the light has won!\n"
+	.string "But that was fun.$"
 EverGrandeCity_SidneysRoom_Text_PostBattleSpeech:
-	.string "Du hast das Zeug dazu, ganz nach\n"
-	.string "oben zu kommen.\p"
-	.string "Geh weiter in den nächsten Raum!$"
+	.string "You've got what it takes to go\n"
+	.string "all the way to the top.\p"
+	.string "Go on to the next room!$"

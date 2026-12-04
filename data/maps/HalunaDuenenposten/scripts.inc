@@ -23,19 +23,17 @@ HalunaDuenenposten_EventScript_Sailor::
 	end
 
 HalunaDuenenposten_Text_TownSign:
-	.string "DÜNENPOSTEN\n"
-	.string "“Die letzte Oase vor der Wüste.”$"
+	.string "DUNE POST\n"
+	.string "“The last oasis before the desert.”$"
 
 HalunaDuenenposten_Text_Hiker:
-	.string "Westlich von hier beginnt die\n"
-	.string "Wüste von Route 7. Nimm genug\l"
-	.string "Wasser mit!$"
+	.string "West of here, the desert of Route 7\n"
+	.string "begins. Take plenty of water!$"
 
 HalunaDuenenposten_Text_Woman:
-	.string "In der Oase leben Felino.\n"
-	.string "Die sind giftig, aber sehr\l"
-	.string "gemütlich.$"
+	.string "Paldean Wooper live in the oasis.\n"
+	.string "They're poisonous, but very laid-back.$"
 
 HalunaDuenenposten_Text_Sailor:
-	.string "Die Fähre nach Lianendorf fährt\n"
-	.string "über Route 6 nach Osten.$"
+	.string "The ferry to Vineville goes east across\n"
+	.string "Route 6.$"

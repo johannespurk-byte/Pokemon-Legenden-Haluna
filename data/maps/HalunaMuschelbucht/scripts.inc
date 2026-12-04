@@ -51,29 +51,30 @@ HalunaMuschelbucht_Movement_StepLeft:
 	step_end
 
 HalunaMuschelbucht_Text_NoPokemon:
-	.string "Draußen laufen überall wilde\n"
-	.string "Pokémon herum! Hol dir erst eins\l"
-	.string "bei Professor Marino im Strand-Labor.$"
+	.string "Wild Pokémon are roaming around\n"
+	.string "everywhere out there! Get one from\l"
+	.string "Professor Marino at the Beach Lab\l"
+	.string "first.$"
 
 HalunaMuschelbucht_Text_TownSign:
-	.string "MUSCHELBUCHT\n"
-	.string "“Wo die Wellen jede Reise beginnen.”$"
+	.string "SHELLCOVE\n"
+	.string "“Where the waves begin every journey.”$"
 
 HalunaMuschelbucht_Text_LabSign:
-	.string "STRAND-LABOR\n"
-	.string "Forschung über die Pokémon der Inseln.$"
+	.string "BEACH LAB\n"
+	.string "Researching the Pokémon of the\l"
+	.string "islands.$"
 
 HalunaMuschelbucht_Text_Woman:
-	.string "Riechst du das Meer? Auf der\n"
-	.string "Korallinsel ist jeder Morgen ein\l"
-	.string "kleiner Urlaub.$"
+	.string "Can you smell the sea? On Coral Isle,\n"
+	.string "every morning is a little vacation.$"
 
 HalunaMuschelbucht_Text_Fisherman:
-	.string "Hier am Steg beißen Wishiwashi.\n"
-	.string "Allein sind sie klein, aber im\l"
-	.string "Schwarm … pass bloß auf!$"
+	.string "Wishiwashi bite here at the pier. Alone\n"
+	.string "they're small, but in a school… watch\l"
+	.string "out!$"
 
 HalunaMuschelbucht_Text_Boy:
-	.string "Im hohen Gras nördlich vom Dorf\n"
-	.string "laufen die Pokémon ganz offen\l"
-	.string "herum. Manche rennen sogar weg!$"
+	.string "In the tall grass north of the village,\n"
+	.string "Pokémon roam out in the open. Some\l"
+	.string "even run away!$"

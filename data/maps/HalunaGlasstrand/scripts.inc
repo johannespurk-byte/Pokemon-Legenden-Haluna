@@ -14,16 +14,14 @@ HalunaGlasstrand_EventScript_Picnicker::
 	end
 
 HalunaGlasstrand_Text_Camper:
-	.string "Der Strand hier besteht aus\n"
-	.string "Vulkanglas. Bei Sonnenuntergang\l"
-	.string "funkelt er wie tausend Sterne!$"
+	.string "This beach is made of volcanic glass. At\n"
+	.string "sunset it sparkles like a thousand\l"
+	.string "stars!$"
 
 HalunaGlasstrand_Text_Fisherman:
-	.string "Die Lagune ist warm wie eine\n"
-	.string "Badewanne. Die Pokémon darin sind\l"
-	.string "trotzdem ganz schön bissig!$"
+	.string "The lagoon is as warm as a bathtub. The\n"
+	.string "Pokémon in it still bite, though!$"
 
 HalunaGlasstrand_Text_Picnicker:
-	.string "Vorsicht in der Asche! Dort\n"
-	.string "verstecken sich Grillchita. Die\l"
-	.string "sind heißer als mein Tee!$"
+	.string "Careful in the ash! Sizzlipede hide\n"
+	.string "there. They're hotter than my tea!$"

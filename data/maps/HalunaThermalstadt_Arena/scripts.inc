@@ -54,73 +54,70 @@ HalunaThermalstadt_Arena_EventScript_Karl::
 	end
 
 HalunaThermalstadt_Arena_Text_LeaderIntro:
-	.string "Ich bin HELIOS! Das Feuer des\n"
-	.string "Glutkraters brennt in mir.\p"
-	.string "Meine Pokémon wurden in der Lava\n"
-	.string "geschmiedet. Spürst du die Hitze?$"
+	.string "I'm HELIOS! The fire of Ember Crater\n"
+	.string "burns within me.\p"
+	.string "My Pokémon were forged in lava. Can you\n"
+	.string "feel the heat?$"
 
 HalunaThermalstadt_Arena_Text_LeaderDefeat:
-	.string "Meine Flamme ist erloschen…\n"
-	.string "Fürs Erste!$"
+	.string "My flame has gone out… For now!$"
 
 HalunaThermalstadt_Arena_Text_ReceivedBadge:
-	.string "{PLAYER} erhält das GLUTSIEGEL\n"
-	.string "von HELIOS.$"
+	.string "{PLAYER} received the EMBER SEAL from\n"
+	.string "HELIOS.$"
 
 HalunaThermalstadt_Arena_Text_BadgeInfo:
-	.string "Mit dem GLUTSIEGEL gehorchen\n"
-	.string "dir Pokémon bis Level 32.\p"
-	.string "Und außerhalb von Kämpfen kannst\n"
-	.string "du jetzt FLIEGEN einsetzen!\p"
-	.string "Nimm das hier auch mit!$"
+	.string "With the EMBER SEAL, Pokémon up to\n"
+	.string "level 32 will obey you.\p"
+	.string "And now you can use FLY outside of\n"
+	.string "battle!\p"
+	.string "Take this with you, too!$"
 
 HalunaThermalstadt_Arena_Text_ExplainTM:
-	.string "Das ist FLAMMENWURF. Eine echte\n"
-	.string "Feuerwalze, die Gegner verbrennt!\p"
-	.string "Im Süden liegt die Nebelwaldinsel.\n"
-	.string "Dort wartet die nächste Prüfung!$"
+	.string "That's FLAMETHROWER. A real wall of\n"
+	.string "fire that burns the foe!\p"
+	.string "Mistwood Isle lies to the south. The\n"
+	.string "next trial awaits there!$"
 
 HalunaThermalstadt_Arena_Text_ExplainHM:
-	.string "Nimm auch FLIEGEN mit. Damit\n"
-	.string "reist du zu jeder Stadt, die du\l"
-	.string "schon besucht hast!$"
+	.string "Take FLY with you, too. With it, you can\n"
+	.string "travel to any town you've already\l"
+	.string "visited!$"
 
 HalunaThermalstadt_Arena_Text_LeaderPostBattle:
-	.string "Entspann dich in den heißen\n"
-	.string "Quellen, bevor du weiterziehst!$"
+	.string "Relax in the hot springs before you\n"
+	.string "move on!$"
 
 HalunaThermalstadt_Arena_Text_FinnIntro:
-	.string "Ich jongliere mit Feuer! Und\n"
-	.string "gleich auch mit dir!$"
+	.string "I juggle fire! And soon you, too!$"
 
 HalunaThermalstadt_Arena_Text_FinnDefeat:
-	.string "Autsch, verbrannt!$"
+	.string "Ouch, burned!$"
 
 HalunaThermalstadt_Arena_Text_FinnPost:
-	.string "HELIOS ist noch viel heißer als\n"
-	.string "ich!$"
+	.string "HELIOS is way hotter than me!$"
 
 HalunaThermalstadt_Arena_Text_LenaIntro:
-	.string "Nach dem Bad in der Quelle bin\n"
-	.string "ich voll aufgewärmt!$"
+	.string "After a soak in the spring, I'm all\n"
+	.string "warmed up!$"
 
 HalunaThermalstadt_Arena_Text_LenaDefeat:
-	.string "Jetzt brauche ich noch ein Bad!$"
+	.string "Now I need another bath!$"
 
 HalunaThermalstadt_Arena_Text_LenaPost:
-	.string "Fynx ist so süß, oder? Und es\n"
-	.string "beißt nicht. Meistens.$"
+	.string "Fennekin is so cute, right? And it\n"
+	.string "doesn't bite. Usually.$"
 
 HalunaThermalstadt_Arena_Text_KarlIntro:
-	.string "Ich habe Kohle im Rucksack. Für\n"
-	.string "meine Pokémon!$"
+	.string "I've got coal in my backpack. For my\n"
+	.string "Pokémon!$"
 
 HalunaThermalstadt_Arena_Text_KarlDefeat:
-	.string "Asche zu Asche…$"
+	.string "Ashes to ashes…$"
 
 HalunaThermalstadt_Arena_Text_KarlPost:
-	.string "Qurtel raucht mehr als jeder\n"
-	.string "Schornstein hier.$"
+	.string "Torkoal smokes more than any chimney\n"
+	.string "around here.$"
 
 HalunaThermalstadt_Arena_EventScript_LeaderWait::
 	msgbox HalunaThermalstadt_Arena_Text_LeaderWait, MSGBOX_NPC
@@ -203,73 +200,62 @@ HalunaThermalstadt_Arena_EventScript_TotemStay::
 	end
 
 HalunaThermalstadt_Arena_Text_Captain:
-	.string "Willkommen! Ich bin Captain\n"
-	.string "KIANA.\p"
-	.string "Hier beginnt die INSELPRÜFUNG\n"
-	.string "von Thermalstadt!\p"
-	.string "Besiege zuerst die drei\n"
-	.string "Glutwächter in dieser Halle.\p"
-	.string "Dann fordere Inselkönig\n"
-	.string "HELIOS heraus.\p"
-	.string "Zum Schluss wartet am Altar das\n"
-	.string "HERRSCHER-POKéMON!\p"
-	.string "Inselkönig HELIOS ist heißer als\n"
-	.string "jede Quelle in der Stadt.\p"
-	.string "Wasser-, Boden- und Gestein-\n"
-	.string "Attacken kühlen ihn ab!$"
+	.string "Welcome! I'm Captain KIANA.\p"
+	.string "This is where the ISLAND TRIAL of\n"
+	.string "Thermal City begins!\p"
+	.string "First, defeat the three Ember Guards in\n"
+	.string "this hall.\p"
+	.string "Then challenge Island King HELIOS.\p"
+	.string "Finally, the TOTEM POKéMON awaits at\n"
+	.string "the altar!\p"
+	.string "Island King HELIOS is hotter than any\n"
+	.string "spring in the city.\p"
+	.string "Water, Ground and Rock moves will cool\n"
+	.string "him down!$"
 
 HalunaThermalstadt_Arena_Text_CaptainKing:
-	.string "Die drei Glutwächter\n"
-	.string "sind geschlagen!\p"
-	.string "Jetzt wartet Inselkönig HELIOS.\n"
-	.string "Er kämpft mit sechs Pokémon\l"
-	.string "und durchschaut jeden Trick!$"
+	.string "The three Ember Guards have been\n"
+	.string "beaten!\p"
+	.string "Now Island King HELIOS awaits. He\n"
+	.string "battles with six Pokémon and sees\l"
+	.string "through every trick!$"
 
 HalunaThermalstadt_Arena_Text_CaptainAltar:
-	.string "Du hast HELIOS besiegt!\p"
-	.string "Jetzt fehlt nur noch das\n"
-	.string "HERRSCHER-POKéMON am Altar.\p"
-	.string "Pass auf: Eine Aura stärkt\n"
-	.string "SP.VERT!\p"
-	.string "Fliehen kannst du nicht!$"
+	.string "You defeated HELIOS!\p"
+	.string "Now only the TOTEM POKéMON at the\n"
+	.string "altar is left.\p"
+	.string "Careful: an aura boosts its SP. DEF!\p"
+	.string "You can't run away!$"
 
 HalunaThermalstadt_Arena_Text_CaptainAfter:
-	.string "Unglaublich! Du hast HELIOS\n"
-	.string "gelöscht!$"
+	.string "Incredible! You put out HELIOS!$"
 
 HalunaThermalstadt_Arena_Text_TotemWait:
-	.string "Eine mächtige Aura liegt über dem\n"
-	.string "Altar…\p"
-	.string "Besiege zuerst die drei\n"
-	.string "Glutwächter von Captain KIANA!$"
+	.string "A mighty aura hangs over the altar…\p"
+	.string "First, defeat Captain KIANA's three\n"
+	.string "Ember Guards!$"
 
 HalunaThermalstadt_Arena_Text_TotemWaitKing:
-	.string "Eine mächtige Aura liegt über dem\n"
-	.string "Altar…\p"
-	.string "Das HERRSCHER-POKéMON erscheint\n"
-	.string "erst, wenn HELIOS besiegt ist!$"
+	.string "A mighty aura hangs over the altar…\p"
+	.string "The TOTEM POKéMON only appears once\n"
+	.string "HELIOS is defeated!$"
 
 HalunaThermalstadt_Arena_Text_TotemAppears:
-	.string "Giftiger Dampf steigt auf…\p"
-	.string "Das HERRSCHER-POKéMON erscheint!$"
+	.string "Toxic steam rises up…\p"
+	.string "The TOTEM POKéMON appears!$"
 
 HalunaThermalstadt_Arena_Text_TrialCleared:
-	.string "Das HERRSCHER-POKéMON zieht sich\n"
-	.string "zurück.\p"
-	.string "Die INSELPRÜFUNG von Thermalstadt\n"
-	.string "ist bestanden!$"
+	.string "The TOTEM POKéMON withdraws.\p"
+	.string "You have passed the ISLAND TRIAL of\n"
+	.string "Thermal City!$"
 
 HalunaThermalstadt_Arena_Text_LeaderWait:
-	.string "Ich bin HELIOS, der Inselkönig\n"
-	.string "von Thermalstadt.\p"
-	.string "Besiege zuerst die drei\n"
-	.string "Glutwächter von Captain\l"
-	.string "KIANA. Dann kämpfen wir!$"
+	.string "I'm HELIOS, the Island King of Thermal\n"
+	.string "City.\p"
+	.string "First, defeat Captain KIANA's three\n"
+	.string "Ember Guards. Then we'll battle!$"
 
 HalunaThermalstadt_Arena_Text_LeaderBeaten:
-	.string "Stark! Doch deine Prüfung ist noch\n"
-	.string "nicht vorbei.\p"
-	.string "Am Altar wartet das\n"
-	.string "HERRSCHER-POKéMON.\p"
-	.string "Besiegst du es, gehört mein\n"
-	.string "Siegel dir!$"
+	.string "Strong! But your trial isn't over yet.\p"
+	.string "The TOTEM POKéMON awaits at the altar.\p"
+	.string "Defeat it, and my seal is yours!$"

@@ -31,6 +31,6 @@ HalunaSternhafen_Mart_EventScript_Npc::
 	end
 
 HalunaSternhafen_Mart_Text_Npc:
-	.string "Tauchbälle und Netzbälle sind\n"
-	.string "hier der Renner. Logisch, bei\l"
-	.string "so viel Wasser!$"
+	.string "Dive Balls and Net Balls are the\n"
+	.string "bestsellers here. Makes sense, with all\l"
+	.string "this water!$"

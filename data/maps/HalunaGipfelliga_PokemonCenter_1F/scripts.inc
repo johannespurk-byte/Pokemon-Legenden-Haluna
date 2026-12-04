@@ -19,6 +19,6 @@ HalunaGipfelliga_PokemonCenter_1F_EventScript_Npc::
 	end
 
 HalunaGipfelliga_PokemonCenter_1F_Text_Npc:
-	.string "Wer die Gipfelliga herausfordert,\n"
-	.string "sollte vorher gut ausruhen.\l"
-	.string "Hier oben ist die Luft dünn!$"
+	.string "Anyone challenging the Summit League\n"
+	.string "should rest well first. The air is thin\l"
+	.string "up here!$"

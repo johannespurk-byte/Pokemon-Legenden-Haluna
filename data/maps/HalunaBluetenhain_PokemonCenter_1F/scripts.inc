@@ -19,6 +19,6 @@ HalunaBluetenhain_PokemonCenter_1F_EventScript_Npc::
 	end
 
 HalunaBluetenhain_PokemonCenter_1F_Text_Npc:
-	.string "Schwester Joy stellt jeden Tag\n"
-	.string "frische Blumen auf den Tresen.\l"
-	.string "Das beruhigt die Pokémon!$"
+	.string "Nurse Joy puts fresh flowers on the\n"
+	.string "counter every day. It calms the\l"
+	.string "Pokémon!$"

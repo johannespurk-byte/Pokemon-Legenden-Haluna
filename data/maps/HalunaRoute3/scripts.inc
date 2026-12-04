@@ -11,10 +11,10 @@ HalunaRoute3_EventScript_Hiker::
 
 HalunaRoute3_Text_Sign:
 	.string "ROUTE 3\n"
-	.string "Norden: GLUTKRATER\l"
-	.string "Osten: THERMALSTADT$"
+	.string "North: EMBER CRATER\l"
+	.string "East: THERMAL CITY$"
 
 HalunaRoute3_Text_Hiker:
-	.string "Im Aschegras laufen Pampuli herum.\n"
-	.string "Die rennen direkt auf dich zu,\l"
-	.string "wenn sie dich sehen!$"
+	.string "Mudbray roam the ash grass. They\n"
+	.string "charge straight at you when they see\l"
+	.string "you!$"

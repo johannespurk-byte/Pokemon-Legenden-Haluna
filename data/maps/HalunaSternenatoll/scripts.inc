@@ -35,21 +35,21 @@ HalunaSternenatoll_EventScript_Expert::
 	end
 
 HalunaSternenatoll_Text_Sign:
-	.string "STERNENATOLL\n"
-	.string "“Nur für Champions.”$"
+	.string "STAR ATOLL\n"
+	.string "“For Champions only.”$"
 
 HalunaSternenatoll_Text_Sailor:
-	.string "Zurück nach Sternhafen?$"
+	.string "Back to Starhaven?$"
 
 HalunaSternenatoll_Text_SailorStay:
-	.string "Gut, ich warte am Steg.$"
+	.string "All right, I'll wait at the pier.$"
 
 HalunaSternenatoll_Text_Cooltrainer:
-	.string "Hinter dem Atoll liegt ein uralter\n"
-	.string "Wald. Dort leben Drachen-Pokémon\l"
-	.string "wie vor tausend Jahren!$"
+	.string "Beyond the atoll lies an ancient\n"
+	.string "forest. Dragon Pokémon live there just\l"
+	.string "like a thousand years ago!$"
 
 HalunaSternenatoll_Text_Expert:
-	.string "Man sagt, die vier Wächter des\n"
-	.string "Archipels schlafen in einem Schrein\l"
-	.string "auf dieser Insel.$"
+	.string "They say the four guardians of the\n"
+	.string "archipelago sleep in a shrine on this\l"
+	.string "island.$"

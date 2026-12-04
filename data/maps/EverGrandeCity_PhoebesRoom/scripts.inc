@@ -59,15 +59,15 @@ EverGrandeCity_PhoebesRoom_EventScript_Defeated::
 	end
 
 EverGrandeCity_PhoebesRoom_Text_IntroSpeech:
-	.string "Hallo… Ich bin MARA von den\n"
-	.string "TOP VIER.\p"
-	.string "In den Dschungelruinen habe ich\n"
-	.string "mit den Geistern gesprochen.\l"
-	.string "Sie haben mir ihre Kraft geliehen.\p"
-	.string "Spürst du sie schon?$"
+	.string "Hello… I'm MARA of the\n"
+	.string "ELITE FOUR.\p"
+	.string "In the Jungle Ruins I spoke\n"
+	.string "with the ghosts.\l"
+	.string "They lent me their power.\p"
+	.string "Can you feel it already?$"
 EverGrandeCity_PhoebesRoom_Text_Defeat:
-	.string "Die Geister sind verstummt…\n"
-	.string "Du hast gewonnen.$"
+	.string "The ghosts have fallen silent…\n"
+	.string "You win.$"
 EverGrandeCity_PhoebesRoom_Text_PostBattleSpeech:
-	.string "Die Geister flüstern deinen Namen.\n"
-	.string "Geh weiter, sie begleiten dich!$"
+	.string "The ghosts whisper your name.\n"
+	.string "Go on, they'll go with you!$"

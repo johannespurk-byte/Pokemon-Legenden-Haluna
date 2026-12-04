@@ -19,6 +19,6 @@ HalunaThermalstadt_PokemonCenter_1F_EventScript_Npc::
 	end
 
 HalunaThermalstadt_PokemonCenter_1F_Text_Npc:
-	.string "Nach einem Bad in den Quellen und\n"
-	.string "einer Runde bei Schwester Joy sind\l"
-	.string "meine Pokémon wie neu!$"
+	.string "After a soak in the springs and a visit\n"
+	.string "to Nurse Joy, my Pokémon are as good as\l"
+	.string "new!$"

@@ -18,21 +18,19 @@ HalunaRoute9_EventScript_Tuber::
 	end
 
 HalunaRoute9_Text_SwimmerF:
-	.string "Die Felsen hier bilden einen\n"
-	.string "Kanal. Folge ihm, dann kommst du\l"
-	.string "sicher nach Perlendorf!$"
+	.string "The rocks here form a channel. Follow it\n"
+	.string "and you'll safely reach Pearlton!$"
 
 HalunaRoute9_Text_SwimmerM:
-	.string "Nachts leuchten hier Lampi unter\n"
-	.string "Wasser. Es sieht aus wie ein\l"
-	.string "Sternenhimmel im Meer!$"
+	.string "At night, Chinchou glow underwater\n"
+	.string "here. It looks like a starry sky in the\l"
+	.string "sea!$"
 
 HalunaRoute9_Text_Fisherman:
-	.string "Mit der Superangel habe ich hier\n"
-	.string "schon ein Wailord gesehen. Gefangen\l"
-	.string "habe ich es natürlich nicht…$"
+	.string "I once saw a Wailord here with my Super\n"
+	.string "Rod. I didn't catch it, of course…$"
 
 HalunaRoute9_Text_Tuber:
-	.string "Ich warte auf die Ebbe. Dann kann\n"
-	.string "ich bis nach Perlendorf laufen!\l"
-	.string "…Glaube ich.$"
+	.string "I'm waiting for low tide. Then I can\n"
+	.string "walk all the way to Pearlton!\l"
+	.string "…I think.$"

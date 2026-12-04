@@ -19,6 +19,6 @@ HalunaLianendorf_PokemonCenter_1F_EventScript_Npc::
 	end
 
 HalunaLianendorf_PokemonCenter_1F_Text_Npc:
-	.string "Die Baumhäuser sind durch Lianen\n"
-	.string "verbunden. Nachts schaukeln dort\l"
-	.string "die Tukanon hin und her.$"
+	.string "The treehouses are connected by vines.\n"
+	.string "At night, Toucannon swing back and\l"
+	.string "forth on them.$"

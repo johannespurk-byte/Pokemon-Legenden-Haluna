@@ -14,16 +14,15 @@ HalunaRoute4_EventScript_Fisherman::
 	end
 
 HalunaRoute4_Text_SwimmerF:
-	.string "Je weiter du nach Süden schwimmst,\n"
-	.string "desto dichter wird der Nebel.\l"
-	.string "Dahinter liegt die Nebelwaldinsel!$"
+	.string "The farther south you swim, the thicker\n"
+	.string "the mist gets. Mistwood Isle lies\l"
+	.string "beyond it!$"
 
 HalunaRoute4_Text_SwimmerM:
-	.string "Vorhin hat mich ein Wattrel\n"
-	.string "überholt. Im Wasser, nicht in\l"
-	.string "der Luft!$"
+	.string "A Wattrel overtook me earlier. In the\n"
+	.string "water, not in the air!$"
 
 HalunaRoute4_Text_Fisherman:
-	.string "Hier draußen beißt manchmal ein\n"
-	.string "riesiges Dondozo an. Ich warte\l"
-	.string "schon seit drei Tagen ...$"
+	.string "Out here a giant Dondozo bites\n"
+	.string "sometimes. I've been waiting for three\l"
+	.string "days…$"

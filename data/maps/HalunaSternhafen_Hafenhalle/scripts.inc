@@ -6,15 +6,14 @@ HalunaSternhafen_Hafenhalle_EventScript_Npc1::
 	end
 
 HalunaSternhafen_Hafenhalle_Text_Npc1:
-	.string "Wir bauen hier ein Schiff, das\n"
-	.string "eines Tages bis zur Himmelsinsel\l"
-	.string "segeln soll. Noch fehlt der Mast.$"
+	.string "We're building a ship here that will one\n"
+	.string "day sail to Sky Isle. It still needs a\l"
+	.string "mast.$"
 
 HalunaSternhafen_Hafenhalle_EventScript_Npc2::
 	msgbox HalunaSternhafen_Hafenhalle_Text_Npc2, MSGBOX_NPC
 	end
 
 HalunaSternhafen_Hafenhalle_Text_Npc2:
-	.string "Ein Mantax hat unser letztes\n"
-	.string "Boot bis in den Hafen gezogen.\l"
-	.string "Ganz ohne Segel!$"
+	.string "A Mantine towed our last boat all the\n"
+	.string "way into the harbor. Without any sails!$"

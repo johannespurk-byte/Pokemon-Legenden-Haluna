@@ -48,69 +48,65 @@ HalunaDuenenposten_Arena_EventScript_Emil::
 	end
 
 HalunaDuenenposten_Arena_Text_LeaderIntro:
-	.string "Ich bin ROCCO. Ich habe jahrelang\n"
-	.string "die Felsen der Wüste erforscht.\p"
-	.string "Meine Pokémon sind so alt wie die\n"
-	.string "Sichelinsel selbst.\p"
-	.string "Zeig mir, ob du sie ins Wanken\n"
-	.string "bringst!$"
+	.string "I'm ROCCO. I spent years studying the\n"
+	.string "rocks of the desert.\p"
+	.string "My Pokémon are as old as Sickle Isle\n"
+	.string "itself.\p"
+	.string "Show me if you can make them waver!$"
 
 HalunaDuenenposten_Arena_Text_LeaderDefeat:
-	.string "Steinschlag! Ich gebe mich\n"
-	.string "geschlagen.$"
+	.string "Rockslide! I admit defeat.$"
 
 HalunaDuenenposten_Arena_Text_ReceivedBadge:
-	.string "{PLAYER} erhält das DÜNENSIEGEL\n"
-	.string "von ROCCO.$"
+	.string "{PLAYER} received the DUNE SEAL from\n"
+	.string "ROCCO.$"
 
 HalunaDuenenposten_Arena_Text_BadgeInfo:
-	.string "Mit dem DÜNENSIEGEL gehorchen\n"
-	.string "dir Pokémon bis Level 50.\p"
-	.string "Nimm das hier auch mit!$"
+	.string "With the DUNE SEAL, Pokémon up to level\n"
+	.string "50 will obey you.\p"
+	.string "Take this with you, too!$"
 
 HalunaDuenenposten_Arena_Text_ExplainTM:
-	.string "Das ist FELSGRAB. Es trifft den\n"
-	.string "Gegner und macht ihn langsamer!\p"
-	.string "Durch die Wüste im Norden, in\n"
-	.string "Sternhafen, wartet die nächste\l"
-	.string "Prüfung!$"
+	.string "That's ROCK TOMB. It hits the foe and\n"
+	.string "slows it down!\p"
+	.string "Through the desert to the north, in\n"
+	.string "Starhaven, the next trial awaits!$"
 
 HalunaDuenenposten_Arena_Text_LeaderPostBattle:
-	.string "Unter dem Sand von Route 7 liegen\n"
-	.string "noch viele Geheimnisse.$"
+	.string "Many secrets still lie beneath the sand\n"
+	.string "of Route 7.$"
 
 HalunaDuenenposten_Arena_Text_OdaIntro:
-	.string "Ich klopfe jeden Stein ab. Mal\n"
-	.string "sehen, wie hart du bist!$"
+	.string "I tap every stone. Let's see how tough\n"
+	.string "you are!$"
 
 HalunaDuenenposten_Arena_Text_OdaDefeat:
-	.string "Weicher als gedacht… ich!$"
+	.string "Softer than I thought… me!$"
 
 HalunaDuenenposten_Arena_Text_OdaPost:
-	.string "Sedimantur haben Salz in der\n"
-	.string "Rüstung. Das macht sie zäh.$"
+	.string "Naclstack have salt in their armor.\n"
+	.string "That makes them tough.$"
 
 HalunaDuenenposten_Arena_Text_GretaIntro:
-	.string "Mein Wuffels buddelt am liebsten\n"
-	.string "im Sand!$"
+	.string "My Rockruff loves digging in the sand!$"
 
 HalunaDuenenposten_Arena_Text_GretaDefeat:
-	.string "Sand im Getriebe!$"
+	.string "Sand in the gears!$"
 
 HalunaDuenenposten_Arena_Text_GretaPost:
-	.string "Meteno sind vom Himmel gefallen.\n"
-	.string "Wusstest du das?$"
+	.string "Minior fell from the sky. Did you know\n"
+	.string "that?$"
 
 HalunaDuenenposten_Arena_Text_EmilIntro:
-	.string "Ich habe Fossilien in der Wüste\n"
-	.string "gefunden. Und wiederbelebt!$"
+	.string "I found fossils in the desert. And\n"
+	.string "brought them back to life!$"
 
 HalunaDuenenposten_Arena_Text_EmilDefeat:
-	.string "Wieder ausgestorben…$"
+	.string "Extinct again…$"
 
 HalunaDuenenposten_Arena_Text_EmilPost:
-	.string "Vielleicht liegen in der Salzhöhle\n"
-	.string "noch mehr Fossilien.$"
+	.string "Maybe there are more fossils in the\n"
+	.string "Salt Cave.$"
 
 HalunaDuenenposten_Arena_EventScript_LeaderWait::
 	msgbox HalunaDuenenposten_Arena_Text_LeaderWait, MSGBOX_NPC
@@ -193,73 +189,62 @@ HalunaDuenenposten_Arena_EventScript_TotemStay::
 	end
 
 HalunaDuenenposten_Arena_Text_Captain:
-	.string "Willkommen! Ich bin Captain\n"
-	.string "KOA.\p"
-	.string "Hier beginnt die INSELPRÜFUNG\n"
-	.string "von Dünenposten!\p"
-	.string "Besiege zuerst die drei\n"
-	.string "Felshüter in dieser Halle.\p"
-	.string "Dann fordere Inselkönig\n"
-	.string "ROCCO heraus.\p"
-	.string "Zum Schluss wartet am Altar das\n"
-	.string "HERRSCHER-POKéMON!\p"
-	.string "Inselkönig ROCCO ist hart wie\n"
-	.string "der Fels der Wüste.\p"
-	.string "Wasser-, Pflanzen-, Kampf-, Boden-\n"
-	.string "und Stahl-Attacken knacken ihn!$"
+	.string "Welcome! I'm Captain KOA.\p"
+	.string "This is where the ISLAND TRIAL of Dune\n"
+	.string "Post begins!\p"
+	.string "First, defeat the three Rock Keepers in\n"
+	.string "this hall.\p"
+	.string "Then challenge Island King ROCCO.\p"
+	.string "Finally, the TOTEM POKéMON awaits at\n"
+	.string "the altar!\p"
+	.string "Island King ROCCO is as hard as the\n"
+	.string "rock of the desert.\p"
+	.string "Water, Grass, Fighting, Ground and\n"
+	.string "Steel moves will crack him!$"
 
 HalunaDuenenposten_Arena_Text_CaptainKing:
-	.string "Die drei Felshüter\n"
-	.string "sind geschlagen!\p"
-	.string "Jetzt wartet Inselkönig ROCCO.\n"
-	.string "Er kämpft mit sechs Pokémon\l"
-	.string "und durchschaut jeden Trick!$"
+	.string "The three Rock Keepers have been\n"
+	.string "beaten!\p"
+	.string "Now Island King ROCCO awaits. He\n"
+	.string "battles with six Pokémon and sees\l"
+	.string "through every trick!$"
 
 HalunaDuenenposten_Arena_Text_CaptainAltar:
-	.string "Du hast ROCCO besiegt!\p"
-	.string "Jetzt fehlt nur noch das\n"
-	.string "HERRSCHER-POKéMON am Altar.\p"
-	.string "Pass auf: Eine Aura stärkt\n"
-	.string "VERT!\p"
-	.string "Fliehen kannst du nicht!$"
+	.string "You defeated ROCCO!\p"
+	.string "Now only the TOTEM POKéMON at the\n"
+	.string "altar is left.\p"
+	.string "Careful: an aura boosts its DEF!\p"
+	.string "You can't run away!$"
 
 HalunaDuenenposten_Arena_Text_CaptainAfter:
-	.string "Du hast ROCCO zerbröselt!\n"
-	.string "Unglaublich!$"
+	.string "You crumbled ROCCO! Incredible!$"
 
 HalunaDuenenposten_Arena_Text_TotemWait:
-	.string "Eine mächtige Aura liegt über dem\n"
-	.string "Altar…\p"
-	.string "Besiege zuerst die drei\n"
-	.string "Felshüter von Captain KOA!$"
+	.string "A mighty aura hangs over the altar…\p"
+	.string "First, defeat Captain KOA's three Rock\n"
+	.string "Keepers!$"
 
 HalunaDuenenposten_Arena_Text_TotemWaitKing:
-	.string "Eine mächtige Aura liegt über dem\n"
-	.string "Altar…\p"
-	.string "Das HERRSCHER-POKéMON erscheint\n"
-	.string "erst, wenn ROCCO besiegt ist!$"
+	.string "A mighty aura hangs over the altar…\p"
+	.string "The TOTEM POKéMON only appears once\n"
+	.string "ROCCO is defeated!$"
 
 HalunaDuenenposten_Arena_Text_TotemAppears:
-	.string "Der Boden am Altar bebt…\p"
-	.string "Das HERRSCHER-POKéMON erscheint!$"
+	.string "The ground at the altar trembles…\p"
+	.string "The TOTEM POKéMON appears!$"
 
 HalunaDuenenposten_Arena_Text_TrialCleared:
-	.string "Das HERRSCHER-POKéMON zieht sich\n"
-	.string "zurück.\p"
-	.string "Die INSELPRÜFUNG von Dünenposten\n"
-	.string "ist bestanden!$"
+	.string "The TOTEM POKéMON withdraws.\p"
+	.string "You have passed the ISLAND TRIAL of\n"
+	.string "Dune Post!$"
 
 HalunaDuenenposten_Arena_Text_LeaderWait:
-	.string "Ich bin ROCCO, der Inselkönig\n"
-	.string "von Dünenposten.\p"
-	.string "Besiege zuerst die drei\n"
-	.string "Felshüter von Captain\l"
-	.string "KOA. Dann kämpfen wir!$"
+	.string "I'm ROCCO, the Island King of Dune\n"
+	.string "Post.\p"
+	.string "First, defeat Captain KOA's three Rock\n"
+	.string "Keepers. Then we'll battle!$"
 
 HalunaDuenenposten_Arena_Text_LeaderBeaten:
-	.string "Stark! Doch deine Prüfung ist noch\n"
-	.string "nicht vorbei.\p"
-	.string "Am Altar wartet das\n"
-	.string "HERRSCHER-POKéMON.\p"
-	.string "Besiegst du es, gehört mein\n"
-	.string "Siegel dir!$"
+	.string "Strong! But your trial isn't over yet.\p"
+	.string "The TOTEM POKéMON awaits at the altar.\p"
+	.string "Defeat it, and my seal is yours!$"

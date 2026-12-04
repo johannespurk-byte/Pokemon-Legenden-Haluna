@@ -6,6 +6,6 @@ HalunaAschental_House1_EventScript_Npc1::
 	end
 
 HalunaAschental_House1_Text_Npc1:
-	.string "Jeden Morgen fege ich die Asche\n"
-	.string "vom Fensterbrett. Jeden Abend\l"
-	.string "liegt sie wieder da.$"
+	.string "Every morning I sweep the ash off the\n"
+	.string "windowsill. Every evening it's back\l"
+	.string "again.$"

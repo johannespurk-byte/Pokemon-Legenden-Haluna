@@ -14,15 +14,14 @@ HalunaRoute10_EventScript_Picnicker::
 	end
 
 HalunaRoute10_Text_SwimmerF:
-	.string "Riechst du das? Der Wind trägt den\n"
-	.string "Blumenduft von Blütenhain bis\l"
-	.string "aufs Meer hinaus!$"
+	.string "Can you smell that? The wind carries\n"
+	.string "the scent of flowers from Bloomgrove\l"
+	.string "all the way out to sea!$"
 
 HalunaRoute10_Text_SwimmerM:
-	.string "Liebiskus schwimmen hier in\n"
-	.string "Herzform. Na ja, fast.$"
+	.string "Alomomola swim around here in a heart\n"
+	.string "shape. Well, almost.$"
 
 HalunaRoute10_Text_Picnicker:
-	.string "Ein Picknick auf einer Sandbank!\n"
-	.string "Nur die Wingull wollen ständig\l"
-	.string "mein Sandwich klauen.$"
+	.string "A picnic on a sandbank! Only the Wingull\n"
+	.string "keep trying to steal my sandwich.$"

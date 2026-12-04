@@ -6,6 +6,5 @@ HalunaSternhafen_House2_EventScript_Npc1::
 	end
 
 HalunaSternhafen_House2_Text_Npc1:
-	.string "Mit der Superangel habe ich im\n"
-	.string "Hafen ein Quabbel gefangen. Oder\l"
-	.string "es hat mich gefangen.$"
+	.string "I caught a Frillish in the harbor with\n"
+	.string "my Super Rod. Or maybe it caught me.$"

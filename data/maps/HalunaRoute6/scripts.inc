@@ -14,14 +14,13 @@ HalunaRoute6_EventScript_Fisherman::
 	end
 
 HalunaRoute6_Text_SwimmerF:
-	.string "Im Westen siehst du schon die\n"
-	.string "gelben Dünen der Sichelinsel!$"
+	.string "To the west you can already see the\n"
+	.string "yellow dunes of Sickle Isle!$"
 
 HalunaRoute6_Text_SwimmerM:
-	.string "Unter mir ist gerade ein riesiger\n"
-	.string "Schatten vorbeigeschwommen.\l"
-	.string "Ich schwimme jetzt schneller!$"
+	.string "A giant shadow just swam past beneath\n"
+	.string "me. I'm swimming faster now!$"
 
 HalunaRoute6_Text_Fisherman:
-	.string "Heute hat ein Agiluza angebissen.\n"
-	.string "Es war schneller als meine Angel!$"
+	.string "A Finizen bit today. It was faster than\n"
+	.string "my rod!$"

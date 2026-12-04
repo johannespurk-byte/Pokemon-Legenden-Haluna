@@ -54,74 +54,70 @@ HalunaAschental_Arena_EventScript_Tim::
 	end
 
 HalunaAschental_Arena_Text_LeaderIntro:
-	.string "Ich bin SANDRO, Inselkönig von\n"
-	.string "Aschental.\p"
-	.string "Unter der Asche liegt fester Boden.\n"
-	.string "Genau wie meine Pokémon!\p"
-	.string "Zeig mir, ob du standhaft bist!$"
+	.string "I'm SANDRO, Island King of Ashvale.\p"
+	.string "Under the ash lies solid ground. Just\n"
+	.string "like my Pokémon!\p"
+	.string "Show me how steadfast you are!$"
 
 HalunaAschental_Arena_Text_LeaderDefeat:
-	.string "Der Boden bebt… aber du stehst\n"
-	.string "noch. Gut gemacht!$"
+	.string "The ground is shaking… but you're still\n"
+	.string "standing. Well done!$"
 
 HalunaAschental_Arena_Text_ReceivedBadge:
-	.string "{PLAYER} erhält das ASCHESIEGEL\n"
-	.string "von SANDRO.$"
+	.string "{PLAYER} received the ASH SEAL from\n"
+	.string "SANDRO.$"
 
 HalunaAschental_Arena_Text_BadgeInfo:
-	.string "Mit dem ASCHESIEGEL gehorchen\n"
-	.string "dir Pokémon bis Level 26.\p"
-	.string "Nimm das hier auch mit!$"
+	.string "With the ASH SEAL, Pokémon up to level\n"
+	.string "26 will obey you.\p"
+	.string "Take this with you, too!$"
 
 HalunaAschental_Arena_Text_ExplainTM:
-	.string "Das ist SCHAUFLER. Dein Pokémon\n"
-	.string "gräbt sich ein und greift danach\l"
-	.string "von unten an!\p"
-	.string "Die nächste Prüfung wartet in\n"
-	.string "Thermalstadt. Viel Glück!$"
+	.string "That's DIG. Your Pokémon burrows\n"
+	.string "underground and then strikes from\l"
+	.string "below!\p"
+	.string "The next trial awaits in Thermal City.\n"
+	.string "Good luck!$"
 
 HalunaAschental_Arena_Text_ExplainHM:
-	.string "Und das hier ist ZERTRÜMMERER.\n"
-	.string "Damit zerschlägst du Felsen. Oft\l"
-	.string "stecken wilde Pokémon darin!$"
+	.string "And this is ROCK SMASH. It shatters\n"
+	.string "boulders. Wild Pokémon often hide\l"
+	.string "inside!$"
 
 HalunaAschental_Arena_Text_LeaderPostBattle:
-	.string "In Thermalstadt brennt es noch\n"
-	.string "heißer. Bleib standhaft!$"
+	.string "It burns even hotter in Thermal City.\n"
+	.string "Stay steadfast!$"
 
 HalunaAschental_Arena_Text_HugoIntro:
-	.string "Ich grabe mich durch jeden Berg!\n"
-	.string "Auch durch dich!$"
+	.string "I dig my way through every mountain!\n"
+	.string "Through you, too!$"
 
 HalunaAschental_Arena_Text_HugoDefeat:
-	.string "Verschüttet…$"
+	.string "Buried…$"
 
 HalunaAschental_Arena_Text_HugoPost:
-	.string "SANDRO hat mir beigebracht, nie\n"
-	.string "aufzugeben.$"
+	.string "SANDRO taught me never to give up.$"
 
 HalunaAschental_Arena_Text_EllaIntro:
-	.string "Asche im Haar ist ganz normal\n"
-	.string "hier. Los gehts!$"
+	.string "Ash in your hair is totally normal here.\n"
+	.string "Let's go!$"
 
 HalunaAschental_Arena_Text_EllaDefeat:
-	.string "Puh, jetzt brauche ich eine\n"
-	.string "Dusche!$"
+	.string "Phew, now I need a shower!$"
 
 HalunaAschental_Arena_Text_EllaPost:
-	.string "Die heißen Quellen in Thermalstadt\n"
-	.string "sind gut gegen Asche.$"
+	.string "The hot springs in Thermal City are\n"
+	.string "great for washing off ash.$"
 
 HalunaAschental_Arena_Text_TimIntro:
-	.string "Meine Pokémon lieben den weichen\n"
-	.string "Sand!$"
+	.string "My Pokémon love the soft sand!$"
 
 HalunaAschental_Arena_Text_TimDefeat:
-	.string "Im Sand verlaufen…$"
+	.string "Lost in the sand…$"
 
 HalunaAschental_Arena_Text_TimPost:
-	.string "Knacklion buddelt Fallen. Pass\n"
-	.string "auf, wo du hintrittst!$"
+	.string "Trapinch dig pitfalls. Watch where you\n"
+	.string "step!$"
 
 HalunaAschental_Arena_EventScript_LeaderWait::
 	msgbox HalunaAschental_Arena_Text_LeaderWait, MSGBOX_NPC
@@ -204,73 +200,62 @@ HalunaAschental_Arena_EventScript_TotemStay::
 	end
 
 HalunaAschental_Arena_Text_Captain:
-	.string "Willkommen! Ich bin Captain\n"
-	.string "BALDUR.\p"
-	.string "Hier beginnt die INSELPRÜFUNG\n"
-	.string "von Aschental!\p"
-	.string "Besiege zuerst die drei\n"
-	.string "Aschenwanderer in dieser Halle.\p"
-	.string "Dann fordere Inselkönig\n"
-	.string "SANDRO heraus.\p"
-	.string "Zum Schluss wartet am Altar das\n"
-	.string "HERRSCHER-POKéMON!\p"
-	.string "Inselkönig SANDRO kämpft mit\n"
-	.string "Boden-Pokémon.\p"
-	.string "Wasser-, Pflanzen- und Eis-Attacken\n"
-	.string "helfen dir hier am meisten!$"
+	.string "Welcome! I'm Captain BALDUR.\p"
+	.string "This is where the ISLAND TRIAL of\n"
+	.string "Ashvale begins!\p"
+	.string "First, defeat the three Ash Walkers in\n"
+	.string "this hall.\p"
+	.string "Then challenge Island King SANDRO.\p"
+	.string "Finally, the TOTEM POKéMON awaits at\n"
+	.string "the altar!\p"
+	.string "Island King SANDRO battles with\n"
+	.string "Ground-type Pokémon.\p"
+	.string "Water, Grass and Ice moves will help you\n"
+	.string "the most here!$"
 
 HalunaAschental_Arena_Text_CaptainKing:
-	.string "Die drei Aschenwanderer\n"
-	.string "sind geschlagen!\p"
-	.string "Jetzt wartet Inselkönig SANDRO.\n"
-	.string "Er kämpft mit sechs Pokémon\l"
-	.string "und durchschaut jeden Trick!$"
+	.string "The three Ash Walkers have been\n"
+	.string "beaten!\p"
+	.string "Now Island King SANDRO awaits. He\n"
+	.string "battles with six Pokémon and sees\l"
+	.string "through every trick!$"
 
 HalunaAschental_Arena_Text_CaptainAltar:
-	.string "Du hast SANDRO besiegt!\p"
-	.string "Jetzt fehlt nur noch das\n"
-	.string "HERRSCHER-POKéMON am Altar.\p"
-	.string "Pass auf: Eine Aura stärkt\n"
-	.string "VERT!\p"
-	.string "Fliehen kannst du nicht!$"
+	.string "You defeated SANDRO!\p"
+	.string "Now only the TOTEM POKéMON at the\n"
+	.string "altar is left.\p"
+	.string "Careful: an aura boosts its DEF!\p"
+	.string "You can't run away!$"
 
 HalunaAschental_Arena_Text_CaptainAfter:
-	.string "Du hast SANDRO besiegt! Die\n"
-	.string "Asche hat dich nicht aufgehalten!$"
+	.string "You defeated SANDRO! Not even the ash\n"
+	.string "could stop you!$"
 
 HalunaAschental_Arena_Text_TotemWait:
-	.string "Eine mächtige Aura liegt über dem\n"
-	.string "Altar…\p"
-	.string "Besiege zuerst die drei\n"
-	.string "Aschenwanderer von Captain BALDUR!$"
+	.string "A mighty aura hangs over the altar…\p"
+	.string "First, defeat Captain BALDUR's three\n"
+	.string "Ash Walkers!$"
 
 HalunaAschental_Arena_Text_TotemWaitKing:
-	.string "Eine mächtige Aura liegt über dem\n"
-	.string "Altar…\p"
-	.string "Das HERRSCHER-POKéMON erscheint\n"
-	.string "erst, wenn SANDRO besiegt ist!$"
+	.string "A mighty aura hangs over the altar…\p"
+	.string "The TOTEM POKéMON only appears once\n"
+	.string "SANDRO is defeated!$"
 
 HalunaAschental_Arena_Text_TotemAppears:
-	.string "Aschesand wirbelt am Altar auf…\p"
-	.string "Das HERRSCHER-POKéMON erscheint!$"
+	.string "Ashen sand swirls up at the altar…\p"
+	.string "The TOTEM POKéMON appears!$"
 
 HalunaAschental_Arena_Text_TrialCleared:
-	.string "Das HERRSCHER-POKéMON zieht sich\n"
-	.string "zurück.\p"
-	.string "Die INSELPRÜFUNG von Aschental\n"
-	.string "ist bestanden!$"
+	.string "The TOTEM POKéMON withdraws.\p"
+	.string "You have passed the ISLAND TRIAL of\n"
+	.string "Ashvale!$"
 
 HalunaAschental_Arena_Text_LeaderWait:
-	.string "Ich bin SANDRO, der Inselkönig\n"
-	.string "von Aschental.\p"
-	.string "Besiege zuerst die drei\n"
-	.string "Aschenwanderer von Captain\l"
-	.string "BALDUR. Dann kämpfen wir!$"
+	.string "I'm SANDRO, the Island King of Ashvale.\p"
+	.string "First, defeat Captain BALDUR's three\n"
+	.string "Ash Walkers. Then we'll battle!$"
 
 HalunaAschental_Arena_Text_LeaderBeaten:
-	.string "Stark! Doch deine Prüfung ist noch\n"
-	.string "nicht vorbei.\p"
-	.string "Am Altar wartet das\n"
-	.string "HERRSCHER-POKéMON.\p"
-	.string "Besiegst du es, gehört mein\n"
-	.string "Siegel dir!$"
+	.string "Strong! But your trial isn't over yet.\p"
+	.string "The TOTEM POKéMON awaits at the altar.\p"
+	.string "Defeat it, and my seal is yours!$"

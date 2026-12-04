@@ -23,19 +23,19 @@ HalunaAschental_EventScript_Sailor::
 	end
 
 HalunaAschental_Text_TownSign:
-	.string "ASCHENTAL\n"
-	.string "“Am Fuß des grollenden Berges.”$"
+	.string "ASHVALE\n"
+	.string "“At the foot of the rumbling mountain.”$"
 
 HalunaAschental_Text_OldMan:
-	.string "Der Vulkan spuckt jeden Tag ein\n"
-	.string "bisschen Asche. Unsere Dächer sind\l"
-	.string "deshalb alle aus Stroh!$"
+	.string "The volcano spits out a little ash\n"
+	.string "every day. That's why all our roofs are\l"
+	.string "made of straw!$"
 
 HalunaAschental_Text_Hiker:
-	.string "Östlich von hier führt Route 3 an\n"
-	.string "den Glutkrater vorbei bis nach\l"
-	.string "Thermalstadt. Pass auf Salandit auf!$"
+	.string "East of here, Route 3 runs past Ember\n"
+	.string "Crater all the way to Thermal City.\l"
+	.string "Watch out for Salandit!$"
 
 HalunaAschental_Text_Sailor:
-	.string "Mit dem Boot sind es nur ein paar\n"
-	.string "Stunden bis Palmenhain.$"
+	.string "By boat it's only a few hours to\n"
+	.string "Palmgrove.$"

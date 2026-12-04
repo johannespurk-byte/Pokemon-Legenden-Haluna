@@ -18,21 +18,19 @@ HalunaHimmelspfad_EventScript_Expert::
 	end
 
 HalunaHimmelspfad_Text_Sign:
-	.string "HIMMELSPFAD\n"
-	.string "Norden: GIPFELLIGA\l"
-	.string "Nur für Trainer mit acht Siegeln!$"
+	.string "SKY PATH\n"
+	.string "North: SUMMIT LEAGUE\l"
+	.string "Only for Trainers with eight seals!$"
 
 HalunaHimmelspfad_Text_Hiker:
-	.string "Je höher man steigt, desto dichter\n"
-	.string "wird der Nebel. Und desto stärker\l"
-	.string "werden die Pokémon!$"
+	.string "The higher you climb, the thicker the\n"
+	.string "mist gets. And the stronger the\l"
+	.string "Pokémon!$"
 
 HalunaHimmelspfad_Text_BlackBelt:
-	.string "Ich trainiere hier mit einem\n"
-	.string "Grandiras. Seine Schuppen klingen\l"
-	.string "wie Becken beim Kampf!$"
+	.string "I train here with a Kommo-o. Its scales\n"
+	.string "clang like cymbals in battle!$"
 
 HalunaHimmelspfad_Text_Expert:
-	.string "In diesem Bergsee leben Dratini.\n"
-	.string "Man sagt, sie seien vom Himmel\l"
-	.string "gefallen wie Meteno.$"
+	.string "Dratini live in this mountain lake. They\n"
+	.string "say they fell from the sky, like Minior.$"

@@ -14,15 +14,14 @@ HalunaKorallenriff_EventScript_Hiker::
 	end
 
 HalunaKorallenriff_Text_Sign:
-	.string "KORALLENRIFF\n"
-	.string "Bitte die Korallen nicht betreten!$"
+	.string "CORAL REEF\n"
+	.string "Please don't step on the coral!$"
 
 HalunaKorallenriff_Text_Fisherman:
-	.string "Zwischen den Riffsteinen leben\n"
-	.string "Corasonn und Mareanie. Mit etwas\l"
-	.string "Glück beißt sogar ein Dhelmise an!$"
+	.string "Corsola and Mareanie live among the\n"
+	.string "reef rocks. With some luck, even a\l"
+	.string "Dhelmise bites!$"
 
 HalunaKorallenriff_Text_Hiker:
-	.string "Im Dünengras verstecken sich\n"
-	.string "Wimpod. Die rennen weg, bevor man\l"
-	.string "überhaupt hallo sagen kann!$"
+	.string "Wimpod hide in the dune grass. They run\n"
+	.string "off before you can even say hello!$"

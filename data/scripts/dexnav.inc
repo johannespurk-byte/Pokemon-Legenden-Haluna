@@ -29,20 +29,19 @@ EventScript_TooDark::
 	end
 
 sText_NotFoundNearby:
-	.string "Hier in der Nähe ist es nicht.\n"
-	.string "Versuch es woanders!$"
+	.string "It's not around here. Try looking\n"
+	.string "somewhere else!$"
 
 sText_TryMovingSlower:
-	.string "Das Pokémon ist geflohen!\n"
-	.string "Beweg dich langsamer.$"
+	.string "The Pokémon got away! Try moving more\n"
+	.string "slowly.$"
 
 sText_PokemonGotAway:
-	.string "Das Pokémon ist geflohen!$"
+	.string "The Pokémon got away!$"
 
 sText_LostSignal:
-	.string "Keine Reaktion mehr.\n"
-	.string "Das Signal ist weg!$"
+	.string "There's no reaction anymore. The\n"
+	.string "signal was lost!$"
 
 sText_TooDark:
-	.string "Es ist zu dunkel, um nach\n"
-	.string "Pokémon zu suchen!$"
+	.string "It's too dark to search for Pokémon!$"

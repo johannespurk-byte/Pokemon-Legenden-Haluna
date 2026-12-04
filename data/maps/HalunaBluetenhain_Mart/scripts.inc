@@ -30,6 +30,6 @@ HalunaBluetenhain_Mart_EventScript_Npc::
 	end
 
 HalunaBluetenhain_Mart_Text_Npc:
-	.string "Nestbälle fangen junge Pokémon\n"
-	.string "besonders gut. Perfekt für die\l"
-	.string "Blumenwiesen!$"
+	.string "Nest Balls work especially well on\n"
+	.string "young Pokémon. Perfect for the flower\l"
+	.string "meadows!$"

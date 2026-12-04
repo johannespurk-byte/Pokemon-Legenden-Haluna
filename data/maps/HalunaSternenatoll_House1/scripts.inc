@@ -6,6 +6,5 @@ HalunaSternenatoll_House1_EventScript_Npc1::
 	end
 
 HalunaSternenatoll_House1_Text_Npc1:
-	.string "Mein Großvater hat die Tapu\n"
-	.string "noch mit eigenen Augen gesehen.\l"
-	.string "Sie beschützen unsere Inseln.$"
+	.string "My grandfather saw the Tapu with his\n"
+	.string "own eyes. They protect our islands.$"

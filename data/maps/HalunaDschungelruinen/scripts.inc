@@ -10,11 +10,11 @@ HalunaDschungelruinen_EventScript_Hiker::
 	end
 
 HalunaDschungelruinen_Text_HexManiac:
-	.string "Hihihi ... Hörst du das Klirren?\n"
-	.string "Das sind die Zwirrlicht in ihren\l"
-	.string "Teetassen. Sie mögen Besuch!$"
+	.string "Hehehe… Do you hear that clinking?\n"
+	.string "That's the Sinistea in their teacups.\l"
+	.string "They like visitors!$"
 
 HalunaDschungelruinen_Text_Hiker:
-	.string "Diese Hallen hat ein altes Volk\n"
-	.string "gebaut, lange vor den Dörfern.\l"
-	.string "Jetzt wohnen hier nur noch Geister.$"
+	.string "An ancient people built these halls,\n"
+	.string "long before the villages. Now only\l"
+	.string "ghosts live here.$"

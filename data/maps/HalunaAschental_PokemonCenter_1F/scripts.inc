@@ -19,6 +19,6 @@ HalunaAschental_PokemonCenter_1F_EventScript_Npc::
 	end
 
 HalunaAschental_PokemonCenter_1F_Text_Npc:
-	.string "Die heißen Quellen in Thermalstadt\n"
-	.string "heilen angeblich jede Müdigkeit.\l"
-	.string "Ich glaube eher an Schwester Joy!$"
+	.string "They say the hot springs in Thermal\n"
+	.string "City cure any tiredness. I'd rather\l"
+	.string "trust Nurse Joy!$"

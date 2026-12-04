@@ -27,25 +27,22 @@ HalunaBluetenhain_EventScript_Girl::
 	end
 
 HalunaBluetenhain_Text_TownSign:
-	.string "BLÜTENHAIN\n"
-	.string "“Hier blüht es das ganze Jahr.”$"
+	.string "BLOOMGROVE\n"
+	.string "“Where flowers bloom all year round.”$"
 
 HalunaBluetenhain_Text_Lass:
-	.string "Jede Blume hier hat ihr eigenes\n"
-	.string "Flabébé. Ich habe schon fünf\l"
-	.string "Farben gezählt!$"
+	.string "Every flower here has its own Flabébé.\n"
+	.string "I've counted five colors already!$"
 
 HalunaBluetenhain_Text_OldWoman:
-	.string "Im Teich wachsen Seerosen. Darauf\n"
-	.string "sitzen manchmal Loturzel und\l"
-	.string "sonnen sich.$"
+	.string "Water lilies grow in the pond. Sometimes\n"
+	.string "Lotad sit on them and sunbathe.$"
 
 HalunaBluetenhain_Text_BugCatcher:
-	.string "In den Blumenwiesen leben Wommel!\n"
-	.string "Sie sind winzig, aber stechen\l"
-	.string "ganz schön zu.$"
+	.string "Cutiefly live in the flower meadows!\n"
+	.string "They're tiny, but their sting really\l"
+	.string "hurts.$"
 
 HalunaBluetenhain_Text_Girl:
-	.string "Ein Curelei hat mir einen\n"
-	.string "Blumenkranz geschenkt. Ich trage\l"
-	.string "ihn jeden Tag!$"
+	.string "A Comfey gave me a flower wreath. I\n"
+	.string "wear it every day!$"

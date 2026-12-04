@@ -6,7 +6,7 @@ Background layers (mode 0, 4bpp tiles + tilemaps, written to graphics/haluna_tit
   sky     BG3  sky gradient with stars, far and near sea            palette 4
   island  BG1  Haluna island: volcano, jungle, beach, palms (512 wide) palette 3
   layer2  BG2  clouds at the top (palette 5) and front waves (palette 2)
-  logo    BG0  "POKeMON / HALUNA / LEGENDEN" title logo              palette 0
+  logo    BG0  "POKeMON / HALUNA / LEGENDS" title logo               palette 0
 
 Palettes exist in three moods (night, dawn, day); the intro blends between them.
 Sprites: sun, the four guardian emblems, sea birds and a sail boat.
@@ -426,6 +426,7 @@ GLYPHS = {
     "M": [[(0, 1), (0, 0), (.5, .62), (1, 0), (1, 1)]],
     "G": [arc(.5, .5, .5, .5, -40, -320, 20) , [(.55, .58), (1, .58), (1, 1)]],
     "D": [[(0, 0), (0, 1), (.45, 1)] + arc(.45, .5, .55, .5, 90, -90) + [(0, 0)]],
+    "S": [arc(.5, .27, .5, .25, -20, -270, 16) + arc(.5, .75, .5, .25, -90, 160, 16)],
 }
 WIDTH = {"M": 1.25, "O": 1.05, "G": 1.05, "L": .8, "E": .8, "K": .9, "P": .85}
 
@@ -499,7 +500,7 @@ def draw_logo():
         i = int(min(1.999, f))
         return [6, 7, 8][i + 1] if dith(x, y, f - i) else [6, 7, 8][i]
     stamp(L, m, ox, 22, coral, 1, 2, shadow=13)
-    # ribbon with "LEGENDEN"
+    # ribbon with "LEGENDS"
     rx0, rx1, ry0, ry1 = 62, 178, 63, 76
     for y in range(ry0 - 2, ry1 + 3):
         for x in range(rx0 - 12, rx1 + 13):
@@ -515,7 +516,7 @@ def draw_logo():
     for x in range(rx0 - 1, rx1 + 2):
         L.set(x, ry0 - 1, 1)
         L.set(x, ry1 + 1, 1)
-    m = text_mask("LEGENDEN", 7, 2.0, 2.2)
+    m = text_mask("LEGENDS", 7, 2.0, 2.2)
     ox = (240 - m.size[0]) // 2
     stamp(L, m, ox, ry0 - 2, lambda x, y, t, top: 12, 13, 1)
     # sparkle stars

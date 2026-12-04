@@ -19,6 +19,6 @@ HalunaSternhafen_PokemonCenter_1F_EventScript_Npc::
 	end
 
 HalunaSternhafen_PokemonCenter_1F_Text_Npc:
-	.string "Seeleute aus dem ganzen Archipel\n"
-	.string "lassen hier ihre Pokémon heilen.\l"
-	.string "Es riecht immer nach Meer!$"
+	.string "Sailors from all over the archipelago\n"
+	.string "have their Pokémon healed here. It\l"
+	.string "always smells like the sea!$"

@@ -6,6 +6,6 @@ HalunaGlutkrater_EventScript_Hiker::
 	end
 
 HalunaGlutkrater_Text_Hiker:
-	.string "Puh, ist das heiß hier! Am Lavasee\n"
-	.string "habe ich ein Turtonator schlafen\l"
-	.string "sehen. Weck es bloß nicht auf!$"
+	.string "Phew, it's hot in here! I saw a\n"
+	.string "Turtonator sleeping by the lava lake.\l"
+	.string "Don't wake it up!$"

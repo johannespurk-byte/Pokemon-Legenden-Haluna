@@ -15,15 +15,14 @@ HalunaRoute7_EventScript_RuinManiac::
 
 HalunaRoute7_Text_Sign:
 	.string "ROUTE 7\n"
-	.string "Norden: STERNHAFEN\l"
-	.string "Osten: DÜNENPOSTEN$"
+	.string "North: STARHAVEN\l"
+	.string "East: DUNE POST$"
 
 HalunaRoute7_Text_Camper:
-	.string "Der Sand ist so heiß, dass ich\n"
-	.string "Eier darin kochen könnte.\l"
-	.string "Ein Paprabeli hat es probiert!$"
+	.string "The sand is so hot I could cook eggs in\n"
+	.string "it. A Capsakid tried it!$"
 
 HalunaRoute7_Text_RuinManiac:
-	.string "Unter diesen Dünen liegt angeblich\n"
-	.string "ein riesiges Schlurm. Wenn es sich\l"
-	.string "bewegt, bebt die ganze Wüste!$"
+	.string "They say a giant Orthworm lies beneath\n"
+	.string "these dunes. When it moves, the whole\l"
+	.string "desert shakes!$"

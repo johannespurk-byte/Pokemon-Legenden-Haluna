@@ -19,6 +19,6 @@ HalunaDuenenposten_PokemonCenter_1F_EventScript_Npc::
 	end
 
 HalunaDuenenposten_PokemonCenter_1F_Text_Npc:
-	.string "Im Sand der Wüste graben sich\n"
-	.string "Pokémon ein. Man sieht nur ihre\l"
-	.string "Augen herausschauen!$"
+	.string "Pokémon bury themselves in the desert\n"
+	.string "sand. You can only see their eyes\l"
+	.string "peeking out!$"

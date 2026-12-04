@@ -14,14 +14,14 @@ HalunaRoute12_EventScript_SwimmerM::
 	end
 
 HalunaRoute12_Text_SwimmerF:
-	.string "Das Wasser wird wärmer, je näher\n"
-	.string "man dem Glasstrand kommt. Fast wie\l"
-	.string "in einer heißen Quelle!$"
+	.string "The water gets warmer the closer you\n"
+	.string "get to Glass Beach. Almost like a hot\l"
+	.string "spring!$"
 
 HalunaRoute12_Text_Tuber:
-	.string "Siehst du die Rauchwolke im Süden?\n"
-	.string "Da liegt eine kleine Vulkaninsel!$"
+	.string "See the smoke cloud to the south?\n"
+	.string "There's a little volcanic island there!$"
 
 HalunaRoute12_Text_SwimmerM:
-	.string "Hier schwimmen Garstella herum.\n"
-	.string "Fass bloß nicht ihre Stacheln an!$"
+	.string "Mareanie swim around here. Don't touch\n"
+	.string "their spikes!$"

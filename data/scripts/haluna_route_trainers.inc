@@ -6,15 +6,15 @@ HalunaRouteTrainer_Calvin1_EventScript::
 	end
 
 HalunaRouteTrainer_Calvin1_Text_Intro:
-	.string "Hey! Du hast doch auch gerade\n"
-	.string "dein erstes Pokémon bekommen?$"
+	.string "Hey! You just got your first Pokémon\n"
+	.string "too, didn't you?$"
 
 HalunaRouteTrainer_Calvin1_Text_Defeat:
-	.string "Mein Manguspektor war zu müde…$"
+	.string "My Yungoos was too sleepy…$"
 
 HalunaRouteTrainer_Calvin1_Text_Post:
-	.string "Ich trainiere jetzt jeden Tag.\n"
-	.string "Nächstes Mal gewinne ich!$"
+	.string "I'm training every day now. Next time\n"
+	.string "I'll win!$"
 
 HalunaRouteTrainer_Tiana_EventScript::
 	trainerbattle_single TRAINER_TIANA, HalunaRouteTrainer_Tiana_Text_Intro, HalunaRouteTrainer_Tiana_Text_Defeat
@@ -22,15 +22,15 @@ HalunaRouteTrainer_Tiana_EventScript::
 	end
 
 HalunaRouteTrainer_Tiana_Text_Intro:
-	.string "Mein Frubberl duftet so süß!\n"
-	.string "Willst du kämpfen?$"
+	.string "My Bounsweet smells so sweet! Want to\n"
+	.string "battle?$"
 
 HalunaRouteTrainer_Tiana_Text_Defeat:
-	.string "Oh nein, es ist ganz zerdrückt!$"
+	.string "Oh no, it's all squished!$"
 
 HalunaRouteTrainer_Tiana_Text_Post:
-	.string "Frubberl riechen nach Früchten.\n"
-	.string "Wilde Pokémon lieben das.$"
+	.string "Bounsweet smell like fruit. Wild\n"
+	.string "Pokémon love that.$"
 
 HalunaRouteTrainer_Pete_EventScript::
 	trainerbattle_single TRAINER_PETE, HalunaRouteTrainer_Pete_Text_Intro, HalunaRouteTrainer_Pete_Text_Defeat
@@ -38,15 +38,15 @@ HalunaRouteTrainer_Pete_EventScript::
 	end
 
 HalunaRouteTrainer_Pete_Text_Intro:
-	.string "Schwimmen ist das beste\n"
-	.string "Training! Los geht's!$"
+	.string "Swimming is the best training! Here we\n"
+	.string "go!$"
 
 HalunaRouteTrainer_Pete_Text_Defeat:
-	.string "Ich bin baden gegangen…$"
+	.string "I sank like a stone…$"
 
 HalunaRouteTrainer_Pete_Text_Post:
-	.string "Nach Aschental ist es nicht mehr\n"
-	.string "weit. Halte durch!$"
+	.string "It's not far to Ashvale now. Hang in\n"
+	.string "there!$"
 
 HalunaRouteTrainer_Isabelle_EventScript::
 	trainerbattle_single TRAINER_ISABELLE, HalunaRouteTrainer_Isabelle_Text_Intro, HalunaRouteTrainer_Isabelle_Text_Defeat
@@ -54,15 +54,15 @@ HalunaRouteTrainer_Isabelle_EventScript::
 	end
 
 HalunaRouteTrainer_Isabelle_Text_Intro:
-	.string "Siehst du die Korallen unter uns?\n"
-	.string "Pass auf, wo du hinschwimmst!$"
+	.string "See the coral beneath us? Watch where\n"
+	.string "you swim!$"
 
 HalunaRouteTrainer_Isabelle_Text_Defeat:
-	.string "Autsch! Verloren!$"
+	.string "Ouch! I lost!$"
 
 HalunaRouteTrainer_Isabelle_Text_Post:
-	.string "Garstella sind giftig. Ich habe\n"
-	.string "es auf die harte Tour gelernt.$"
+	.string "Mareanie are poisonous. I learned that\n"
+	.string "the hard way.$"
 
 HalunaRouteTrainer_Rick_EventScript::
 	trainerbattle_single TRAINER_RICK, HalunaRouteTrainer_Rick_Text_Intro, HalunaRouteTrainer_Rick_Text_Defeat
@@ -70,15 +70,14 @@ HalunaRouteTrainer_Rick_EventScript::
 	end
 
 HalunaRouteTrainer_Rick_Text_Intro:
-	.string "Am Riff gibt es die coolsten\n"
-	.string "Käfer-Pokémon!$"
+	.string "The reef has the coolest Bug Pokémon!$"
 
 HalunaRouteTrainer_Rick_Text_Defeat:
-	.string "Mein Wimpod ist weggelaufen…$"
+	.string "My Wimpod ran away…$"
 
 HalunaRouteTrainer_Rick_Text_Post:
-	.string "Wimpod laufen immer weg. Aber\n"
-	.string "sie kommen auch wieder.$"
+	.string "Wimpod always run away. But they come\n"
+	.string "back, too.$"
 
 HalunaRouteTrainer_Andrew_EventScript::
 	trainerbattle_single TRAINER_ANDREW, HalunaRouteTrainer_Andrew_Text_Intro, HalunaRouteTrainer_Andrew_Text_Defeat
@@ -86,15 +85,15 @@ HalunaRouteTrainer_Andrew_EventScript::
 	end
 
 HalunaRouteTrainer_Andrew_Text_Intro:
-	.string "Psst! Du verscheuchst mir die\n"
-	.string "Fische! Jetzt musst du kämpfen!$"
+	.string "Shh! You're scaring off my fish! Now\n"
+	.string "you have to battle!$"
 
 HalunaRouteTrainer_Andrew_Text_Defeat:
-	.string "Mir ist der Fang entwischt!$"
+	.string "My catch got away!$"
 
 HalunaRouteTrainer_Andrew_Text_Post:
-	.string "Am Riff beißen Knirfish. Die\n"
-	.string "zeigen dir sogar die Zähne!$"
+	.string "Bruxish bite at the reef. They'll even\n"
+	.string "show you their teeth!$"
 
 HalunaRouteTrainer_Billy_EventScript::
 	trainerbattle_single TRAINER_BILLY, HalunaRouteTrainer_Billy_Text_Intro, HalunaRouteTrainer_Billy_Text_Defeat
@@ -102,15 +101,15 @@ HalunaRouteTrainer_Billy_EventScript::
 	end
 
 HalunaRouteTrainer_Billy_Text_Intro:
-	.string "Die Asche knirscht unter meinen\n"
-	.string "Stiefeln! Kämpf mit mir!$"
+	.string "The ash crunches under my boots!\n"
+	.string "Battle me!$"
 
 HalunaRouteTrainer_Billy_Text_Defeat:
-	.string "Verschüttet…$"
+	.string "Buried…$"
 
 HalunaRouteTrainer_Billy_Text_Post:
-	.string "Im Glutkrater ist es noch heißer.\n"
-	.string "Nimm Brandheiler mit!$"
+	.string "It's even hotter in Ember Crater. Bring\n"
+	.string "Burn Heals!$"
 
 HalunaRouteTrainer_Haley1_EventScript::
 	trainerbattle_single TRAINER_HALEY_1, HalunaRouteTrainer_Haley1_Text_Intro, HalunaRouteTrainer_Haley1_Text_Defeat
@@ -118,15 +117,15 @@ HalunaRouteTrainer_Haley1_EventScript::
 	end
 
 HalunaRouteTrainer_Haley1_Text_Intro:
-	.string "Ein Picknick in der Asche? Klar,\n"
-	.string "warum nicht! Erst ein Kampf!$"
+	.string "A picnic in the ash? Sure, why not! But\n"
+	.string "first, a battle!$"
 
 HalunaRouteTrainer_Haley1_Text_Defeat:
-	.string "Mein Sandwich ist voller Asche…$"
+	.string "My sandwich is full of ash…$"
 
 HalunaRouteTrainer_Haley1_Text_Post:
-	.string "Leufeo liebt warme Steine. Es legt\n"
-	.string "sich überall drauf.$"
+	.string "Litleo loves warm stones. It lies down\n"
+	.string "on every one.$"
 
 HalunaRouteTrainer_Marcos_EventScript::
 	trainerbattle_single TRAINER_MARCOS, HalunaRouteTrainer_Marcos_Text_Intro, HalunaRouteTrainer_Marcos_Text_Defeat
@@ -134,14 +133,15 @@ HalunaRouteTrainer_Marcos_EventScript::
 	end
 
 HalunaRouteTrainer_Marcos_Text_Intro:
-	.string "Hier am Lavasee ist mein Zuhause!\n"
-	.string "Spür die Hitze!$"
+	.string "This lava lake is my home! Feel the\n"
+	.string "heat!$"
 
 HalunaRouteTrainer_Marcos_Text_Defeat:
-	.string "Ausgebrannt…$"
+	.string "Burned out…$"
 
 HalunaRouteTrainer_Marcos_Text_Post:
-	.string "Molunk kommen aus der Lava. Ehrlich!$"
+	.string "Salandit come out of the lava.\n"
+	.string "Honestly!$"
 
 HalunaRouteTrainer_Rhett_EventScript::
 	trainerbattle_single TRAINER_RHETT, HalunaRouteTrainer_Rhett_Text_Intro, HalunaRouteTrainer_Rhett_Text_Defeat
@@ -149,15 +149,15 @@ HalunaRouteTrainer_Rhett_EventScript::
 	end
 
 HalunaRouteTrainer_Rhett_Text_Intro:
-	.string "Ich habe den Krater dreimal\n"
-	.string "umrundet. Du bist mein Ziel!$"
+	.string "I've circled the crater three times.\n"
+	.string "You're my target!$"
 
 HalunaRouteTrainer_Rhett_Text_Defeat:
-	.string "Da hat mich die Hitze erwischt.$"
+	.string "The heat got me there.$"
 
 HalunaRouteTrainer_Rhett_Text_Post:
-	.string "Qurtel raucht wie ein Schornstein.\n"
-	.string "Aber es ist sehr gemütlich.$"
+	.string "Torkoal smokes like a chimney. But it's\n"
+	.string "very cozy.$"
 
 HalunaRouteTrainer_Winston1_EventScript::
 	trainerbattle_single TRAINER_WINSTON_1, HalunaRouteTrainer_Winston1_Text_Intro, HalunaRouteTrainer_Winston1_Text_Defeat
@@ -165,15 +165,15 @@ HalunaRouteTrainer_Winston1_EventScript::
 	end
 
 HalunaRouteTrainer_Winston1_Text_Intro:
-	.string "Mein Chelterrar ist so heiß wie\n"
-	.string "der Krater selbst!$"
+	.string "My Turtonator is as hot as the crater\n"
+	.string "itself!$"
 
 HalunaRouteTrainer_Winston1_Text_Defeat:
-	.string "Mein Panzer ist geknackt!$"
+	.string "My shell is cracked!$"
 
 HalunaRouteTrainer_Winston1_Text_Post:
-	.string "Pass auf den Rücken von Chelterrar\n"
-	.string "auf. Der explodiert gern!$"
+	.string "Watch out for Turtonator's back. It\n"
+	.string "likes to explode!$"
 
 HalunaRouteTrainer_Daisy_EventScript::
 	trainerbattle_single TRAINER_DAISY, HalunaRouteTrainer_Daisy_Text_Intro, HalunaRouteTrainer_Daisy_Text_Defeat
@@ -181,15 +181,15 @@ HalunaRouteTrainer_Daisy_EventScript::
 	end
 
 HalunaRouteTrainer_Daisy_Text_Intro:
-	.string "Von Thermalstadt bis Fallhöhe\n"
-	.string "schwimme ich jeden Tag!$"
+	.string "I swim from Thermal City to Falltop\n"
+	.string "every day!$"
 
 HalunaRouteTrainer_Daisy_Text_Defeat:
-	.string "Mir ist die Puste ausgegangen.$"
+	.string "I'm out of breath.$"
 
 HalunaRouteTrainer_Daisy_Text_Post:
-	.string "Unterwegs kann man auf den\n"
-	.string "Sandbänken Pause machen.$"
+	.string "Along the way, you can take a break on\n"
+	.string "the sandbanks.$"
 
 HalunaRouteTrainer_Miguel1_EventScript::
 	trainerbattle_single TRAINER_MIGUEL_1, HalunaRouteTrainer_Miguel1_Text_Intro, HalunaRouteTrainer_Miguel1_Text_Defeat
@@ -197,15 +197,15 @@ HalunaRouteTrainer_Miguel1_EventScript::
 	end
 
 HalunaRouteTrainer_Miguel1_Text_Intro:
-	.string "Ich trainiere für die Insel-\n"
-	.string "Meisterschaft im Schwimmen!$"
+	.string "I'm training for the island swimming\n"
+	.string "championship!$"
 
 HalunaRouteTrainer_Miguel1_Text_Defeat:
-	.string "Disqualifiziert…$"
+	.string "Disqualified…$"
 
 HalunaRouteTrainer_Miguel1_Text_Post:
-	.string "Im Süden sieht man schon den\n"
-	.string "Nebelwald!$"
+	.string "To the south you can already see the\n"
+	.string "Mistwood!$"
 
 HalunaRouteTrainer_Cindy1_EventScript::
 	trainerbattle_single TRAINER_CINDY_1, HalunaRouteTrainer_Cindy1_Text_Intro, HalunaRouteTrainer_Cindy1_Text_Defeat
@@ -213,15 +213,15 @@ HalunaRouteTrainer_Cindy1_EventScript::
 	end
 
 HalunaRouteTrainer_Cindy1_Text_Intro:
-	.string "Ich habe mir eine eigene Sandbank\n"
-	.string "gesucht. Und dich gefunden!$"
+	.string "I found my own sandbank. And I found\n"
+	.string "you!$"
 
 HalunaRouteTrainer_Cindy1_Text_Defeat:
-	.string "Weggespült!$"
+	.string "Washed away!$"
 
 HalunaRouteTrainer_Cindy1_Text_Post:
-	.string "Gufa spucken ihre Innereien aus,\n"
-	.string "wenn man drauftritt. Igitt!$"
+	.string "Pyukumuku spit out their insides when\n"
+	.string "you step on them. Yuck!$"
 
 HalunaRouteTrainer_Jose_EventScript::
 	trainerbattle_single TRAINER_JOSE, HalunaRouteTrainer_Jose_Text_Intro, HalunaRouteTrainer_Jose_Text_Defeat
@@ -229,15 +229,15 @@ HalunaRouteTrainer_Jose_EventScript::
 	end
 
 HalunaRouteTrainer_Jose_Text_Intro:
-	.string "Im Nebelwald krabbelt es überall!\n"
-	.string "Meine Käfer sind die besten!$"
+	.string "Things crawl everywhere in the\n"
+	.string "Mistwood! My bugs are the best!$"
 
 HalunaRouteTrainer_Jose_Text_Defeat:
-	.string "Zerquetscht…$"
+	.string "Squashed…$"
 
 HalunaRouteTrainer_Jose_Text_Post:
-	.string "Mantidea sehen aus wie Blätter.\n"
-	.string "Man übersieht sie leicht.$"
+	.string "Lurantis look like leaves. They're easy\n"
+	.string "to overlook.$"
 
 HalunaRouteTrainer_Karen1_EventScript::
 	trainerbattle_single TRAINER_KAREN_1, HalunaRouteTrainer_Karen1_Text_Intro, HalunaRouteTrainer_Karen1_Text_Defeat
@@ -245,15 +245,15 @@ HalunaRouteTrainer_Karen1_EventScript::
 	end
 
 HalunaRouteTrainer_Karen1_Text_Intro:
-	.string "Am Teich ist es so schön. Lass\n"
-	.string "uns hier kämpfen!$"
+	.string "It's so lovely by the pond. Let's\n"
+	.string "battle here!$"
 
 HalunaRouteTrainer_Karen1_Text_Defeat:
-	.string "Mein Picknick ist ruiniert!$"
+	.string "My picnic is ruined!$"
 
 HalunaRouteTrainer_Karen1_Text_Post:
-	.string "Curelei sammeln Blumen und\n"
-	.string "verschenken sie. Wie süß!$"
+	.string "Comfey collect flowers and give them\n"
+	.string "away. How sweet!$"
 
 HalunaRouteTrainer_Joey_EventScript::
 	trainerbattle_single TRAINER_JOEY, HalunaRouteTrainer_Joey_Text_Intro, HalunaRouteTrainer_Joey_Text_Defeat
@@ -261,15 +261,15 @@ HalunaRouteTrainer_Joey_EventScript::
 	end
 
 HalunaRouteTrainer_Joey_Text_Intro:
-	.string "Ich zelte schon drei Wochen im\n"
-	.string "Dschungel. Ich bin bereit!$"
+	.string "I've been camping in the jungle for\n"
+	.string "three weeks. I'm ready!$"
 
 HalunaRouteTrainer_Joey_Text_Defeat:
-	.string "Zelt eingestürzt…$"
+	.string "My tent collapsed…$"
 
 HalunaRouteTrainer_Joey_Text_Post:
-	.string "Quartermak spielen gerne Ball.\n"
-	.string "Mit Beeren, meistens.$"
+	.string "Passimian love playing ball. Usually\n"
+	.string "with Berries.$"
 
 HalunaRouteTrainer_Clark_EventScript::
 	trainerbattle_single TRAINER_CLARK, HalunaRouteTrainer_Clark_Text_Intro, HalunaRouteTrainer_Clark_Text_Defeat
@@ -277,16 +277,16 @@ HalunaRouteTrainer_Clark_EventScript::
 	end
 
 HalunaRouteTrainer_Clark_Text_Intro:
-	.string "Diese Ruinen sind älter als das\n"
-	.string "Archipel! Störe meine Forschung\l"
-	.string "nicht!$"
+	.string "These ruins are older than the\n"
+	.string "archipelago! Don't disturb my\l"
+	.string "research!$"
 
 HalunaRouteTrainer_Clark_Text_Defeat:
-	.string "Meine Notizen sind durcheinander!$"
+	.string "My notes are all mixed up!$"
 
 HalunaRouteTrainer_Clark_Text_Post:
-	.string "Die Pfeiler in der großen Halle\n"
-	.string "erzählen eine alte Geschichte.$"
+	.string "The pillars in the great hall tell an\n"
+	.string "ancient story.$"
 
 HalunaRouteTrainer_Jerry1_EventScript::
 	trainerbattle_single TRAINER_JERRY_1, HalunaRouteTrainer_Jerry1_Text_Intro, HalunaRouteTrainer_Jerry1_Text_Defeat
@@ -294,15 +294,15 @@ HalunaRouteTrainer_Jerry1_EventScript::
 	end
 
 HalunaRouteTrainer_Jerry1_Text_Intro:
-	.string "Hihihi… Die Geister der Ruinen\n"
-	.string "haben dich schon erwartet…$"
+	.string "Hehehe… The ghosts of the ruins have\n"
+	.string "been expecting you…$"
 
 HalunaRouteTrainer_Jerry1_Text_Defeat:
-	.string "Die Geister lachen über mich…$"
+	.string "The ghosts are laughing at me…$"
 
 HalunaRouteTrainer_Jerry1_Text_Post:
-	.string "Mimigma will nur Freunde finden.\n"
-	.string "Aber niemand traut sich…$"
+	.string "Mimikyu only wants to make friends. But\n"
+	.string "nobody dares…$"
 
 HalunaRouteTrainer_Isaiah1_EventScript::
 	trainerbattle_single TRAINER_ISAIAH_1, HalunaRouteTrainer_Isaiah1_Text_Intro, HalunaRouteTrainer_Isaiah1_Text_Defeat
@@ -310,15 +310,15 @@ HalunaRouteTrainer_Isaiah1_EventScript::
 	end
 
 HalunaRouteTrainer_Isaiah1_Text_Intro:
-	.string "Hier zwischen den Inseln ist die\n"
-	.string "Strömung stark. Halte mit!$"
+	.string "The current between the islands is\n"
+	.string "strong here. Keep up!$"
 
 HalunaRouteTrainer_Isaiah1_Text_Defeat:
-	.string "Abgetrieben…$"
+	.string "Swept away…$"
 
 HalunaRouteTrainer_Isaiah1_Text_Post:
-	.string "Im Westen liegt die Sichelinsel.\n"
-	.string "Dort ist es heiß und trocken.$"
+	.string "Sickle Isle lies to the west. It's hot\n"
+	.string "and dry there.$"
 
 HalunaRouteTrainer_Lydia1_EventScript::
 	trainerbattle_single TRAINER_LYDIA_1, HalunaRouteTrainer_Lydia1_Text_Intro, HalunaRouteTrainer_Lydia1_Text_Defeat
@@ -326,15 +326,14 @@ HalunaRouteTrainer_Lydia1_EventScript::
 	end
 
 HalunaRouteTrainer_Lydia1_Text_Intro:
-	.string "Ich schwimme jeden Tag zur\n"
-	.string "Blüteninsel und zurück!$"
+	.string "I swim to Blossom Isle and back every\n"
+	.string "day!$"
 
 HalunaRouteTrainer_Lydia1_Text_Defeat:
-	.string "Mir ist schwindelig…$"
+	.string "I feel dizzy…$"
 
 HalunaRouteTrainer_Lydia1_Text_Post:
-	.string "Auf der Blüteninsel riecht es wie\n"
-	.string "in einem Blumenladen!$"
+	.string "Blossom Isle smells like a flower shop!$"
 
 HalunaRouteTrainer_Dylan1_EventScript::
 	trainerbattle_single TRAINER_DYLAN_1, HalunaRouteTrainer_Dylan1_Text_Intro, HalunaRouteTrainer_Dylan1_Text_Defeat
@@ -342,15 +341,15 @@ HalunaRouteTrainer_Dylan1_EventScript::
 	end
 
 HalunaRouteTrainer_Dylan1_Text_Intro:
-	.string "Endlich jemand zum Kämpfen! Die\n"
-	.string "Fische beißen heute nicht.$"
+	.string "Finally someone to battle! The fish\n"
+	.string "aren't biting today.$"
 
 HalunaRouteTrainer_Dylan1_Text_Defeat:
-	.string "Schnur gerissen!$"
+	.string "My line snapped!$"
 
 HalunaRouteTrainer_Dylan1_Text_Post:
-	.string "Mit der Superangel fängt man hier\n"
-	.string "sogar Riesakuda. Viel Glück!$"
+	.string "With a Super Rod you can even catch\n"
+	.string "Barraskewda here. Good luck!$"
 
 HalunaRouteTrainer_Maria1_EventScript::
 	trainerbattle_single TRAINER_MARIA_1, HalunaRouteTrainer_Maria1_Text_Intro, HalunaRouteTrainer_Maria1_Text_Defeat
@@ -358,15 +357,15 @@ HalunaRouteTrainer_Maria1_EventScript::
 	end
 
 HalunaRouteTrainer_Maria1_Text_Intro:
-	.string "Im Sandsturm sieht man nichts!\n"
-	.string "Aber dich habe ich gesehen!$"
+	.string "You can't see anything in a sandstorm!\n"
+	.string "But I saw you!$"
 
 HalunaRouteTrainer_Maria1_Text_Defeat:
-	.string "Sand in den Augen…$"
+	.string "Sand in my eyes…$"
 
 HalunaRouteTrainer_Maria1_Text_Post:
-	.string "Zwischen den Dünen findet man\n"
-	.string "manchmal Fossilien!$"
+	.string "Sometimes you can find fossils between\n"
+	.string "the dunes!$"
 
 HalunaRouteTrainer_Derek_EventScript::
 	trainerbattle_single TRAINER_DEREK, HalunaRouteTrainer_Derek_Text_Intro, HalunaRouteTrainer_Derek_Text_Defeat
@@ -374,15 +373,15 @@ HalunaRouteTrainer_Derek_EventScript::
 	end
 
 HalunaRouteTrainer_Derek_Text_Intro:
-	.string "Ich durchquere die Wüste zu Fuß!\n"
-	.string "Und du stehst mir im Weg!$"
+	.string "I'm crossing the desert on foot! And\n"
+	.string "you're in my way!$"
 
 HalunaRouteTrainer_Derek_Text_Defeat:
-	.string "Verdurstet… fast.$"
+	.string "Dying of thirst… almost.$"
 
 HalunaRouteTrainer_Derek_Text_Post:
-	.string "Weiter nördlich liegt Sternhafen.\n"
-	.string "Dort gibt es endlich Schatten!$"
+	.string "Starhaven lies farther north. Finally\n"
+	.string "some shade there!$"
 
 HalunaRouteTrainer_Brandi_EventScript::
 	trainerbattle_single TRAINER_BRANDI, HalunaRouteTrainer_Brandi_Text_Intro, HalunaRouteTrainer_Brandi_Text_Defeat
@@ -390,15 +389,15 @@ HalunaRouteTrainer_Brandi_EventScript::
 	end
 
 HalunaRouteTrainer_Brandi_Text_Intro:
-	.string "Wer die Wüste meistert, meistert\n"
-	.string "auch jeden Kampf!$"
+	.string "Whoever masters the desert masters\n"
+	.string "every battle!$"
 
 HalunaRouteTrainer_Brandi_Text_Defeat:
-	.string "Ich muss noch mehr trainieren.$"
+	.string "I need to train even more.$"
 
 HalunaRouteTrainer_Brandi_Text_Post:
-	.string "Rasaff ist der Herrscher der\n"
-	.string "Wüste. Respekt!$"
+	.string "Krookodile is the ruler of the desert.\n"
+	.string "Respect!$"
 
 HalunaRouteTrainer_Elliot1_EventScript::
 	trainerbattle_single TRAINER_ELLIOT_1, HalunaRouteTrainer_Elliot1_Text_Intro, HalunaRouteTrainer_Elliot1_Text_Defeat
@@ -406,15 +405,15 @@ HalunaRouteTrainer_Elliot1_EventScript::
 	end
 
 HalunaRouteTrainer_Elliot1_Text_Intro:
-	.string "Diese Höhle ist aus reinem Salz.\n"
-	.string "Meine Pokémon auch!$"
+	.string "This cave is made of pure salt. So are\n"
+	.string "my Pokémon!$"
 
 HalunaRouteTrainer_Elliot1_Text_Defeat:
-	.string "Weggespült wie Salz im Wasser!$"
+	.string "Washed away like salt in water!$"
 
 HalunaRouteTrainer_Elliot1_Text_Post:
-	.string "Monumentos ist ein wandelnder\n"
-	.string "Salzberg. Beeindruckend!$"
+	.string "Garganacl is a walking mountain of salt.\n"
+	.string "Impressive!$"
 
 HalunaRouteTrainer_Caroline_EventScript::
 	trainerbattle_single TRAINER_CAROLINE, HalunaRouteTrainer_Caroline_Text_Intro, HalunaRouteTrainer_Caroline_Text_Defeat
@@ -422,15 +421,15 @@ HalunaRouteTrainer_Caroline_EventScript::
 	end
 
 HalunaRouteTrainer_Caroline_Text_Intro:
-	.string "Kalt hier, oder? Meine Pokémon\n"
-	.string "lieben es!$"
+	.string "It's cold here, right? My Pokémon love\n"
+	.string "it!$"
 
 HalunaRouteTrainer_Caroline_Text_Defeat:
-	.string "Ich friere jetzt doch…$"
+	.string "Now I'm freezing after all…$"
 
 HalunaRouteTrainer_Caroline_Text_Post:
-	.string "Weiter hinten liegt eine Kammer\n"
-	.string "voller Salzkristalle.$"
+	.string "Farther back there's a chamber full of\n"
+	.string "salt crystals.$"
 
 HalunaRouteTrainer_Aaron_EventScript::
 	trainerbattle_single TRAINER_AARON, HalunaRouteTrainer_Aaron_Text_Intro, HalunaRouteTrainer_Aaron_Text_Defeat
@@ -438,15 +437,15 @@ HalunaRouteTrainer_Aaron_EventScript::
 	end
 
 HalunaRouteTrainer_Aaron_Text_Intro:
-	.string "Die Kristalle verstärken die Kraft\n"
-	.string "meiner Pokémon!$"
+	.string "The crystals amplify my Pokémon's\n"
+	.string "power!$"
 
 HalunaRouteTrainer_Aaron_Text_Defeat:
-	.string "Zersplittert…$"
+	.string "Shattered…$"
 
 HalunaRouteTrainer_Aaron_Text_Post:
-	.string "Kryppuk sieht aus wie eine\n"
-	.string "Schneeflocke. Gefährlich schön.$"
+	.string "Cryogonal looks like a snowflake.\n"
+	.string "Dangerously beautiful.$"
 
 HalunaRouteTrainer_Perry_EventScript::
 	trainerbattle_single TRAINER_PERRY, HalunaRouteTrainer_Perry_Text_Intro, HalunaRouteTrainer_Perry_Text_Defeat
@@ -454,15 +453,14 @@ HalunaRouteTrainer_Perry_EventScript::
 	end
 
 HalunaRouteTrainer_Perry_Text_Intro:
-	.string "Hihihi… In den Kristallen sehe\n"
-	.string "ich deine Zukunft…$"
+	.string "Hehehe… I see your future in the\n"
+	.string "crystals…$"
 
 HalunaRouteTrainer_Perry_Text_Defeat:
-	.string "Die Kristalle haben gelogen…$"
+	.string "The crystals lied…$"
 
 HalunaRouteTrainer_Perry_Text_Post:
-	.string "Ich sehe einen Gipfel in deiner\n"
-	.string "Zukunft. Hihihi…$"
+	.string "I see a summit in your future. Hehehe…$"
 
 HalunaRouteTrainer_Hugh_EventScript::
 	trainerbattle_single TRAINER_HUGH, HalunaRouteTrainer_Hugh_Text_Intro, HalunaRouteTrainer_Hugh_Text_Defeat
@@ -470,15 +468,15 @@ HalunaRouteTrainer_Hugh_EventScript::
 	end
 
 HalunaRouteTrainer_Hugh_Text_Intro:
-	.string "Durch das Riff kommt nur, wer\n"
-	.string "mich besiegt!$"
+	.string "Only those who beat me get through the\n"
+	.string "reef!$"
 
 HalunaRouteTrainer_Hugh_Text_Defeat:
-	.string "Ins Riff gekracht…$"
+	.string "Crashed into the reef…$"
 
 HalunaRouteTrainer_Hugh_Text_Post:
-	.string "Die Lücken im Riff sind schmal.\n"
-	.string "Aber du findest sie!$"
+	.string "The gaps in the reef are narrow. But\n"
+	.string "you'll find them!$"
 
 HalunaRouteTrainer_Bryan_EventScript::
 	trainerbattle_single TRAINER_BRYAN, HalunaRouteTrainer_Bryan_Text_Intro, HalunaRouteTrainer_Bryan_Text_Defeat
@@ -486,15 +484,15 @@ HalunaRouteTrainer_Bryan_EventScript::
 	end
 
 HalunaRouteTrainer_Bryan_Text_Intro:
-	.string "Ich schwimme bis zur Himmelsinsel!\n"
-	.string "Kommst du mit?$"
+	.string "I'm swimming all the way to Sky Isle!\n"
+	.string "Want to come?$"
 
 HalunaRouteTrainer_Bryan_Text_Defeat:
-	.string "Ich mache eine Pause…$"
+	.string "I'll take a break…$"
 
 HalunaRouteTrainer_Bryan_Text_Post:
-	.string "Lapras trägt manchmal Schwimmer\n"
-	.string "auf dem Rücken. Wie nett!$"
+	.string "Lapras sometimes carries swimmers on\n"
+	.string "its back. How nice!$"
 
 HalunaRouteTrainer_Branden_EventScript::
 	trainerbattle_single TRAINER_BRANDEN, HalunaRouteTrainer_Branden_Text_Intro, HalunaRouteTrainer_Branden_Text_Defeat
@@ -502,15 +500,14 @@ HalunaRouteTrainer_Branden_EventScript::
 	end
 
 HalunaRouteTrainer_Branden_Text_Intro:
-	.string "Hier draußen beißen die großen\n"
-	.string "Fische. Und ich auch!$"
+	.string "The big fish bite out here. And so do I!$"
 
 HalunaRouteTrainer_Branden_Text_Defeat:
-	.string "Abgeblitzt!$"
+	.string "Shot down!$"
 
 HalunaRouteTrainer_Branden_Text_Post:
-	.string "Mit Glück beißt hier ein Dratini\n"
-	.string "an. Ich warte noch.$"
+	.string "With luck a Dratini bites here. I'm still\n"
+	.string "waiting.$"
 
 HalunaRouteTrainer_Sawyer1_EventScript::
 	trainerbattle_single TRAINER_SAWYER_1, HalunaRouteTrainer_Sawyer1_Text_Intro, HalunaRouteTrainer_Sawyer1_Text_Defeat
@@ -518,15 +515,15 @@ HalunaRouteTrainer_Sawyer1_EventScript::
 	end
 
 HalunaRouteTrainer_Sawyer1_Text_Intro:
-	.string "Wer zur Gipfelliga will, muss erst\n"
-	.string "an mir vorbei!$"
+	.string "Anyone who wants to reach the Summit\n"
+	.string "League has to get past me first!$"
 
 HalunaRouteTrainer_Sawyer1_Text_Defeat:
-	.string "Du bist bereit für den Gipfel.$"
+	.string "You're ready for the summit.$"
 
 HalunaRouteTrainer_Sawyer1_Text_Post:
-	.string "Weiter oben wird der Nebel dichter.\n"
-	.string "Bleib auf dem Pfad!$"
+	.string "Farther up, the mist gets thicker. Stay\n"
+	.string "on the path!$"
 
 HalunaRouteTrainer_Gabrielle1_EventScript::
 	trainerbattle_single TRAINER_GABRIELLE_1, HalunaRouteTrainer_Gabrielle1_Text_Intro, HalunaRouteTrainer_Gabrielle1_Text_Defeat
@@ -534,15 +531,15 @@ HalunaRouteTrainer_Gabrielle1_EventScript::
 	end
 
 HalunaRouteTrainer_Gabrielle1_Text_Intro:
-	.string "Ich trainiere hier oben jeden Tag.\n"
-	.string "Die Luft ist dünn, aber klar!$"
+	.string "I train up here every day. The air is\n"
+	.string "thin, but clear!$"
 
 HalunaRouteTrainer_Gabrielle1_Text_Defeat:
-	.string "Mir geht die Luft aus…$"
+	.string "I'm running out of air…$"
 
 HalunaRouteTrainer_Gabrielle1_Text_Post:
-	.string "Acht Siegel und ein starkes Team.\n"
-	.string "Mehr braucht man nicht.$"
+	.string "Eight seals and a strong team. That's\n"
+	.string "all you need.$"
 
 HalunaRouteTrainer_Marcel_EventScript::
 	trainerbattle_single TRAINER_MARCEL, HalunaRouteTrainer_Marcel_Text_Intro, HalunaRouteTrainer_Marcel_Text_Defeat
@@ -550,15 +547,15 @@ HalunaRouteTrainer_Marcel_EventScript::
 	end
 
 HalunaRouteTrainer_Marcel_Text_Intro:
-	.string "Die Drachen des Himmelspfads\n"
-	.string "fürchten niemanden!$"
+	.string "The dragons of the Sky Path fear no\n"
+	.string "one!$"
 
 HalunaRouteTrainer_Marcel_Text_Defeat:
-	.string "Meine Drachen verneigen sich.$"
+	.string "My dragons bow to you.$"
 
 HalunaRouteTrainer_Marcel_Text_Post:
-	.string "Oben in der Liga wartet DRACO. Er\n"
-	.string "ist noch viel stärker als ich.$"
+	.string "DRACO awaits up in the League. He's\n"
+	.string "much stronger than me.$"
 
 HalunaRouteTrainer_Alberto_EventScript::
 	trainerbattle_single TRAINER_ALBERTO, HalunaRouteTrainer_Alberto_Text_Intro, HalunaRouteTrainer_Alberto_Text_Defeat
@@ -566,15 +563,15 @@ HalunaRouteTrainer_Alberto_EventScript::
 	end
 
 HalunaRouteTrainer_Alberto_Text_Intro:
-	.string "Im Kanal zwischen den Felsen\n"
-	.string "schwimme ich am liebsten!$"
+	.string "I love swimming in the channel between\n"
+	.string "the rocks!$"
 
 HalunaRouteTrainer_Alberto_Text_Defeat:
-	.string "Gegen einen Felsen gestoßen…$"
+	.string "Bumped into a rock…$"
 
 HalunaRouteTrainer_Alberto_Text_Post:
-	.string "In Perlendorf tauchen sie nach\n"
-	.string "Perlen. Schau es dir an!$"
+	.string "In Pearlton they dive for pearls. Go\n"
+	.string "and see!$"
 
 HalunaRouteTrainer_Ed_EventScript::
 	trainerbattle_single TRAINER_ED, HalunaRouteTrainer_Ed_Text_Intro, HalunaRouteTrainer_Ed_Text_Defeat
@@ -582,15 +579,15 @@ HalunaRouteTrainer_Ed_EventScript::
 	end
 
 HalunaRouteTrainer_Ed_Text_Intro:
-	.string "Liebiskus bringen Glück! Mal\n"
-	.string "sehen, ob es reicht!$"
+	.string "Alomomola bring good luck! Let's see if\n"
+	.string "it's enough!$"
 
 HalunaRouteTrainer_Ed_Text_Defeat:
-	.string "Das Glück ist weg…$"
+	.string "My luck is gone…$"
 
 HalunaRouteTrainer_Ed_Text_Post:
-	.string "Lanturn leuchten nachts im Wasser.\n"
-	.string "Wunderschön!$"
+	.string "Lanturn glow in the water at night.\n"
+	.string "Beautiful!$"
 
 HalunaRouteTrainer_Declan_EventScript::
 	trainerbattle_single TRAINER_DECLAN, HalunaRouteTrainer_Declan_Text_Intro, HalunaRouteTrainer_Declan_Text_Defeat
@@ -598,15 +595,15 @@ HalunaRouteTrainer_Declan_EventScript::
 	end
 
 HalunaRouteTrainer_Declan_Text_Intro:
-	.string "Hihihi… Der Mondsee zeigt mir\n"
-	.string "deine Zukunft…$"
+	.string "Hehehe… Moon Lake shows me your\n"
+	.string "future…$"
 
 HalunaRouteTrainer_Declan_Text_Defeat:
-	.string "Der Mond hat sich versteckt…$"
+	.string "The moon has hidden itself…$"
 
 HalunaRouteTrainer_Declan_Text_Post:
-	.string "Lunastein und Sonnfel streiten sich\n"
-	.string "seit Jahrhunderten. Hihihi…$"
+	.string "Lunatone and Solrock have been\n"
+	.string "arguing for centuries. Hehehe…$"
 
 HalunaRouteTrainer_Zander_EventScript::
 	trainerbattle_single TRAINER_ZANDER, HalunaRouteTrainer_Zander_Text_Intro, HalunaRouteTrainer_Zander_Text_Defeat
@@ -614,15 +611,15 @@ HalunaRouteTrainer_Zander_EventScript::
 	end
 
 HalunaRouteTrainer_Zander_Text_Intro:
-	.string "Ich meditiere am Mondsee. Störe\n"
-	.string "mich nicht… zu spät!$"
+	.string "I meditate by Moon Lake. Don't disturb\n"
+	.string "me… too late!$"
 
 HalunaRouteTrainer_Zander_Text_Defeat:
-	.string "Meine Konzentration ist dahin.$"
+	.string "My concentration is gone.$"
 
 HalunaRouteTrainer_Zander_Text_Post:
-	.string "Bei Vollmond tanzen hier Piepi.\n"
-	.string "Ich habe es gesehen!$"
+	.string "At full moon, Clefairy dance here. I've\n"
+	.string "seen it!$"
 
 HalunaRouteTrainer_Leah_EventScript::
 	trainerbattle_single TRAINER_LEAH, HalunaRouteTrainer_Leah_Text_Intro, HalunaRouteTrainer_Leah_Text_Defeat
@@ -630,15 +627,15 @@ HalunaRouteTrainer_Leah_EventScript::
 	end
 
 HalunaRouteTrainer_Leah_Text_Intro:
-	.string "Von hier aus riecht man schon die\n"
-	.string "Blumen von Blütenhain!$"
+	.string "From here you can already smell the\n"
+	.string "flowers of Bloomgrove!$"
 
 HalunaRouteTrainer_Leah_Text_Defeat:
-	.string "Ich gehe lieber Blumen pflücken.$"
+	.string "I'd rather go pick flowers.$"
 
 HalunaRouteTrainer_Leah_Text_Post:
-	.string "In Blütenhain gibt es Flabébé in\n"
-	.string "allen Farben.$"
+	.string "In Bloomgrove there are Flabébé in\n"
+	.string "every color.$"
 
 HalunaRouteTrainer_Rose1_EventScript::
 	trainerbattle_single TRAINER_ROSE_1, HalunaRouteTrainer_Rose1_Text_Intro, HalunaRouteTrainer_Rose1_Text_Defeat
@@ -646,15 +643,15 @@ HalunaRouteTrainer_Rose1_EventScript::
 	end
 
 HalunaRouteTrainer_Rose1_Text_Intro:
-	.string "Ich schwimme jeden Morgen eine\n"
-	.string "Runde um die Blüteninsel!$"
+	.string "I swim a lap around Blossom Isle every\n"
+	.string "morning!$"
 
 HalunaRouteTrainer_Rose1_Text_Defeat:
-	.string "Krampf! Pause!$"
+	.string "Cramp! Time out!$"
 
 HalunaRouteTrainer_Rose1_Text_Post:
-	.string "Mantirps schwimmen in Gruppen.\n"
-	.string "Sieht aus wie ein Ballett.$"
+	.string "Mantyke swim in groups. It looks like a\n"
+	.string "ballet.$"
 
 HalunaRouteTrainer_Violet_EventScript::
 	trainerbattle_single TRAINER_VIOLET, HalunaRouteTrainer_Violet_Text_Intro, HalunaRouteTrainer_Violet_Text_Defeat
@@ -662,15 +659,15 @@ HalunaRouteTrainer_Violet_EventScript::
 	end
 
 HalunaRouteTrainer_Violet_Text_Intro:
-	.string "Spürst du die Spannung in der\n"
-	.string "Luft? Gleich knallt es!$"
+	.string "Can you feel the tension in the air?\n"
+	.string "Something's about to crackle!$"
 
 HalunaRouteTrainer_Violet_Text_Defeat:
-	.string "Kurzschluss!$"
+	.string "Short circuit!$"
 
 HalunaRouteTrainer_Violet_Text_Post:
-	.string "Bei Gewitter lädt sich mein Team\n"
-	.string "von selbst auf.$"
+	.string "During thunderstorms, my team charges\n"
+	.string "up all by itself.$"
 
 HalunaRouteTrainer_Dusty1_EventScript::
 	trainerbattle_single TRAINER_DUSTY_1, HalunaRouteTrainer_Dusty1_Text_Intro, HalunaRouteTrainer_Dusty1_Text_Defeat
@@ -678,15 +675,15 @@ HalunaRouteTrainer_Dusty1_EventScript::
 	end
 
 HalunaRouteTrainer_Dusty1_Text_Intro:
-	.string "Nur die stärksten Vögel fliegen\n"
-	.string "durch dieses Gewitter!$"
+	.string "Only the strongest birds fly through\n"
+	.string "this storm!$"
 
 HalunaRouteTrainer_Dusty1_Text_Defeat:
-	.string "Vom Blitz getroffen…$"
+	.string "Struck by lightning…$"
 
 HalunaRouteTrainer_Dusty1_Text_Post:
-	.string "Kilowattrel lieben Gewitter.\n"
-	.string "Sie fliegen mitten hinein!$"
+	.string "Kilowattrel love thunderstorms. They\n"
+	.string "fly right into them!$"
 
 HalunaRouteTrainer_Chip_EventScript::
 	trainerbattle_single TRAINER_CHIP, HalunaRouteTrainer_Chip_Text_Intro, HalunaRouteTrainer_Chip_Text_Defeat
@@ -694,15 +691,15 @@ HalunaRouteTrainer_Chip_EventScript::
 	end
 
 HalunaRouteTrainer_Chip_Text_Intro:
-	.string "Regen beim Schwimmen? Ich werde\n"
-	.string "doch sowieso nass!$"
+	.string "Rain while swimming? I'm getting wet\n"
+	.string "anyway!$"
 
 HalunaRouteTrainer_Chip_Text_Defeat:
-	.string "Untergegangen…$"
+	.string "Sunk…$"
 
 HalunaRouteTrainer_Chip_Text_Post:
-	.string "Auf Sturmfels donnert es ohne\n"
-	.string "Pause. Pass auf dich auf!$"
+	.string "On Stormrock it thunders nonstop. Take\n"
+	.string "care!$"
 
 HalunaRouteTrainer_Foster_EventScript::
 	trainerbattle_single TRAINER_FOSTER, HalunaRouteTrainer_Foster_Text_Intro, HalunaRouteTrainer_Foster_Text_Defeat
@@ -710,15 +707,14 @@ HalunaRouteTrainer_Foster_EventScript::
 	end
 
 HalunaRouteTrainer_Foster_Text_Intro:
-	.string "Der Strand aus Vulkanglas ist\n"
-	.string "mein Revier!$"
+	.string "The volcanic glass beach is my turf!$"
 
 HalunaRouteTrainer_Foster_Text_Defeat:
-	.string "Mein Feuer ist erloschen.$"
+	.string "My fire has gone out.$"
 
 HalunaRouteTrainer_Foster_Text_Post:
-	.string "Barschwa sehen aus wie Ameisen-\n"
-	.string "bären. Sie lieben Hitze!$"
+	.string "Heatmor look like anteaters. They love\n"
+	.string "heat!$"
 
 HalunaRouteTrainer_Lola1_EventScript::
 	trainerbattle_single TRAINER_LOLA_1, HalunaRouteTrainer_Lola1_Text_Intro, HalunaRouteTrainer_Lola1_Text_Defeat
@@ -726,15 +722,15 @@ HalunaRouteTrainer_Lola1_EventScript::
 	end
 
 HalunaRouteTrainer_Lola1_Text_Intro:
-	.string "Die Lagune ist warm, ich bin\n"
-	.string "heiß. Los geht's!$"
+	.string "The lagoon is warm, and I'm hot. Let's\n"
+	.string "go!$"
 
 HalunaRouteTrainer_Lola1_Text_Defeat:
-	.string "Abgekühlt…$"
+	.string "Cooled off…$"
 
 HalunaRouteTrainer_Lola1_Text_Post:
-	.string "Infernopod ist lang wie ein Zug.\n"
-	.string "Und heiß wie ein Ofen.$"
+	.string "Centiskorch is as long as a train. And\n"
+	.string "as hot as an oven.$"
 
 HalunaRouteTrainer_Austina_EventScript::
 	trainerbattle_single TRAINER_AUSTINA, HalunaRouteTrainer_Austina_Text_Intro, HalunaRouteTrainer_Austina_Text_Defeat
@@ -742,12 +738,12 @@ HalunaRouteTrainer_Austina_EventScript::
 	end
 
 HalunaRouteTrainer_Austina_Text_Intro:
-	.string "Das Wasser wird hier immer wärmer.\n"
-	.string "Perfekt zum Kämpfen!$"
+	.string "The water keeps getting warmer here.\n"
+	.string "Perfect for battling!$"
 
 HalunaRouteTrainer_Austina_Text_Defeat:
-	.string "Mir ist zu heiß geworden.$"
+	.string "I got too hot.$"
 
 HalunaRouteTrainer_Austina_Text_Post:
-	.string "Auf dem Glasstrand funkelt der\n"
-	.string "Sand wie Sterne.$"
+	.string "On Glass Beach the sand sparkles like\n"
+	.string "stars.$"

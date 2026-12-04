@@ -14,17 +14,17 @@ HalunaUrzeitwald_EventScript_Cooltrainer::
 	end
 
 HalunaUrzeitwald_Text_Sign:
-	.string "URZEITWALD\n"
-	.string "Achtung: wilde Drachen-Pokémon!$"
+	.string "PRIMEVAL FOREST\n"
+	.string "Warning: wild Dragon Pokémon!$"
 
 HalunaUrzeitwald_Text_Researcher:
-	.string "Dieser Wald hat sich seit Urzeiten\n"
-	.string "nicht verändert. Hier leben die\l"
-	.string "Vorfahren der stärksten Drachen.\p"
-	.string "Mit etwas Glück siehst du sogar\n"
-	.string "ein Dragoran oder Despotar!$"
+	.string "This forest hasn't changed since\n"
+	.string "ancient times. The ancestors of the\l"
+	.string "strongest dragons live here.\p"
+	.string "With a bit of luck, you might even see a\n"
+	.string "Dragonite or Tyranitar!$"
 
 HalunaUrzeitwald_Text_Cooltrainer:
-	.string "Ganz im Norden steht ein alter\n"
-	.string "Steinhügel. Er ist verschlossen,\l"
-	.string "aber man hört etwas darin…$"
+	.string "Far to the north stands an old stone\n"
+	.string "mound. It's sealed, but you can hear\l"
+	.string "something inside…$"

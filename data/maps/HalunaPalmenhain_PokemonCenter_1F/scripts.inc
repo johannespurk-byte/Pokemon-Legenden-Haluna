@@ -19,5 +19,5 @@ HalunaPalmenhain_PokemonCenter_1F_EventScript_Npc::
 	end
 
 HalunaPalmenhain_PokemonCenter_1F_Text_Npc:
-	.string "Meine Pokémon lieben die Blumen\n"
-	.string "hier. Sie riechen nach Sommer!$"
+	.string "My Pokémon love the flowers here. They\n"
+	.string "smell like summer!$"

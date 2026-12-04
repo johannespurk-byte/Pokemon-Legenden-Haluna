@@ -19,6 +19,6 @@ HalunaMuschelbucht_PokemonCenter_1F_EventScript_Npc::
 	end
 
 HalunaMuschelbucht_PokemonCenter_1F_Text_Npc:
-	.string "Ich warte hier auf die Fähre nach\n"
-	.string "Palmenhain. Oder war es die Fähre\l"
-	.string "zurück? Ich bin ganz verwirrt.$"
+	.string "I'm waiting for the ferry to Palmgrove.\n"
+	.string "Or was it the ferry back? I'm all\l"
+	.string "confused.$"

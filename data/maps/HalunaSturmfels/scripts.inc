@@ -10,11 +10,11 @@ HalunaSturmfels_EventScript_Hiker::
 	end
 
 HalunaSturmfels_Text_Scientist:
-	.string "Über Sturmfels blitzt es fast\n"
-	.string "jeden Tag. Die Elektro-Pokémon hier\l"
-	.string "laden sich an den Blitzen auf!$"
+	.string "Lightning strikes over Stormrock\n"
+	.string "almost every day. The Electric Pokémon\l"
+	.string "here charge up on it!$"
 
 HalunaSturmfels_Text_Hiker:
-	.string "Bei diesem Wetter fliegen nur\n"
-	.string "Kramurx und Krarmor. Selbst die\l"
-	.string "Wingull bleiben zu Hause.$"
+	.string "In weather like this, only Murkrow and\n"
+	.string "Corviknight fly. Even the Wingull stay\l"
+	.string "home.$"

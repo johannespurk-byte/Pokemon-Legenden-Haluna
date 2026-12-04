@@ -6,6 +6,5 @@ HalunaFallhoehe_House1_EventScript_Npc1::
 	end
 
 HalunaFallhoehe_House1_Text_Npc1:
-	.string "Von hier oben höre ich den\n"
-	.string "Wasserfall die ganze Nacht.\l"
-	.string "Das beste Schlaflied der Welt!$"
+	.string "Up here I hear the waterfall all night\n"
+	.string "long. The best lullaby in the world!$"

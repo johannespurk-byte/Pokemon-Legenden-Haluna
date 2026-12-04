@@ -19,5 +19,5 @@ HalunaSternenatoll_PokemonCenter_1F_EventScript_Npc::
 	end
 
 HalunaSternenatoll_PokemonCenter_1F_Text_Npc:
-	.string "Hier treffen sich die stärksten\n"
-	.string "Trainer des ganzen Archipels!$"
+	.string "The strongest Trainers of the whole\n"
+	.string "archipelago meet here!$"

@@ -44,11 +44,11 @@ HalunaMuschelbucht_Spielerhaus_2F_Movement_OutOfBed:
 	step_end
 
 HalunaMuschelbucht_Spielerhaus_2F_Text_WakeUp:
-	.string "Gääähn…\p"
-	.string "Die Sonne scheint schon ins Zimmer.\n"
-	.string "Zeit aufzustehen!$"
+	.string "Yaaawn…\p"
+	.string "The sun is already shining into the\n"
+	.string "room. Time to get up!$"
 
 HalunaMuschelbucht_Spielerhaus_2F_Text_Today:
-	.string "Heute ist der große Tag!\p"
-	.string "Professor Marino wartet im\n"
-	.string "Strandlabor auf mich.$"
+	.string "Today is the big day!\p"
+	.string "Professor Marino is waiting for me at\n"
+	.string "the Beach Lab.$"

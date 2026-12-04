@@ -2,7 +2,7 @@
 //
 // An anime-style opening that introduces the cast on scrolling stripes, timed to
 // mus_haluna_opening (144 BPM, one bar = 100 frames, tools/haluna_music/opening.py):
-//   bars  0-1  "Auf den Inseln von Haluna ..."     bars  2-3  the player (boy and girl)
+//   bars  0-1  "On the islands of Haluna ..."     bars  2-3  the player (boy and girl)
 //   bars  4-5  the partner Pokemon                  bars  6-7  rival Jonah
 //   bars  8-9  the eight island kings and queens    bars 10-11 the totem Pokemon (silhouettes)
 //   bars 12-13 Team Ebbe                            bars 14-15 the Gipfelliga
@@ -69,28 +69,28 @@ struct Theme
 
 // ------------------------------------------------------------------ data
 
-static const u8 sText_Intro1[]   = _("Auf den Inseln von Haluna …");
-static const u8 sText_Intro2[]   = _("… beginnt ein neues Abenteuer!");
-static const u8 sText_Player[]   = _("DEIN ABENTEUER");
-static const u8 sText_Partner[]  = _("DEIN PARTNER-POKéMON");
-static const u8 sText_Rival[]    = _("DEIN RIVALE JONAH");
-static const u8 sText_Koralia[]  = _("INSELKÖNIGIN KORALIA");
-static const u8 sText_Sandro[]   = _("INSELKÖNIG SANDRO");
-static const u8 sText_Helios[]   = _("INSELKÖNIG HELIOS");
-static const u8 sText_Falko[]    = _("INSELKÖNIG FALKO");
-static const u8 sText_Flora[]    = _("INSELKÖNIGIN FLORA");
-static const u8 sText_Rocco[]    = _("INSELKÖNIG ROCCO");
-static const u8 sText_Selene[]   = _("INSELKÖNIGIN SELENE");
-static const u8 sText_Perla[]    = _("INSELKÖNIGIN PERLA");
-static const u8 sText_Totems[]   = _("DIE HERRSCHER-POKéMON");
-static const u8 sText_Ebbe[]     = _("TEAM EBBE");
-static const u8 sText_Nox[]      = _("TOP VIER NOX");
-static const u8 sText_Mara[]     = _("TOP VIER MARA");
-static const u8 sText_Borea[]    = _("TOP VIER BOREA");
-static const u8 sText_Draco[]    = _("TOP VIER DRACO");
+static const u8 sText_Intro1[]   = _("On the islands of Haluna …");
+static const u8 sText_Intro2[]   = _("… a new adventure begins!");
+static const u8 sText_Player[]   = _("YOUR ADVENTURE");
+static const u8 sText_Partner[]  = _("YOUR PARTNER POKéMON");
+static const u8 sText_Rival[]    = _("YOUR RIVAL JONAH");
+static const u8 sText_Koralia[]  = _("ISLAND QUEEN KORALIA");
+static const u8 sText_Sandro[]   = _("ISLAND KING SANDRO");
+static const u8 sText_Helios[]   = _("ISLAND KING HELIOS");
+static const u8 sText_Falko[]    = _("ISLAND KING FALKO");
+static const u8 sText_Flora[]    = _("ISLAND QUEEN FLORA");
+static const u8 sText_Rocco[]    = _("ISLAND KING ROCCO");
+static const u8 sText_Selene[]   = _("ISLAND QUEEN SELENE");
+static const u8 sText_Perla[]    = _("ISLAND QUEEN PERLA");
+static const u8 sText_Totems[]   = _("THE TOTEM POKéMON");
+static const u8 sText_Ebbe[]     = _("TEAM EBB");
+static const u8 sText_Nox[]      = _("ELITE FOUR NOX");
+static const u8 sText_Mara[]     = _("ELITE FOUR MARA");
+static const u8 sText_Borea[]    = _("ELITE FOUR BOREA");
+static const u8 sText_Draco[]    = _("ELITE FOUR DRACO");
 static const u8 sText_Aurelia[]  = _("CHAMPION AURELIA");
-static const u8 sText_Guardian[] = _("DIE WÄCHTER VON HALUNA");
-static const u8 sText_Title[]    = _("POKéMON LEGENDEN HALUNA");
+static const u8 sText_Guardian[] = _("THE GUARDIANS OF HALUNA");
+static const u8 sText_Title[]    = _("POKéMON LEGENDS HALUNA");
 
 #define CUT(n) (8 * BAR + (n) * 25)
 #define TOTEM(n) (10 * BAR + (n) * 25)

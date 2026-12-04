@@ -19,6 +19,5 @@ HalunaFallhoehe_PokemonCenter_1F_EventScript_Npc::
 	end
 
 HalunaFallhoehe_PokemonCenter_1F_Text_Npc:
-	.string "In den Ruinen im Süden spukt es.\n"
-	.string "Ich habe ein Zwirrlicht in einer\l"
-	.string "alten Teetasse gesehen!$"
+	.string "The ruins to the south are haunted. I\n"
+	.string "saw a Sinistea in an old teacup!$"

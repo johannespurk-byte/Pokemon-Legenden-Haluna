@@ -11,10 +11,9 @@ HalunaRoute1_EventScript_BugCatcher::
 
 HalunaRoute1_Text_Sign:
 	.string "ROUTE 1\n"
-	.string "Süden: MUSCHELBUCHT\l"
-	.string "Osten: PALMENHAIN$"
+	.string "South: SHELLCOVE\l"
+	.string "East: PALMGROVE$"
 
 HalunaRoute1_Text_BugCatcher:
-	.string "Peppeck fliegt weg, sobald es mich\n"
-	.string "sieht. Aber Mangunior rennt direkt\l"
-	.string "auf mich zu!$"
+	.string "Pikipek flies away as soon as it sees\n"
+	.string "me. But Yungoos runs straight at me!$"

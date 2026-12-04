@@ -19,6 +19,5 @@ HalunaPerlendorf_PokemonCenter_1F_EventScript_Npc::
 	end
 
 HalunaPerlendorf_PokemonCenter_1F_Text_Npc:
-	.string "Nach dem Tauchen ruhen sich meine\n"
-	.string "Pokémon hier aus. Schwester Joy\l"
-	.string "kennt uns schon alle!$"
+	.string "After diving, my Pokémon rest here.\n"
+	.string "Nurse Joy knows all of us already!$"

@@ -234,13 +234,12 @@ const struct ItemInfo gItemsInfo[] =
 
     [ITEM_QUICK_BALL] =
     {
-        .name = ITEM_NAME("Flottball"),
-        .pluralName = ITEM_PLURAL_NAME("Flottbälle"),
+        .name = ITEM_NAME("Quick Ball"),
         .price = 1000,
         .description = COMPOUND_STRING(
-            "Ein Ball, der zu\n"
-            "Kampfbeginn besser\n"
-            "funktioniert."),
+            "A Ball that works\n"
+            "better at the\n"
+            "start of a battle."),
         .pocket = POCKET_POKE_BALLS,
         .type = ITEM_USE_BAG_MENU,
         .battleUsage = EFFECT_ITEM_THROW_BALL,
@@ -13751,13 +13750,13 @@ const struct ItemInfo gItemsInfo[] =
 
     [ITEM_SHINY_CHARM] =
     {
-        .name = ITEM_NAME("Schillerpin"),
+        .name = ITEM_NAME("Shiny Charm"),
         .price = 0,
         .importance = 1,
         .description = COMPOUND_STRING(
-            "Erhöht die Chance,\n"
-            "schillernde\n"
-            "Pokémon zu finden."),
+            "Increases the\n"
+            "chance of finding\n"
+            "Shiny Pokémon."),
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -13883,13 +13882,13 @@ const struct ItemInfo gItemsInfo[] =
     // Pokemon Legenden Haluna: heals the whole party, recharged at Pokemon Centers
     [ITEM_POKE_VIAL] =
     {
-        .name = ITEM_NAME("Poké-Phiole"),
+        .name = ITEM_NAME("Poké Vial"),
         .price = 0,
         .importance = 1,
         .description = COMPOUND_STRING(
-            "Heilt das ganze\n"
-            "Team. Lädt sich im\n"
-            "POKéMON-CENTER auf."),
+            "Heals your whole\n"
+            "team. Refills at a\n"
+            "POKéMON CENTER."),
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_PokeVial,

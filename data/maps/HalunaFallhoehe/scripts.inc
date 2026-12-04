@@ -23,18 +23,18 @@ HalunaFallhoehe_EventScript_Sailor::
 	end
 
 HalunaFallhoehe_Text_TownSign:
-	.string "FALLHÖHE\n"
-	.string "“Wo der Nebel vom Wasserfall kommt.”$"
+	.string "FALLTOP\n"
+	.string "“Where the mist comes from the falls.”$"
 
 HalunaFallhoehe_Text_Fisherman:
-	.string "Im Becken unter dem Wasserfall\n"
-	.string "schwimmen sogar Barschuft!$"
+	.string "Even Basculin swim in the pool below\n"
+	.string "the waterfall!$"
 
 HalunaFallhoehe_Text_Girl:
-	.string "Der Nebel hier kommt vom Wasserfall.\n"
-	.string "Im Wald dahinter wird er noch\l"
-	.string "dichter. Verlauf dich nicht!$"
+	.string "The mist here comes from the waterfall.\n"
+	.string "In the forest behind it, it gets even\l"
+	.string "thicker. Don't get lost!$"
 
 HalunaFallhoehe_Text_Sailor:
-	.string "Die Fähre zurück nach Thermalstadt\n"
-	.string "fährt, sobald sich der Nebel lichtet.$"
+	.string "The ferry back to Thermal City leaves\n"
+	.string "as soon as the mist clears.$"

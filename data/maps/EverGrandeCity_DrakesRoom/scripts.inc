@@ -62,15 +62,15 @@ EverGrandeCity_DrakesRoom_EventScript_Defeated::
 	end
 
 EverGrandeCity_DrakesRoom_Text_IntroSpeech:
-	.string "Ich bin DRACO, der Stärkste der\n"
-	.string "TOP VIER.\p"
-	.string "Drachen-Pokémon sind stolz und\n"
-	.string "wild. Nur wer ihnen Respekt\l"
-	.string "zeigt, kann sie führen.\p"
-	.string "Hast du, was ein Trainer braucht?$"
+	.string "I'm DRACO, the strongest of the\n"
+	.string "ELITE FOUR.\p"
+	.string "Dragon Pokémon are proud and\n"
+	.string "wild. Only those who show\l"
+	.string "them respect can lead them.\p"
+	.string "Do you have what a Trainer needs?$"
 EverGrandeCity_DrakesRoom_Text_Defeat:
-	.string "Großartig! Du hast es dir\n"
-	.string "verdient.$"
+	.string "Magnificent! You have earned\n"
+	.string "this.$"
 EverGrandeCity_DrakesRoom_Text_PostBattleSpeech:
-	.string "Geh weiter. Hinter dieser Tür\n"
-	.string "wartet der CHAMP von Haluna.$"
+	.string "Go on. Behind this door awaits\n"
+	.string "the CHAMPION of Haluna.$"

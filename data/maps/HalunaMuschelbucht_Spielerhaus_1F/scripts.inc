@@ -6,6 +6,6 @@ HalunaMuschelbucht_Spielerhaus_1F_EventScript_Npc1::
 	end
 
 HalunaMuschelbucht_Spielerhaus_1F_Text_Npc1:
-	.string "Na, Schatz? Der Professor im\n"
-	.string "Strand-Labor hat nach dir gefragt.\l"
-	.string "Geh doch mal vorbei!$"
+	.string "Hi, sweetie! The professor at the Beach\n"
+	.string "Lab was asking about you. Why don't\l"
+	.string "you stop by?$"

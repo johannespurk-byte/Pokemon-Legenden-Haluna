@@ -6,14 +6,14 @@ HalunaAschental_House2_EventScript_Npc1::
 	end
 
 HalunaAschental_House2_Text_Npc1:
-	.string "Ich messe die Beben des Vulkans.\n"
-	.string "Seit ein paar Tagen grollt er\l"
-	.string "lauter als sonst ...$"
+	.string "I measure the volcano's tremors. For a\n"
+	.string "few days now it's been rumbling louder\l"
+	.string "than usual…$"
 
 HalunaAschental_House2_EventScript_Npc2::
 	msgbox HalunaAschental_House2_Text_Npc2, MSGBOX_NPC
 	end
 
 HalunaAschental_House2_Text_Npc2:
-	.string "Papa sagt, im Glutkrater wohnt\n"
-	.string "ein riesiges Turtonator!$"
+	.string "Dad says a giant Turtonator lives in\n"
+	.string "Ember Crater!$"

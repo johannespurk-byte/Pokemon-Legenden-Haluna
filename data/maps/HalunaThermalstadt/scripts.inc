@@ -27,23 +27,22 @@ HalunaThermalstadt_EventScript_Girl::
 	end
 
 HalunaThermalstadt_Text_CitySign:
-	.string "THERMALSTADT\n"
-	.string "“Heiße Quellen für Mensch und Pokémon.”$"
+	.string "THERMAL CITY\n"
+	.string "“Hot springs for people and Pokémon.”$"
 
 HalunaThermalstadt_Text_Bather:
-	.string "Ahhh ... Die Quellen werden direkt\n"
-	.string "vom Vulkan geheizt. Herrlich!$"
+	.string "Ahhh… The springs are heated directly\n"
+	.string "by the volcano. Wonderful!$"
 
 HalunaThermalstadt_Text_Gentleman:
-	.string "Thermalstadt ist der berühmteste\n"
-	.string "Kurort des Haluna-Archipels.\l"
-	.string "Sogar Pokémon kommen zum Baden!$"
+	.string "Thermal City is the most famous spa\n"
+	.string "town in the Haluna Archipelago. Even\l"
+	.string "Pokémon come to bathe!$"
 
 HalunaThermalstadt_Text_Sailor:
-	.string "Südlich von hier liegt Route 4.\n"
-	.string "Dahinter der Nebel über der\l"
-	.string "Nebelwaldinsel.$"
+	.string "Route 4 lies south of here. Beyond it,\n"
+	.string "the mist over Mistwood Isle.$"
 
 HalunaThermalstadt_Text_Girl:
-	.string "Ein Togedemaru hat sich in der\n"
-	.string "Quelle eingerollt und schläft!$"
+	.string "A Togedemaru curled up in the spring\n"
+	.string "and fell asleep!$"

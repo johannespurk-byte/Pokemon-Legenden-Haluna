@@ -6,5 +6,5 @@ HalunaLianendorf_House2_EventScript_Npc1::
 	end
 
 HalunaLianendorf_House2_Text_Npc1:
-	.string "Squawkabilly klauen hier alles,\n"
-	.string "was glänzt. Sogar meine Brille!$"
+	.string "Squawkabilly steal anything shiny\n"
+	.string "around here. Even my glasses!$"

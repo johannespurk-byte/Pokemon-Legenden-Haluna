@@ -6,6 +6,6 @@ HalunaBluetenhain_House2_EventScript_Npc1::
 	end
 
 HalunaBluetenhain_House2_Text_Npc1:
-	.string "Hisui-Silvarro tanzen nur im\n"
-	.string "Morgentau. Steh früh auf, wenn\l"
-	.string "du eines sehen willst!$"
+	.string "Hisuian Decidueye only dance in the\n"
+	.string "morning dew. Get up early if you want to\l"
+	.string "see one!$"

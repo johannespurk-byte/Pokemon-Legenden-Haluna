@@ -36,45 +36,44 @@ HalunaStory_Reef_Leader::
 	end
 
 HalunaStory_Reef_Text_Grunt1Intro:
-	.string "He! Hier wird gebohrt! Team Ebbe\n"
-	.string "braucht diese Korallen!$"
+	.string "Hey! We're drilling here! Team Ebb\n"
+	.string "needs this coral!$"
 
 HalunaStory_Reef_Text_Grunt1Defeat:
-	.string "Mist! Ein Kind hat mich besiegt!$"
+	.string "Darn! A kid beat me!$"
 
 HalunaStory_Reef_Text_Grunt1Post:
-	.string "Wenn das Meer weg ist, bauen wir\n"
-	.string "hier eine neue Insel. Nur für uns!$"
+	.string "Once the sea is gone, we'll build a new\n"
+	.string "island here. Just for us!$"
 
 HalunaStory_Reef_Text_Grunt2Intro:
-	.string "Team Ebbe zieht das Meer zurück!\n"
-	.string "Und du störst dabei!$"
+	.string "Team Ebb is pushing back the sea! And\n"
+	.string "you're in the way!$"
 
 HalunaStory_Reef_Text_Grunt2Defeat:
-	.string "Ich gehe unter…$"
+	.string "I'm going under…$"
 
 HalunaStory_Reef_Text_Grunt2Post:
-	.string "Unser Truppführer steht am Bohrer.\n"
-	.string "Den schlägst du nie!$"
+	.string "Our squad leader is at the drill. You'll\n"
+	.string "never beat him!$"
 
 HalunaStory_Reef_Text_LeaderIntro:
-	.string "Wer stört hier unsere Arbeit?\p"
-	.string "Wir sind TEAM EBBE! Wir drängen\n"
-	.string "das Meer zurück und gewinnen neues\l"
-	.string "Land für den Archipel.\p"
-	.string "Diese Korallen sind wertvoll. Und\n"
-	.string "du stehst im Weg!$"
+	.string "Who's disturbing our work?\p"
+	.string "We are TEAM EBB! We push back the sea\n"
+	.string "and win new land for the archipelago.\p"
+	.string "This coral is valuable. And you're in\n"
+	.string "the way!$"
 
 HalunaStory_Reef_Text_LeaderDefeat:
-	.string "Unmöglich! Rückzug, alle!$"
+	.string "Impossible! Everyone, retreat!$"
 
 HalunaStory_Reef_Text_LeaderRetreat:
-	.string "Das wird Admiralin MARINA nicht\n"
-	.string "gefallen… Wir sehen uns wieder!$"
+	.string "Admin MARINA won't like this… We'll\n"
+	.string "meet again!$"
 
 HalunaStory_Reef_Text_Gone:
-	.string "Team Ebbe hat das Korallenriff\n"
-	.string "verlassen. Das Riff ist gerettet!$"
+	.string "Team Ebb has left the Coral Reef. The\n"
+	.string "reef is saved!$"
 
 @ ---------------------------------------------------------------- Kapitel 3: Thermalstadt / Glutkrater
 HalunaStory_Thermal_Block::
@@ -119,63 +118,58 @@ HalunaStory_Crater_Marina::
 	end
 
 HalunaStory_Thermal_Text_Block:
-	.string "EBBE-RÜPEL: Halt! Der Hafen ist\n"
-	.string "gesperrt! Befehl von Admiralin\l"
-	.string "MARINA.\p"
-	.string "Sie ist oben im Glutkrater. Da\n"
-	.string "hast du nichts verloren!$"
+	.string "EBB GRUNT: Stop! The harbor is closed!\n"
+	.string "Orders from Admin MARINA.\p"
+	.string "She's up in Ember Crater. You've got no\n"
+	.string "business there!$"
 
 HalunaStory_Crater_Text_Grunt1Intro:
-	.string "Die Hitze hier oben ist perfekt.\n"
-	.string "Damit verdampfen wir das Meer!$"
+	.string "The heat up here is perfect. We'll use\n"
+	.string "it to boil away the sea!$"
 
 HalunaStory_Crater_Text_Grunt1Defeat:
-	.string "Ich habe mich verbrannt!$"
+	.string "I got burned!$"
 
 HalunaStory_Crater_Text_Grunt1Post:
-	.string "Admiralin MARINA steht am Lavasee.\n"
-	.string "Die schaffst du nie!$"
+	.string "Admin MARINA is at the lava lake. You'll\n"
+	.string "never beat her!$"
 
 HalunaStory_Crater_Text_Grunt2Intro:
-	.string "Noch so ein Kind? Diesmal lassen\n"
-	.string "wir dich nicht durch!$"
+	.string "Another kid? This time we won't let you\n"
+	.string "through!$"
 
 HalunaStory_Crater_Text_Grunt2Defeat:
-	.string "Ich schmelze dahin…$"
+	.string "I'm melting…$"
 
 HalunaStory_Crater_Text_Grunt2Post:
-	.string "Ohne Wasser gibt es mehr Land.\n"
-	.string "Ist doch logisch, oder?$"
+	.string "Less water means more land. It's only\n"
+	.string "logical, right?$"
 
 HalunaStory_Crater_Text_MarinaIntro:
-	.string "MARINA: Du bist also das Kind, das\n"
-	.string "unsere Leute am Korallenriff\l"
-	.string "vertrieben hat.\p"
-	.string "Ich bin MARINA, Admiralin von\n"
-	.string "TEAM EBBE.\p"
-	.string "Kapitän GRAUWAL will das Meer\n"
-	.string "zurückdrängen, damit der Archipel\l"
-	.string "wachsen kann.\p"
-	.string "Die Hitze dieses Kraters ist der\n"
-	.string "Schlüssel. Ich lasse dich nicht\l"
-	.string "stören!$"
+	.string "MARINA: So you're the kid who drove our\n"
+	.string "people away from the Coral Reef.\p"
+	.string "I'm MARINA, Admin of TEAM EBB.\p"
+	.string "Captain GRAYWHALE wants to push back\n"
+	.string "the sea so the archipelago can grow.\p"
+	.string "The heat of this crater is the key. I\n"
+	.string "won't let you interfere!$"
 
 HalunaStory_Crater_Text_MarinaDefeat:
-	.string "Du bist stärker, als ich dachte…$"
+	.string "You're stronger than I thought…$"
 
 HalunaStory_Crater_Text_MarinaAfter:
-	.string "MARINA: Der Krater ist zu heiß für\n"
-	.string "unsere Maschinen. Rückzug!\p"
-	.string "Aber unser Plan ist nicht vorbei.\n"
-	.string "In den alten Ruinen des Nebelwalds\l"
-	.string "liegt der GEZEITENSTEIN…\p"
-	.string "Mit ihm beherrscht man Ebbe und\n"
-	.string "Flut. Wir sehen uns wieder!$"
+	.string "MARINA: The crater is too hot for our\n"
+	.string "machines. Retreat!\p"
+	.string "But our plan isn't over. In the old\n"
+	.string "ruins of the Mistwood lies the TIDE\l"
+	.string "STONE…\p"
+	.string "Whoever holds it rules the tides. We'll\n"
+	.string "meet again!$"
 
 HalunaStory_Crater_Text_Gone:
-	.string "Team Ebbe hat den Glutkrater\n"
-	.string "verlassen. Auch der Hafen von\l"
-	.string "Thermalstadt ist wieder frei!$"
+	.string "Team Ebb has left Ember Crater. The\n"
+	.string "harbor of Thermal City is open again,\l"
+	.string "too!$"
 
 @ ---------------------------------------------------------------- Kapitel 4: Dschungelruinen / Lianendorf
 HalunaStory_Ruins_Grunt1::
@@ -206,49 +200,46 @@ HalunaStory_Ruins_Leader::
 	end
 
 HalunaStory_Ruins_Text_Grunt1Intro:
-	.string "Diese Ruinen gehören jetzt Team\n"
-	.string "Ebbe! Verschwinde!$"
+	.string "These ruins belong to Team Ebb now! Get\n"
+	.string "lost!$"
 
 HalunaStory_Ruins_Text_Grunt1Defeat:
-	.string "Verschüttet wie die alten Ruinen…$"
+	.string "Buried like the old ruins…$"
 
 HalunaStory_Ruins_Text_Grunt1Post:
-	.string "Wir suchen etwas Wertvolles. Mehr\n"
-	.string "verrate ich nicht!$"
+	.string "We're looking for something valuable.\n"
+	.string "That's all I'm telling you!$"
 
 HalunaStory_Ruins_Text_Grunt2Intro:
-	.string "Die Geister hier machen mir Angst.\n"
-	.string "Du aber nicht!$"
+	.string "The ghosts here scare me. But you\n"
+	.string "don't!$"
 
 HalunaStory_Ruins_Text_Grunt2Defeat:
-	.string "Buuh… Ich gebe auf!$"
+	.string "Boo… I give up!$"
 
 HalunaStory_Ruins_Text_Grunt2Post:
-	.string "Unser Truppführer ist ganz hinten\n"
-	.string "in der großen Halle.$"
+	.string "Our squad leader is all the way in the\n"
+	.string "back of the great hall.$"
 
 HalunaStory_Ruins_Text_LeaderIntro:
-	.string "Endlich! Hier in der Wand liegt er:\n"
-	.string "der GEZEITENSTEIN!\p"
-	.string "Mit diesem Stein kann Kapitän\n"
-	.string "GRAUWAL Ebbe und Flut lenken.\p"
-	.string "Und du willst uns aufhalten?\n"
-	.string "Das wollen wir sehen!$"
+	.string "At last! Here it is, in the wall: the TIDE\n"
+	.string "STONE!\p"
+	.string "With this stone, Captain GRAYWHALE can\n"
+	.string "control the tides.\p"
+	.string "And you want to stop us? We'll see\n"
+	.string "about that!$"
 
 HalunaStory_Ruins_Text_LeaderDefeat:
-	.string "Egal! Ich habe, was ich wollte!$"
+	.string "Whatever! I've got what I came for!$"
 
 HalunaStory_Ruins_Text_LeaderAfter:
-	.string "Du hast gewonnen, aber der Stein\n"
-	.string "gehört uns!\p"
-	.string "Wir bringen ihn zu Kapitän GRAUWAL\n"
-	.string "in unser Versteck auf der\l"
-	.string "Sichelinsel. Viel Glück beim\l"
-	.string "Suchen!$"
+	.string "You won, but the stone is ours!\p"
+	.string "We're taking it to Captain GRAYWHALE\n"
+	.string "at our hideout on Sickle Isle. Good luck\l"
+	.string "finding it!$"
 
 HalunaStory_Ruins_Text_Gone:
-	.string "Team Ebbe ist mit dem\n"
-	.string "GEZEITENSTEIN geflohen!$"
+	.string "Team Ebb escaped with the TIDE STONE!$"
 
 HalunaStory_Lianendorf_Jonah::
 	lock
@@ -288,28 +279,24 @@ HalunaStory_Lianendorf_JonahWaiting::
 	end
 
 HalunaStory_Lianendorf_Text_JonahWaiting:
-	.string "JONAH: {PLAYER}! Ich habe Leute in\n"
-	.string "grauen Jacken gesehen. Sie sind in\l"
-	.string "die Dschungelruinen gegangen!\p"
-	.string "Der Eingang liegt auf Route 5.\n"
-	.string "Sei vorsichtig!$"
+	.string "JONAH: {PLAYER}! I saw people in gray\n"
+	.string "jackets. They went into the Jungle\l"
+	.string "Ruins!\p"
+	.string "The entrance is on Route 5. Be careful!$"
 
 HalunaStory_Lianendorf_Text_JonahChallenge:
-	.string "JONAH: Team Ebbe hat einen Stein\n"
-	.string "aus den Ruinen gestohlen? So ein\l"
-	.string "Mist!\p"
-	.string "Dann müssen wir beide noch stärker\n"
-	.string "werden. Los, ein Trainingskampf!$"
+	.string "JONAH: Team Ebb stole a stone from the\n"
+	.string "ruins? That's awful!\p"
+	.string "Then we both have to get even\n"
+	.string "stronger. Come on, a training battle!$"
 
 HalunaStory_Lianendorf_Text_JonahDefeat:
-	.string "Du wirst immer besser, {PLAYER}!$"
+	.string "You keep getting better, {PLAYER}!$"
 
 HalunaStory_Lianendorf_Text_JonahAfter:
-	.string "JONAH: Ich habe Boote von Team\n"
-	.string "Ebbe gesehen. Sie fuhren nach\l"
-	.string "Westen, zur Sichelinsel.\p"
-	.string "Ich fahre schon mal vor. Wir sehen\n"
-	.string "uns dort!$"
+	.string "JONAH: I saw Team Ebb's boats. They\n"
+	.string "were heading west, to Sickle Isle.\p"
+	.string "I'll go on ahead. See you there!$"
 
 @ ---------------------------------------------------------------- Kapitel 5: Versteck in der Salzhoehle / Sternhafen
 HalunaStory_Sternhafen_Block::
@@ -373,81 +360,76 @@ HalunaStory_Hideout_Grauwal::
 	end
 
 HalunaStory_Sternhafen_Text_Block:
-	.string "EBBE-RÜPEL: Hier fährt niemand\n"
-	.string "raus! Unsere Boote sperren den\l"
-	.string "Hafen.\p"
-	.string "Befehl von Kapitän GRAUWAL aus\n"
-	.string "unserem Versteck in der Salzhöhle!$"
+	.string "EBB GRUNT: Nobody sails out of here!\n"
+	.string "Our boats are blocking the harbor.\p"
+	.string "Orders from Captain GRAYWHALE at our\n"
+	.string "hideout in the Salt Cave!$"
 
 HalunaStory_Hideout_Text_Grunt1Intro:
-	.string "Ein Eindringling im Versteck!\n"
-	.string "Alarm! Alarm!$"
+	.string "An intruder in the hideout! Alarm!\n"
+	.string "Alarm!$"
 
 HalunaStory_Hideout_Text_GruntDefeat:
-	.string "Das wird der Kapitän nicht mögen…$"
+	.string "The Captain won't like this…$"
 
 HalunaStory_Hideout_Text_Grunt1Post:
-	.string "Aus dem Salz hier bauen wir Dämme.\n"
-	.string "Damit halten wir das Meer zurück!$"
+	.string "We build dams from the salt here. With\n"
+	.string "them we'll hold back the sea!$"
 
 HalunaStory_Hideout_Text_Grunt2Intro:
-	.string "Du kommst nicht an Admiralin\n"
-	.string "MARINA vorbei!$"
+	.string "You won't get past Admin MARINA!$"
 
 HalunaStory_Hideout_Text_Grunt2Post:
-	.string "Die Admiralin bewacht den Gang zur\n"
-	.string "Kristallkammer.$"
+	.string "The Admin is guarding the passage to\n"
+	.string "the Crystal Chamber.$"
 
 HalunaStory_Hideout_Text_Grunt3Intro:
-	.string "Hinter mir wartet Kapitän\n"
-	.string "GRAUWAL. Keinen Schritt weiter!$"
+	.string "Captain GRAYWHALE is waiting behind me.\n"
+	.string "Not one step further!$"
 
 HalunaStory_Hideout_Text_Grunt3Post:
-	.string "Der Kapitän hat den Stein schon in\n"
-	.string "der Hand…$"
+	.string "The Captain already has the stone in\n"
+	.string "his hand…$"
 
 HalunaStory_Hideout_Text_MarinaIntro:
-	.string "MARINA: Du schon wieder.\p"
-	.string "Kapitän GRAUWAL setzt gerade den\n"
-	.string "GEZEITENSTEIN ein. Dann weicht das\l"
-	.string "Meer für immer zurück!\p"
-	.string "Diesmal halte ich dich auf!$"
+	.string "MARINA: You again.\p"
+	.string "Captain GRAYWHALE is using the TIDE\n"
+	.string "STONE right now. Then the sea will\l"
+	.string "recede forever!\p"
+	.string "This time I'll stop you!$"
 
 HalunaStory_Hideout_Text_MarinaDefeat:
-	.string "Schon wieder verloren…$"
+	.string "Lost again…$"
 
 HalunaStory_Hideout_Text_MarinaAfter:
-	.string "MARINA: Geh nur. Der Kapitän wird\n"
-	.string "dir zeigen, wie stark das Meer\l"
-	.string "wirklich ist.$"
+	.string "MARINA: Go ahead. The Captain will show\n"
+	.string "you how strong the sea really is.$"
 
 HalunaStory_Hideout_Text_GrauwalIntro:
-	.string "GRAUWAL: So, du bist also das Kind,\n"
-	.string "das meine Pläne durchkreuzt.\p"
-	.string "Ich bin Kapitän GRAUWAL. Vierzig\n"
-	.string "Jahre bin ich zur See gefahren.\p"
-	.string "Das Meer hat mir alles genommen.\n"
-	.string "Jetzt nehme ich mir Land zurück!\p"
-	.string "Mit dem GEZEITENSTEIN lenke ich\n"
-	.string "Ebbe und Flut. Zeig mir, ob du\l"
-	.string "stärker bist als die Gezeiten!$"
+	.string "GRAYWHALE: So you're the kid who keeps\n"
+	.string "ruining my plans.\p"
+	.string "I am Captain GRAYWHALE. For forty\n"
+	.string "years I sailed the seas.\p"
+	.string "The sea took everything from me. Now\n"
+	.string "I'm taking land back!\p"
+	.string "With the TIDE STONE I control the\n"
+	.string "tides. Show me if you're stronger than\l"
+	.string "the tides!$"
 
 HalunaStory_Hideout_Text_GrauwalDefeat:
-	.string "Die Flut… kehrt zurück.$"
+	.string "The tide… is coming back.$"
 
 HalunaStory_Hideout_Text_GrauwalAfter:
-	.string "GRAUWAL: Der Stein antwortet mir\n"
-	.string "nicht. Er gehorcht nur den\l"
-	.string "Wächtern des Archipels.\p"
-	.string "Vielleicht… habe ich das Meer nie\n"
-	.string "verstanden.\p"
-	.string "Team Ebbe gibt auf. Unsere Boote\n"
-	.string "verlassen Sternhafen noch heute.$"
+	.string "GRAYWHALE: The stone doesn't answer\n"
+	.string "me. It only obeys the guardians of the\l"
+	.string "archipelago.\p"
+	.string "Maybe… I never understood the sea.\p"
+	.string "Team Ebb gives up. Our boats will leave\n"
+	.string "Starhaven this very day.$"
 
 HalunaStory_Hideout_Text_Gone:
-	.string "Team Ebbe hat das Versteck\n"
-	.string "verlassen. Der Hafen von Sternhafen\l"
-	.string "ist wieder frei!$"
+	.string "Team Ebb has left the hideout. The\n"
+	.string "harbor of Starhaven is open again!$"
 
 HalunaStory_Sternhafen_Jonah::
 	lock
@@ -487,26 +469,26 @@ HalunaStory_Sternhafen_JonahWaiting::
 	end
 
 HalunaStory_Sternhafen_Text_JonahWaiting:
-	.string "JONAH: {PLAYER}, du bist auch hier!\n"
-	.string "Team Ebbe sperrt den Hafen.\p"
-	.string "Ihr Versteck soll in der Salzhöhle\n"
-	.string "sein. Der Eingang liegt in der\l"
-	.string "Wüste auf Route 7.$"
+	.string "JONAH: {PLAYER}, you're here too! Team\n"
+	.string "Ebb is blocking the harbor.\p"
+	.string "Their hideout is supposed to be in the\n"
+	.string "Salt Cave. The entrance is in the\l"
+	.string "desert on Route 7.$"
 
 HalunaStory_Sternhafen_Text_JonahChallenge:
-	.string "JONAH: Du hast Kapitän GRAUWAL\n"
-	.string "besiegt? Du bist unglaublich!\p"
-	.string "Bevor du zur Himmelsinsel fährst,\n"
-	.string "will ich es noch einmal wissen!$"
+	.string "JONAH: You beat Captain GRAYWHALE?\n"
+	.string "You're incredible!\p"
+	.string "Before you head to Sky Isle, I want to\n"
+	.string "test myself one more time!$"
 
 HalunaStory_Sternhafen_Text_JonahDefeat:
-	.string "Wow… Du bist bereit für die Liga!$"
+	.string "Wow… You're ready for the League!$"
 
 HalunaStory_Sternhafen_Text_JonahAfter:
-	.string "JONAH: Hinter Route 8 liegt die\n"
-	.string "Himmelsinsel mit der Gipfelliga.\p"
-	.string "Ich trainiere am Himmelspfad. Wir\n"
-	.string "sehen uns dort, {PLAYER}!$"
+	.string "JONAH: Beyond Route 8 lies Sky Isle\n"
+	.string "with the Summit League.\p"
+	.string "I'll be training on the Sky Path. See\n"
+	.string "you there, {PLAYER}!$"
 
 @ ---------------------------------------------------------------- Kapitel 6: Himmelspfad
 HalunaStory_Himmelspfad_Jonah::
@@ -543,25 +525,23 @@ HalunaStory_Himmelspfad_JonahAfter::
 	end
 
 HalunaStory_Himmelspfad_Text_JonahChallenge:
-	.string "JONAH: Da bist du ja, {PLAYER}!\p"
-	.string "Seit Muschelbucht sind wir\n"
-	.string "zusammen gereist. Jede Insel, jede\l"
-	.string "Prüfung, sogar Team Ebbe…\p"
-	.string "Bevor du in die Gipfelliga gehst,\n"
-	.string "will ich ein letztes Mal gegen\l"
-	.string "dich kämpfen. Mit allem, was ich\l"
-	.string "habe!$"
+	.string "JONAH: There you are, {PLAYER}!\p"
+	.string "We've traveled together since\n"
+	.string "Shellcove. Every island, every trial,\l"
+	.string "even Team Ebb…\p"
+	.string "Before you enter the Summit League, I\n"
+	.string "want to battle you one last time. With\l"
+	.string "everything I've got!$"
 
 HalunaStory_Himmelspfad_Text_JonahDefeat:
-	.string "Du bist einfach der Beste!$"
+	.string "You're simply the best!$"
 
 HalunaStory_Himmelspfad_Text_JonahAfter:
-	.string "JONAH: Ich habe verloren, aber\n"
-	.string "ich bin stolz auf dich.\p"
-	.string "Geh jetzt zur Gipfelliga und werde\n"
-	.string "CHAMP des Haluna-Archipels!\p"
-	.string "Ich warte unten in Muschelbucht\n"
-	.string "und feuere dich an!$"
+	.string "JONAH: I lost, but I'm proud of you.\p"
+	.string "Now go to the Summit League and become\n"
+	.string "CHAMPION of the Haluna Archipelago!\p"
+	.string "I'll be waiting down in Shellcove,\n"
+	.string "cheering you on!$"
 
 @ ---------------------------------------------------------------- Post-Game: Sternenatoll
 HalunaStory_Atoll_Grauwal::
@@ -586,30 +566,30 @@ HalunaStory_Atoll_Marina::
 	end
 
 HalunaStory_Atoll_Text_Grauwal:
-	.string "GRAUWAL: Ah, der neue CHAMP.\p"
-	.string "Ich wollte dem Meer Land abringen.\n"
-	.string "Dabei hätte ich fast zerstört,\l"
-	.string "was den Archipel ausmacht.\p"
-	.string "Es tut mir leid. Team Ebbe hilft\n"
-	.string "jetzt, die Korallenriffe zu heilen.\p"
-	.string "Nimm das. Im WÄCHTERSCHREIN hinter\n"
-	.string "dem Urzeitwald wirst du es\l"
-	.string "brauchen.$"
+	.string "GRAYWHALE: Ah, the new CHAMPION.\p"
+	.string "I wanted to wrest land from the sea. In\n"
+	.string "doing so, I nearly destroyed what\l"
+	.string "makes the archipelago special.\p"
+	.string "I'm sorry. Team Ebb is now helping to\n"
+	.string "heal the coral reefs.\p"
+	.string "Take this. You'll need it in the\n"
+	.string "GUARDIAN SHRINE beyond the Primeval\l"
+	.string "Forest.$"
 
 HalunaStory_Atoll_Text_GrauwalGift:
-	.string "GRAUWAL: Die vier Wächter haben den\n"
-	.string "GEZEITENSTEIN zu sich genommen.\p"
-	.string "Wenn sie dich als würdig ansehen,\n"
-	.string "beruhigt sich das Meer für immer.$"
+	.string "GRAYWHALE: The four guardians have\n"
+	.string "taken the TIDE STONE.\p"
+	.string "If they deem you worthy, the sea will be\n"
+	.string "calm forever.$"
 
 HalunaStory_Atoll_Text_GrauwalAfter:
-	.string "GRAUWAL: Das Meer gibt und nimmt.\n"
-	.string "Das habe ich jetzt verstanden.$"
+	.string "GRAYWHALE: The sea gives and the sea\n"
+	.string "takes. Now I understand that.$"
 
 HalunaStory_Atoll_Text_Marina:
-	.string "MARINA: Wir haben unsere grauen\n"
-	.string "Jacken abgelegt. Jetzt pflanzen\l"
-	.string "wir Korallen statt sie abzubauen.$"
+	.string "MARINA: We've taken off our gray\n"
+	.string "jackets. Now we plant coral instead of\l"
+	.string "mining it.$"
 
 @ ---------------------------------------------------------------- Kapitel 2: Palmenhain
 HalunaStory_Palmenhain_Sailor::
@@ -636,29 +616,27 @@ HalunaStory_Palmenhain_SailorAfter::
 	end
 
 HalunaStory_Palmenhain_Text_SailorHelp:
-	.string "Hilfe! Leute in grauen Jacken\n"
-	.string "bohren drüben am Korallenriff!\p"
-	.string "Sie nennen sich TEAM EBBE. Kannst\n"
-	.string "du sie aufhalten? Das Riff liegt\l"
-	.string "östlich von Muschelbucht.$"
+	.string "Help! People in gray jackets are\n"
+	.string "drilling over at the Coral Reef!\p"
+	.string "They call themselves TEAM EBB. Can you\n"
+	.string "stop them? The reef lies east of\l"
+	.string "Shellcove.$"
 
 HalunaStory_Palmenhain_Text_SailorThanks:
-	.string "Du hast Team Ebbe vertrieben!\n"
-	.string "Das Riff ist gerettet!\p"
-	.string "Als Dank bekommst du das hier.\n"
-	.string "Damit kommst du übers Meer!$"
+	.string "You drove off Team Ebb! The reef is\n"
+	.string "saved!\p"
+	.string "As thanks, take this. With it you can\n"
+	.string "cross the sea!$"
 
 HalunaStory_Palmenhain_Text_SailorSurf:
-	.string "Das ist SURFER. Mit dem SIEGEL von\n"
-	.string "KORALIA darfst du es außerhalb von\l"
-	.string "Kämpfen einsetzen.\p"
-	.string "Route 2 führt östlich übers Meer\n"
-	.string "zur Glutinsel!$"
+	.string "That's SURF. With KORALIA's SEAL, you\n"
+	.string "may use it outside of battle.\p"
+	.string "Route 2 leads east across the sea to\n"
+	.string "Ember Isle!$"
 
 HalunaStory_Palmenhain_Text_SailorAfter:
-	.string "Gute Reise zur Glutinsel! Pass auf\n"
-	.string "dich auf, Team Ebbe ist noch da\l"
-	.string "draußen.$"
+	.string "Safe travels to Ember Isle! Take care,\n"
+	.string "Team Ebb is still out there.$"
 
 HalunaStory_Palmenhain_Jonah::
 	lock
@@ -698,23 +676,22 @@ HalunaStory_Palmenhain_JonahWaiting::
 	end
 
 HalunaStory_Palmenhain_Text_JonahWaiting:
-	.string "JONAH: {PLAYER}! Hast du gehört?\n"
-	.string "Am Korallenriff bohrt eine Bande in\l"
-	.string "grauen Jacken!\p"
-	.string "Ich passe hier auf Palmenhain auf.\n"
-	.string "Kannst du nachsehen?$"
+	.string "JONAH: {PLAYER}! Did you hear? A gang in\n"
+	.string "gray jackets is drilling at the Coral\l"
+	.string "Reef!\p"
+	.string "I'll keep watch over Palmgrove. Can you\n"
+	.string "go check it out?$"
 
 HalunaStory_Palmenhain_Text_JonahChallenge:
-	.string "JONAH: Du hast Team Ebbe vom Riff\n"
-	.string "verjagt? Wahnsinn!\p"
-	.string "Mein Partner ist auch stärker\n"
-	.string "geworden. Zeig mal, was du kannst!$"
+	.string "JONAH: You chased Team Ebb off the\n"
+	.string "reef? Amazing!\p"
+	.string "My partner has gotten stronger too.\n"
+	.string "Show me what you've got!$"
 
 HalunaStory_Palmenhain_Text_JonahDefeat:
-	.string "Schon wieder! Du bist echt stark!$"
+	.string "Again! You're really strong!$"
 
 HalunaStory_Palmenhain_Text_JonahAfter:
-	.string "JONAH: Ich fahre jetzt zur\n"
-	.string "Glutinsel. Dort soll es heiße\l"
-	.string "Quellen geben!\p"
-	.string "Bis bald, {PLAYER}!$"
+	.string "JONAH: I'm heading to Ember Isle now.\n"
+	.string "They say there are hot springs there!\p"
+	.string "See you soon, {PLAYER}!$"

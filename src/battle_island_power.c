@@ -1,4 +1,4 @@
-// Pokemon Legenden Haluna: Inselkraft-Leiste (island power gauge).
+// Pokemon Legenden Haluna: island power gauge.
 //
 // Every side has a gauge (0..100) that fills during battle: dealing damage fills the attacker's
 // side, taking damage fills the target's side. When it is full, one Pokemon of that side can

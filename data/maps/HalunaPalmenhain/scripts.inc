@@ -23,19 +23,17 @@ HalunaPalmenhain_EventScript_Girl::
 	end
 
 HalunaPalmenhain_Text_TownSign:
-	.string "PALMENHAIN\n"
-	.string "“Wo Blumen und Palmen tanzen.”$"
+	.string "PALMGROVE\n"
+	.string "“Where flowers and palms dance.”$"
 
 HalunaPalmenhain_Text_OldWoman:
-	.string "In meiner Blumenwiese wohnt ein\n"
-	.string "scheues Curelei. Es flieht, sobald\l"
-	.string "jemand näher kommt.$"
+	.string "A shy Comfey lives in my flower meadow.\n"
+	.string "It flees as soon as anyone comes near.$"
 
 HalunaPalmenhain_Text_Sailor:
-	.string "Östlich von hier liegt Route 2.\n"
-	.string "Ohne Surfer kommst du aber nicht\l"
-	.string "bis zur Glutinsel.$"
+	.string "Route 2 lies east of here. But without\n"
+	.string "Surf, you can't reach Ember Isle.$"
 
 HalunaPalmenhain_Text_Girl:
-	.string "Die Palmen hier sind älter als das\n"
-	.string "ganze Dorf!$"
+	.string "The palms here are older than the whole\n"
+	.string "village!$"

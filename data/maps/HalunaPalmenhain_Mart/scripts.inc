@@ -29,5 +29,5 @@ HalunaPalmenhain_Mart_EventScript_Boy::
 	end
 
 HalunaPalmenhain_Mart_Text_Boy:
-	.string "Mit Schutz-Spray kommst du an den\n"
-	.string "Pokémon im Gras einfach vorbei.$"
+	.string "With a Repel, you can walk right past\n"
+	.string "the Pokémon in the grass.$"

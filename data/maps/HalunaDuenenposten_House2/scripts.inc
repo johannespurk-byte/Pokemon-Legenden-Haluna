@@ -6,6 +6,5 @@ HalunaDuenenposten_House2_EventScript_Npc1::
 	end
 
 HalunaDuenenposten_House2_Text_Npc1:
-	.string "Ich habe ein Knattox in den\n"
-	.string "Dünen gesehen. Es fuhr schneller\l"
-	.string "als jedes Auto!$"
+	.string "I saw a Varoom in the dunes. It was\n"
+	.string "faster than any car!$"

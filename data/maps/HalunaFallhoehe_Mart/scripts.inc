@@ -32,5 +32,5 @@ HalunaFallhoehe_Mart_EventScript_Npc::
 	end
 
 HalunaFallhoehe_Mart_Text_Npc:
-	.string "Netzbälle sind super gegen die\n"
-	.string "Käfer- und Wasser-Pokémon hier.$"
+	.string "Net Balls are great against the Bug and\n"
+	.string "Water Pokémon around here.$"

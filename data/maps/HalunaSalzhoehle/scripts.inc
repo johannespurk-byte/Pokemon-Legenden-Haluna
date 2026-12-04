@@ -10,11 +10,10 @@ HalunaSalzhoehle_EventScript_Fisherman::
 	end
 
 HalunaSalzhoehle_Text_Hiker:
-	.string "Die Wände hier sind aus reinem\n"
-	.string "Salz. Leck lieber nicht daran,\l"
-	.string "ich habe es schon probiert…$"
+	.string "The walls here are pure salt. Better not\n"
+	.string "lick them. I already tried…$"
 
 HalunaSalzhoehle_Text_Fisherman:
-	.string "Der Salzsee ist so salzig, dass\n"
-	.string "man fast darauf laufen kann. Und\l"
-	.string "trotzdem beißt hier etwas an!$"
+	.string "The salt lake is so salty you can almost\n"
+	.string "walk on it. And still something bites\l"
+	.string "here!$"

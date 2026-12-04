@@ -59,16 +59,16 @@ EverGrandeCity_GlaciasRoom_EventScript_Defeated::
 	end
 
 EverGrandeCity_GlaciasRoom_Text_IntroSpeech:
-	.string "Ich bin BOREA von den TOP VIER.\p"
-	.string "Ich komme aus der Kristallkammer\n"
-	.string "der Salzhöhle.\l"
-	.string "Dort ist es kälter als irgendwo\l"
-	.string "sonst im Archipel.\p"
-	.string "Wird dein Feuer in meinem Eis\n"
-	.string "erlöschen?$"
+	.string "I'm BOREA of the ELITE FOUR.\p"
+	.string "I come from the Crystal Chamber\n"
+	.string "of the Salt Cave.\l"
+	.string "It's colder there than anywhere\l"
+	.string "else in the archipelago.\p"
+	.string "Will your fire go out in my\n"
+	.string "ice?$"
 EverGrandeCity_GlaciasRoom_Text_Defeat:
-	.string "Mein Eis ist geschmolzen…\n"
-	.string "Deine Leidenschaft ist heiß!$"
+	.string "My ice has melted…\n"
+	.string "Your passion burns hot!$"
 EverGrandeCity_GlaciasRoom_Text_PostBattleSpeech:
-	.string "Nur noch einer der TOP VIER.\n"
-	.string "Bleib so heiß, wie du bist!$"
+	.string "Only one of the ELITE FOUR left.\n"
+	.string "Stay as hot as you are!$"

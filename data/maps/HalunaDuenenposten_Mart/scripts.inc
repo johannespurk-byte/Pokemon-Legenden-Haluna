@@ -32,5 +32,5 @@ HalunaDuenenposten_Mart_EventScript_Npc::
 	end
 
 HalunaDuenenposten_Mart_Text_Npc:
-	.string "In der Wüste ist ein Hypertrank\n"
-	.string "Gold wert. Na ja, fast.$"
+	.string "In the desert, a Hyper Potion is worth\n"
+	.string "its weight in gold. Well, almost.$"

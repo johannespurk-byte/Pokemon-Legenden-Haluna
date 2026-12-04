@@ -6,7 +6,6 @@ HalunaDuenenposten_House1_EventScript_Npc1::
 	end
 
 HalunaDuenenposten_House1_Text_Npc1:
-	.string "Früher führte eine Karawane\n"
-	.string "durch die Wüste bis nach\l"
-	.string "Sternhafen. Heute nimmt man das\l"
-	.string "Fahrrad.$"
+	.string "A caravan used to cross the desert all\n"
+	.string "the way to Starhaven. Today people\l"
+	.string "take a bike.$"

@@ -1633,7 +1633,7 @@
     },
     {
       "id": "MAPSEC_HALUNA_MUSCHELBUCHT",
-      "name": "MUSCHELBUCHT",
+      "name": "SHELLCOVE",
       "x": 2,
       "y": 4,
       "width": 1,
@@ -1641,7 +1641,7 @@
     },
     {
       "id": "MAPSEC_HALUNA_PALMENHAIN",
-      "name": "PALMENHAIN",
+      "name": "PALMGROVE",
       "x": 6,
       "y": 1,
       "width": 1,
@@ -1649,7 +1649,7 @@
     },
     {
       "id": "MAPSEC_HALUNA_KORALLENRIFF",
-      "name": "KORALLENRIFF",
+      "name": "CORAL REEF",
       "x": 8,
       "y": 4,
       "width": 1,
@@ -1673,7 +1673,7 @@
     },
     {
       "id": "MAPSEC_HALUNA_ASCHENTAL",
-      "name": "ASCHENTAL",
+      "name": "ASHVALE",
       "x": 19,
       "y": 1,
       "width": 1,
@@ -1681,7 +1681,7 @@
     },
     {
       "id": "MAPSEC_HALUNA_THERMALSTADT",
-      "name": "THERMALSTADT",
+      "name": "THERMAL CITY",
       "x": 26,
       "y": 3,
       "width": 1,
@@ -1689,7 +1689,7 @@
     },
     {
       "id": "MAPSEC_HALUNA_GLUTKRATER",
-      "name": "GLUTKRATER",
+      "name": "EMBER CRATER",
       "x": 22,
       "y": 1,
       "width": 2,
@@ -1713,7 +1713,7 @@
     },
     {
       "id": "MAPSEC_HALUNA_FALLHOEHE",
-      "name": "FALLHÖHE",
+      "name": "FALLTOP",
       "x": 26,
       "y": 10,
       "width": 1,
@@ -1721,7 +1721,7 @@
     },
     {
       "id": "MAPSEC_HALUNA_LIANENDORF",
-      "name": "LIANENDORF",
+      "name": "VINEVILLE",
       "x": 20,
       "y": 13,
       "width": 1,
@@ -1729,7 +1729,7 @@
     },
     {
       "id": "MAPSEC_HALUNA_DSCHUNGELRUINEN",
-      "name": "DSCHUNGELRUINEN",
+      "name": "JUNGLE RUINS",
       "x": 23,
       "y": 12,
       "width": 2,
@@ -1753,7 +1753,7 @@
     },
     {
       "id": "MAPSEC_HALUNA_DUENENPOSTEN",
-      "name": "DÜNENPOSTEN",
+      "name": "DUNE POST",
       "x": 7,
       "y": 13,
       "width": 1,
@@ -1761,7 +1761,7 @@
     },
     {
       "id": "MAPSEC_HALUNA_STERNHAFEN",
-      "name": "STERNHAFEN",
+      "name": "STARHAVEN",
       "x": 2,
       "y": 8,
       "width": 2,
@@ -1769,7 +1769,7 @@
     },
     {
       "id": "MAPSEC_HALUNA_SALZHOEHLE",
-      "name": "SALZHÖHLE",
+      "name": "SALT CAVE",
       "x": 3,
       "y": 11,
       "width": 1,
@@ -1793,7 +1793,7 @@
     },
     {
       "id": "MAPSEC_HALUNA_GIPFELLIGA",
-      "name": "GIPFELLIGA",
+      "name": "SUMMIT LEAGUE",
       "x": 13,
       "y": 6,
       "width": 2,
@@ -1801,7 +1801,7 @@
     },
     {
       "id": "MAPSEC_HALUNA_HIMMELSPFAD",
-      "name": "HIMMELSPFAD",
+      "name": "SKY PATH",
       "x": 12,
       "y": 7,
       "width": 4,
@@ -1809,7 +1809,7 @@
     },
     {
       "id": "MAPSEC_HALUNA_PERLENDORF",
-      "name": "PERLENDORF",
+      "name": "PEARLTON",
       "x": 19,
       "y": 7,
       "width": 1,
@@ -1817,7 +1817,7 @@
     },
     {
       "id": "MAPSEC_HALUNA_MONDGROTTE",
-      "name": "MONDGROTTE",
+      "name": "MOON GROTTO",
       "x": 20,
       "y": 8,
       "width": 1,
@@ -1833,7 +1833,7 @@
     },
     {
       "id": "MAPSEC_HALUNA_BLUETENHAIN",
-      "name": "BLÜTENHAIN",
+      "name": "BLOOMGROVE",
       "x": 11,
       "y": 11,
       "width": 1,
@@ -1849,7 +1849,7 @@
     },
     {
       "id": "MAPSEC_HALUNA_STURMFELS",
-      "name": "STURMFELS",
+      "name": "STORMROCK",
       "x": 13,
       "y": 3,
       "width": 2,
@@ -1865,7 +1865,7 @@
     },
     {
       "id": "MAPSEC_HALUNA_GLASSTRAND",
-      "name": "GLASSTRAND",
+      "name": "GLASS BEACH",
       "x": 17,
       "y": 4,
       "width": 1,
@@ -1881,7 +1881,7 @@
     },
     {
       "id": "MAPSEC_HALUNA_STERNENATOLL",
-      "name": "STERNENATOLL",
+      "name": "STAR ATOLL",
       "x": 14,
       "y": 12,
       "width": 1,
@@ -1889,7 +1889,7 @@
     },
     {
       "id": "MAPSEC_HALUNA_URZEITWALD",
-      "name": "URZEITWALD",
+      "name": "PRIMEVAL FOREST",
       "x": 13,
       "y": 11,
       "width": 3,
@@ -1897,7 +1897,7 @@
     },
     {
       "id": "MAPSEC_HALUNA_WAECHTERSCHREIN",
-      "name": "WÄCHTERSCHREIN",
+      "name": "GUARDIAN SHRINE",
       "x": 16,
       "y": 12,
       "width": 1,

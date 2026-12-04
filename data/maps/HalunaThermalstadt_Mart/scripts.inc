@@ -32,5 +32,5 @@ HalunaThermalstadt_Mart_EventScript_Npc::
 	end
 
 HalunaThermalstadt_Mart_Text_Npc:
-	.string "Ein Fluchtseil ist Pflicht, wenn man\n"
-	.string "in den Glutkrater will.$"
+	.string "An Escape Rope is a must if you're\n"
+	.string "heading into Ember Crater.$"

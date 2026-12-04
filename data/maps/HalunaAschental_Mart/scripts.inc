@@ -32,5 +32,5 @@ HalunaAschental_Mart_EventScript_Npc::
 	end
 
 HalunaAschental_Mart_Text_Npc:
-	.string "Gegen die Feuer-Pokémon am Vulkan\n"
-	.string "brauchst du Feuerheiler.$"
+	.string "Against the Fire Pokémon on the\n"
+	.string "volcano, you'll need Burn Heals.$"

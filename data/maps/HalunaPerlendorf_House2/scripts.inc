@@ -6,6 +6,5 @@ HalunaPerlendorf_House2_EventScript_Npc1::
 	end
 
 HalunaPerlendorf_House2_Text_Npc1:
-	.string "Mein Corasonn hat sich in die\n"
-	.string "Lagune verliebt. Es will gar nicht\l"
-	.string "mehr nach Hause kommen.$"
+	.string "My Corsola fell in love with the lagoon.\n"
+	.string "It doesn't want to come home anymore.$"

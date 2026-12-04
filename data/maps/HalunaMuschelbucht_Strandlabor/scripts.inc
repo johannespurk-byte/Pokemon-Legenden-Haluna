@@ -274,116 +274,116 @@ HalunaMuschelbucht_Strandlabor_EventScript_Give9_2::
 	goto HalunaMuschelbucht_Strandlabor_EventScript_ReceivedStarter
 
 HalunaMuschelbucht_Strandlabor_Text_WhichRegion:
-	.string "Aus welcher Region soll dein\n"
-	.string "Partner stammen?$"
+	.string "Which region should your partner come\n"
+	.string "from?$"
 
 HalunaMuschelbucht_Strandlabor_Text_Region0:
 	.string "ALOLA$"
 
 HalunaMuschelbucht_Strandlabor_Text_Mon0_0:
-	.string "BAUZ$"
+	.string "ROWLET$"
 
 HalunaMuschelbucht_Strandlabor_Text_Mon0_1:
-	.string "FLAMIAU$"
+	.string "LITTEN$"
 
 HalunaMuschelbucht_Strandlabor_Text_Mon0_2:
-	.string "ROBBALL$"
+	.string "POPPLIO$"
 
 HalunaMuschelbucht_Strandlabor_Text_Region1:
 	.string "KANTO$"
 
 HalunaMuschelbucht_Strandlabor_Text_Mon1_0:
-	.string "BISASAM$"
+	.string "BULBASAUR$"
 
 HalunaMuschelbucht_Strandlabor_Text_Mon1_1:
-	.string "GLUMANDA$"
+	.string "CHARMANDER$"
 
 HalunaMuschelbucht_Strandlabor_Text_Mon1_2:
-	.string "SCHIGGY$"
+	.string "SQUIRTLE$"
 
 HalunaMuschelbucht_Strandlabor_Text_Region2:
 	.string "JOHTO$"
 
 HalunaMuschelbucht_Strandlabor_Text_Mon2_0:
-	.string "ENDIVIE$"
+	.string "CHIKORITA$"
 
 HalunaMuschelbucht_Strandlabor_Text_Mon2_1:
-	.string "FEURIGEL$"
+	.string "CYNDAQUIL$"
 
 HalunaMuschelbucht_Strandlabor_Text_Mon2_2:
-	.string "KARNIMANI$"
+	.string "TOTODILE$"
 
 HalunaMuschelbucht_Strandlabor_Text_Region3:
 	.string "HOENN$"
 
 HalunaMuschelbucht_Strandlabor_Text_Mon3_0:
-	.string "GECKARBOR$"
+	.string "TREECKO$"
 
 HalunaMuschelbucht_Strandlabor_Text_Mon3_1:
-	.string "FLEMMLI$"
+	.string "TORCHIC$"
 
 HalunaMuschelbucht_Strandlabor_Text_Mon3_2:
-	.string "HYDROPI$"
+	.string "MUDKIP$"
 
 HalunaMuschelbucht_Strandlabor_Text_Region4:
 	.string "SINNOH$"
 
 HalunaMuschelbucht_Strandlabor_Text_Mon4_0:
-	.string "CHELAST$"
+	.string "TURTWIG$"
 
 HalunaMuschelbucht_Strandlabor_Text_Mon4_1:
-	.string "PANFLAM$"
+	.string "CHIMCHAR$"
 
 HalunaMuschelbucht_Strandlabor_Text_Mon4_2:
-	.string "PLINFA$"
+	.string "PIPLUP$"
 
 HalunaMuschelbucht_Strandlabor_Text_Region5:
-	.string "EINALL$"
+	.string "UNOVA$"
 
 HalunaMuschelbucht_Strandlabor_Text_Mon5_0:
-	.string "SERPIFEU$"
+	.string "SNIVY$"
 
 HalunaMuschelbucht_Strandlabor_Text_Mon5_1:
-	.string "FLOINK$"
+	.string "TEPIG$"
 
 HalunaMuschelbucht_Strandlabor_Text_Mon5_2:
-	.string "OTTARO$"
+	.string "OSHAWOTT$"
 
 HalunaMuschelbucht_Strandlabor_Text_Region6:
 	.string "KALOS$"
 
 HalunaMuschelbucht_Strandlabor_Text_Mon6_0:
-	.string "IGAMARO$"
+	.string "CHESPIN$"
 
 HalunaMuschelbucht_Strandlabor_Text_Mon6_1:
-	.string "FYNX$"
+	.string "FENNEKIN$"
 
 HalunaMuschelbucht_Strandlabor_Text_Mon6_2:
-	.string "FROXY$"
+	.string "FROAKIE$"
 
 HalunaMuschelbucht_Strandlabor_Text_Region7:
 	.string "GALAR$"
 
 HalunaMuschelbucht_Strandlabor_Text_Mon7_0:
-	.string "CHIMPEP$"
+	.string "GROOKEY$"
 
 HalunaMuschelbucht_Strandlabor_Text_Mon7_1:
-	.string "HOPPLO$"
+	.string "SCORBUNNY$"
 
 HalunaMuschelbucht_Strandlabor_Text_Mon7_2:
-	.string "MEMMEON$"
+	.string "SOBBLE$"
 
 HalunaMuschelbucht_Strandlabor_Text_Region8:
 	.string "PALDEA$"
 
 HalunaMuschelbucht_Strandlabor_Text_Mon8_0:
-	.string "FELORI$"
+	.string "SPRIGATITO$"
 
 HalunaMuschelbucht_Strandlabor_Text_Mon8_1:
-	.string "KROKEL$"
+	.string "FUECOCO$"
 
 HalunaMuschelbucht_Strandlabor_Text_Mon8_2:
-	.string "KWAKS$"
+	.string "QUAXLY$"
 
 HalunaMuschelbucht_Strandlabor_Text_Region9:
 	.string "PARTNER$"
@@ -392,10 +392,10 @@ HalunaMuschelbucht_Strandlabor_Text_Mon9_0:
 	.string "PIKACHU$"
 
 HalunaMuschelbucht_Strandlabor_Text_Mon9_1:
-	.string "EVOLI$"
+	.string "EEVEE$"
 
 HalunaMuschelbucht_Strandlabor_Text_Mon9_2:
-	.string "ALOLA-VULPIX$"
+	.string "ALOLAN VULPIX$"
 
 HalunaMuschelbucht_Strandlabor_EventScript_ReceivedStarter::
 	playfanfare MUS_OBTAIN_ITEM
@@ -479,98 +479,95 @@ HalunaMuschelbucht_Strandlabor_EventScript_Aide::
 	end
 
 HalunaMuschelbucht_Strandlabor_Text_Intro:
-	.string "Ah, da bist du ja! Ich bin Professor\n"
-	.string "Marino und erforsche die Pokémon\l"
-	.string "des Haluna-Archipels.\p"
-	.string "Jede Reise auf den fünf Inseln\n"
-	.string "beginnt mit einem Partner.\l"
-	.string "Such dir einen aus!$"
+	.string "Ah, there you are! I'm Professor\n"
+	.string "Marino, and I study the Pokémon of the\l"
+	.string "Haluna Archipelago.\p"
+	.string "Every journey across the five islands\n"
+	.string "begins with a partner.\l"
+	.string "Pick one!$"
 
 HalunaMuschelbucht_Strandlabor_Text_Which:
-	.string "Welches Pokémon wählst du?$"
+	.string "Which Pokémon will you choose?$"
 
 HalunaMuschelbucht_Strandlabor_Text_Received:
-	.string "{PLAYER} hat ein Pokémon erhalten!$"
+	.string "{PLAYER} received a Pokémon!$"
 
 HalunaMuschelbucht_Strandlabor_Text_Gifts:
-	.string "Nimm auch diesen POKéDEX und ein\n"
-	.string "paar POKéBÄLLE mit. Damit kannst du\l"
-	.string "die wilden Pokémon fangen!$"
+	.string "Take this POKéDEX and a few POKé\n"
+	.string "BALLS, too. With them you can catch\l"
+	.string "wild Pokémon!$"
 
 HalunaMuschelbucht_Strandlabor_Text_NationalDex:
-	.string "Ich habe deinen POKéDEX gleich auf\n"
-	.string "den NATIONALEN MODUS gestellt.\p"
-	.string "Auf Haluna leben Pokémon aus allen\n"
-	.string "Regionen der Welt!$"
+	.string "I've already set your POKéDEX to\n"
+	.string "NATIONAL MODE.\p"
+	.string "Pokémon from every region of the world\n"
+	.string "live on Haluna!$"
 
 HalunaMuschelbucht_Strandlabor_Text_DexNav:
-	.string "{PLAYER} hat den DEXNAV erhalten!\p"
-	.string "Mit dem DEXNAV im Menü siehst du,\n"
-	.string "welche Pokémon hier leben.\p"
-	.string "Wähle eins aus und drücke R, dann\n"
-	.string "spürst du es im hohen Gras auf!$"
+	.string "{PLAYER} received the DEXNAV!\p"
+	.string "With the DEXNAV in the menu, you can\n"
+	.string "see which Pokémon live nearby.\p"
+	.string "Pick one and press R to track it down in\n"
+	.string "the tall grass!$"
 
 HalunaMuschelbucht_Strandlabor_Text_QuickBalls:
-	.string "Und weil die Pokémon auf Haluna\n"
-	.string "so flink sind, bekommst du noch\l"
-	.string "20 FLOTTBÄLLE dazu!\p"
-	.string "Wirf sie gleich zu Beginn eines\n"
-	.string "Kampfes, dann wirken sie am besten!$"
+	.string "And since the Pokémon on Haluna are so\n"
+	.string "nimble, you also get 20 QUICK BALLS!\p"
+	.string "Throw them right at the start of a\n"
+	.string "battle. That's when they work best!$"
 
 HalunaMuschelbucht_Strandlabor_Text_PokeVial:
-	.string "Diese POKé-PHIOLE heilt dein ganzes\n"
-	.string "Team, wo immer du bist!\p"
-	.string "Sie hat drei Ladungen. In jedem\n"
-	.string "POKéMON-CENTER füllt sie sich wieder.$"
+	.string "This POKé VIAL heals your whole team,\n"
+	.string "wherever you are!\p"
+	.string "It has three charges. It refills at\n"
+	.string "every POKéMON CENTER.$"
 
 HalunaMuschelbucht_Strandlabor_Text_ShinyCharm:
-	.string "Und das hier ist der SCHILLERPIN.\p"
-	.string "Mit ihm triffst du öfter auf\n"
-	.string "schillernde Pokémon. Pass gut\l"
-	.string "darauf auf!$"
+	.string "And this is the SHINY CHARM.\p"
+	.string "With it, you'll meet shiny Pokémon more\n"
+	.string "often. Take good care of it!$"
 
 HalunaMuschelbucht_Strandlabor_Text_GoodLuck:
-	.string "Die Pokémon laufen hier frei herum.\n"
-	.string "Manche fliehen, andere greifen an.\p"
-	.string "Geh über Route 1 nach Palmenhain.\n"
-	.string "Viel Glück, {PLAYER}!$"
+	.string "Pokémon roam freely here. Some flee,\n"
+	.string "others attack.\p"
+	.string "Take Route 1 to Palmgrove. Good luck,\n"
+	.string "{PLAYER}!$"
 
 HalunaMuschelbucht_Strandlabor_Text_After:
-	.string "Wie geht es deinem Partner?\n"
-	.string "Erkunde ruhig die ganze Korallinsel!$"
+	.string "How's your partner doing? Feel free to\n"
+	.string "explore all of Coral Isle!$"
 
 HalunaMuschelbucht_Strandlabor_Text_RivalWaiting:
-	.string "JONAH: Hey, {PLAYER}! Ich bin auch\n"
-	.string "hier, um mein erstes Pokémon zu\l"
-	.string "holen. Du darfst zuerst wählen!$"
+	.string "JONAH: Hey, {PLAYER}! I'm here to get my\n"
+	.string "first Pokémon too. You can choose\l"
+	.string "first!$"
 
 HalunaMuschelbucht_Strandlabor_Text_RivalChallenge:
-	.string "JONAH: Super Wahl, {PLAYER}!\p"
-	.string "Dann nehme ich eins von Professor\n"
-	.string "Marinos Alola-Pokémon. Und zwar\l"
-	.string "das, das gegen deins gut ist!\p"
-	.string "Lass uns gleich testen, wer der\n"
-	.string "bessere Trainer ist!$"
+	.string "JONAH: Great choice, {PLAYER}!\p"
+	.string "Then I'll take one of Professor\n"
+	.string "Marino's Alola Pokémon. The one that's\l"
+	.string "good against yours!\p"
+	.string "Let's find out right now who's the\n"
+	.string "better Trainer!$"
 
 HalunaMuschelbucht_Strandlabor_Text_RivalDefeat:
-	.string "Wow, du bist ja echt gut!$"
+	.string "Wow, you're really good!$"
 
 HalunaMuschelbucht_Strandlabor_Text_RivalVictory:
-	.string "Ha! Diesmal habe ich gewonnen!$"
+	.string "Ha! I won this time!$"
 
 HalunaMuschelbucht_Strandlabor_Text_RivalAfter:
-	.string "JONAH: Das war ein toller erster\n"
-	.string "Kampf!\p"
-	.string "Ich will alle Inseln bereisen und\n"
-	.string "die Gipfelliga besiegen.\l"
-	.string "Wir sehen uns unterwegs, {PLAYER}!$"
+	.string "JONAH: That was an awesome first\n"
+	.string "battle!\p"
+	.string "I want to travel all the islands and\n"
+	.string "beat the Summit League. See you on the\l"
+	.string "road, {PLAYER}!$"
 
 HalunaMuschelbucht_Strandlabor_Text_RivalLater:
-	.string "JONAH: Ich trainiere noch ein\n"
-	.string "bisschen hier im Labor. Geh ruhig\l"
-	.string "schon vor!$"
+	.string "JONAH: I'm going to train here in the\n"
+	.string "lab a bit longer. Go on ahead!$"
 
 HalunaMuschelbucht_Strandlabor_Text_Aide:
-	.string "Auf diesen Inseln laufen wilde\n"
-	.string "Pokémon frei herum. Man sieht sie,\l"
-	.string "bevor man kämpft!$"
+	.string "On these islands, wild Pokémon roam\n"
+	.string "freely. You can see them before you\l"
+	.string "battle!$"

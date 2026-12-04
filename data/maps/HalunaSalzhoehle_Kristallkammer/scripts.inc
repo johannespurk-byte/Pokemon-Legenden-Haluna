@@ -6,7 +6,7 @@ HalunaSalzhoehleKammer_EventScript_Scientist::
 	end
 
 HalunaSalzhoehleKammer_Text_Scientist:
-	.string "Diese Kristalle sind Salz, das\n"
-	.string "über Jahrtausende gewachsen ist.\p"
-	.string "Die Pokémon hier fressen davon.\n"
-	.string "Deshalb sind sie so robust!$"
+	.string "These crystals are salt that has grown\n"
+	.string "over thousands of years.\p"
+	.string "The Pokémon here eat it. That's why\n"
+	.string "they're so sturdy!$"

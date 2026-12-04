@@ -22119,7 +22119,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
     // Z-Moves
     [MOVE_BREAKNECK_BLITZ] =
     {
-        .name = COMPOUND_STRING("Insel-Ansturm"),
+        .name = COMPOUND_STRING("Island Rush"),
         .description = COMPOUND_STRING(
             "Builds momentum and crashes\n"
             "into the foe. Power varies."),
@@ -22135,7 +22135,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
     },
     [MOVE_ALL_OUT_PUMMELING] =
     {
-        .name = COMPOUND_STRING("Brandungsfaust"),
+        .name = COMPOUND_STRING("Breaker Fist"),
         .description = COMPOUND_STRING(
             "Rams an energy orb into\n"
             "the target. Power varies."),
@@ -22151,7 +22151,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
     },
     [MOVE_SUPERSONIC_SKYSTRIKE] =
     {
-        .name = COMPOUND_STRING("Passatsturm"),
+        .name = COMPOUND_STRING("Trade Wind Gale"),
         .description = COMPOUND_STRING(
             "Soars up and plummets toward\n"
             "the target. Power varies."),
@@ -22167,7 +22167,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
     },
     [MOVE_ACID_DOWNPOUR] =
     {
-        .name = COMPOUND_STRING("Korallengift"),
+        .name = COMPOUND_STRING("Coral Venom"),
         .description = COMPOUND_STRING(
             "Sinks the target in a poison\n"
             "swamp. Power varies."),
@@ -22183,7 +22183,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
     },
     [MOVE_TECTONIC_RAGE] =
     {
-        .name = COMPOUND_STRING("Inselbeben"),
+        .name = COMPOUND_STRING("Island Quake"),
         .description = COMPOUND_STRING(
             "Burrows deep and slams into\n"
             "the target. Power varies."),
@@ -22200,7 +22200,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
     },
     [MOVE_CONTINENTAL_CRUSH] =
     {
-        .name = COMPOUND_STRING("Lavafelshagel"),
+        .name = COMPOUND_STRING("Lava Rock Hail"),
         .description = COMPOUND_STRING(
             "Drops a huge rock mountain\n"
             "on the foe. Power varies."),
@@ -22216,7 +22216,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
     },
     [MOVE_SAVAGE_SPIN_OUT] =
     {
-        .name = COMPOUND_STRING("Dschungelschwarm"),
+        .name = COMPOUND_STRING("Jungle Swarm"),
         .description = COMPOUND_STRING(
             "Spits threads of silk to\n"
             "bind the foe. Power varies."),
@@ -22232,7 +22232,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
     },
     [MOVE_NEVER_ENDING_NIGHTMARE] =
     {
-        .name = COMPOUND_STRING("Geisterflut"),
+        .name = COMPOUND_STRING("Spirit Tide"),
         .description = COMPOUND_STRING(
             "Deep-seated grudges trap\n"
             "the target. Power varies."),
@@ -22248,7 +22248,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
     },
     [MOVE_CORKSCREW_CRASH] =
     {
-        .name = COMPOUND_STRING("Ankerschlag"),
+        .name = COMPOUND_STRING("Anchor Strike"),
         .description = COMPOUND_STRING(
             "Spins very fast and rams\n"
             "the target. Power varies."),
@@ -22264,7 +22264,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
     },
     [MOVE_INFERNO_OVERDRIVE] =
     {
-        .name = COMPOUND_STRING("Vulkanausbruch"),
+        .name = COMPOUND_STRING("Volcano Burst"),
         .description = COMPOUND_STRING(
             "Breathes intense fire at\n"
             "the target. Power varies."),
@@ -22280,7 +22280,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
     },
     [MOVE_HYDRO_VORTEX] =
     {
-        .name = COMPOUND_STRING("Riesenwoge"),
+        .name = COMPOUND_STRING("Titan Swell"),
         .description = COMPOUND_STRING(
             "A huge whirlpool swallows\n"
             "the target. Power varies."),
@@ -22296,7 +22296,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
     },
     [MOVE_BLOOM_DOOM] =
     {
-        .name = COMPOUND_STRING("Lianenwirbel"),
+        .name = COMPOUND_STRING("Vine Cyclone"),
         .description = COMPOUND_STRING(
             "Uses plant energy to attack\n"
             "the target. Power varies."),
@@ -22312,7 +22312,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
     },
     [MOVE_GIGAVOLT_HAVOC] =
     {
-        .name = COMPOUND_STRING("Gewitterfront"),
+        .name = COMPOUND_STRING("Storm Front"),
         .description = COMPOUND_STRING(
             "Hits the foe with powerful\n"
             "electricity. Power varies."),
@@ -22328,7 +22328,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
     },
     [MOVE_SHATTERED_PSYCHE] =
     {
-        .name = COMPOUND_STRING("Sternenruf"),
+        .name = COMPOUND_STRING("Star Call"),
         .description = COMPOUND_STRING(
             "Controls the target to\n"
             "hurt it. Power varies."),
@@ -22344,7 +22344,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
     },
     [MOVE_SUBZERO_SLAMMER] =
     {
-        .name = COMPOUND_STRING("Gletscherbruch"),
+        .name = COMPOUND_STRING("Glacier Break"),
         .description = COMPOUND_STRING(
             "Drops the temperature with\n"
             "Z-Power. Power varies."),
@@ -22360,7 +22360,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
     },
     [MOVE_DEVASTATING_DRAKE] =
     {
-        .name = COMPOUND_STRING("Drachenvulkan"),
+        .name = COMPOUND_STRING("Dragon Volcano"),
         .description = COMPOUND_STRING(
             "Develops aura and attacks\n"
             "the target. Power varies."),
@@ -22376,7 +22376,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
     },
     [MOVE_BLACK_HOLE_ECLIPSE] =
     {
-        .name = COMPOUND_STRING("Neumondschatten"),
+        .name = COMPOUND_STRING("New Moon Shade"),
         .description = COMPOUND_STRING(
             "Sucks the target into dark\n"
             "energy. Power varies."),
@@ -22392,7 +22392,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
     },
     [MOVE_TWINKLE_TACKLE] =
     {
-        .name = COMPOUND_STRING("Perlenglanz"),
+        .name = COMPOUND_STRING("Pearl Gleam"),
         .description = COMPOUND_STRING(
             "Toys with the target in a\n"
             "charming space. Power varies."),

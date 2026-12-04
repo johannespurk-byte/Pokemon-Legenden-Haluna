@@ -46,9 +46,9 @@ HalunaGipfelliga_Halle_EventScript_Npc::
 	end
 
 HalunaGipfelliga_Halle_Text_Npc:
-	.string "Nur wer alle acht Inselsiegel des\n"
-	.string "Archipels besitzt, darf zu den\l"
-	.string "TOP VIER.$"
+	.string "Only those who hold all eight island\n"
+	.string "seals of the archipelago may face the\l"
+	.string "ELITE FOUR.$"
 
 HalunaGipfelliga_Halle_EventScript_Nurse::
 	setvar VAR_0x800B, LOCALID_HALUNA_GIPFELLIGA_HALLE_NURSE

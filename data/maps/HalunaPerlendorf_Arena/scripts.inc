@@ -48,71 +48,69 @@ HalunaPerlendorf_Arena_EventScript_Clara::
 	end
 
 HalunaPerlendorf_Arena_Text_LeaderIntro:
-	.string "Willkommen, ich bin PERLA.\p"
-	.string "Eine Perle wächst über viele\n"
-	.string "Jahre in der Muschel, ganz still.\p"
-	.string "So ist auch die Stärke meiner\n"
-	.string "Pokémon gewachsen.\p"
-	.string "Zeig mir, ob du bereit für die\n"
-	.string "Gipfelliga bist!$"
+	.string "Welcome, I'm PERLA.\p"
+	.string "A pearl grows in its shell for many\n"
+	.string "years, in total silence.\p"
+	.string "That's how the strength of my Pokémon\n"
+	.string "grew, too.\p"
+	.string "Show me if you're ready for the Summit\n"
+	.string "League!$"
 
 HalunaPerlendorf_Arena_Text_LeaderDefeat:
-	.string "Wie wunderschön… Du glänzt\n"
-	.string "heller als jede Perle.$"
+	.string "How beautiful… You shine brighter than\n"
+	.string "any pearl.$"
 
 HalunaPerlendorf_Arena_Text_ReceivedBadge:
-	.string "{PLAYER} erhält das PERLENSIEGEL\n"
-	.string "von PERLA.$"
+	.string "{PLAYER} received the PEARL SEAL from\n"
+	.string "PERLA.$"
 
 HalunaPerlendorf_Arena_Text_BadgeInfo:
-	.string "Mit dem PERLENSIEGEL gehorcht\n"
-	.string "dir jedes Pokémon bis zur Liga.\p"
-	.string "Nimm das hier auch mit!$"
+	.string "With the PEARL SEAL, every Pokémon will\n"
+	.string "obey you all the way to the League.\p"
+	.string "Take this with you, too!$"
 
 HalunaPerlendorf_Arena_Text_ExplainTM:
-	.string "Das ist GEDANKENGUT. Es stärkt\n"
-	.string "Spezial-Angriff und Spezial-\l"
-	.string "Verteidigung.\p"
-	.string "Mit allen acht Siegeln darfst du\n"
-	.string "die Gipfelliga auf der\l"
-	.string "Himmelsinsel herausfordern!$"
+	.string "That's CALM MIND. It raises Special\n"
+	.string "Attack and Special Defense.\p"
+	.string "With all eight seals, you may challenge\n"
+	.string "the Summit League on Sky Isle!$"
 
 HalunaPerlendorf_Arena_Text_LeaderPostBattle:
-	.string "Die Gipfelliga wartet. Ich glaube\n"
-	.string "an dich!$"
+	.string "The Summit League awaits. I believe in\n"
+	.string "you!$"
 
 HalunaPerlendorf_Arena_Text_AmelieIntro:
-	.string "Riechst du das? Mein Parfum macht\n"
-	.string "meine Pokémon unwiderstehlich!$"
+	.string "Can you smell that? My perfume makes\n"
+	.string "my Pokémon irresistible!$"
 
 HalunaPerlendorf_Arena_Text_AmelieDefeat:
-	.string "Verduftet…$"
+	.string "Evaporated…$"
 
 HalunaPerlendorf_Arena_Text_AmeliePost:
-	.string "PERLA taucht jeden Morgen nach\n"
-	.string "Perlen. Ganz ohne Tauchflasche!$"
+	.string "PERLA dives for pearls every morning.\n"
+	.string "Without any air tank!$"
 
 HalunaPerlendorf_Arena_Text_BellaIntro:
-	.string "Fee-Pokémon sind süß UND stark.\n"
-	.string "Pass auf!$"
+	.string "Fairy Pokémon are cute AND strong.\n"
+	.string "Watch out!$"
 
 HalunaPerlendorf_Arena_Text_BellaDefeat:
-	.string "Gar nicht süß, dieser Ausgang!$"
+	.string "That ending wasn't cute at all!$"
 
 HalunaPerlendorf_Arena_Text_BellaPost:
-	.string "Backel riecht nach frischem Brot.\n"
-	.string "Ich bekomme immer Hunger.$"
+	.string "Fidough smells like fresh bread. It\n"
+	.string "always makes me hungry.$"
 
 HalunaPerlendorf_Arena_Text_ClaraIntro:
-	.string "Unterschätz nie ein kleines\n"
-	.string "Pokémon mit einem großen Hammer!$"
+	.string "Never underestimate a small Pokémon\n"
+	.string "with a big hammer!$"
 
 HalunaPerlendorf_Arena_Text_ClaraDefeat:
-	.string "Daneben gehämmert!$"
+	.string "Missed with my hammer!$"
 
 HalunaPerlendorf_Arena_Text_ClaraPost:
-	.string "PERLAs Granforgita hat den\n"
-	.string "größten Hammer von allen.$"
+	.string "PERLA's Tinkaton has the biggest\n"
+	.string "hammer of them all.$"
 
 HalunaPerlendorf_Arena_EventScript_LeaderWait::
 	msgbox HalunaPerlendorf_Arena_Text_LeaderWait, MSGBOX_NPC
@@ -195,74 +193,65 @@ HalunaPerlendorf_Arena_EventScript_TotemStay::
 	end
 
 HalunaPerlendorf_Arena_Text_Captain:
-	.string "Willkommen! Ich bin Captain\n"
-	.string "LANI.\p"
-	.string "Hier beginnt die INSELPRÜFUNG\n"
-	.string "von Perlendorf!\p"
-	.string "Besiege zuerst die drei\n"
-	.string "Perlentaucher in dieser Halle.\p"
-	.string "Dann fordere Inselkönigin\n"
-	.string "PERLA heraus.\p"
-	.string "Zum Schluss wartet am Altar das\n"
-	.string "HERRSCHER-POKéMON!\p"
-	.string "PERLA ist die stärkste Königin\n"
-	.string "des Archipels. Ihre Fee-Pokémon\l"
-	.string "sind zäher, als sie aussehen.\p"
-	.string "Gift- und Stahl-Attacken helfen\n"
-	.string "dir hier am meisten!$"
+	.string "Welcome! I'm Captain LANI.\p"
+	.string "This is where the ISLAND TRIAL of\n"
+	.string "Pearlton begins!\p"
+	.string "First, defeat the three Pearl Divers in\n"
+	.string "this hall.\p"
+	.string "Then challenge Island Queen PERLA.\p"
+	.string "Finally, the TOTEM POKéMON awaits at\n"
+	.string "the altar!\p"
+	.string "PERLA is the strongest queen of the\n"
+	.string "archipelago. Her Fairy Pokémon are\l"
+	.string "tougher than they look.\p"
+	.string "Poison and Steel moves will help you\n"
+	.string "the most here!$"
 
 HalunaPerlendorf_Arena_Text_CaptainKing:
-	.string "Die drei Perlentaucher\n"
-	.string "sind geschlagen!\p"
-	.string "Jetzt wartet Inselkönigin PERLA.\n"
-	.string "Sie kämpft mit sechs Pokémon\l"
-	.string "und durchschaut jeden Trick!$"
+	.string "The three Pearl Divers have been\n"
+	.string "beaten!\p"
+	.string "Now Island Queen PERLA awaits. She\n"
+	.string "battles with six Pokémon and sees\l"
+	.string "through every trick!$"
 
 HalunaPerlendorf_Arena_Text_CaptainAltar:
-	.string "Du hast PERLA besiegt!\p"
-	.string "Jetzt fehlt nur noch das\n"
-	.string "HERRSCHER-POKéMON am Altar.\p"
-	.string "Pass auf: Eine Aura stärkt\n"
-	.string "ANGR, VERT und INIT!\p"
-	.string "Fliehen kannst du nicht!$"
+	.string "You defeated PERLA!\p"
+	.string "Now only the TOTEM POKéMON at the\n"
+	.string "altar is left.\p"
+	.string "Careful: an aura boosts its ATK, DEF\n"
+	.string "and SPEED!\p"
+	.string "You can't run away!$"
 
 HalunaPerlendorf_Arena_Text_CaptainAfter:
-	.string "Alle acht Siegel! Jetzt wartet\n"
-	.string "nur noch die Gipfelliga!$"
+	.string "All eight seals! Now only the Summit\n"
+	.string "League awaits!$"
 
 HalunaPerlendorf_Arena_Text_TotemWait:
-	.string "Eine mächtige Aura liegt über dem\n"
-	.string "Altar…\p"
-	.string "Besiege zuerst die drei\n"
-	.string "Perlentaucher von Captain LANI!$"
+	.string "A mighty aura hangs over the altar…\p"
+	.string "First, defeat Captain LANI's three\n"
+	.string "Pearl Divers!$"
 
 HalunaPerlendorf_Arena_Text_TotemWaitKing:
-	.string "Eine mächtige Aura liegt über dem\n"
-	.string "Altar…\p"
-	.string "Das HERRSCHER-POKéMON erscheint\n"
-	.string "erst, wenn PERLA besiegt ist!$"
+	.string "A mighty aura hangs over the altar…\p"
+	.string "The TOTEM POKéMON only appears once\n"
+	.string "PERLA is defeated!$"
 
 HalunaPerlendorf_Arena_Text_TotemAppears:
-	.string "Ein Schatten huscht vorbei…\p"
-	.string "Das HERRSCHER-POKéMON erscheint!$"
+	.string "A shadow darts past…\p"
+	.string "The TOTEM POKéMON appears!$"
 
 HalunaPerlendorf_Arena_Text_TrialCleared:
-	.string "Das HERRSCHER-POKéMON zieht sich\n"
-	.string "zurück.\p"
-	.string "Die INSELPRÜFUNG von Perlendorf\n"
-	.string "ist bestanden!$"
+	.string "The TOTEM POKéMON withdraws.\p"
+	.string "You have passed the ISLAND TRIAL of\n"
+	.string "Pearlton!$"
 
 HalunaPerlendorf_Arena_Text_LeaderWait:
-	.string "Ich bin PERLA, die Inselkönigin\n"
-	.string "von Perlendorf.\p"
-	.string "Besiege zuerst die drei\n"
-	.string "Perlentaucher von Captain\l"
-	.string "LANI. Dann kämpfen wir!$"
+	.string "I'm PERLA, the Island Queen of\n"
+	.string "Pearlton.\p"
+	.string "First, defeat Captain LANI's three\n"
+	.string "Pearl Divers. Then we'll battle!$"
 
 HalunaPerlendorf_Arena_Text_LeaderBeaten:
-	.string "Stark! Doch deine Prüfung ist noch\n"
-	.string "nicht vorbei.\p"
-	.string "Am Altar wartet das\n"
-	.string "HERRSCHER-POKéMON.\p"
-	.string "Besiegst du es, gehört mein\n"
-	.string "Siegel dir!$"
+	.string "Strong! But your trial isn't over yet.\p"
+	.string "The TOTEM POKéMON awaits at the altar.\p"
+	.string "Defeat it, and my seal is yours!$"

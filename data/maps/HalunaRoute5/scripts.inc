@@ -15,14 +15,14 @@ HalunaRoute5_EventScript_Picnicker::
 
 HalunaRoute5_Text_Sign:
 	.string "ROUTE 5\n"
-	.string "Osten: FALLHÖHE\l"
-	.string "Süden: LIANENDORF$"
+	.string "East: FALLTOP\l"
+	.string "South: VINEVILLE$"
 
 HalunaRoute5_Text_BugCatcher:
-	.string "Im Dschungelgras sitzen Imantis.\n"
-	.string "Die sehen aus wie Blätter, bis sie\l"
-	.string "dich plötzlich anschauen!$"
+	.string "Fomantis sit in the jungle grass. They\n"
+	.string "look like leaves until they suddenly\l"
+	.string "stare at you!$"
 
 HalunaRoute5_Text_Picnicker:
-	.string "An diesem Teich trinken nachts die\n"
-	.string "Pokémon aus dem ganzen Wald.$"
+	.string "At night, Pokémon from the whole\n"
+	.string "forest drink at this pond.$"

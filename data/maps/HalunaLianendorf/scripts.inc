@@ -23,20 +23,19 @@ HalunaLianendorf_EventScript_Sailor::
 	end
 
 HalunaLianendorf_Text_TownSign:
-	.string "LIANENDORF\n"
-	.string "“Wir wohnen mit den Pokémon in\l"
-	.string "den Baumkronen.”$"
+	.string "VINEVILLE\n"
+	.string "“We live with the Pokémon\l"
+	.string "in the treetops.”$"
 
 HalunaLianendorf_Text_Boy:
-	.string "Ich kann schneller klettern als\n"
-	.string "ein Passimian! Na gut, fast.$"
+	.string "I can climb faster than a Passimian!\n"
+	.string "Well, almost.$"
 
 HalunaLianendorf_Text_Woman:
-	.string "Im Dschungel südlich vom Dorf\n"
-	.string "liegen alte Ruinen. Dort spukt es\l"
-	.string "angeblich ...$"
+	.string "There are old ruins in the jungle south\n"
+	.string "of the village. They say they're\l"
+	.string "haunted…$"
 
 HalunaLianendorf_Text_Sailor:
-	.string "Westlich von hier liegt Route 6.\n"
-	.string "Sie führt übers Meer bis zur\l"
-	.string "Sichelinsel.$"
+	.string "West of here lies Route 6. It leads\n"
+	.string "across the sea to Sickle Isle.$"

@@ -48,65 +48,63 @@ HalunaFallhoehe_Arena_EventScript_Mira::
 	end
 
 HalunaFallhoehe_Arena_Text_LeaderIntro:
-	.string "Ich bin FALKO. Jeden Morgen fliege\n"
-	.string "ich mit meinen Pokémon durch den\l"
-	.string "Nebel über dem Wasserfall.\p"
-	.string "Kannst du mit dem Wind mithalten?$"
+	.string "I'm FALKO. Every morning I fly with my\n"
+	.string "Pokémon through the mist above the\l"
+	.string "waterfall.\p"
+	.string "Can you keep up with the wind?$"
 
 HalunaFallhoehe_Arena_Text_LeaderDefeat:
-	.string "Der Wind hat sich gedreht… Du\n"
-	.string "hast gewonnen!$"
+	.string "The wind has turned… You win!$"
 
 HalunaFallhoehe_Arena_Text_ReceivedBadge:
-	.string "{PLAYER} erhält das NEBELSIEGEL\n"
-	.string "von FALKO.$"
+	.string "{PLAYER} received the MIST SEAL from\n"
+	.string "FALKO.$"
 
 HalunaFallhoehe_Arena_Text_BadgeInfo:
-	.string "Mit dem NEBELSIEGEL gehorchen\n"
-	.string "dir Pokémon bis Level 38.\p"
-	.string "Nimm das hier auch mit!$"
+	.string "With the MIST SEAL, Pokémon up to level\n"
+	.string "38 will obey you.\p"
+	.string "Take this with you, too!$"
 
 HalunaFallhoehe_Arena_Text_ExplainTM:
-	.string "Das ist AERO-ASS. Diese Attacke\n"
-	.string "trifft immer, schnell wie der Wind!\p"
-	.string "Im Westen, in Lianendorf, wartet\n"
-	.string "die nächste Prüfung!$"
+	.string "That's AERIAL ACE. This move never\n"
+	.string "misses, fast as the wind!\p"
+	.string "In the west, in Vineville, the next trial\n"
+	.string "awaits!$"
 
 HalunaFallhoehe_Arena_Text_LeaderPostBattle:
-	.string "Wenn der Nebel sich lichtet, sieht\n"
-	.string "man die Himmelsinsel. Dein Ziel!$"
+	.string "When the mist clears, you can see Sky\n"
+	.string "Isle. That's your goal!$"
 
 HalunaFallhoehe_Arena_Text_PaulIntro:
-	.string "Meine Vögel sehen dich schon von\n"
-	.string "Weitem!$"
+	.string "My birds can see you from far away!$"
 
 HalunaFallhoehe_Arena_Text_PaulDefeat:
-	.string "Bruchlandung!$"
+	.string "Crash landing!$"
 
 HalunaFallhoehe_Arena_Text_PaulPost:
-	.string "Die Hecken hier sind wie ein\n"
-	.string "Labyrinth. Nicht verlaufen!$"
+	.string "The hedges here are like a maze. Don't\n"
+	.string "get lost!$"
 
 HalunaFallhoehe_Arena_Text_TobiIntro:
-	.string "Ich zelte jede Nacht am\n"
-	.string "Wasserfall. Ich bin topfit!$"
+	.string "I camp by the waterfall every night.\n"
+	.string "I'm in top shape!$"
 
 HalunaFallhoehe_Arena_Text_TobiDefeat:
-	.string "Zelt abgebaut…$"
+	.string "Tent packed up…$"
 
 HalunaFallhoehe_Arena_Text_TobiPost:
-	.string "Dartiri wird mal ein richtig\n"
-	.string "starkes Pokémon!$"
+	.string "Fletchling will become a really strong\n"
+	.string "Pokémon one day!$"
 
 HalunaFallhoehe_Arena_Text_MiraIntro:
-	.string "Mein Schirm schützt mich vor dem\n"
-	.string "Sprühnebel. Und vor dir!$"
+	.string "My umbrella protects me from the spray.\n"
+	.string "And from you!$"
 
 HalunaFallhoehe_Arena_Text_MiraDefeat:
-	.string "Mein Schirm ist umgeklappt!$"
+	.string "My umbrella flipped inside out!$"
 
 HalunaFallhoehe_Arena_Text_MiraPost:
-	.string "Wablu sind weich wie Wolken.$"
+	.string "Swablu are as soft as clouds.$"
 
 HalunaFallhoehe_Arena_EventScript_LeaderWait::
 	msgbox HalunaFallhoehe_Arena_Text_LeaderWait, MSGBOX_NPC
@@ -189,73 +187,62 @@ HalunaFallhoehe_Arena_EventScript_TotemStay::
 	end
 
 HalunaFallhoehe_Arena_Text_Captain:
-	.string "Willkommen! Ich bin Captain\n"
-	.string "AURO.\p"
-	.string "Hier beginnt die INSELPRÜFUNG\n"
-	.string "von Fallhöhe!\p"
-	.string "Besiege zuerst die drei\n"
-	.string "Windreiter in dieser Halle.\p"
-	.string "Dann fordere Inselkönig\n"
-	.string "FALKO heraus.\p"
-	.string "Zum Schluss wartet am Altar das\n"
-	.string "HERRSCHER-POKéMON!\p"
-	.string "Inselkönig FALKO trainiert seine\n"
-	.string "Flug-Pokémon am Wasserfall.\p"
-	.string "Elektro-, Eis- und Gestein-\n"
-	.string "Attacken holen sie vom Himmel!$"
+	.string "Welcome! I'm Captain AURO.\p"
+	.string "This is where the ISLAND TRIAL of\n"
+	.string "Falltop begins!\p"
+	.string "First, defeat the three Wind Riders in\n"
+	.string "this hall.\p"
+	.string "Then challenge Island King FALKO.\p"
+	.string "Finally, the TOTEM POKéMON awaits at\n"
+	.string "the altar!\p"
+	.string "Island King FALKO trains his Flying\n"
+	.string "Pokémon at the waterfall.\p"
+	.string "Electric, Ice and Rock moves will bring\n"
+	.string "them down from the sky!$"
 
 HalunaFallhoehe_Arena_Text_CaptainKing:
-	.string "Die drei Windreiter\n"
-	.string "sind geschlagen!\p"
-	.string "Jetzt wartet Inselkönig FALKO.\n"
-	.string "Er kämpft mit sechs Pokémon\l"
-	.string "und durchschaut jeden Trick!$"
+	.string "The three Wind Riders have been\n"
+	.string "beaten!\p"
+	.string "Now Island King FALKO awaits. He\n"
+	.string "battles with six Pokémon and sees\l"
+	.string "through every trick!$"
 
 HalunaFallhoehe_Arena_Text_CaptainAltar:
-	.string "Du hast FALKO besiegt!\p"
-	.string "Jetzt fehlt nur noch das\n"
-	.string "HERRSCHER-POKéMON am Altar.\p"
-	.string "Pass auf: Eine Aura stärkt\n"
-	.string "ANGR!\p"
-	.string "Fliehen kannst du nicht!$"
+	.string "You defeated FALKO!\p"
+	.string "Now only the TOTEM POKéMON at the\n"
+	.string "altar is left.\p"
+	.string "Careful: an aura boosts its ATK!\p"
+	.string "You can't run away!$"
 
 HalunaFallhoehe_Arena_Text_CaptainAfter:
-	.string "Du hast FALKO besiegt! Jetzt\n"
-	.string "fliegst du ganz oben mit!$"
+	.string "You defeated FALKO! Now you're flying\n"
+	.string "high!$"
 
 HalunaFallhoehe_Arena_Text_TotemWait:
-	.string "Eine mächtige Aura liegt über dem\n"
-	.string "Altar…\p"
-	.string "Besiege zuerst die drei\n"
-	.string "Windreiter von Captain AURO!$"
+	.string "A mighty aura hangs over the altar…\p"
+	.string "First, defeat Captain AURO's three\n"
+	.string "Wind Riders!$"
 
 HalunaFallhoehe_Arena_Text_TotemWaitKing:
-	.string "Eine mächtige Aura liegt über dem\n"
-	.string "Altar…\p"
-	.string "Das HERRSCHER-POKéMON erscheint\n"
-	.string "erst, wenn FALKO besiegt ist!$"
+	.string "A mighty aura hangs over the altar…\p"
+	.string "The TOTEM POKéMON only appears once\n"
+	.string "FALKO is defeated!$"
 
 HalunaFallhoehe_Arena_Text_TotemAppears:
-	.string "Ein Sturm fegt über den Altar…\p"
-	.string "Das HERRSCHER-POKéMON erscheint!$"
+	.string "A storm sweeps over the altar…\p"
+	.string "The TOTEM POKéMON appears!$"
 
 HalunaFallhoehe_Arena_Text_TrialCleared:
-	.string "Das HERRSCHER-POKéMON zieht sich\n"
-	.string "zurück.\p"
-	.string "Die INSELPRÜFUNG von Fallhöhe\n"
-	.string "ist bestanden!$"
+	.string "The TOTEM POKéMON withdraws.\p"
+	.string "You have passed the ISLAND TRIAL of\n"
+	.string "Falltop!$"
 
 HalunaFallhoehe_Arena_Text_LeaderWait:
-	.string "Ich bin FALKO, der Inselkönig\n"
-	.string "von Fallhöhe.\p"
-	.string "Besiege zuerst die drei\n"
-	.string "Windreiter von Captain\l"
-	.string "AURO. Dann kämpfen wir!$"
+	.string "I'm FALKO, the Island King of Falltop.\p"
+	.string "First, defeat Captain AURO's three\n"
+	.string "Wind Riders. Then we'll battle!$"
 
 HalunaFallhoehe_Arena_Text_LeaderBeaten:
-	.string "Stark! Doch deine Prüfung ist noch\n"
-	.string "nicht vorbei.\p"
-	.string "Am Altar wartet das\n"
-	.string "HERRSCHER-POKéMON.\p"
-	.string "Besiegst du es, gehört mein\n"
-	.string "Siegel dir!$"
+	.string "Strong! But your trial isn't over yet.\p"
+	.string "The TOTEM POKéMON awaits at the altar.\p"
+	.string "Defeat it, and my seal is yours!$"

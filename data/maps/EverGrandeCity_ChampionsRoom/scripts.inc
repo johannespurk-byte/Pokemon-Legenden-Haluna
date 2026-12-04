@@ -224,22 +224,22 @@ EverGrandeCity_ChampionsRoom_Movement_BirchArrives:
 	step_end
 
 EverGrandeCity_ChampionsRoom_Text_IntroSpeech:
-	.string "Willkommen, {PLAYER}.\p"
-	.string "Ich bin AURELIA, der CHAMP des\n"
-	.string "Haluna-Archipels.\p"
-	.string "Ich habe gesehen, wie du jede Insel\n"
-	.string "bereist hast. Von Muschelbucht\l"
-	.string "bis zum Gipfel.\p"
-	.string "Jetzt zeig mir, was du und deine\n"
-	.string "Pokémon gelernt habt!$"
+	.string "Welcome, {PLAYER}.\p"
+	.string "I'm AURELIA, the CHAMPION of the\n"
+	.string "Haluna Archipelago.\p"
+	.string "I watched you travel every\n"
+	.string "island. From Shellcove all the\l"
+	.string "way to the summit.\p"
+	.string "Now show me what you and your\n"
+	.string "Pokémon have learned!$"
 EverGrandeCity_ChampionsRoom_Text_Defeat:
-	.string "Ich… habe verloren.\n"
-	.string "Du bist ein wahrer Champion!$"
+	.string "I… have lost.\n"
+	.string "You are a true Champion!$"
 EverGrandeCity_ChampionsRoom_Text_PostBattleSpeech:
-	.string "Unglaublich. Du hast die\n"
-	.string "Gipfelliga bezwungen!\p"
-	.string "Ab heute bist du der neue CHAMP\n"
-	.string "des Haluna-Archipels!$"
+	.string "Incredible. You have conquered\n"
+	.string "the Summit League!\p"
+	.string "From today on, you are the new\n"
+	.string "CHAMPION of the Haluna Archipelago!$"
 EverGrandeCity_ChampionsRoom_Text_MayAdvice:
 	.string "MAY: {PLAYER}{KUN}!\p"
 	.string "Here's some advice before you challenge\n"
@@ -284,10 +284,10 @@ EverGrandeCity_ChampionsRoom_Text_BirchCongratulations:
 	.string "Now, go proudly into the final room!$"
 
 EverGrandeCity_ChampionsRoom_Text_WallaceComeWithMe:
-	.string "{PLAYER}, komm mit mir.\n"
-	.string "Wir halten deinen Sieg für immer fest.$"
+	.string "{PLAYER}, come with me.\n"
+	.string "Let's record your victory forever.$"
 EverGrandeCity_ChampionsRoom_Text_WallaceWaitOutside:
-	.string "Folge mir in die Ruhmeshalle!$"
+	.string "Follow me to the Hall of Fame!$"
 EverGrandeCity_ChampionsRoom_Text_MayCongratulations:
 	.string "MAY: Groan…\p"
 	.string "… … … … … … … …\n"

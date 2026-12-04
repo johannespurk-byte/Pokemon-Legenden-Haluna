@@ -48,69 +48,65 @@ HalunaPalmenhain_Arena_EventScript_Bernd::
 	end
 
 HalunaPalmenhain_Arena_Text_LeaderIntro:
-	.string "Du hast die Wellenreiter von\n"
-	.string "Captain MARLIN geschlagen!\p"
-	.string "Ich bin KORALIA, die Inselkönigin\n"
-	.string "von Palmenhain.\p"
-	.string "Meine Pokémon sind mit den Wellen\n"
-	.string "des Korallenriffs aufgewachsen.\p"
-	.string "Die GROSSE PRÜFUNG beginnt!$"
+	.string "You beat Captain MARLIN's Wave Riders!\p"
+	.string "I'm KORALIA, the Island Queen of\n"
+	.string "Palmgrove.\p"
+	.string "My Pokémon grew up with the waves of\n"
+	.string "the Coral Reef.\p"
+	.string "The GRAND TRIAL begins!$"
 
 HalunaPalmenhain_Arena_Text_LeaderDefeat:
-	.string "Die Flut ist zurückgegangen…\n"
-	.string "Du hast gewonnen!$"
+	.string "The tide has gone out… You win!$"
 
 HalunaPalmenhain_Arena_Text_ReceivedBadge:
-	.string "{PLAYER} erhält das KORALLENSIEGEL\n"
-	.string "von KORALIA.$"
+	.string "{PLAYER} received the CORAL SEAL from\n"
+	.string "KORALIA.$"
 
 HalunaPalmenhain_Arena_Text_BadgeInfo:
-	.string "Mit dem KORALLENSIEGEL gehorchen\n"
-	.string "dir Pokémon bis Level 20.\p"
-	.string "Und das hier nimmst du auch mit!$"
+	.string "With the CORAL SEAL, Pokémon up to\n"
+	.string "level 20 will obey you.\p"
+	.string "And take this with you, too!$"
 
 HalunaPalmenhain_Arena_Text_ExplainTM:
-	.string "Das ist WASSERPULS. Die Welle kann\n"
-	.string "deinen Gegner sogar verwirren!\p"
-	.string "Auf der Glutinsel wartet die\n"
-	.string "nächste Inselprüfung. Viel Glück!$"
+	.string "That's WATER PULSE. The wave can even\n"
+	.string "confuse your foe!\p"
+	.string "The next island trial awaits on Ember\n"
+	.string "Isle. Good luck!$"
 
 HalunaPalmenhain_Arena_Text_LeaderPostBattle:
-	.string "Folge den Wellen nach Osten, bis\n"
-	.string "zur Glutinsel!$"
+	.string "Follow the waves east, all the way to\n"
+	.string "Ember Isle!$"
 
 HalunaPalmenhain_Arena_Text_JannikIntro:
-	.string "Ahoi! Ich bin ein Wellenreiter\n"
-	.string "von Captain MARLIN. Los geht's!$"
+	.string "Ahoy! I'm one of Captain MARLIN's Wave\n"
+	.string "Riders. Here we go!$"
 
 HalunaPalmenhain_Arena_Text_JannikDefeat:
-	.string "Mann über Bord!$"
+	.string "Man overboard!$"
 
 HalunaPalmenhain_Arena_Text_JannikPost:
-	.string "Das HERRSCHER-POKéMON ist noch\n"
-	.string "viel stärker als ich. Pass auf!$"
+	.string "The TOTEM POKéMON is way stronger than\n"
+	.string "me. Be careful!$"
 
 HalunaPalmenhain_Arena_Text_LottaIntro:
-	.string "Mein Schwimmring und ich sind\n"
-	.string "unschlagbar!$"
+	.string "My swim ring and I are unbeatable!$"
 
 HalunaPalmenhain_Arena_Text_LottaDefeat:
-	.string "Blubb… die Luft ist raus.$"
+	.string "Blub… I'm out of air.$"
 
 HalunaPalmenhain_Arena_Text_LottaPost:
-	.string "Wenn ich groß bin, werde ich\n"
-	.string "Inselkönigin!$"
+	.string "When I grow up, I'll be an Island Queen!$"
 
 HalunaPalmenhain_Arena_Text_BerndIntro:
-	.string "Heute hat noch nichts angebissen.\n"
-	.string "Vielleicht beißt du ja an?$"
+	.string "Nothing's biting today. Maybe you'll\n"
+	.string "take the bait?$"
 
 HalunaPalmenhain_Arena_Text_BerndDefeat:
-	.string "Der Fang ist mir entwischt!$"
+	.string "My catch got away!$"
 
 HalunaPalmenhain_Arena_Text_BerndPost:
-	.string "Geduld ist alles. Beim Angeln und\n"
-	.string "bei der Inselprüfung.$"
+	.string "Patience is everything. In fishing and\n"
+	.string "in the island trial.$"
 
 HalunaPalmenhain_Arena_EventScript_LeaderWait::
 	msgbox HalunaPalmenhain_Arena_Text_LeaderWait, MSGBOX_NPC
@@ -193,73 +189,69 @@ HalunaPalmenhain_Arena_EventScript_TotemStay::
 	end
 
 HalunaPalmenhain_Arena_Text_Captain:
-	.string "Willkommen! Ich bin Captain\n"
+	.string "Welcome! I'm Captain\n"
 	.string "MARLIN.\p"
-	.string "Hier beginnt die INSELPRÜFUNG\n"
-	.string "von Palmenhain!\p"
-	.string "Besiege zuerst die drei\n"
-	.string "Wellenreiter in dieser Halle.\p"
-	.string "Dann fordere Inselkönigin\n"
-	.string "KORALIA heraus.\p"
-	.string "Zum Schluss wartet am Altar das\n"
-	.string "HERRSCHER-POKéMON!\p"
-	.string "Inselkönigin KORALIA setzt auf\n"
-	.string "Wasser-Pokémon.\p"
-	.string "Pflanzen- und Elektro-Attacken\n"
-	.string "sind hier Gold wert!$"
+	.string "This is where the ISLAND TRIAL\n"
+	.string "of Palmgrove begins!\p"
+	.string "First, defeat the three\n"
+	.string "Wave Riders in this hall.\p"
+	.string "Then challenge Island Queen\n"
+	.string "KORALIA.\p"
+	.string "Finally, the TOTEM POKéMON\n"
+	.string "awaits at the altar!\p"
+	.string "Island Queen KORALIA relies on Water\n"
+	.string "Pokémon.\p"
+	.string "Grass and Electric moves are worth\n"
+	.string "their weight in gold here!$"
 
 HalunaPalmenhain_Arena_Text_CaptainKing:
-	.string "Die drei Wellenreiter\n"
-	.string "sind geschlagen!\p"
-	.string "Jetzt wartet Inselkönigin KORALIA.\n"
-	.string "Sie kämpft mit sechs Pokémon\l"
-	.string "und durchschaut jeden Trick!$"
+	.string "The three Wave Riders\n"
+	.string "have been beaten!\p"
+	.string "Now Island Queen KORALIA awaits.\n"
+	.string "She battles with six Pokémon\l"
+	.string "and sees through every trick!$"
 
 HalunaPalmenhain_Arena_Text_CaptainAltar:
-	.string "Du hast KORALIA besiegt!\p"
-	.string "Jetzt fehlt nur noch das\n"
-	.string "HERRSCHER-POKéMON am Altar.\p"
-	.string "Pass auf: Eine Aura stärkt\n"
-	.string "VERT und SP.VERT!\p"
-	.string "Fliehen kannst du nicht!$"
+	.string "You defeated KORALIA!\p"
+	.string "Now only the TOTEM POKéMON at\n"
+	.string "the altar is left.\p"
+	.string "Careful: an aura boosts its\n"
+	.string "DEF and SP. DEF!\p"
+	.string "You can't run away!$"
 
 HalunaPalmenhain_Arena_Text_CaptainAfter:
-	.string "Das KORALLENSIEGEL! Du bist\n"
-	.string "bereit für die nächste Insel!$"
+	.string "The CORAL SEAL! You're ready for the\n"
+	.string "next island!$"
 
 HalunaPalmenhain_Arena_Text_TotemWait:
-	.string "Eine mächtige Aura liegt über dem\n"
-	.string "Altar…\p"
-	.string "Besiege zuerst die drei\n"
-	.string "Wellenreiter von Captain MARLIN!$"
+	.string "A mighty aura hangs over the\n"
+	.string "altar…\p"
+	.string "First, defeat Captain MARLIN's\n"
+	.string "three Wave Riders!$"
 
 HalunaPalmenhain_Arena_Text_TotemWaitKing:
-	.string "Eine mächtige Aura liegt über dem\n"
-	.string "Altar…\p"
-	.string "Das HERRSCHER-POKéMON erscheint\n"
-	.string "erst, wenn KORALIA besiegt ist!$"
+	.string "A mighty aura hangs over the\n"
+	.string "altar…\p"
+	.string "The TOTEM POKéMON only appears\n"
+	.string "once KORALIA is defeated!$"
 
 HalunaPalmenhain_Arena_Text_TotemAppears:
-	.string "Das Wasser am Altar schäumt auf…\p"
-	.string "Das HERRSCHER-POKéMON erscheint!$"
+	.string "The water at the altar foams up…\p"
+	.string "The TOTEM POKéMON appears!$"
 
 HalunaPalmenhain_Arena_Text_TrialCleared:
-	.string "Das HERRSCHER-POKéMON zieht sich\n"
-	.string "zurück.\p"
-	.string "Die INSELPRÜFUNG von Palmenhain\n"
-	.string "ist bestanden!$"
+	.string "The TOTEM POKéMON withdraws.\p"
+	.string "You have passed the ISLAND\n"
+	.string "TRIAL of Palmgrove!$"
 
 HalunaPalmenhain_Arena_Text_LeaderWait:
-	.string "Ich bin KORALIA, die Inselkönigin\n"
-	.string "von Palmenhain.\p"
-	.string "Besiege zuerst die drei\n"
-	.string "Wellenreiter von Captain\l"
-	.string "MARLIN. Dann kämpfen wir!$"
+	.string "I'm KORALIA, the Island Queen\n"
+	.string "of Palmgrove.\p"
+	.string "First, defeat Captain MARLIN's\n"
+	.string "three Wave Riders.\l"
+	.string "Then we'll battle!$"
 
 HalunaPalmenhain_Arena_Text_LeaderBeaten:
-	.string "Stark! Doch deine Prüfung ist noch\n"
-	.string "nicht vorbei.\p"
-	.string "Am Altar wartet das\n"
-	.string "HERRSCHER-POKéMON.\p"
-	.string "Besiegst du es, gehört mein\n"
-	.string "Siegel dir!$"
+	.string "Strong! But your trial isn't over yet.\p"
+	.string "The TOTEM POKéMON awaits at the altar.\p"
+	.string "Defeat it, and my seal is yours!$"

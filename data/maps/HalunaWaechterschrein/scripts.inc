@@ -94,9 +94,9 @@ HalunaWaechterschrein_EventScript_Priestess::
 	end
 
 HalunaWaechterschrein_Text_Priestess:
-	.string "Willkommen im Wächterschrein.\p"
-	.string "Hier ruhen die vier Kapu, die\n"
-	.string "Wächter des Haluna-Archipels.\p"
-	.string "Sie kämpfen nur gegen Trainer, die\n"
-	.string "die Gipfelliga bezwungen haben.\l"
-	.string "Zeig ihnen deine Stärke!$"
+	.string "Welcome to the Guardian Shrine.\p"
+	.string "Here rest the four Tapu, the guardians\n"
+	.string "of the Haluna Archipelago.\p"
+	.string "They only battle Trainers who have\n"
+	.string "conquered the Summit League. Show\l"
+	.string "them your strength!$"

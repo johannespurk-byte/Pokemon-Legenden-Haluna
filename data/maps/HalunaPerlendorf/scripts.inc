@@ -27,25 +27,24 @@ HalunaPerlendorf_EventScript_Hiker::
 	end
 
 HalunaPerlendorf_Text_TownSign:
-	.string "PERLENDORF\n"
-	.string "“Jede Welle bringt eine Perle.”$"
+	.string "PEARLTON\n"
+	.string "“Every wave brings a pearl.”$"
 
 HalunaPerlendorf_Text_Diver:
-	.string "Ich tauche jeden Morgen nach\n"
-	.string "Perlen. Die Perlu hier helfen mir\l"
-	.string "beim Suchen!$"
+	.string "I dive for pearls every morning. The\n"
+	.string "Clamperl here help me search!$"
 
 HalunaPerlendorf_Text_OldWoman:
-	.string "Früher kamen Händler von allen\n"
-	.string "Inseln, um unsere Perlen zu kaufen.\l"
-	.string "Heute kommen nur noch Trainer.$"
+	.string "Merchants used to come from every\n"
+	.string "island to buy our pearls. Today only\l"
+	.string "Trainers come.$"
 
 HalunaPerlendorf_Text_Boy:
-	.string "Im hohen Gras wohnen Krabbox! Sie\n"
-	.string "boxen gegen die Palmen, bis die\l"
-	.string "Kokosnüsse fallen.$"
+	.string "Crabrawler live in the tall grass! They\n"
+	.string "punch the palm trees until the\l"
+	.string "coconuts fall.$"
 
 HalunaPerlendorf_Text_Hiker:
-	.string "In der Höhle da drüben leuchtet\n"
-	.string "nachts etwas wie der Mond. Man\l"
-	.string "nennt sie die Mondgrotte.$"
+	.string "At night, something glows like the moon\n"
+	.string "in that cave over there. People call it\l"
+	.string "the Moon Grotto.$"
