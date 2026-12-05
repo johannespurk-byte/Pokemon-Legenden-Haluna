@@ -1,0 +1,31 @@
+# Professor Marino's speech at the start of a new game.
+
+gText_Birch_Welcome
+Hallo! Schön, dich kennenzulernen!\pWillkommen im Haluna-Archipel!\pIch heiße Marino.\pAlle hier nennen mich einfach den INSEL-PROFESSOR.\p
+
+gText_Birch_Pokemon [raw]
+Das hier nennen wir ein\n“POKéMON”.\p\n
+
+gText_ThisIsAPokemon [raw]
+Das hier nennen wir ein “POKéMON”.{PAUSE 96}\p
+
+gText_Birch_MainSpeech
+Unzählige POKéMON leben auf den Inseln von Haluna.\pSie fliegen über das Meer, tauchen im Riff und leben in den Wäldern unserer Vulkaninseln.\pWir Menschen leben mit ihnen zusammen - als Freunde, als Helfer und als Partner im Kampf.\pAuf jeder Insel wartet eine INSELPRÜFUNG mit einem König oder einer Königin und einem mächtigen TOTEM-POKéMON.\pUnd die vier Wächter der Inseln hüten noch viele Geheimnisse.\pSie zu lüften, ist meine Aufgabe!\p
+
+gText_Birch_AndYouAre
+Und wer bist du?
+
+gText_Birch_BoyOrGirl
+Bist du ein Junge?\nOder bist du ein Mädchen?
+
+gText_Birch_WhatsYourName
+Alles klar.\nWie heißt du?
+
+gText_Birch_SoItsPlayer
+Du heißt also {PLAYER}?
+
+gText_Birch_YourePlayer
+Ah, natürlich!\pDu bist {PLAYER} aus MUSCHELBUCHT! Morgen beginnt deine Reise!\p
+
+gText_Birch_AreYouReady
+Bist du bereit, {PLAYER}?\pDein ganz eigenes Abenteuer auf den Inseln von Haluna beginnt jetzt!\pFass dir ein Herz und entdecke eine Welt voller POKéMON, Prüfungen und neuer Freundschaften!\pKomm morgen früh in mein STRAND-LABOR. Ich warte auf dich!\p

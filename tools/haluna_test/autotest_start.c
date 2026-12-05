@@ -108,7 +108,8 @@ u16 HalunaAutotest_Keys(u16 real)
 {
     u16 keys = 0;
     (void)real;
-    if (!sT.opened) { MgbaOpen(); sT.opened = TRUE; LOG("Haluna start autotest"); }
+    if (!sT.opened) { MgbaOpen(); sT.opened = TRUE; LOG("Haluna start autotest (German)"); }
+    gSaveBlock2Ptr->optionsLanguage = 1;   // this pilot plays in German (the other pilots in English)
     sT.frame++; sT.modeFrames++;
     if (sT.frame > 60000) { LOG("TIMEOUT mode=%d", sT.mode); Exit(1); }
 

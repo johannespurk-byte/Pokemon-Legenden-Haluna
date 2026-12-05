@@ -1,0 +1,397 @@
+# Route trainers (rest) and the Team Ebbe story (German).
+
+HalunaRouteTrainer_Caroline_Text_Intro
+Kalt hier, oder? Meine Pokémon lieben das!
+
+HalunaRouteTrainer_Caroline_Text_Defeat
+Jetzt friere ich doch...
+
+HalunaRouteTrainer_Caroline_Text_Post
+Weiter hinten gibt es eine Kammer voller Salzkristalle.
+
+HalunaRouteTrainer_Aaron_Text_Intro
+Die Kristalle verstärken die Kraft meiner Pokémon!
+
+HalunaRouteTrainer_Aaron_Text_Defeat
+Zersplittert...
+
+HalunaRouteTrainer_Aaron_Text_Post
+Frigometri sieht aus wie eine Schneeflocke. Gefährlich schön.
+
+HalunaRouteTrainer_Perry_Text_Intro
+Hehehe... Ich sehe deine Zukunft in den Kristallen...
+
+HalunaRouteTrainer_Perry_Text_Defeat
+Die Kristalle haben gelogen...
+
+HalunaRouteTrainer_Perry_Text_Post
+Ich sehe einen Gipfel in deiner Zukunft. Hehehe...
+
+HalunaRouteTrainer_Hugh_Text_Intro
+Nur wer mich schlägt, kommt durchs Riff!
+
+HalunaRouteTrainer_Hugh_Text_Defeat
+Ans Riff gekracht...
+
+HalunaRouteTrainer_Hugh_Text_Post
+Die Lücken im Riff sind schmal. Aber du findest sie!
+
+HalunaRouteTrainer_Bryan_Text_Intro
+Ich schwimme bis zur Himmelsinsel! Kommst du mit?
+
+HalunaRouteTrainer_Bryan_Text_Defeat
+Ich mache mal Pause...
+
+HalunaRouteTrainer_Bryan_Text_Post
+Lapras trägt manchmal Schwimmer auf dem Rücken. Wie nett!
+
+HalunaRouteTrainer_Branden_Text_Intro
+Hier draußen beißen die großen Fische an. Und ich auch!
+
+HalunaRouteTrainer_Branden_Text_Defeat
+Abgeschossen!
+
+HalunaRouteTrainer_Branden_Text_Post
+Mit Glück beißt hier ein Dratini an. Ich warte immer noch.
+
+HalunaRouteTrainer_Sawyer1_Text_Intro
+Wer zur Gipfelliga will, muss erst an mir vorbei!
+
+HalunaRouteTrainer_Sawyer1_Text_Defeat
+Du bist bereit für den Gipfel.
+
+HalunaRouteTrainer_Sawyer1_Text_Post
+Weiter oben wird der Nebel dichter. Bleib auf dem Weg!
+
+HalunaRouteTrainer_Gabrielle1_Text_Intro
+Ich trainiere jeden Tag hier oben. Die Luft ist dünn, aber klar!
+
+HalunaRouteTrainer_Gabrielle1_Text_Defeat
+Mir geht die Luft aus...
+
+HalunaRouteTrainer_Gabrielle1_Text_Post
+Acht Siegel und ein starkes Team. Mehr brauchst du nicht.
+
+HalunaRouteTrainer_Marcel_Text_Intro
+Die Drachen des Himmelspfads fürchten niemanden!
+
+HalunaRouteTrainer_Marcel_Text_Defeat
+Meine Drachen verneigen sich vor dir.
+
+HalunaRouteTrainer_Marcel_Text_Post
+Oben in der Liga wartet DRACO. Er ist viel stärker als ich.
+
+HalunaRouteTrainer_Alberto_Text_Intro
+Ich schwimme so gern im Kanal zwischen den Felsen!
+
+HalunaRouteTrainer_Alberto_Text_Defeat
+An einen Felsen gestoßen...
+
+HalunaRouteTrainer_Alberto_Text_Post
+In Perlendorf taucht man nach Perlen. Schau es dir an!
+
+HalunaRouteTrainer_Ed_Text_Intro
+Mamolida bringen Glück! Mal sehen, ob es reicht!
+
+HalunaRouteTrainer_Ed_Text_Defeat
+Mein Glück ist weg...
+
+HalunaRouteTrainer_Ed_Text_Post
+Nachts leuchten Lanturn im Wasser. Wunderschön!
+
+HalunaRouteTrainer_Declan_Text_Intro
+Hehehe... Der Mondsee zeigt mir deine Zukunft...
+
+HalunaRouteTrainer_Declan_Text_Defeat
+Der Mond hat sich versteckt...
+
+HalunaRouteTrainer_Declan_Text_Post
+Lunastein und Sonnfel streiten sich seit Jahrhunderten. Hehehe...
+
+HalunaRouteTrainer_Zander_Text_Intro
+Ich meditiere am Mondsee. Stör mich nicht... zu spät!
+
+HalunaRouteTrainer_Zander_Text_Defeat
+Meine Konzentration ist weg.
+
+HalunaRouteTrainer_Zander_Text_Post
+Bei Vollmond tanzen hier Piepi. Ich habe es gesehen!
+
+HalunaRouteTrainer_Leah_Text_Intro
+Von hier aus riecht man schon die Blumen von Blütenhain!
+
+HalunaRouteTrainer_Leah_Text_Defeat
+Ich gehe lieber Blumen pflücken.
+
+HalunaRouteTrainer_Leah_Text_Post
+In Blütenhain gibt es Flabébé in jeder Farbe.
+
+HalunaRouteTrainer_Rose1_Text_Intro
+Ich schwimme jeden Morgen eine Runde um die Blüteninsel!
+
+HalunaRouteTrainer_Rose1_Text_Defeat
+Krampf! Auszeit!
+
+HalunaRouteTrainer_Rose1_Text_Post
+Mantirps schwimmen in Gruppen. Das sieht aus wie Ballett.
+
+HalunaRouteTrainer_Violet_Text_Intro
+Spürst du die Spannung in der Luft? Gleich knistert es!
+
+HalunaRouteTrainer_Violet_Text_Defeat
+Kurzschluss!
+
+HalunaRouteTrainer_Violet_Text_Post
+Bei Gewitter lädt sich mein Team ganz von selbst auf.
+
+HalunaRouteTrainer_Dusty1_Text_Intro
+Nur die stärksten Vögel fliegen durch diesen Sturm!
+
+HalunaRouteTrainer_Dusty1_Text_Defeat
+Vom Blitz getroffen...
+
+HalunaRouteTrainer_Dusty1_Text_Post
+Voltrel lieben Gewitter. Sie fliegen mitten hinein!
+
+HalunaRouteTrainer_Chip_Text_Intro
+Regen beim Schwimmen? Nass werde ich sowieso!
+
+HalunaRouteTrainer_Chip_Text_Defeat
+Versunken...
+
+HalunaRouteTrainer_Chip_Text_Post
+Auf Sturmfels donnert es ununterbrochen. Pass auf dich auf!
+
+HalunaRouteTrainer_Foster_Text_Intro
+Der Vulkanglasstrand ist mein Revier!
+
+HalunaRouteTrainer_Foster_Text_Defeat
+Mein Feuer ist erloschen.
+
+HalunaRouteTrainer_Foster_Text_Post
+Furnifraß sehen aus wie Ameisenbären. Sie lieben Hitze!
+
+HalunaRouteTrainer_Lola1_Text_Intro
+Die Lagune ist warm, und ich bin heiß. Los geht's!
+
+HalunaRouteTrainer_Lola1_Text_Defeat
+Abgekühlt...
+
+HalunaRouteTrainer_Lola1_Text_Post
+Infernopod ist so lang wie ein Zug. Und so heiß wie ein Ofen.
+
+HalunaRouteTrainer_Austina_Text_Intro
+Das Wasser wird hier immer wärmer. Perfekt zum Kämpfen!
+
+HalunaRouteTrainer_Austina_Text_Defeat
+Mir ist zu heiß geworden.
+
+HalunaRouteTrainer_Austina_Text_Post
+Am Glasstrand funkelt der Sand wie Sterne.
+
+HalunaStory_Reef_Text_Grunt1Intro
+He! Wir bohren hier! Team Ebbe braucht diese Korallen!
+
+HalunaStory_Reef_Text_Grunt1Defeat
+Mist! Ein Kind hat mich besiegt!
+
+HalunaStory_Reef_Text_Grunt1Post
+Wenn das Meer weg ist, bauen wir hier eine neue Insel. Nur für uns!
+
+HalunaStory_Reef_Text_Grunt2Intro
+Team Ebbe drängt das Meer zurück! Und du stehst im Weg!
+
+HalunaStory_Reef_Text_Grunt2Defeat
+Ich gehe unter...
+
+HalunaStory_Reef_Text_Grunt2Post
+Unser Truppführer ist am Bohrer. Den schlägst du nie!
+
+HalunaStory_Reef_Text_LeaderIntro
+Wer stört unsere Arbeit?\pWir sind TEAM EBBE! Wir drängen das Meer zurück und gewinnen neues Land für den Archipel.\pDiese Korallen sind wertvoll. Und du stehst im Weg!
+
+HalunaStory_Reef_Text_LeaderDefeat
+Unmöglich! Alle Mann zurück!
+
+HalunaStory_Reef_Text_LeaderRetreat
+Das wird Admin MARINA nicht gefallen... Wir sehen uns wieder!
+
+HalunaStory_Reef_Text_Gone
+Team Ebbe hat das Korallenriff verlassen. Das Riff ist gerettet!
+
+HalunaStory_Thermal_Text_Block
+EBBE-RÜPEL: Halt! Der Hafen ist gesperrt! Befehl von Admin MARINA.\pSie ist oben im Glutkrater. Da hast du nichts verloren!
+
+HalunaStory_Crater_Text_Grunt1Intro
+Die Hitze hier oben ist perfekt. Damit kochen wir das Meer weg!
+
+HalunaStory_Crater_Text_Grunt1Defeat
+Ich habe mich verbrannt!
+
+HalunaStory_Crater_Text_Grunt1Post
+Admin MARINA ist am Lavasee. Die schlägst du nie!
+
+HalunaStory_Crater_Text_Grunt2Intro
+Schon wieder ein Kind? Diesmal lassen wir dich nicht durch!
+
+HalunaStory_Crater_Text_Grunt2Defeat
+Ich schmelze...
+
+HalunaStory_Crater_Text_Grunt2Post
+Weniger Wasser heißt mehr Land. Das ist doch logisch, oder?
+
+HalunaStory_Crater_Text_MarinaIntro
+MARINA: Du bist also das Kind, das unsere Leute vom Korallenriff vertrieben hat.\pIch bin MARINA, Admin von TEAM EBBE.\pCaptain GRAUWAL will das Meer zurückdrängen, damit der Archipel wachsen kann.\pDie Hitze dieses Kraters ist der Schlüssel. Ich lasse mich nicht von dir aufhalten!
+
+HalunaStory_Crater_Text_MarinaDefeat
+Du bist stärker, als ich dachte...
+
+HalunaStory_Crater_Text_MarinaAfter
+MARINA: Der Krater ist zu heiß für unsere Maschinen. Rückzug!\pAber unser Plan ist noch nicht vorbei. In den alten Ruinen des Nebelwalds liegt der GEZEITENSTEIN...\pWer ihn besitzt, beherrscht die Gezeiten. Wir sehen uns wieder!
+
+HalunaStory_Crater_Text_Gone
+Team Ebbe hat den Glutkrater verlassen. Auch der Hafen von Thermalstadt ist wieder offen!
+
+HalunaStory_Ruins_Text_Grunt1Intro
+Diese Ruinen gehören jetzt Team Ebbe! Verschwinde!
+
+HalunaStory_Ruins_Text_Grunt1Defeat
+Verschüttet wie die alten Ruinen...
+
+HalunaStory_Ruins_Text_Grunt1Post
+Wir suchen etwas Wertvolles. Mehr verrate ich nicht!
+
+HalunaStory_Ruins_Text_Grunt2Intro
+Die Geister hier machen mir Angst. Aber du nicht!
+
+HalunaStory_Ruins_Text_Grunt2Defeat
+Buh... Ich gebe auf!
+
+HalunaStory_Ruins_Text_Grunt2Post
+Unser Truppführer ist ganz hinten in der großen Halle.
+
+HalunaStory_Ruins_Text_LeaderIntro
+Endlich! Da ist er, in der Wand: der GEZEITENSTEIN!\pMit diesem Stein kann Captain GRAUWAL die Gezeiten lenken.\pUnd du willst uns aufhalten? Das werden wir ja sehen!
+
+HalunaStory_Ruins_Text_LeaderDefeat
+Egal! Ich habe, was ich wollte!
+
+HalunaStory_Ruins_Text_LeaderAfter
+Du hast gewonnen, aber der Stein gehört uns!\pWir bringen ihn zu Captain GRAUWAL in unser Versteck auf der Sichelinsel. Viel Glück beim Suchen!
+
+HalunaStory_Ruins_Text_Gone
+Team Ebbe ist mit dem GEZEITENSTEIN entkommen!
+
+HalunaStory_Lianendorf_Text_JonahWaiting
+JONAH: {PLAYER}! Ich habe Leute in grauen Jacken gesehen. Sie sind in die Dschungelruinen gegangen!\pDer Eingang liegt an Route 5. Sei vorsichtig!
+
+HalunaStory_Lianendorf_Text_JonahChallenge
+JONAH: Team Ebbe hat einen Stein aus den Ruinen gestohlen? Das ist ja furchtbar!\pDann müssen wir beide noch stärker werden. Komm, ein Trainingskampf!
+
+HalunaStory_Lianendorf_Text_JonahDefeat
+Du wirst immer besser, {PLAYER}!
+
+HalunaStory_Lianendorf_Text_JonahAfter
+JONAH: Ich habe die Boote von Team Ebbe gesehen. Sie fuhren nach Westen, zur Sichelinsel.\pIch gehe schon mal vor. Wir sehen uns dort!
+
+HalunaStory_Sternhafen_Text_Block
+EBBE-RÜPEL: Hier legt niemand ab! Unsere Boote blockieren den Hafen.\pBefehl von Captain GRAUWAL aus unserem Versteck in der Salzhöhle!
+
+HalunaStory_Hideout_Text_Grunt1Intro
+Ein Eindringling im Versteck! Alarm! Alarm!
+
+HalunaStory_Hideout_Text_GruntDefeat
+Das wird dem Captain nicht gefallen...
+
+HalunaStory_Hideout_Text_Grunt1Post
+Hier bauen wir Dämme aus Salz. Damit halten wir das Meer zurück!
+
+HalunaStory_Hideout_Text_Grunt2Intro
+An Admin MARINA kommst du nicht vorbei!
+
+HalunaStory_Hideout_Text_Grunt2Post
+Die Admin bewacht den Durchgang zur Kristallkammer.
+
+HalunaStory_Hideout_Text_Grunt3Intro
+Hinter mir wartet Captain GRAUWAL. Keinen Schritt weiter!
+
+HalunaStory_Hideout_Text_Grunt3Post
+Der Captain hat den Stein schon in der Hand...
+
+HalunaStory_Hideout_Text_MarinaIntro
+MARINA: Du schon wieder.\pCaptain GRAUWAL setzt gerade den GEZEITENSTEIN ein. Dann zieht sich das Meer für immer zurück!\pDiesmal halte ich dich auf!
+
+HalunaStory_Hideout_Text_MarinaDefeat
+Schon wieder verloren...
+
+HalunaStory_Hideout_Text_MarinaAfter
+MARINA: Geh nur. Der Captain wird dir zeigen, wie stark das Meer wirklich ist.
+
+HalunaStory_Hideout_Text_GrauwalIntro
+GRAUWAL: Du bist also das Kind, das mir ständig die Pläne verdirbt.\pIch bin Captain GRAUWAL. Vierzig Jahre lang bin ich über die Meere gesegelt.\pDas Meer hat mir alles genommen. Jetzt hole ich mir das Land zurück!\pMit dem GEZEITENSTEIN beherrsche ich die Gezeiten. Zeig mir, ob du stärker bist als die Flut!
+
+HalunaStory_Hideout_Text_GrauwalDefeat
+Die Flut... kehrt zurück.
+
+HalunaStory_Hideout_Text_GrauwalAfter
+GRAUWAL: Der Stein antwortet mir nicht. Er gehorcht nur den Wächtern des Archipels.\pVielleicht... habe ich das Meer nie verstanden.\pTeam Ebbe gibt auf. Unsere Boote verlassen Sternhafen noch heute.
+
+HalunaStory_Hideout_Text_Gone
+Team Ebbe hat das Versteck verlassen. Der Hafen von Sternhafen ist wieder offen!
+
+HalunaStory_Sternhafen_Text_JonahWaiting
+JONAH: {PLAYER}, du bist auch hier! Team Ebbe blockiert den Hafen.\pIhr Versteck soll in der Salzhöhle sein. Der Eingang liegt in der Wüste an Route 7.
+
+HalunaStory_Sternhafen_Text_JonahChallenge
+JONAH: Du hast Captain GRAUWAL besiegt? Du bist unglaublich!\pBevor du zur Himmelsinsel aufbrichst, will ich mich noch einmal mit dir messen!
+
+HalunaStory_Sternhafen_Text_JonahDefeat
+Wow... Du bist bereit für die Liga!
+
+HalunaStory_Sternhafen_Text_JonahAfter
+JONAH: Hinter Route 8 liegt die Himmelsinsel mit der Gipfelliga.\pIch trainiere auf dem Himmelspfad. Wir sehen uns dort, {PLAYER}!
+
+HalunaStory_Himmelspfad_Text_JonahChallenge
+JONAH: Da bist du ja, {PLAYER}!\pWir sind seit Muschelbucht zusammen gereist. Jede Insel, jede Prüfung, sogar Team Ebbe...\pBevor du die Gipfelliga betrittst, will ich ein letztes Mal gegen dich kämpfen. Mit allem, was ich habe!
+
+HalunaStory_Himmelspfad_Text_JonahDefeat
+Du bist einfach der Beste!
+
+HalunaStory_Himmelspfad_Text_JonahAfter
+JONAH: Ich habe verloren, aber ich bin stolz auf dich.\pJetzt geh zur Gipfelliga und werde CHAMPION des Haluna-Archipels!\pIch warte unten in Muschelbucht und drücke dir die Daumen!
+
+HalunaStory_Atoll_Text_Grauwal
+GRAUWAL: Ah, der neue CHAMPION.\pIch wollte dem Meer Land abringen. Dabei hätte ich fast zerstört, was den Archipel so besonders macht.\pEs tut mir leid. Team Ebbe hilft jetzt dabei, die Korallenriffe zu heilen.\pNimm das hier. Du wirst es im WÄCHTERSCHREIN hinter dem Urzeitwald brauchen.
+
+HalunaStory_Atoll_Text_GrauwalGift
+GRAUWAL: Die vier Wächter haben den GEZEITENSTEIN an sich genommen.\pWenn sie dich für würdig halten, wird das Meer für immer ruhig sein.
+
+HalunaStory_Atoll_Text_GrauwalAfter
+GRAUWAL: Das Meer gibt, und das Meer nimmt. Jetzt verstehe ich das.
+
+HalunaStory_Atoll_Text_Marina
+MARINA: Wir haben unsere grauen Jacken abgelegt. Jetzt pflanzen wir Korallen, statt sie abzubauen.
+
+HalunaStory_Palmenhain_Text_SailorHelp
+Hilfe! Leute in grauen Jacken bohren drüben am Korallenriff!\pSie nennen sich TEAM EBBE. Kannst du sie aufhalten? Das Riff liegt östlich von Muschelbucht.
+
+HalunaStory_Palmenhain_Text_SailorThanks
+Du hast Team Ebbe vertrieben! Das Riff ist gerettet!\pAls Dank stelle ich dir einen Freund vor, der das Meer überqueren kann!
+
+HalunaStory_Palmenhain_Text_SailorSurf
+Mein alter Freund WAILORD trägt dich jetzt über das Meer. Geh einfach zu ihm hin!\pRoute 2 führt nach Osten übers Meer zur Glutinsel!
+
+HalunaStory_Palmenhain_Text_SailorAfter
+Gute Reise zur Glutinsel! Pass auf dich auf, Team Ebbe ist noch unterwegs.
+
+HalunaStory_Palmenhain_Text_JonahWaiting
+JONAH: {PLAYER}! Hast du gehört? Eine Bande in grauen Jacken bohrt am Korallenriff!\pIch passe auf Palmenhain auf. Kannst du nachsehen gehen?
+
+HalunaStory_Palmenhain_Text_JonahChallenge
+JONAH: Du hast Team Ebbe vom Riff verjagt? Wahnsinn!\pMein Partner ist auch stärker geworden. Zeig mir, was du drauf hast!
+
+HalunaStory_Palmenhain_Text_JonahDefeat
+Schon wieder! Du bist echt stark!
+
+HalunaStory_Palmenhain_Text_JonahAfter
+JONAH: Ich mache mich jetzt auf zur Glutinsel. Dort soll es heiße Quellen geben!\pBis bald, {PLAYER}!

@@ -1,0 +1,388 @@
+# Towns, Island Pad and route trainers (German), part 4.
+
+HalunaSternhafen_Arena_Text_TotemAppears
+Die Sterne über dem Altar leuchten...\pDas TOTEM-POKéMON erscheint!
+
+HalunaSternhafen_Arena_Text_TrialCleared
+Das TOTEM-POKéMON zieht sich zurück.\pDu hast die INSELPRÜFUNG von Sternhafen bestanden!
+
+HalunaSternhafen_Arena_Text_LeaderWait
+Ich bin SELENE, die Inselkönigin von Sternhafen.\pBesiege zuerst die drei Sternengucker von Captain NOA. Dann kämpfen wir!
+
+HalunaSternhafen_Hafenhalle_Text_Npc1
+Wir bauen hier ein Schiff, das eines Tages zur Himmelsinsel segeln soll. Es fehlt noch ein Mast.
+
+HalunaSternhafen_Hafenhalle_Text_Npc2
+Ein Mantax hat unser letztes Boot bis in den Hafen gezogen. Ganz ohne Segel!
+
+HalunaSternhafen_House1_Text_Npc1
+Willkommen im Sternenclub! Nachts beobachten wir den Himmel über dem Hafen.
+
+HalunaSternhafen_House1_Text_Npc2
+Letzte Woche ist ein Meteno vom Himmel gefallen! Es ist mitten auf dem Marktplatz gelandet.
+
+HalunaSternhafen_House2_Text_Npc1
+Ich habe mit meiner Superangel ein Quabbel im Hafen gefangen. Oder es hat mich gefangen.
+
+HalunaSternhafen_Mart_Text_Npc
+Tauchbälle und Netzbälle verkaufen sich hier am besten. Klar, bei so viel Wasser!
+
+HalunaSternhafen_PokemonCenter_1F_Text_Npc
+Seeleute aus dem ganzen Archipel lassen hier ihre Pokémon heilen. Es riecht immer nach Meer!
+
+HalunaSturmfels_Text_Scientist
+Über Sturmfels schlägt fast jeden Tag der Blitz ein. Die Elektro-Pokémon hier laden sich daran auf!
+
+HalunaSturmfels_Text_Hiker
+Bei so einem Wetter fliegen nur Kramurx und Krarmor. Sogar die Wingull bleiben zu Hause.
+
+HalunaThermalstadt_Text_CitySign
+THERMALSTADT\n“Heiße Quellen für Menschen und Pokémon.”
+
+HalunaThermalstadt_Text_Bather
+Ahhh... Die Quellen werden direkt vom Vulkan geheizt. Herrlich!
+
+HalunaThermalstadt_Text_Gentleman
+Thermalstadt ist der berühmteste Kurort im Haluna-Archipel. Sogar Pokémon kommen zum Baden!
+
+HalunaThermalstadt_Text_Sailor
+Route 4 liegt südlich von hier. Dahinter liegt der Nebel über der Nebelwaldinsel.
+
+HalunaThermalstadt_Text_Girl
+Ein Togedemaru hat sich in der Quelle eingerollt und ist eingeschlafen!
+
+HalunaThermalstadt_Arena_Text_LeaderIntro
+Ich bin HELIOS! Das Feuer des Glutkraters brennt in mir.\pMeine Pokémon wurden in Lava geschmiedet. Spürst du die Hitze?
+
+HalunaThermalstadt_Arena_Text_LeaderDefeat
+Meine Flamme ist erloschen... Fürs Erste!
+
+HalunaThermalstadt_Arena_Text_ReceivedBadge
+{PLAYER} erhält das GLUT-SIEGEL von HELIOS.
+
+HalunaThermalstadt_Arena_Text_BadgeInfo
+Mit dem GLUT-SIEGEL gehorchen dir Pokémon bis Level 32.\pUnd jetzt kannst du FLIEGEN auch außerhalb von Kämpfen einsetzen!\pNimm das hier auch noch mit!
+
+HalunaThermalstadt_Arena_Text_ExplainTM
+Das ist FLAMMENWURF. Eine echte Feuerwand, die den Gegner verbrennt!\pIm Süden liegt die Nebelwaldinsel. Dort wartet die nächste Prüfung!
+
+HalunaThermalstadt_Arena_Text_ExplainHM
+Mein BRUTALANDA fliegt auch dich. Es bringt dich in jede Stadt, die du schon besucht hast!
+
+HalunaThermalstadt_Arena_Text_LeaderPostBattle
+Entspann dich in den heißen Quellen, bevor du weiterziehst!
+
+HalunaThermalstadt_Arena_Text_FinnIntro
+Ich jongliere mit Feuer! Und gleich auch mit dir!
+
+HalunaThermalstadt_Arena_Text_FinnDefeat
+Autsch, verbrannt!
+
+HalunaThermalstadt_Arena_Text_FinnPost
+HELIOS ist viel heißer als ich!
+
+HalunaThermalstadt_Arena_Text_LenaIntro
+Nach einem Bad in der Quelle bin ich so richtig aufgewärmt!
+
+HalunaThermalstadt_Arena_Text_LenaDefeat
+Jetzt brauche ich noch ein Bad!
+
+HalunaThermalstadt_Arena_Text_LenaPost
+Fynx ist so süß, oder? Und es beißt nicht. Meistens.
+
+HalunaThermalstadt_Arena_Text_KarlIntro
+Ich habe Kohle im Rucksack. Für meine Pokémon!
+
+HalunaThermalstadt_Arena_Text_KarlDefeat
+Asche zu Asche...
+
+HalunaThermalstadt_Arena_Text_KarlPost
+Qurtel qualmt mehr als jeder Schornstein hier.
+
+HalunaThermalstadt_Arena_Text_Captain
+Willkommen! Ich bin Captain KIANA.\pHier beginnt die INSELPRÜFUNG von Thermalstadt!\pBesiege zuerst die drei Glutwächter in dieser Halle.\pDann fordere Inselkönig HELIOS heraus.\pZum Schluss wartet das TOTEM-POKéMON am Altar!\pInselkönig HELIOS ist heißer als jede Quelle der Stadt.\pWasser-, Boden- und Gesteins-Attacken kühlen ihn ab!
+
+HalunaThermalstadt_Arena_Text_CaptainKing
+Die drei Glutwächter sind besiegt!\pJetzt wartet Inselkönig HELIOS. Er kämpft mit sechs Pokémon und durchschaut jeden Trick!
+
+HalunaThermalstadt_Arena_Text_CaptainAltar
+Du hast HELIOS besiegt!\pJetzt fehlt nur noch das TOTEM-POKéMON am Altar.\pVorsicht: Eine Aura stärkt seine SP. VERT!\pFliehen kannst du nicht!
+
+HalunaThermalstadt_Arena_Text_CaptainAfter
+Unglaublich! Du hast HELIOS gelöscht!
+
+HalunaThermalstadt_Arena_Text_TotemWait
+Eine mächtige Aura liegt über dem Altar...\pBesiege zuerst die drei Glutwächter von Captain KIANA!
+
+HalunaThermalstadt_Arena_Text_TotemWaitKing
+Eine mächtige Aura liegt über dem Altar...\pDas TOTEM-POKéMON erscheint erst, wenn HELIOS besiegt ist!
+
+HalunaThermalstadt_Arena_Text_TotemAppears
+Giftiger Dampf steigt auf...\pDas TOTEM-POKéMON erscheint!
+
+HalunaThermalstadt_Arena_Text_TrialCleared
+Das TOTEM-POKéMON zieht sich zurück.\pDu hast die INSELPRÜFUNG von Thermalstadt bestanden!
+
+HalunaThermalstadt_Arena_Text_LeaderWait
+Ich bin HELIOS, der Inselkönig von Thermalstadt.\pBesiege zuerst die drei Glutwächter von Captain KIANA. Dann kämpfen wir!
+
+HalunaThermalstadt_House1_Text_Npc1
+Bald verkaufe ich hier Kräuter aus dem Nebelwald. Sie sind bitter, aber sie helfen!
+
+HalunaThermalstadt_House2_Text_Npc1
+Wusstest du, dass Togedemaru Strom aus den heißen Quellen speichern können? Na ja, fast.
+
+HalunaThermalstadt_Mart_Text_Npc
+Ein Fluchtseil ist Pflicht, wenn du in den Glutkrater willst.
+
+HalunaThermalstadt_PokemonCenter_1F_Text_Npc
+Nach einem Bad in den Quellen und einem Besuch bei Schwester Joy sind meine Pokémon wie neu!
+
+HalunaUrzeitwald_Text_Sign
+URZEITWALD\nAchtung: wilde Drachen-Pokémon!
+
+HalunaUrzeitwald_Text_Researcher
+Dieser Wald hat sich seit Urzeiten nicht verändert. Hier leben die Vorfahren der stärksten Drachen.\pMit etwas Glück siehst du sogar ein Dragoran oder ein Despotar!
+
+HalunaUrzeitwald_Text_Cooltrainer
+Weit im Norden steht ein alter Steinhügel. Er ist versiegelt, aber man hört etwas darin...
+
+HalunaWaechterschrein_Text_Priestess
+Willkommen im Wächterschrein.\pHier ruhen die vier Kapu, die Wächter des Haluna-Archipels.\pSie kämpfen nur gegen Trainer, die die Gipfelliga bezwungen haben. Zeig ihnen deine Stärke!
+
+HalunaPad_Text_RideRegistered
+{STR_VAR_1} wurde dem INSEL-PAD hinzugefügt!
+
+HalunaPad_Text_RotomHello
+ROTOM: Bzzt! Hallo, hallo! Ich bin INSEL-ROTOM und wohne in diesem Pad!\pDeine Reit-POKéMON erscheinen hier als Apps. Keine VMs nötig, bzzt!\pMAGNAYEN ist schon da: Es erschnüffelt versteckte Items für dich.\pÖffne mich im BEUTEL oder lege mich auf SELECT. Los geht's!
+
+HalunaPad_Text_Strength
+HARIYAMA ist bereit, schwere Felsbrocken zu verschieben!
+
+HalunaRouteTrainer_Calvin1_Text_Intro
+Hey! Du hast doch auch gerade dein erstes Pokémon bekommen, oder?
+
+HalunaRouteTrainer_Calvin1_Text_Defeat
+Mein Manguspektor war zu müde...
+
+HalunaRouteTrainer_Calvin1_Text_Post
+Ich trainiere jetzt jeden Tag. Nächstes Mal gewinne ich!
+
+HalunaRouteTrainer_Tiana_Text_Intro
+Mein Frubberl riecht so süß! Willst du kämpfen?
+
+HalunaRouteTrainer_Tiana_Text_Defeat
+Oh nein, es ist ganz zerdrückt!
+
+HalunaRouteTrainer_Tiana_Text_Post
+Frubberl riechen nach Obst. Das lieben wilde Pokémon.
+
+HalunaRouteTrainer_Pete_Text_Intro
+Schwimmen ist das beste Training! Los geht's!
+
+HalunaRouteTrainer_Pete_Text_Defeat
+Ich bin untergegangen wie ein Stein...
+
+HalunaRouteTrainer_Pete_Text_Post
+Bis Aschental ist es nicht mehr weit. Halte durch!
+
+HalunaRouteTrainer_Isabelle_Text_Intro
+Siehst du die Korallen unter uns? Pass auf, wo du schwimmst!
+
+HalunaRouteTrainer_Isabelle_Text_Defeat
+Autsch! Verloren!
+
+HalunaRouteTrainer_Isabelle_Text_Post
+Garstella sind giftig. Das habe ich auf die harte Tour gelernt.
+
+HalunaRouteTrainer_Rick_Text_Intro
+Am Riff gibt es die coolsten Käfer-Pokémon!
+
+HalunaRouteTrainer_Rick_Text_Defeat
+Mein Reißlaus ist weggelaufen...
+
+HalunaRouteTrainer_Rick_Text_Post
+Reißlaus laufen immer weg. Aber sie kommen auch wieder zurück.
+
+HalunaRouteTrainer_Andrew_Text_Intro
+Pssst! Du verscheuchst mir die Fische! Jetzt musst du kämpfen!
+
+HalunaRouteTrainer_Andrew_Text_Post
+Am Riff beißen Bruxish an. Die zeigen dir sogar ihre Zähne!
+
+HalunaRouteTrainer_Billy_Text_Intro
+Die Asche knirscht unter meinen Stiefeln! Kämpf gegen mich!
+
+HalunaRouteTrainer_Billy_Text_Post
+Im Glutkrater ist es noch heißer. Nimm Feuerheiler mit!
+
+HalunaRouteTrainer_Haley1_Text_Intro
+Ein Picknick in der Asche? Klar, warum nicht! Aber zuerst ein Kampf!
+
+HalunaRouteTrainer_Haley1_Text_Defeat
+Mein Sandwich ist voller Asche...
+
+HalunaRouteTrainer_Haley1_Text_Post
+Leufeo liebt warme Steine. Es legt sich auf jeden einzelnen.
+
+HalunaRouteTrainer_Marcos_Text_Intro
+Dieser Lavasee ist mein Zuhause! Spür die Hitze!
+
+HalunaRouteTrainer_Marcos_Text_Defeat
+Ausgebrannt...
+
+HalunaRouteTrainer_Marcos_Text_Post
+Molunk kommen aus der Lava. Ehrlich!
+
+HalunaRouteTrainer_Rhett_Text_Intro
+Ich habe den Krater dreimal umrundet. Du bist mein Ziel!
+
+HalunaRouteTrainer_Rhett_Text_Defeat
+Die Hitze hat mich erwischt.
+
+HalunaRouteTrainer_Rhett_Text_Post
+Qurtel qualmt wie ein Schornstein. Aber es ist sehr gemütlich.
+
+HalunaRouteTrainer_Winston1_Text_Intro
+Mein Tortunator ist so heiß wie der Krater selbst!
+
+HalunaRouteTrainer_Winston1_Text_Defeat
+Mein Panzer hat einen Sprung!
+
+HalunaRouteTrainer_Winston1_Text_Post
+Pass auf Tortunators Rücken auf. Er explodiert gern!
+
+HalunaRouteTrainer_Daisy_Text_Intro
+Ich schwimme jeden Tag von Thermalstadt nach Fallhöhe!
+
+HalunaRouteTrainer_Daisy_Text_Defeat
+Mir geht die Puste aus.
+
+HalunaRouteTrainer_Daisy_Text_Post
+Unterwegs kannst du auf den Sandbänken Pause machen.
+
+HalunaRouteTrainer_Miguel1_Text_Intro
+Ich trainiere für die Insel-Schwimmmeisterschaft!
+
+HalunaRouteTrainer_Miguel1_Text_Defeat
+Disqualifiziert...
+
+HalunaRouteTrainer_Miguel1_Text_Post
+Im Süden siehst du schon den Nebelwald!
+
+HalunaRouteTrainer_Cindy1_Text_Intro
+Ich habe meine eigene Sandbank gefunden. Und dich habe ich auch gefunden!
+
+HalunaRouteTrainer_Cindy1_Text_Defeat
+Weggespült!
+
+HalunaRouteTrainer_Cindy1_Text_Post
+Pygraulon spucken ihr Inneres aus, wenn man auf sie tritt. Igitt!
+
+HalunaRouteTrainer_Jose_Text_Intro
+Im Nebelwald krabbelt es überall! Meine Käfer sind die besten!
+
+HalunaRouteTrainer_Jose_Text_Defeat
+Zerquetscht...
+
+HalunaRouteTrainer_Jose_Text_Post
+Mantidea sehen aus wie Blätter. Man übersieht sie leicht.
+
+HalunaRouteTrainer_Karen1_Text_Intro
+Am Teich ist es so schön. Lass uns hier kämpfen!
+
+HalunaRouteTrainer_Karen1_Text_Defeat
+Mein Picknick ist ruiniert!
+
+HalunaRouteTrainer_Karen1_Text_Post
+Curelei sammeln Blumen und verschenken sie. Wie süß!
+
+HalunaRouteTrainer_Joey_Text_Intro
+Ich zelte seit drei Wochen im Dschungel. Ich bin bereit!
+
+HalunaRouteTrainer_Joey_Text_Defeat
+Mein Zelt ist eingestürzt...
+
+HalunaRouteTrainer_Joey_Text_Post
+Quartermak spielen gern Ball. Meistens mit Beeren.
+
+HalunaRouteTrainer_Clark_Text_Intro
+Diese Ruinen sind älter als der Archipel! Stör meine Forschung nicht!
+
+HalunaRouteTrainer_Clark_Text_Defeat
+Meine Notizen sind ganz durcheinander!
+
+HalunaRouteTrainer_Clark_Text_Post
+Die Säulen in der großen Halle erzählen eine uralte Geschichte.
+
+HalunaRouteTrainer_Jerry1_Text_Intro
+Hehehe... Die Geister der Ruinen haben dich schon erwartet...
+
+HalunaRouteTrainer_Jerry1_Text_Defeat
+Die Geister lachen mich aus...
+
+HalunaRouteTrainer_Jerry1_Text_Post
+Mimigma will nur Freunde finden. Aber keiner traut sich...
+
+HalunaRouteTrainer_Isaiah1_Text_Intro
+Die Strömung zwischen den Inseln ist hier stark. Halte mit!
+
+HalunaRouteTrainer_Isaiah1_Text_Defeat
+Weggerissen...
+
+HalunaRouteTrainer_Isaiah1_Text_Post
+Im Westen liegt die Sichelinsel. Dort ist es heiß und trocken.
+
+HalunaRouteTrainer_Lydia1_Text_Intro
+Ich schwimme jeden Tag zur Blüteninsel und zurück!
+
+HalunaRouteTrainer_Lydia1_Text_Defeat
+Mir ist schwindelig...
+
+HalunaRouteTrainer_Lydia1_Text_Post
+Die Blüteninsel riecht wie ein Blumenladen!
+
+HalunaRouteTrainer_Dylan1_Text_Intro
+Endlich jemand zum Kämpfen! Die Fische beißen heute nicht.
+
+HalunaRouteTrainer_Dylan1_Text_Defeat
+Meine Schnur ist gerissen!
+
+HalunaRouteTrainer_Dylan1_Text_Post
+Mit einer Superangel kannst du hier sogar Barrakiefa fangen. Viel Glück!
+
+HalunaRouteTrainer_Maria1_Text_Intro
+Im Sandsturm sieht man nichts! Aber dich habe ich gesehen!
+
+HalunaRouteTrainer_Maria1_Text_Defeat
+Sand in den Augen...
+
+HalunaRouteTrainer_Maria1_Text_Post
+Zwischen den Dünen findet man manchmal Fossilien!
+
+HalunaRouteTrainer_Derek_Text_Intro
+Ich durchquere die Wüste zu Fuß! Und du stehst mir im Weg!
+
+HalunaRouteTrainer_Derek_Text_Defeat
+Verdurstet... fast.
+
+HalunaRouteTrainer_Derek_Text_Post
+Weiter im Norden liegt Sternhafen. Dort gibt es endlich Schatten!
+
+HalunaRouteTrainer_Brandi_Text_Intro
+Wer die Wüste meistert, meistert jeden Kampf!
+
+HalunaRouteTrainer_Brandi_Text_Defeat
+Ich muss noch mehr trainieren.
+
+HalunaRouteTrainer_Brandi_Text_Post
+Rabigator ist der Herrscher der Wüste. Respekt!
+
+HalunaRouteTrainer_Elliot1_Text_Intro
+Diese Höhle ist aus reinem Salz. Meine Pokémon auch!
+
+HalunaRouteTrainer_Elliot1_Text_Defeat
+Aufgelöst wie Salz im Wasser!
+
+HalunaRouteTrainer_Elliot1_Text_Post
+Garganacl ist ein wandelnder Salzberg. Beeindruckend!

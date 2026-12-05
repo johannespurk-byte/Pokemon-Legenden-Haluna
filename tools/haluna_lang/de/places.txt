@@ -1,0 +1,82 @@
+# Haluna place names (region map, map popups, Rotom's tips) and Poké Vial / item finder texts.
+
+=SHELLCOVE [raw]
+MUSCHELBUCHT
+
+=PALMGROVE [raw]
+PALMENHAIN
+
+=CORAL REEF [raw]
+KORALLENRIFF
+
+=ASHVALE [raw]
+ASCHENTAL
+
+=THERMAL CITY [raw]
+THERMALSTADT
+
+=EMBER CRATER [raw]
+GLUTKRATER
+
+=FALLTOP [raw]
+FALLHÖHE
+
+=VINEVILLE [raw]
+LIANENDORF
+
+=JUNGLE RUINS [raw]
+DSCHUNGELRUINEN
+
+=DUNE POST [raw]
+DÜNENPOSTEN
+
+=STARHAVEN [raw]
+STERNHAFEN
+
+=SALT CAVE [raw]
+SALZHÖHLE
+
+=SUMMIT LEAGUE [raw]
+GIPFELLIGA
+
+=SKY PATH [raw]
+HIMMELSPFAD
+
+=PEARLTON [raw]
+PERLENDORF
+
+=MOON GROTTO [raw]
+MONDGROTTE
+
+=BLOOMGROVE [raw]
+BLÜTENHAIN
+
+=STORMROCK [raw]
+STURMFELS
+
+=GLASS BEACH [raw]
+GLASSTRAND
+
+=STAR ATOLL [raw]
+STERNENATOLL
+
+=PRIMEVAL FOREST [raw]
+URZEITWALD
+
+=GUARDIAN SHRINE [raw]
+WÄCHTERSCHREIN
+
+sText_PokeVialUsed [raw]
+Dein Team wurde vollständig geheilt!\nLadungen übrig: {STR_VAR_1}/{STR_VAR_2}
+
+sText_PokeVialEmpty [raw]
+Die POKé-PHIOLE ist leer.\nSie füllt sich im POKéMON-CENTER auf.
+
+sText_ItemFinderNearby [raw]
+Hm?\nDer DETEKTOR schlägt an!\pHier ist irgendwo ein Item vergraben!{PAUSE_UNTIL_PRESS}
+
+sText_ItemFinderOnTop [raw]
+Oh!\nDer DETEKTOR spielt völlig verrückt!{PAUSE_UNTIL_PRESS}
+
+sText_ItemFinderNothing [raw]
+… … … …Nichts!\nKeine Reaktion.{PAUSE_UNTIL_PRESS}

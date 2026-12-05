@@ -6,6 +6,7 @@
 #include "main.h"
 #include "haluna_intro.h"
 #include "title_screen.h"
+#include "string_util.h"
 #include "../tools/haluna_test/screendump.h"
 
 #define LOG(...) MgbaPrintf(MGBA_LOG_WARN, __VA_ARGS__)
@@ -15,7 +16,8 @@ static const u16 sOpeningShots[] = {60, 160, 330, 470, 560, 720, 812, 862, 1012,
 
 static EWRAM_DATA struct {
     u32 frame, phaseFrame;
-    u8 phase, opened, shot;
+    u8 phase, opened, shot, lang;
+    u32 langFrame;
     u32 lastCb;
 } sT = {0};
 
@@ -50,7 +52,8 @@ u16 HalunaAutotest_Keys(u16 real)
 
     switch (sT.phase)
     {
-    case 0:   // wait for the opening
+    case 0:   // wait for the opening (shown in German: the save was cleared at boot, set it again)
+        gSaveBlock2Ptr->optionsLanguage = 1;
         if (gMain.callback2 == CB2_HalunaOpening)
         {
             sT.phase = 1; sT.phaseFrame = 0; sT.shot = 0;
@@ -79,7 +82,31 @@ u16 HalunaAutotest_Keys(u16 real)
             sT.phase = 3; sT.phaseFrame = 0; sT.shot = 0;
         }
         break;
-    case 3:   // main menu -> new game -> professor's speech
+    case 3:   // main menu -> new game -> language (German) -> professor's speech
+    {
+        static const u8 sPrompt[] = _("Please choose");
+        if (sT.lang == 0 && memcmp(gStringVar4, sPrompt, sizeof(sPrompt) - 1) == 0)
+        {
+            sT.lang = 1;
+            sT.langFrame = 0;
+            LOG("language menu");
+        }
+        if (sT.lang == 1)
+        {
+            sT.langFrame++;
+            if (sT.langFrame == 60)
+                ScreenDump("language");
+            if (sT.langFrame >= 70 && sT.langFrame < 73)
+                keys = DPAD_DOWN;
+            if (sT.langFrame >= 90 && sT.langFrame < 93)
+                keys = A_BUTTON;
+            if (sT.langFrame > 100)
+            {
+                sT.lang = 2;
+                LOG("language now %d", gSaveBlock2Ptr->optionsLanguage);
+            }
+            break;
+        }
         if (sT.phaseFrame % 40 < 4)
             keys = A_BUTTON;
         if (sT.phaseFrame % 120 == 100)
@@ -93,6 +120,7 @@ u16 HalunaAutotest_Keys(u16 real)
             Exit(0);
         }
         break;
+    }
     }
     return keys;
 }

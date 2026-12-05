@@ -1,0 +1,277 @@
+# Towns and island trials (German), part 2: Fallhöhe .. Palmenhain.
+
+HalunaFallhoehe_Mart_Text_Npc
+Netzbälle sind super gegen die Käfer- und Wasser-Pokémon hier in der Gegend.
+
+HalunaFallhoehe_PokemonCenter_1F_Text_Npc
+In den Ruinen im Süden spukt es. Ich habe ein Fatalitee in einer alten Teetasse gesehen!
+
+HalunaGipfelliga_Text_Sign
+GIPFELLIGA\n“Über den Wolken wartet der Titel.”
+
+HalunaGipfelliga_Text_CooltrainerM
+Ich bin über alle fünf Inseln gereist, um hier oben zu stehen. Und jetzt zittern mir die Knie...
+
+HalunaGipfelliga_Text_CooltrainerF
+Die Blumen hier oben blühen das ganze Jahr. Die Wolken geben ihnen genug Wasser.
+
+HalunaGipfelliga_Text_OldMan
+Von hier oben sieht man den ganzen Haluna-Archipel. Jede Insel hat ihre eigenen Pokémon!
+
+HalunaGipfelliga_Halle_Text_Npc
+Nur wer alle acht Inselsiegel des Archipels besitzt, darf gegen die TOP VIER antreten.
+
+HalunaGipfelliga_PokemonCenter_1F_Text_Npc
+Wer die Gipfelliga herausfordert, sollte sich vorher gut ausruhen. Die Luft hier oben ist dünn!
+
+HalunaGlasstrand_Text_Camper
+Dieser Strand besteht aus Vulkanglas. Bei Sonnenuntergang funkelt er wie tausend Sterne!
+
+HalunaGlasstrand_Text_Fisherman
+Die Lagune ist so warm wie eine Badewanne. Die Pokémon darin beißen trotzdem!
+
+HalunaGlasstrand_Text_Picnicker
+Vorsicht in der Asche! Dort verstecken sich Thermopod. Die sind heißer als mein Tee!
+
+HalunaGlutkrater_Text_Hiker
+Puh, ist das heiß hier drin! Ich habe ein Tortunator am Lavasee schlafen sehen. Weck es bloß nicht!
+
+HalunaHimmelspfad_Text_Sign
+HIMMELSPFAD\nNorden: GIPFELLIGA\lNur für Trainer mit acht Siegeln!
+
+HalunaHimmelspfad_Text_Hiker
+Je höher du kletterst, desto dichter wird der Nebel. Und desto stärker die Pokémon!
+
+HalunaHimmelspfad_Text_BlackBelt
+Ich trainiere hier mit einem Grandiras. Seine Schuppen scheppern im Kampf wie Becken!
+
+HalunaHimmelspfad_Text_Expert
+In diesem Bergsee leben Dratini. Man sagt, sie seien vom Himmel gefallen, wie Meteno.
+
+HalunaKorallenriff_Text_Sign
+KORALLENRIFF\nBitte nicht auf die Korallen treten!
+
+HalunaKorallenriff_Text_Fisherman
+Zwischen den Rifffelsen leben Corasonn und Garstella. Mit etwas Glück beißt sogar ein Moruda an!
+
+HalunaKorallenriff_Text_Hiker
+Im Dünengras verstecken sich Reißlaus. Die laufen weg, bevor man Hallo sagen kann!
+
+HalunaLianendorf_Text_TownSign
+LIANENDORF\n“Wir leben mit den Pokémon\lin den Baumkronen.”
+
+HalunaLianendorf_Text_Boy
+Ich klettere schneller als ein Quartermak! Na ja, fast.
+
+HalunaLianendorf_Text_Woman
+Im Dschungel südlich des Dorfes gibt es alte Ruinen. Man sagt, dort spukt es...
+
+HalunaLianendorf_Text_Sailor
+Westlich von hier liegt Route 6. Sie führt übers Meer zur Sichelinsel.
+
+HalunaLianendorf_Arena_Text_LeaderIntro
+Willkommen in meinem Garten! Ich bin FLORA.\pJede Liane in diesem Dorf habe ich zusammen mit meinen Pokémon großgezogen.\pMal sehen, ob du Wurzeln schlägst oder verwelkst!
+
+HalunaLianendorf_Arena_Text_LeaderDefeat
+Meine Blüten sind verwelkt... Aber sie werden wieder blühen!
+
+HalunaLianendorf_Arena_Text_ReceivedBadge
+{PLAYER} erhält das LIANEN-SIEGEL von FLORA.
+
+HalunaLianendorf_Arena_Text_BadgeInfo
+Mit dem LIANEN-SIEGEL gehorchen dir Pokémon bis Level 44.\pNimm das hier auch noch mit!
+
+HalunaLianendorf_Arena_Text_ExplainTM
+Das ist GIGASAUGER. Dein Pokémon saugt dem Gegner Kraft ab und heilt sich selbst!\pDie nächste Prüfung ist auf der Sichelinsel, in Dünenposten.
+
+HalunaLianendorf_Arena_Text_LeaderPostBattle
+In der Wüste wachsen kaum Pflanzen. Nimm genug Wasser mit!
+
+HalunaLianendorf_Arena_Text_JonasIntro
+Hier krabbelt und wächst alles. Wunderbar!
+
+HalunaLianendorf_Arena_Text_JonasDefeat
+Zertrampelt...
+
+HalunaLianendorf_Arena_Text_JonasPost
+Mantidea tarnen sich als Blumen. Hast du eines entdeckt?
+
+HalunaLianendorf_Arena_Text_RosaIntro
+Riechst du die Blumen? Die machen so schläfrig...
+
+HalunaLianendorf_Arena_Text_RosaDefeat
+Oh! Du bist ja hellwach!
+
+HalunaLianendorf_Arena_Text_RosaPost
+FLORA hat mir gezeigt, wie man Kräutertee macht.
+
+HalunaLianendorf_Arena_Text_LukasIntro
+Ich beschütze den Nebelwald! Beweise, dass du ihn verdienst!
+
+HalunaLianendorf_Arena_Text_LukasDefeat
+Du darfst passieren.
+
+HalunaLianendorf_Arena_Text_LukasPost
+Respektiere die Natur, dann respektiert die Natur auch dich.
+
+HalunaLianendorf_Arena_Text_Captain
+Willkommen! Ich bin Captain MAILE.\pHier beginnt die INSELPRÜFUNG von Lianendorf!\pBesiege zuerst die drei Lianengärtner in dieser Halle.\pDann fordere Inselkönigin FLORA heraus.\pZum Schluss wartet das TOTEM-POKéMON am Altar!\pInselkönigin FLORA ist die Gärtnerin des Nebelwalds.\pFeuer-, Flug-, Eis- und Käfer-Attacken lassen ihre Pflanzen welken!
+
+HalunaLianendorf_Arena_Text_CaptainKing
+Die drei Lianengärtner sind besiegt!\pJetzt wartet Inselkönigin FLORA. Sie kämpft mit sechs Pokémon und durchschaut jeden Trick!
+
+HalunaLianendorf_Arena_Text_CaptainAltar
+Du hast FLORA besiegt!\pJetzt fehlt nur noch das TOTEM-POKéMON am Altar.\pVorsicht: Eine Aura stärkt seinen ANGR und seine VERT!\pFliehen kannst du nicht!
+
+HalunaLianendorf_Arena_Text_CaptainAfter
+Du hast FLORA besiegt! Der Dschungel verneigt sich vor dir!
+
+HalunaLianendorf_Arena_Text_TotemWait
+Eine mächtige Aura liegt über dem Altar...\pBesiege zuerst die drei Lianengärtner von Captain MAILE!
+
+HalunaLianendorf_Arena_Text_TotemWaitKing
+Eine mächtige Aura liegt über dem Altar...\pDas TOTEM-POKéMON erscheint erst, wenn FLORA besiegt ist!
+
+HalunaLianendorf_Arena_Text_TotemAppears
+Blütenblätter wirbeln durch die Luft...\pDas TOTEM-POKéMON erscheint!
+
+HalunaLianendorf_Arena_Text_TrialCleared
+Das TOTEM-POKéMON zieht sich zurück.\pDu hast die INSELPRÜFUNG von Lianendorf bestanden!
+
+HalunaLianendorf_Arena_Text_LeaderWait
+Ich bin FLORA, die Inselkönigin von Lianendorf.\pBesiege zuerst die drei Lianengärtner von Captain MAILE. Dann kämpfen wir!
+
+HalunaLianendorf_House1_Text_Npc1
+Ein Curelei bringt mir jeden Morgen frische Blumen. Wie süß!
+
+HalunaLianendorf_House2_Text_Npc1
+Krakeelo klauen hier alles, was glänzt. Sogar meine Brille!
+
+HalunaLianendorf_House3_Text_Npc1
+An klaren Tagen sieht man von unserem Baumhaus die Himmelsinsel!
+
+HalunaLianendorf_PokemonCenter_1F_Text_Npc
+Die Baumhäuser sind mit Lianen verbunden. Nachts schwingen Tukanon daran hin und her.
+
+HalunaMondgrotte_Text_Psychic
+Diese kleine Insel liegt mitten im Mondsee. Bei Vollmond tanzen hier Piepi!
+
+HalunaMondgrotte_Text_HexManiac
+Hehehe... In der Dunkelheit leuchten Lunastein und Sonnfel. Aber nie beide gleichzeitig...
+
+HalunaMuschelbucht_Text_NoPokemon
+Da draußen laufen überall wilde Pokémon herum! Hol dir zuerst eines bei Professor Marino im Strand-Labor.
+
+HalunaMuschelbucht_Text_TownSign
+MUSCHELBUCHT\n“Wo die Wellen jede Reise beginnen.”
+
+HalunaMuschelbucht_Text_LabSign
+STRAND-LABOR\nErforschung der Pokémon\lder Inseln.
+
+HalunaMuschelbucht_Text_Woman
+Riechst du das Meer? Auf der Koralleninsel ist jeder Morgen ein kleiner Urlaub.
+
+HalunaMuschelbucht_Text_Fisherman
+Hier am Steg beißen Lusardin an. Allein sind sie klein, aber im Schwarm... pass auf!
+
+HalunaMuschelbucht_Text_Boy
+Im hohen Gras nördlich des Dorfes laufen Pokémon ganz offen herum. Manche rennen sogar weg!
+
+HalunaMuschelbucht_Nachbarhaus_Text_Npc1
+Mein Mann fährt jeden Morgen mit dem Boot zur Glutinsel. Von dort bringt er heiße Quellsteine mit.
+
+HalunaMuschelbucht_Nachbarhaus_Text_Npc2
+Ich will auch ein Pokémon! Am liebsten ein Peppeck!
+
+HalunaMuschelbucht_PokemonCenter_1F_Text_Npc
+Ich warte auf die Fähre nach Palmenhain. Oder war es die Fähre zurück? Ich bin ganz durcheinander.
+
+HalunaMuschelbucht_Spielerhaus_1F_Text_Npc1
+Hallo, Schatz! Der Professor im Strand-Labor hat nach dir gefragt. Schau doch mal vorbei!
+
+HalunaMuschelbucht_Spielerhaus_2F_Text_WakeUp
+Uaaah...\pDie Sonne scheint schon ins Zimmer. Zeit zum Aufstehen!
+
+HalunaMuschelbucht_Spielerhaus_2F_Text_Today
+Heute ist der große Tag!\pProfessor Marino wartet im Strand-Labor auf mich.
+
+HalunaMuschelbucht_Strandlabor_Text_WhichRegion
+Aus welcher Region soll dein Partner kommen?
+
+HalunaMuschelbucht_Strandlabor_Text_Intro
+Ah, da bist du ja! Ich bin Professor Marino und erforsche die Pokémon des Haluna-Archipels.\pJede Reise über die fünf Inseln beginnt mit einem Partner.\pSuch dir einen aus!
+
+HalunaMuschelbucht_Strandlabor_Text_Which
+Welches Pokémon wählst du?
+
+HalunaMuschelbucht_Strandlabor_Text_Received
+{PLAYER} erhält ein Pokémon!
+
+HalunaMuschelbucht_Strandlabor_Text_Gifts
+Nimm auch diesen POKéDEX und ein paar POKéBÄLLE. Damit kannst du wilde Pokémon fangen!
+
+HalunaMuschelbucht_Strandlabor_Text_NationalDex
+Ich habe deinen POKéDEX schon auf den NATIONALEN MODUS gestellt.\pAuf Haluna leben Pokémon aus allen Regionen der Welt!
+
+HalunaMuschelbucht_Strandlabor_Text_DexNav
+{PLAYER} erhält den DEXNAV!\pMit dem DEXNAV im Menü siehst du, welche Pokémon in der Nähe leben.\pWähle eines aus und drücke R, um es im hohen Gras aufzuspüren!
+
+HalunaMuschelbucht_Strandlabor_Text_QuickBalls
+Und weil die Pokémon auf Haluna so flink sind, bekommst du noch 20 FLOTTBÄLLE!\pWirf sie gleich zu Beginn eines Kampfes. Da wirken sie am besten!
+
+HalunaMuschelbucht_Strandlabor_Text_PokeVial
+Diese POKé-PHIOLE heilt dein ganzes Team, egal wo du bist!\pSie hat drei Ladungen. In jedem POKéMON-CENTER wird sie wieder aufgefüllt.
+
+HalunaMuschelbucht_Strandlabor_Text_IslandPad
+Und das hier ist das INSEL-PAD. Ein ROTOM ist eingezogen und will nicht mehr raus!\pDie POKéMON, die du auf deiner Reise triffst, helfen dir darüber.
+
+HalunaMuschelbucht_Strandlabor_Text_ShinyCharm
+Und das hier ist der SCHILLERPIN.\pMit ihm triffst du öfter schillernde Pokémon. Pass gut darauf auf!
+
+HalunaMuschelbucht_Strandlabor_Text_GoodLuck
+Hier laufen die Pokémon frei herum. Manche fliehen, andere greifen an.\pNimm Route 1 nach Palmenhain. Viel Glück, {PLAYER}!
+
+HalunaMuschelbucht_Strandlabor_Text_After
+Wie geht es deinem Partner? Erkunde ruhig die ganze Koralleninsel!
+
+HalunaMuschelbucht_Strandlabor_Text_RivalWaiting
+JONAH: Hey, {PLAYER}! Ich hole mir auch mein erstes Pokémon. Du darfst zuerst wählen!
+
+HalunaMuschelbucht_Strandlabor_Text_RivalChallenge
+JONAH: Gute Wahl, {PLAYER}!\pDann nehme ich eines von Professor Marinos Alola-Pokémon. Das, das gut gegen deines ist!\pFinden wir gleich heraus, wer der bessere Trainer ist!
+
+HalunaMuschelbucht_Strandlabor_Text_RivalDefeat
+Wow, du bist echt gut!
+
+HalunaMuschelbucht_Strandlabor_Text_RivalVictory
+Ha! Diesmal habe ich gewonnen!
+
+HalunaMuschelbucht_Strandlabor_Text_RivalAfter
+JONAH: Das war ein super erster Kampf!\pIch will alle Inseln bereisen und die Gipfelliga schlagen. Wir sehen uns unterwegs, {PLAYER}!
+
+HalunaMuschelbucht_Strandlabor_Text_RivalLater
+JONAH: Ich trainiere noch ein bisschen hier im Labor. Geh ruhig schon vor!
+
+HalunaMuschelbucht_Strandlabor_Text_Aide
+Auf diesen Inseln laufen wilde Pokémon frei herum. Du siehst sie, bevor du kämpfst!
+
+HalunaPalmenhain_Text_TownSign
+PALMENHAIN\n“Wo Blumen und Palmen tanzen.”
+
+HalunaPalmenhain_Text_OldWoman
+Auf meiner Blumenwiese lebt ein scheues Curelei. Es flieht, sobald jemand näher kommt.
+
+HalunaPalmenhain_Text_Sailor
+Route 2 liegt östlich von hier. Aber ohne Surfer kommst du nicht zur Glutinsel.
+
+HalunaPalmenhain_Text_Girl
+Die Palmen hier sind älter als das ganze Dorf!
+
+HalunaPalmenhain_Arena_Text_LeaderIntro
+Du hast die Wellenreiter von Captain MARLIN geschlagen!\pIch bin KORALIA, die Inselkönigin von Palmenhain.\pMeine Pokémon sind mit den Wellen des Korallenriffs aufgewachsen.\pDie GROSSE PRÜFUNG beginnt!
+
+HalunaPalmenhain_Arena_Text_LeaderDefeat
+Die Flut ist zurückgegangen... Du gewinnst!
+
+HalunaPalmenhain_Arena_Text_ReceivedBadge
+{PLAYER} erhält das KORALLEN-SIEGEL von KORALIA.

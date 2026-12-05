@@ -1,4 +1,5 @@
 #include "global.h"
+#include "haluna_lang.h"
 #include "trainer_pokemon_sprites.h"
 #include "bg.h"
 #include "constants/rgb.h"
@@ -219,6 +220,7 @@ static void Task_NewGameBirchSpeech_ChooseGender(u8);
 static void NewGameBirchSpeech_ShowGenderMenu(void);
 static s8 NewGameBirchSpeech_ProcessGenderMenuInput(void);
 static void NewGameBirchSpeech_ClearGenderWindow(u8, u8);
+static void Task_NewGameBirchSpeech_WaitToShowLanguageMenu(u8);
 static void Task_NewGameBirchSpeech_WhatsYourName(u8);
 static void Task_NewGameBirchSpeech_SlideOutOldGenderSprite(u8);
 static void Task_NewGameBirchSpeech_SlideInNewGenderSprite(u8);
@@ -470,6 +472,15 @@ static const union AffineAnimCmd sSpriteAffineAnim_PlayerShrink[] = {
 static const union AffineAnimCmd *const sSpriteAffineAnimTable_PlayerShrink[] =
 {
     sSpriteAffineAnim_PlayerShrink
+};
+
+// Haluna: language choice before the professor's speech (both lines in both languages)
+static const u8 sText_ChooseLanguage[] = _("Please choose a language.\nBitte wähle eine Sprache.");
+static const u8 sText_LanguageEnglish[] = _("ENGLISH");
+static const u8 sText_LanguageGerman[] = _("DEUTSCH");
+static const struct MenuAction sMenuActions_Language[] = {
+    {sText_LanguageEnglish, {NULL}},
+    {sText_LanguageGerman, {NULL}}
 };
 
 static const struct MenuAction sMenuActions_Gender[] = {
@@ -1367,10 +1378,41 @@ static void Task_NewGameBirchSpeech_WaitForSpriteFadeInWelcome(u8 taskId)
             PutWindowTilemap(0);
             CopyWindowToVram(0, COPYWIN_GFX);
             NewGameBirchSpeech_ClearWindow(0);
-            StringExpandPlaceholders(gStringVar4, gText_Birch_Welcome);
+            // Haluna: choose the language first, the professor then speaks in it
+            StringExpandPlaceholders(gStringVar4, sText_ChooseLanguage);
             AddTextPrinterForMessage(TRUE);
-            gTasks[taskId].func = Task_NewGameBirchSpeech_ThisIsAPokemon;
+            gTasks[taskId].func = Task_NewGameBirchSpeech_WaitToShowLanguageMenu;
         }
+    }
+}
+
+static void Task_NewGameBirchSpeech_ChooseLanguage(u8 taskId)
+{
+    s8 choice = Menu_ProcessInputNoWrap();
+
+    if (choice == HALUNA_LANG_EN || choice == HALUNA_LANG_DE)
+    {
+        PlaySE(SE_SELECT);
+        gSaveBlock2Ptr->optionsLanguage = choice;
+        NewGameBirchSpeech_ClearGenderWindow(1, TRUE);
+        NewGameBirchSpeech_ClearWindow(0);
+        StringExpandPlaceholders(gStringVar4, gText_Birch_Welcome);
+        AddTextPrinterForMessage(TRUE);
+        gTasks[taskId].func = Task_NewGameBirchSpeech_ThisIsAPokemon;
+    }
+}
+
+static void Task_NewGameBirchSpeech_WaitToShowLanguageMenu(u8 taskId)
+{
+    if (!RunTextPrintersAndIsPrinter0Active())
+    {
+        DrawMainMenuWindowBorder(&sNewGameBirchSpeechTextWindows[1], 0xF3);
+        FillWindowPixelBuffer(1, PIXEL_FILL(1));
+        PrintMenuTable(1, ARRAY_COUNT(sMenuActions_Language), sMenuActions_Language);
+        InitMenuInUpperLeftCornerNormal(1, ARRAY_COUNT(sMenuActions_Language), gSaveBlock2Ptr->optionsLanguage);
+        PutWindowTilemap(1);
+        CopyWindowToVram(1, COPYWIN_FULL);
+        gTasks[taskId].func = Task_NewGameBirchSpeech_ChooseLanguage;
     }
 }
 

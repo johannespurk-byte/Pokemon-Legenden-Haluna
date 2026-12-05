@@ -1,0 +1,97 @@
+# Menus and system texts (German). See tools/haluna_lang/lang.py for the format.
+
+gText_MainMenuNewGame [raw]
+NEUES SPIEL
+
+gText_MainMenuContinue [raw]
+WEITER
+
+gText_MainMenuOption [raw]
+OPTIONEN
+
+gText_ContinueMenuPlayer [raw]
+NAME
+
+gText_ContinueMenuTime [raw]
+ZEIT
+
+gText_ContinueMenuBadges [raw]
+ORDEN
+
+gText_MenuPokemon [raw]
+POKéMON
+
+gText_MenuBag [raw]
+BEUTEL
+
+gText_MenuSave [raw]
+SICHERN
+
+gText_MenuExit [raw]
+ZURÜCK
+
+gText_MenuRest [raw]
+PAUSE
+
+gText_MenuRetire [raw]
+AUFGEBEN
+
+gText_Boy [raw]
+JUNGE
+
+gText_Girl [raw]
+MÄDCHEN
+
+gText_Option [raw]
+OPTIONEN
+
+=TEXT SPEED [raw]
+TEMPO
+
+=BATTLE SCENE [raw]
+KAMPFANIMATION
+
+=BATTLE STYLE [raw]
+KAMPFSTIL
+
+=SOUND [raw]
+TON
+
+=BUTTON MODE [raw]
+TASTENMODUS
+
+=FRAME [raw]
+RAHMEN
+
+=LANGUAGE [raw]
+SPRACHE
+
+=CANCEL [raw]
+ZURÜCK
+
+gText_TextSpeedSlow [raw]
+{COLOR GREEN}{SHADOW LIGHT_GREEN}LANG
+
+gText_TextSpeedMid [raw]
+{COLOR GREEN}{SHADOW LIGHT_GREEN}MITTEL
+
+gText_TextSpeedFast [raw]
+{COLOR GREEN}{SHADOW LIGHT_GREEN}FLOTT
+
+gText_TextSpeedInstant [raw]
+{COLOR GREEN}{SHADOW LIGHT_GREEN}SOFORT
+
+gText_BattleSceneOn [raw]
+{COLOR GREEN}{SHADOW LIGHT_GREEN}AN
+
+gText_BattleSceneOff [raw]
+{COLOR GREEN}{SHADOW LIGHT_GREEN}AUS
+
+gText_BattleStyleShift [raw]
+{COLOR GREEN}{SHADOW LIGHT_GREEN}WECHSEL
+
+gText_BattleStyleSet [raw]
+{COLOR GREEN}{SHADOW LIGHT_GREEN}FEST
+
+gText_FrameType [raw]
+{COLOR GREEN}{SHADOW LIGHT_GREEN}TYP

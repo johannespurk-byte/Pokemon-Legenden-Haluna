@@ -1,0 +1,326 @@
+# Towns and island trials (German), part 1: Aschental .. Fallhöhe.
+# Texts that are the same in every arena (e.g. LeaderBeaten) only need one translation.
+
+HalunaAschental_Text_TownSign
+ASCHENTAL\n“Am Fuß des grollenden Berges.”
+
+HalunaAschental_Text_OldMan
+Der Vulkan spuckt jeden Tag ein bisschen Asche. Deshalb sind alle unsere Dächer aus Stroh!
+
+HalunaAschental_Text_Hiker
+Östlich von hier führt Route 3 am Glutkrater vorbei bis nach Thermalstadt. Pass auf die Molunk auf!
+
+HalunaAschental_Text_Sailor
+Mit dem Boot sind es nur ein paar Stunden bis Palmenhain.
+
+HalunaAschental_Arena_Text_LeaderIntro
+Ich bin SANDRO, Inselkönig von Aschental.\pUnter der Asche liegt fester Boden. Genau wie meine Pokémon!\pZeig mir, wie standhaft du bist!
+
+HalunaAschental_Arena_Text_LeaderDefeat
+Der Boden bebt... aber du stehst noch. Gut gemacht!
+
+HalunaAschental_Arena_Text_ReceivedBadge
+{PLAYER} erhält das ASCHE-SIEGEL von SANDRO.
+
+HalunaAschental_Arena_Text_BadgeInfo
+Mit dem ASCHE-SIEGEL gehorchen dir Pokémon bis Level 26.\pNimm das hier auch noch mit!
+
+HalunaAschental_Arena_Text_ExplainTM
+Das ist SCHAUFLER. Dein Pokémon gräbt sich ein und greift dann von unten an!\pDie nächste Prüfung wartet in Thermalstadt. Viel Glück!
+
+HalunaAschental_Arena_Text_ExplainHM
+Und nimm meinen Partner DONPHAN mit. Er rollt durch rissige Felsen. Darin verstecken sich oft wilde Pokémon!
+
+HalunaAschental_Arena_Text_LeaderPostBattle
+In Thermalstadt brennt es noch heißer. Bleib standhaft!
+
+HalunaAschental_Arena_Text_HugoIntro
+Ich grabe mich durch jeden Berg! Auch durch dich!
+
+HalunaAschental_Arena_Text_HugoDefeat
+Verschüttet...
+
+HalunaAschental_Arena_Text_HugoPost
+SANDRO hat mir beigebracht, nie aufzugeben.
+
+HalunaAschental_Arena_Text_EllaIntro
+Asche im Haar ist hier ganz normal. Los geht's!
+
+HalunaAschental_Arena_Text_EllaDefeat
+Puh, jetzt brauche ich eine Dusche!
+
+HalunaAschental_Arena_Text_EllaPost
+Die heißen Quellen in Thermalstadt sind super, um Asche abzuwaschen.
+
+HalunaAschental_Arena_Text_TimIntro
+Meine Pokémon lieben den weichen Sand!
+
+HalunaAschental_Arena_Text_TimDefeat
+Im Sand verlaufen...
+
+HalunaAschental_Arena_Text_TimPost
+Knacklion graben Fallgruben. Pass auf, wo du hintrittst!
+
+HalunaAschental_Arena_Text_Captain
+Willkommen! Ich bin Captain BALDUR.\pHier beginnt die INSELPRÜFUNG von Aschental!\pBesiege zuerst die drei Aschewanderer in dieser Halle.\pDann fordere Inselkönig SANDRO heraus.\pZum Schluss wartet das TOTEM-POKéMON am Altar!\pInselkönig SANDRO kämpft mit Boden-Pokémon.\pWasser-, Pflanzen- und Eis-Attacken helfen dir hier am meisten!
+
+HalunaAschental_Arena_Text_CaptainKing
+Die drei Aschewanderer sind besiegt!\pJetzt wartet Inselkönig SANDRO. Er kämpft mit sechs Pokémon und durchschaut jeden Trick!
+
+HalunaAschental_Arena_Text_CaptainAltar
+Du hast SANDRO besiegt!\pJetzt fehlt nur noch das TOTEM-POKéMON am Altar.\pVorsicht: Eine Aura stärkt seine VERT!\pFliehen kannst du nicht!
+
+HalunaAschental_Arena_Text_CaptainAfter
+Du hast SANDRO besiegt! Nicht einmal die Asche konnte dich aufhalten!
+
+HalunaAschental_Arena_Text_TotemWait
+Eine mächtige Aura liegt über dem Altar...\pBesiege zuerst die drei Aschewanderer von Captain BALDUR!
+
+HalunaAschental_Arena_Text_TotemWaitKing
+Eine mächtige Aura liegt über dem Altar...\pDas TOTEM-POKéMON erscheint erst, wenn SANDRO besiegt ist!
+
+HalunaAschental_Arena_Text_TotemAppears
+Aschiger Sand wirbelt am Altar auf...\pDas TOTEM-POKéMON erscheint!
+
+HalunaAschental_Arena_Text_TrialCleared
+Das TOTEM-POKéMON zieht sich zurück.\pDu hast die INSELPRÜFUNG von Aschental bestanden!
+
+HalunaAschental_Arena_Text_LeaderWait
+Ich bin SANDRO, der Inselkönig von Aschental.\pBesiege zuerst die drei Aschewanderer von Captain BALDUR. Dann kämpfen wir!
+
+HalunaAschental_Arena_Text_LeaderBeaten
+Stark! Aber deine Prüfung ist noch nicht vorbei.\pAm Altar wartet das TOTEM-POKéMON.\pBesiege es, dann gehört mein Siegel dir!
+
+HalunaAschental_House1_Text_Npc1
+Jeden Morgen fege ich die Asche vom Fensterbrett. Jeden Abend ist sie wieder da.
+
+HalunaAschental_House2_Text_Npc1
+Ich messe die Beben des Vulkans. Seit ein paar Tagen grollt er lauter als sonst...
+
+HalunaAschental_House2_Text_Npc2
+Papa sagt, im Glutkrater lebt ein riesiges Tortunator!
+
+HalunaAschental_Mart_Text_Npc
+Gegen die Feuer-Pokémon am Vulkan brauchst du Feuerheiler.
+
+HalunaAschental_PokemonCenter_1F_Text_Npc
+Die heißen Quellen in Thermalstadt sollen jede Müdigkeit heilen. Ich vertraue lieber Schwester Joy!
+
+HalunaBluetenhain_Text_TownSign
+BLÜTENHAIN\n“Wo das ganze Jahr Blumen blühen.”
+
+HalunaBluetenhain_Text_Lass
+Jede Blume hier hat ihr eigenes Flabébé. Ich habe schon fünf Farben gezählt!
+
+HalunaBluetenhain_Text_OldWoman
+Im Teich wachsen Seerosen. Manchmal sitzen Loturzel darauf und sonnen sich.
+
+HalunaBluetenhain_Text_BugCatcher
+Auf den Blumenwiesen leben Wommel! Sie sind winzig, aber ihr Stich tut richtig weh.
+
+HalunaBluetenhain_Text_Girl
+Ein Curelei hat mir einen Blumenkranz geschenkt. Ich trage ihn jeden Tag!
+
+HalunaBluetenhain_House1_Text_Npc1
+Ich züchte Blumen, seit ich ein kleiner Junge war. Mein Fruyal hilft mir beim Gießen.
+
+HalunaBluetenhain_House2_Text_Npc1
+Hisui-Silvarro tanzen nur im Morgentau. Steh früh auf, wenn du eines sehen willst!
+
+HalunaBluetenhain_Mart_Text_Npc
+Nestbälle wirken besonders gut bei jungen Pokémon. Perfekt für die Blumenwiesen!
+
+HalunaBluetenhain_PokemonCenter_1F_Text_Npc
+Schwester Joy stellt jeden Tag frische Blumen auf den Tresen. Das beruhigt die Pokémon!
+
+HalunaDschungelruinen_Text_HexManiac
+Hehehe... Hörst du das Klirren? Das sind die Fatalitee in ihren Teetassen. Sie mögen Besuch!
+
+HalunaDschungelruinen_Text_Hiker
+Ein uraltes Volk hat diese Hallen gebaut, lange vor den Dörfern. Jetzt wohnen hier nur noch Geister.
+
+HalunaDuenenposten_Text_TownSign
+DÜNENPOSTEN\n“Die letzte Oase vor der Wüste.”
+
+HalunaDuenenposten_Text_Hiker
+Westlich von hier beginnt die Wüste von Route 7. Nimm genug Wasser mit!
+
+HalunaDuenenposten_Text_Woman
+In der Oase leben Paldea-Felino. Sie sind giftig, aber sehr gemütlich.
+
+HalunaDuenenposten_Text_Sailor
+Die Fähre nach Lianendorf fährt nach Osten über Route 6.
+
+HalunaDuenenposten_Arena_Text_LeaderIntro
+Ich bin ROCCO. Jahrelang habe ich die Felsen der Wüste erforscht.\pMeine Pokémon sind so alt wie die Sichelinsel selbst.\pZeig mir, ob du sie ins Wanken bringst!
+
+HalunaDuenenposten_Arena_Text_LeaderDefeat
+Steinschlag! Ich gebe mich geschlagen.
+
+HalunaDuenenposten_Arena_Text_ReceivedBadge
+{PLAYER} erhält das DÜNEN-SIEGEL von ROCCO.
+
+HalunaDuenenposten_Arena_Text_BadgeInfo
+Mit dem DÜNEN-SIEGEL gehorchen dir Pokémon bis Level 50.\pNimm das hier auch noch mit!
+
+HalunaDuenenposten_Arena_Text_ExplainTM
+Das ist FELSGRAB. Es trifft den Gegner und macht ihn langsamer!\pDurch die Wüste im Norden, in Sternhafen, wartet die nächste Prüfung!
+
+HalunaDuenenposten_Arena_Text_LeaderPostBattle
+Unter dem Sand von Route 7 liegen noch viele Geheimnisse.
+
+HalunaDuenenposten_Arena_Text_OdaIntro
+Ich klopfe jeden Stein ab. Mal sehen, wie hart du bist!
+
+HalunaDuenenposten_Arena_Text_OdaDefeat
+Weicher als gedacht... ich!
+
+HalunaDuenenposten_Arena_Text_OdaPost
+Sedimantur haben Salz in ihrer Rüstung. Das macht sie so zäh.
+
+HalunaDuenenposten_Arena_Text_GretaIntro
+Mein Wuffels buddelt so gern im Sand!
+
+HalunaDuenenposten_Arena_Text_GretaDefeat
+Sand im Getriebe!
+
+HalunaDuenenposten_Arena_Text_GretaPost
+Meteno sind vom Himmel gefallen. Wusstest du das?
+
+HalunaDuenenposten_Arena_Text_EmilIntro
+Ich habe in der Wüste Fossilien gefunden. Und sie wieder zum Leben erweckt!
+
+HalunaDuenenposten_Arena_Text_EmilDefeat
+Wieder ausgestorben...
+
+HalunaDuenenposten_Arena_Text_EmilPost
+Vielleicht gibt es in der Salzhöhle noch mehr Fossilien.
+
+HalunaDuenenposten_Arena_Text_Captain
+Willkommen! Ich bin Captain KOA.\pHier beginnt die INSELPRÜFUNG von Dünenposten!\pBesiege zuerst die drei Felshüter in dieser Halle.\pDann fordere Inselkönig ROCCO heraus.\pZum Schluss wartet das TOTEM-POKéMON am Altar!\pInselkönig ROCCO ist so hart wie der Fels der Wüste.\pWasser-, Pflanzen-, Kampf-, Boden- und Stahl-Attacken bringen ihn zum Bröckeln!
+
+HalunaDuenenposten_Arena_Text_CaptainKing
+Die drei Felshüter sind besiegt!\pJetzt wartet Inselkönig ROCCO. Er kämpft mit sechs Pokémon und durchschaut jeden Trick!
+
+HalunaDuenenposten_Arena_Text_CaptainAltar
+Du hast ROCCO besiegt!\pJetzt fehlt nur noch das TOTEM-POKéMON am Altar.\pVorsicht: Eine Aura stärkt seine VERT!\pFliehen kannst du nicht!
+
+HalunaDuenenposten_Arena_Text_CaptainAfter
+Du hast ROCCO zerbröselt! Unglaublich!
+
+HalunaDuenenposten_Arena_Text_TotemWait
+Eine mächtige Aura liegt über dem Altar...\pBesiege zuerst die drei Felshüter von Captain KOA!
+
+HalunaDuenenposten_Arena_Text_TotemWaitKing
+Eine mächtige Aura liegt über dem Altar...\pDas TOTEM-POKéMON erscheint erst, wenn ROCCO besiegt ist!
+
+HalunaDuenenposten_Arena_Text_TotemAppears
+Der Boden am Altar zittert...\pDas TOTEM-POKéMON erscheint!
+
+HalunaDuenenposten_Arena_Text_TrialCleared
+Das TOTEM-POKéMON zieht sich zurück.\pDu hast die INSELPRÜFUNG von Dünenposten bestanden!
+
+HalunaDuenenposten_Arena_Text_LeaderWait
+Ich bin ROCCO, der Inselkönig von Dünenposten.\pBesiege zuerst die drei Felshüter von Captain KOA. Dann kämpfen wir!
+
+HalunaDuenenposten_House1_Text_Npc1
+Früher zog eine Karawane durch die Wüste bis nach Sternhafen. Heute nehmen die Leute das Rad.
+
+HalunaDuenenposten_House2_Text_Npc1
+Ich habe ein Knattox in den Dünen gesehen. Es war schneller als jedes Auto!
+
+HalunaDuenenposten_Mart_Text_Npc
+In der Wüste ist ein Hypertrank Gold wert. Na ja, fast.
+
+HalunaDuenenposten_PokemonCenter_1F_Text_Npc
+Pokémon vergraben sich im Wüstensand. Man sieht nur noch ihre Augen herausgucken!
+
+HalunaFallhoehe_Text_TownSign
+FALLHÖHE\n“Wo der Nebel aus den Fällen kommt.”
+
+HalunaFallhoehe_Text_Fisherman
+Im Becken unter dem Wasserfall schwimmen sogar Barschuft!
+
+HalunaFallhoehe_Text_Girl
+Der Nebel hier kommt vom Wasserfall. Im Wald dahinter wird er noch dichter. Verlauf dich nicht!
+
+HalunaFallhoehe_Text_Sailor
+Die Fähre zurück nach Thermalstadt legt ab, sobald sich der Nebel lichtet.
+
+HalunaFallhoehe_Arena_Text_LeaderIntro
+Ich bin FALKO. Jeden Morgen fliege ich mit meinen Pokémon durch den Nebel über dem Wasserfall.\pKannst du mit dem Wind mithalten?
+
+HalunaFallhoehe_Arena_Text_LeaderDefeat
+Der Wind hat gedreht... Du gewinnst!
+
+HalunaFallhoehe_Arena_Text_ReceivedBadge
+{PLAYER} erhält das NEBEL-SIEGEL von FALKO.
+
+HalunaFallhoehe_Arena_Text_BadgeInfo
+Mit dem NEBEL-SIEGEL gehorchen dir Pokémon bis Level 38.\pNimm das hier auch noch mit!
+
+HalunaFallhoehe_Arena_Text_ExplainTM
+Das ist AERO-ASS. Diese Attacke trifft immer, schnell wie der Wind!\pIm Westen, in Lianendorf, wartet die nächste Prüfung!
+
+HalunaFallhoehe_Arena_Text_LeaderPostBattle
+Wenn sich der Nebel lichtet, sieht man die Himmelsinsel. Das ist dein Ziel!
+
+HalunaFallhoehe_Arena_Text_PaulIntro
+Meine Vögel sehen dich schon von Weitem!
+
+HalunaFallhoehe_Arena_Text_PaulDefeat
+Bruchlandung!
+
+HalunaFallhoehe_Arena_Text_PaulPost
+Die Hecken hier sind wie ein Labyrinth. Verlauf dich nicht!
+
+HalunaFallhoehe_Arena_Text_TobiIntro
+Ich zelte jede Nacht am Wasserfall. Ich bin topfit!
+
+HalunaFallhoehe_Arena_Text_TobiDefeat
+Zelt abgebaut...
+
+HalunaFallhoehe_Arena_Text_TobiPost
+Aus Dartiri wird eines Tages ein richtig starkes Pokémon!
+
+HalunaFallhoehe_Arena_Text_MiraIntro
+Mein Schirm schützt mich vor der Gischt. Und vor dir!
+
+HalunaFallhoehe_Arena_Text_MiraDefeat
+Mein Schirm hat sich umgestülpt!
+
+HalunaFallhoehe_Arena_Text_MiraPost
+Wablu sind so weich wie Wolken.
+
+HalunaFallhoehe_Arena_Text_Captain
+Willkommen! Ich bin Captain AURO.\pHier beginnt die INSELPRÜFUNG von Fallhöhe!\pBesiege zuerst die drei Windreiter in dieser Halle.\pDann fordere Inselkönig FALKO heraus.\pZum Schluss wartet das TOTEM-POKéMON am Altar!\pInselkönig FALKO trainiert seine Flug-Pokémon am Wasserfall.\pElektro-, Eis- und Gesteins-Attacken holen sie vom Himmel!
+
+HalunaFallhoehe_Arena_Text_CaptainKing
+Die drei Windreiter sind besiegt!\pJetzt wartet Inselkönig FALKO. Er kämpft mit sechs Pokémon und durchschaut jeden Trick!
+
+HalunaFallhoehe_Arena_Text_CaptainAltar
+Du hast FALKO besiegt!\pJetzt fehlt nur noch das TOTEM-POKéMON am Altar.\pVorsicht: Eine Aura stärkt seinen ANGR!\pFliehen kannst du nicht!
+
+HalunaFallhoehe_Arena_Text_CaptainAfter
+Du hast FALKO besiegt! Jetzt hebst du richtig ab!
+
+HalunaFallhoehe_Arena_Text_TotemWait
+Eine mächtige Aura liegt über dem Altar...\pBesiege zuerst die drei Windreiter von Captain AURO!
+
+HalunaFallhoehe_Arena_Text_TotemWaitKing
+Eine mächtige Aura liegt über dem Altar...\pDas TOTEM-POKéMON erscheint erst, wenn FALKO besiegt ist!
+
+HalunaFallhoehe_Arena_Text_TotemAppears
+Ein Sturm fegt über den Altar...\pDas TOTEM-POKéMON erscheint!
+
+HalunaFallhoehe_Arena_Text_TrialCleared
+Das TOTEM-POKéMON zieht sich zurück.\pDu hast die INSELPRÜFUNG von Fallhöhe bestanden!
+
+HalunaFallhoehe_Arena_Text_LeaderWait
+Ich bin FALKO, der Inselkönig von Fallhöhe.\pBesiege zuerst die drei Windreiter von Captain AURO. Dann kämpfen wir!
+
+HalunaFallhoehe_House1_Text_Npc1
+Hier oben höre ich die ganze Nacht den Wasserfall. Das schönste Schlaflied der Welt!
+
+HalunaFallhoehe_House2_Text_Npc1
+Mein Bruder klettert jeden Tag an den Lianen in Lianendorf. Ich bleibe lieber hier unten!

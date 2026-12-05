@@ -1,0 +1,67 @@
+# Opening ("Vorspann") banners (German).
+
+sText_Intro1 [raw]
+Auf den Inseln von Haluna …
+
+sText_Intro2 [raw]
+… beginnt ein neues Abenteuer!
+
+sText_Player [raw]
+DEIN ABENTEUER
+
+sText_Partner [raw]
+DEIN PARTNER-POKéMON
+
+sText_Rival [raw]
+DEIN RIVALE JONAH
+
+sText_Koralia [raw]
+INSELKÖNIGIN KORALIA
+
+sText_Sandro [raw]
+INSELKÖNIG SANDRO
+
+sText_Helios [raw]
+INSELKÖNIG HELIOS
+
+sText_Falko [raw]
+INSELKÖNIG FALKO
+
+sText_Flora [raw]
+INSELKÖNIGIN FLORA
+
+sText_Rocco [raw]
+INSELKÖNIG ROCCO
+
+sText_Selene [raw]
+INSELKÖNIGIN SELENE
+
+sText_Perla [raw]
+INSELKÖNIGIN PERLA
+
+sText_Totems [raw]
+DIE TOTEM-POKéMON
+
+sText_Ebbe [raw]
+TEAM EBBE
+
+sText_Nox [raw]
+TOP VIER NOX
+
+sText_Mara [raw]
+TOP VIER MARA
+
+sText_Borea [raw]
+TOP VIER BOREA
+
+sText_Draco [raw]
+TOP VIER DRACO
+
+sText_Aurelia [raw]
+CHAMPION AURELIA
+
+sText_Guardian [raw]
+DIE WÄCHTER VON HALUNA
+
+sText_Title [raw]
+POKéMON LEGENDEN HALUNA

@@ -1,0 +1,154 @@
+# Island Pad and Island Rotom (German). [pad] = speech bubble, narrow font, two lines.
+
+sText_PadTitle [raw]
+INSEL-PAD
+
+=Badges [raw]
+Orden
+
+sText_RotomApp [pad]
+Bzzt! Das bin ich, INSEL-ROTOM! Tipp mich an für einen Tipp!
+
+sText_AlreadySurfing [pad]
+Bzzt! Du reitest doch schon auf WAILORD! Genieß die Wellen!
+
+sText_FaceWater [pad]
+Bzzt! Schau erst aufs offene Meer, dann trägt dich WAILORD!
+
+sText_FaceRock [pad]
+Bzzt! Stell dich vor einen rissigen Felsen, dann ruf DONPHAN!
+
+sText_CantFlyHere [pad]
+Bzzt! BRUTALANDA kann hier drin nicht fliegen. Erst nach draußen!
+
+sText_StrengthOn [pad]
+Bzzt! HARIYAMA hilft dir schon, Felsbrocken zu schieben!
+
+sText_NoSniffWater [pad]
+Bzzt! MAGNAYEN kann auf dem Wasser nichts erschnüffeln!
+
+sText_TipNextTrial [pad]
+Bzzt! {STR_VAR_2} Orden! Die nächste Prüfung wartet in {STR_VAR_1}!
+
+sText_TipLeague [pad]
+Bzzt! Alle 8 Orden! Die GIPFELLIGA wartet auf dich!
+
+sText_TipChampion [pad]
+Bzzt! Champion! Lass uns alle POKéMON auf HALUNA finden!
+
+=DONPHAN - Rock Smash [raw]
+DONPHAN - Zertrümmerer
+
+=Stand in front of a cracked rock\nand DONPHAN rolls right through! [pad]
+Stell dich vor einen rissigen Felsen, und DONPHAN rollt hindurch!
+
+=Bzzt! Locked. Win the trial in\nASHVALE to unlock DONPHAN! [pad]
+Bzzt! Gesperrt. Gewinne die Prüfung in ASCHENTAL für DONPHAN!
+
+=ROTOM: Bzzt! DONPHAN rolls through\ncracked rocks for you now!
+ROTOM: Bzzt! DONPHAN rollt jetzt für dich durch rissige Felsen!
+
+=WAILORD - Surf [raw]
+WAILORD - Surfer
+
+=Face the sea and WAILORD carries\nyou across the waves! [pad]
+Schau aufs Meer, und WAILORD trägt dich über die Wellen!
+
+=Bzzt! Locked. The sailor in\nPALMGROVE knows a big friend... [pad]
+Bzzt! Gesperrt. Der Seemann in PALMENHAIN hat einen großen Freund...
+
+=ROTOM: Bzzt! Walk up to the sea and\nWAILORD will carry you!
+ROTOM: Bzzt! Geh einfach zum Meer, dann trägt dich WAILORD!
+
+=SALAMENCE - Fly [raw]
+BRUTALANDA - Fliegen
+
+=SALAMENCE flies you to any place\nyou have visited. Tap to fly! [pad]
+BRUTALANDA fliegt dich zu jedem Ort, den du kennst. Tippen zum Fliegen!
+
+=Bzzt! Locked. Win the trial in\nTHERMAL CITY to unlock SALAMENCE! [pad]
+Bzzt! Gesperrt. Gewinne die Prüfung in THERMALSTADT für BRUTALANDA!
+
+=ROTOM: Bzzt! Open me and tap\nSALAMENCE to fly anywhere!
+ROTOM: Bzzt! Öffne mich und tippe BRUTALANDA an, um überallhin zu fliegen!
+
+=HARIYAMA - Strength [raw]
+HARIYAMA - Stärke
+
+=Tap and HARIYAMA helps you push\nheavy boulders around. [pad]
+Tippen, und HARIYAMA hilft dir, schwere Felsbrocken zu schieben.
+
+=Bzzt! Locked. HARIYAMA joins after\nthe fourth trial! [pad]
+Bzzt! Gesperrt. HARIYAMA kommt nach der vierten Prüfung dazu!
+
+=ROTOM: Bzzt! HARIYAMA can push heavy\nboulders for you now!
+ROTOM: Bzzt! HARIYAMA kann jetzt schwere Felsbrocken für dich schieben!
+
+=GYARADOS - Waterfall [raw]
+GARADOS - Kaskade
+
+=Surf up to a waterfall and press A.\nGYARADOS climbs right up! [pad]
+Surf zu einem Wasserfall und drück A. GARADOS klettert hinauf!
+
+=Bzzt! Locked. GYARADOS joins after\nthe eighth trial! [pad]
+Bzzt! Gesperrt. GARADOS kommt nach der achten Prüfung dazu!
+
+=ROTOM: Bzzt! GYARADOS climbs any\nwaterfall for you now!
+ROTOM: Bzzt! GARADOS klettert jetzt für dich jeden Wasserfall hinauf!
+
+=RELICANTH - Dive [raw]
+RELICANTH - Taucher
+
+=Surf over dark, deep water and\npress B to dive with RELICANTH. [pad]
+Surf über dunkles, tiefes Wasser und drück B, um mit RELICANTH zu tauchen.
+
+=Bzzt! Locked. RELICANTH joins after\nthe seventh trial! [pad]
+Bzzt! Gesperrt. RELICANTH kommt nach der siebten Prüfung dazu!
+
+=ROTOM: Bzzt! RELICANTH takes you\ndown into deep water now!
+ROTOM: Bzzt! RELICANTH bringt dich jetzt hinab ins tiefe Wasser!
+
+=MIGHTYENA - Sniff [raw]
+MAGNAYEN - Schnüffeln
+
+=Tap and MIGHTYENA sniffs out items\nhidden close by. [pad]
+Tippen, und MAGNAYEN erschnüffelt versteckte Items in der Nähe.
+
+=Bzzt! Locked. [pad]
+Bzzt! Gesperrt.
+
+=ROTOM: Bzzt! MIGHTYENA sniffs out\nhidden items for you!
+ROTOM: Bzzt! MAGNAYEN erschnüffelt versteckte Items für dich!
+
+=Bzzt! You run by default. Hold B\nif you want to walk slowly. [pad]
+Bzzt! Du rennst automatisch. Halte B gedrückt, um langsam zu gehen.
+
+=Bzzt! Rustling grass? Your DEXNAV\nshows what is hiding there! [pad]
+Bzzt! Raschelndes Gras? Dein DEXNAV zeigt, was sich dort versteckt!
+
+=Bzzt! The POKé VIAL refills at\nevery POKéMON CENTER. [pad]
+Bzzt! Die POKé-PHIOLE füllt sich in jedem POKéMON-CENTER wieder auf.
+
+=Bzzt! Register me with SELECT in\nthe BAG. Then I'm one tap away! [pad]
+Bzzt! Leg mich im BEUTEL auf SELECT. Dann bin ich nur einen Tipp entfernt!
+
+=Bzzt! Shiny POKéMON sparkle when\nthey appear. Keep your eyes open! [pad]
+Bzzt! Schillernde POKéMON funkeln, wenn sie erscheinen. Augen auf!
+
+=Bzzt! Coconut balls on the ground\nhold items. Grab them all! [pad]
+Bzzt! In Kokosbällen am Boden stecken Items. Sammle sie alle!
+
+=Bzzt! Ride POKéMON never need a\nmove slot. Teach your team freely! [pad]
+Bzzt! Reit-POKéMON brauchen keinen Attackenplatz. Super, oder?
+
+=Bzzt! I love this island. The WIFI\non the beach is great! [pad]
+Bzzt! Ich liebe diese Insel. Das WLAN am Strand ist super!
+
+gText_WantToUseSurf
+Das Meer ist tiefblau und ruhig...\nWillst du {STR_VAR_1} rufen und auf den Wellen reiten?
+
+gText_PlayerUsedSurf
+{STR_VAR_1} kommt, um dich zu tragen!
+
+Text_CurrentTooFast
+Die Strömung ist viel zu stark!\nSURFER kann hier nicht eingesetzt werden...

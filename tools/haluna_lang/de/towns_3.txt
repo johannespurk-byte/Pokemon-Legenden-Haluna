@@ -1,0 +1,415 @@
+# Towns, routes and island trials (German), part 3: Palmenhain .. Sternhafen.
+
+HalunaPalmenhain_Arena_Text_BadgeInfo
+Mit dem KORALLEN-SIEGEL gehorchen dir Pokémon bis Level 20.\pUnd nimm das hier auch noch mit!
+
+HalunaPalmenhain_Arena_Text_ExplainTM
+Das ist AQUAWELLE. Die Welle kann den Gegner sogar verwirren!\pDie nächste Inselprüfung wartet auf der Glutinsel. Viel Glück!
+
+HalunaPalmenhain_Arena_Text_LeaderPostBattle
+Folge den Wellen nach Osten, bis zur Glutinsel!
+
+HalunaPalmenhain_Arena_Text_JannikIntro
+Ahoi! Ich bin einer der Wellenreiter von Captain MARLIN. Los geht's!
+
+HalunaPalmenhain_Arena_Text_JannikDefeat
+Mann über Bord!
+
+HalunaPalmenhain_Arena_Text_JannikPost
+Das TOTEM-POKéMON ist viel stärker als ich. Sei vorsichtig!
+
+HalunaPalmenhain_Arena_Text_LottaIntro
+Mein Schwimmring und ich sind unschlagbar!
+
+HalunaPalmenhain_Arena_Text_LottaDefeat
+Blubb... Mir geht die Luft aus.
+
+HalunaPalmenhain_Arena_Text_LottaPost
+Wenn ich groß bin, werde ich Inselkönigin!
+
+HalunaPalmenhain_Arena_Text_BerndIntro
+Heute beißt nichts an. Vielleicht beißt du ja an?
+
+HalunaPalmenhain_Arena_Text_BerndDefeat
+Mein Fang ist entwischt!
+
+HalunaPalmenhain_Arena_Text_BerndPost
+Geduld ist alles. Beim Angeln und bei der Inselprüfung.
+
+HalunaPalmenhain_Arena_Text_Captain
+Willkommen! Ich bin Captain MARLIN.\pHier beginnt die INSELPRÜFUNG von Palmenhain!\pBesiege zuerst die drei Wellenreiter in dieser Halle.\pDann fordere Inselkönigin KORALIA heraus.\pZum Schluss wartet das TOTEM-POKéMON am Altar!\pInselkönigin KORALIA setzt auf Wasser-Pokémon.\pPflanzen- und Elektro-Attacken sind hier Gold wert!
+
+HalunaPalmenhain_Arena_Text_CaptainKing
+Die drei Wellenreiter sind besiegt!\pJetzt wartet Inselkönigin KORALIA. Sie kämpft mit sechs Pokémon und durchschaut jeden Trick!
+
+HalunaPalmenhain_Arena_Text_CaptainAltar
+Du hast KORALIA besiegt!\pJetzt fehlt nur noch das TOTEM-POKéMON am Altar.\pVorsicht: Eine Aura stärkt seine VERT und SP. VERT!\pFliehen kannst du nicht!
+
+HalunaPalmenhain_Arena_Text_CaptainAfter
+Das KORALLEN-SIEGEL! Du bist bereit für die nächste Insel!
+
+HalunaPalmenhain_Arena_Text_TotemWait
+Eine mächtige Aura liegt über dem Altar...\pBesiege zuerst die drei Wellenreiter von Captain MARLIN!
+
+HalunaPalmenhain_Arena_Text_TotemWaitKing
+Eine mächtige Aura liegt über dem Altar...\pDas TOTEM-POKéMON erscheint erst, wenn KORALIA besiegt ist!
+
+HalunaPalmenhain_Arena_Text_TotemAppears
+Das Wasser am Altar schäumt auf...\pDas TOTEM-POKéMON erscheint!
+
+HalunaPalmenhain_Arena_Text_TrialCleared
+Das TOTEM-POKéMON zieht sich zurück.\pDu hast die INSELPRÜFUNG von Palmenhain bestanden!
+
+HalunaPalmenhain_Arena_Text_LeaderWait
+Ich bin KORALIA, die Inselkönigin von Palmenhain.\pBesiege zuerst die drei Wellenreiter von Captain MARLIN. Dann kämpfen wir!
+
+HalunaPalmenhain_House1_Text_Npc1
+Früher gab es auf der Koralleninsel nur Palmen und Muscheln. Jetzt gibt es sogar einen Markt!
+
+HalunaPalmenhain_House1_Text_Npc2
+Mein Opa erzählt jeden Tag dieselbe Geschichte.
+
+HalunaPalmenhain_Mart_Text_Boy
+Mit einem Schutz kannst du einfach an den Pokémon im Gras vorbeigehen.
+
+HalunaPalmenhain_PokemonCenter_1F_Text_Npc
+Meine Pokémon lieben die Blumen hier. Sie riechen nach Sommer!
+
+HalunaPerlendorf_Text_TownSign
+PERLENDORF\n“Jede Welle bringt eine Perle.”
+
+HalunaPerlendorf_Text_Diver
+Ich tauche jeden Morgen nach Perlen. Die Perlu hier helfen mir beim Suchen!
+
+HalunaPerlendorf_Text_OldWoman
+Früher kamen Händler von allen Inseln, um unsere Perlen zu kaufen. Heute kommen nur noch Trainer.
+
+HalunaPerlendorf_Text_Boy
+Im hohen Gras leben Krabbox! Sie boxen gegen die Palmen, bis die Kokosnüsse herunterfallen.
+
+HalunaPerlendorf_Text_Hiker
+Nachts leuchtet etwas wie der Mond in der Höhle dort drüben. Die Leute nennen sie Mondgrotte.
+
+HalunaPerlendorf_Arena_Text_LeaderIntro
+Willkommen, ich bin PERLA.\pEine Perle wächst viele Jahre lang in ihrer Muschel, in völliger Stille.\pGenauso ist auch die Stärke meiner Pokémon gewachsen.\pZeig mir, ob du bereit für die Gipfelliga bist!
+
+HalunaPerlendorf_Arena_Text_LeaderDefeat
+Wie schön... Du strahlst heller als jede Perle.
+
+HalunaPerlendorf_Arena_Text_ReceivedBadge
+{PLAYER} erhält das PERLEN-SIEGEL von PERLA.
+
+HalunaPerlendorf_Arena_Text_BadgeInfo
+Mit dem PERLEN-SIEGEL gehorcht dir jedes Pokémon, bis hin zur Liga.\pNimm das hier auch noch mit!
+
+HalunaPerlendorf_Arena_Text_ExplainTM
+Das ist GEDANKENGUT. Es erhöht Spezial-Angriff und Spezial-Verteidigung.\pMit allen acht Siegeln darfst du die Gipfelliga auf der Himmelsinsel herausfordern!
+
+HalunaPerlendorf_Arena_Text_LeaderPostBattle
+Die Gipfelliga wartet. Ich glaube an dich!
+
+HalunaPerlendorf_Arena_Text_AmelieIntro
+Riechst du das? Mein Parfüm macht meine Pokémon unwiderstehlich!
+
+HalunaPerlendorf_Arena_Text_AmelieDefeat
+Verflogen...
+
+HalunaPerlendorf_Arena_Text_AmeliePost
+PERLA taucht jeden Morgen nach Perlen. Ganz ohne Sauerstoffflasche!
+
+HalunaPerlendorf_Arena_Text_BellaIntro
+Feen-Pokémon sind süß UND stark. Pass auf!
+
+HalunaPerlendorf_Arena_Text_BellaDefeat
+Das Ende war gar nicht süß!
+
+HalunaPerlendorf_Arena_Text_BellaPost
+Hefel riecht nach frischem Brot. Da kriege ich immer Hunger.
+
+HalunaPerlendorf_Arena_Text_ClaraIntro
+Unterschätze nie ein kleines Pokémon mit einem großen Hammer!
+
+HalunaPerlendorf_Arena_Text_ClaraDefeat
+Mit dem Hammer daneben!
+
+HalunaPerlendorf_Arena_Text_ClaraPost
+PERLAs Granforgita hat den größten Hammer von allen.
+
+HalunaPerlendorf_Arena_Text_Captain
+Willkommen! Ich bin Captain LANI.\pHier beginnt die INSELPRÜFUNG von Perlendorf!\pBesiege zuerst die drei Perlentaucher in dieser Halle.\pDann fordere Inselkönigin PERLA heraus.\pZum Schluss wartet das TOTEM-POKéMON am Altar!\pPERLA ist die stärkste Königin des Archipels. Ihre Feen-Pokémon sind zäher, als sie aussehen.\pGift- und Stahl-Attacken helfen dir hier am meisten!
+
+HalunaPerlendorf_Arena_Text_CaptainKing
+Die drei Perlentaucher sind besiegt!\pJetzt wartet Inselkönigin PERLA. Sie kämpft mit sechs Pokémon und durchschaut jeden Trick!
+
+HalunaPerlendorf_Arena_Text_CaptainAltar
+Du hast PERLA besiegt!\pJetzt fehlt nur noch das TOTEM-POKéMON am Altar.\pVorsicht: Eine Aura stärkt seinen ANGR, seine VERT und seine INIT!\pFliehen kannst du nicht!
+
+HalunaPerlendorf_Arena_Text_CaptainAfter
+Alle acht Siegel! Jetzt wartet nur noch die Gipfelliga!
+
+HalunaPerlendorf_Arena_Text_TotemWait
+Eine mächtige Aura liegt über dem Altar...\pBesiege zuerst die drei Perlentaucher von Captain LANI!
+
+HalunaPerlendorf_Arena_Text_TotemWaitKing
+Eine mächtige Aura liegt über dem Altar...\pDas TOTEM-POKéMON erscheint erst, wenn PERLA besiegt ist!
+
+HalunaPerlendorf_Arena_Text_TotemAppears
+Ein Schatten huscht vorbei...\pDas TOTEM-POKéMON erscheint!
+
+HalunaPerlendorf_Arena_Text_TrialCleared
+Das TOTEM-POKéMON zieht sich zurück.\pDu hast die INSELPRÜFUNG von Perlendorf bestanden!
+
+HalunaPerlendorf_Arena_Text_LeaderWait
+Ich bin PERLA, die Inselkönigin von Perlendorf.\pBesiege zuerst die drei Perlentaucher von Captain LANI. Dann kämpfen wir!
+
+HalunaPerlendorf_House1_Text_Npc1
+Mamolida schwimmen immer zu zweit. Wenn du eines siehst, ist das andere nicht weit!
+
+HalunaPerlendorf_House2_Text_Npc1
+Mein Corasonn hat sich in die Lagune verliebt. Es will gar nicht mehr nach Hause.
+
+HalunaPerlendorf_Perlenhalle_Text_Npc1
+Willkommen in der Perlenhalle! Hier zeigen wir die schönsten Perlen des Archipels.
+
+HalunaPerlendorf_Perlenhalle_Text_Npc2
+Ein Perlu hat diese Riesenperle über hundert Jahre lang bewacht. Sie leuchtet sogar im Dunkeln!
+
+HalunaPerlendorf_Perlenhalle_Text_Npc3
+Ich will auch Perlentaucherin werden! Aber zuerst lerne ich schwimmen.
+
+HalunaPerlendorf_PokemonCenter_1F_Text_Npc
+Nach dem Tauchen ruhen sich meine Pokémon hier aus. Schwester Joy kennt uns schon alle!
+
+HalunaRoute1_Text_Sign
+ROUTE 1\nSüden: MUSCHELBUCHT\lOsten: PALMENHAIN
+
+HalunaRoute1_Text_BugCatcher
+Peppeck fliegt weg, sobald es mich sieht. Aber Manguspektor rennt direkt auf mich zu!
+
+HalunaRoute10_Text_SwimmerF
+Riechst du das? Der Wind trägt den Blumenduft von Blütenhain bis aufs Meer hinaus!
+
+HalunaRoute10_Text_SwimmerM
+Mamolida schwimmen hier in Herzform herum. Na ja, fast.
+
+HalunaRoute10_Text_Picnicker
+Ein Picknick auf einer Sandbank! Nur die Wingull wollen ständig mein Sandwich klauen.
+
+HalunaRoute11_Text_SwimmerM
+Siehst du die dunklen Wolken im Süden? Darunter liegt Sturmfels. Dort hört der Regen nie auf!
+
+HalunaRoute11_Text_Fisherman
+Bei Gewitter beißen hier Ampedo an. Der Schlag an der Angel ist kein Witz!
+
+HalunaRoute11_Text_SwimmerF
+Schwimmen im Regen ist herrlich! Nass bin ich sowieso.
+
+HalunaRoute12_Text_SwimmerF
+Das Wasser wird wärmer, je näher man dem Glasstrand kommt. Fast wie eine heiße Quelle!
+
+HalunaRoute12_Text_Tuber
+Siehst du die Rauchwolke im Süden? Dort liegt eine kleine Vulkaninsel!
+
+HalunaRoute12_Text_SwimmerM
+Hier schwimmen Garstella herum. Fass bloß nicht ihre Stacheln an!
+
+HalunaRoute2_Text_SwimmerM
+Siehst du die Rauchwolke im Osten? Das ist der Vulkan auf der Glutinsel!
+
+HalunaRoute2_Text_SwimmerF
+Wenn das Wasser plötzlich blubbert, ist ein ganzer Schwarm Lusardin in der Nähe. Schwimm lieber weiter!
+
+HalunaRoute3_Text_Sign
+ROUTE 3\nNorden: GLUTKRATER\lOsten: THERMALSTADT
+
+HalunaRoute3_Text_Hiker
+Im Aschegras laufen Mampfaxo herum. Wenn sie dich sehen, stürmen sie direkt auf dich zu!
+
+HalunaRoute4_Text_SwimmerF
+Je weiter du nach Süden schwimmst, desto dichter wird der Nebel. Dahinter liegt die Nebelwaldinsel!
+
+HalunaRoute4_Text_SwimmerM
+Vorhin hat mich ein Bisbino überholt. Im Wasser, nicht in der Luft!
+
+HalunaRoute4_Text_Fisherman
+Hier draußen beißt manchmal ein riesiges Heerashai an. Ich warte schon seit drei Tagen...
+
+HalunaRoute5_Text_Sign
+ROUTE 5\nOsten: FALLHÖHE\lSüden: LIANENDORF
+
+HalunaRoute5_Text_BugCatcher
+Im Dschungelgras sitzen Imantis. Sie sehen aus wie Blätter, bis sie dich plötzlich anstarren!
+
+HalunaRoute5_Text_Picnicker
+Nachts trinken Pokémon aus dem ganzen Wald an diesem Teich.
+
+HalunaRoute6_Text_SwimmerF
+Im Westen siehst du schon die gelben Dünen der Sichelinsel!
+
+HalunaRoute6_Text_SwimmerM
+Gerade ist ein riesiger Schatten unter mir vorbeigeschwommen. Ich schwimme jetzt schneller!
+
+HalunaRoute6_Text_Fisherman
+Heute hat ein Normifin angebissen. Es war schneller als meine Angel!
+
+HalunaRoute7_Text_Sign
+ROUTE 7\nNorden: STERNHAFEN\lOsten: DÜNENPOSTEN
+
+HalunaRoute7_Text_Camper
+Der Sand ist so heiß, dass ich darin Eier kochen könnte. Ein Chilingel hat es versucht!
+
+HalunaRoute7_Text_RuinManiac
+Unter diesen Dünen soll ein riesiges Schlurm liegen. Wenn es sich bewegt, bebt die ganze Wüste!
+
+HalunaRoute8_Text_SwimmerM
+Mitten im Meer liegt ein Riff. Auf die andere Seite kommst du nur durch drei Lücken!
+
+HalunaRoute8_Text_SwimmerF
+Jeden Tag schwimme ich ein bisschen näher an die Himmelsinsel heran. Irgendwann schaffe ich es!
+
+HalunaRoute8_Text_Fisherman
+Hier draußen beißen Tandrak an. Und mit viel Glück sogar ein Dratini!
+
+HalunaRoute8_Text_Tuber
+Von dieser Sandbank aus siehst du die Wolken um den Gipfel der Himmelsinsel!
+
+HalunaRoute9_Text_SwimmerF
+Die Felsen hier bilden einen Kanal. Folge ihm, dann kommst du sicher nach Perlendorf!
+
+HalunaRoute9_Text_SwimmerM
+Nachts leuchten hier unter Wasser Lampi. Das sieht aus wie ein Sternenhimmel im Meer!
+
+HalunaRoute9_Text_Fisherman
+Ich habe hier mit meiner Superangel mal ein Wailord gesehen. Gefangen habe ich es natürlich nicht...
+
+HalunaRoute9_Text_Tuber
+Ich warte auf die Ebbe. Dann kann ich zu Fuß bis Perlendorf laufen!\p...Glaube ich.
+
+HalunaSalzhoehle_Text_Hiker
+Die Wände hier sind aus reinem Salz. Lieber nicht ablecken. Ich habe es schon probiert...
+
+HalunaSalzhoehle_Text_Fisherman
+Der Salzsee ist so salzig, dass man fast darauf laufen kann. Und trotzdem beißt hier etwas an!
+
+HalunaSalzhoehleKammer_Text_Scientist
+Diese Kristalle sind Salz, das über Jahrtausende gewachsen ist.\pDie Pokémon hier fressen es. Deshalb sind sie so robust!
+
+HalunaSternenatoll_Text_Sign
+STERNENATOLL\n“Nur für Champions.”
+
+HalunaSternenatoll_Text_Sailor
+Zurück nach Sternhafen?
+
+HalunaSternenatoll_Text_SailorStay
+Alles klar, ich warte am Steg.
+
+HalunaSternenatoll_Text_Cooltrainer
+Hinter dem Atoll liegt ein uralter Wald. Dort leben Drachen-Pokémon wie vor tausend Jahren!
+
+HalunaSternenatoll_Text_Expert
+Man sagt, die vier Wächter des Archipels schlafen in einem Schrein auf dieser Insel.
+
+HalunaSternenatoll_House1_Text_Npc1
+Mein Großvater hat die Kapu mit eigenen Augen gesehen. Sie beschützen unsere Inseln.
+
+HalunaSternenatoll_Mart_Text_Npc
+Hier verkaufen wir Waren, die nur Champions bekommen!
+
+HalunaSternenatoll_PokemonCenter_1F_Text_Npc
+Hier treffen sich die stärksten Trainer des ganzen Archipels!
+
+HalunaSternhafen_Text_FerryOffer
+Ah, der neue CHAMPION! Mein Boot fährt jetzt zum STERNENATOLL.\pDort leben Pokémon, die du nirgendwo sonst siehst. Willst du mitkommen?
+
+HalunaSternhafen_Text_FerryGo
+Leinen los! Gut festhalten!
+
+HalunaSternhafen_Text_FerryDecline
+Kein Problem. Ich warte hier, wann immer du bereit bist.
+
+HalunaSternhafen_Text_TownSign
+STERNHAFEN\n“Wo die Schiffe den Sternen folgen.”
+
+HalunaSternhafen_Text_ParkSign
+STERNENPARK\nBitte die wilden Pokémon nicht füttern!
+
+HalunaSternhafen_Text_FerrySailor
+Hinter dem Hafen beginnt Route 8. Weit im Osten ragt die Himmelsinsel aus dem Meer. Dorthin kommt nur, wer surfen kann!
+
+HalunaSternhafen_Text_Fisherman
+Im Hafenbecken beißen Normifin und Nigiragi an. Manchmal sogar ein riesiger Fisch!
+
+HalunaSternhafen_Text_Merchant
+Frische Beeren vom Markt! Leider hat ein Krakeelo die besten schon geklaut.
+
+HalunaSternhafen_Text_Woman
+Nachts spiegeln sich die Sterne im Hafenbecken. Daher hat die Stadt ihren Namen.
+
+HalunaSternhafen_Text_Kid
+Im Sternenpark leben Alola-Mauzi. Sie klauen immer meine Snacks!
+
+HalunaSternhafen_Text_OldMan
+Im Süden liegt die Wüste. An der Küste im Westen soll es eine Höhle aus reinem Salz geben.
+
+HalunaSternhafen_Arena_Text_LeaderIntro
+Ich bin SELENE. Ich wusste, dass du heute kommst.\pDie Sterne über dem Hafen haben es mir verraten.\pAber wie dieser Kampf endet... das zeigen sie mir nicht!
+
+HalunaSternhafen_Arena_Text_LeaderDefeat
+Das stand nicht in den Sternen... Du gewinnst.
+
+HalunaSternhafen_Arena_Text_ReceivedBadge
+{PLAYER} erhält das STERNEN-SIEGEL von SELENE.
+
+HalunaSternhafen_Arena_Text_BadgeInfo
+Mit dem STERNEN-SIEGEL gehorchen dir Pokémon bis Level 55.\pNimm das hier auch noch mit!
+
+HalunaSternhafen_Arena_Text_ExplainTM
+Das ist PSYCHOKINESE. Eine mächtige Attacke aus reiner Geisteskraft!\pDas letzte Siegel wartet in Perlendorf, östlich der Himmelsinsel.
+
+HalunaSternhafen_Arena_Text_LeaderPostBattle
+Ich sehe einen Champion in deiner Zukunft. Vielleicht.
+
+HalunaSternhafen_Arena_Text_ViktorIntro
+Deinen Zug habe ich längst vorhergesehen!
+
+HalunaSternhafen_Arena_Text_ViktorDefeat
+Nicht dieser Zug...
+
+HalunaSternhafen_Arena_Text_ViktorPost
+Psiopatra kann Gedanken lesen. Meines liest gerade deine!
+
+HalunaSternhafen_Arena_Text_LunaIntro
+Die Sterne sagen, dass du verlierst! Glaube ich zumindest.
+
+HalunaSternhafen_Arena_Text_LunaDefeat
+Die Sterne haben gelogen!
+
+HalunaSternhafen_Arena_Text_LunaPost
+SELENE sieht wirklich alles. Fast alles.
+
+HalunaSternhafen_Arena_Text_IrisIntro
+Hehehe... Ich spüre eine starke Aura um dich herum...
+
+HalunaSternhafen_Arena_Text_IrisDefeat
+Die Aura war zu stark...
+
+HalunaSternhafen_Arena_Text_IrisPost
+Nachts glitzern die Sterne im Hafenbecken. Hehehe...
+
+HalunaSternhafen_Arena_Text_Captain
+Willkommen! Ich bin Captain NOA.\pHier beginnt die INSELPRÜFUNG von Sternhafen!\pBesiege zuerst die drei Sternengucker in dieser Halle.\pDann fordere Inselkönigin SELENE heraus.\pZum Schluss wartet das TOTEM-POKéMON am Altar!\pInselkönigin SELENE liest die Zukunft in den Sternen.\pKäfer-, Geist- und Unlicht-Attacken überraschen sie!
+
+HalunaSternhafen_Arena_Text_CaptainKing
+Die drei Sternengucker sind besiegt!\pJetzt wartet Inselkönigin SELENE. Sie kämpft mit sechs Pokémon und durchschaut jeden Trick!
+
+HalunaSternhafen_Arena_Text_CaptainAltar
+Du hast SELENE besiegt!\pJetzt fehlt nur noch das TOTEM-POKéMON am Altar.\pVorsicht: Eine Aura stärkt seinen SP. ANGR und seine SP. VERT!\pFliehen kannst du nicht!
+
+HalunaSternhafen_Arena_Text_CaptainAfter
+Du hast SELENE besiegt! Das hat sie wohl nicht kommen sehen!
+
+HalunaSternhafen_Arena_Text_TotemWait
+Eine mächtige Aura liegt über dem Altar...\pBesiege zuerst die drei Sternengucker von Captain NOA!
+
+HalunaSternhafen_Arena_Text_TotemWaitKing
+Eine mächtige Aura liegt über dem Altar...\pDas TOTEM-POKéMON erscheint erst, wenn SELENE besiegt ist!

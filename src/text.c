@@ -1,4 +1,5 @@
 #include "global.h"
+#include "haluna_lang.h"
 #include "battle.h"
 #include "blit.h"
 #include "dynamic_placeholder_text_util.h"
@@ -472,6 +473,8 @@ bool32 AddTextPrinter(struct TextPrinterTemplate *printerTemplate, u8 speed, voi
         return FALSE;
 
     struct TextPrinter sTempTextPrinter = {0};
+
+    printerTemplate->currentChar = HalunaLang_Translate(printerTemplate->currentChar);
 
     sTempTextPrinter.active = TRUE;
     sTempTextPrinter.state = RENDER_STATE_HANDLE_CHAR;
@@ -1818,6 +1821,7 @@ s32 GetGlyphWidth(u16 glyphId, bool32 isJapanese, u8 fontId)
 
 s32 GetStringWidth(u8 fontId, const u8 *str, s16 letterSpacing)
 {
+    str = HalunaLang_Translate(str);
     bool32 isJapanese;
     int minGlyphWidth;
     u32 (*func)(u16 fontId, bool32 isJapanese);
