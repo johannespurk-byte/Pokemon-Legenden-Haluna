@@ -45,7 +45,7 @@ ASM_SOURCES = ["data/maps/Haluna*/scripts.inc", "data/scripts/haluna*.inc", "dat
                "data/scripts/field_move_scripts.inc", "data/scripts/repel.inc",
                "data/scripts/berry_tree.inc", "data/scripts/apricorn_tree.inc", "data/scripts/mart_clerk.inc"]
 C_SOURCES = ["src/haluna_*.c", "src/strings.c", "src/battle_message.c", "src/battle_z_move.c", "src/main_menu.c", "src/option_menu.c",
-             "src/start_menu.c", "src/item_use.c", "src/party_menu.c", "src/data/items.h", "src/data/moves_info.h",
+             "src/start_menu.c", "src/item_use.c", "src/party_menu.c", "src/data/items.h", "src/data/moves_info.h", "src/data/abilities.h",
              "src/data/region_map/region_map_entries.h", "src/data/pokemon/species_info/gen_*_families.h",
              "src/data/pokemon/species_info/shared_dex_text.h"]
 
@@ -205,6 +205,13 @@ def keyed_descriptions():
         built = [t for t in texts if t in blob]   # the variant the configs really compile
         keys[n] = "=" + texts[0]
         _variants[n] = ["=" + (built[0] if built else texts[0])]
+    # abilities: the preprocessed table in pokemon.c already holds just the configured variant
+    r = subprocess.run(["arm-none-eabi-gcc", "-E", "-P", "-iquote", "include", "-I", "tools/agbcc/include",
+                        "-DMODERN=1", "-DTESTING=0", "-DEMERALD", "-std=gnu17", "src/pokemon.c"],
+                       cwd=ROOT, capture_output=True, text=True)
+    for m in re.finditer(r'\[(ABILITY_[A-Z0-9_]+)\]\s*=\s*\{\s*\.name\s*=\s*_\("(?:[^"\\]|\\.)*"\),\s*'
+                         r'\.description\s*=\s*COMPOUND_STRING\(((?:\s*"(?:[^"\\]|\\.)*")+)\s*\)', r.stdout):
+        keys.setdefault(m.group(1), "=" + "".join(re.findall(r'"((?:[^"\\]|\\.)*)"', m.group(2))))
     _keyed = keys
     return keys
 
@@ -243,7 +250,7 @@ def load_de():
             raw.add(label)
     # item and move descriptions are written as ITEM_X / MOVE_X and stand for their English text
     keyed = keyed_descriptions()
-    for label in [l for l in de if l.startswith(("ITEM_", "MOVE_"))]:
+    for label in [l for l in de if l.startswith(("ITEM_", "MOVE_", "ABILITY_"))]:
         if label not in keyed:
             raise SystemExit(f"lang: {label} has no COMPOUND_STRING description")
         key = _variants.get(label, [keyed[label]])[0]   # descriptions with #if: the compiled variant

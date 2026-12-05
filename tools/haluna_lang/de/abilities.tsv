@@ -1,0 +1,321 @@
+# Pokemon Legenden Haluna - ability descriptions (summary screen, one line, 144 px).
+# ABILITY_X<TAB>German - stands for the English description the configs compile.
+ABILITY_NONE	Keine Fähigkeit.
+ABILITY_STENCH	Kann Gegner zurückschrecken.
+ABILITY_DRIZZLE	Ruft Regen herbei.
+ABILITY_SPEED_BOOST	Init. steigt jede Runde.
+ABILITY_BATTLE_ARMOR	Blockt Volltreffer.
+ABILITY_STURDY	Hält K.O.-Treffern stand.
+ABILITY_DAMP	Verhindert Explosionen.
+ABILITY_LIMBER	Verhindert Paralyse.
+ABILITY_SAND_VEIL	Ausweichen im Sandsturm.
+ABILITY_STATIC	Kann bei Kontakt lähmen.
+ABILITY_VOLT_ABSORB	Elektro-Treffer heilen.
+ABILITY_WATER_ABSORB	Wasser-Treffer heilen KP.
+ABILITY_OBLIVIOUS	Blockt Anziehung/Verhöhner.
+ABILITY_CLOUD_NINE	Hebt Wettereffekte auf.
+ABILITY_COMPOUND_EYES	Erhöht die Genauigkeit.
+ABILITY_INSOMNIA	Verhindert Schlaf.
+ABILITY_COLOR_CHANGE	Nimmt Typ der Attacke an.
+ABILITY_IMMUNITY	Verhindert Vergiftung.
+ABILITY_FLASH_FIRE	Feuer-Treffer stärken Feuer.
+ABILITY_SHIELD_DUST	Blockt Zusatzeffekte.
+ABILITY_OWN_TEMPO	Verhindert Verwirrung.
+ABILITY_SUCTION_CUPS	Kann nicht vertrieben werden.
+ABILITY_INTIMIDATE	Senkt Ang. der Gegner.
+ABILITY_SHADOW_TAG	Gegner können nicht fliehen.
+ABILITY_ROUGH_SKIN	Schadet bei Kontakt.
+ABILITY_WONDER_GUARD	Nur sehr effektive Treffer.
+ABILITY_LEVITATE	Immun gegen Boden-Attacken.
+ABILITY_EFFECT_SPORE	Kontakt: Gift/Schlaf/Paralyse.
+ABILITY_SYNCHRONIZE	Gibt Brand/Paralyse/Gift ab.
+ABILITY_CLEAR_BODY	Werte können nicht sinken.
+ABILITY_NATURAL_CURE	Heilt Status beim Wechsel.
+ABILITY_LIGHTNING_ROD	Zieht Elektro an, Sp.-Ang. +.
+ABILITY_SERENE_GRACE	Mehr Zusatzeffekte.
+ABILITY_SWIFT_SWIM	Init. steigt bei Regen.
+ABILITY_CHLOROPHYLL	Init. steigt bei Sonne.
+ABILITY_ILLUMINATE	Genauigkeit kann nicht sinken.
+ABILITY_TRACE	Kopiert gegnerische Fähigkeit.
+ABILITY_HUGE_POWER	Verdoppelt den Angriff.
+ABILITY_POISON_POINT	Kann bei Kontakt vergiften.
+ABILITY_INNER_FOCUS	Verhindert Zurückschrecken.
+ABILITY_MAGMA_ARMOR	Verhindert Einfrieren.
+ABILITY_WATER_VEIL	Verhindert Verbrennungen.
+ABILITY_MAGNET_PULL	Hält Stahl-Gegner fest.
+ABILITY_SOUNDPROOF	Immun gegen Schall-Attacken.
+ABILITY_RAIN_DISH	Heilt etwas KP bei Regen.
+ABILITY_SAND_STREAM	Ruft einen Sandsturm herbei.
+ABILITY_PRESSURE	Gegner verbrauchen mehr AP.
+ABILITY_THICK_FAT	Halbiert Feuer- und Eisschaden.
+ABILITY_EARLY_BIRD	Wacht doppelt so schnell auf.
+ABILITY_FLAME_BODY	Kann bei Kontakt verbrennen.
+ABILITY_RUN_AWAY	Flucht gelingt immer.
+ABILITY_KEEN_EYE	Genauigkeit kann nicht sinken.
+ABILITY_HYPER_CUTTER	Angriff kann nicht sinken.
+ABILITY_PICKUP	Hebt manchmal Items auf.
+ABILITY_TRUANT	Handelt nur jede 2. Runde.
+ABILITY_HUSTLE	Mehr Kraft, weniger Präzision.
+ABILITY_CUTE_CHARM	Kann bei Kontakt betören.
+ABILITY_PLUS	Sp.-Ang. + mit Minus.
+ABILITY_MINUS	Sp.-Ang. + mit Plus.
+ABILITY_FORECAST	Ändert sich mit dem Wetter.
+ABILITY_STICKY_HOLD	Item kann nicht weg.
+ABILITY_SHED_SKIN	Kann Statusprobleme heilen.
+ABILITY_GUTS	Ang. + bei Statusproblem.
+ABILITY_MARVEL_SCALE	Vert. + bei Statusproblem.
+ABILITY_LIQUID_OOZE	Schadet KP-Saugern.
+ABILITY_OVERGROW	Stärkt Pflanze bei wenig KP.
+ABILITY_BLAZE	Stärkt Feuer bei wenig KP.
+ABILITY_TORRENT	Stärkt Wasser bei wenig KP.
+ABILITY_SWARM	Stärkt Käfer bei wenig KP.
+ABILITY_ROCK_HEAD	Kein Rückstoßschaden.
+ABILITY_DROUGHT	Ruft Sonnenschein herbei.
+ABILITY_ARENA_TRAP	Gegner können nicht fliehen.
+ABILITY_VITAL_SPIRIT	Verhindert Schlaf.
+ABILITY_WHITE_SMOKE	Werte können nicht sinken.
+ABILITY_PURE_POWER	Verdoppelt den Angriff.
+ABILITY_SHELL_ARMOR	Blockt Volltreffer.
+ABILITY_AIR_LOCK	Hebt Wettereffekte auf.
+ABILITY_TANGLED_FEET	Ausweichen + wenn verwirrt.
+ABILITY_MOTOR_DRIVE	Elektro-Treffer: Init. +.
+ABILITY_RIVALRY	Stark gg. anderes Geschlecht.
+ABILITY_STEADFAST	Zurückschrecken: Init. +.
+ABILITY_SNOW_CLOAK	Ausweichen bei Hagel/Schnee.
+ABILITY_GLUTTONY	Isst Beeren schon bei 1/2 KP.
+ABILITY_ANGER_POINT	Volltreffer: Ang. maximal.
+ABILITY_UNBURDEN	Item weg: Init. steigt.
+ABILITY_HEATPROOF	Halbiert Feuerschaden.
+ABILITY_SIMPLE	Verdoppelt Wertänderungen.
+ABILITY_DRY_SKIN	Hitze schadet, Wasser heilt.
+ABILITY_DOWNLOAD	Stärkt Angriff je nach Gegner.
+ABILITY_IRON_FIST	Stärkt Schlag-Attacken.
+ABILITY_POISON_HEAL	Gift heilt KP.
+ABILITY_ADAPTABILITY	Stärkt Attacken eigenen Typs.
+ABILITY_SKILL_LINK	Serienattacken treffen max.
+ABILITY_HYDRATION	Heilt Status bei Regen.
+ABILITY_SOLAR_POWER	Sonne stärkt, kostet aber KP.
+ABILITY_QUICK_FEET	Init. + bei Statusproblem.
+ABILITY_NORMALIZE	Attacken werden Normal.
+ABILITY_SNIPER	Stärkt Volltreffer.
+ABILITY_MAGIC_GUARD	Nur Schaden durch Attacken.
+ABILITY_NO_GUARD	Alle Attacken treffen.
+ABILITY_STALL	Handelt immer zuletzt.
+ABILITY_TECHNICIAN	Stärkt schwache Attacken.
+ABILITY_LEAF_GUARD	Kein Status bei Sonne.
+ABILITY_KLUTZ	Kann keine Items nutzen.
+ABILITY_MOLD_BREAKER	Ignoriert Fähigkeiten.
+ABILITY_SUPER_LUCK	Höhere Volltrefferquote.
+ABILITY_AFTERMATH	Schadet Gegner beim K.O.
+ABILITY_ANTICIPATION	Spürt gefährliche Attacken.
+ABILITY_FOREWARN	Erkennt eine Gegner-Attacke.
+ABILITY_UNAWARE	Ignoriert Wertänderungen.
+ABILITY_TINTED_LENS	Stärkt “nicht sehr effektiv”.
+ABILITY_FILTER	Schwächt “sehr effektiv”.
+ABILITY_SLOW_START	Braucht 5 Runden zum Start.
+ABILITY_SCRAPPY	Normal/Kampf treffen Geister.
+ABILITY_STORM_DRAIN	Zieht Wasser an, Sp.-Ang. +.
+ABILITY_ICE_BODY	Heilt KP bei Hagel/Schnee.
+ABILITY_SOLID_ROCK	Schwächt “sehr effektiv”.
+ABILITY_SNOW_WARNING	Ruft Schnee herbei.
+ABILITY_HONEY_GATHER	Sammelt manchmal Honig.
+ABILITY_FRISK	Erkennt Items der Gegner.
+ABILITY_RECKLESS	Stärkt Rückstoß-Attacken.
+ABILITY_MULTITYPE	Typ je nach Tafel/Z-Kristall.
+ABILITY_FLOWER_GIFT	Sonne: Team-Ang./Sp.-Vert. +.
+ABILITY_BAD_DREAMS	Schadet schlafenden Gegnern.
+ABILITY_PICKPOCKET	Stiehlt Item bei Treffer.
+ABILITY_SHEER_FORCE	Kraft statt Zusatzeffekten.
+ABILITY_CONTRARY	Kehrt Wertänderungen um.
+ABILITY_UNNERVE	Gegner essen keine Beeren.
+ABILITY_DEFIANT	Wertsenkung: Ang. steigt.
+ABILITY_DEFEATIST	Halbe KP: halbe Angriffskraft.
+ABILITY_CURSED_BODY	Kontakt kann Attacke sperren.
+ABILITY_HEALER	Kann Status von Partner heilen.
+ABILITY_FRIEND_GUARD	Mindert Schaden an Partnern.
+ABILITY_WEAK_ARMOR	Treffer: Vert. -, Init. +.
+ABILITY_HEAVY_METAL	Verdoppelt das Gewicht.
+ABILITY_LIGHT_METAL	Halbiert das Gewicht.
+ABILITY_MULTISCALE	Weniger Schaden bei vollen KP.
+ABILITY_TOXIC_BOOST	Ang. + wenn vergiftet.
+ABILITY_FLARE_BOOST	Sp.-Ang. + wenn verbrannt.
+ABILITY_HARVEST	Beeren wachsen manchmal nach.
+ABILITY_TELEPATHY	Weicht Partner-Attacken aus.
+ABILITY_MOODY	Werte ändern sich jede Runde.
+ABILITY_OVERCOAT	Blockt Wetter und Pulver.
+ABILITY_POISON_TOUCH	Kontakt kann vergiften.
+ABILITY_REGENERATOR	Heilt KP beim Wechsel.
+ABILITY_BIG_PECKS	Vert. kann nicht sinken.
+ABILITY_SAND_RUSH	Init. + im Sandsturm.
+ABILITY_WONDER_SKIN	Weicht Statusattacken aus.
+ABILITY_ANALYTIC	Stärker, wenn es zuletzt zieht.
+ABILITY_ILLUSION	Tarnt sich als Teammitglied.
+ABILITY_IMPOSTER	Verwandelt sich in den Gegner.
+ABILITY_INFILTRATOR	Durchdringt Schutzwände.
+ABILITY_MUMMY	Kontakt überträgt Fähigkeit.
+ABILITY_MOXIE	Ang. + nach einem K.O.
+ABILITY_JUSTIFIED	Unlicht-Treffer: Ang. +.
+ABILITY_RATTLED	Init. + wenn verängstigt.
+ABILITY_MAGIC_BOUNCE	Wirft Statusattacken zurück.
+ABILITY_SAP_SIPPER	Pflanzen-Treffer: Ang. +.
+ABILITY_PRANKSTER	Statusattacken zuerst.
+ABILITY_SAND_FORCE	Stärker im Sandsturm.
+ABILITY_IRON_BARBS	Schadet bei Kontakt.
+ABILITY_ZEN_MODE	Wandelt sich bei halben KP.
+ABILITY_VICTORY_STAR	Team-Genauigkeit steigt.
+ABILITY_TURBOBLAZE	Ignoriert Fähigkeiten.
+ABILITY_TERAVOLT	Ignoriert Fähigkeiten.
+ABILITY_AROMA_VEIL	Schützt Team vor Bindungen.
+ABILITY_FLOWER_VEIL	Schützt Pflanzen-Partner.
+ABILITY_CHEEK_POUCH	Beeren heilen zusätzlich KP.
+ABILITY_PROTEAN	Nimmt Typ der Attacke an.
+ABILITY_FUR_COAT	Halbiert physischen Schaden.
+ABILITY_MAGICIAN	Stiehlt das Item des Gegners.
+ABILITY_BULLETPROOF	Blockt Kugel- und Bomben-Att.
+ABILITY_COMPETITIVE	Wertsenkung: Sp.-Ang. +.
+ABILITY_STRONG_JAW	Stärkt Biss-Attacken.
+ABILITY_REFRIGERATE	Normal wird zu Eis.
+ABILITY_SWEET_VEIL	Schützt Team vor Schlaf.
+ABILITY_STANCE_CHANGE	Wechselt im Kampf die Form.
+ABILITY_GALE_WINGS	Flug-Attacken zuerst.
+ABILITY_MEGA_LAUNCHER	Stärkt Puls-Attacken.
+ABILITY_GRASS_PELT	Grasfeld: Vert. +.
+ABILITY_SYMBIOSIS	Gibt Partner sein Item.
+ABILITY_TOUGH_CLAWS	Stärkt Kontakt-Attacken.
+ABILITY_PIXILATE	Normal wird zu Fee.
+ABILITY_GOOEY	Kontakt senkt Gegner-Init.
+ABILITY_AERILATE	Normal wird zu Flug.
+ABILITY_PARENTAL_BOND	Eltern und Kind greifen an.
+ABILITY_DARK_AURA	Stärkt alle Unlicht-Attacken.
+ABILITY_FAIRY_AURA	Stärkt alle Feen-Attacken.
+ABILITY_AURA_BREAK	Kehrt Aura-Fähigkeiten um.
+ABILITY_PRIMORDIAL_SEA	Ruft starken Regen herbei.
+ABILITY_DESOLATE_LAND	Ruft extreme Sonne herbei.
+ABILITY_DELTA_STREAM	Ruft starke Winde herbei.
+ABILITY_STAMINA	Treffer: Vert. +.
+ABILITY_WIMP_OUT	Wechselt bei halben KP aus.
+ABILITY_EMERGENCY_EXIT	Wechselt bei halben KP aus.
+ABILITY_WATER_COMPACTION	Wasser-Treffer: Vert. +.
+ABILITY_MERCILESS	Volltreffer bei Vergifteten.
+ABILITY_SHIELDS_DOWN	Panzer bricht bei halben KP.
+ABILITY_STAKEOUT	Stärker bei Gegnerwechsel.
+ABILITY_WATER_BUBBLE	Schützt vor Feuer und Brand.
+ABILITY_STEELWORKER	Stärkt Stahl-Attacken.
+ABILITY_BERSERK	Halbe KP: Sp.-Ang. +.
+ABILITY_SLUSH_RUSH	Init. + bei Hagel/Schnee.
+ABILITY_LONG_REACH	Attacken ohne Kontakt.
+ABILITY_LIQUID_VOICE	Schall-Attacken werden Wasser.
+ABILITY_TRIAGE	Heil-Attacken zuerst.
+ABILITY_GALVANIZE	Normal wird zu Elektro.
+ABILITY_SURGE_SURFER	Elektrofeld: Init. +.
+ABILITY_SCHOOLING	Bildet Schwarm bei vielen KP.
+ABILITY_DISGUISE	Verkleidung schützt einmal.
+ABILITY_BATTLE_BOND	Wandelt sich nach einem K.O.
+ABILITY_POWER_CONSTRUCT	Wandelt sich bei halben KP.
+ABILITY_CORROSION	Vergiftet auch Stahl und Gift.
+ABILITY_COMATOSE	Immer im Halbschlaf.
+ABILITY_QUEENLY_MAJESTY	Team blockt Erstschläge.
+ABILITY_INNARDS_OUT	Schadet Gegner beim K.O.
+ABILITY_DANCER	Tanzt bei anderen mit.
+ABILITY_BATTERY	Stärkt Sp.-Ang. von Partnern.
+ABILITY_FLUFFY	Halber Kontaktschaden, Feuer+.
+ABILITY_DAZZLING	Team blockt Erstschläge.
+ABILITY_SOUL_HEART	K.O. anderer: Sp.-Ang. +.
+ABILITY_TANGLING_HAIR	Kontakt senkt Gegner-Init.
+ABILITY_RECEIVER	Erbt Fähigkeit von Partnern.
+ABILITY_POWER_OF_ALCHEMY	Erbt Fähigkeit von Partnern.
+ABILITY_BEAST_BOOST	Bester Wert + nach K.O.
+ABILITY_RKS_SYSTEM	Typ je nach Disc.
+ABILITY_ELECTRIC_SURGE	Erzeugt ein Elektrofeld.
+ABILITY_PSYCHIC_SURGE	Erzeugt ein Psychofeld.
+ABILITY_MISTY_SURGE	Erzeugt ein Nebelfeld.
+ABILITY_GRASSY_SURGE	Erzeugt ein Grasfeld.
+ABILITY_FULL_METAL_BODY	Werte können nicht sinken.
+ABILITY_SHADOW_SHIELD	Weniger Schaden bei vollen KP.
+ABILITY_PRISM_ARMOR	Schwächt “sehr effektiv”.
+ABILITY_NEUROFORCE	Stärkt “sehr effektiv”.
+ABILITY_INTREPID_SWORD	Ang. + beim 1. Einsatz.
+ABILITY_DAUNTLESS_SHIELD	Vert. + beim 1. Einsatz.
+ABILITY_LIBERO	Nimmt Typ der Attacke an.
+ABILITY_BALL_FETCH	Holt 1. verfehlten Ball zurück.
+ABILITY_COTTON_DOWN	Treffer: Init. aller anderen -.
+ABILITY_PROPELLER_TAIL	Ignoriert Umlenkung.
+ABILITY_MIRROR_ARMOR	Wirft Wertsenkungen zurück.
+ABILITY_GULP_MISSILE	Spuckt nach Taucher zurück.
+ABILITY_STALWART	Ignoriert Umlenkung.
+ABILITY_STEAM_ENGINE	Feuer/Wasser-Treffer: Init. +.
+ABILITY_PUNK_ROCK	Stärkt und blockt Schall.
+ABILITY_SAND_SPIT	Treffer: ruft Sandsturm.
+ABILITY_ICE_SCALES	Halbiert Spezialschaden.
+ABILITY_RIPEN	Verdoppelt Beereneffekte.
+ABILITY_ICE_FACE	Hagel/Schnee erneuert Schutz.
+ABILITY_POWER_SPOT	Stärkt Partner-Attacken.
+ABILITY_MIMICRY	Typ je nach Feld.
+ABILITY_SCREEN_CLEANER	Löst Schutzwände beim Einsatz.
+ABILITY_STEELY_SPIRIT	Stärkt Stahl-Attacken im Team.
+ABILITY_PERISH_BODY	Kontakt: K.O. in 3 Runden.
+ABILITY_WANDERING_SPIRIT	Tauscht Fähigkeit bei Kontakt.
+ABILITY_GORILLA_TACTICS	Ang. +, aber nur eine Attacke.
+ABILITY_NEUTRALIZING_GAS	Hebt andere Fähigkeiten auf.
+ABILITY_PASTEL_VEIL	Schützt Team vor Gift.
+ABILITY_HUNGER_SWITCH	Wechselt jede Runde die Form.
+ABILITY_QUICK_DRAW	Handelt manchmal zuerst.
+ABILITY_UNSEEN_FIST	Kontakt umgeht Schutz.
+ABILITY_CURIOUS_MEDICINE	Setzt Partner-Werte zurück.
+ABILITY_TRANSISTOR	Stärkt Elektro-Attacken.
+ABILITY_DRAGONS_MAW	Stärkt Drachen-Attacken.
+ABILITY_CHILLING_NEIGH	Ang. + nach einem K.O.
+ABILITY_GRIM_NEIGH	Sp.-Ang. + nach einem K.O.
+ABILITY_AS_ONE_ICE_RIDER	Anspannung + Helles Wiehern.
+ABILITY_AS_ONE_SHADOW_RIDER	Anspannung + Dunkles Wiehern.
+ABILITY_LINGERING_AROMA	Kontakt überträgt Fähigkeit.
+ABILITY_SEED_SOWER	Treffer: erzeugt Grasfeld.
+ABILITY_THERMAL_EXCHANGE	Feuer-Treffer: Ang. +.
+ABILITY_ANGER_SHELL	Ändert Werte bei halben KP.
+ABILITY_PURIFYING_SALT	Schützt vor Status und Geist.
+ABILITY_WELL_BAKED_BODY	Feuer-Treffer: Vert. +.
+ABILITY_WIND_RIDER	Wind-Attacken: Ang. +.
+ABILITY_GUARD_DOG	Einschüchterung: Ang. +.
+ABILITY_ROCKY_PAYLOAD	Stärkt Gesteins-Attacken.
+ABILITY_WIND_POWER	Wind-Treffer laden es auf.
+ABILITY_ZERO_TO_HERO	Wandelt sich beim Wechsel.
+ABILITY_COMMANDER	Steuert Partner Heerashai.
+ABILITY_ELECTROMORPHOSIS	Lädt sich bei Treffern auf.
+ABILITY_PROTOSYNTHESIS	Sonne stärkt besten Wert.
+ABILITY_QUARK_DRIVE	Elektrofeld: bester Wert +.
+ABILITY_GOOD_AS_GOLD	Immun gegen Statusattacken.
+ABILITY_VESSEL_OF_RUIN	Senkt Sp.-Ang. aller anderen.
+ABILITY_SWORD_OF_RUIN	Senkt Vert. aller anderen.
+ABILITY_TABLETS_OF_RUIN	Senkt Ang. aller anderen.
+ABILITY_BEADS_OF_RUIN	Senkt Sp.-Vert. aller anderen.
+ABILITY_ORICHALCUM_PULSE	Ruft Sonne, Ang. +.
+ABILITY_HADRON_ENGINE	Elektrofeld, Sp.-Ang. +.
+ABILITY_OPPORTUNIST	Kopiert Werterhöhungen.
+ABILITY_CUD_CHEW	Isst Beere später erneut.
+ABILITY_SHARPNESS	Stärkt Schneid-Attacken.
+ABILITY_SUPREME_OVERLORD	Besiegte Partner stärken es.
+ABILITY_COSTAR	Kopiert Partner-Werte.
+ABILITY_TOXIC_DEBRIS	Treffer: legt Giftspitzen.
+ABILITY_ARMOR_TAIL	Team blockt Erstschläge.
+ABILITY_EARTH_EATER	Boden-Treffer heilen.
+ABILITY_MYCELIUM_MIGHT	Statusattacken gelingen immer.
+ABILITY_HOSPITALITY	Heilt Partner beim Einsatz.
+ABILITY_MINDS_EYE	Wirkt wie Gesichte.
+ABILITY_EMBODY_ASPECT_TEAL_MASK	Terakristall: Init. +.
+ABILITY_EMBODY_ASPECT_HEARTHFLAME_MASK	Terakristall: Ang. +.
+ABILITY_EMBODY_ASPECT_WELLSPRING_MASK	Terakristall: Sp.-Vert. +.
+ABILITY_EMBODY_ASPECT_CORNERSTONE_MASK	Terakristall: Vert. +.
+ABILITY_TOXIC_CHAIN	Kann schwer vergiften.
+ABILITY_SUPERSWEET_SYRUP	Senkt Ausweichen der Gegner.
+ABILITY_TERA_SHIFT	Wandelt sich beim Einsatz.
+ABILITY_TERA_SHELL	Volle KP: alles nicht effektiv.
+ABILITY_TERAFORM_ZERO	Löscht Wetter und Felder.
+ABILITY_POISON_PUPPETEER	Gift verwirrt zusätzlich.
+ABILITY_PIERCING_DRILL	Kontakt umgeht Schutz.
+ABILITY_DRAGONIZE	Normal wird zu Drache.
+ABILITY_EELEVATE	Schwebe und Bestien-Boost.
+ABILITY_MEGA_SOL	Wirkt wie bei Sonne.
+ABILITY_FIRE_MANE	Stärkt Feuer-Attacken.
+ABILITY_SPICY_SPRAY	Treffer verbrennen den Gegner.
+ABILITY_AURA_GUARD	Noch nicht umgesetzt.
+ABILITY_314	Keine besondere Fähigkeit.

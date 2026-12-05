@@ -495,6 +495,14 @@ u16 HalunaAutotest_Keys(u16 real)
         LOG("  memo: \"%s\"", buf);
         {
             // Pokedex entries: PokeAPI text, hand-translated Mega form, shared form text
+            static const u16 probeAbility[] = {ABILITY_OBLIVIOUS, ABILITY_ILLUMINATE, ABILITY_SNOW_CLOAK, ABILITY_INTIMIDATE};
+            for (i = 0; i < ARRAY_COUNT(probeAbility); i++)
+            {
+                Decode(HalunaLang_Translate(gAbilitiesInfo[probeAbility[i]].description), buf, sizeof(buf));
+                LOG("  ability %d: \"%s\"", probeAbility[i], buf);
+            }
+        }
+        {
             static const u16 probeDex[] = {SPECIES_BULBASAUR, SPECIES_CHARIZARD_MEGA_X, SPECIES_RAICHU_ALOLA, SPECIES_PICHU};
             for (i = 0; i < ARRAY_COUNT(probeDex); i++)
             {
