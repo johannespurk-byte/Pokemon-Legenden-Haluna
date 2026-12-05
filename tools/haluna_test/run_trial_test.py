@@ -92,7 +92,7 @@ def run_only():
     # "Illegal opcode" forever: stop it then, and never let the log grow past 300 MB.
     crashed = False
     with open(LOG, "w") as f:
-        proc = subprocess.Popen(["timeout", "600", p("tools/mgba/mgba-rom-test"), "-l15", "-Rr0", TEST_ROM],
+        proc = subprocess.Popen(["timeout", "1500", p("tools/mgba/mgba-rom-test"), "-l15", "-Rr0", TEST_ROM],
                                 cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
                                 errors="replace")
         size = illegal = 0

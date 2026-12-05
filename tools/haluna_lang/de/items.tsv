@@ -1,0 +1,110 @@
+# Item descriptions (German), keyed by item constant; lang.py maps them to the English description.
+# Three short lines like the original (\n), the bag window is narrow.
+ITEM_POKE_BALL	Ein Werkzeug zum\nFangen wilder\nPokémon.
+ITEM_GREAT_BALL	Ein guter Ball mit\nhöherer Fangquote\nals ein Pokéball.
+ITEM_ULTRA_BALL	Ein besserer Ball\nmit höherer Quote\nals ein Superball.
+ITEM_MASTER_BALL	Der beste Ball.\nFängt jedes\nPokémon sicher.
+ITEM_NET_BALL	Wirkt besonders\ngut bei Wasser- und\nKäfer-Pokémon.
+ITEM_DIVE_BALL	Wirkt besonders\ngut bei Pokémon\nunter Wasser.
+ITEM_NEST_BALL	Wirkt besonders\ngut bei schwachen\nPokémon.
+ITEM_TIMER_BALL	Wird stärker, je\nlänger der Kampf\nschon dauert.
+ITEM_LUXURY_BALL	Ein bequemer Ball,\nder Pokémon schnell\nzutraulich macht.
+ITEM_DUSK_BALL	Wirkt besser in\nder Nacht und an\ndunklen Orten.
+ITEM_HEAL_BALL	Ein heilender Ball.\nGefangene Pokémon\nwerden geheilt.
+ITEM_QUICK_BALL	Wirkt besonders\ngut zu Beginn\neines Kampfes.
+ITEM_POTION	Füllt die KP eines\nPokémon um\n20 Punkte auf.
+ITEM_SUPER_POTION	Füllt die KP eines\nPokémon um\n60 Punkte auf.
+ITEM_HYPER_POTION	Füllt die KP eines\nPokémon um\n120 Punkte auf.
+ITEM_MAX_POTION	Füllt die KP eines\nPokémon voll\nwieder auf.
+ITEM_FULL_RESTORE	Heilt KP und alle\nStatusprobleme\neines Pokémon.
+ITEM_REVIVE	Belebt ein besiegtes\nPokémon mit der\nHälfte der KP.
+ITEM_MAX_REVIVE	Belebt ein besiegtes\nPokémon mit allen\nKP wieder.
+ITEM_ANTIDOTE	Heilt ein\nvergiftetes\nPokémon.
+ITEM_PARALYZE_HEAL	Heilt ein\nparalysiertes\nPokémon.
+ITEM_AWAKENING	Weckt ein\nschlafendes\nPokémon auf.
+ITEM_BURN_HEAL	Heilt Pokémon\nvon einer\nVerbrennung.
+ITEM_ICE_HEAL	Taut ein\neingefrorenes\nPokémon auf.
+ITEM_FULL_HEAL	Heilt alle\nStatusprobleme\neines Pokémon.
+ITEM_LAVA_COOKIE	Eine Spezialität,\ndie alle Status-\nprobleme heilt.
+ITEM_FRESH_WATER	Mineralreiches\nWasser. Füllt\n30 KP auf.
+ITEM_SODA_POP	Sprudelnde Limo.\nFüllt 50 KP auf.
+ITEM_LEMONADE	Sehr süße Limonade.\nFüllt 70 KP auf.
+ITEM_MOOMOO_MILK	Nahrhafte Milch,\ndie 100 KP\nauffüllt.
+ITEM_ETHER	Füllt die AP einer\ngewählten Attacke\num 10 auf.
+ITEM_MAX_ETHER	Füllt die AP einer\ngewählten Attacke\nganz auf.
+ITEM_ELIXIR	Füllt die AP aller\nAttacken um\n10 auf.
+ITEM_MAX_ELIXIR	Füllt die AP aller\nAttacken eines\nPokémon ganz auf.
+ITEM_HP_UP	Erhöht den\nBasiswert KP eines\nPokémon.
+ITEM_PROTEIN	Erhöht den\nBasiswert Angriff\neines Pokémon.
+ITEM_IRON	Erhöht den\nBasiswert Vert.\neines Pokémon.
+ITEM_CALCIUM	Erhöht den\nBasiswert Sp.-Ang.\neines Pokémon.
+ITEM_ZINC	Erhöht den\nBasiswert Sp.-Vert.\neines Pokémon.
+ITEM_CARBOS	Erhöht den\nBasiswert Init.\neines Pokémon.
+ITEM_PP_UP	Erhöht die\nmaximalen AP einer\nAttacke.
+ITEM_RARE_CANDY	Erhöht das Level\neines Pokémon\num eins.
+ITEM_X_ATTACK	Erhöht den Angriff\nstark für einen\nKampf.
+ITEM_X_DEFENSE	Erhöht die Vert.\nstark für einen\nKampf.
+ITEM_X_SPEED	Erhöht die Init.\nstark für einen\nKampf.
+ITEM_X_SP_ATK	Erhöht den Sp.-Ang.\nstark für einen\nKampf.
+ITEM_X_SP_DEF	Erhöht die Sp.-Vert.\nstark für einen\nKampf.
+ITEM_X_ACCURACY	Erhöht die Genauig-\nkeit stark für\neinen Kampf.
+ITEM_DIRE_HIT	Erhöht die Volltref-\nferquote für einen\nKampf.
+ITEM_REPEL	Hält schwache wilde\nPokémon 100\nSchritte fern.
+ITEM_SUPER_REPEL	Hält schwache wilde\nPokémon 200\nSchritte fern.
+ITEM_MAX_REPEL	Hält schwache wilde\nPokémon 250\nSchritte fern.
+ITEM_ESCAPE_ROPE	Bringt dich sofort\naus einer Höhle\noder einem Dungeon.
+ITEM_FIRE_STONE	Lässt bestimmte\nPokémon-Arten sich\nentwickeln.
+ITEM_WATER_STONE	Lässt bestimmte\nPokémon-Arten sich\nentwickeln.
+ITEM_THUNDER_STONE	Lässt bestimmte\nPokémon-Arten sich\nentwickeln.
+ITEM_LEAF_STONE	Lässt bestimmte\nPokémon-Arten sich\nentwickeln.
+ITEM_MOON_STONE	Lässt bestimmte\nPokémon-Arten sich\nentwickeln.
+ITEM_SUN_STONE	Lässt bestimmte\nPokémon-Arten sich\nentwickeln.
+ITEM_ICE_STONE	Lässt bestimmte\nPokémon-Arten sich\nentwickeln.
+ITEM_SHINY_STONE	Lässt bestimmte\nPokémon-Arten sich\nentwickeln.
+ITEM_DAWN_STONE	Lässt bestimmte\nPokémon-Arten sich\nentwickeln.
+ITEM_DRAGON_SCALE	Eine seltsame\nSchuppe von\nDrachen-Pokémon.
+ITEM_PEARL	Eine hübsche Perle.\nLässt sich günstig\nverkaufen.
+ITEM_BIG_PEARL	Eine große Perle.\nLässt sich teuer\nverkaufen.
+ITEM_STARDUST	Schöner roter Sand.\nLässt sich teuer\nverkaufen.
+ITEM_STAR_PIECE	Ein rotes Juwel.\nLässt sich sehr\nteuer verkaufen.
+ITEM_NUGGET	Ein Klumpen reines\nGold. Lässt sich\nteuer verkaufen.
+ITEM_HEART_SCALE	Schöne Schuppe.\nBei Sammlern sehr\nbegehrt.
+ITEM_RED_SHARD	Bruchstück eines\nalten Gegenstands.\nWenig wert.
+ITEM_BLUE_SHARD	Bruchstück eines\nalten Gegenstands.\nWenig wert.
+ITEM_YELLOW_SHARD	Bruchstück eines\nalten Gegenstands.\nWenig wert.
+ITEM_GREEN_SHARD	Bruchstück eines\nalten Gegenstands.\nWenig wert.
+ITEM_LAX_INCENSE	Ein Item zum Tragen,\ndas die Genauigkeit\ndes Gegners senkt.
+ITEM_SHINY_CHARM	Erhöht die Chance,\nschillernde Pokémon\nzu finden.
+ITEM_CHERI_BERRY	Ein Item zum Tragen,\ndas im Kampf\nParalyse heilt.
+ITEM_CHESTO_BERRY	Ein Item zum Tragen,\ndas im Kampf\naufweckt.
+ITEM_PECHA_BERRY	Ein Item zum Tragen,\ndas im Kampf\nVergiftung heilt.
+ITEM_RAWST_BERRY	Ein Item zum Tragen,\ndas im Kampf\nVerbrennung heilt.
+ITEM_ASPEAR_BERRY	Ein Item zum Tragen,\ndas im Kampf\nauftaut.
+ITEM_LEPPA_BERRY	Ein Item zum Tragen,\ndas im Kampf\n10 AP auffüllt.
+ITEM_ORAN_BERRY	Ein Item zum Tragen,\ndas im Kampf\n10 KP auffüllt.
+ITEM_LUM_BERRY	Ein Item zum Tragen,\ndas im Kampf jedes\nStatusproblem heilt.
+ITEM_SITRUS_BERRY	Ein Item zum Tragen,\ndas im Kampf etwas\nKP auffüllt.
+ITEM_ISLAND_PAD	Ein Tablet mit ROTOM\ndarin. Ruft deine\nReit-POKéMON.
+ITEM_POKE_VIAL	Heilt dein ganzes\nTeam. Wird im POKé-\nMON-CENTER gefüllt.
+ITEM_TM_AERIAL_ACE	Ein extrem schneller\nAngriff, der immer\ntrifft.
+ITEM_TM_BRICK_BREAK	Zerstört Barrieren\nwie Lichtschild und\nrichtet Schaden an.
+ITEM_TM_BULK_UP	Spannt die Muskeln\nan. Erhöht Angriff\nund Verteidigung.
+ITEM_TM_CALM_MIND	Konzentration. Er-\nhöht Sp.-Angriff\nund Sp.-Vert.
+ITEM_TM_DIG	Gräbt sich in Runde\n1 ein und greift in\nRunde 2 an.
+ITEM_TM_EARTHQUAKE	Ein Beben, das alle\nanderen Pokémon\ntrifft.
+ITEM_TM_FIRE_BLAST	Ein starker Feuer-\nangriff. Kann den\nGegner verbrennen.
+ITEM_TM_FLAMETHROWER	Ein Flammenstrahl.\nKann den Gegner\nverbrennen.
+ITEM_TM_GIGA_DRAIN	Heilt die Hälfte\ndes Schadens, den\nsie anrichtet.
+ITEM_TM_PROTECT	Wehrt jeden Schaden\nab, kann bei Wieder-\nholung scheitern.
+ITEM_TM_PSYCHIC	Ein starker Psycho-\nangriff. Kann die\nSp.-Vert. senken.
+ITEM_TM_REST	Schläft 2 Runden\nund heilt dabei KP\nund Status.
+ITEM_TM_ROCK_TOMB	Hält den Gegner mit\nFelsen auf. Kann die\nInitiative senken.
+ITEM_TM_SHOCK_WAVE	Ein Stromstoß, der\nden Gegner immer\ntrifft.
+ITEM_TM_SLUDGE_BOMB	Schleudert Schlamm.\nKann den Gegner\nvergiften.
+ITEM_TM_WATER_PULSE	Eine Ultraschall-\nwelle, die verwirren\nkann.
+ITEM_TM_BLIZZARD	Ein Schneesturm,\nder den Gegner\neinfrieren kann.
+ITEM_TM_TAUNT	Der Gegner kann 3\nRunden lang nur\nangreifen.
+ITEM_TM_IRON_TAIL	Schlägt mit hartem\nSchweif zu. Kann die\nVert. senken.
+ITEM_TM_SANDSTORM	Ein Sandsturm, der\n5 Runden lang\nSchaden anrichtet.
+ITEM_TM_DOUBLE_TEAM	Erzeugt Trugbilder\nund erhöht so den\nFluchtwert.
+ITEM_TM_FOCUS_PUNCH	Stark, scheitert\naber bei einem\nTreffer zuvor.

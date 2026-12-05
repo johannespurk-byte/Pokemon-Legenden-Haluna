@@ -1,0 +1,130 @@
+# Shared game texts the Haluna maps use (nurse, items found, PC, saving, field moves, berry trees, marts).
+# label<TAB>German, line breaks written by hand (\n second line, \l further lines, \p new box).
+gText_ObtainedTheItem	{STR_VAR_2} erhalten!
+gText_TheBagIsFull	Der BEUTEL ist voll…
+gText_PutItemInPocket	{PLAYER} steckt {STR_VAR_2}\nin die Tasche {STR_VAR_3}.
+gText_PlayerFoundOneItem	{PLAYER} findet {STR_VAR_2}!
+gText_TooBadBagIsFull	Schade!\nDer BEUTEL ist voll…
+gText_PlayerPutItemInBag	{PLAYER} steckt {STR_VAR_2}\nin den BEUTEL.
+gText_NoRoomLeftForAnother	Schade! Es ist kein Platz mehr\nfür {STR_VAR_2}…
+gText_TheDecorWasTransferredToThePC	{STR_VAR_2} wurde an den\nPC geschickt.
+gText_ObtainedTheItems	{STR_VAR_1}× {STR_VAR_2} erhalten!
+gText_PlayerFoundItems	{PLAYER} findet {STR_VAR_1}× {STR_VAR_2}!
+gText_PutCoinsAwayInCoinCase	{PLAYER} steckt die MÜNZEN in\nden MÜNZKORB.
+gText_FoundXCoins	{PLAYER} findet\n{STR_VAR_1} {STR_VAR_2}!
+gText_FoundXItems	{PLAYER} findet\n{STR_VAR_1}× {STR_VAR_2}!
+gText_CoinCaseIsFull	Schade!\nDer MÜNZKORB ist voll…
+gText_NothingToPutThemIn	Schade!\nDu hast nichts, um sie aufzubewahren…
+Text_BootUpPC	{PLAYER} schaltet den PC ein.
+gText_WhichPCShouldBeAccessed	Auf welchen PC zugreifen?
+gText_AccessedSomeonesPC	Zugriff auf JEMANDES PC.
+gText_StorageSystemOpened	POKéMON-Lagerungssystem geöffnet.
+gText_AccessedPlayersPC	Zugriff auf {PLAYER}s PC.
+gText_WouldYouLikeToRestYourPkmn	Hallo und willkommen im\nPOKéMON-CENTER!\pWir heilen deine erschöpften\nPOKéMON vollständig.\pMöchtest du deine POKéMON\nausruhen lassen?
+gText_IllTakeYourPkmn	Gut, ich nehme deine POKéMON\nfür einen Moment.
+gText_RestoredPkmnToFullHealth	Danke fürs Warten!\pDeine POKéMON sind wieder\nvollständig geheilt.
+gText_WeHopeToSeeYouAgain	Wir hoffen, dich bald\nwiederzusehen!
+gText_WelcomeCutShort	Hallo und willkommen im\nPOKéMON-CENTER!\pWir heilen deine erschöpften\nPOKéMON vollständig.\pMöchtest du…
+gText_YouWantTheUsual	Schön, dich zu sehen, {PLAYER}!\nWie immer, nicht wahr?
+gText_ThankYouForWaiting	Danke fürs Warten!
+gText_ConfirmSave	Möchtest du das Spiel sichern?
+gText_AlreadySavedFile	Es gibt bereits einen Spielstand.\nSoll er überschrieben werden?
+gText_SavingDontTurnOff	SPEICHERE…\nBITTE NICHT AUSSCHALTEN.
+gText_PlayerSavedGame	{PLAYER} hat das Spiel gesichert.
+gText_DifferentSaveFile	ACHTUNG!\pEs gibt bereits einen anderen\nSpielstand.\pWenn du jetzt sicherst, gehen das\nAbenteuer, die Items und die\lPOKéMON des anderen Spielstands\lverloren.\pMöchtest du wirklich sichern und\nden anderen Spielstand überschreiben?
+gText_SaveError	Fehler beim Sichern.\pBitte tausche das\nSpeichermodul aus.
+MoveRelearner_Text_WouldLearnNewMoves	Hallo, ich bin die Attacken-Erinnerin.\nSoll dein POKéMON Attacken lernen?
+MoveRelearner_Text_LevelUpMoves	Level-Attacken
+MoveRelearner_Text_EggMoves	Ei-Attacken
+MoveRelearner_Text_TMMoves	TM-Attacken
+MoveRelearner_Text_TutormoveMoves	Lehrer-Attacken
+MoveRelearner_Text_SeeYa	Bis bald!
+MoveRelearner_Text_AnythingElse	Kann ich sonst noch etwas für\ndich tun?
+MoveRelearner_Text_ChoosePkmn	Bitte wähle dein POKéMON.
+MoveRelearner_Text_HaveNoPkmn	Du hast keine POKéMON.
+MoveRelearner_Text_CantTeachMoveToEgg	Tut mir leid…\nEin Ei kann keine Attacken lernen.
+MoveRelearner_Text_CantTeachMoveToPkmn	Tut mir leid…\pIch kenne keine Attacke, die ich\ndiesem POKéMON beibringen könnte.
+MoveRelearner_Text_LevelUpMoveLWR	Level-Attacke
+MoveRelearner_Text_EggMoveLWR	Ei-Attacke
+MoveRelearner_Text_TMMoveLWR	TM-Attacke
+MoveRelearner_Text_TutorMoveLWR	Lehrer-Attacke
+MoveRelearner_Text_MoveLWR	Attacke
+MoveRelearner_Text_WhichXmoveShouldTeach	Welche {STR_VAR_3} soll ich beibringen?
+MoveRelearner_Text_ThankYouComeAgain	Danke für deinen Besuch.\nKomm bald wieder!
+Text_WantToCut	Dieser Baum sieht aus, als könnte\nman ihn ZERSCHNEIDEN!\pMöchtest du ZERSCHNEIDER einsetzen?
+Text_MonUsedFieldMove	{STR_VAR_1} setzt {STR_VAR_2} ein!
+Text_CantCut	Dieser Baum sieht aus, als könnte\nman ihn ZERSCHNEIDEN!
+Text_WantToSmash	Dieser Felsen sieht zerbrechlich aus.\nMöchtest du ZERTRÜMMERER einsetzen?
+Text_CantSmash	Ein zerklüfteter Felsen. Ein POKéMON\nkönnte ihn vielleicht zertrümmern.
+Text_WantToStrength	Ein großer Felsbrocken. Ein POKéMON\nkönnte ihn vielleicht verschieben.\pMöchtest du STÄRKE einsetzen?
+Text_MonUsedStrength	{STR_VAR_1} setzt STÄRKE ein!\pMit {STR_VAR_1}s STÄRKE lassen sich\nnun Felsbrocken verschieben!
+Text_CantStrength	Ein großer Felsbrocken. Ein POKéMON\nkönnte ihn vielleicht verschieben.
+Text_StrengthActivated	Dank STÄRKE lassen sich nun\nFelsbrocken verschieben.
+Text_CantWaterfall	Eine Wasserwand stürzt mit\ngewaltigem Tosen herab.
+Text_WantToWaterfall	Ein großer Wasserfall.\nMöchtest du KASKADE einsetzen?
+Text_MonUsedWaterfall	{STR_VAR_1} setzt KASKADE ein.
+Text_CantDive	Das Meer ist hier tief. Ein POKéMON\nkönnte vielleicht abtauchen.
+Text_WantToDive	Das Meer ist hier tief.\nMöchtest du TAUCHER einsetzen?
+Text_MonUsedDive	{STR_VAR_1} setzt TAUCHER ein.
+Text_CantSurface	Von oben fällt Licht herein.\nEin POKéMON könnte auftauchen.
+Text_WantToSurface	Von oben fällt Licht herein.\nMöchtest du TAUCHER einsetzen?
+Text_FailSweetScent	Hier scheint nichts zu sein…
+Text_WantToRockClimb	Die Klippe ist steil.\nMöchtest du Kraxler einsetzen?
+Text_MonUsedRockClimb	{STR_VAR_1} setzt Kraxler ein!
+Text_CantRockClimb	Die Klippe ist steil. Ein POKéMON\nkönnte sie vielleicht erklimmen.
+Text_SprayWoreOff	Die Wirkung von {STR_VAR_1}\nlässt nach…
+Text_SprayWoreOffAskUseAnother	Die Wirkung von {STR_VAR_1}\nlässt nach! Noch eins benutzen?
+Text_SprayWoreOffAskUseX	Die Wirkung von {STR_VAR_1} lässt nach…\n{STR_VAR_2} benutzen?
+Text_SprayWoreOffUseX	{PLAYER} benutzt\n{STR_VAR_2}.
+BerryTree_Text_ItsSoftLoamySoil	Weicher, lockerer Boden.
+BerryTree_Text_WantToPlant	Weicher, lockerer Boden.\nMöchtest du eine BEERE pflanzen?
+BerryTree_Text_PlantedOneBerry	{PLAYER} pflanzt eine {STR_VAR_1}\nin den weichen Boden.
+BerryTree_Text_BerryGrowthStageTrunk	Der Stamm der {STR_VAR_1} wird dicker!
+BerryTree_Text_BerryGrowthStageBudding	Die {STR_VAR_1} hat Knospen!
+BerryTree_Text_CareAdverbGreat	wunderschön
+BerryTree_Text_CareAdverbPoor	niedlich
+BerryTree_Text_CareAdverbGood	hübsch
+BerryTree_Text_WantToPick	Du findest {STR_VAR_2}× {STR_VAR_1}!\pMöchtest du die {STR_VAR_1}\npflücken?
+BerryTree_Text_PickedTheBerry	{PLAYER} pflückt\n{STR_VAR_2}× {STR_VAR_1}.
+BerryTree_Text_PutAwayBerry	{PLAYER} steckt {STR_VAR_1}\nin die BEERENTASCHE.\pDer Boden ist wieder weich\nund locker.
+BerryTree_Text_BerryPocketFull	Die BEERENTASCHE ist voll.\p{STR_VAR_1} kann nicht mitgenommen\nwerden.
+BerryTree_Text_BerryLeftUnpicked	{PLAYER} lässt {STR_VAR_1}\nhängen.
+BerryTree_Text_WantToWater	Möchtest du {STR_VAR_1} mit der\nGIESSKANNE gießen?
+BerryTree_Text_WateredTheBerry	{PLAYER} gießt {STR_VAR_1}.
+BerryTree_Text_PlantIsDelighted	Die Pflanze scheint sich zu freuen.
+BerryTree_Text_WantToPick_Mutation	Du findest {STR_VAR_2}× {STR_VAR_1}\nund 1× {STR_VAR_3}!\pMöchtest du sie pflücken?
+BerryTree_Text_BerryLeftUnpicked_Mutation	{PLAYER} lässt {STR_VAR_1}\nund {STR_VAR_3} hängen.
+BerryTree_Text_BerryPocketFull_Mutation	Die BEERENTASCHE ist voll.\p{STR_VAR_1} und {STR_VAR_3}\nkönnen nicht mitgenommen werden.
+BerryTree_Text_PickedTheBerry_Mutation	{PLAYER} pflückt {STR_VAR_2}× {STR_VAR_1}\nund {STR_VAR_3}.
+BerryTree_Text_PutAwayBerry_Mutation	{PLAYER} steckt {STR_VAR_1}\nund {STR_VAR_3} in die\lBEERENTASCHE.\pDer Boden ist wieder weich\nund locker.
+BerryTree_Text_WantToMulch	Weicher, lockerer Boden.\nMöchtest du Dünger verteilen?
+BerryTree_Text_ScatteredMulch	{PLAYER} verteilt {STR_VAR_1}\nauf dem weichen Boden.
+BerryTree_Text_WeedIsGrowing	Hier wächst Unkraut.\nMöchtest du es ausreißen?
+BerryTree_Text_PulledOutTheWeed	{PLAYER} reißt das Unkraut aus!
+BerryTree_Text_APokemonAppeared	Ein POKéMON erscheint!
+ApricornTree_Text_Intro	Ein Aprikokobaum!
+ApricornTree_Text_Empty	Hier hängen keine Aprikokos…
+ApricornTree_Text_WantToPick	…Es sind {STR_VAR_2}× {STR_VAR_1}!\nMöchtest du die {STR_VAR_1}\lpflücken?
+ApricornTree_Text_PickedTheApricorn	{PLAYER} erhält\n{STR_VAR_2}× {STR_VAR_1}.
+ApricornTree_Text_PutAwayApricorn	{PLAYER} steckt\n{STR_VAR_1} in die\lTasche {STR_VAR_3}.
+ApricornTree_Text_PocketFull	Die Tasche {STR_VAR_3} ist voll.\p{PLAYER} lässt {STR_VAR_1}\nzurück…
+ApricornTree_Text_ApricornLeftUnpicked	{PLAYER} lässt {STR_VAR_1}\nzurück…
+gText_HowMayIServeYou	Willkommen!\pWas darf es sein?
+gText_PleaseComeAgain	Beehre uns bald wieder!
+gText_PlayerWhatCanIDoForYou	Willkommen, {PLAYER}!\pWas kann ich für dich tun?
+gText_PokemartSign	“Ausgewählte Waren für dich!”\nPOKéMON-SUPERMARKT
+gText_PokemonCenterSign	“Neue Kraft für deine Partner!”\nPOKéMON-CENTER
+gText_SandstormIsVicious	Der Sandsturm ist zu heftig.\nWeitergehen ist unmöglich.
+gText_SelectWithoutRegisteredItem	Ein Item im BEUTEL kann auf\nSELECT gelegt werden.
+gText_PlayerHouseBootPC	{PLAYER} schaltet den PC ein.
+gText_UnusedNicknameReceivedPokemon	Möchtest du dem erhaltenen\n{STR_VAR_2} einen Spitznamen geben?
+gText_PlayerWhitedOut	{PLAYER} hat keine kampffähigen\nPOKéMON mehr!\p{PLAYER} wird ohnmächtig!
+gText_FirstShouldRestoreMonsHealth	Zuerst solltest du deine\nPOKéMON vollständig heilen.
+gText_MonsHealedShouldBuyPotions	Deine POKéMON sind wieder\nvollständig geheilt.\pWenn die Energie deiner POKéMON,\ndie KP, sinkt, komm zu uns.\pWenn du weit reisen willst, kauf\ndir TRÄNKE im POKéMON-SUPERMARKT.\pViel Erfolg!
+gText_MonsHealed	Deine POKéMON sind wieder\nvollständig geheilt.\pViel Erfolg!
+gText_PokerusExplanation	Deine POKéMON könnten mit\nPOKéRUS infiziert sein.\pÜber POKéRUS weiß man wenig, außer\ndass es winzige Lebewesen sind, die\lsich an POKéMON heften.\pInfizierte POKéMON sollen sich\nbesonders gut entwickeln.
+gText_DoorOpenedFarAway	Es klang, als hätte sich irgendwo\nin der Ferne eine Tür geöffnet.
+gText_PlayerHandedOverTheItem	{PLAYER} übergibt\n{STR_VAR_1}.
+gText_PlayerFoundOneTMHM	{PLAYER} findet\n{STR_VAR_1} {STR_VAR_2}!
+gText_PlayerFoundTMHMs	{PLAYER} findet {STR_VAR_3}×\n{STR_VAR_1} {STR_VAR_2}!
+gText_LegendaryFlewAway	{STR_VAR_1} ist davongeflogen!

@@ -38,7 +38,12 @@ OUT = os.path.join(ROOT, "src", "data", "haluna_lang_de.h")
 WRAP = 208
 
 ASM_SOURCES = ["data/maps/Haluna*/scripts.inc", "data/scripts/haluna*.inc", "data/text/surf.inc",
-               "data/text/birch_speech.inc"]
+               "data/text/birch_speech.inc",
+               # shared game texts the Haluna maps use: nurse, items, PC, saving, field moves, berry trees
+               "data/event_scripts.s", "data/text/obtain_item.inc", "data/text/pc.inc",
+               "data/text/pkmn_center_nurse.inc", "data/text/save.inc", "data/text/move_relearner.inc",
+               "data/scripts/field_move_scripts.inc", "data/scripts/repel.inc",
+               "data/scripts/berry_tree.inc", "data/scripts/apricorn_tree.inc", "data/scripts/mart_clerk.inc"]
 C_SOURCES = ["src/haluna_*.c", "src/strings.c", "src/battle_message.c", "src/battle_z_move.c", "src/main_menu.c", "src/option_menu.c",
              "src/start_menu.c", "src/item_use.c", "src/data/items.h",
              "src/data/region_map/region_map_entries.h"]
@@ -91,6 +96,8 @@ def extract():
             for m in re.finditer(r'COMPOUND_STRING\(((?:\s*"(?:[^"\\]|\\.)*")+)\s*\)', src):
                 s = "".join(re.findall(r'"((?:[^"\\]|\\.)*)"', m.group(1)))
                 texts.setdefault("=" + s, s)
+    for key in keyed_descriptions().values():
+        texts.setdefault(key, key[1:])
     return texts
 
 
@@ -125,6 +132,57 @@ def fnv(b):
 # --------------------------------------------------------------------------------------------
 # German
 # --------------------------------------------------------------------------------------------
+_keyed = None
+
+
+def keyed_descriptions():
+    """ITEM_X / MOVE_X -> the "=English" key of its description (COMPOUND_STRING inside the table entry).
+    Descriptions with #if/#else inside use the #if branch (the current-generation text the configs pick)."""
+    global _keyed
+    if _keyed is not None:
+        return _keyed
+    keys, multi = {}, {}
+    for path in ("src/data/items.h", "src/data/moves_info.h"):
+        src = open(p(path), encoding="utf-8").read()
+        starts = list(re.finditer(r'\[((?:ITEM|MOVE)_[A-Z0-9_]+)\]\s*=\s*\{', src))
+        for i, m in enumerate(starts):
+            body = src[m.end():starts[i + 1].start() if i + 1 < len(starts) else len(src)]
+            d = re.search(r'\.description\s*=\s*COMPOUND_STRING\(', body)
+            if not d or m.group(1) in keys or m.group(1) in multi:
+                continue
+            variants = [[], []]   # [#if branch, #else branch]
+            state, closed = None, [False, False]
+            for line in body[d.end():].split("\n"):
+                t = line.strip()
+                if t.startswith("#if"):
+                    state = 0
+                elif t.startswith("#el"):
+                    state = 1
+                elif t.startswith("#endif"):
+                    state = None
+                    if all(closed):
+                        break
+                else:
+                    parts = re.findall(r'"((?:[^"\\]|\\.)*)"', t)
+                    rest = re.sub(r'"((?:[^"\\]|\\.)*)"', "", t)
+                    for v in (0, 1):
+                        if (state is None or state == v) and not closed[v]:
+                            variants[v].extend(parts)
+                            if ")" in rest:
+                                closed[v] = True
+                    if all(closed) and state is None:
+                        break
+            texts = list(dict.fromkeys("".join(v) for v in variants))
+            if len(texts) == 1:
+                keys[m.group(1)] = "=" + texts[0]
+            else:
+                multi[m.group(1)] = texts
+    for n, texts in multi.items():
+        keys[n] = "=" + texts[0]
+    _keyed = keys
+    return keys
+
+
 def load_de():
     de = {}
     raw = set()
@@ -157,6 +215,15 @@ def load_de():
                 raise SystemExit(f"lang: {label} translated twice ({f})")
             de[label] = text
             raw.add(label)
+    # item and move descriptions are written as ITEM_X / MOVE_X and stand for their English text
+    keyed = keyed_descriptions()
+    for label in [l for l in de if l.startswith(("ITEM_", "MOVE_"))]:
+        if label not in keyed:
+            raise SystemExit(f"lang: {label} has no COMPOUND_STRING description")
+        de[keyed[label]] = de.pop(label)
+        if label in raw:
+            raw.discard(label)
+            raw.add(keyed[label])
     return de, raw
 
 
@@ -313,18 +380,47 @@ def build(verbose=True):
 def todo(path, prefixes=None):
     en = extract()
     de, _ = load_de()
+    for l in list(de):
+        if l not in en and "STRINGID_" + l in en:
+            de["STRINGID_" + l] = de.pop(l)
+    done = {en[l] for l in de if l in en}   # the same English text under another label is covered too
+    seen = set()
     with open(path, "w", encoding="utf-8") as f:
         for l, s in en.items():
-            if l in de:
+            if l in de or s in done or s in seen or not s.strip():
                 continue
+            seen.add(s)
             if prefixes and not any(l.startswith(x) for x in prefixes):
                 continue
             f.write(f"{l}\n{s}\n\n")
+
+
+def check(prefixes=None, slack=4):
+    """Raw translations whose lines are wider than the widest line of the English original."""
+    en = extract()
+    de, raw = load_de()
+    for l in list(de):
+        if l not in en and "STRINGID_" + l in en:
+            de["STRINGID_" + l] = de.pop(l)
+            raw.add("STRINGID_" + l)
+    bad = 0
+    for l, t in de.items():
+        if l not in raw or l not in en or (prefixes and not any(l.startswith(x) for x in prefixes)):
+            continue
+        lines = lambda x: [y for y in re.split(r"\\[nlp]", x)]
+        limit = max(width(y) for y in lines(en[l]))
+        for y in lines(t):
+            if width(y) > max(limit + slack, 40):
+                bad += 1
+                print(f"{l[:60]}: {width(y)}px > {limit}px  | {y}")
+    print(f"{bad} lines too wide")
 
 
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else "build"
     if cmd == "build":
         build()
+    elif cmd == "check":
+        check(sys.argv[2:] or None)
     elif cmd == "todo":
         todo(sys.argv[2], sys.argv[3:] or None)

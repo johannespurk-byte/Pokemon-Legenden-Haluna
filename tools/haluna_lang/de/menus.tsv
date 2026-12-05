@@ -1,0 +1,229 @@
+# Menus, bag, party menu, shop and summary texts from src/strings.c (German).
+# label<TAB>German, kept exactly as written.
+gText_Pokedex	POKéDEX
+gText_AButton	A-Knopf
+gText_BButton	B-Knopf
+gText_RButton	R-Knopf
+gText_LButton	L-Knopf
+gText_ControlPad	+ Steuerkreuz
+gText_LButtonRButton	L-Knopf  R-Knopf
+gText_Controls	STEUERUNG
+gText_PickOk	{DPAD_UPDOWN}WÄHLEN {A_BUTTON}OK
+gText_Next	{A_BUTTON}WEITER
+gText_NextBack	{A_BUTTON}WEITER {B_BUTTON}ZURÜCK
+gText_PickNextCancel	{DPAD_UPDOWN}WÄHLEN {A_BUTTON}WEITER {B_BUTTON}ZURÜCK
+gText_PickCancel	{DPAD_UPDOWN}WÄHLEN {A_BUTTON}{B_BUTTON}ZURÜCK
+gText_AButtonExit	{A_BUTTON}ENDE
+gText_CryOf	RUF VON
+gText_SizeComparedTo	GRÖSSE IM VERGLEICH ZU
+gText_WelcomeToHOF	Willkommen in der RUHMESHALLE!
+gText_HOFCorrupted	Die RUHMESHALLE-Daten sind defekt.
+gText_HOFNumber	RUHMESHALLE Nr. {STR_VAR_1}
+gText_LeagueChamp	LIGA-CHAMP!\nHERZLICHEN GLÜCKWUNSCH!
+gText_Number	Nr.
+gText_IdNumberSlash	ID-Nr. /
+gText_IDNumber	ID-Nr.
+gText_ConfirmStarterChoice	Möchtest du dieses POKéMON?
+gText_FlyToWhere	Wohin fliegen?
+gMenuText_Use	NUTZEN
+gMenuText_Toss	WEG
+gMenuText_Register	REG.
+gMenuText_Give	GEBEN
+gMenuText_Confirm	OK
+gText_None	KEINE
+gText_GoBackPrevMenu	Zurück zum\nvorigen Menü.
+gText_WhatWouldYouLike	Was möchtest du tun?
+gText_Berry2	 BEERE
+gText_Coins	{STR_VAR_1} MÜNZEN
+gText_CloseBag	SCHLIESSEN
+gText_Var1IsSelected	{STR_VAR_1}\nist ausgewählt.
+gText_CantWriteMail	Hier kannst du\nkeinen BRIEF schreiben.
+gText_NoPokemon	Hier ist kein\nPOKéMON.
+gText_MoveVar1Where	Wohin soll\n{STR_VAR_1}?
+gText_Var1CantBeHeld	{STR_VAR_1} kann nicht getragen werden.
+gText_TossHowManyVar1s	Wie viele\n{STR_VAR_1} wegwerfen?
+gText_ThrewAwayVar2Var1s	{STR_VAR_2}× {STR_VAR_1}\nweggeworfen.
+gText_ConfirmTossItems	Wirklich {STR_VAR_2}×\n{STR_VAR_1}\nwegwerfen?
+gText_DadsAdvice	PAPAS Rat…\n{PLAYER}, alles hat seine Zeit und\lseinen Ort!{PAUSE_UNTIL_PRESS}
+gText_PlayerUsedVar2	{PLAYER} benutzt\n{STR_VAR_2}.{PAUSE_UNTIL_PRESS}
+gText_RepelEffectsLingered	Aber der SCHUTZ von vorhin\nwirkt noch.{PAUSE_UNTIL_PRESS}
+gText_LureEffectsLingered	Aber der Lockstoff von vorhin\nwirkt noch.{PAUSE_UNTIL_PRESS}
+gText_BoxFull	Die BOX ist voll.{PAUSE_UNTIL_PRESS}
+gText_TheField	das Feld
+gText_TheBattle	den Kampf
+gText_ThePokemonList	die POKéMON-LISTE
+gText_TheShop	den Laden
+gText_ThePC	den PC
+gText_ReturnToVar1	Zurück in\n{STR_VAR_1}.
+gText_ShopBuy	KAUFEN
+gText_ShopSell	VERKAUFEN
+gText_ShopQuit	TSCHÜSS
+gText_ThatItemIsSoldOut	Tut mir leid, das ist ausverkauft.{PAUSE_UNTIL_PRESS}
+gText_SoldOut	AUSVERKAUFT
+gText_InBagVar1	IM BEUTEL: {STR_VAR_1}
+gText_QuitShopping	Einkauf beenden.
+gText_Var1CertainlyHowMany	{STR_VAR_1}? Gern.\nWie viele möchtest du?
+gText_Var1AndYouWantedVar2	{STR_VAR_1}, {STR_VAR_2} Stück?\nDas macht ¥{STR_VAR_3}.
+gText_Var1IsItThatllBeVar2	{STR_VAR_1}, ja?\nDas macht ¥{STR_VAR_2}. Einverstanden?
+gText_YouWantedVar1ThatllBeVar2	Du möchtest {STR_VAR_1}?\nDas macht ¥{STR_VAR_2}. In Ordnung?
+gText_HereYouGoThankYou	Bitte sehr!\nVielen Dank.
+gText_ThankYouIllSendItHome	Danke!\nIch schicke es an deinen PC.
+gText_ThanksIllSendItHome	Danke!\nIch schicke es an deinen PC zu Hause.
+gText_YouDontHaveMoney	Du hast nicht genug Geld.{PAUSE_UNTIL_PRESS}
+gText_NoMoreRoomForThis	Für dieses Item ist kein Platz\nmehr.{PAUSE_UNTIL_PRESS}
+gText_SpaceForVar1Full	Der Platz für {STR_VAR_1} ist voll.{PAUSE_UNTIL_PRESS}
+gText_AnythingElseICanHelp	Kann ich dir sonst noch\nweiterhelfen?
+gText_CanIHelpWithAnythingElse	Darf es sonst noch etwas sein?
+gText_ThrowInPremierBall	Dazu gibt es einen PREMIERBALL.{PAUSE_UNTIL_PRESS}
+gText_ThrowInPremierBalls	Dazu gibt es {STR_VAR_1} PREMIERBÄLLE.{PAUSE_UNTIL_PRESS}
+gText_CantBuyKeyItem	{STR_VAR_2}? Oh nein.\nDas kann ich nicht kaufen.{PAUSE_UNTIL_PRESS}
+gText_HowManyToSell	{STR_VAR_2}?\nWie viele möchtest du verkaufen?
+gText_ICanPayVar1	Ich kann dir ¥{STR_VAR_1} zahlen.\nIst das in Ordnung?
+gText_TurnedOverVar1ForVar2	{STR_VAR_2} abgegeben und\n¥{STR_VAR_1} erhalten.
+gText_SpAtk3	SP.-ANG.
+gText_SpDef3	SP.-VERT.
+gText_WontHaveEffect	Das hätte keine Wirkung.{PAUSE_UNTIL_PRESS}
+gText_NextFusionMon	Wähle ein {PKMN} zum Fusionieren.
+gText_CantBeUsedOnPkmn	Das kann bei diesem POKéMON\nnicht eingesetzt werden.{PAUSE_UNTIL_PRESS}
+gText_PkmnCantSwitchOut	{STR_VAR_1} kann nicht\nausgewechselt werden!{PAUSE_UNTIL_PRESS}
+gText_PkmnAlreadyInBattle	{STR_VAR_1} kämpft\nbereits!{PAUSE_UNTIL_PRESS}
+gText_PkmnAlreadySelected	{STR_VAR_1} wurde bereits\ngewählt.{PAUSE_UNTIL_PRESS}
+gText_PkmnHasNoEnergy	{STR_VAR_1} hat keine Kraft\nmehr zum Kämpfen!{PAUSE_UNTIL_PRESS}
+gText_CantSwitchWithAlly	Du kannst {STR_VAR_1}s POKéMON\nnicht mit deinem tauschen!{PAUSE_UNTIL_PRESS}
+gText_EggCantBattle	Ein EI kann nicht kämpfen!{PAUSE_UNTIL_PRESS}
+gText_CantUseUntilNewBadge	Das geht erst mit einem\nneuen ORDEN.{PAUSE_UNTIL_PRESS}
+gText_NoMoreThanVar1Pkmn	Höchstens {STR_VAR_1} POKéMON\ndürfen teilnehmen.{PAUSE_UNTIL_PRESS}
+gText_SendMailToPC	Den abgenommenen BRIEF an\ndeinen PC schicken?
+gText_MailSentToPC	Der BRIEF wurde an deinen PC\ngeschickt.{PAUSE_UNTIL_PRESS}
+gText_PCMailboxFull	Der BRIEFKASTEN deines PCs ist\nvoll.{PAUSE_UNTIL_PRESS}
+gText_MailMessageWillBeLost	Wird der BRIEF abgenommen, geht\ndie Nachricht verloren. Okay?
+gText_RemoveMailBeforeItem	Nimm zuerst den BRIEF ab, bevor\nes ein Item trägt.{PAUSE_UNTIL_PRESS}
+gText_PkmnWasGivenItem	{STR_VAR_1} trägt jetzt\n{STR_VAR_2}.{PAUSE_UNTIL_PRESS}
+gText_PkmnAlreadyHoldingItemSwitch	{STR_VAR_1} trägt bereits\n{STR_VAR_2}.\pMöchtest du die Items\ntauschen?
+gText_PkmnNotHolding	{STR_VAR_1} trägt\nnichts.{PAUSE_UNTIL_PRESS}
+gText_ReceivedItemFromPkmn	{STR_VAR_2} von\n{STR_VAR_1} erhalten.{PAUSE_UNTIL_PRESS}
+gText_MailTakenFromPkmn	Der BRIEF wurde dem POKéMON\nabgenommen.{PAUSE_UNTIL_PRESS}
+gText_SwitchedPkmnItem	{STR_VAR_2} wurde abgenommen und\ndurch {STR_VAR_1} ersetzt.{PAUSE_UNTIL_PRESS}
+gText_PkmnHoldingItemCantHoldMail	Dieses POKéMON trägt ein Item.\nEs kann keinen BRIEF tragen.{PAUSE_UNTIL_PRESS}
+gText_BagFullCouldNotRemoveItem	Der BEUTEL ist voll. Das Item des\nPOKéMON bleibt, wo es ist.{PAUSE_UNTIL_PRESS}
+gText_PkmnLearnedMove3	{STR_VAR_1} erlernt\n{STR_VAR_2}!
+gText_PkmnLearnedMove4	{STR_VAR_1} erlernt\n{STR_VAR_2}!{PAUSE_UNTIL_PRESS}
+gText_PkmnCantLearnMove	{STR_VAR_1} und {STR_VAR_2}\npassen nicht zusammen.\p{STR_VAR_2} kann nicht\nerlernt werden.{PAUSE_UNTIL_PRESS}
+gText_StopLearningMove2	Aufhören, {STR_VAR_2}\nzu erlernen?
+gText_MoveNotLearned	{STR_VAR_1} hat {STR_VAR_2}\nnicht erlernt.{PAUSE_UNTIL_PRESS}
+gText_WhichMoveToForget	Welche Attacke soll vergessen werden?{PAUSE_UNTIL_PRESS}
+gText_PkmnAlreadyKnows	{STR_VAR_1} beherrscht\n{STR_VAR_2} bereits.{PAUSE_UNTIL_PRESS}
+gText_PkmnHPRestoredByVar2	Die KP von {STR_VAR_1} wurden um\n{STR_VAR_2} Punkte aufgefüllt.{PAUSE_UNTIL_PRESS}
+gText_PkmnCuredOfPoison	{STR_VAR_1} ist nicht mehr\nvergiftet.{PAUSE_UNTIL_PRESS}
+gText_PkmnCuredOfParalysis	{STR_VAR_1} ist nicht mehr\nparalysiert.{PAUSE_UNTIL_PRESS}
+gText_PkmnWokeUp2	{STR_VAR_1} ist aufgewacht.{PAUSE_UNTIL_PRESS}
+gText_PkmnBurnHealed	{STR_VAR_1}s Verbrennung ist geheilt.{PAUSE_UNTIL_PRESS}
+gText_PkmnFrostbiteHealed	{STR_VAR_1}s Erfrierung ist geheilt.{PAUSE_UNTIL_PRESS}
+gText_PkmnThawedOut	{STR_VAR_1} ist aufgetaut.{PAUSE_UNTIL_PRESS}
+gText_PPWasRestored	AP wurden aufgefüllt.{PAUSE_UNTIL_PRESS}
+gText_PkmnRegainhedHealth	{STR_VAR_1} ist wieder fit.{PAUSE_UNTIL_PRESS}
+gText_PkmnBecameHealthy	{STR_VAR_1} ist wieder gesund.{PAUSE_UNTIL_PRESS}
+gText_MovesPPIncreased	Die AP von {STR_VAR_1} steigen.{PAUSE_UNTIL_PRESS}
+gText_PkmnElevatedToLvVar2	{STR_VAR_1} erreicht\nLv. {STR_VAR_2}.
+gText_PkmnGainedExp	{STR_VAR_1} erhält {STR_VAR_2} E.-Punkte!{PAUSE_UNTIL_PRESS}
+gText_PkmnBaseVar2StatIncreased	{STR_VAR_1}s Basiswert {STR_VAR_2}\nsteigt.{PAUSE_UNTIL_PRESS}
+gText_PkmnSnappedOutOfConfusion	{STR_VAR_1} ist nicht mehr\nverwirrt.{PAUSE_UNTIL_PRESS}
+gText_PkmnGotOverInfatuation	{STR_VAR_1} ist nicht mehr\nverliebt.{PAUSE_UNTIL_PRESS}
+gText_PkmnTransformed	{STR_VAR_1} hat sich verwandelt!{PAUSE_UNTIL_PRESS}
+gText_ThrowAwayItem	{STR_VAR_1}\nwegwerfen?
+gText_ItemThrownAway	{STR_VAR_1}\nwurde weggeworfen.{PAUSE_UNTIL_PRESS}
+gText_TeachWhichPokemon2	Welchem POKéMON beibringen?
+gText_ChoosePokemon	Wähle ein POKéMON.
+gText_MoveToWhere	Wohin verschieben?
+gText_UseOnWhichPokemon	Bei welchem POKéMON?
+gText_GiveToWhichPokemon	Welchem POKéMON geben?
+gText_DoWhatWithPokemon	Was tun mit diesem {PKMN}?
+gText_NothingToCut	Hier gibt es nichts zu schneiden.
+gText_CantSurfHere	Hier kannst du nicht SURFEN.
+gText_AlreadySurfing	Du SURFST bereits.
+gText_CantUseHere	Das geht hier nicht.
+gText_RestoreWhichMove	Welche Attacke füllen?
+gText_BoostPP	Welche AP erhöhen?
+gText_DoWhatWithItem	Was tun mit dem Item?
+gText_NoPokemonForBattle	Keine POKéMON zum Kämpfen!
+gText_NotEnoughHp	Nicht genug KP…
+gText_PokemonCantBeSame	Gleiche POKéMON geht nicht.
+gText_CurrentIsTooFast	Die Strömung ist viel zu stark!
+gText_DoWhatWithMail	Was tun mit dem BRIEF?
+gText_ChoosePokemonCancel	POKéMON wählen oder ZURÜCK.
+gText_ChoosePokemonConfirm	POKéMON wählen und bestätigen.
+gText_SendWhichMonToPC	Welches POKéMON zum PC?
+gText_MoveItemWhere	Item wohin verschieben?
+gText_XsYWereSwapped	{STR_VAR_1}s {STR_VAR_2}\nwurden getauscht!{PAUSE_UNTIL_PRESS}
+gText_AlreadyHoldingOne	{STR_VAR_1} trägt bereits\n{STR_VAR_2}.
+gText_NoUse	Nutzlos.
+gText_Able	KANN
+gText_NotAble	NEIN
+gText_Able3	KANN!
+gText_NotAble2	NEIN!
+gText_Learned	GELERNT
+gText_Have	HAST DU
+gText_DontHave	FEHLT
+gText_EscapeFromHere	Möchtest du von hier fliehen und\nnach {STR_VAR_1} zurückkehren?
+gText_ReturnToHealingSpot	Möchtest du zum letzten Heilort\nin {STR_VAR_1} zurückkehren?
+gText_OnlyPkmnForBattle	Das ist dein einziges\nkampffähiges POKéMON.
+gText_Attack3	ANGRIFF
+gText_Defense3	VERT.
+gText_Speed2	INIT.
+gText_OTSlash	OT/
+gText_Power	STÄRKE
+gText_Accuracy2	GENAUIGK.
+gText_Status	STATUS
+gText_ExpPoints	E.-PUNKTE
+gText_NextLv	BIS LV.
+gText_Switch	TAUSCH
+gText_PkmnInfo	POKéMON-INFO
+gText_PkmnSkills	POKéMON-WERTE
+gText_BattleMoves	ATTACKEN
+gText_Info	INFO
+gText_EggWillTakeALongTime	Bis dieses EI schlüpft,\ndauert es noch lange.
+gText_EggWillTakeSomeTime	Was wohl daraus schlüpft?\nEs dauert noch eine Weile.
+gText_EggWillHatchSoon	Es bewegt sich manchmal.\nEs schlüpft wohl bald.
+gText_EggAboutToHatch	Es macht Geräusche.\nGleich schlüpft es!
+gText_HMMovesCantBeForgotten2	VM-Attacken sind\nnicht vergessbar.
+gText_PlayersPC	{PLAYER}s PC
+gText_LogOff	AUSLOGGEN
+gText_YourPartysFull	Dein Team ist voll!{PAUSE_UNTIL_PRESS}
+gText_InParty	IM TEAM
+gText_PokemonLeague	POKéMON-LIGA
+gText_PokemonCenter	POKéMON-CENTER
+gText_SaveCompleted	Gesichert.
+gText_SaveFailed	Sichern fehlgeschlagen…
+gText_PkmnFainted_FldPsn	{STR_VAR_1} wurde besiegt…\p\n
+gText_TrainerCardName	NAME:
+gText_TrainerCardMoney	GELD
+gText_Points	 Punkte
+gText_Var1sTrainerCard	TRAINERPASS VON {STR_VAR_1}
+gText_Give	Geben
+gText_NoNeed	Nicht nötig
+gText_HatchedFromEgg	{STR_VAR_1} ist aus dem EI geschlüpft!
+gText_NicknameHatchPrompt	Möchtest du dem frisch geschlüpften\n{STR_VAR_1} einen Spitznamen geben?
+gText_YesNo	JA\nNEIN
+gText_Yes	JA
+gText_No	NEIN
+gText_Day	TAG
+gText_Days	Tage
+gText_GameTime	Spielzeit
+gText_MenuBox	BOX
+gText_MaxHP	MAX. KP
+gText_Summary	BERICHT
+gText_TeachWhichMoveToPkmn	Welche {STR_VAR_3} soll\n{STR_VAR_1} lernen?
+gText_MoveRelearnerTeachMoveConfirm	{STR_VAR_2} beibringen?
+gText_MoveRelearnerTeachMoveConfirmUseTm	{STR_VAR_2} beibringen?\nDabei wird {STR_VAR_3} verbraucht.
+gText_MoveRelearnedPkmnDidNotLearnMove	{STR_VAR_1} hat {STR_VAR_2}\nnicht erlernt.
+gText_MoveRelearnerGiveUp	Aufhören, {STR_VAR_1} eine neue\nAttacke beizubringen?
+gText_MoveRelearnerStop	Aufhören, {STR_VAR_1} neue\nAttacken beizubringen?
+gText_MoveRelearnerWhichMoveToForget	Welche Attacke soll\nvergessen werden?\p
+gText_MoveRelearnerPP	AP/
+gText_MoveRelearnerPower	STÄRKE/
+gText_MoveRelearnerAccuracy	GENAUIGK./
+gText_PokeBalls	POKéBÄLLE
+gText_Berry	BEERE
+gText_Berries	BEEREN
+gText_ExpShareOn	Der EP-Teiler ist jetzt eingeschaltet.{PAUSE_UNTIL_PRESS}
+gText_ExpShareOff	Der EP-Teiler ist jetzt ausgeschaltet.{PAUSE_UNTIL_PRESS}

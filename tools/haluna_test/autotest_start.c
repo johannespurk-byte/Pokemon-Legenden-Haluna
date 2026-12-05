@@ -456,7 +456,22 @@ u16 HalunaAutotest_Keys(u16 real)
         if (f >= 5330 && f < 5333) keys = A_BUTTON;
         if (f == 5440) ScreenDump("stall_menu");
         if ((f >= 5450 && f < 5453) || (f >= 5490 && f < 5493) || (f >= 5530 && f < 5533)) keys = B_BUTTON;
-        if (f > 5600) { sT.mode = MODE_DONE; sT.modeFrames = 0; }
+        // shared texts in German: the nurse
+        if (f == 5620)
+        {
+            SetWarpDestination(MAP_GROUP(MAP_HALUNA_PALMENHAIN_POKEMON_CENTER_1F), MAP_NUM(MAP_HALUNA_PALMENHAIN_POKEMON_CENTER_1F), WARP_ID_NONE, 7, 4);
+            DoWarp();
+        }
+        if (f >= 5830 && f < 5832) keys = DPAD_UP;      // face the nurse across the counter
+        if (f >= 5850 && f < 5853) keys = A_BUTTON;
+        if (f == 5940) { LogText(); ScreenDump("nurse_1"); }
+        if ((f >= 5950 && f < 5953) || (f >= 6010 && f < 6013)) keys = A_BUTTON;
+        if (f == 6000) { LogText(); ScreenDump("nurse_2"); }
+        if (f == 6080) { LogText(); ScreenDump("nurse_3"); }
+        if (f >= 6090 && f < 6093) keys = A_BUTTON;   // yes, heal
+        if (f > 6100 && f < 6400 && f % 40 == 0) keys = B_BUTTON;
+        if (f == 6200) { LogText(); ScreenDump("nurse_4"); }
+        if (f > 6400) { sT.mode = MODE_DONE; sT.modeFrames = 0; }
         break;
     }
 
