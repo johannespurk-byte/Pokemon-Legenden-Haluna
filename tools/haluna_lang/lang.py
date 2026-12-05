@@ -49,6 +49,7 @@ C_SOURCES = ["src/haluna_*.c", "src/strings.c", "src/battle_message.c", "src/bat
              "src/start_menu.c", "src/item_use.c", "src/party_menu.c", "src/pokemon_summary_screen.c", "src/pokemon_storage_system.c", "src/dexnav.c", "src/field_region_map.c", "src/naming_screen.c", "src/pokedex.c", "src/pokedex_area_screen.c", "src/data/items.h", "src/data/moves_info.h", "src/data/abilities.h",
              "src/data/region_map/region_map_entries.h", "src/data/pokemon/species_info/gen_*_families.h",
              "src/data/pokemon/species_info/haluna_families.h",
+             "src/data/pokemon/species_info/haluna_wild_families.h",
              "src/data/pokemon/species_info/shared_dex_text.h"]
 
 PLACEHOLDER_WIDTH = {"PLAYER": 42, "RIVAL": 42, "STR_VAR_1": 54, "STR_VAR_2": 54, "STR_VAR_3": 54,

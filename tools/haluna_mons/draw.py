@@ -12,6 +12,10 @@ from PIL import Image
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from engine import render, to_image, write_jasc, blank, paste, bbox  # noqa: E402
 import mons  # noqa: E402
+import mons2  # noqa: E402
+import mons3  # noqa: E402
+
+ALL = mons.MONS + mons2.MONS2 + mons3.MONS3
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 GFX = os.path.join(ROOT, 'graphics', 'pokemon')
@@ -33,6 +37,22 @@ def nearest(c, pal):
     return bi
 
 
+def icon_pal_of(m):
+    """The shared icon palette that fits the colours of a Pokémon best."""
+    if m.name in ICON_PAL:
+        return ICON_PAL[m.name]
+    best, bi = None, 0
+    for i in range(6):
+        ipal = read_jasc(os.path.join(GFX, 'icon_palettes', 'pal%d.pal' % i))
+        cost = 0
+        for c in m.palette[2:13]:
+            p = ipal[nearest(c, ipal)]
+            cost += (c[0] - p[0]) ** 2 + (c[1] - p[1]) ** 2 + (c[2] - p[2]) ** 2
+        if best is None or cost < best:
+            best, bi = cost, i
+    return bi
+
+
 def remap(px, src_pal, dst_pal, outline_idx):
     table = {0: 0}
     for i, c in enumerate(src_pal[1:], 1):
@@ -48,7 +68,7 @@ def footprint(name):
     d = fp.load()
     pads = {'Kokolu': [(3, 3), (7, 2), (11, 3)], 'Palmagon': [(2, 2), (7, 1), (12, 2)],
             'Funkini': [(3, 3), (7, 2), (11, 3)], 'Magmarok': [(2, 3), (7, 2), (12, 3)],
-            'Muschli': [(3, 4), (6, 3), (9, 3), (12, 4)], 'Korallon': []}[name]
+            'Muschli': [(3, 4), (6, 3), (9, 3), (12, 4)], 'Korallon': []}.get(name, [(3, 3), (7, 2), (11, 3)])
     for x in range(16):
         for y in range(16):
             if name == 'Korallon':     # a flipper print
@@ -66,7 +86,10 @@ def footprint(name):
 def main():
     preview = sys.argv[1] if len(sys.argv) > 1 else None
     sheet_rows = []
-    for m in mons.MONS:
+    only = sys.argv[2:]
+    for m in ALL:
+        if only and m.name not in only:
+            continue
         out = os.path.join(GFX, m.name.lower())
         os.makedirs(out, exist_ok=True)
 
@@ -97,7 +120,7 @@ def main():
         write_jasc(os.path.join(out, 'overworld_shiny.pal'), m.shiny)
 
         # icon: two frames, the second one hops up a pixel; colours from a shared icon palette
-        ipal = read_jasc(os.path.join(GFX, 'icon_palettes', 'pal%d.pal' % ICON_PAL[m.name]))
+        ipal = read_jasc(os.path.join(GFX, 'icon_palettes', 'pal%d.pal' % icon_pal_of(m)))
         icon = blank(32, 64)
         ic = render(m.views['front'](0), m.regions, 32, scale=0.45, origin=(1, 3))
         ic = remap(ic, m.palette, ipal, 15)
@@ -110,7 +133,7 @@ def main():
         fb, bb = bbox(f0), bbox(bk)
         print('%-9s front size (%d, %d) yoff %d | back size (%d, %d) yoff %d | icon pal %d' % (
             m.name, fb[2] - fb[0] + 1, fb[3] - fb[1] + 1, 63 - fb[3], bb[2] - bb[0] + 1, bb[3] - bb[1] + 1,
-            63 - bb[3], ICON_PAL[m.name]))
+            63 - bb[3], icon_pal_of(m)))
 
         if preview:
             tiles = [to_image(front, m.palette), to_image(front, m.shiny), to_image(bk, m.palette),

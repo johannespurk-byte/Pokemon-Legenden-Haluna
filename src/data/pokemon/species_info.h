@@ -163,6 +163,7 @@ const struct SpeciesInfo gSpeciesInfo[] =
     #include "species_info/gen_8_families.h"
     #include "species_info/gen_9_families.h"
     #include "species_info/haluna_families.h"   // Haluna: the region's own Pokémon
+    #include "species_info/haluna_wild_families.h"   // Haluna: the wild Pokémon of the islands
 
     // Pokémon Tribunal Arma: base stats, abilities, types and single-player evolutions
     // (skipped in test builds, the battle tests are written for vanilla data)

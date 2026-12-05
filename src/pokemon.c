@@ -490,6 +490,7 @@ const struct NatureInfo gNaturesInfo[NUM_NATURES] =
 #include "data/pokemon/wild_encounter_ow_behavior.h"
 #include "data/object_events/object_event_pic_tables_followers.h"
 #include "data/pokemon/haluna_mons.h"
+#include "data/pokemon/haluna_mons2.h"
 
 #include "data/pokemon/species_info.h"
 

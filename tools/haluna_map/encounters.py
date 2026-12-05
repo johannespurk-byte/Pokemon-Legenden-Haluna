@@ -50,6 +50,7 @@ ALOLA = {
     # the Pokémon only found in Haluna
     "KOKOLU", "PALMAGON", "FUNKINI", "MAGMAROK", "MUSCHLI", "KORALLON",
 }
+HALUNA = set()   # filled below from tools/haluna_mons/species2.py
 
 
 def land(lo, hi, species):
@@ -319,6 +320,131 @@ TABLES = {
     },
 }
 
+# ---------------------------------------------------------------------------------------------
+# The wild Haluna Pokémon (tools/haluna_mons/species2.py), by day and by night.
+# "kind slot:SPECIES ..." replaces slots of the day table; the night table starts from the day
+# table and replaces its own slots. land slots 0-11 (20 20 10 10 10 10 5 5 4 4 1 1),
+# water/rock 0-4 (60 30 5 4 1), fish 0-9 (old 0-1, good 2-4, super 5-9).
+# Fishing at night also gets Aali / Flunki on the old and good rod by default (see night_fishing).
+# ---------------------------------------------------------------------------------------------
+DAY = {
+    "MAP_HALUNA_ROUTE_1": "land 2:LEILI 3:MUNGINO 4:KUEKI 9:KOKOLU | water 1:SURFLI | rock 2:SANDOLI",
+    "MAP_HALUNA_PALMENHAIN": "land 0:LEILI 4:BANANI 5:KUEKI",
+    "MAP_HALUNA_MUSCHELBUCHT": "water 1:SURFLI | fish 4:SCHRIMPO",
+    "MAP_HALUNA_KORALLENRIFF": "land 1:SANDOLI 4:SCHRIMPO | rock 1:SANDOLI 2:SCHRIMPO | water 1:MUSCHLI",
+    "MAP_HALUNA_ROUTE_2": "water 1:SURFLI 3:MUSCHLI",
+    "MAP_HALUNA_ROUTE_3": "land 3:FACKLI 5:GEWITTI 9:LAVADI",
+    "MAP_HALUNA_ASCHENTAL": "rock 2:SALZI 3:FUNKINI 4:LAVADI",
+    "MAP_HALUNA_THERMALSTADT": "water 2:MUSCHLI 3:HONUMI",
+    "MAP_HALUNA_GLUTKRATER": "land 4:LAVADI 6:FUNKINI 9:FACKLI 11:MAGMAROK",
+    "MAP_HALUNA_ROUTE_4": "water 0:SURFLI 3:MUSCHLI | fish 4:SCHRIMPO",
+    "MAP_HALUNA_ROUTE_5": "land 2:BANANI 3:LEILI 5:HORNI 8:KOKOLU 10:HULALA | rock 1:HORNI",
+    "MAP_HALUNA_FALLHOEHE": "water 2:MUSCHLI 4:KORALLON",
+    "MAP_HALUNA_LIANENDORF": "land 1:BANANI 3:KUEKI 5:HORNI 9:HAHNOA",
+    "MAP_HALUNA_DSCHUNGELRUINEN": "land 1:TIKIWI 4:STAUBI 10:TOTEMOA",
+    "MAP_HALUNA_ROUTE_6": "water 0:SURFLI 3:BRANDOR | fish 7:PANZRIMP",
+    "MAP_HALUNA_ROUTE_7": "land 1:SANDOLI 4:WURMI 9:DUENKRAB | rock 1:SANDOLI",
+    "MAP_HALUNA_DUENENPOSTEN": "water 1:MUSCHLI 3:HONUMI",
+    "MAP_HALUNA_STERNHAFEN": "land 0:MUNGINO 2:KUEKI 9:MUNGARD | water 1:SURFLI 4:BRANDOR",
+    "MAP_HALUNA_SALZHOEHLE": "land 1:SALZI 3:QUALLMI 4:SIRUPI 10:KRISTOLL | rock 1:SALZI | water 2:QUALLMI",
+    "MAP_HALUNA_SALZHOEHLE_KRISTALLKAMMER": "land 3:KRISTOLL 9:EISQUALLE 10:SIRUPFEE | rock 1:SALZI 3:KRISTOLL",
+    "MAP_HALUNA_ROUTE_8": "water 1:BRANDOR 2:HONUMI | fish 7:PANZRIMP",
+    "MAP_HALUNA_HIMMELSPFAD": "land 1:GEWITTI 4:DONNERFALK 10:VULKADRAK | rock 1:SALZI",
+    "MAP_HALUNA_PERLENDORF": "land 1:SANDOLI 3:HONUMI 5:SIRUPI 10:HULALA | water 2:HONUMI",
+    "MAP_HALUNA_MONDGROTTE": "land 1:SPUKPILZ 2:TIKIWI 3:QUALLMI | water 2:QUALLMI",
+    "MAP_HALUNA_ROUTE_9": "water 1:SURFLI 2:HONUMI 4:BRANDOR",
+    "MAP_HALUNA_BLUETENHAIN": "land 0:LEILI 4:SIRUPI 5:BANANI 9:HULALA | water 1:SURFLI",
+    "MAP_HALUNA_ROUTE_10": "water 0:SURFLI 2:HONUMI | fish 4:SCHRIMPO",
+    "MAP_HALUNA_STURMFELS": "land 0:GEWITTI 5:HAHNOA 9:DONNERFALK | rock 1:SALZI",
+    "MAP_HALUNA_ROUTE_11": "water 0:SURFLI 2:FLUNKI",
+    "MAP_HALUNA_GLASSTRAND": "land 3:SANDOLI 5:LAVADI 10:DUENKRAB | water 1:MUSCHLI",
+    "MAP_HALUNA_ROUTE_12": "water 0:SURFLI 3:SCHRIMPO 4:BRANDOR",
+    "MAP_HALUNA_STERNENATOLL": "water 0:BRANDOR 2:KORALLON 3:HONUSTAR",
+    "MAP_HALUNA_URZEITWALD": "land 3:BANAFFE 4:HORNKAEFER 5:PALMAGON 10:VULKADRAK",
+    "MAP_HALUNA_WAECHTERSCHREIN": "land 0:HULALA 4:HAHNOA 5:TOTEMOA | water 1:KORALLON",
+}
+NIGHT = {
+    "MAP_HALUNA_ROUTE_1": "land 2:FRUCHTI 3:FACKLI 4:TAUSI 9:AALI | water 1:SKRAITI",
+    "MAP_HALUNA_PALMENHAIN": "land 0:FRUCHTI 1:TAUSI 3:TIKIWI 4:BANANI 5:SPUKPILZ",
+    "MAP_HALUNA_MUSCHELBUCHT": "water 0:FLUNKI 1:MUSCHLI 2:SKRAITI 3:AALI",
+    "MAP_HALUNA_KORALLENRIFF": "land 3:SKRAITI 5:AALI | water 1:FLUNKI 2:SKRAITI",
+    "MAP_HALUNA_ROUTE_2": "water 1:FLUNKI 3:AALI",
+    "MAP_HALUNA_ROUTE_3": "land 1:FACKLI 2:TAUSI 4:GEWITTI 8:LAVADI",
+    "MAP_HALUNA_ASCHENTAL": "rock 2:STAUBI",
+    "MAP_HALUNA_THERMALSTADT": "water 2:AALI 3:SKRAITI",
+    "MAP_HALUNA_GLUTKRATER": "land 2:LAVADI 5:STAUBI 9:FACKLI 10:LAVADI",
+    "MAP_HALUNA_ROUTE_4": "water 0:FLUNKI 2:SKRAITI 3:AALI",
+    "MAP_HALUNA_ROUTE_5": "land 2:TIKIWI 3:TAUSI 4:FRUCHTI 5:SPUKPILZ 10:TAUSENDRA | water 1:AALI | rock 1:STAUBI",
+    "MAP_HALUNA_FALLHOEHE": "water 1:AALI 2:FLUNKI",
+    "MAP_HALUNA_LIANENDORF": "land 1:FRUCHTI 3:TIKIWI 5:FACKLI 9:TAUSI",
+    "MAP_HALUNA_DSCHUNGELRUINEN": "land 0:TIKIWI 2:SPUKPILZ 4:FRUCHTI 9:TOTEMOA 10:MODERPILZ",
+    "MAP_HALUNA_ROUTE_6": "water 0:FLUNKI 3:ROCHVOLT 4:SKRAITOR | fish 7:NACHTAAL",
+    "MAP_HALUNA_ROUTE_7": "land 1:STAUBI 3:WURMI 9:STAUBSPUK 11:DUENDRACHE | rock 1:STAUBI",
+    "MAP_HALUNA_DUENENPOSTEN": "water 2:AALI 3:SKRAITI",
+    "MAP_HALUNA_STERNHAFEN": "land 1:FACKLI 2:FRUCHTI 3:TAUSI 10:FACKELHUND | water 1:FLUNKI 4:ROCHVOLT",
+    "MAP_HALUNA_SALZHOEHLE": "land 0:SALZI 2:QUALLMI 5:SIRUPI 10:EISQUALLE | water 2:QUALLMI",
+    "MAP_HALUNA_SALZHOEHLE_KRISTALLKAMMER": "land 4:KRISTOLL 9:SIRUPFEE 10:EISQUALLE",
+    "MAP_HALUNA_ROUTE_8": "water 1:ROCHVOLT 2:NAUTI 3:SKRAITOR 4:NAUTILOR",
+    "MAP_HALUNA_HIMMELSPFAD": "land 2:DONNERFALK 9:DRAKFRU 11:DUENDRACHE",
+    "MAP_HALUNA_PERLENDORF": "land 2:SKRAITI 3:FRUCHTI 4:FACKLI 10:HULALA | water 1:FLUNKI 2:NAUTI",
+    "MAP_HALUNA_MONDGROTTE": "land 0:SPUKPILZ 1:TIKIWI 9:MODERPILZ 10:TOTEMOA | water 2:NAUTI",
+    "MAP_HALUNA_ROUTE_9": "water 1:FLUNKI 2:NAUTI 4:ROCHVOLT",
+    "MAP_HALUNA_BLUETENHAIN": "land 2:HULALA 3:TAUSI 4:SPUKPILZ 5:FRUCHTI | water 1:AALI",
+    "MAP_HALUNA_ROUTE_10": "water 0:FLUNKI 2:NAUTI 3:SKRAITI",
+    "MAP_HALUNA_STURMFELS": "land 1:GEWITTI 3:FRUCHTI 4:DONNERFALK",
+    "MAP_HALUNA_ROUTE_11": "water 1:AALI 3:ROCHVOLT 4:NACHTAAL",
+    "MAP_HALUNA_GLASSTRAND": "land 3:STAUBI 4:LAVADI 9:FACKELHUND | water 3:SKRAITOR",
+    "MAP_HALUNA_ROUTE_12": "water 0:FLUNKI 2:SKRAITI 4:PANZRIMP",
+    "MAP_HALUNA_STERNENATOLL": "water 0:ROCHVOLT 2:NAUTILOR 3:SKRAITOR 4:NACHTAAL",
+    "MAP_HALUNA_URZEITWALD": "land 2:DRAKFRU 3:TAUSENDRA 4:MODERPILZ 9:TOTEMOA",
+    "MAP_HALUNA_WAECHTERSCHREIN": "land 0:TOTEMOA 4:MODERPILZ 5:STAUBSPUK 9:EISQUALLE",
+}
+KIND = {"land": "land_mons", "water": "water_mons", "rock": "rock_smash_mons", "fish": "fishing_mons"}
+
+
+def apply_changes(table, spec):
+    import copy
+    t = copy.deepcopy(table)
+    for part in spec.split("|"):
+        words = part.split()
+        if not words:
+            continue
+        kind = KIND[words[0]]
+        if kind not in t:
+            raise SystemExit(f"{spec}: table has no {kind}")
+        mons = [list(m) for m in t[kind]["mons"]]
+        for w in words[1:]:
+            slot, sp = w.split(":")
+            mons[int(slot)][2] = sp
+        t[kind]["mons"] = [tuple(m) for m in mons]
+    return t
+
+
+def night_fishing(t):
+    if "fishing_mons" not in t:
+        return t
+    mons = [list(m) for m in t["fishing_mons"]["mons"]]
+    mons[1][2] = "AALI"
+    mons[2][2] = "FLUNKI"
+    t["fishing_mons"]["mons"] = [tuple(m) for m in mons]
+    return t
+
+
+def build_tables():
+    sys.path.insert(0, os.path.join(ROOT, "tools", "haluna_mons"))
+    from species2 import SPECIES
+    HALUNA.update(s["name"].upper() for s in SPECIES)
+    ALOLA.update(HALUNA)
+    day, night = {}, {}
+    for m, t in TABLES.items():
+        d = apply_changes(t, DAY.get(m, ""))
+        day[m] = d
+        n = night_fishing(apply_changes(d, NIGHT.get(m, "")))
+        if n != d:
+            night[m] = n
+    return day, night
+
+
 FISH_RATES = [70, 30, 60, 20, 20, 40, 40, 15, 4, 1]
 RATES = {"land_mons": LAND_RATES, "water_mons": FIVE_RATES,
          "rock_smash_mons": FIVE_RATES, "fishing_mons": FISH_RATES}
@@ -329,9 +455,9 @@ def known_species():
         return set(re.findall(r"\bSPECIES_([A-Z0-9_]+)\b", f.read()))
 
 
-def validate():
+def validate(day, night):
     names = known_species()
-    bad = sorted({s for t in TABLES.values() for f in t.values() for *_, s in f["mons"]} - names)
+    bad = sorted({s for tabs in (day, night) for t in tabs.values() for f in t.values() for *_, s in f["mons"]} - names)
     if bad:
         raise SystemExit("unknown species: " + ", ".join(bad))
 
@@ -348,16 +474,15 @@ def alola_share(field, kind):
     return sum(r for r, (*_, s) in zip(rates, field["mons"]) if s in ALOLA) * 100 / sum(rates)
 
 
-def overview():
-    for m, t in TABLES.items():
-        parts = []
-        for kind, f in t.items():
-            parts.append(f"{kind.split('_')[0]} {alola_share(f, kind):.0f}% Alola")
-        print(f"{m:32s} " + ", ".join(parts))
+def overview(day, night):
+    for m, t in day.items():
+        hal_d = sorted({s for f in t.values() for *_, s in f["mons"] if s in HALUNA})
+        hal_n = sorted({s for f in night.get(m, t).values() for *_, s in f["mons"] if s in HALUNA})
+        print(f"{m:38s} day: {', '.join(hal_d)}\n{'':38s} night: {', '.join(hal_n)}")
 
 
-def to_json(m, t):
-    entry = {"map": m, "base_label": "g" + "".join(w.capitalize() for w in m[4:].split("_"))}
+def to_json(m, t, suffix=""):
+    entry = {"map": m, "base_label": "g" + "".join(w.capitalize() for w in m[4:].split("_")) + suffix}
     for kind, f in t.items():
         entry[kind] = {
             "encounter_rate": f["encounter_rate"],
@@ -374,23 +499,20 @@ def existing_maps():
     return ids
 
 
-def merge():
+def merge(day, night):
     maps = existing_maps()
     with open(WILD_JSON, encoding="utf-8") as f:
         data = json.load(f)
     group = next(g for g in data["wild_encounter_groups"] if g["label"] == "gWildMonHeaders")
     enc = group["encounters"]
     done = []
-    for m, t in TABLES.items():
+    for m in day:
         if m not in maps:
             continue
-        new = to_json(m, t)
-        for i, e in enumerate(enc):
-            if e.get("map") == m:
-                enc[i] = new
-                break
-        else:
-            enc.append(new)
+        enc[:] = [e for e in enc if e.get("map") != m]
+        enc.append(to_json(m, day[m]))
+        if m in night:
+            enc.append(to_json(m, night[m], "_Night"))
         done.append(m)
     with open(WILD_JSON, "w", encoding="utf-8") as f:
         json.dump(data, f, indent=2, ensure_ascii=False)
@@ -400,8 +522,9 @@ def merge():
 
 
 if __name__ == "__main__":
-    validate()
+    day, night = build_tables()
+    validate(day, night)
     if "--merge" in sys.argv:
-        merge()
+        merge(day, night)
     else:
-        overview()
+        overview(day, night)
