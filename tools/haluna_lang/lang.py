@@ -354,7 +354,7 @@ def build(verbose=True):
     if missing:
         raise SystemExit("lang: translations for unknown labels: " + ", ".join(missing[:20]))
     # names (Pokemon, moves, items, ...): plain English -> German pairs from names*.tsv
-    for tsv in ("names.tsv", "names_extra.tsv"):
+    for tsv in ("names.tsv", "names_extra.tsv", "names_categories.tsv"):
         path = os.path.join(DE_DIR, tsv)
         if not os.path.exists(path):
             continue

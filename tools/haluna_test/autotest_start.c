@@ -4,6 +4,7 @@
 // the party menu from the start menu, picks PC-BOX, closes the boxes again and checks that
 // the game is back in the party menu. Callbacks are logged as addresses; the runner names them.
 #include "global.h"
+#include "international_string_util.h"
 #include "main.h"
 #include "event_data.h"
 #include "event_object_movement.h"
@@ -508,6 +509,12 @@ u16 HalunaAutotest_Keys(u16 real)
             {
                 Decode(GetSpeciesPokedexDescription(probeDex[i]), buf, sizeof(buf));
                 LOG("  dex %d: \"%s\"", probeDex[i], buf);
+                {
+                    u8 cat[48];
+                    CopyMonCategoryText(probeDex[i], cat);
+                    Decode(cat, buf, sizeof(buf));
+                    LOG("  category %d: \"%s\"", probeDex[i], buf);
+                }
             }
         }
     }
