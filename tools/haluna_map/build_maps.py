@@ -80,6 +80,28 @@ HOUSE_SMALL = cut(DEW, 7, 5, 4, 4)    # door at local (1, 3)
 HOUSE_SMALL_2 = cut(DEW, 16, 11, 4, 4)
 HALL = cut(DEW, 1, 0, 5, 4)           # door at local (2, 3)
 POKECENTER = cut(DEW, 1, 7, 4, 4)     # door at local (1, 3)
+
+
+# Island huts drawn by tools/haluna_ui/island_huts.py into gTileset_Dewford (metatiles 379..450).
+# Same footprint/collision as the Dewford houses; the door is a walk-in doorway (MB_NON_ANIMATED_DOOR).
+def reskin(st, first, door):
+    w = len(st[0])
+    out = []
+    for y, row in enumerate(st):
+        r = []
+        for x, v in enumerate(row):
+            coll, elev = (v >> 10) & 3, v >> 12
+            if (x, y) == door:
+                coll, elev = 0, 3
+            r.append(blk(first + y * w + x, coll, elev))
+        out.append(r)
+    return out
+
+
+HUT_A = reskin(HOUSE_SMALL, 0x200 + 379, (1, 3))       # golden straw, bamboo
+HUT_B = reskin(HOUSE_SMALL, 0x200 + 395, (1, 3))       # brown straw, turquoise
+LONGHOUSE_A = reskin(HALL, 0x200 + 411, (2, 3))
+LONGHOUSE_B = reskin(HALL, 0x200 + 431, (2, 3))
 DOCK = [cut(DEW, 11, 9, 3, 1)[0], [DEW[10][12]] * 3]
 
 
@@ -344,9 +366,9 @@ def muschelbucht():
     c.rect(2, 2, 1, 2, tree)
     c.rect(23, 2, 1, 2, tree)
     # buildings
-    c.stamp(4, 4, HOUSE_SMALL)        # Spielerhaus      door (5, 7)
-    c.stamp(17, 4, HOUSE_SMALL_2)     # Nachbarhaus      door (18, 7)
-    c.stamp(10, 8, HALL)              # Strand-Labor     door (12, 11)
+    c.stamp(4, 4, HUT_A)              # Spielerhaus      door (5, 7)
+    c.stamp(17, 4, HUT_B)             # Nachbarhaus      door (18, 7)
+    c.stamp(10, 8, LONGHOUSE_A)       # Strand-Labor     door (12, 11)
     c.stamp(3, 10, POKECENTER)        # Pokemon-Center   door (4, 13)
     c.set(9, 6, SIGN)                 # Ortsschild
     c.set(15, 11, SIGN)               # Laborschild
@@ -549,7 +571,7 @@ def palmenhain():
     # buildings along the north
     c.stamp(3, 1, POKECENTER)                     # door (4, 4)
     c.stamp(8, 1, MART)                           # door (9, 4)
-    c.stamp(14, 1, HOUSE_SMALL)                   # door (15, 4)
+    c.stamp(14, 1, HUT_B)                         # door (15, 4)
     c.stamp(20, 1, GYM_BUILDING)                  # Arena, door (23, 5)
     # dirt path from the entrance across the village
     patch(c, 1, 8, 20, 3, SAND_PATCH)
@@ -3035,9 +3057,9 @@ def perlendorf():
     c.rect(W - 2, 5, 2, 15, tree)
     c.stamp(3, 5, CAVE_ROCK)                  # Mondgrotte, door (11, 9)
     c.stamp(16, 6, POKECENTER)                # door (17, 9)
-    c.stamp(21, 6, HOUSE_SMALL)               # door (22, 9)
-    c.stamp(3, 12, HALL)                      # Perlenhalle, door (5, 15)
-    c.stamp(9, 12, HOUSE_SMALL_2)             # door (10, 15)
+    c.stamp(21, 6, HUT_A)                     # door (22, 9)
+    c.stamp(3, 12, LONGHOUSE_B)               # Perlenhalle, door (5, 15)
+    c.stamp(9, 12, HUT_A)                     # door (10, 15)
     # palm meadow with tall grass in the south-east
     c.rect(16, 11, 12, 7, GRASS)
     c.rect(17, 12, 10, 5, TALL_GRASS)
@@ -5310,7 +5332,7 @@ def sternenatoll():
     c.rect(2, 2, W - 4, 15, GRASS)          # grassy inside of the atoll, sandy beach only in the south
     c.stamp(4, 3, POKECENTER)               # door (5, 6)
     c.stamp(9, 3, MART)                     # door (10, 6)
-    c.stamp(20, 3, HOUSE_SMALL)             # door (21, 6)
+    c.stamp(20, 3, HUT_B)                   # door (21, 6)
     # a lagoon in the middle of the atoll
     patch(c, 10, 9, 10, 5, POND)
     for x, y in ((4, 10), (24, 10), (7, 14), (23, 14), (16, 7), (6, 9), (22, 9)):

@@ -400,7 +400,32 @@ u16 HalunaAutotest_Keys(u16 real)
         if (f >= 2610 && f < 2613) keys = A_BUTTON;
         if (f == 2660) ScreenDump("smash_cutin");
         if (f == 2900) { LOG("pad: rock smashed %d (FLAG_TEMP_11)", FlagGet(FLAG_TEMP_11)); ScreenDump("smash_after"); }
-        if (f > 2910) { sT.mode = MODE_DONE; sT.modeFrames = 0; }
+        // island huts: look at Perlendorf and Muschelbucht, then walk into the player's hut
+        if (f == 2920)
+        {
+            SetWarpDestination(MAP_GROUP(MAP_HALUNA_PERLENDORF), MAP_NUM(MAP_HALUNA_PERLENDORF), WARP_ID_NONE, 8, 17);
+            DoWarp();
+        }
+        if (f == 3150) ScreenDump("huts_perlendorf");
+        if (f == 3160)
+        {
+            SetWarpDestination(MAP_GROUP(MAP_HALUNA_MUSCHELBUCHT), MAP_NUM(MAP_HALUNA_MUSCHELBUCHT), WARP_ID_NONE, 5, 8);
+            DoWarp();
+        }
+        if (f == 3390) ScreenDump("huts_muschelbucht");
+        if (f >= 3400 && f < 3410) keys = DPAD_UP;
+        if (f == 3700)
+        {
+            LOG("huts: after the door at map %d.%d %d,%d", gSaveBlock1Ptr->location.mapGroup, gSaveBlock1Ptr->location.mapNum, PX(), PY());
+            ScreenDump("huts_inside");
+        }
+        if (f >= 3710 && f < 3730) keys = DPAD_DOWN;
+        if (f == 4050)
+        {
+            LOG("huts: back out at map %d.%d %d,%d", gSaveBlock1Ptr->location.mapGroup, gSaveBlock1Ptr->location.mapNum, PX(), PY());
+            ScreenDump("huts_out");
+        }
+        if (f > 4060) { sT.mode = MODE_DONE; sT.modeFrames = 0; }
         break;
     }
 
