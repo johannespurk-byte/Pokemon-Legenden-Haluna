@@ -33,7 +33,7 @@ def p(*a):
 def patch():
     if PILOT_NAME == "trial":
         patch_trial()
-    if PILOT_NAME in ("trial", "battle", "boss"):
+    if PILOT_NAME in ("trial", "battle", "boss", "gimmick"):
         no_level_scaling()
     s = open(p("src/main.c")).read()
     a = "    u16 keyInput = REG_KEYINPUT ^ KEYS_MASK;\n"

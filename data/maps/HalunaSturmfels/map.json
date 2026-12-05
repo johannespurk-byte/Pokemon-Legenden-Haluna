@@ -114,8 +114,8 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_HALUNA_ITEM",
-      "x": 25,
-      "y": 26,
+      "x": 15,
+      "y": 5,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
       "movement_range_x": 0,
@@ -127,8 +127,8 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_HALUNA_ITEM",
-      "x": 20,
-      "y": 5,
+      "x": 8,
+      "y": 25,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
       "movement_range_x": 0,
@@ -140,8 +140,8 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_HALUNA_ITEM",
-      "x": 8,
-      "y": 8,
+      "x": 6,
+      "y": 14,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
       "movement_range_x": 0,
@@ -150,6 +150,32 @@
       "trainer_sight_or_berry_tree_id": "ITEM_ETHER",
       "script": "Common_EventScript_FindItem",
       "flag": "FLAG_ITEM_RUSTBORO_CITY_X_DEFEND"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_HALUNA_ITEM",
+      "x": 7,
+      "y": 9,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "ITEM_ELECTRIUM_Z",
+      "script": "Common_EventScript_FindItem",
+      "flag": "FLAG_ITEM_ROUTE_121_REVIVE"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_HALUNA_ITEM",
+      "x": 28,
+      "y": 24,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "ITEM_EELEKTROSSITE",
+      "script": "Common_EventScript_FindItem",
+      "flag": "FLAG_ITEM_ROUTE_120_REVIVE"
     }
   ],
   "warp_events": [],
@@ -157,19 +183,35 @@
   "bg_events": [
     {
       "type": "hidden_item",
-      "x": 27,
-      "y": 9,
+      "x": 13,
+      "y": 17,
       "elevation": 3,
       "item": "ITEM_HYPER_POTION",
       "flag": "FLAG_HIDDEN_ITEM_UNDERWATER_127_STAR_PIECE"
     },
     {
       "type": "hidden_item",
-      "x": 15,
-      "y": 10,
+      "x": 25,
+      "y": 8,
       "elevation": 3,
       "item": "ITEM_REVIVE",
       "flag": "FLAG_HIDDEN_ITEM_UNDERWATER_127_HP_UP"
+    },
+    {
+      "type": "hidden_item",
+      "x": 29,
+      "y": 14,
+      "elevation": 3,
+      "item": "ITEM_ELECTRIC_TERA_SHARD",
+      "flag": "FLAG_HIDDEN_ITEM_ROUTE_123_PP_UP"
+    },
+    {
+      "type": "hidden_item",
+      "x": 10,
+      "y": 12,
+      "elevation": 3,
+      "item": "ITEM_FLYING_TERA_SHARD",
+      "flag": "FLAG_HIDDEN_ITEM_ROUTE_113_NUGGET"
     }
   ]
 }

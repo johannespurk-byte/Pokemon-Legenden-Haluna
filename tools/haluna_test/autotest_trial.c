@@ -4,6 +4,7 @@
 // trial (captain, king too early, trial trainers, totem too early, king, totem, seal) and
 // logs every text box, battle and flag state via mGBA's debug log, then exits with swi 3.
 #include "global.h"
+#include "item.h"
 #include "main.h"
 #include "battle.h"
 #include "battle_main.h"
@@ -99,6 +100,7 @@ static void LogFlags(const char *tag)
         tag, FlagGet(FLAG_HALUNA_TRIAL_1), FlagGet(FLAG_BADGE01_GET), FlagGet(FLAG_DEFEATED_RUSTBORO_GYM),
         FlagGet(FLAG_RECEIVED_TM_ROCK_TOMB), TFlag(TRAINER_JOSH), TFlag(TRAINER_TOMMY), TFlag(TRAINER_MARC),
         TFlag(TRAINER_ROXANNE_1));
+    LOG("  [%s] z-ring=%d waterium=%d", tag, CheckBagHasItem(ITEM_Z_POWER_RING, 1), CheckBagHasItem(ITEM_WATERIUM_Z, 1));
 }
 
 static void LogText(void)

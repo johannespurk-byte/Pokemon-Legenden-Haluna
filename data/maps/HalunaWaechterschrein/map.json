@@ -82,8 +82,8 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_HALUNA_ITEM",
-      "x": 20,
-      "y": 8,
+      "x": 3,
+      "y": 21,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
       "movement_range_x": 0,
@@ -95,8 +95,8 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_HALUNA_ITEM",
-      "x": 11,
-      "y": 2,
+      "x": 20,
+      "y": 8,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
       "movement_range_x": 0,
@@ -108,8 +108,8 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_HALUNA_ITEM",
-      "x": 20,
-      "y": 17,
+      "x": 6,
+      "y": 8,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
       "movement_range_x": 0,
@@ -118,6 +118,32 @@
       "trainer_sight_or_berry_tree_id": "ITEM_FULL_RESTORE",
       "script": "Common_EventScript_FindItem",
       "flag": "FLAG_ITEM_ROUTE_104_POKE_BALL"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_HALUNA_ITEM",
+      "x": 20,
+      "y": 17,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "ITEM_TAPUNIUM_Z",
+      "script": "Common_EventScript_FindItem",
+      "flag": "FLAG_ITEM_MT_PYRE_4F_SEA_INCENSE"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_HALUNA_ITEM",
+      "x": 15,
+      "y": 2,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "ITEM_DRAMPANITE",
+      "script": "Common_EventScript_FindItem",
+      "flag": "FLAG_ITEM_MT_PYRE_2F_ULTRA_BALL"
     }
   ],
   "warp_events": [
@@ -133,19 +159,35 @@
   "bg_events": [
     {
       "type": "hidden_item",
-      "x": 3,
-      "y": 13,
+      "x": 13,
+      "y": 19,
       "elevation": 3,
       "item": "ITEM_STAR_PIECE",
       "flag": "FLAG_HIDDEN_ITEM_MT_PYRE_EXTERIOR_ULTRA_BALL"
     },
     {
       "type": "hidden_item",
-      "x": 10,
-      "y": 16,
+      "x": 14,
+      "y": 10,
       "elevation": 3,
       "item": "ITEM_RARE_CANDY",
       "flag": "FLAG_HIDDEN_ITEM_ROUTE_113_TM_DOUBLE_TEAM"
+    },
+    {
+      "type": "hidden_item",
+      "x": 11,
+      "y": 7,
+      "elevation": 3,
+      "item": "ITEM_STELLAR_TERA_SHARD",
+      "flag": "FLAG_HIDDEN_ITEM_ROUTE_128_HEART_SCALE_1"
+    },
+    {
+      "type": "hidden_item",
+      "x": 9,
+      "y": 11,
+      "elevation": 3,
+      "item": "ITEM_PSYCHIC_TERA_SHARD",
+      "flag": "FLAG_HIDDEN_ITEM_ROUTE_109_HEART_SCALE_3"
     }
   ]
 }

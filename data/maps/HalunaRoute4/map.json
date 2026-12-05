@@ -124,8 +124,8 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_HALUNA_ITEM",
-      "x": 9,
-      "y": 14,
+      "x": 6,
+      "y": 28,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
       "movement_range_x": 0,
@@ -137,8 +137,8 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_HALUNA_ITEM",
-      "x": 7,
-      "y": 28,
+      "x": 11,
+      "y": 14,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
       "movement_range_x": 0,
@@ -147,6 +147,19 @@
       "trainer_sight_or_berry_tree_id": "ITEM_X_ATTACK",
       "script": "Common_EventScript_FindItem",
       "flag": "FLAG_ITEM_ROUTE_115_TM_FOCUS_PUNCH"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_HALUNA_ITEM",
+      "x": 9,
+      "y": 14,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "ITEM_POISONIUM_Z",
+      "script": "Common_EventScript_FindItem",
+      "flag": "FLAG_ITEM_ARTISAN_CAVE_1F_CARBOS"
     }
   ],
   "warp_events": [],

@@ -29,6 +29,11 @@ HalunaSternhafen_Arena_EventScript_GiveTM::
 	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
 	setflag FLAG_RECEIVED_TM_CALM_MIND
 	msgbox HalunaSternhafen_Arena_Text_ExplainTM, MSGBOX_DEFAULT
+	msgbox HalunaSternhafen_Arena_Text_GiftZ, MSGBOX_DEFAULT
+	giveitem ITEM_PSYCHIUM_Z
+	msgbox HalunaSternhafen_Arena_Text_GiftTeraOrb, MSGBOX_DEFAULT
+	giveitem ITEM_TERA_ORB
+	setflag FLAG_HALUNA_TERA_ORB_CHARGED
 	setflag FLAG_RECEIVED_HM_DIVE
 	setvar VAR_0x8004, HALUNA_RIDE_RELICANTH
 	call Common_EventScript_HalunaRegisterRide
@@ -253,3 +258,18 @@ HalunaSternhafen_Arena_Text_LeaderBeaten:
 	.string "Strong! But your trial isn't over yet.\p"
 	.string "The TOTEM POKéMON awaits at the altar.\p"
 	.string "Defeat it, and my seal is yours!$"
+
+HalunaSternhafen_Arena_Text_GiftZ:
+	.string "The stars wanted you to have this\n"
+	.string "PSYCHIUM Z for Psychic-type moves.$"
+
+HalunaSternhafen_Arena_Text_GiftTeraOrb:
+	.string "And this TERA ORB fell from the sky\n"
+	.string "over Star Harbor long ago.\p"
+	.string "With it, one Pokémon per battle can\n"
+	.string "Terastallize and take on its TERA TYPE.\p"
+	.string "The orb recharges whenever your\n"
+	.string "Pokémon are fully healed.\p"
+	.string "TERA SHARDS from the islands can\n"
+	.string "change a Pokémon's TERA TYPE.$"
+

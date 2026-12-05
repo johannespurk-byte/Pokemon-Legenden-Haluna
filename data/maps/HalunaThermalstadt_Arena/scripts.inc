@@ -29,6 +29,8 @@ HalunaThermalstadt_Arena_EventScript_GiveTM::
 	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
 	setflag FLAG_RECEIVED_TM_OVERHEAT
 	msgbox HalunaThermalstadt_Arena_Text_ExplainTM, MSGBOX_DEFAULT
+	msgbox HalunaThermalstadt_Arena_Text_GiftZ, MSGBOX_DEFAULT
+	giveitem ITEM_FIRIUM_Z
 	goto_if_set FLAG_RECEIVED_HM_FLY, HalunaThermalstadt_Arena_EventScript_End
 	msgbox HalunaThermalstadt_Arena_Text_ExplainHM, MSGBOX_DEFAULT
 	setflag FLAG_RECEIVED_HM_FLY
@@ -259,3 +261,8 @@ HalunaThermalstadt_Arena_Text_LeaderBeaten:
 	.string "Strong! But your trial isn't over yet.\p"
 	.string "The TOTEM POKéMON awaits at the altar.\p"
 	.string "Defeat it, and my seal is yours!$"
+
+HalunaThermalstadt_Arena_Text_GiftZ:
+	.string "Here, the FIRIUM Z! Let the flames\n"
+	.string "of a Fire-type move blaze as a Z-MOVE!$"
+

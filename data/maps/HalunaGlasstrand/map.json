@@ -88,8 +88,8 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_HALUNA_ITEM",
-      "x": 8,
-      "y": 20,
+      "x": 5,
+      "y": 17,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
       "movement_range_x": 0,
@@ -101,8 +101,8 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_HALUNA_ITEM",
-      "x": 22,
-      "y": 8,
+      "x": 8,
+      "y": 20,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
       "movement_range_x": 0,
@@ -114,8 +114,8 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_HALUNA_ITEM",
-      "x": 5,
-      "y": 17,
+      "x": 24,
+      "y": 10,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
       "movement_range_x": 0,
@@ -124,6 +124,45 @@
       "trainer_sight_or_berry_tree_id": "ITEM_MAX_REPEL",
       "script": "Common_EventScript_FindItem",
       "flag": "FLAG_ITEM_METEOR_FALLS_1F_1R_TM_IRON_TAIL"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_HALUNA_ITEM",
+      "x": 7,
+      "y": 8,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "ITEM_STEELIUM_Z",
+      "script": "Common_EventScript_FindItem",
+      "flag": "FLAG_ITEM_ROUTE_119_ELIXIR_2"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_HALUNA_ITEM",
+      "x": 14,
+      "y": 20,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "ITEM_PYROARITE",
+      "script": "Common_EventScript_FindItem",
+      "flag": "FLAG_ITEM_ROUTE_116_POTION"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_HALUNA_ITEM",
+      "x": 12,
+      "y": 4,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "ITEM_GOLISOPITE",
+      "script": "Common_EventScript_FindItem",
+      "flag": "FLAG_ITEM_ROUTE_115_HEAL_POWDER"
     }
   ],
   "warp_events": [],
@@ -131,19 +170,27 @@
   "bg_events": [
     {
       "type": "hidden_item",
-      "x": 11,
-      "y": 11,
+      "x": 22,
+      "y": 14,
       "elevation": 3,
       "item": "ITEM_BIG_PEARL",
       "flag": "FLAG_HIDDEN_ITEM_UNDERWATER_127_HEART_SCALE"
     },
     {
       "type": "hidden_item",
-      "x": 21,
-      "y": 18,
+      "x": 16,
+      "y": 9,
       "elevation": 3,
       "item": "ITEM_NUGGET",
       "flag": "FLAG_HIDDEN_ITEM_UNDERWATER_127_RED_SHARD"
+    },
+    {
+      "type": "hidden_item",
+      "x": 21,
+      "y": 20,
+      "elevation": 3,
+      "item": "ITEM_STEEL_TERA_SHARD",
+      "flag": "FLAG_HIDDEN_ITEM_ROUTE_115_HEART_SCALE"
     }
   ]
 }

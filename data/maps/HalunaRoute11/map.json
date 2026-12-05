@@ -80,7 +80,7 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_HALUNA_ITEM",
-      "x": 7,
+      "x": 8,
       "y": 12,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",

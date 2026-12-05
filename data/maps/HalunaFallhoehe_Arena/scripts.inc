@@ -29,6 +29,26 @@ HalunaFallhoehe_Arena_EventScript_GiveTM::
 	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
 	setflag FLAG_RECEIVED_TM_AERIAL_ACE
 	msgbox HalunaFallhoehe_Arena_Text_ExplainTM, MSGBOX_DEFAULT
+	msgbox HalunaFallhoehe_Arena_Text_GiftZ, MSGBOX_DEFAULT
+	giveitem ITEM_FLYINIUM_Z
+	msgbox HalunaFallhoehe_Arena_Text_GiftMegaRing, MSGBOX_DEFAULT
+	giveitem ITEM_MEGA_RING
+	switch VAR_HALUNA_PARTNER
+	case 4, HalunaFallhoehe_Arena_EventScript_GiftPartnerMega_1_0
+	case 5, HalunaFallhoehe_Arena_EventScript_GiftPartnerMega_1_1
+	case 6, HalunaFallhoehe_Arena_EventScript_GiftPartnerMega_1_2
+	case 7, HalunaFallhoehe_Arena_EventScript_GiftPartnerMega_2_0
+	case 9, HalunaFallhoehe_Arena_EventScript_GiftPartnerMega_2_2
+	case 10, HalunaFallhoehe_Arena_EventScript_GiftPartnerMega_3_0
+	case 11, HalunaFallhoehe_Arena_EventScript_GiftPartnerMega_3_1
+	case 12, HalunaFallhoehe_Arena_EventScript_GiftPartnerMega_3_2
+	case 17, HalunaFallhoehe_Arena_EventScript_GiftPartnerMega_5_1
+	case 19, HalunaFallhoehe_Arena_EventScript_GiftPartnerMega_6_0
+	case 20, HalunaFallhoehe_Arena_EventScript_GiftPartnerMega_6_1
+	case 21, HalunaFallhoehe_Arena_EventScript_GiftPartnerMega_6_2
+	case 28, HalunaFallhoehe_Arena_EventScript_GiftPartnerMega_9_0
+	goto HalunaFallhoehe_Arena_EventScript_GiftPartnerMega_Done
+HalunaFallhoehe_Arena_EventScript_GiftPartnerMega_Done:
 	setflag FLAG_RECEIVED_HM_STRENGTH
 	setvar VAR_0x8004, HALUNA_RIDE_HARIYAMA
 	call Common_EventScript_HalunaRegisterRide
@@ -249,3 +269,87 @@ HalunaFallhoehe_Arena_Text_LeaderBeaten:
 	.string "Strong! But your trial isn't over yet.\p"
 	.string "The TOTEM POKéMON awaits at the altar.\p"
 	.string "Defeat it, and my seal is yours!$"
+
+HalunaFallhoehe_Arena_EventScript_GiftPartnerMega_1_0::
+	msgbox HalunaFallhoehe_Arena_Text_GiftPartnerMega, MSGBOX_DEFAULT
+	giveitem ITEM_VENUSAURITE
+	goto HalunaFallhoehe_Arena_EventScript_GiftPartnerMega_Done
+
+HalunaFallhoehe_Arena_EventScript_GiftPartnerMega_1_1::
+	msgbox HalunaFallhoehe_Arena_Text_GiftPartnerMega, MSGBOX_DEFAULT
+	giveitem ITEM_CHARIZARDITE_X
+	giveitem ITEM_CHARIZARDITE_Y
+	goto HalunaFallhoehe_Arena_EventScript_GiftPartnerMega_Done
+
+HalunaFallhoehe_Arena_EventScript_GiftPartnerMega_1_2::
+	msgbox HalunaFallhoehe_Arena_Text_GiftPartnerMega, MSGBOX_DEFAULT
+	giveitem ITEM_BLASTOISINITE
+	goto HalunaFallhoehe_Arena_EventScript_GiftPartnerMega_Done
+
+HalunaFallhoehe_Arena_EventScript_GiftPartnerMega_2_0::
+	msgbox HalunaFallhoehe_Arena_Text_GiftPartnerMega, MSGBOX_DEFAULT
+	giveitem ITEM_MEGANIUMITE
+	goto HalunaFallhoehe_Arena_EventScript_GiftPartnerMega_Done
+
+HalunaFallhoehe_Arena_EventScript_GiftPartnerMega_2_2::
+	msgbox HalunaFallhoehe_Arena_Text_GiftPartnerMega, MSGBOX_DEFAULT
+	giveitem ITEM_FERALIGITE
+	goto HalunaFallhoehe_Arena_EventScript_GiftPartnerMega_Done
+
+HalunaFallhoehe_Arena_EventScript_GiftPartnerMega_3_0::
+	msgbox HalunaFallhoehe_Arena_Text_GiftPartnerMega, MSGBOX_DEFAULT
+	giveitem ITEM_SCEPTILITE
+	goto HalunaFallhoehe_Arena_EventScript_GiftPartnerMega_Done
+
+HalunaFallhoehe_Arena_EventScript_GiftPartnerMega_3_1::
+	msgbox HalunaFallhoehe_Arena_Text_GiftPartnerMega, MSGBOX_DEFAULT
+	giveitem ITEM_BLAZIKENITE
+	goto HalunaFallhoehe_Arena_EventScript_GiftPartnerMega_Done
+
+HalunaFallhoehe_Arena_EventScript_GiftPartnerMega_3_2::
+	msgbox HalunaFallhoehe_Arena_Text_GiftPartnerMega, MSGBOX_DEFAULT
+	giveitem ITEM_SWAMPERTITE
+	goto HalunaFallhoehe_Arena_EventScript_GiftPartnerMega_Done
+
+HalunaFallhoehe_Arena_EventScript_GiftPartnerMega_5_1::
+	msgbox HalunaFallhoehe_Arena_Text_GiftPartnerMega, MSGBOX_DEFAULT
+	giveitem ITEM_EMBOARITE
+	goto HalunaFallhoehe_Arena_EventScript_GiftPartnerMega_Done
+
+HalunaFallhoehe_Arena_EventScript_GiftPartnerMega_6_0::
+	msgbox HalunaFallhoehe_Arena_Text_GiftPartnerMega, MSGBOX_DEFAULT
+	giveitem ITEM_CHESNAUGHTITE
+	goto HalunaFallhoehe_Arena_EventScript_GiftPartnerMega_Done
+
+HalunaFallhoehe_Arena_EventScript_GiftPartnerMega_6_1::
+	msgbox HalunaFallhoehe_Arena_Text_GiftPartnerMega, MSGBOX_DEFAULT
+	giveitem ITEM_DELPHOXITE
+	goto HalunaFallhoehe_Arena_EventScript_GiftPartnerMega_Done
+
+HalunaFallhoehe_Arena_EventScript_GiftPartnerMega_6_2::
+	msgbox HalunaFallhoehe_Arena_Text_GiftPartnerMega, MSGBOX_DEFAULT
+	giveitem ITEM_GRENINJITE
+	goto HalunaFallhoehe_Arena_EventScript_GiftPartnerMega_Done
+
+HalunaFallhoehe_Arena_EventScript_GiftPartnerMega_9_0::
+	msgbox HalunaFallhoehe_Arena_Text_GiftPartnerMega, MSGBOX_DEFAULT
+	giveitem ITEM_RAICHUNITE_X
+	giveitem ITEM_RAICHUNITE_Y
+	goto HalunaFallhoehe_Arena_EventScript_GiftPartnerMega_Done
+HalunaFallhoehe_Arena_Text_GiftZ:
+	.string "This FLYINIUM Z belongs to you now.\n"
+	.string "It lifts a Flying-type move skyward!$"
+
+HalunaFallhoehe_Arena_Text_GiftMegaRing:
+	.string "One more thing. This MEGA RING was\n"
+	.string "found in old ruins on the islands.\p"
+	.string "If a Pokémon holds its MEGA STONE,\n"
+	.string "it can Mega Evolve once a battle.\p"
+	.string "MEGA STONES are hidden all over\n"
+	.string "the islands, often near the Pokémon\l"
+	.string "they belong to. Keep your eyes open!$"
+
+HalunaFallhoehe_Arena_Text_GiftPartnerMega:
+	.string "Your partner's line can Mega Evolve!\n"
+	.string "Its MEGA STONE is yours, too.$"
+

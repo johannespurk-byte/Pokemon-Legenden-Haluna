@@ -29,6 +29,18 @@ HalunaPalmenhain_Arena_EventScript_GiveTM::
 	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
 	setflag FLAG_RECEIVED_TM_ROCK_TOMB
 	msgbox HalunaPalmenhain_Arena_Text_ExplainTM, MSGBOX_DEFAULT
+	msgbox HalunaPalmenhain_Arena_Text_GiftZRing, MSGBOX_DEFAULT
+	giveitem ITEM_Z_POWER_RING
+	msgbox HalunaPalmenhain_Arena_Text_GiftZ, MSGBOX_DEFAULT
+	giveitem ITEM_WATERIUM_Z
+	switch VAR_HALUNA_PARTNER
+	case 1, HalunaPalmenhain_Arena_EventScript_GiftPartnerZ_0_0
+	case 2, HalunaPalmenhain_Arena_EventScript_GiftPartnerZ_0_1
+	case 3, HalunaPalmenhain_Arena_EventScript_GiftPartnerZ_0_2
+	case 28, HalunaPalmenhain_Arena_EventScript_GiftPartnerZ_9_0
+	case 29, HalunaPalmenhain_Arena_EventScript_GiftPartnerZ_9_1
+	goto HalunaPalmenhain_Arena_EventScript_GiftPartnerZ_Done
+HalunaPalmenhain_Arena_EventScript_GiftPartnerZ_Done:
 	release
 	end
 
@@ -255,3 +267,44 @@ HalunaPalmenhain_Arena_Text_LeaderBeaten:
 	.string "Strong! But your trial isn't over yet.\p"
 	.string "The TOTEM POKéMON awaits at the altar.\p"
 	.string "Defeat it, and my seal is yours!$"
+
+HalunaPalmenhain_Arena_EventScript_GiftPartnerZ_0_0::
+	msgbox HalunaPalmenhain_Arena_Text_GiftPartnerZ, MSGBOX_DEFAULT
+	giveitem ITEM_DECIDIUM_Z
+	goto HalunaPalmenhain_Arena_EventScript_GiftPartnerZ_Done
+
+HalunaPalmenhain_Arena_EventScript_GiftPartnerZ_0_1::
+	msgbox HalunaPalmenhain_Arena_Text_GiftPartnerZ, MSGBOX_DEFAULT
+	giveitem ITEM_INCINIUM_Z
+	goto HalunaPalmenhain_Arena_EventScript_GiftPartnerZ_Done
+
+HalunaPalmenhain_Arena_EventScript_GiftPartnerZ_0_2::
+	msgbox HalunaPalmenhain_Arena_Text_GiftPartnerZ, MSGBOX_DEFAULT
+	giveitem ITEM_PRIMARIUM_Z
+	goto HalunaPalmenhain_Arena_EventScript_GiftPartnerZ_Done
+
+HalunaPalmenhain_Arena_EventScript_GiftPartnerZ_9_0::
+	msgbox HalunaPalmenhain_Arena_Text_GiftPartnerZ, MSGBOX_DEFAULT
+	giveitem ITEM_PIKANIUM_Z
+	goto HalunaPalmenhain_Arena_EventScript_GiftPartnerZ_Done
+
+HalunaPalmenhain_Arena_EventScript_GiftPartnerZ_9_1::
+	msgbox HalunaPalmenhain_Arena_Text_GiftPartnerZ, MSGBOX_DEFAULT
+	giveitem ITEM_EEVIUM_Z
+	goto HalunaPalmenhain_Arena_EventScript_GiftPartnerZ_Done
+HalunaPalmenhain_Arena_Text_GiftZRing:
+	.string "This Z-RING is a gift from the island\n"
+	.string "elders to every trial goer.\p"
+	.string "When your Pokémon holds a Z-CRYSTAL,\n"
+	.string "it can unleash a Z-MOVE once a battle!$"
+
+HalunaPalmenhain_Arena_Text_GiftZ:
+	.string "And this WATERIUM Z is proof that you\n"
+	.string "passed my grand trial.\p"
+	.string "Give it to a Pokémon that knows a\n"
+	.string "Water-type move!$"
+
+HalunaPalmenhain_Arena_Text_GiftPartnerZ:
+	.string "Oh, and your partner should have its\n"
+	.string "very own Z-CRYSTAL. Here you go!$"
+

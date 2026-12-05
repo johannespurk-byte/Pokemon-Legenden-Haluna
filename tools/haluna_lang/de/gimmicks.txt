@@ -1,0 +1,43 @@
+# Mega Evolution, Z-Moves and Terastallization (German): gifts of the island seals, Tera Shards.
+
+HalunaPalmenhain_Arena_Text_GiftZRing
+Diesen Z-RING schenken die Ältesten\nallen, die die Prüfungen antreten.\pHält dein Pokémon einen Z-KRISTALL,\nkann es einmal im Kampf\leine Z-ATTACKE einsetzen!
+
+HalunaPalmenhain_Arena_Text_GiftZ
+Und dieses AQUIUM Z beweist, dass du\nmeine große Prüfung bestanden hast.\pGib es einem Pokémon, das eine\nWasser-Attacke kennt!
+
+HalunaPalmenhain_Arena_Text_GiftPartnerZ
+Ach ja, dein Partner braucht seinen\nganz eigenen Z-KRISTALL. Bitte sehr!
+
+HalunaAschental_Arena_Text_GiftZ
+Nimm auch dieses TERRIUM Z.\pEs macht aus einer Boden-Attacke\neine gewaltige Z-ATTACKE!
+
+HalunaThermalstadt_Arena_Text_GiftZ
+Hier, das PYRIUM Z! Lass eine\nFeuer-Attacke als Z-ATTACKE lodern!
+
+HalunaFallhoehe_Arena_Text_GiftZ
+Dieses AERIUM Z gehört jetzt dir.\nEs trägt Flug-Attacken himmelwärts!
+
+HalunaFallhoehe_Arena_Text_GiftMegaRing
+Noch etwas. Dieser MEGA-RING wurde in\nalten Ruinen auf den Inseln gefunden.\pHält ein Pokémon seinen MEGASTEIN,\nkann es sich einmal im Kampf\lmega-entwickeln.\pMEGASTEINE liegen überall auf den\nInseln, oft nahe bei den Pokémon,\lzu denen sie gehören. Halt die Augen\loffen!
+
+HalunaFallhoehe_Arena_Text_GiftPartnerMega
+Die Linie deines Partners kann sich\nmega-entwickeln! Hier, sein MEGASTEIN.
+
+HalunaLianendorf_Arena_Text_GiftZ
+Nimm auch das BOTANIUM Z. Pflanzen-\nAttacken erblühen zu Z-ATTACKEN!
+
+HalunaDuenenposten_Arena_Text_GiftZ
+Dieses PETRIUM Z ist hart wie Stein.\nEs verstärkt eine Gestein-Attacke!
+
+HalunaSternhafen_Arena_Text_GiftZ
+Die Sterne wollten, dass du dieses\nPSIUM Z für Psycho-Attacken bekommst.
+
+HalunaSternhafen_Arena_Text_GiftTeraOrb
+Und dieser TERAKRISTALL-ORB fiel vor\nlanger Zeit über Sternhafen herab.\pDamit kann sich ein Pokémon pro Kampf\nterakristallisieren und seinen\lTERA-TYP annehmen.\pDer Orb lädt sich auf, sobald deine\nPokémon vollständig geheilt werden.\pTERA-STÜCKE von den Inseln ändern\nden TERA-TYP eines Pokémon.
+
+HalunaPerlendorf_Arena_Text_GiftZ
+Zum Schluss das SYLPHIUM Z. Möge es\ndeine Fee-Attacken erstrahlen lassen!
+
+sText_TeraTypeChanged
+Der Tera-Typ von {STR_VAR_1}\nist jetzt {STR_VAR_2}!{PAUSE_UNTIL_PRESS}

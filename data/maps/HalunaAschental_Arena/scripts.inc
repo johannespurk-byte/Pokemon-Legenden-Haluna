@@ -29,6 +29,8 @@ HalunaAschental_Arena_EventScript_GiveTM::
 	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
 	setflag FLAG_RECEIVED_TM_BULK_UP
 	msgbox HalunaAschental_Arena_Text_ExplainTM, MSGBOX_DEFAULT
+	msgbox HalunaAschental_Arena_Text_GiftZ, MSGBOX_DEFAULT
+	giveitem ITEM_GROUNDIUM_Z
 	goto_if_set FLAG_RECEIVED_HM_ROCK_SMASH, HalunaAschental_Arena_EventScript_End
 	msgbox HalunaAschental_Arena_Text_ExplainHM, MSGBOX_DEFAULT
 	setflag FLAG_RECEIVED_HM_ROCK_SMASH
@@ -259,3 +261,9 @@ HalunaAschental_Arena_Text_LeaderBeaten:
 	.string "Strong! But your trial isn't over yet.\p"
 	.string "The TOTEM POKéMON awaits at the altar.\p"
 	.string "Defeat it, and my seal is yours!$"
+
+HalunaAschental_Arena_Text_GiftZ:
+	.string "Take this GROUNDIUM Z as well.\p"
+	.string "It turns a Ground-type move into\n"
+	.string "a mighty Z-MOVE!$"
+

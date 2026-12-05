@@ -5271,6 +5271,63 @@ static void Task_ClosePartyMenuAfterText(u8 taskId)
     }
 }
 
+// Haluna: a Tera Shard changes a Pokemon's Tera Type (one shard per change)
+static const u8 sText_TeraTypeChanged[] = _("{STR_VAR_1}'s Tera Type\nbecame {STR_VAR_2}!{PAUSE_UNTIL_PRESS}");
+
+static enum Type TeraShardType(enum Item item)
+{
+    if (item == ITEM_STELLAR_TERA_SHARD)
+        return TYPE_STELLAR;
+    switch (item)
+    {
+    case ITEM_BUG_TERA_SHARD:      return TYPE_BUG;
+    case ITEM_DARK_TERA_SHARD:     return TYPE_DARK;
+    case ITEM_DRAGON_TERA_SHARD:   return TYPE_DRAGON;
+    case ITEM_ELECTRIC_TERA_SHARD: return TYPE_ELECTRIC;
+    case ITEM_FAIRY_TERA_SHARD:    return TYPE_FAIRY;
+    case ITEM_FIGHTING_TERA_SHARD: return TYPE_FIGHTING;
+    case ITEM_FIRE_TERA_SHARD:     return TYPE_FIRE;
+    case ITEM_FLYING_TERA_SHARD:   return TYPE_FLYING;
+    case ITEM_GHOST_TERA_SHARD:    return TYPE_GHOST;
+    case ITEM_GRASS_TERA_SHARD:    return TYPE_GRASS;
+    case ITEM_GROUND_TERA_SHARD:   return TYPE_GROUND;
+    case ITEM_ICE_TERA_SHARD:      return TYPE_ICE;
+    case ITEM_POISON_TERA_SHARD:   return TYPE_POISON;
+    case ITEM_PSYCHIC_TERA_SHARD:  return TYPE_PSYCHIC;
+    case ITEM_ROCK_TERA_SHARD:     return TYPE_ROCK;
+    case ITEM_STEEL_TERA_SHARD:    return TYPE_STEEL;
+    case ITEM_WATER_TERA_SHARD:    return TYPE_WATER;
+    default:                       return TYPE_NORMAL;
+    }
+}
+
+void ItemUseCB_TeraShard(u8 taskId, TaskFunc task)
+{
+    struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][gPartyMenu.slotId];
+    enum Item item = gSpecialVar_ItemId;
+    enum Type type = TeraShardType(item);
+
+    if (GetMonData(mon, MON_DATA_IS_EGG) || GetMonData(mon, MON_DATA_TERA_TYPE) == type)
+    {
+        gPartyMenuUseExitCallback = FALSE;
+        PlaySE(SE_SELECT);
+        DisplayPartyMenuMessage(gText_WontHaveEffect, TRUE);
+        ScheduleBgCopyTilemapToVram(2);
+        gTasks[taskId].func = task;
+        return;
+    }
+    gPartyMenuUseExitCallback = TRUE;
+    PlaySE(SE_USE_ITEM);
+    RemoveBagItem(item, 1);
+    SetMonData(mon, MON_DATA_TERA_TYPE, &type);
+    GetMonNickname(mon, gStringVar1);
+    StringCopy(gStringVar2, HalunaLang_Translate(gTypesInfo[type].name));
+    StringExpandPlaceholders(gStringVar4, HalunaLang_Translate(sText_TeraTypeChanged));
+    DisplayPartyMenuMessage(gStringVar4, TRUE);
+    ScheduleBgCopyTilemapToVram(2);
+    gTasks[taskId].func = task;
+}
+
 void ItemUseCB_ResetEVs(u8 taskId, TaskFunc task)
 {
     struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][gPartyMenu.slotId];

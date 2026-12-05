@@ -137,8 +137,8 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_HALUNA_ITEM",
-      "x": 24,
-      "y": 9,
+      "x": 34,
+      "y": 19,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
       "movement_range_x": 0,
@@ -154,8 +154,8 @@
   "bg_events": [
     {
       "type": "hidden_item",
-      "x": 34,
-      "y": 19,
+      "x": 24,
+      "y": 9,
       "elevation": 3,
       "item": "ITEM_HYPER_POTION",
       "flag": "FLAG_HIDDEN_ITEM_UNDERWATER_126_HEART_SCALE"

@@ -29,6 +29,8 @@ HalunaPerlendorf_Arena_EventScript_GiveTM::
 	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
 	setflag FLAG_RECEIVED_TM_WATER_PULSE
 	msgbox HalunaPerlendorf_Arena_Text_ExplainTM, MSGBOX_DEFAULT
+	msgbox HalunaPerlendorf_Arena_Text_GiftZ, MSGBOX_DEFAULT
+	giveitem ITEM_FAIRIUM_Z
 	setflag FLAG_RECEIVED_HM_WATERFALL
 	setvar VAR_0x8004, HALUNA_RIDE_GYARADOS
 	call Common_EventScript_HalunaRegisterRide
@@ -258,3 +260,8 @@ HalunaPerlendorf_Arena_Text_LeaderBeaten:
 	.string "Strong! But your trial isn't over yet.\p"
 	.string "The TOTEM POKéMON awaits at the altar.\p"
 	.string "Defeat it, and my seal is yours!$"
+
+HalunaPerlendorf_Arena_Text_GiftZ:
+	.string "Last, the FAIRIUM Z. May it make your\n"
+	.string "Fairy-type moves shine!$"
+

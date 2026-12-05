@@ -45,7 +45,7 @@ ASM_SOURCES = ["data/maps/Haluna*/scripts.inc", "data/scripts/haluna*.inc", "dat
                "data/scripts/field_move_scripts.inc", "data/scripts/repel.inc",
                "data/scripts/berry_tree.inc", "data/scripts/apricorn_tree.inc", "data/scripts/mart_clerk.inc"]
 C_SOURCES = ["src/haluna_*.c", "src/strings.c", "src/battle_message.c", "src/battle_z_move.c", "src/main_menu.c", "src/option_menu.c",
-             "src/start_menu.c", "src/item_use.c", "src/data/items.h", "src/data/moves_info.h",
+             "src/start_menu.c", "src/item_use.c", "src/party_menu.c", "src/data/items.h", "src/data/moves_info.h",
              "src/data/region_map/region_map_entries.h"]
 
 PLACEHOLDER_WIDTH = {"PLAYER": 42, "RIVAL": 42, "STR_VAR_1": 54, "STR_VAR_2": 54, "STR_VAR_3": 54,

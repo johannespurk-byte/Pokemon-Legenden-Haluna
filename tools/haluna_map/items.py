@@ -19,6 +19,9 @@ import random
 import re
 import sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import gimmicks   # noqa: E402
+
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 
 # map -> tier (story order)
@@ -75,8 +78,9 @@ def defined(prefix, header):
 
 def free_flags():
     fl = open(p("include/constants/flags.h")).read()
-    items = re.findall(r"#define (FLAG_ITEM_\w+)\s", fl)
-    hidden = re.findall(r"#define (FLAG_HIDDEN_ITEM_\w+)\s", fl)
+    # skip the FRLG names that are only defined as 0 in Emerald builds
+    items = [n for n, v in re.findall(r"#define (FLAG_ITEM_\w+)\s+(\S+)", fl) if v != "0"]
+    hidden = [n for n, v in re.findall(r"#define (FLAG_HIDDEN_ITEM_\w+)\s+(\S+)", fl) if v != "0"]
     used = set()
     for path_ in ([os.path.join(p("data/maps"), d, f) for d in os.listdir(p("data/maps")) if d.startswith("Haluna")
                    for f in ("scripts.inc",)]
@@ -117,7 +121,7 @@ def place_all(verbose=True):
 
     st, maps, order, seen = P.main()
     reach = collections.defaultdict(dict)      # map -> (x, y) -> elevation (on land)
-    for (mid, x, y, el, surf) in seen:
+    for (mid, x, y, el, surf) in sorted(seen, key=repr):   # sorted: set order depends on the hash seed
         if mid in TIERS and not surf:
             reach[mid][(x, y)] = el
 
@@ -128,6 +132,7 @@ def place_all(verbose=True):
     vis_flags.reverse()
     hid_flags.reverse()
     report = []
+    missing = []
     for mid in sorted(TIERS, key=lambda k: (TIERS[k], k)):
         tier = TIERS[mid]
         m = P.MAPS[mid]
@@ -178,7 +183,7 @@ def place_all(verbose=True):
             return n
 
         base = components(set())
-        cands = [t for t in tiles if ok(*t)]
+        cands = sorted(t for t in tiles if ok(*t))
         # dead-end score: walls around (more = more hidden), plus distance from the map's paths
         def score(t):
             x, y = t
@@ -229,10 +234,46 @@ def place_all(verbose=True):
                         "flag": hid_flags.pop()})
             report.append(f"  {mid[9:]:28s} hidden {x:2d},{y:2d}  {item}")
 
+        # Mega Stones / Z-Crystals as extra balls, Tera Shards as extra hidden items (gimmicks.py);
+        # placed last so the regular items keep their spots
+        taken = list(balls) + hid
+        for want, kind in ((gimmicks.field_items(mid), "ball"), (gimmicks.shard_items(mid), "hidden")):
+            for item in want:
+                assert item in known, "unknown item " + item
+                spot = None
+                for gap in (6, 4, 3, 2):
+                    for t in cands:
+                        if t in taken or any(abs(t[0] - b[0]) + abs(t[1] - b[1]) < gap for b in taken):
+                            continue
+                        if kind == "ball" and components(balls | {t}) > base:
+                            continue
+                        spot = t
+                        break
+                    if spot:
+                        break
+                if not spot:
+                    missing.append(f"{item} on {mid} ({len(cands)} candidates, {len(taken)} taken)")
+                    continue
+                taken.append(spot)
+                x, y = spot
+                if kind == "ball":
+                    balls.add(spot)
+                    objs.append({
+                        "graphics_id": BALL_GFX, "x": x, "y": y, "elevation": max(1, tiles[(x, y)] or 3),
+                        "movement_type": "MOVEMENT_TYPE_LOOK_AROUND", "movement_range_x": 0, "movement_range_y": 0,
+                        "trainer_type": "TRAINER_TYPE_NONE", "trainer_sight_or_berry_tree_id": item,
+                        "script": "Common_EventScript_FindItem", "flag": vis_flags.pop(0)   # other end: regular flags stay,
+                    })
+                else:
+                    bgs.append({"type": "hidden_item", "x": x, "y": y, "elevation": 3, "item": item,
+                                "flag": hid_flags.pop(0)})
+                report.append(f"  {mid[9:]:28s} {kind:6s} {x:2d},{y:2d}  {item[5:]}")
+
         path_ = p("data", "maps", m["name"], "map.json")
         with open(path_, "w", encoding="utf-8") as f:
             json.dump(m, f, indent=2, ensure_ascii=False)
             f.write("\n")
+    assert not missing, "no spot for " + "; ".join(missing)
     if verbose:
         print("\n".join(report))
         print(f"items: {sum(' ball ' in r for r in report)} balls, {sum(' hidden ' in r for r in report)} hidden")

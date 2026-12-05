@@ -19,6 +19,9 @@ import json
 import os
 import re
 import struct
+import sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import gimmicks   # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 MAP_GROUP = "gMapGroup_Haluna"
@@ -969,6 +972,7 @@ def _starter_scripts():
             out += [f"{P}_EventScript_Give{i}_{j}::",
                     f"\tgivemon SPECIES_{species}, 5",
                     f"\tsetvar VAR_HALUNA_STARTER, {j}",
+                    f"\tsetvar VAR_HALUNA_PARTNER, {1 + i * 3 + j}",
                     f"\tgoto {P}_EventScript_ReceivedStarter", ""]
     out += [f"{P}_Text_WhichRegion:", '\t.string "Aus welcher Region soll dein\\n"',
             '\t.string "Partner stammen?$"', ""]
@@ -4002,6 +4006,7 @@ def trial_scripts(P, scripts):
     """turns gym scripts into an island trial:
     captain's three trial trainers -> king / queen (six Pokemon, smart AI) -> totem Pokemon -> seal"""
     n, town, king, title, defeated, trainers, captain, _, group, species, level, aura, omen = ISLAND_TRIALS[P]
+    scripts = gimmicks.inject(P, scripts)   # Z-Crystals, Mega Ring, Tera Orb after the TM
     trial = f"FLAG_HALUNA_TRIAL_{n}"
     king_id = re.search(rf"^{P}_EventScript_Leader::\n(?:.*\n)*?\ttrainerbattle_single (\w+),", scripts, re.M).group(1)
     checks = "".join(f"\tgoto_if_not_defeated {tr}, {P}_EventScript_{{dest}}\n" for tr in trainers)
@@ -5992,6 +5997,8 @@ def write_map_json(m, layout_id):
     if not os.path.exists(scripts):
         with open(scripts, "w", encoding="utf-8") as f:
             f.write(m["scripts"])
+    elif m["name"] in gimmicks.ARENA_GIFTS:
+        gimmicks.patch_file(scripts, m["name"])   # trial scripts there were hand-edited
 
     gj = path("data", "maps", "map_groups.json")
     with open(gj, encoding="utf-8") as f:

@@ -29,6 +29,8 @@ HalunaLianendorf_Arena_EventScript_GiveTM::
 	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
 	setflag FLAG_RECEIVED_TM_SHOCK_WAVE
 	msgbox HalunaLianendorf_Arena_Text_ExplainTM, MSGBOX_DEFAULT
+	msgbox HalunaLianendorf_Arena_Text_GiftZ, MSGBOX_DEFAULT
+	giveitem ITEM_GRASSIUM_Z
 	release
 	end
 
@@ -251,3 +253,8 @@ HalunaLianendorf_Arena_Text_LeaderBeaten:
 	.string "Strong! But your trial isn't over yet.\p"
 	.string "The TOTEM POKéMON awaits at the altar.\p"
 	.string "Defeat it, and my seal is yours!$"
+
+HalunaLianendorf_Arena_Text_GiftZ:
+	.string "Take the GRASSIUM Z too. Grass-type\n"
+	.string "moves will bloom into Z-MOVES!$"
+

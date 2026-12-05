@@ -29,6 +29,8 @@ HalunaDuenenposten_Arena_EventScript_GiveTM::
 	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
 	setflag FLAG_RECEIVED_TM_FACADE
 	msgbox HalunaDuenenposten_Arena_Text_ExplainTM, MSGBOX_DEFAULT
+	msgbox HalunaDuenenposten_Arena_Text_GiftZ, MSGBOX_DEFAULT
+	giveitem ITEM_ROCKIUM_Z
 	release
 	end
 
@@ -248,3 +250,8 @@ HalunaDuenenposten_Arena_Text_LeaderBeaten:
 	.string "Strong! But your trial isn't over yet.\p"
 	.string "The TOTEM POKéMON awaits at the altar.\p"
 	.string "Defeat it, and my seal is yours!$"
+
+HalunaDuenenposten_Arena_Text_GiftZ:
+	.string "This ROCKIUM Z is hard as stone.\n"
+	.string "It powers up a Rock-type move!$"
+
