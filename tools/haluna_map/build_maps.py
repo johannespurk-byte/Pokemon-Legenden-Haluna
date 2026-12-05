@@ -3585,6 +3585,8 @@ def sturmfels():
     for (x, y) in floor:
         if 15 <= x < 21 and y <= top + 2:
             c.set(x, y, SANDBANK_TOP[1] if y == top else SAND)
+    for x in range(15, 21):
+        c.set(x, top - 1, WATER)   # the island rim must not close off the landing from the sea
     # storm-flattened tall grass between the rocks
     for (x, y) in floor:
         if y >= top + 4 and (6 <= x <= 13 or 22 <= x <= 30) and (x, y) not in cells_rect(5, 12, 8, 6):
@@ -3718,6 +3720,7 @@ def glasstrand():
         c.set(x, y, ASH)
     top = min(y for (x, y) in floor if 12 <= x < 18)
     for x in range(12, 18):
+        c.set(x, top - 1, WATER)   # the island rim must not close off the landing from the sea
         c.set(x, top, SANDBANK_TOP[1])
         c.set(x, top + 1, SAND)
     # ash-covered grass (encounters) and a warm lagoon in the middle of the island
@@ -5981,3 +5984,5 @@ if __name__ == "__main__":
         for m in fn():
             write_map(m)
     write_heal_locations()
+    import items   # item balls and hidden items on the routes (needs the written maps)
+    items.place_all(verbose=False)

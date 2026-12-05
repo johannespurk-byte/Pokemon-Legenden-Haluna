@@ -600,6 +600,21 @@ def report():
     for m in missing:
         print("  not reachable:", m)
     ok &= not missing
+    # people nobody can walk up to (e.g. an island without a landing)
+    _, talk, _, _ = explore(st, set())
+    tiles = {(m, x, y) for (m, x, y, e, f) in seen}
+    lonely = []
+    for mid in haluna:
+        for i, o in enumerate(MAPS[mid].get("object_events", [])):
+            if (mid, i) in talk:
+                continue
+            if not any((mid, o["x"] + dx * k, o["y"] + dy * k) in tiles
+                       for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)) for k in (1, 2)):
+                lonely.append(f"{mid} {o['x']},{o['y']} {o['script']}")
+    print(f"people/items out of reach: {len(lonely)}")
+    for l in lonely:
+        print("  out of reach:", l)
+    ok &= not lonely
     print("RESULT:", "the game can be finished" if ok else "PROBLEMS FOUND")
     return 0 if ok else 1
 
