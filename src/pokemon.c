@@ -2961,16 +2961,66 @@ u8 GiveCapturedMonToPlayer(struct Pokemon *mon)
     return MON_GIVEN_TO_PARTY;
 }
 
+// Haluna: new Pokémon go straight into the box of their home region (see
+// HalunaRegionBoxOf). When that box is full they go into the EXTRA boxes, then anywhere.
+u32 HalunaRegionBoxOf(struct BoxPokemon *boxMon)
+{
+    enum Species species = GetBoxMonData(boxMon, MON_DATA_SPECIES);
+    u32 dexNum = SpeciesToNationalPokedexNum(species);
+
+    if (gSpeciesInfo[species].isAlolanForm)
+        return HALUNA_BOX_ALOLA;
+    if (gSpeciesInfo[species].isGalarianForm)
+        return HALUNA_BOX_GALAR;
+    if (gSpeciesInfo[species].isHisuianForm)
+        return HALUNA_BOX_SINNOH;   // Hisui is old Sinnoh
+    if (gSpeciesInfo[species].isPaldeanForm)
+        return HALUNA_BOX_PALDEA;
+    if (dexNum <= NATIONAL_DEX_MEW)
+        return HALUNA_BOX_KANTO;
+    if (dexNum <= NATIONAL_DEX_CELEBI)
+        return HALUNA_BOX_JOHTO;
+    if (dexNum <= NATIONAL_DEX_DEOXYS)
+        return HALUNA_BOX_HOENN;
+    if (dexNum <= NATIONAL_DEX_ARCEUS)
+        return HALUNA_BOX_SINNOH;
+    if (dexNum <= NATIONAL_DEX_GENESECT)
+        return HALUNA_BOX_UNOVA;
+    if (dexNum <= NATIONAL_DEX_VOLCANION)
+        return HALUNA_BOX_KALOS;
+    if (dexNum <= NATIONAL_DEX_MELMETAL)
+        return HALUNA_BOX_ALOLA;
+    if (dexNum <= NATIONAL_DEX_CALYREX)
+        return HALUNA_BOX_GALAR;
+    if (dexNum <= NATIONAL_DEX_ENAMORUS)
+        return HALUNA_BOX_SINNOH;   // the new Hisui Pokémon (Wyrdeer ... Enamorus)
+    return HALUNA_BOX_PALDEA;
+}
+
 u8 CopyMonToPC(struct Pokemon *mon)
 {
-    s32 boxNo, boxPos;
+    u32 target = HalunaRegionBoxOf(&mon->box);
+    u32 i, boxNo, boxPos;
+    u8 order[TOTAL_BOXES_COUNT];
+    u32 n = 0;
 
-    SetPCBoxToSendMon(VarGet(VAR_PC_BOX_TO_SEND_MON));
-
-    boxNo = StorageGetCurrentBox();
-
-    do
+    // search order: the region box, the EXTRA boxes, then all the others
+    order[n++] = target;
+    for (i = HALUNA_BOX_EXTRA; i < TOTAL_BOXES_COUNT; i++)
+        order[n++] = i;
+    for (i = 0; i < HALUNA_BOX_EXTRA; i++)
     {
+        if (i != target)
+            order[n++] = i;
+    }
+
+    // the "box was full" message compares the PC's current box with the box the mon went to
+    gPokemonStoragePtr->currentBox = target;
+    SetPCBoxToSendMon(target);
+
+    for (i = 0; i < n; i++)
+    {
+        boxNo = order[i];
         for (boxPos = 0; boxPos < IN_BOX_COUNT; boxPos++)
         {
             struct BoxPokemon *checkingMon = GetBoxedMonPtr(boxNo, boxPos);
@@ -2980,17 +3030,13 @@ u8 CopyMonToPC(struct Pokemon *mon)
                 CopyMon(checkingMon, &mon->box, sizeof(mon->box));
                 gSpecialVar_MonBoxId = boxNo;
                 gSpecialVar_MonBoxPos = boxPos;
-                if (GetPCBoxToSendMon() != boxNo)
+                if (VarGet(VAR_PC_BOX_TO_SEND_MON) != boxNo)
                     FlagClear(FLAG_SHOWN_BOX_WAS_FULL_MESSAGE);
                 VarSet(VAR_PC_BOX_TO_SEND_MON, boxNo);
                 return MON_GIVEN_TO_PC;
             }
         }
-
-        boxNo++;
-        if (boxNo == TOTAL_BOXES_COUNT)
-            boxNo = 0;
-    } while (boxNo != StorageGetCurrentBox());
+    }
 
     return MON_CANT_GIVE;
 }

@@ -863,7 +863,6 @@ void UpdateSpeciesSpritePSS(struct BoxPokemon *boxmon);
 
 static const u8 gText_JustOnePkmn[] = _("There is just one POKéMON with you.");
 static const u8 gText_PartyFull[] = _("Your party is full!");
-static const u8 gText_Box[] = _("BOX");
 
 struct {
     const u8 *text;
@@ -1719,10 +1718,30 @@ void ResetPokemonStorageSystem(void)
         for (boxPosition = 0; boxPosition < IN_BOX_COUNT; boxPosition++)
             ZeroBoxMonAt(boxId, boxPosition);
     }
+    // Haluna: the first boxes are named after the regions (new Pokémon are sorted into them,
+    // see CopyMonToPC), the others are EXTRA 1, EXTRA 2, ...
     for (boxId = 0; boxId < TOTAL_BOXES_COUNT; boxId++)
     {
-        u8 *dest = StringCopy(GetBoxNamePtr(boxId), gText_Box);
-        ConvertIntToDecimalStringN(dest, boxId + 1, STR_CONV_MODE_LEFT_ALIGN, 2);
+        static const u8 *const sRegionBoxNames[HALUNA_BOX_EXTRA] = {
+            [HALUNA_BOX_KANTO]  = COMPOUND_STRING("KANTO"),
+            [HALUNA_BOX_JOHTO]  = COMPOUND_STRING("JOHTO"),
+            [HALUNA_BOX_HOENN]  = COMPOUND_STRING("HOENN"),
+            [HALUNA_BOX_SINNOH] = COMPOUND_STRING("SINNOH"),
+            [HALUNA_BOX_UNOVA]  = COMPOUND_STRING("UNOVA"),
+            [HALUNA_BOX_KALOS]  = COMPOUND_STRING("KALOS"),
+            [HALUNA_BOX_ALOLA]  = COMPOUND_STRING("ALOLA"),
+            [HALUNA_BOX_GALAR]  = COMPOUND_STRING("GALAR"),
+            [HALUNA_BOX_PALDEA] = COMPOUND_STRING("PALDEA"),
+        };
+        if (boxId < HALUNA_BOX_EXTRA)
+        {
+            StringCopy(GetBoxNamePtr(boxId), HalunaLang_Translate(sRegionBoxNames[boxId]));
+        }
+        else
+        {
+            u8 *dest = StringCopy(GetBoxNamePtr(boxId), COMPOUND_STRING("EXTRA "));
+            ConvertIntToDecimalStringN(dest, boxId - HALUNA_BOX_EXTRA + 1, STR_CONV_MODE_LEFT_ALIGN, 1);
+        }
     }
 
     for (boxId = 0; boxId < TOTAL_BOXES_COUNT; boxId++)

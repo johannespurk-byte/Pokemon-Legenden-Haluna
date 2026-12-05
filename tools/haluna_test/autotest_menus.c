@@ -131,6 +131,21 @@ u16 HalunaAutotest_Keys(u16 real)
             ScriptGiveMon(SPECIES_PIKACHU, 12, ITEM_ORAN_BERRY);
             ScriptGiveMon(SPECIES_BULBASAUR, 9, ITEM_NONE);
             FlagSet(FLAG_SYS_POKEMON_GET);
+            {   // full party, then the rest goes to the PC: each into the box of its region
+                static const u16 fill[] = {SPECIES_RATTATA, SPECIES_PIDGEY, SPECIES_ZIGZAGOON, SPECIES_WINGULL};
+                static const u16 pc[] = {SPECIES_ROWLET, SPECIES_MUDKIP, SPECIES_VULPIX_ALOLA, SPECIES_SPRIGATITO,
+                                         SPECIES_GROWLITHE_HISUI, SPECIES_WOOPER_PALDEA, SPECIES_CHARMANDER};
+                for (i = 0; i < ARRAY_COUNT(fill); i++)
+                    ScriptGiveMon(fill[i], 5, ITEM_NONE);
+                for (i = 0; i < ARRAY_COUNT(pc); i++)
+                {
+                    ScriptGiveMon(pc[i], 5, ITEM_NONE);
+                    LOG("PC species %d -> box %d slot %d", pc[i], gSpecialVar_MonBoxId, gSpecialVar_MonBoxPos);
+                }
+                for (i = 0; i < IN_BOX_COUNT; i++)   // Kanto box full: the last one goes to EXTRA 1
+                    ScriptGiveMon(SPECIES_CATERPIE, 3, ITEM_NONE);
+                LOG("PC overflow -> box %d slot %d", gSpecialVar_MonBoxId, gSpecialVar_MonBoxPos);
+            }
             LOG("scene over, party %d", CalculatePlayerPartyCount());
             sT.mode = MODE_SCREENS; sT.modeFrames = 0; sT.screen = 0; sT.step = 0xFF;
         }

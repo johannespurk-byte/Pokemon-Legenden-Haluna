@@ -2,6 +2,12 @@
 #define GUARD_POKEMON_STORAGE_SYSTEM_H
 
 #define TOTAL_BOXES_COUNT       14
+
+// Haluna: one box per region (new Pokémon are sorted in, see CopyMonToPC), the rest are EXTRA
+enum {
+    HALUNA_BOX_KANTO, HALUNA_BOX_JOHTO, HALUNA_BOX_HOENN, HALUNA_BOX_SINNOH, HALUNA_BOX_UNOVA,
+    HALUNA_BOX_KALOS, HALUNA_BOX_ALOLA, HALUNA_BOX_GALAR, HALUNA_BOX_PALDEA, HALUNA_BOX_EXTRA,
+};
 #define IN_BOX_ROWS             5 // Number of rows, 6 Pokémon per row
 #define IN_BOX_COLUMNS          6 // Number of columns, 5 Pokémon per column
 #define IN_BOX_COUNT            (IN_BOX_ROWS * IN_BOX_COLUMNS)
