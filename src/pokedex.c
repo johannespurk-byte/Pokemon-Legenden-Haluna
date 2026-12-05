@@ -1,4 +1,5 @@
 #include "global.h"
+#include "haluna_lang.h"
 #include "battle_main.h"
 #include "battle_script_commands.h"
 #include "bg.h"
@@ -163,6 +164,11 @@ static void ClearSearchParameterBoxText(void);
 
 // const rom data
 #include "data/pokemon/pokedex_orders.h"
+
+// Haluna: German shows metres and kilograms with a decimal comma
+#define HALUNA_UNITS_IMPERIAL (UNITS == UNITS_IMPERIAL && !HalunaLang_IsGerman())
+#undef CHAR_DEC_SEPARATOR
+#define CHAR_DEC_SEPARATOR (HalunaLang_IsGerman() ? CHAR_COMMA : CHAR_PERIOD)
 
 static const struct OamData sOamData_ScrollBar =
 {
@@ -610,6 +616,11 @@ const struct SpriteTemplate sDexListStartMenuCursorSpriteTemplate =
 static const struct CompressedSpriteSheet sInterfaceSpriteSheet[] =
 {
     {gPokedexInterface_Gfx, 0x2000, TAG_DEX_INTERFACE},
+    {0}
+};
+static const struct CompressedSpriteSheet sInterfaceSpriteSheet_De[] =   // Haluna: German labels
+{
+    {gPokedexInterface_Gfx_De, 0x2000, TAG_DEX_INTERFACE},
     {0}
 };
 
@@ -1181,7 +1192,7 @@ static const u8 sSearchMovementMap_ShiftHoennDex[SEARCH_COUNT][4] =
 
 static const struct SearchOptionText sDexModeOptions[] =
 {
-    [DEX_MODE_HOENN]    = {COMPOUND_STRING("HOENN region's POKéDEX"),   COMPOUND_STRING("HOENN DEX")},
+    [DEX_MODE_HOENN]    = {COMPOUND_STRING("HALUNA region's POKéDEX"),  COMPOUND_STRING("HALUNA DEX")},
     [DEX_MODE_NATIONAL] = {COMPOUND_STRING("National edition POKéDEX"), COMPOUND_STRING("NATIONAL DEX")},
     {},
 };
@@ -1948,7 +1959,7 @@ static bool8 LoadPokedexListPage(u8 page)
         SetBgTilemapBuffer(2, AllocZeroed(BG_SCREEN_SIZE));
         SetBgTilemapBuffer(1, AllocZeroed(BG_SCREEN_SIZE));
         SetBgTilemapBuffer(0, AllocZeroed(BG_SCREEN_SIZE));
-        DecompressAndLoadBgGfxUsingHeap(3, gPokedexMenu_Gfx, 0x2000, 0, 0);
+        DecompressAndLoadBgGfxUsingHeap(3, HALUNA_GFX(gPokedexMenu_Gfx), 0x2000, 0, 0);
         CopyToBgTilemapBuffer(1, gPokedexList_Tilemap, 0, 0);
         CopyToBgTilemapBuffer(3, gPokedexListUnderlay_Tilemap, 0, 0);
         if (page == PAGE_MAIN)
@@ -1971,7 +1982,7 @@ static bool8 LoadPokedexListPage(u8 page)
         ResetSpriteData();
         FreeAllSpritePalettes();
         gReservedSpritePaletteCount = 8;
-        LoadCompressedSpriteSheet(&sInterfaceSpriteSheet[0]);
+        LoadCompressedSpriteSheet(&HALUNA_GFX(sInterfaceSpriteSheet)[0]);
         LoadSpritePalettes(sInterfaceSpritePalette);
         CreateInterfaceSprites(page);
         gMain.state++;
@@ -3233,7 +3244,7 @@ void Task_LoadInfoScreen(u8 taskId)
         }
         break;
     case 1:
-        DecompressAndLoadBgGfxUsingHeap(3, gPokedexMenu_Gfx, 0x2000, 0, 0);
+        DecompressAndLoadBgGfxUsingHeap(3, HALUNA_GFX(gPokedexMenu_Gfx), 0x2000, 0, 0);
         CopyToBgTilemapBuffer(3, gPokedexInfoScreen_Tilemap, 0, 0);
         FillWindowPixelBuffer(WIN_INFO, PIXEL_FILL(0));
         PutWindowTilemap(WIN_INFO);
@@ -3569,7 +3580,7 @@ void Task_LoadCryScreen(u8 taskId)
         }
         break;
     case 1:
-        DecompressAndLoadBgGfxUsingHeap(3, &gPokedexMenu_Gfx, 0x2000, 0, 0);
+        DecompressAndLoadBgGfxUsingHeap(3, HALUNA_GFX(gPokedexMenu_Gfx), 0x2000, 0, 0);
         CopyToBgTilemapBuffer(3, &gPokedexCryScreen_Tilemap, 0, 0);
         FillWindowPixelBuffer(WIN_INFO, PIXEL_FILL(0));
         PutWindowTilemap(WIN_INFO);
@@ -3773,7 +3784,7 @@ void Task_LoadSizeScreen(u8 taskId)
         }
         break;
     case 1:
-        DecompressAndLoadBgGfxUsingHeap(3, gPokedexMenu_Gfx, 0x2000, 0, 0);
+        DecompressAndLoadBgGfxUsingHeap(3, HALUNA_GFX(gPokedexMenu_Gfx), 0x2000, 0, 0);
         CopyToBgTilemapBuffer(3, gPokedexSizeScreen_Tilemap, 0, 0);
         FillWindowPixelBuffer(WIN_INFO, PIXEL_FILL(0));
         PutWindowTilemap(WIN_INFO);
@@ -3789,7 +3800,9 @@ void Task_LoadSizeScreen(u8 taskId)
         {
             u8 string[64];
 
-            StringCopy(string, gText_SizeComparedTo);
+            StringCopy(string, HalunaLang_Translate(gText_SizeComparedTo));
+            if (HalunaLang_IsGerman())   // the tsv drops the trailing space
+                StringAppend(string, gText_Space);
             StringAppend(string, gSaveBlock2Ptr->playerName);
             PrintInfoScreenText(string, GetStringCenterAlignXOffset(FONT_NORMAL, string, DISPLAY_WIDTH), 121);
             gMain.state++;
@@ -4029,7 +4042,7 @@ static void Task_DisplayCaughtMonDexPage(u8 taskId)
         }
         break;
     case 1:
-        DecompressAndLoadBgGfxUsingHeap(3, gPokedexMenu_Gfx, 0x2000, 0, 0);
+        DecompressAndLoadBgGfxUsingHeap(3, HALUNA_GFX(gPokedexMenu_Gfx), 0x2000, 0, 0);
         CopyToBgTilemapBuffer(3, gPokedexInfoScreen_Tilemap, 0, 0);
         FillWindowPixelBuffer(WIN_INFO, PIXEL_FILL(0));
         PutWindowTilemap(WIN_INFO);
@@ -4251,7 +4264,7 @@ static void PrintUnknownMonMeasurements(void)
 
 static u8* GetUnknownMonHeightString(void)
 {
-    if (UNITS == UNITS_IMPERIAL)
+    if (HALUNA_UNITS_IMPERIAL)
         return ReplaceDecimalSeparator(sText_UnkHeight);
     else
         return ReplaceDecimalSeparator(sText_UnkHeightMetric);
@@ -4259,7 +4272,7 @@ static u8* GetUnknownMonHeightString(void)
 
 static u8* GetUnknownMonWeightString(void)
 {
-    if (UNITS == UNITS_IMPERIAL)
+    if (HALUNA_UNITS_IMPERIAL)
         return ReplaceDecimalSeparator(sText_UnkWeight);
     else
         return ReplaceDecimalSeparator(sText_UnkWeightMetric);
@@ -4308,7 +4321,7 @@ static void PrintOwnedMonHeight(enum Species species)
 
 u8* ConvertMonHeightToString(u32 height)
 {
-    if (UNITS == UNITS_IMPERIAL)
+    if (HALUNA_UNITS_IMPERIAL)
         return ConvertMonHeightToImperialString(height);
     else
         return ConvertMonHeightToMetricString(height);
@@ -4329,7 +4342,7 @@ static void PrintOwnedMonWeight(enum Species species)
 
 u8* ConvertMonWeightToString(u32 weight)
 {
-    if (UNITS == UNITS_IMPERIAL)
+    if (HALUNA_UNITS_IMPERIAL)
         return ConvertMonWeightToImperialString(weight);
     else
         return ConvertMonWeightToMetricString(weight);
@@ -4441,7 +4454,8 @@ static u8* ConvertMonWeightToMetricString(u32 weight)
 
     weightString[index++] = CHAR_k;
     weightString[index++] = CHAR_g;
-    weightString[index++] = CHAR_PERIOD;
+    if (!HalunaLang_IsGerman())
+        weightString[index++] = CHAR_PERIOD;
     weightString[index++] = EOS;
     return weightString;
 }
@@ -5090,7 +5104,7 @@ static void Task_LoadSearchMenu(u8 taskId)
             InitWindows(sSearchMenu_WindowTemplate);
             DeactivateAllTextPrinters();
             PutWindowTilemap(0);
-            DecompressAndLoadBgGfxUsingHeap(3, gPokedexSearchMenu_Gfx, 0x2000, 0, 0);
+            DecompressAndLoadBgGfxUsingHeap(3, HALUNA_GFX(gPokedexSearchMenu_Gfx), 0x2000, 0, 0);
 
             if (!IsNationalPokedexEnabled())
                 CopyToBgTilemapBuffer(3, gPokedexSearchMenuHoenn_Tilemap, 0, 0);
@@ -5101,7 +5115,7 @@ static void Task_LoadSearchMenu(u8 taskId)
         }
         break;
     case 1:
-        LoadCompressedSpriteSheet(sInterfaceSpriteSheet);
+        LoadCompressedSpriteSheet(HALUNA_GFX(sInterfaceSpriteSheet));
         LoadSpritePalettes(sInterfaceSpritePalette);
         CreateSearchParameterScrollArrows(taskId);
         for (i = 0; i < NUM_TASK_DATA; i++)

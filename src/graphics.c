@@ -1835,6 +1835,8 @@ const u16 gPokedexSearchResults_Pal[] = INCGFX_U16("graphics/pokedex/search_resu
 const u16 gPokedexBgNational_Pal[] = INCGFX_U16("graphics/pokedex/bg_national.pal", ".gbapal");
 const u32 gPokedexMenu_Gfx[] = INCGFX_U32("graphics/pokedex/menu.png", ".4bpp.smol");
 const u32 gPokedexInterface_Gfx[] = INCGFX_U32("graphics/pokedex/interface.png", ".4bpp.smol");
+const u32 gPokedexMenu_Gfx_De[] = INCGFX_U32("graphics/haluna_de/pokedex/menu.png", ".4bpp.smol");
+const u32 gPokedexInterface_Gfx_De[] = INCGFX_U32("graphics/haluna_de/pokedex/interface.png", ".4bpp.smol");
 const u32 gUnused_PokedexNoBall[] = INCGFX_U32("graphics/pokedex/noball_unused.png", ".4bpp.smol");
 const u32 gPokedexStartMenuMain_Tilemap[] = INCGFX_U32("graphics/pokedex/start_menu_main.bin", ".smolTM");
 const u32 gPokedexStartMenuSearchResults_Tilemap[] = INCGFX_U32("graphics/pokedex/start_menu_search_results.bin", ".smolTM");
@@ -1847,6 +1849,7 @@ const u32 gPokedexInfoScreen_Tilemap[] = INCGFX_U32("graphics/pokedex/info_scree
 const u32 gPokedexCryScreen_Tilemap[] = INCGFX_U32("graphics/pokedex/cry_screen.bin", ".smolTM");
 const u16 gPokedexSearchMenu_Pal[] = INCGFX_U16("graphics/pokedex/search_menu.pal", ".gbapal");
 const u32 gPokedexSearchMenu_Gfx[] = INCGFX_U32("graphics/pokedex/search_menu.png", ".4bpp.smol");
+const u32 gPokedexSearchMenu_Gfx_De[] = INCGFX_U32("graphics/haluna_de/pokedex/search_menu.png", ".4bpp.smol");
 const u32 gPokedexSearchMenuNational_Tilemap[] = INCGFX_U32("graphics/pokedex/search_menu_national.bin", ".smolTM");
 const u32 gPokedexSearchMenuHoenn_Tilemap[] = INCGFX_U32("graphics/pokedex/search_menu_hoenn.bin", ".smolTM");
 

@@ -46,7 +46,7 @@ ASM_SOURCES = ["data/maps/Haluna*/scripts.inc", "data/scripts/haluna*.inc", "dat
                "data/scripts/berry_tree.inc", "data/scripts/apricorn_tree.inc", "data/scripts/mart_clerk.inc",
                "data/scripts/dexnav.inc"]
 C_SOURCES = ["src/haluna_*.c", "src/strings.c", "src/battle_message.c", "src/battle_z_move.c", "src/main_menu.c", "src/option_menu.c",
-             "src/start_menu.c", "src/item_use.c", "src/party_menu.c", "src/pokemon_summary_screen.c", "src/pokemon_storage_system.c", "src/dexnav.c", "src/field_region_map.c", "src/naming_screen.c", "src/data/items.h", "src/data/moves_info.h", "src/data/abilities.h",
+             "src/start_menu.c", "src/item_use.c", "src/party_menu.c", "src/pokemon_summary_screen.c", "src/pokemon_storage_system.c", "src/dexnav.c", "src/field_region_map.c", "src/naming_screen.c", "src/pokedex.c", "src/pokedex_area_screen.c", "src/data/items.h", "src/data/moves_info.h", "src/data/abilities.h",
              "src/data/region_map/region_map_entries.h", "src/data/pokemon/species_info/gen_*_families.h",
              "src/data/pokemon/species_info/shared_dex_text.h"]
 
@@ -93,6 +93,8 @@ def extract():
             src = open(f, encoding="utf-8").read()
             for m in re.finditer(r'\b([A-Za-z0-9_]+)\s*\[\s*\]\s*=\s*_\(((?:\s*"(?:[^"\\]|\\.)*")+)\s*\)', src):
                 s = "".join(re.findall(r'"((?:[^"\\]|\\.)*)"', m.group(2)))
+                if texts.get(m.group(1), s) != s:   # same name, other text (local statics): key it by text
+                    texts.setdefault("=" + s, s)
                 texts.setdefault(m.group(1), s)
             # battle strings: [STRINGID_X] = COMPOUND_STRING("...") is keyed by the string id
             for m in re.finditer(r'\[(STRINGID_[A-Z0-9_]+)\]\s*=\s*COMPOUND_STRING\(((?:\s*"(?:[^"\\]|\\.)*")+)\s*\)', src):

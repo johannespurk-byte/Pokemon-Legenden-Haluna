@@ -1,0 +1,49 @@
+# Pokédex screens (src/pokedex.c, src/pokedex_area_screen.c). Label<TAB>German.
+sText_PokedexRegistration	Eintrag in den POKéDEX abgeschlossen.
+sText_HTHeight	GR.
+sText_WTWeight	GEW.
+sText_SearchingPleaseWait	Suche läuft…\nBitte warten.
+sText_SearchCompleted	Suche abgeschlossen.
+sText_NoMatchingPkmnWereFound	Keine passenden POKéMON gefunden.
+sText_SearchForPkmnBasedOnParameters	POKéMON mit den gewählten\nEinstellungen suchen.
+sText_SwitchPokedexListings	POKéDEX-Liste wechseln.
+sText_ReturnToPokedex	Zurück zum POKéDEX.
+sText_SelectPokedexMode	POKéDEX-Modus wählen.
+sText_SelectPokedexListingMode	Sortierung der Liste wählen.
+sText_ListByFirstLetter	Nach dem Anfangsbuchstaben.\nNur gesehene POKéMON.
+sText_ListByBodyColor	Nach der Körperfarbe.\nNur gesehene POKéMON.
+sText_ListByType	Nach dem Typ.\nNur gefangene POKéMON.
+sText_ExecuteSearchSwitch	Suchen/Wechseln ausführen.
+sText_DexSearchDontSpecify	EGAL
+=HALUNA region's POKéDEX	POKéDEX der Region HALUNA
+=HALUNA DEX	HALUNA-DEX
+=National edition POKéDEX	Nationaler POKéDEX
+=NATIONAL DEX	NATIONAL-DEX
+=POKéMON are listed according to their\nnumber.	POKéMON werden nach ihrer\nNummer sortiert.
+=NUMERICAL MODE	NACH NUMMER
+=Spotted and owned POKéMON are listed\nalphabetically.	Gesehene und gefangene POKéMON\nalphabetisch sortiert.
+=A TO Z MODE	VON A BIS Z
+=Owned POKéMON are listed from the\nheaviest to the lightest.	Gefangene POKéMON vom schwersten\nzum leichtesten.
+=HEAVIEST MODE	SCHWERSTE
+=Owned POKéMON are listed from the\nlightest to the heaviest.	Gefangene POKéMON vom leichtesten\nzum schwersten.
+=LIGHTEST MODE	LEICHTESTE
+=Owned POKéMON are listed from the\ntallest to the smallest.	Gefangene POKéMON vom größten\nzum kleinsten.
+=TALLEST MODE	GRÖSSTE
+=Owned POKéMON are listed from the\nsmallest to the tallest.	Gefangene POKéMON vom kleinsten\nzum größten.
+=SMALLEST MODE	KLEINSTE
+=RED	ROT
+=BLUE	BLAU
+=YELLOW	GELB
+=GREEN	GRÜN
+=BLACK	SCHWARZ
+=BROWN	BRAUN
+=PURPLE	LILA
+=GRAY	GRAU
+=WHITE	WEISS
+=PINK	ROSA
+gText_Morning	{DPAD_UPDOWN} MORGENS
+={DPAD_UPDOWN} DAY	{DPAD_UPDOWN} TAGSÜBER
+gText_Evening	{DPAD_UPDOWN} ABENDS
+gText_Night	{DPAD_UPDOWN} NACHTS
+gText_AreaUnknown	GEBIET UNBEKANNT
+sText_UnkWeightMetric	???,? kg

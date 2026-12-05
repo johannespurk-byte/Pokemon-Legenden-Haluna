@@ -106,10 +106,18 @@ static const struct Step sDexNav[] = {
 static const struct Step sStart[] = {
     {10, START_BUTTON, NULL}, {80, 0, "start_menu"}, {90, B_BUTTON, NULL}, {200, 0, NULL},
 };
-static const struct Step sDex[] = {
-    {200, 0, "dex_list"}, {210, A_BUTTON, NULL}, {330, 0, "dex_entry"}, {340, DPAD_RIGHT, NULL},
-    {420, 0, "dex_page2"}, {430, DPAD_RIGHT, NULL}, {510, 0, "dex_page3"}, {520, B_BUTTON, NULL},
-    {620, B_BUTTON, NULL}, {720, B_BUTTON, NULL}, {900, 0, NULL},
+static const struct Step sDex[] = {   // list, Mudkip (no. 7): info, area, cry, size, then start menu and search
+    {200, 0, "dex_list"}, {210, DPAD_DOWN, NULL}, {230, DPAD_DOWN, NULL}, {250, DPAD_DOWN, NULL},
+    {270, DPAD_DOWN, NULL}, {290, DPAD_DOWN, NULL}, {310, DPAD_DOWN, NULL}, {340, A_BUTTON, NULL},
+    {480, 0, "dex_page1"}, {520, A_BUTTON, NULL}, {700, 0, "dex_area"},
+    {710, B_BUTTON, NULL}, {860, DPAD_RIGHT, NULL}, {890, A_BUTTON, NULL}, {1040, 0, "dex_cry"},
+    {1050, B_BUTTON, NULL}, {1200, DPAD_RIGHT, NULL}, {1230, A_BUTTON, NULL}, {1380, 0, "dex_size"},
+    {1390, B_BUTTON, NULL}, {1540, B_BUTTON, NULL},
+    {1680, 0, "dex_back"}, {1690, START_BUTTON, NULL}, {1770, 0, "dex_start"}, {1780, B_BUTTON, NULL},
+    {1850, SELECT_BUTTON, NULL}, {1970, 0, "dex_search"}, {1980, A_BUTTON, NULL}, {2020, DPAD_DOWN, NULL},
+    {2040, DPAD_DOWN, NULL}, {2060, DPAD_DOWN, NULL}, {2110, 0, "dex_search_mode"},
+    {2120, A_BUTTON, NULL}, {2170, 0, "dex_search_list"}, {2180, B_BUTTON, NULL}, {2220, B_BUTTON, NULL},
+    {2260, B_BUTTON, NULL}, {2400, B_BUTTON, NULL}, {2550, B_BUTTON, NULL}, {2700, 0, NULL},
 };
 static const struct Step sNaming[] = {
     {150, 0, "naming"}, {160, SELECT_BUTTON, NULL}, {220, 0, "naming_lower"}, {230, START_BUTTON, NULL},

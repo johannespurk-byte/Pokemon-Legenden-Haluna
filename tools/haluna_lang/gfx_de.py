@@ -62,6 +62,21 @@ LABELS = {
     "graphics/naming_screen/page_swap_upper.png": [(0, 0, 24, 8, "=*~ABC")],
     "graphics/naming_screen/page_swap_lower.png": [(0, 0, 24, 8, "=*~abc")],
     "graphics/naming_screen/page_swap_others.png": [(0, 0, 24, 8, "=*~123")],
+    # Pokedex: screen select bar, start menu (left-aligned items), search menu
+    "graphics/pokedex/menu.png": [
+        (16, 20, 24, 10, "=[f,d,c]~KARTE"), (48, 20, 38, 10, "=[f,d,c]~RUF"), (88, 20, 38, 10, "=[f,d,c]~GRÖSSE"),
+        (17, 36, 40, 10, "~ZURÜCK"), (62, 36, 41, 10, "=[f,2,b]~ZURÜCK"),
+        (0, 50, 72, 11, "<~ZUR LISTE"), (0, 66, 72, 11, "<~LISTENANFANG"), (0, 82, 72, 11, "<~LISTENENDE"),
+        (0, 98, 88, 11, "<~ZUM POKéDEX"), (0, 114, 88, 11, "<~SCHLIESSEN"),
+    ],
+    "graphics/pokedex/interface.png": [   # list screen sprites (32 px wide, so in place)
+        (0, 82, 32, 12, "~SUCHE"), (0, 114, 32, 12, "~MENÜ"), (0, 323, 32, 10, "~HALUNA"),
+    ],
+    "graphics/pokedex/search_menu.png": [
+        (5, 20, 31, 8, "~MODUS"), (45, 20, 31, 8, "~FOLGE"), (85, 20, 31, 8, "~NAME"),
+        (5, 36, 31, 8, "~FARBE"), (45, 36, 31, 8, "~TYP"), (85, 36, 38, 8, "~ZURÜCK"),
+        (45, 52, 31, 8, "~WECHSEL"), (85, 52, 38, 8, "~SUCHEN"),
+    ],
     "graphics/shop/money.png": [
         (0, 0, 32, 16, "%GELD"),
     ],
@@ -166,6 +181,29 @@ def screen_labels(tiles_path, map_path, labels):
     path = os.path.join(OUT, os.path.relpath(map_path, "graphics"))
     open(path, "wb").write(struct.pack("<%dH" % len(entries), *entries))
     print("gfx_de:", os.path.relpath(path, ROOT), f"({len(new_tiles)} new tiles)")
+
+
+# Labels inside sprites whose tiles are stored one after the other (1D) in a sheet that is
+# narrower than the sprite: (sheet, first tile, sprite width and height in tiles, (x, y, w, h)
+# inside the sprite, text). Sprites as wide as the sheet are simply in LABELS.
+SPRITE_LABELS = {
+    "graphics/pokedex/interface.png": [
+        (64, 8, 4, (0, 0, 64, 16), "~GESEHEN"), (96, 8, 4, (0, 0, 64, 16), "~GEFANGEN"),
+    ],
+}
+
+
+def sprite_label(im, first, wt, ht, box, text):
+    per_row = im.width // 8
+    pos = lambda t: ((t % per_row) * 8, (t // per_row) * 8)
+    part = Image.new("P", (wt * 8, ht * 8))
+    part.putpalette(im.getpalette())
+    for k in range(wt * ht):
+        x0, y0 = pos(first + k)
+        part.paste(im.crop((x0, y0, x0 + 8, y0 + 8)), ((k % wt) * 8, (k // wt) * 8))
+    redraw(part, *box, text)
+    for k in range(wt * ht):
+        im.paste(part.crop(((k % wt) * 8, (k // wt) * 8, (k % wt) * 8 + 8, (k // wt) * 8 + 8)), pos(first + k))
 
 
 def tile_label(im, grid, box, text):
@@ -316,11 +354,18 @@ def redraw(im, x, y, w, h, text, small=False):
     if text.startswith("="):   # "=": plain label: clear the box (each row in its left pixel's colour)
         text = text[1:]   # then "*": one background colour (the commonest), "~": thin letters,
         fg, sh = label_colours(im, x, y, w, h)   # "%": the tiny 5-row font
-        flat = text.startswith("*")
+        explicit = None
+        if text.startswith("["):   # "[fg,shadow,background]" palette indices (hex), when guessing fails
+            spec, text = text[1:].split("]", 1)
+            explicit = [int(v, 16) for v in spec.split(",")]
+            fg, sh = explicit[0], explicit[1]
+        flat = text.startswith("*") or explicit is not None
         text = text.lstrip("*")
         common = Counter(im.getpixel((xx, yy)) for xx in range(x, x + w) for yy in range(y, y + h)
                          if im.getpixel((xx, yy)) not in (fg, sh)).most_common(1)
         common = common[0][0] if common else im.getpixel((x, y))
+        if explicit:
+            common = explicit[2]
         for yy in range(y, y + h):
             c = common if flat else im.getpixel((x, yy))
             for xx in range(x, x + w):
@@ -425,6 +470,12 @@ def main():
             tile_label(im, grid, box, text)
         if path.endswith("pokemon_storage/menu.png"):
             pkmn_info(im)
+        save(im, path)
+    for path, labels in SPRITE_LABELS.items():
+        im = Image.open(os.path.join(ROOT, os.path.join(OUT, os.path.relpath(path, "graphics"))
+                                     if path in LABELS else path))
+        for first, wt, ht, box, text in labels:
+            sprite_label(im, first, wt, ht, box, text)
         save(im, path)
     for (tiles_path, map_path), labels in SCREEN_LABELS.items():
         screen_labels(tiles_path, map_path, labels)

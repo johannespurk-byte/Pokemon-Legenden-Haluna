@@ -88,3 +88,8 @@ gText_ThrewAwayVar2Var1s
 sText_MoveOkBack
 # town map: R button hint in the 56 px title window
 FlyPromptText
+=HALUNA region's POKéDEX
+=BLACK
+gText_AreaUnknown
+=LIGHTEST MODE
+={DPAD_UPDOWN} DAY
