@@ -106,9 +106,8 @@ static const struct Step sDexNav[] = {
 static const struct Step sStart[] = {
     {10, START_BUTTON, NULL}, {80, 0, "start_menu"}, {90, B_BUTTON, NULL}, {200, 0, NULL},
 };
-static const struct Step sDex[] = {   // list, Mudkip (no. 7): info, area, cry, size, then start menu and search
-    {200, 0, "dex_list"}, {210, DPAD_DOWN, NULL}, {230, DPAD_DOWN, NULL}, {250, DPAD_DOWN, NULL},
-    {270, DPAD_DOWN, NULL}, {290, DPAD_DOWN, NULL}, {310, DPAD_DOWN, NULL}, {340, A_BUTTON, NULL},
+static const struct Step sDex[] = {   // list, Kokolu (no. 1, Haluna's own): info, area, cry, size, then start menu and search
+    {200, 0, "dex_list"}, {340, A_BUTTON, NULL},
     {480, 0, "dex_page1"}, {520, A_BUTTON, NULL}, {700, 0, "dex_area"},
     {710, B_BUTTON, NULL}, {860, DPAD_RIGHT, NULL}, {890, A_BUTTON, NULL}, {1040, 0, "dex_cry"},
     {1050, B_BUTTON, NULL}, {1200, DPAD_RIGHT, NULL}, {1230, A_BUTTON, NULL}, {1380, 0, "dex_size"},
@@ -180,13 +179,18 @@ u16 HalunaAutotest_Keys(u16 real)
             u32 i;
             for (i = 0; i < ARRAY_COUNT(items); i++)
                 AddBagItem(items[i], 3);
+            for (i = SPECIES_KOKOLU; i <= SPECIES_KORALLON; i++)   // Haluna's own Pokémon head the dex
+            {
+                GetSetPokedexFlag(SpeciesToNationalPokedexNum(i), FLAG_SET_SEEN);
+                GetSetPokedexFlag(SpeciesToNationalPokedexNum(i), FLAG_SET_CAUGHT);
+            }
             ScriptGiveMon(SPECIES_PIKACHU, 12, ITEM_ORAN_BERRY);
             ScriptGiveMon(SPECIES_BULBASAUR, 9, ITEM_NONE);
             FlagSet(FLAG_SYS_POKEMON_GET);
             {   // full party, then the rest goes to the PC: each into the box of its region
                 static const u16 fill[] = {SPECIES_RATTATA, SPECIES_PIDGEY, SPECIES_ZIGZAGOON, SPECIES_WINGULL};
                 static const u16 pc[] = {SPECIES_ROWLET, SPECIES_MUDKIP, SPECIES_VULPIX_ALOLA, SPECIES_SPRIGATITO,
-                                         SPECIES_GROWLITHE_HISUI, SPECIES_WOOPER_PALDEA, SPECIES_CHARMANDER};
+                                         SPECIES_GROWLITHE_HISUI, SPECIES_WOOPER_PALDEA, SPECIES_CHARMANDER, SPECIES_MUSCHLI};
                 for (i = 0; i < ARRAY_COUNT(fill); i++)
                     ScriptGiveMon(fill[i], 5, ITEM_NONE);
                 for (i = 0; i < ARRAY_COUNT(pc); i++)

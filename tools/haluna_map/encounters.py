@@ -47,6 +47,8 @@ ALOLA = {
     "NINETALES_ALOLA", "DIGLETT_ALOLA", "DUGTRIO_ALOLA", "MEOWTH_ALOLA", "GEODUDE_ALOLA",
     "GRAVELER_ALOLA", "GOLEM_ALOLA", "GRIMER_ALOLA", "MUK_ALOLA", "MAROWAK_ALOLA",
     "PERSIAN_ALOLA", "RAICHU_ALOLA", "EXEGGUTOR_ALOLA",
+    # the Pokémon only found in Haluna
+    "KOKOLU", "PALMAGON", "FUNKINI", "MAGMAROK", "MUSCHLI", "KORALLON",
 }
 
 
@@ -97,16 +99,16 @@ TABLES = {
     "MAP_HALUNA_PALMENHAIN": {
         "land_mons": land(4, 7, [
             "CUTIEFLY", "BOUNSWEET", "PETILIL", "SMOLIV", "BRAMBLIN", "SHROODLE",
-            "FOMANTIS", "MORELULL", "FLABEBE", "SINISTEA", "COMFEY", "HATENNA"]),
+            "FOMANTIS", "MORELULL", "FLABEBE", "KOKOLU", "COMFEY", "HATENNA"]),
     },
     "MAP_HALUNA_MUSCHELBUCHT": {
-        "water_mons": five(10, 15, ["FINIZEN", "WISHIWASHI", "PYUKUMUKU", "WIGLETT", "CORSOLA_GALAR"]),
+        "water_mons": five(10, 15, ["FINIZEN", "WISHIWASHI", "PYUKUMUKU", "MUSCHLI", "CORSOLA_GALAR"]),
         "fishing_mons": SEA_FISH_EARLY,
     },
     "MAP_HALUNA_KORALLENRIFF": {
         "land_mons": land(6, 9, [
             "WIMPOD", "CRABRAWLER", "KLAWF", "CORSOLA_GALAR", "PINCURCHIN", "CLOBBOPUS",
-            "SHELLOS", "DWEBBLE", "BINACLE", "CLAUNCHER", "SANDYGAST", "DHELMISE"]),
+            "SHELLOS", "DWEBBLE", "BINACLE", "MUSCHLI", "SANDYGAST", "DHELMISE"]),
         "rock_smash_mons": five(6, 10, ["BINACLE", "CORSOLA_GALAR", "DWEBBLE", "MINIOR", "RELICANTH"], rate=20),
         "water_mons": five(8, 12, ["FINIZEN", "CORSOLA_GALAR", "MAREANIE", "CLAMPERL", "DHELMISE"]),
         "fishing_mons": fishing((6, 10, ["ARROKUDA", "WISHIWASHI"]),
@@ -121,7 +123,7 @@ TABLES = {
     "MAP_HALUNA_ROUTE_3": {
         "land_mons": land(12, 16, [
             "MUDBRAY", "SALANDIT", "CAPSAKID", "SIZZLIPEDE", "ROLYCOLY", "CHARCADET",
-            "GROWLITHE_HISUI", "ORICORIO", "LITLEO", "HEATMOR", "TURTONATOR", "LARVESTA"]),
+            "GROWLITHE_HISUI", "ORICORIO", "LITLEO", "FUNKINI", "TURTONATOR", "LARVESTA"]),
         "rock_smash_mons": five(12, 16, ["ROLYCOLY", "NACLI", "GLIMMET", "MINIOR", "KLAWF"], rate=20),
     },
     "MAP_HALUNA_ASCHENTAL": {
@@ -162,7 +164,7 @@ TABLES = {
     "MAP_HALUNA_LIANENDORF": {
         "land_mons": land(25, 29, [
             "TRUMBEAK", "CHARJABUG", "PASSIMIAN", "SQUAWKABILLY", "ORANGURU", "TANDEMAUS",
-            "RIBOMBEE", "TROPIUS", "COMFEY", "TSAREENA", "TOUCANNON", "VIKAVOLT"]),
+            "RIBOMBEE", "TROPIUS", "COMFEY", "TSAREENA", "TOUCANNON", "PALMAGON"]),
     },
     "MAP_HALUNA_DSCHUNGELRUINEN": {
         "land_mons": land(27, 31, [
@@ -235,7 +237,7 @@ TABLES = {
         "land_mons": land(28, 34, [
             "CRABRAWLER", "SANDYGAST", "SHELLOS", "CORSOLA", "EXEGGCUTE", "ORICORIO_PAU",
             "WINGULL", "BUIZEL", "PYUKUMUKU", "TROPIUS", "EXEGGUTOR_ALOLA", "PALOSSAND"]),
-        "water_mons": five(28, 34, ["CLAMPERL", "LUVDISC", "MANTYKE", "CORSOLA", "GOREBYSS"]),
+        "water_mons": five(28, 34, ["CLAMPERL", "LUVDISC", "MANTYKE", "KORALLON", "GOREBYSS"]),
         "fishing_mons": fishing((10, 15, ["LUVDISC", "WISHIWASHI"]),
                                 (20, 30, ["CLAMPERL", "CORSOLA", "SHELLDER"]),
                                 (30, 38, ["HUNTAIL", "GOREBYSS", "CLOYSTER", "RELICANTH", "LUVDISC"])),
@@ -283,7 +285,7 @@ TABLES = {
     "MAP_HALUNA_GLASSTRAND": {
         "land_mons": land(32, 38, [
             "SIZZLIPEDE", "ROLYCOLY", "SALANDIT", "SANDILE", "LITLEO", "CHARCADET",
-            "TURTONATOR", "HEATMOR", "TORKOAL", "CARKOL", "SALAZZLE", "CENTISKORCH"]),
+            "TURTONATOR", "HEATMOR", "TORKOAL", "CARKOL", "SALAZZLE", "MAGMAROK"]),
         "water_mons": five(32, 38, ["MAREANIE", "CLOBBOPUS", "WIMPOD", "TOXAPEX", "GOLISOPOD"]),
         "fishing_mons": fishing((10, 15, ["WISHIWASHI", "ARROKUDA"]),
                                 (20, 30, ["CLOBBOPUS", "SKRELP", "QWILFISH_HISUI"]),

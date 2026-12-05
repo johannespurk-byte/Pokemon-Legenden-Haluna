@@ -489,6 +489,7 @@ const struct NatureInfo gNaturesInfo[NUM_NATURES] =
 #include "data/pokemon/form_change_table_pointers.h"
 #include "data/pokemon/wild_encounter_ow_behavior.h"
 #include "data/object_events/object_event_pic_tables_followers.h"
+#include "data/pokemon/haluna_mons.h"
 
 #include "data/pokemon/species_info.h"
 
@@ -2994,6 +2995,8 @@ u32 HalunaRegionBoxOf(struct BoxPokemon *boxMon)
         return HALUNA_BOX_GALAR;
     if (dexNum <= NATIONAL_DEX_ENAMORUS)
         return HALUNA_BOX_SINNOH;   // the new Hisui Pokémon (Wyrdeer ... Enamorus)
+    if (dexNum >= NATIONAL_DEX_KOKOLU)
+        return HALUNA_BOX_ALOLA;    // Haluna's own Pokémon (Kokolu ... Korallon) live with the Alola ones
     return HALUNA_BOX_PALDEA;
 }
 

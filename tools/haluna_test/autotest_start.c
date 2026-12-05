@@ -189,6 +189,14 @@ u16 HalunaAutotest_Keys(u16 real)
                 mv = GetMonData(&gEnemyParty[3], MON_DATA_MOVE1);
                 LOG("rival starter with Kanto: species %d (Charmeleon %d), first move %d, level %d", sp, SPECIES_CHARMELEON, mv, GetMonData(&gEnemyParty[3], MON_DATA_LEVEL));
                 if (sp != SPECIES_CHARMELEON) { LOG("FAIL: rival starter not swapped"); Exit(1); }
+                // the region's own Pokémon: Torracat becomes Magmarok (Funkini's evolution)
+                ZeroEnemyPartyMons();
+                VarSet(VAR_HALUNA_STARTER_REGION, HALUNA_STARTER_REGION_HALUNA);
+                CreateNPCTrainerPartyFromTrainer(gEnemyParty, GetTrainerStructFromId(TRAINER_BRENDAN_ROUTE_119_TORCHIC));
+                HalunaStarters_AdaptRivalParty(gEnemyParty);
+                sp = GetMonData(&gEnemyParty[3], MON_DATA_SPECIES);
+                LOG("rival starter with Haluna: species %d (Magmarok %d), first move %d", sp, SPECIES_MAGMAROK, GetMonData(&gEnemyParty[3], MON_DATA_MOVE1));
+                if (sp != SPECIES_MAGMAROK) { LOG("FAIL: rival starter not swapped to Haluna line"); Exit(1); }
                 VarSet(VAR_HALUNA_STARTER_REGION, 0);
                 ZeroEnemyPartyMons();
             }

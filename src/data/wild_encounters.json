@@ -36602,7 +36602,7 @@
               {
                 "min_level": 10,
                 "max_level": 15,
-                "species": "SPECIES_WIGLETT"
+                "species": "SPECIES_MUSCHLI"
               },
               {
                 "min_level": 10,
@@ -36905,7 +36905,7 @@
               {
                 "min_level": 5,
                 "max_level": 6,
-                "species": "SPECIES_SINISTEA"
+                "species": "SPECIES_KOKOLU"
               },
               {
                 "min_level": 5,
@@ -37063,7 +37063,7 @@
               {
                 "min_level": 7,
                 "max_level": 8,
-                "species": "SPECIES_CLAUNCHER"
+                "species": "SPECIES_MUSCHLI"
               },
               {
                 "min_level": 7,
@@ -37281,7 +37281,7 @@
               {
                 "min_level": 13,
                 "max_level": 15,
-                "species": "SPECIES_HEATMOR"
+                "species": "SPECIES_FUNKINI"
               },
               {
                 "min_level": 13,
@@ -37885,7 +37885,7 @@
               {
                 "min_level": 27,
                 "max_level": 29,
-                "species": "SPECIES_VIKAVOLT"
+                "species": "SPECIES_PALMAGON"
               }
             ]
           }
@@ -39035,7 +39035,7 @@
               {
                 "min_level": 28,
                 "max_level": 34,
-                "species": "SPECIES_CORSOLA"
+                "species": "SPECIES_KORALLON"
               },
               {
                 "min_level": 28,
@@ -39813,7 +39813,7 @@
               {
                 "min_level": 35,
                 "max_level": 38,
-                "species": "SPECIES_CENTISKORCH"
+                "species": "SPECIES_MAGMAROK"
               }
             ]
           },

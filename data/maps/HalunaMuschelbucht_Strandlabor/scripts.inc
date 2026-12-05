@@ -9,7 +9,7 @@ HalunaMuschelbucht_Strandlabor_EventScript_Professor::
 HalunaMuschelbucht_Strandlabor_EventScript_ChooseStarter::
 	message HalunaMuschelbucht_Strandlabor_Text_WhichRegion
 	waitmessage
-	dynmultichoice 0, 0, TRUE, 5, 0, DYN_MULTICHOICE_CB_NONE, HalunaMuschelbucht_Strandlabor_Text_Region0, HalunaMuschelbucht_Strandlabor_Text_Region1, HalunaMuschelbucht_Strandlabor_Text_Region2, HalunaMuschelbucht_Strandlabor_Text_Region3, HalunaMuschelbucht_Strandlabor_Text_Region4, HalunaMuschelbucht_Strandlabor_Text_Region5, HalunaMuschelbucht_Strandlabor_Text_Region6, HalunaMuschelbucht_Strandlabor_Text_Region7, HalunaMuschelbucht_Strandlabor_Text_Region8, HalunaMuschelbucht_Strandlabor_Text_Region9
+	dynmultichoice 0, 0, TRUE, 5, 0, DYN_MULTICHOICE_CB_NONE, HalunaMuschelbucht_Strandlabor_Text_Region0, HalunaMuschelbucht_Strandlabor_Text_Region1, HalunaMuschelbucht_Strandlabor_Text_Region2, HalunaMuschelbucht_Strandlabor_Text_Region3, HalunaMuschelbucht_Strandlabor_Text_Region4, HalunaMuschelbucht_Strandlabor_Text_Region5, HalunaMuschelbucht_Strandlabor_Text_Region6, HalunaMuschelbucht_Strandlabor_Text_Region7, HalunaMuschelbucht_Strandlabor_Text_Region8, HalunaMuschelbucht_Strandlabor_Text_Region9, HalunaMuschelbucht_Strandlabor_Text_Region10
 	copyvar VAR_HALUNA_STARTER_REGION, VAR_RESULT
 	switch VAR_RESULT
 	case 0, HalunaMuschelbucht_Strandlabor_EventScript_Region0
@@ -22,6 +22,7 @@ HalunaMuschelbucht_Strandlabor_EventScript_ChooseStarter::
 	case 7, HalunaMuschelbucht_Strandlabor_EventScript_Region7
 	case 8, HalunaMuschelbucht_Strandlabor_EventScript_Region8
 	case 9, HalunaMuschelbucht_Strandlabor_EventScript_Region9
+	case 10, HalunaMuschelbucht_Strandlabor_EventScript_Region10
 	goto HalunaMuschelbucht_Strandlabor_EventScript_ChooseStarter
 
 HalunaMuschelbucht_Strandlabor_EventScript_Region0::
@@ -274,6 +275,31 @@ HalunaMuschelbucht_Strandlabor_EventScript_Give9_2::
 	setvar VAR_HALUNA_STARTER, 2
 	goto HalunaMuschelbucht_Strandlabor_EventScript_ReceivedStarter
 
+HalunaMuschelbucht_Strandlabor_EventScript_Region10::
+	message HalunaMuschelbucht_Strandlabor_Text_Which
+	waitmessage
+	dynmultichoice 0, 0, FALSE, 3, 0, DYN_MULTICHOICE_CB_NONE, HalunaMuschelbucht_Strandlabor_Text_Mon10_0, HalunaMuschelbucht_Strandlabor_Text_Mon10_1, HalunaMuschelbucht_Strandlabor_Text_Mon10_2
+	switch VAR_RESULT
+	case 0, HalunaMuschelbucht_Strandlabor_EventScript_Give10_0
+	case 1, HalunaMuschelbucht_Strandlabor_EventScript_Give10_1
+	case 2, HalunaMuschelbucht_Strandlabor_EventScript_Give10_2
+	goto HalunaMuschelbucht_Strandlabor_EventScript_ChooseStarter
+
+HalunaMuschelbucht_Strandlabor_EventScript_Give10_0::
+	givemon SPECIES_KOKOLU, 5
+	setvar VAR_HALUNA_STARTER, 0
+	goto HalunaMuschelbucht_Strandlabor_EventScript_ReceivedStarter
+
+HalunaMuschelbucht_Strandlabor_EventScript_Give10_1::
+	givemon SPECIES_FUNKINI, 5
+	setvar VAR_HALUNA_STARTER, 1
+	goto HalunaMuschelbucht_Strandlabor_EventScript_ReceivedStarter
+
+HalunaMuschelbucht_Strandlabor_EventScript_Give10_2::
+	givemon SPECIES_MUSCHLI, 5
+	setvar VAR_HALUNA_STARTER, 2
+	goto HalunaMuschelbucht_Strandlabor_EventScript_ReceivedStarter
+
 HalunaMuschelbucht_Strandlabor_Text_WhichRegion:
 	.string "Which region should your partner come\n"
 	.string "from?$"
@@ -397,6 +423,18 @@ HalunaMuschelbucht_Strandlabor_Text_Mon9_1:
 
 HalunaMuschelbucht_Strandlabor_Text_Mon9_2:
 	.string "ALOLAN VULPIX$"
+
+HalunaMuschelbucht_Strandlabor_Text_Region10:
+	.string "HALUNA$"
+
+HalunaMuschelbucht_Strandlabor_Text_Mon10_0:
+	.string "KOKOLU$"
+
+HalunaMuschelbucht_Strandlabor_Text_Mon10_1:
+	.string "FUNKINI$"
+
+HalunaMuschelbucht_Strandlabor_Text_Mon10_2:
+	.string "MUSCHLI$"
 
 HalunaMuschelbucht_Strandlabor_EventScript_ReceivedStarter::
 	playfanfare MUS_OBTAIN_ITEM
