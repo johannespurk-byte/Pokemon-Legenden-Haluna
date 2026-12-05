@@ -334,13 +334,13 @@ DIRS = {"up": (0, -1), "down": (0, 1), "left": (-1, 0), "right": (1, 0)}
 
 def can(st, move):
     if move == "surf":
-        return "ITEM_HM_SURF" in st.items and "FLAG_BADGE01_GET" in st.flags
+        return "ITEM_ISLAND_PAD" in st.items and "FLAG_RECEIVED_HM_SURF" in st.flags and "FLAG_BADGE01_GET" in st.flags
     if move == "rocksmash":
-        return "ITEM_HM_ROCK_SMASH" in st.items and "FLAG_BADGE02_GET" in st.flags
+        return "ITEM_ISLAND_PAD" in st.items and "FLAG_RECEIVED_HM_ROCK_SMASH" in st.flags and "FLAG_BADGE02_GET" in st.flags
     if move == "fly":
-        return "ITEM_HM_FLY" in st.items and "FLAG_BADGE03_GET" in st.flags
+        return "ITEM_ISLAND_PAD" in st.items and "FLAG_RECEIVED_HM_FLY" in st.flags and "FLAG_BADGE03_GET" in st.flags
     if move == "waterfall":
-        return "ITEM_HM_WATERFALL" in st.items and "FLAG_BADGE08_GET" in st.flags
+        return "ITEM_ISLAND_PAD" in st.items and "FLAG_RECEIVED_HM_WATERFALL" in st.flags and "FLAG_BADGE08_GET" in st.flags
     return False
 
 
@@ -565,9 +565,10 @@ def main():
 
 GOALS = [
     ("starter Pokemon", lambda s, m: "__HAS_POKEMON" in s.flags),
-    ("Surf (HM from the sailor)", lambda s, m: "ITEM_HM_SURF" in s.items),
-    ("Rock Smash (HM from Sandro)", lambda s, m: "ITEM_HM_ROCK_SMASH" in s.items),
-    ("Fly (HM from Helios)", lambda s, m: "ITEM_HM_FLY" in s.items),
+    ("ISLAND PAD (professor)", lambda s, m: "ITEM_ISLAND_PAD" in s.items),
+    ("Wailord: Surf (sailor)", lambda s, m: "FLAG_RECEIVED_HM_SURF" in s.flags),
+    ("Donphan: Rock Smash (Sandro)", lambda s, m: "FLAG_RECEIVED_HM_ROCK_SMASH" in s.flags),
+    ("Salamence: Fly (Helios)", lambda s, m: "FLAG_RECEIVED_HM_FLY" in s.flags),
 ] + [(f"seal {i}", (lambda i: lambda s, m: f"FLAG_BADGE0{i}_GET" in s.flags)(i)) for i in range(1, 9)] + [
     ("Team Ebb: Coral Reef cleared", lambda s, m: "FLAG_HALUNA_REEF_CLEARED" in s.flags),
     ("Team Ebb: Ember Crater cleared", lambda s, m: "FLAG_HALUNA_CRATER_CLEARED" in s.flags),

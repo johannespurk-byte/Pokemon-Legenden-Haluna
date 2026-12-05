@@ -30,10 +30,10 @@ HalunaThermalstadt_Arena_EventScript_GiveTM::
 	setflag FLAG_RECEIVED_TM_OVERHEAT
 	msgbox HalunaThermalstadt_Arena_Text_ExplainTM, MSGBOX_DEFAULT
 	goto_if_set FLAG_RECEIVED_HM_FLY, HalunaThermalstadt_Arena_EventScript_End
-	giveitem ITEM_HM_FLY
-	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
-	setflag FLAG_RECEIVED_HM_FLY
 	msgbox HalunaThermalstadt_Arena_Text_ExplainHM, MSGBOX_DEFAULT
+	setflag FLAG_RECEIVED_HM_FLY
+	setvar VAR_0x8004, HALUNA_RIDE_SALAMENCE
+	call Common_EventScript_HalunaRegisterRide
 HalunaThermalstadt_Arena_EventScript_End::
 	release
 	end
@@ -80,8 +80,8 @@ HalunaThermalstadt_Arena_Text_ExplainTM:
 	.string "next trial awaits there!$"
 
 HalunaThermalstadt_Arena_Text_ExplainHM:
-	.string "Take FLY with you, too. With it, you can\n"
-	.string "travel to any town you've already\l"
+	.string "My SALAMENCE will fly you, too. It\n"
+	.string "takes you to any town you've already\l"
 	.string "visited!$"
 
 HalunaThermalstadt_Arena_Text_LeaderPostBattle:

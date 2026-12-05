@@ -1,4 +1,5 @@
 #include "global.h"
+#include "haluna_pad.h"
 #include "main.h"
 #include "text.h"
 #include "menu.h"
@@ -2583,6 +2584,11 @@ static void CB_ExitFlyMap(void)
 
                 SetFlyDestination(tempRegionMap);
                 ReturnToFieldFromFlyMapSelect();
+            }
+            else if (gHalunaPadFly)   // Haluna: back to the ISLAND PAD
+            {
+                gHalunaPadFly = FALSE;
+                SetMainCallback2(CB2_OpenIslandPad);
             }
             else
             {

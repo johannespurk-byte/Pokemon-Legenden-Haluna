@@ -29,6 +29,9 @@ HalunaSternhafen_Arena_EventScript_GiveTM::
 	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
 	setflag FLAG_RECEIVED_TM_CALM_MIND
 	msgbox HalunaSternhafen_Arena_Text_ExplainTM, MSGBOX_DEFAULT
+	setflag FLAG_RECEIVED_HM_DIVE
+	setvar VAR_0x8004, HALUNA_RIDE_RELICANTH
+	call Common_EventScript_HalunaRegisterRide
 	release
 	end
 

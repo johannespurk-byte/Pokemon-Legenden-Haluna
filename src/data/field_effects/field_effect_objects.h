@@ -196,8 +196,8 @@ const struct SpriteTemplate gFieldEffectObjectTemplate_Ash = {
     .callback = UpdateAshFieldEffect,
 };
 
-static const struct SpriteFrameImage sPicTable_SurfBlob[] = {
-    overworld_ascending_frames(gFieldEffectObjectPic_SurfBlob, 4, 4),
+static const struct SpriteFrameImage sPicTable_SurfBlob[] = {   // Haluna: Wailord instead of the blob
+    overworld_ascending_frames(gFieldEffectObjectPic_HalunaSurfWailord, 8, 4),
 };
 
 static const union AnimCmd sSurfBlobAnim_FaceSouth[] =
@@ -234,8 +234,8 @@ static const union AnimCmd *const sAnimTable_SurfBlob[] =
 
 const struct SpriteTemplate gFieldEffectObjectTemplate_SurfBlob = {
     .tileTag = TAG_NONE,
-    .paletteTag = OBJ_EVENT_PAL_TAG_MAY,
-    .oam = &gObjectEventBaseOam_32x32,
+    .paletteTag = TAG_NONE,
+    .oam = &gObjectEventBaseOam_64x32,
     .anims = sAnimTable_SurfBlob,
     .images = sPicTable_SurfBlob,
     .callback = UpdateSurfBlobFieldEffect,
@@ -1024,8 +1024,8 @@ const struct SpriteTemplate gFieldEffectObjectTemplate_SandDisguisePlaceholder =
     .callback = UpdateDisguiseFieldEffect,
 };
 
-static const struct SpriteFrameImage sPicTable_Bird[] = {
-    obj_frame_tiles(gFieldEffectObjectPic_Bird),
+static const struct SpriteFrameImage sPicTable_Bird[] = {   // Haluna: Salamence instead of the bird
+    obj_frame_tiles(gFieldEffectObjectPic_HalunaFlySalamence),
 };
 
 static const union AnimCmd sAnim_Bird[] =
@@ -1041,7 +1041,7 @@ static const union AnimCmd *const sAnimTable_Bird[] =
 
 const struct SpriteTemplate gFieldEffectObjectTemplate_Bird = {
     .tileTag = TAG_NONE,
-    .paletteTag = OBJ_EVENT_PAL_TAG_MAY,
+    .paletteTag = TAG_NONE,
     .oam = &gObjectEventBaseOam_32x32,
     .anims = sAnimTable_Bird,
     .images = sPicTable_Bird,

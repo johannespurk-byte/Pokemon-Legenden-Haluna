@@ -1,4 +1,5 @@
 #include "global.h"
+#include "haluna_pad.h"
 #include "main.h"
 #include "bike.h"
 #include "event_data.h"
@@ -1620,6 +1621,8 @@ bool8 PartyHasMonWithSurf(void)
 
     if (!TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_SURFING))
     {
+        if (HalunaRide_CanUseFieldMove(FIELD_MOVE_SURF))   // Haluna: Wailord from the ISLAND PAD
+            return TRUE;
         for (i = 0; i < PARTY_SIZE; i++)
         {
             if (GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_SPECIES) == SPECIES_NONE)

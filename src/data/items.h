@@ -13896,6 +13896,23 @@ const struct ItemInfo gItemsInfo[] =
         .iconPalette = gItemIconPalette_PokeVial,
     },
 
+    // Pokemon Legenden Haluna: tablet with ISLAND ROTOM, calls the ride Pokemon
+    [ITEM_ISLAND_PAD] =
+    {
+        .name = ITEM_NAME("Island Pad"),
+        .price = 0,
+        .importance = 1,
+        .description = COMPOUND_STRING(
+            "A tablet with ROTOM\n"
+            "inside. Calls your\n"
+            "ride POKéMON."),
+        .pocket = POCKET_KEY_ITEMS,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_IslandPad,
+        .iconPic = gItemIcon_IslandPad,
+        .iconPalette = gItemIconPalette_IslandPad,
+    },
+
     [ITEM_PRISON_BOTTLE] =
     {
         .name = ITEM_NAME("Prison Bottle"),

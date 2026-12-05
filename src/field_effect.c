@@ -1,4 +1,5 @@
 #include "global.h"
+#include "haluna_pad.h"
 #include "data.h"
 #include "decompress.h"
 #include "event_data.h"
@@ -1532,6 +1533,12 @@ static void Task_UseFly(u8 taskId)
             gFieldEffectArguments[0] = GetCursorSelectionMonId();
             if ((int)gFieldEffectArguments[0] > PARTY_SIZE - 1)
                 gFieldEffectArguments[0] = 0;
+            if (gHalunaPadFly)   // Haluna: Salamence from the ISLAND PAD
+            {
+                gHalunaPadFly = FALSE;
+                gHalunaRideSpecies = SPECIES_SALAMENCE;
+                gFieldEffectArguments[0] = HALUNA_RIDE_SLOT;
+            }
 
             FieldEffectStart(FLDEFF_USE_FLY);
             fieldEffectStarted = TRUE;
@@ -2938,6 +2945,17 @@ bool8 FldEff_FieldMoveShowMonInit(void)
 {
     struct Pokemon *pokemon;
     bool32 noDucking = gFieldEffectArguments[0] & SHOW_MON_CRY_NO_DUCKING;
+    if ((u8)gFieldEffectArguments[0] == HALUNA_RIDE_SLOT)
+    {
+        // Haluna: the ride Pokemon from the ISLAND PAD
+        gFieldEffectArguments[0] = gHalunaRideSpecies;
+        gFieldEffectArguments[1] = FALSE;
+        gFieldEffectArguments[2] = 0;
+        gFieldEffectArguments[0] |= noDucking;
+        FieldEffectStart(FLDEFF_FIELD_MOVE_SHOW_MON);
+        FieldEffectActiveListRemove(FLDEFF_FIELD_MOVE_SHOW_MON_INIT);
+        return FALSE;
+    }
     pokemon = &gParties[B_TRAINER_PLAYER][(u8)gFieldEffectArguments[0]];
     gFieldEffectArguments[0] = GetMonData(pokemon, MON_DATA_SPECIES);
     gFieldEffectArguments[1] = GetMonData(pokemon, MON_DATA_IS_SHINY);
@@ -3479,7 +3497,7 @@ u8 FldEff_NPCFlyOut(void)
     u8 spriteId = CreateSprite(gFieldEffectObjectTemplatePointers[FLDEFFOBJ_BIRD], 0x78, 0, 1);
     struct Sprite *sprite = &gSprites[spriteId];
 
-    sprite->oam.paletteNum = LoadPlayerObjectEventPalette(gSaveBlock2Ptr->playerGender);
+    sprite->oam.paletteNum = HalunaRide_LoadFlyPalette();   // Haluna: Salamence
     sprite->oam.priority = 1;
     sprite->callback = SpriteCB_NPCFlyOut;
     sprite->data[1] = gFieldEffectArguments[0];
@@ -3662,7 +3680,7 @@ static u8 CreateFlyBirdSprite(void)
     struct Sprite *sprite;
     spriteId = CreateSprite(gFieldEffectObjectTemplatePointers[FLDEFFOBJ_BIRD], 0xff, 0xb4, 0x1);
     sprite = &gSprites[spriteId];
-    sprite->oam.paletteNum = LoadPlayerObjectEventPalette(gSaveBlock2Ptr->playerGender);
+    sprite->oam.paletteNum = HalunaRide_LoadFlyPalette();   // Haluna: Salamence
     sprite->oam.priority = 1;
     sprite->callback = SpriteCB_FlyBirdLeaveBall;
     return spriteId;

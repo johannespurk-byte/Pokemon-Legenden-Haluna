@@ -29,6 +29,9 @@ HalunaFallhoehe_Arena_EventScript_GiveTM::
 	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
 	setflag FLAG_RECEIVED_TM_AERIAL_ACE
 	msgbox HalunaFallhoehe_Arena_Text_ExplainTM, MSGBOX_DEFAULT
+	setflag FLAG_RECEIVED_HM_STRENGTH
+	setvar VAR_0x8004, HALUNA_RIDE_HARIYAMA
+	call Common_EventScript_HalunaRegisterRide
 	release
 	end
 

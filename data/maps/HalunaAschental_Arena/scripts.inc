@@ -30,10 +30,10 @@ HalunaAschental_Arena_EventScript_GiveTM::
 	setflag FLAG_RECEIVED_TM_BULK_UP
 	msgbox HalunaAschental_Arena_Text_ExplainTM, MSGBOX_DEFAULT
 	goto_if_set FLAG_RECEIVED_HM_ROCK_SMASH, HalunaAschental_Arena_EventScript_End
-	giveitem ITEM_HM_ROCK_SMASH
-	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
-	setflag FLAG_RECEIVED_HM_ROCK_SMASH
 	msgbox HalunaAschental_Arena_Text_ExplainHM, MSGBOX_DEFAULT
+	setflag FLAG_RECEIVED_HM_ROCK_SMASH
+	setvar VAR_0x8004, HALUNA_RIDE_DONPHAN
+	call Common_EventScript_HalunaRegisterRide
 HalunaAschental_Arena_EventScript_End::
 	release
 	end
@@ -80,9 +80,9 @@ HalunaAschental_Arena_Text_ExplainTM:
 	.string "Good luck!$"
 
 HalunaAschental_Arena_Text_ExplainHM:
-	.string "And this is ROCK SMASH. It shatters\n"
-	.string "boulders. Wild Pokémon often hide\l"
-	.string "inside!$"
+	.string "And take my partner DONPHAN along. It\n"
+	.string "rolls through cracked rocks. Wild\l"
+	.string "Pokémon often hide inside!$"
 
 HalunaAschental_Arena_Text_LeaderPostBattle:
 	.string "It burns even hotter in Thermal City.\n"

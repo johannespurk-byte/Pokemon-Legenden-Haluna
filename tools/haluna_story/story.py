@@ -752,9 +752,9 @@ HalunaStory_Palmenhain_Sailor::
 
 HalunaStory_Palmenhain_SailorThanks::
 	msgbox HalunaStory_Palmenhain_Text_SailorThanks, MSGBOX_DEFAULT
-	giveitem ITEM_HM_SURF
-	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
 	setflag FLAG_RECEIVED_HM_SURF
+	setvar VAR_0x8004, HALUNA_RIDE_WAILORD
+	call Common_EventScript_HalunaRegisterRide
 	msgbox HalunaStory_Palmenhain_Text_SailorSurf, MSGBOX_DEFAULT
 	release
 	end
@@ -774,12 +774,12 @@ HalunaStory_Palmenhain_Text_SailorHelp:
 HalunaStory_Palmenhain_Text_SailorThanks:
 	.string "You drove off Team Ebb! The reef is\n"
 	.string "saved!\p"
-	.string "As thanks, take this. With it you can\n"
-	.string "cross the sea!$"
+	.string "As thanks, let me introduce you to a\n"
+	.string "friend who can cross the sea!$"
 
 HalunaStory_Palmenhain_Text_SailorSurf:
-	.string "That's SURF. With KORALIA's SEAL, you\n"
-	.string "may use it outside of battle.\p"
+	.string "My old friend WAILORD will carry you\n"
+	.string "over the sea now. Just walk up to it!\p"
 	.string "Route 2 leads east across the sea to\n"
 	.string "Ember Isle!$"
 

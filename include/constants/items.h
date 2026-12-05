@@ -1054,6 +1054,7 @@ enum __attribute__((packed)) Item
 
     // Pokemon Legenden Haluna
     ITEM_POKE_VIAL = 874,
+    ITEM_ISLAND_PAD = 875,
 
     ITEMS_COUNT,
     ITEM_FIELD_ARROW = ITEMS_COUNT,

@@ -29,6 +29,9 @@ HalunaPerlendorf_Arena_EventScript_GiveTM::
 	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
 	setflag FLAG_RECEIVED_TM_WATER_PULSE
 	msgbox HalunaPerlendorf_Arena_Text_ExplainTM, MSGBOX_DEFAULT
+	setflag FLAG_RECEIVED_HM_WATERFALL
+	setvar VAR_0x8004, HALUNA_RIDE_GYARADOS
+	call Common_EventScript_HalunaRegisterRide
 	release
 	end
 

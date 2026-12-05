@@ -1,4 +1,5 @@
 #include "global.h"
+#include "haluna_pad.h"
 #include "event_object_movement.h"
 #include "field_camera.h"
 #include "field_effect.h"
@@ -1207,8 +1208,9 @@ u32 FldEff_SurfBlob(void)
         struct Sprite *sprite = &gSprites[spriteId];
         sprite->coordOffsetEnabled = TRUE;
         sprite->sPlayerObjId = gFieldEffectArguments[2];
-        // Can use either gender's palette, so try to use the one that should be loaded
-        sprite->oam.paletteNum = LoadPlayerObjectEventPalette(gSaveBlock2Ptr->playerGender);
+        // Haluna: the player rides Wailord, which has its own palette
+        sprite->oam.paletteNum = HalunaRide_LoadSurfPalette();
+        sprite->subpriority = 0xFF;   // the big Wailord stays under the player
         sprite->sVelocity = -1;
         sprite->sPrevX = -1;
         sprite->sPrevY = -1;

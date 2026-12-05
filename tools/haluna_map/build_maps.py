@@ -1052,6 +1052,8 @@ HalunaMuschelbucht_Strandlabor_EventScript_Professor::
 	msgbox HalunaMuschelbucht_Strandlabor_Text_PokeVial, MSGBOX_DEFAULT
 	setvar VAR_HALUNA_VIAL_CHARGES, POKE_VIAL_CHARGES
 	giveitem ITEM_POKE_VIAL
+	msgbox HalunaMuschelbucht_Strandlabor_Text_IslandPad, MSGBOX_DEFAULT
+	call Common_EventScript_HalunaGetIslandPad
 	msgbox HalunaMuschelbucht_Strandlabor_Text_ShinyCharm, MSGBOX_DEFAULT
 	giveitem ITEM_SHINY_CHARM
 	msgbox HalunaMuschelbucht_Strandlabor_Text_GoodLuck, MSGBOX_DEFAULT
@@ -1150,6 +1152,12 @@ HalunaMuschelbucht_Strandlabor_Text_PokeVial:
 	.string "wherever you are!\\p"
 	.string "It has three charges. It refills at\\n"
 	.string "every POKéMON CENTER.$"
+
+HalunaMuschelbucht_Strandlabor_Text_IslandPad:
+	.string "And this is the ISLAND PAD. A ROTOM\\n"
+	.string "moved in and refuses to leave!\\p"
+	.string "The POKéMON you meet on your journey\\n"
+	.string "will lend you their help through it.$"
 
 HalunaMuschelbucht_Strandlabor_Text_ShinyCharm:
 	.string "And this is the SHINY CHARM.\\p"
@@ -4258,10 +4266,10 @@ HalunaAschental_Arena_EventScript_GiveTM::
 	setflag FLAG_RECEIVED_TM_BULK_UP
 	msgbox HalunaAschental_Arena_Text_ExplainTM, MSGBOX_DEFAULT
 	goto_if_set FLAG_RECEIVED_HM_ROCK_SMASH, HalunaAschental_Arena_EventScript_End
-	giveitem ITEM_HM_ROCK_SMASH
-	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
-	setflag FLAG_RECEIVED_HM_ROCK_SMASH
 	msgbox HalunaAschental_Arena_Text_ExplainHM, MSGBOX_DEFAULT
+	setflag FLAG_RECEIVED_HM_ROCK_SMASH
+	setvar VAR_0x8004, HALUNA_RIDE_DONPHAN
+	call Common_EventScript_HalunaRegisterRide
 HalunaAschental_Arena_EventScript_End::
 	release
 	end
@@ -4332,9 +4340,9 @@ HalunaAschental_Arena_Text_ExplainTM:
 	.string "Good luck!$"
 
 HalunaAschental_Arena_Text_ExplainHM:
-	.string "And this is ROCK SMASH. It shatters\\n"
-	.string "boulders. Wild Pokémon often hide\\l"
-	.string "inside!$"
+	.string "And take my partner DONPHAN along. It\\n"
+	.string "rolls through cracked rocks. Wild\\l"
+	.string "Pokémon often hide inside!$"
 
 HalunaAschental_Arena_Text_LeaderPostBattle:
 	.string "It burns even hotter in Thermal City.\\n"
@@ -4419,10 +4427,10 @@ HalunaThermalstadt_Arena_EventScript_GiveTM::
 	setflag FLAG_RECEIVED_TM_OVERHEAT
 	msgbox HalunaThermalstadt_Arena_Text_ExplainTM, MSGBOX_DEFAULT
 	goto_if_set FLAG_RECEIVED_HM_FLY, HalunaThermalstadt_Arena_EventScript_End
-	giveitem ITEM_HM_FLY
-	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
-	setflag FLAG_RECEIVED_HM_FLY
 	msgbox HalunaThermalstadt_Arena_Text_ExplainHM, MSGBOX_DEFAULT
+	setflag FLAG_RECEIVED_HM_FLY
+	setvar VAR_0x8004, HALUNA_RIDE_SALAMENCE
+	call Common_EventScript_HalunaRegisterRide
 HalunaThermalstadt_Arena_EventScript_End::
 	release
 	end
@@ -4492,8 +4500,8 @@ HalunaThermalstadt_Arena_Text_ExplainTM:
 	.string "next trial awaits there!$"
 
 HalunaThermalstadt_Arena_Text_ExplainHM:
-	.string "Take FLY with you, too. With it, you can\\n"
-	.string "travel to any town you've already\\l"
+	.string "My SALAMENCE will fly you, too. It\\n"
+	.string "takes you to any town you've already\\l"
 	.string "visited!$"
 
 HalunaThermalstadt_Arena_Text_LeaderPostBattle:
@@ -4578,6 +4586,9 @@ HalunaFallhoehe_Arena_EventScript_GiveTM::
 	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
 	setflag FLAG_RECEIVED_TM_AERIAL_ACE
 	msgbox HalunaFallhoehe_Arena_Text_ExplainTM, MSGBOX_DEFAULT
+	setflag FLAG_RECEIVED_HM_STRENGTH
+	setvar VAR_0x8004, HALUNA_RIDE_HARIYAMA
+	call Common_EventScript_HalunaRegisterRide
 	release
 	end
 
@@ -5023,6 +5034,9 @@ HalunaSternhafen_Arena_EventScript_GiveTM::
 	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
 	setflag FLAG_RECEIVED_TM_CALM_MIND
 	msgbox HalunaSternhafen_Arena_Text_ExplainTM, MSGBOX_DEFAULT
+	setflag FLAG_RECEIVED_HM_DIVE
+	setvar VAR_0x8004, HALUNA_RIDE_RELICANTH
+	call Common_EventScript_HalunaRegisterRide
 	release
 	end
 
@@ -5170,6 +5184,9 @@ HalunaPerlendorf_Arena_EventScript_GiveTM::
 	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
 	setflag FLAG_RECEIVED_TM_WATER_PULSE
 	msgbox HalunaPerlendorf_Arena_Text_ExplainTM, MSGBOX_DEFAULT
+	setflag FLAG_RECEIVED_HM_WATERFALL
+	setvar VAR_0x8004, HALUNA_RIDE_GYARADOS
+	call Common_EventScript_HalunaRegisterRide
 	release
 	end
 

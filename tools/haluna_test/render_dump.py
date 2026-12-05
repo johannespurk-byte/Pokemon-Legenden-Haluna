@@ -144,7 +144,7 @@ def render(d):
                     v = tile_pixel(vram, 0x10000, t, sx % 8, sy % 8, bpp8)
                     if v:
                         c = color(pal, 256 + (v if bpp8 else palno * 16 + v))
-                        put(x, y, p * 2 + 0.5 - i * 0.0001, c)
+                        put(x, y, p * 2 + 0.5 + i * 0.0001, c)   # lower OAM index = smaller value = in front
 
     im = Image.new("RGB", (W, H))
     im.putdata([out[y][x] or backdrop for y in range(H) for x in range(W)])

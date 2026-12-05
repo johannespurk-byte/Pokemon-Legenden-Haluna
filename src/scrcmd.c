@@ -1,4 +1,5 @@
 #include "global.h"
+#include "haluna_pad.h"
 #include "frontier_util.h"
 #include "battle_setup.h"
 #include "battle_util.h"
@@ -2153,6 +2154,11 @@ bool8 ScrCmd_bufferpartymonnick(struct ScriptContext *ctx)
 
     Script_RequestEffects(SCREFF_V1);
 
+    if (partyIndex == HALUNA_RIDE_SLOT)   // Haluna: ride Pokemon
+    {
+        StringCopy(GetStringVar(stringVarIndex), GetSpeciesName(gHalunaRideSpecies));
+        return FALSE;
+    }
     GetMonData(&gParties[B_TRAINER_PLAYER][partyIndex], MON_DATA_NICKNAME, GetStringVar(stringVarIndex));
     StringGet_Nickname(GetStringVar(stringVarIndex));
     return FALSE;
@@ -2315,6 +2321,14 @@ bool8 ScrCmd_checkfieldmove(struct ScriptContext *ctx)
     gSpecialVar_Result = PARTY_SIZE;
     if (doUnlockedCheck && !IsFieldMoveUnlocked(fieldMove))
         return FALSE;
+
+    // Haluna: a ride Pokemon from the ISLAND PAD does the field move
+    if (HalunaRide_CanUseFieldMove(fieldMove))
+    {
+        gSpecialVar_Result = HALUNA_RIDE_SLOT;
+        gSpecialVar_0x8004 = gHalunaRideSpecies;
+        return FALSE;
+    }
 
     move = FieldMove_GetMoveId(fieldMove);
     for (u32 i = 0; i < PARTY_SIZE; i++)

@@ -25,11 +25,15 @@
 #include "gba/isagbprint.h"
 #include "option_menu.h"
 #include "text.h"
+#include "field_player_avatar.h"
+#include "haluna_pad.h"
+#include "field_effect.h"
+#include "constants/heal_locations.h"
 #include "../tools/haluna_test/screendump.h"
 
 #define LOG(...) MgbaPrintf(MGBA_LOG_WARN, __VA_ARGS__)
 
-enum { MODE_BOOT, MODE_SCENE, MODE_MENU, MODE_DEXNAV, MODE_VIAL, MODE_TEMPO, MODE_LEAGUE, MODE_ITEM, MODE_DONE };
+enum { MODE_BOOT, MODE_SCENE, MODE_MENU, MODE_DEXNAV, MODE_VIAL, MODE_TEMPO, MODE_LEAGUE, MODE_ITEM, MODE_PAD, MODE_DONE };
 static EWRAM_DATA struct {
     u32 frame, modeFrames, quiet, lastHash;
     u8 mode, opened, op;
@@ -306,7 +310,97 @@ u16 HalunaAutotest_Keys(u16 real)
         if (f >= 230 && f < 234) keys = A_BUTTON;
         if (f == 300)
             LOG("item: picked up? TM in bag %d, flag %d", CheckBagHasItem(ITEM_TM_REST, 1), FlagGet(FLAG_ITEM_ROUTE_104_PP_UP));
-        if (f > 310) { sT.mode = MODE_DONE; sT.modeFrames = 0; }
+        if (f > 310) { sT.mode = MODE_PAD; sT.modeFrames = 0; }
+        break;
+    }
+
+    case MODE_PAD:   // ISLAND PAD on SELECT: Wailord surfs from Route 1 (4,12) into the pond, Salamence flies
+    {
+        u32 f = sT.modeFrames;
+        if (f == 1)
+        {
+            AddBagItem(ITEM_ISLAND_PAD, 1);
+            gSaveBlock1Ptr->registeredItem = ITEM_ISLAND_PAD;
+            FlagSet(FLAG_BADGE01_GET); FlagSet(FLAG_BADGE02_GET); FlagSet(FLAG_BADGE03_GET);
+            FlagSet(FLAG_RECEIVED_HM_SURF); FlagSet(FLAG_RECEIVED_HM_FLY);
+            {
+                const u8 *wide = HalunaPad_FindTooWideText();
+                char buf[200];
+                if (wide) { Decode(wide, buf, sizeof(buf)); LOG("pad: TEXT TOO WIDE: \"%s\"", buf); }
+                else LOG("pad: all Rotom texts fit the bubble");
+            }
+            LOG("pad: wailord %d salamence %d donphan %d gyarados %d mightyena %d", HalunaRide_IsUnlocked(HALUNA_RIDE_WAILORD),
+                HalunaRide_IsUnlocked(HALUNA_RIDE_SALAMENCE), HalunaRide_IsUnlocked(HALUNA_RIDE_DONPHAN),
+                HalunaRide_IsUnlocked(HALUNA_RIDE_GYARADOS), HalunaRide_IsUnlocked(HALUNA_RIDE_MIGHTYENA));
+        }
+        if (f >= 4 && f < 8) keys = A_BUTTON;         // close the item message
+        if (f < 80) break;
+        f -= 80;
+        if (f >= 10 && f < 13) keys = DPAD_DOWN;      // face the pond
+        if (f >= 40 && f < 44) keys = SELECT_BUTTON;
+        if (f == 130) ScreenDump("pad_open");
+        if (f >= 140 && f < 143) keys = DPAD_RIGHT;
+        if (f == 170) ScreenDump("pad_wailord");
+        if (f >= 180 && f < 183) keys = DPAD_DOWN;
+        if (f == 210) ScreenDump("pad_locked");
+        if (f >= 220 && f < 223) keys = DPAD_UP;
+        if (f >= 240 && f < 243) keys = A_BUTTON;
+        if (f == 360) { LogText(); ScreenDump("surf_prompt"); }
+        if (f >= 370 && f < 373) keys = A_BUTTON;     // yes
+        if (f == 430) { LogText(); ScreenDump("surf_cutin"); }
+        if (f >= 440 && f < 443) keys = A_BUTTON;
+        if (f == 640)
+        {
+            struct Sprite *ps = &gSprites[Player()->spriteId];
+            struct Sprite *bs = &gSprites[Player()->fieldEffectSpriteId];
+            LOG("pad: surfing %d at %d,%d", TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_SURFING), PX(), PY());
+            LOG("pad: player gfx %d invis %d/%d spr(%d,%d)+%d pal %d sub %d prio %d", Player()->graphicsId, Player()->invisible, ps->invisible,
+                ps->x, ps->y, ps->y2, ps->oam.paletteNum, ps->subpriority, ps->oam.priority);
+            LOG("pad: wailord sprite %d invis %d spr(%d,%d)+%d pal %d sub %d prio %d", Player()->fieldEffectSpriteId, bs->invisible,
+                bs->x, bs->y, bs->y2, bs->oam.paletteNum, bs->subpriority, bs->oam.priority);
+            ScreenDump("surfing");
+        }
+        if (f >= 650 && f < 653) keys = DPAD_DOWN;
+        if (f == 700) ScreenDump("surfing_south");
+        if (f >= 720 && f < 724) keys = SELECT_BUTTON;
+        if (f >= 820 && f < 823) keys = DPAD_RIGHT;   // cursor remembers Wailord -> Salamence
+        if (f >= 840 && f < 843) keys = A_BUTTON;
+        if (f == 1000) { LOG("pad: fly map? cb2 0x%08x", (u32)gMain.callback2); ScreenDump("flymap"); }
+        if (f >= 1010 && f < 1013) keys = B_BUTTON;     // cancel: back to the pad
+        if (f == 1120) { LOG("pad: after fly map B: cb2 0x%08x", (u32)gMain.callback2); ScreenDump("pad_again"); }
+        if (f >= 1130 && f < 1133) keys = B_BUTTON;     // close the pad
+        if (f == 1250)
+        {
+            LOG("pad: back in the field? cb2 0x%08x locked %d", (u32)gMain.callback2, ArePlayerFieldControlsLocked());
+            gHalunaPadFly = TRUE;                         // as if a town was picked on the fly map
+            SetWarpDestinationToHealLocation(HEAL_LOCATION_HALUNA_MUSCHELBUCHT);
+            ReturnToFieldFromFlyMapSelect();
+        }
+        if (f == 1300) ScreenDump("fly_1");
+        if (f == 1340) ScreenDump("fly_2");
+        if (f == 1380) ScreenDump("fly_3");
+        if (f == 1420) ScreenDump("fly_4");
+        if (f == 1460) ScreenDump("fly_5");
+        if (f == 1900) { LOG("pad: after fly at map %d.%d %d,%d", gSaveBlock1Ptr->location.mapGroup, gSaveBlock1Ptr->location.mapNum, PX(), PY()); ScreenDump("after_fly"); }
+        if (f == 1920)
+        {
+            FlagSet(FLAG_RECEIVED_HM_ROCK_SMASH);
+            SetWarpDestination(MAP_GROUP(MAP_HALUNA_ROUTE_1), MAP_NUM(MAP_HALUNA_ROUTE_1), WARP_ID_NONE, 5, 23);   // above the rock at 5,24
+            DoWarp();
+        }
+        if (f >= 2220 && f < 2223) keys = DPAD_DOWN;
+        if (f >= 2250 && f < 2254) keys = SELECT_BUTTON;
+        if (f >= 2350 && f < 2353) keys = DPAD_LEFT;
+        if (f >= 2370 && f < 2373) keys = DPAD_LEFT;
+        if (f == 2400) ScreenDump("pad_donphan");
+        if (f >= 2410 && f < 2413) keys = A_BUTTON;
+        if (f == 2530) { LogText(); ScreenDump("smash_prompt"); }
+        if (f >= 2540 && f < 2543) keys = A_BUTTON;    // yes
+        if (f == 2600) { LogText(); }
+        if (f >= 2610 && f < 2613) keys = A_BUTTON;
+        if (f == 2660) ScreenDump("smash_cutin");
+        if (f == 2900) { LOG("pad: rock smashed %d (FLAG_TEMP_11)", FlagGet(FLAG_TEMP_11)); ScreenDump("smash_after"); }
+        if (f > 2910) { sT.mode = MODE_DONE; sT.modeFrames = 0; }
         break;
     }
 

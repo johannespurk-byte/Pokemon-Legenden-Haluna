@@ -423,6 +423,8 @@ HalunaMuschelbucht_Strandlabor_EventScript_ReceivedStarter::
 	msgbox HalunaMuschelbucht_Strandlabor_Text_PokeVial, MSGBOX_DEFAULT
 	setvar VAR_HALUNA_VIAL_CHARGES, POKE_VIAL_CHARGES
 	giveitem ITEM_POKE_VIAL
+	msgbox HalunaMuschelbucht_Strandlabor_Text_IslandPad, MSGBOX_DEFAULT
+	call Common_EventScript_HalunaGetIslandPad
 	msgbox HalunaMuschelbucht_Strandlabor_Text_ShinyCharm, MSGBOX_DEFAULT
 	giveitem ITEM_SHINY_CHARM
 	msgbox HalunaMuschelbucht_Strandlabor_Text_GoodLuck, MSGBOX_DEFAULT
@@ -521,6 +523,12 @@ HalunaMuschelbucht_Strandlabor_Text_PokeVial:
 	.string "wherever you are!\p"
 	.string "It has three charges. It refills at\n"
 	.string "every POKéMON CENTER.$"
+
+HalunaMuschelbucht_Strandlabor_Text_IslandPad:
+	.string "And this is the ISLAND PAD. A ROTOM\n"
+	.string "moved in and refuses to leave!\p"
+	.string "The POKéMON you meet on your journey\n"
+	.string "will lend you their help through it.$"
 
 HalunaMuschelbucht_Strandlabor_Text_ShinyCharm:
 	.string "And this is the SHINY CHARM.\p"

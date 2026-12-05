@@ -1,4 +1,5 @@
 #include "global.h"
+#include "haluna_pad.h"
 #include "item_use.h"
 #include "battle.h"
 #include "battle_anim.h"
@@ -302,6 +303,28 @@ void ItemUseOutOfBattle_PokeVial(u8 taskId)
         DisplayItemMessageOnField(taskId, text, Task_CloseCantUseKeyItemMessage);
     else
         DisplayItemMessage(taskId, FONT_NORMAL, text, CloseItemMessage);
+}
+
+// Pokemon Legenden Haluna: ISLAND PAD
+void ItemUseOutOfBattle_IslandPad(u8 taskId)
+{
+    if (!gTasks[taskId].data[3]) // tUsingRegisteredKeyItem
+    {
+        gBagMenu->newScreenCallback = CB2_OpenIslandPad;
+        Task_FadeAndCloseBagMenu(taskId);
+    }
+    else
+    {
+        PlaySE(SE_PC_LOGIN);
+        FadeScreen(FADE_TO_BLACK, 0);
+        gTasks[taskId].func = Task_OpenIslandPadFromField;
+    }
+}
+
+// Mightyena's sniff from the ISLAND PAD: the item finder search
+void HalunaPad_Sniff(u8 taskId)
+{
+    ItemUseOnFieldCB_Itemfinder(taskId);
 }
 
 void ItemUseOutOfBattle_Bike(u8 taskId)
