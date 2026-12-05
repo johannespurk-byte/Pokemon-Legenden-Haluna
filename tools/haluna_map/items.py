@@ -61,6 +61,7 @@ SPECIAL = {   # one per map at the most remote spot
         "RARE_CANDY", "DUSK_STONE"],
     5: ["TM_HYPER_BEAM", "TM_FIRE_BLAST", "TM_BLIZZARD", "RARE_CANDY", "SHINY_STONE"],
 }
+BALL_GFX = "OBJ_EVENT_GFX_HALUNA_ITEM"   # coconut ball, tools/haluna_ui/item_gfx.py
 COUNTS = {1: (2, 1), 2: (3, 2), 3: (3, 2), 4: (3, 2), 5: (3, 2)}   # (visible incl. special, hidden)
 
 
@@ -110,7 +111,8 @@ def place_all(verbose=True):
     # strip earlier item events (this script owns every item ball / hidden item on these maps)
     for mid in TIERS:
         m = P.MAPS[mid]
-        m["object_events"] = [o for o in m.get("object_events", []) if o["graphics_id"] != "OBJ_EVENT_GFX_ITEM_BALL"]
+        m["object_events"] = [o for o in m.get("object_events", [])
+                            if o["graphics_id"] not in ("OBJ_EVENT_GFX_ITEM_BALL", BALL_GFX)]
         m["bg_events"] = [b for b in m.get("bg_events", []) if b["type"] != "hidden_item"]
 
     st, maps, order, seen = P.main()
@@ -202,7 +204,7 @@ def place_all(verbose=True):
         for i, (x, y) in enumerate(placed):
             item = rng.choice(SPECIAL[tier]) if i == 0 else pool[i % len(pool)]
             objs.append({
-                "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL", "x": x, "y": y, "elevation": max(1, tiles[(x, y)] or 3),
+                "graphics_id": BALL_GFX, "x": x, "y": y, "elevation": max(1, tiles[(x, y)] or 3),
                 "movement_type": "MOVEMENT_TYPE_LOOK_AROUND", "movement_range_x": 0, "movement_range_y": 0,
                 "trainer_type": "TRAINER_TYPE_NONE", "trainer_sight_or_berry_tree_id": "ITEM_" + item,
                 "script": "Common_EventScript_FindItem", "flag": vis_flags.pop(),

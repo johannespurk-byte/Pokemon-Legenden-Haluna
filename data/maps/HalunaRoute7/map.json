@@ -131,7 +131,7 @@
       "flag": "0"
     },
     {
-      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "graphics_id": "OBJ_EVENT_GFX_HALUNA_ITEM",
       "x": 3,
       "y": 22,
       "elevation": 3,
@@ -144,9 +144,9 @@
       "flag": "FLAG_ITEM_ROUTE_119_LEAF_STONE"
     },
     {
-      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
-      "x": 2,
-      "y": 12,
+      "graphics_id": "OBJ_EVENT_GFX_HALUNA_ITEM",
+      "x": 15,
+      "y": 4,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
       "movement_range_x": 0,
@@ -157,9 +157,9 @@
       "flag": "FLAG_ITEM_ROUTE_119_RARE_CANDY"
     },
     {
-      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
-      "x": 15,
-      "y": 4,
+      "graphics_id": "OBJ_EVENT_GFX_HALUNA_ITEM",
+      "x": 36,
+      "y": 25,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
       "movement_range_x": 0,
@@ -191,16 +191,16 @@
     },
     {
       "type": "hidden_item",
-      "x": 16,
-      "y": 20,
+      "x": 12,
+      "y": 17,
       "elevation": 3,
       "item": "ITEM_SITRUS_BERRY",
       "flag": "FLAG_HIDDEN_ITEM_UNDERWATER_126_ULTRA_BALL"
     },
     {
       "type": "hidden_item",
-      "x": 22,
-      "y": 33,
+      "x": 8,
+      "y": 9,
       "elevation": 3,
       "item": "ITEM_PEARL",
       "flag": "FLAG_HIDDEN_ITEM_UNDERWATER_126_STARDUST"

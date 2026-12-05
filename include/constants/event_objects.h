@@ -413,6 +413,7 @@ enum
     OBJ_EVENT_GFX_PUSHABLE_BOULDER_FRLG,
     OBJ_EVENT_GFX_CUTTABLE_TREE_FRLG,
     OBJ_EVENT_GFX_BREAKABLE_ROCK_FRLG,
+    OBJ_EVENT_GFX_HALUNA_ITEM,
     NUM_OBJ_EVENT_GFX,
 };
 
@@ -639,6 +640,7 @@ enum
 #define OBJ_EVENT_PAL_TAG_HALUNA_KOA              0x1198
 #define OBJ_EVENT_PAL_TAG_HALUNA_NOA              0x1199
 #define OBJ_EVENT_PAL_TAG_HALUNA_LANI             0x119A
+#define OBJ_EVENT_PAL_TAG_HALUNA_ITEM             0x11A0
 #define OBJ_EVENT_PAL_TAG_NONE                    0x11FF
 
 // This + localId is used as the tileTag

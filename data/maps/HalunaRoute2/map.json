@@ -89,9 +89,9 @@
       "flag": "0"
     },
     {
-      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
-      "x": 42,
-      "y": 8,
+      "graphics_id": "OBJ_EVENT_GFX_HALUNA_ITEM",
+      "x": 13,
+      "y": 10,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
       "movement_range_x": 0,
@@ -102,7 +102,7 @@
       "flag": "FLAG_ITEM_ROUTE_106_PROTEIN"
     },
     {
-      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "graphics_id": "OBJ_EVENT_GFX_HALUNA_ITEM",
       "x": 55,
       "y": 5,
       "elevation": 3,
@@ -120,8 +120,8 @@
   "bg_events": [
     {
       "type": "hidden_item",
-      "x": 14,
-      "y": 10,
+      "x": 30,
+      "y": 16,
       "elevation": 3,
       "item": "ITEM_POTION",
       "flag": "FLAG_HIDDEN_ITEM_ROUTE_113_ETHER"

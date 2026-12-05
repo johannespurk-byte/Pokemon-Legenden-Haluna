@@ -386,6 +386,8 @@ const u32 gObjectEventPic_Greta[] = INCGFX_U32("graphics/object_events/pics/peop
 const u32 gObjectEventPic_Noland[] = INCGFX_U32("graphics/object_events/pics/people/frontier_brains/noland.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u32 gObjectEventPic_Lucy[] = INCGFX_U32("graphics/object_events/pics/people/frontier_brains/lucy.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u32 gObjectEventPic_Brandon[] = INCGFX_U32("graphics/object_events/pics/people/frontier_brains/brandon.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u32 gObjectEventPic_HalunaItem[] = INCGFX_U32("graphics/object_events/pics/misc/haluna_item.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u16 gObjectEventPal_HalunaItem[] = INCGFX_U16("graphics/object_events/pics/misc/haluna_item.png", ".gbapal");
 const u32 gObjectEventPic_PokeBall[] = INCGFX_U32("graphics/object_events/pics/misc/ball_poke.png", ".4bpp", "-mwidth 2 -mheight 4");
 
 const u32 gObjectEventPic_DeoxysOld[] = INCGFX_U32("graphics/object_events/pics/pokemon_old/deoxys.png", ".4bpp", "-mwidth 4 -mheight 4");

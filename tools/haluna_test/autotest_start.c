@@ -21,6 +21,7 @@
 #include "constants/flags.h"
 #include "constants/map_groups.h"
 #include "constants/species.h"
+#include "constants/event_objects.h"
 #include "gba/isagbprint.h"
 #include "option_menu.h"
 #include "text.h"
@@ -28,7 +29,7 @@
 
 #define LOG(...) MgbaPrintf(MGBA_LOG_WARN, __VA_ARGS__)
 
-enum { MODE_BOOT, MODE_SCENE, MODE_MENU, MODE_DEXNAV, MODE_VIAL, MODE_TEMPO, MODE_LEAGUE, MODE_DONE };
+enum { MODE_BOOT, MODE_SCENE, MODE_MENU, MODE_DEXNAV, MODE_VIAL, MODE_TEMPO, MODE_LEAGUE, MODE_ITEM, MODE_DONE };
 static EWRAM_DATA struct {
     u32 frame, modeFrames, quiet, lastHash;
     u8 mode, opened, op;
@@ -271,7 +272,41 @@ u16 HalunaAutotest_Keys(u16 real)
             LOG("league: after walking up: %s at %d,%d elevation %d", in ? "IN THE GIPFELLIGA" : "still outside", PX(), PY(), Player()->currentElevation);
             ScreenDump("league");
         }
-        if (f > 130) { sT.mode = MODE_DONE; sT.modeFrames = 0; }
+        if (f > 130) { sT.mode = MODE_ITEM; sT.modeFrames = 0; }
+        break;
+    }
+
+    case MODE_ITEM:   // the coconut item ball on Route 1 (3,12): stand right of it, face it, press A
+    {
+        u32 f = sT.modeFrames;
+        if (f == 1)
+        {
+            SetWarpDestination(MAP_GROUP(MAP_HALUNA_ROUTE_1), MAP_NUM(MAP_HALUNA_ROUTE_1), WARP_ID_NONE, 4, 12);
+            DoWarp();
+        }
+        if (f < 300) break;
+        f -= 300;
+        if (f == 0) { LOG("item: at %d,%d, TM in bag %d, flag %d", PX(), PY(), CheckBagHasItem(ITEM_TM_REST, 1), FlagGet(FLAG_ITEM_ROUTE_104_PP_UP)); ScreenDump("item_ball"); }
+        if (f == 1)
+        {
+            u32 i;
+            for (i = 0; i < OBJECT_EVENTS_COUNT; i++)
+                if (gObjectEvents[i].active)
+                    LOG("  obj %d local %d gfx %d at %d,%d sprite %d invis %d/%d spr(%d,%d) pal %d", i, gObjectEvents[i].localId,
+                        gObjectEvents[i].graphicsId, gObjectEvents[i].currentCoords.x - MAP_OFFSET, gObjectEvents[i].currentCoords.y - MAP_OFFSET,
+                        gObjectEvents[i].spriteId, gObjectEvents[i].invisible, gSprites[gObjectEvents[i].spriteId].invisible,
+                        gSprites[gObjectEvents[i].spriteId].x, gSprites[gObjectEvents[i].spriteId].y, gSprites[gObjectEvents[i].spriteId].oam.paletteNum);
+            LOG("  OBJ_EVENT_GFX_HALUNA_ITEM = %d", OBJ_EVENT_GFX_HALUNA_ITEM);
+        }
+        if (f >= 10 && f < 13) keys = DPAD_LEFT;      // turn to the ball
+        if (f >= 40 && f < 44) keys = A_BUTTON;
+        if (f == 100) LogText();
+        if (f >= 110 && f < 114) keys = A_BUTTON;
+        if (f >= 170 && f < 174) keys = A_BUTTON;
+        if (f >= 230 && f < 234) keys = A_BUTTON;
+        if (f == 300)
+            LOG("item: picked up? TM in bag %d, flag %d", CheckBagHasItem(ITEM_TM_REST, 1), FlagGet(FLAG_ITEM_ROUTE_104_PP_UP));
+        if (f > 310) { sT.mode = MODE_DONE; sT.modeFrames = 0; }
         break;
     }
 

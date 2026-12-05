@@ -87,8 +87,8 @@
       "flag": "FLAG_TEMP_13"
     },
     {
-      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
-      "x": 16,
+      "graphics_id": "OBJ_EVENT_GFX_HALUNA_ITEM",
+      "x": 12,
       "y": 2,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
@@ -100,9 +100,9 @@
       "flag": "FLAG_ITEM_MT_PYRE_5F_LAX_INCENSE"
     },
     {
-      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
-      "x": 25,
-      "y": 12,
+      "graphics_id": "OBJ_EVENT_GFX_HALUNA_ITEM",
+      "x": 26,
+      "y": 14,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
       "movement_range_x": 0,
@@ -113,8 +113,8 @@
       "flag": "FLAG_ITEM_GRANITE_CAVE_B2F_REPEL"
     },
     {
-      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
-      "x": 5,
+      "graphics_id": "OBJ_EVENT_GFX_HALUNA_ITEM",
+      "x": 20,
       "y": 2,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
@@ -147,16 +147,16 @@
     },
     {
       "type": "hidden_item",
-      "x": 18,
-      "y": 12,
+      "x": 10,
+      "y": 8,
       "elevation": 3,
       "item": "ITEM_MAX_REVIVE",
       "flag": "FLAG_HIDDEN_ITEM_LILYCOVE_CITY_HEART_SCALE"
     },
     {
       "type": "hidden_item",
-      "x": 5,
-      "y": 17,
+      "x": 17,
+      "y": 35,
       "elevation": 3,
       "item": "ITEM_RARE_CANDY",
       "flag": "FLAG_HIDDEN_ITEM_FALLARBOR_TOWN_NUGGET"
