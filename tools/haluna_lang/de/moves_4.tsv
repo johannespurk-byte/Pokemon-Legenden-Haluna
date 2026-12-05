@@ -170,13 +170,13 @@ MOVE_G_MAX_FINALE	Gigadynamax-Pokusan.\nHeilt die Partner.
 MOVE_G_MAX_STEELSURGE	Gigadynamax-Patinaraja.\nVerstreut spitze Stacheln.
 MOVE_G_MAX_DEPLETION	Gigadynamax-Duraludon.\nSenkt die AP des Ziels.
 MOVE_G_MAX_ONE_BLOW	Gigadynamax-Wulaosu.\nIgnoriert Dyna-Wall.
-MOVE_ICE_PUNCH	Ein eisiger Hieb.\nKann erfrieren lassen.
-MOVE_RAZOR_WIND	Eine 2-Runden-Attacke, die\nin Runde 2 trifft.
+MOVE_ICE_PUNCH	Ein eisiger Hieb.\nKann einfrieren.
+MOVE_RAZOR_WIND	Eine 2-Runden-Attacke mit\nhoher Volltrefferquote.
 MOVE_DISABLE	Blockiert 4 Runden lang die\nletzte Attacke des Gegners.
 MOVE_ACID	Ätzende Säure. Kann die\nSp.-Vert. senken.
 MOVE_SURF	Eine Riesenwelle trifft\nalle anderen.
-MOVE_ICE_BEAM	Ein eisiger Strahl. Kann\nErfrierungen verursachen.
-MOVE_BLIZZARD	Ein Eissturm gegen alle.\nKann erfrieren lassen.
+MOVE_ICE_BEAM	Ein eisiger Strahl.\nKann den Gegner einfrieren.
+MOVE_BLIZZARD	Ein Eissturm gegen alle.\nKann einfrieren.
 MOVE_HYPER_BEAM	Stark, aber danach eine\nRunde lang bewegungslos.
 MOVE_LOW_KICK	Ein Tritt. Mehr Schaden\nbei schweren Gegnern.
 MOVE_GROWTH	Lässt den Körper wachsen.\nErhöht Angriff und Sp.-Ang.
@@ -187,7 +187,7 @@ MOVE_POISON_GAS	Hüllt die Gegner in\ngiftiges Gas.
 MOVE_CONVERSION	Nimmt den Typ der ersten\neigenen Attacke an.
 MOVE_COTTON_SPORE	Sporen haften an den Gegnern\nund senken die Init. stark.
 MOVE_SPITE	Senkt die AP der letzten\ngegnerischen Attacke um 4.
-MOVE_POWDER_SNOW	Ein Schneewind. Kann\nErfrierungen verursachen.
+MOVE_POWDER_SNOW	Ein Schneewind gegen alle.\nKann einfrieren.
 MOVE_ENCORE	Der Gegner wiederholt 3\nRunden lang seine Attacke.
 MOVE_SWEET_SCENT	Lockt die Gegner an. Senkt\nihren Fluchtwert stark.
 MOVE_CRUNCH	Beißt mit scharfen Zähnen.\nKann die Vert. senken.
@@ -202,15 +202,15 @@ MOVE_SHEER_COLD	K.O.-Angriff. Trifft selten,\nwenn nicht vom Typ Eis.
 MOVE_HOWL	Ein Heulen erhöht den\nAngriff der Partner.
 MOVE_WATER_SPORT	Wasser schwächt 5 Runden\nlang Feuer-Attacken.
 MOVE_TAILWIND	Rückenwind erhöht 4 Runden\nlang die Init. der Partner.
-MOVE_ICE_FANG	Lässt evtl. zurückschrecken\noder erfrieren.
+MOVE_ICE_FANG	Lässt evtl. zurückschrecken\noder friert ein.
 MOVE_INCINERATE	Verbrennt bestimmte Items.\nSie werden unbrauchbar.
 MOVE_FELL_STINGER	Wird der Gegner besiegt,\nsteigt der Angriff drastisch.
-MOVE_FREEZE_DRY	Sehr effektiv gegen Wasser.\nKann erfrieren lassen.
+MOVE_FREEZE_DRY	Sehr effektiv gegen Wasser.\nKann einfrieren.
 MOVE_KINGS_SHIELD	Wehrt Schaden ab und senkt\nden Angriff von Angreifern.
-MOVE_AURORA_VEIL	Schwächt alle Angriffe,\nnur bei Schnee einsetzbar.
+MOVE_AURORA_VEIL	Schwächt alle Angriffe,\nnur bei Hagel oder Schnee.
 MOVE_ZIPPY_ZAP	Stromstoß, der zuerst trifft.\nErhöht den Fluchtwert.
 MOVE_BOUNCY_BUBBLE	Blasen, die den gesamten\nSchaden aufsaugen.
-MOVE_FREEZING_GLARE	Psychokraft aus den Augen.\nKann erfrieren lassen.
-MOVE_CHILLY_RECEPTION	Ein schlechter Witz ruft\nHagel. Dann Wechsel.
+MOVE_FREEZING_GLARE	Psychokraft aus den Augen.\nKann einfrieren.
+MOVE_CHILLY_RECEPTION	Ein schlechter Witz ruft\nSchnee. Dann Wechsel.
 MOVE_SNOWSCAPE	Ruft einen Hagelsturm, der\njede Runde trifft.
-MOVE_MAX_HAILSTORM	Dynamax-Eisangriff.\nRuft einen Schneesturm.
+MOVE_MAX_HAILSTORM	Dynamax-Eisangriff.\nRuft einen Hagelsturm.

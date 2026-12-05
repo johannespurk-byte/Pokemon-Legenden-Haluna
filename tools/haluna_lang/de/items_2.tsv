@@ -1,0 +1,220 @@
+# Item descriptions (German), part 2: patterned ones (Mega Stones, Z-Crystals, gems, plates,
+# memories, resist berries, mints, drives); keyed by item constant.
+ITEM_ABOMASITE	Mit dem Stein kann\nsich Rexblisar\nmega-entwickeln.
+ITEM_ABSOLITE	Mit dem Stein kann\nsich Absol\nmega-entwickeln.
+ITEM_ADAMANT_MINT	Ihr Duft erhöht\nAngriff und\nsenkt Sp.-Angr..
+ITEM_AERODACTYLITE	Mit dem Stein kann\nsich Aerodactyl\nmega-entwickeln.
+ITEM_AGGRONITE	Mit dem Stein kann\nsich Stolloss\nmega-entwickeln.
+ITEM_ALAKAZITE	Mit dem Stein kann\nsich Simsala\nmega-entwickeln.
+ITEM_ALTARIANITE	Mit dem Stein kann\nsich Altaria\nmega-entwickeln.
+ITEM_AMPHAROSITE	Mit dem Stein kann\nsich Ampharos\nmega-entwickeln.
+ITEM_APICOT_BERRY	Erhöht Sp.-Vert.,\nwenn es dem Träger\nschlecht geht.
+ITEM_AUDINITE	Mit dem Stein kann\nsich Ohrdoch\nmega-entwickeln.
+ITEM_BABIRI_BERRY	Schwächt eine\nsehr effektive\nStahl-Attacke.
+ITEM_BANETTITE	Mit dem Stein kann\nsich Banette\nmega-entwickeln.
+ITEM_BARBARACITE	Mit dem Stein kann\nsich Thanathora\nmega-entwickeln.
+ITEM_BAXCALIBRITE	Mit dem Stein kann\nsich Espinodon\nmega-entwickeln.
+ITEM_BEEDRILLITE	Mit dem Stein kann\nsich Bibor\nmega-entwickeln.
+ITEM_BELUE_BERRY	Zutat für {POKEBLOCK}.\nIn lockerer Erde\nwächst sie nach.
+ITEM_BLACK_BELT	Ein Item, das\nKampf-Attacken\nverstärkt.
+ITEM_BLACK_GLASSES	Ein Item, das\nUnlicht-Attacken\nverstärkt.
+ITEM_BLASTOISINITE	Mit dem Stein kann\nsich Turtok\nmega-entwickeln.
+ITEM_BLAZIKENITE	Mit dem Stein kann\nsich Lohgock\nmega-entwickeln.
+ITEM_BLUK_BERRY	Zutat für {POKEBLOCK}.\nIn lockerer Erde\nwächst sie nach.
+ITEM_BOLD_MINT	Ihr Duft erhöht\nVert. und\nsenkt Angriff.
+ITEM_BRAVE_MINT	Ihr Duft erhöht\nAngriff und\nsenkt Initiative.
+ITEM_BUGINIUM_Z	Macht Käfer-\nAttacken zu\nZ-Attacken.
+ITEM_BUG_GEM	Stärkt einmalig\ndie Kraft einer\nKäfer-Attacke.
+ITEM_BUG_MEMORY	Enthält Käfer-\nDaten. Ändert den\nTyp von Amigento.
+ITEM_BURN_DRIVE	Macht Techno-\nblast zu einer\nFeuer-Attacke.
+ITEM_CALM_MINT	Ihr Duft erhöht\nSp.-Vert. und\nsenkt Angriff.
+ITEM_CAMERUPTITE	Mit dem Stein kann\nsich Camerupt\nmega-entwickeln.
+ITEM_CAREFUL_MINT	Ihr Duft erhöht\nSp.-Vert. und\nsenkt Sp.-Angr..
+ITEM_CHANDELURITE	Mit dem Stein kann\nsich Skelabra\nmega-entwickeln.
+ITEM_CHARCOAL	Ein Item, das\nFeuer-Attacken\nverstärkt.
+ITEM_CHARIZARDITE_X	Mit dem Stein kann\nsich Glurak\nmega-entwickeln.
+ITEM_CHARTI_BERRY	Schwächt eine\nsehr effektive\nGestein-Attacke.
+ITEM_CHESNAUGHTITE	Mit dem Stein kann\nsich Brigaron\nmega-entwickeln.
+ITEM_CHILAN_BERRY	Schwächt eine\nNormal-Attacke\nab.
+ITEM_CHILL_DRIVE	Macht Techno-\nblast zu einer\nEis-Attacke.
+ITEM_CHIMECHITE	Mit dem Stein kann\nsich Palimpalim\nmega-entwickeln.
+ITEM_CHOPLE_BERRY	Schwächt eine\nsehr effektive\nKampf-Attacke.
+ITEM_CLEFABLITE	Mit dem Stein kann\nsich Pixi\nmega-entwickeln.
+ITEM_COBA_BERRY	Schwächt eine\nsehr effektive\nFlug-Attacke.
+ITEM_COLBUR_BERRY	Schwächt eine\nsehr effektive\nUnlicht-Attacke.
+ITEM_CORNN_BERRY	Zutat für {POKEBLOCK}.\nIn lockerer Erde\nwächst sie nach.
+ITEM_CRABOMINITE	Mit dem Stein kann\nsich Krawell\nmega-entwickeln.
+ITEM_DARKINIUM_Z	Macht Unlicht-\nAttacken zu\nZ-Attacken.
+ITEM_DARKRANITE	Mit dem Stein kann\nsich Darkrai\nmega-entwickeln.
+ITEM_DARK_GEM	Stärkt einmalig\ndie Kraft einer\nUnlicht-Attacke.
+ITEM_DARK_MEMORY	Enthält Unlicht-\nDaten. Ändert den\nTyp von Amigento.
+ITEM_DELPHOXITE	Mit dem Stein kann\nsich Fennexis\nmega-entwickeln.
+ITEM_DIANCITE	Mit dem Stein kann\nsich Diancie\nmega-entwickeln.
+ITEM_DOUSE_DRIVE	Macht Techno-\nblast zu einer\nWasser-Attacke.
+ITEM_DRACO_PLATE	Ein Item, das\nDrache-Attacken\nverstärkt.
+ITEM_DRAGALGITE	Mit dem Stein kann\nsich Tandrak\nmega-entwickeln.
+ITEM_DRAGONINITE	Mit dem Stein kann\nsich Dragoran\nmega-entwickeln.
+ITEM_DRAGONIUM_Z	Macht Drache-\nAttacken zu\nZ-Attacken.
+ITEM_DRAGON_GEM	Stärkt einmalig\ndie Kraft einer\nDrache-Attacke.
+ITEM_DRAGON_MEMORY	Enthält Drache-\nDaten. Ändert den\nTyp von Amigento.
+ITEM_DRAMPANITE	Mit dem Stein kann\nsich Sen-Long\nmega-entwickeln.
+ITEM_DURIN_BERRY	Zutat für {POKEBLOCK}.\nIn lockerer Erde\nwächst sie nach.
+ITEM_EARTH_PLATE	Ein Item, das\nBoden-Attacken\nverstärkt.
+ITEM_EELEKTROSSITE	Mit dem Stein kann\nsich Zapplarang\nmega-entwickeln.
+ITEM_ELECTRIC_GEM	Stärkt einmalig\ndie Kraft einer\nElektro-Attacke.
+ITEM_ELECTRIC_MEMORY	Enthält Elektro-\nDaten. Ändert den\nTyp von Amigento.
+ITEM_ELECTRIUM_Z	Macht Elektro-\nAttacken zu\nZ-Attacken.
+ITEM_EMBOARITE	Mit dem Stein kann\nsich Flambirex\nmega-entwickeln.
+ITEM_ENIGMA_BERRY_E_READER	Zutat für {POKEBLOCK}.\nIn lockerer Erde\nwächst sie nach.
+ITEM_EXCADRITE	Mit dem Stein kann\nsich Stalobor\nmega-entwickeln.
+ITEM_FAIRIUM_Z	Macht Fee-\nAttacken zu\nZ-Attacken.
+ITEM_FAIRY_FEATHER	Ein Item, das\nFee-Attacken\nverstärkt.
+ITEM_FAIRY_GEM	Stärkt einmalig\ndie Kraft einer\nFee-Attacke.
+ITEM_FAIRY_MEMORY	Enthält Fee-\nDaten. Ändert den\nTyp von Amigento.
+ITEM_FALINKSITE	Mit dem Stein kann\nsich Legios\nmega-entwickeln.
+ITEM_FERALIGITE	Mit dem Stein kann\nsich Impergator\nmega-entwickeln.
+ITEM_FIGHTING_GEM	Stärkt einmalig\ndie Kraft einer\nKampf-Attacke.
+ITEM_FIGHTING_MEMORY	Enthält Kampf-\nDaten. Ändert den\nTyp von Amigento.
+ITEM_FIGHTINIUM_Z	Macht Kampf-\nAttacken zu\nZ-Attacken.
+ITEM_FIRE_GEM	Stärkt einmalig\ndie Kraft einer\nFeuer-Attacke.
+ITEM_FIRE_MEMORY	Enthält Feuer-\nDaten. Ändert den\nTyp von Amigento.
+ITEM_FIRIUM_Z	Macht Feuer-\nAttacken zu\nZ-Attacken.
+ITEM_FLOETTITE	Mit dem Stein kann\nsich Floette\nmega-entwickeln.
+ITEM_FLYING_GEM	Stärkt einmalig\ndie Kraft einer\nFlug-Attacke.
+ITEM_FLYING_MEMORY	Enthält Flug-\nDaten. Ändert den\nTyp von Amigento.
+ITEM_FLYINIUM_Z	Macht Flug-\nAttacken zu\nZ-Attacken.
+ITEM_FROSLASSITE	Mit dem Stein kann\nsich Frosdedje\nmega-entwickeln.
+ITEM_GALLADITE	Mit dem Stein kann\nsich Galagladi\nmega-entwickeln.
+ITEM_GANLON_BERRY	Erhöht Vert.,\nwenn es dem Träger\nschlecht geht.
+ITEM_GARCHOMPITE	Mit dem Stein kann\nsich Knakrack\nmega-entwickeln.
+ITEM_GARDEVOIRITE	Mit dem Stein kann\nsich Guardevoir\nmega-entwickeln.
+ITEM_GENGARITE	Mit dem Stein kann\nsich Gengar\nmega-entwickeln.
+ITEM_GENTLE_MINT	Ihr Duft erhöht\nSp.-Vert. und\nsenkt Vert..
+ITEM_GHOSTIUM_Z	Macht Geist-\nAttacken zu\nZ-Attacken.
+ITEM_GHOST_GEM	Stärkt einmalig\ndie Kraft einer\nGeist-Attacke.
+ITEM_GHOST_MEMORY	Enthält Geist-\nDaten. Ändert den\nTyp von Amigento.
+ITEM_GLALITITE	Mit dem Stein kann\nsich Firnontor\nmega-entwickeln.
+ITEM_GLIMMORANITE	Mit dem Stein kann\nsich Lumiflora\nmega-entwickeln.
+ITEM_GOLISOPITE	Mit dem Stein kann\nsich Tectass\nmega-entwickeln.
+ITEM_GOLURKITE	Mit dem Stein kann\nsich Golgantes\nmega-entwickeln.
+ITEM_GRASSIUM_Z	Macht Pflanze-\nAttacken zu\nZ-Attacken.
+ITEM_GRASS_GEM	Stärkt einmalig\ndie Kraft einer\nPflanze-Attacke.
+ITEM_GRASS_MEMORY	Enthält Pflanze-\nDaten. Ändert den\nTyp von Amigento.
+ITEM_GRENINJITE	Mit dem Stein kann\nsich Quajutsu\nmega-entwickeln.
+ITEM_GROUNDIUM_Z	Macht Boden-\nAttacken zu\nZ-Attacken.
+ITEM_GROUND_GEM	Stärkt einmalig\ndie Kraft einer\nBoden-Attacke.
+ITEM_GROUND_MEMORY	Enthält Boden-\nDaten. Ändert den\nTyp von Amigento.
+ITEM_GYARADOSITE	Mit dem Stein kann\nsich Garados\nmega-entwickeln.
+ITEM_HABAN_BERRY	Schwächt eine\nsehr effektive\nDrache-Attacke.
+ITEM_HARD_STONE	Ein Item, das\nGestein-Attacken\nverstärkt.
+ITEM_HASTY_MINT	Ihr Duft erhöht\nInitiative und\nsenkt Vert..
+ITEM_HAWLUCHANITE	Mit dem Stein kann\nsich Resladero\nmega-entwickeln.
+ITEM_HEATRANITE	Mit dem Stein kann\nsich Heatran\nmega-entwickeln.
+ITEM_HERACRONITE	Mit dem Stein kann\nsich Skaraborn\nmega-entwickeln.
+ITEM_HOUNDOOMINITE	Mit dem Stein kann\nsich Hundemon\nmega-entwickeln.
+ITEM_ICE_GEM	Stärkt einmalig\ndie Kraft einer\nEis-Attacke.
+ITEM_ICE_MEMORY	Enthält Eis-\nDaten. Ändert den\nTyp von Amigento.
+ITEM_ICICLE_PLATE	Ein Item, das\nEis-Attacken\nverstärkt.
+ITEM_ICIUM_Z	Macht Eis-\nAttacken zu\nZ-Attacken.
+ITEM_IMPISH_MINT	Ihr Duft erhöht\nVert. und\nsenkt Sp.-Angr..
+ITEM_INSECT_PLATE	Ein Item, das\nKäfer-Attacken\nverstärkt.
+ITEM_IRON_PLATE	Ein Item, das\nStahl-Attacken\nverstärkt.
+ITEM_JOLLY_MINT	Ihr Duft erhöht\nInitiative und\nsenkt Sp.-Angr..
+ITEM_KANGASKHANITE	Mit dem Stein kann\nsich Kangama\nmega-entwickeln.
+ITEM_KASIB_BERRY	Schwächt eine\nsehr effektive\nGeist-Attacke.
+ITEM_KEBIA_BERRY	Schwächt eine\nsehr effektive\nGift-Attacke.
+ITEM_LATIASITE	Mit dem Stein kann\nsich Latias\nmega-entwickeln.
+ITEM_LATIOSITE	Mit dem Stein kann\nsich Latios\nmega-entwickeln.
+ITEM_LAX_MINT	Ihr Duft erhöht\nVert. und\nsenkt Sp.-Vert..
+ITEM_LIECHI_BERRY	Erhöht Angriff,\nwenn es dem Träger\nschlecht geht.
+ITEM_LONELY_MINT	Ihr Duft erhöht\nAngriff und\nsenkt Vert..
+ITEM_LOPUNNITE	Mit dem Stein kann\nsich Schlapor\nmega-entwickeln.
+ITEM_LUCARIONITE	Mit dem Stein kann\nsich Lucario\nmega-entwickeln.
+ITEM_MAGEARNITE	Mit dem Stein kann\nsich Magearna\nmega-entwickeln.
+ITEM_MAGNET	Ein Item, das\nElektro-Attacken\nverstärkt.
+ITEM_MAGOST_BERRY	Zutat für {POKEBLOCK}.\nIn lockerer Erde\nwächst sie nach.
+ITEM_MALAMARITE	Mit dem Stein kann\nsich Calamanero\nmega-entwickeln.
+ITEM_MANECTITE	Mit dem Stein kann\nsich Voltenso\nmega-entwickeln.
+ITEM_MAWILITE	Mit dem Stein kann\nsich Flunkifer\nmega-entwickeln.
+ITEM_MEADOW_PLATE	Ein Item, das\nPflanze-Attacken\nverstärkt.
+ITEM_MEDICHAMITE	Mit dem Stein kann\nsich Meditalis\nmega-entwickeln.
+ITEM_MEGANIUMITE	Mit dem Stein kann\nsich Meganie\nmega-entwickeln.
+ITEM_MEOWSTICITE	Mit dem Stein kann\nsich Psiaugon\nmega-entwickeln.
+ITEM_METAGROSSITE	Mit dem Stein kann\nsich Metagross\nmega-entwickeln.
+ITEM_MEWTWONITE_X	Mit dem Stein kann\nsich Mewtu\nmega-entwickeln.
+ITEM_MILD_MINT	Ihr Duft erhöht\nSp.-Angr. und\nsenkt Vert..
+ITEM_MIND_PLATE	Ein Item, das\nPsycho-Attacken\nverstärkt.
+ITEM_MODEST_MINT	Ihr Duft erhöht\nSp.-Angr. und\nsenkt Angriff.
+ITEM_MYSTIC_WATER	Ein Item, das\nWasser-Attacken\nverstärkt.
+ITEM_NAIVE_MINT	Ihr Duft erhöht\nInitiative und\nsenkt Sp.-Vert..
+ITEM_NANAB_BERRY	Zutat für {POKEBLOCK}.\nIn lockerer Erde\nwächst sie nach.
+ITEM_NAUGHTY_MINT	Ihr Duft erhöht\nAngriff und\nsenkt Sp.-Vert..
+ITEM_NOMEL_BERRY	Zutat für {POKEBLOCK}.\nIn lockerer Erde\nwächst sie nach.
+ITEM_NORMALIUM_Z	Macht Normal-\nAttacken zu\nZ-Attacken.
+ITEM_NORMAL_GEM	Stärkt einmalig\ndie Kraft einer\nNormal-Attacke.
+ITEM_OCCA_BERRY	Schwächt eine\nsehr effektive\nFeuer-Attacke.
+ITEM_PAMTRE_BERRY	Zutat für {POKEBLOCK}.\nIn lockerer Erde\nwächst sie nach.
+ITEM_PASSHO_BERRY	Schwächt eine\nsehr effektive\nWasser-Attacke.
+ITEM_PAYAPA_BERRY	Schwächt eine\nsehr effektive\nPsycho-Attacke.
+ITEM_PETAYA_BERRY	Erhöht Sp.-Angr.,\nwenn es dem Träger\nschlecht geht.
+ITEM_PIDGEOTITE	Mit dem Stein kann\nsich Tauboss\nmega-entwickeln.
+ITEM_PINAP_BERRY	Zutat für {POKEBLOCK}.\nIn lockerer Erde\nwächst sie nach.
+ITEM_PINSIRITE	Mit dem Stein kann\nsich Pinsir\nmega-entwickeln.
+ITEM_POISONIUM_Z	Macht Gift-\nAttacken zu\nZ-Attacken.
+ITEM_POISON_BARB	Ein Item, das\nGift-Attacken\nverstärkt.
+ITEM_POISON_GEM	Stärkt einmalig\ndie Kraft einer\nGift-Attacke.
+ITEM_POISON_MEMORY	Enthält Gift-\nDaten. Ändert den\nTyp von Amigento.
+ITEM_PSYCHIC_GEM	Stärkt einmalig\ndie Kraft einer\nPsycho-Attacke.
+ITEM_PSYCHIC_MEMORY	Enthält Psycho-\nDaten. Ändert den\nTyp von Amigento.
+ITEM_PSYCHIUM_Z	Macht Psycho-\nAttacken zu\nZ-Attacken.
+ITEM_PYROARITE	Mit dem Stein kann\nsich Pyroleo\nmega-entwickeln.
+ITEM_QUIET_MINT	Ihr Duft erhöht\nSp.-Angr. und\nsenkt Initiative.
+ITEM_RABUTA_BERRY	Zutat für {POKEBLOCK}.\nIn lockerer Erde\nwächst sie nach.
+ITEM_RAICHUNITE_X	Mit dem Stein kann\nsich Raichu\nmega-entwickeln.
+ITEM_RASH_MINT	Ihr Duft erhöht\nSp.-Angr. und\nsenkt Sp.-Vert..
+ITEM_RAZZ_BERRY	Zutat für {POKEBLOCK}.\nIn lockerer Erde\nwächst sie nach.
+ITEM_RELAXED_MINT	Ihr Duft erhöht\nVert. und\nsenkt Initiative.
+ITEM_RINDO_BERRY	Schwächt eine\nsehr effektive\nPflanze-Attacke.
+ITEM_ROCKIUM_Z	Macht Gestein-\nAttacken zu\nZ-Attacken.
+ITEM_ROCK_GEM	Stärkt einmalig\ndie Kraft einer\nGestein-Attacke.
+ITEM_ROCK_MEMORY	Enthält Gestein-\nDaten. Ändert den\nTyp von Amigento.
+ITEM_ROSELI_BERRY	Schwächt eine\nsehr effektive\nFee-Attacke.
+ITEM_SABLENITE	Mit dem Stein kann\nsich Zobiris\nmega-entwickeln.
+ITEM_SALAC_BERRY	Erhöht Initiative,\nwenn es dem Träger\nschlecht geht.
+ITEM_SALAMENCITE	Mit dem Stein kann\nsich Brutalanda\nmega-entwickeln.
+ITEM_SASSY_MINT	Ihr Duft erhöht\nSp.-Vert. und\nsenkt Initiative.
+ITEM_SCEPTILITE	Mit dem Stein kann\nsich Gewaldro\nmega-entwickeln.
+ITEM_SCIZORITE	Mit dem Stein kann\nsich Scherox\nmega-entwickeln.
+ITEM_SCOLIPITE	Mit dem Stein kann\nsich Cerapendra\nmega-entwickeln.
+ITEM_SCOVILLAINITE	Mit dem Stein kann\nsich Halupenjo\nmega-entwickeln.
+ITEM_SCRAFTINITE	Mit dem Stein kann\nsich Irokex\nmega-entwickeln.
+ITEM_SHARPEDONITE	Mit dem Stein kann\nsich Tohaido\nmega-entwickeln.
+ITEM_SHARP_BEAK	Ein Item, das\nFlug-Attacken\nverstärkt.
+ITEM_SHUCA_BERRY	Schwächt eine\nsehr effektive\nBoden-Attacke.
+ITEM_SILK_SCARF	Ein Item, das\nNormal-Attacken\nverstärkt.
+ITEM_SKARMORITE	Mit dem Stein kann\nsich Panzaeron\nmega-entwickeln.
+ITEM_SLOWBRONITE	Mit dem Stein kann\nsich Lahmus\nmega-entwickeln.
+ITEM_SPELL_TAG	Ein Item, das\nGeist-Attacken\nverstärkt.
+ITEM_SPELON_BERRY	Zutat für {POKEBLOCK}.\nIn lockerer Erde\nwächst sie nach.
+ITEM_STARAPTITE	Mit dem Stein kann\nsich Staraptor\nmega-entwickeln.
+ITEM_STARMINITE	Mit dem Stein kann\nsich Starmie\nmega-entwickeln.
+ITEM_STEELIUM_Z	Macht Stahl-\nAttacken zu\nZ-Attacken.
+ITEM_STEELIXITE	Mit dem Stein kann\nsich Stahlos\nmega-entwickeln.
+ITEM_STEEL_GEM	Stärkt einmalig\ndie Kraft einer\nStahl-Attacke.
+ITEM_STEEL_MEMORY	Enthält Stahl-\nDaten. Ändert den\nTyp von Amigento.
+ITEM_SWAMPERTITE	Mit dem Stein kann\nsich Sumpex\nmega-entwickeln.
+ITEM_TANGA_BERRY	Schwächt eine\nsehr effektive\nKäfer-Attacke.
+ITEM_TATSUGIRINITE	Mit dem Stein kann\nsich Nigiragi\nmega-entwickeln.
+ITEM_TIMID_MINT	Ihr Duft erhöht\nInitiative und\nsenkt Angriff.
+ITEM_TYRANITARITE	Mit dem Stein kann\nsich Despotar\nmega-entwickeln.
+ITEM_VENUSAURITE	Mit dem Stein kann\nsich Bisaflor\nmega-entwickeln.
+ITEM_VICTREEBELITE	Mit dem Stein kann\nsich Sarzenia\nmega-entwickeln.
+ITEM_WACAN_BERRY	Schwächt eine\nsehr effektive\nElektro-Attacke.
+ITEM_WATERIUM_Z	Macht Wasser-\nAttacken zu\nZ-Attacken.
+ITEM_WATER_GEM	Stärkt einmalig\ndie Kraft einer\nWasser-Attacke.
+ITEM_WATER_MEMORY	Enthält Wasser-\nDaten. Ändert den\nTyp von Amigento.
+ITEM_WATMEL_BERRY	Zutat für {POKEBLOCK}.\nIn lockerer Erde\nwächst sie nach.
+ITEM_WEPEAR_BERRY	Zutat für {POKEBLOCK}.\nIn lockerer Erde\nwächst sie nach.
+ITEM_YACHE_BERRY	Schwächt eine\nsehr effektive\nEis-Attacke.
+ITEM_ZERAORITE	Mit dem Stein kann\nsich Zeraora\nmega-entwickeln.
+ITEM_ZYGARDITE	Mit dem Stein kann\nsich Zygarde\nmega-entwickeln.

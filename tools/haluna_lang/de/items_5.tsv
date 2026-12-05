@@ -1,0 +1,130 @@
+# Item descriptions (German), part 5: R..Z and TMs, keyed by item constant. Three short lines (\n).
+ITEM_RELIC_BAND	Ein Armreif einer\nKultur von vor\n3.000 Jahren.
+ITEM_RELIC_COPPER	Eine Kupfermünze\neiner Kultur von\nvor 3.000 Jahren.
+ITEM_RELIC_CROWN	Eine schwere Krone\neiner Kultur von\nvor 3.000 Jahren.
+ITEM_RELIC_GOLD	Eine Goldmünze\neiner Kultur von\nvor 3.000 Jahren.
+ITEM_RELIC_SILVER	Eine Silbermünze\neiner Kultur von\nvor 3.000 Jahren.
+ITEM_RELIC_STATUE	Eine Steinfigur\neiner Kultur von\nvor 3.000 Jahren.
+ITEM_RELIC_VASE	Eine zerbrechliche\nVase einer Kultur\nvor 3.000 Jahren.
+ITEM_REMEDY	Ein bitteres Pulver.\nFüllt 20 KP auf.
+ITEM_REPEAT_BALL	Wirkt besser bei\nbereits gefangenen\nPokémon.
+ITEM_RETRO_MAIL	Ein Brief mit\nZeichnungen von\ndrei Pokémon.
+ITEM_REVEAL_GLASS	Gibt einem Pokémon\nseine ursprüngliche\nGestalt zurück.
+ITEM_REVIVAL_HERB	Ein sehr bitteres\nKraut, das besiegte\nPokémon belebt.
+ITEM_RIBBON_SWEET	Süßigkeit in Schlei-\nfenform. Hokumil\nhält sie gerne.
+ITEM_RICH_MULCH	Ein Dünger, der die\nBeeren-Ernte\nerhöht.
+ITEM_RING_TARGET	Attacken ohne Wir-\nkung durch den Typ\ntreffen den Träger.
+ITEM_ROCKY_HELMET	Schadet Gegnern,\ndie den Träger\nberühren.
+ITEM_ROOM_SERVICE	Senkt die Initiative\ndes Trägers bei\nBizarroraum.
+ITEM_ROTOM_CATALOG	Lässt Rotom in die\nGeräte der Liste\nschlüpfen.
+ITEM_ROWAP_BERRY	Spezial-Treffer\nschaden auch dem\nAngreifer.
+ITEM_RUBY	Ein rot leuchtendes\nJuwel. Symbol der\nLeidenschaft.
+ITEM_RUSTED_SHIELD	Ein Held hielt mit\ndiesem Schild eine\nKatastrophe auf.
+ITEM_RUSTED_SWORD	Ein Held hielt mit\ndiesem Schwert eine\nKatastrophe auf.
+ITEM_SACHET	Ein Duftkissen, das\nein bestimmtes\nPokémon liebt.
+ITEM_SACRED_ASH	Belebt alle besieg-\nten Pokémon und\nheilt sie voll.
+ITEM_SAFARI_BALL	Ein Spezialball nur\nfür die Safari-Zone.
+ITEM_SAFETY_GOGGLES	Schützt vor Wetter-\nschaden, Pulvern\nund Sporen.
+ITEM_SAIL_FOSSIL	Abdruck des Haut-\nsegels eines urzeit-\nlichen Pokémon.
+ITEM_SAPPHIRE	Ein leuchtend blaues\nJuwel, Symbol der\nEhrlichkeit.
+ITEM_SCANNER	Ein Gerät aus dem\nverlassenen Schiff.
+ITEM_SCROLL_OF_DARKNESS	Eine seltsame Rolle,\ndie bestimmte\nPokémon entwickelt.
+ITEM_SECRET_KEY	Der Schlüssel zur\nArena der Zinnober-\ninsel.
+ITEM_SERIOUS_MINT	Ihr Duft lässt alle\nWerte eines Pokémon\ngleich wachsen.
+ITEM_SHADOW_MAIL	Ein Brief mit\nZwirrlicht-Motiv.
+ITEM_SHED_SHELL	Der Träger kann\nimmer ausgewechselt\nwerden.
+ITEM_SHELL_BELL	Heilt KP, wenn der\nTräger den Gegner\ntrifft.
+ITEM_SHOAL_SALT	Salz aus dem Inneren\nder Küstenhöhle.
+ITEM_SHOAL_SHELL	Eine Muschel aus dem\nInneren der\nKüstenhöhle.
+ITEM_SHOCK_DRIVE	Macht Techno-\nblast zu einer\nElektro-Attacke.
+ITEM_SILPH_SCOPE	Macht unsichtbare\nPokémon sichtbar.
+ITEM_SKULL_FOSSIL	Teil des Kopfes\neines urzeitlichen\nLand-Pokémon.
+ITEM_SMOKE_BALL	Sichert die Flucht\nvor wilden\nPokémon.
+ITEM_SMOOTH_ROCK	Verlängert Sand-\nstürme, die der\nTräger herbeiruft.
+ITEM_SNORLIUM_Z	Macht Gigastoß\nvon Relaxo zur\nZ-Attacke.
+ITEM_SNOWBALL	Erhöht Angriff bei\nTreffern durch\nEis-Attacken.
+ITEM_SOLGANIUM_Z	Macht Stahlgestirn\nvon Solgaleo zur\nZ-Attacke.
+ITEM_SOOTHE_BELL	Beruhigt und macht\nden Träger\nzutraulicher.
+ITEM_SOOT_SACK	Ein Sack zum\nSammeln von\nVulkanasche.
+ITEM_SOUL_DEW	Stärkt Psycho- und\nDrachen-Attacken\nvon Latios, Latias.
+ITEM_SPORT_BALL	Ein Spezialball für\nden Käferturnier.
+ITEM_SS_TICKET	Das Ticket für die\nFahrt mit einer\nFähre.
+ITEM_STABLE_MULCH	Reife Beeren bleiben\nlänger an der\nPflanze.
+ITEM_STARF_BERRY	Erhöht in Not einen\nWert stark.
+ITEM_STAR_SWEET	Süßigkeit in Stern-\nform. Hokumil hält\nsie gerne.
+ITEM_STICKY_BARB	Schadet dem Träger\njede Runde. Haftet\nbei Kontakt an.
+ITEM_STORAGE_KEY	Der Schlüssel zum\nLager im verlasse-\nnen Schiff.
+ITEM_STRANGE_BALL	Ein Ball, der durch\nRaum und Zeit\ngereist ist.
+ITEM_STRANGE_SOUVENIR	Ein Schmuck mit\neinem Pokémon aus\nAlola.
+ITEM_STRAWBERRY_SWEET	Süßigkeit in Erd-\nbeerform. Hokumil\nhält sie gerne.
+ITEM_SUPERB_REMEDY	Ein bitteres Pulver.\nFüllt 120 KP auf.
+ITEM_SUPER_LURE	Lockt 200 Schritte\nlang mehr Pokémon\nan.
+ITEM_SUPER_ROD	Die beste Angel für\nwilde Pokémon.
+ITEM_SURPRISE_MULCH	Ein Dünger, der\nBeeren mutieren\nlässt.
+ITEM_SWEET_APPLE	Ein seltsamer Apfel,\nder bestimmte\nPokémon entwickelt.
+ITEM_SWEET_HEART	Süße Schokolade.\nFüllt 20 KP auf.
+ITEM_TAMATO_BERRY	Macht zutraulicher,\nsenkt aber die\nInitiative-FP.
+ITEM_TAPUNIUM_Z	Macht Naturzorn der\nKapu zur\nZ-Attacke.
+ITEM_TEA	Ein erfrischender\nTee von einer\nalten Dame.
+ITEM_TEACHY_TV	Ein Fernseher mit\neiner Tipp-Sendung\nfür Trainer.
+ITEM_TERA_ORB	Geladen lässt er\nPokémon terakris-\ntallisieren.
+ITEM_TERRAIN_EXTENDER	Verlängert Felder,\ndie der Träger\nerzeugt.
+ITEM_THICK_CLUB	Erhöht den Angriff\nvon Tragosso und\nKnogga.
+ITEM_THROAT_SPRAY	Erhöht Sp.-Angr.,\nwenn der Träger\nLaut-Attacken nutzt.
+ITEM_TINY_BAMBOO_SHOOT	Ein kleiner Bambus-\nspross. Bei Fein-\nschmeckern beliebt.
+ITEM_TINY_MUSHROOM	Ein einfacher Pilz,\nder wenig Geld\neinbringt.
+ITEM_TM_ATTRACT	Das andere Ge-\nschlecht greift\nschwerer an.
+ITEM_TM_BULLET_SEED	Schießt 2 bis 5\nSamen nacheinander\nauf den Gegner.
+ITEM_TM_CASE	Ein praktisches Etui\nfür TMs und VMs.
+ITEM_TM_DRAGON_CLAW	Schlitzt den Gegner\nmit langen, scharfen\nKrallen auf.
+ITEM_TM_FACADE	Stärker, wenn ver-\ngiftet, verbrannt\noder paralysiert.
+ITEM_TM_FRUSTRATION	Je weniger es dich\nmag, desto stärker\nist die Attacke.
+ITEM_TM_HAIL	Schadet 5 Runden\nlang allen außer\nEis-Pokémon.
+ITEM_TM_HIDDEN_POWER	Der Typ hängt vom\njeweiligen Pokémon\nab.
+ITEM_TM_HYPER_BEAM	Stark, aber der\nAnwender muss sich\ndanach erholen.
+ITEM_TM_ICE_BEAM	Ein eisiger Strahl,\nder den Gegner\neinfrieren kann.
+ITEM_TM_LIGHT_SCREEN	Eine Lichtwand, die\nSpezial-Schaden\nmindert.
+ITEM_TM_OVERHEAT	Volle Kraft, senkt\naber den Sp.-Angr.\nstark.
+ITEM_TM_RAIN_DANCE	Stärkt 5 Runden lang\nWasser-Attacken.
+ITEM_TM_REFLECT	Eine Lichtwand, die\nphysische Angriffe\nschwächt.
+ITEM_TM_RETURN	Je mehr es dich mag,\ndesto stärker ist\ndie Attacke.
+ITEM_TM_ROAR	Ein Brüllen, das den\nGegner vertreibt\nund Kämpfe beendet.
+ITEM_TM_SAFEGUARD	Schützt das Team 5\nRunden lang vor\nStatusproblemen.
+ITEM_TM_SECRET_POWER	Der Zusatzeffekt\nhängt vom Ort ab.
+ITEM_TM_SHADOW_BALL	Wirft einen dunklen\nKlumpen. Senkt evtl.\ndie Sp.-Vert.
+ITEM_TM_SKILL_SWAP	Tauscht in dieser\nRunde die Fähigkeit\nmit dem Gegner.
+ITEM_TM_SNATCH	Stiehlt die nächste\nHeil- oder Status-\nattacke.
+ITEM_TM_SOLAR_BEAM	Sammelt in Runde 1\nSonnenlicht, greift\nin Runde 2 an.
+ITEM_TM_STEEL_WING	Rammt den Gegner.\nErhöht evtl. die\nVert.
+ITEM_TM_SUNNY_DAY	Stärkt 5 Runden lang\nFeuer-Attacken.
+ITEM_TM_THIEF	Stiehlt beim Angriff\ndas Item des\nGegners.
+ITEM_TM_THUNDER	Trifft mit einem\nBlitz. Paralysiert\nevtl.
+ITEM_TM_THUNDERBOLT	Ein starker Elektro-\nangriff, der evtl.\nparalysiert.
+ITEM_TM_TORMENT	Der Gegner kann\nkeine Attacke zwei-\nmal hintereinander.
+ITEM_TM_TOXIC	Vergiftet mit einem\nGift, das immer\nschlimmer wird.
+ITEM_TOWN_MAP	Jederzeit nutzbar.\nZeigt, wo du bist.
+ITEM_TOXIC_ORB	Eine seltsame Kugel,\ndie den Träger\nschwer vergiftet.
+ITEM_TRI_PASS	Ein Pass für die\nFähren zwischen\nden Eilanden 1 bis 3.
+ITEM_TROPIC_MAIL	Ein Brief mit\nBlubella-Motiv.
+ITEM_ULTRANECROZIUM_Z	Macht Photonen-\nGeysir von Necrozma\nzur Z-Attacke.
+ITEM_UPGRADE	Eine seltsame Box\nder Silph Co.
+ITEM_UTILITY_UMBRELLA	Schützt vor Regen\nund starkem\nSonnenlicht.
+ITEM_VS_SEEKER	Ein Gerät, das\nkampfbereite\nTrainer anzeigt.
+ITEM_WAILMER_PAIL	Eine Gießkanne für\nBeeren und\nPflanzen.
+ITEM_WAVE_MAIL	Ein Brief mit\nWailmer-Motiv.
+ITEM_WEAKNESS_POLICY	Erhöht bei sehr\neffektiven Treffern\ndie Angriffe stark.
+ITEM_WELLSPRING_MASK	Lässt Ogerpon im\nKampf den Typ\nWasser annehmen.
+ITEM_WHIPPED_DREAM	Eine weiche, süße\nLeckerei, die ein\nPokémon liebt.
+ITEM_WHITE_APRICORN	Eine weiße Aprikoko.\nSie riecht nach\ngar nichts.
+ITEM_WHITE_FLUTE	Eine Glasflöte, die\nwilde Pokémon\nanlockt.
+ITEM_WHITE_HERB	Stellt einmal\ngesenkte Werte\nwieder her.
+ITEM_WIDE_LENS	Eine Lupe, die die\nGenauigkeit von\nAttacken erhöht.
+ITEM_WISE_GLASSES	Eine dicke Brille,\ndie Spezialangriffe\netwas stärkt.
+ITEM_WISHING_PIECE	In einen Bau ge-\nworfen, lockt es ein\nDynamax-Pokémon an.
+ITEM_WOOD_MAIL	Ein Brief mit\nBummelz-Motiv.
+ITEM_YELLOW_APRICORN	Eine gelbe Aprikoko\nmit leichtem,\nfrischem Duft.
+ITEM_YELLOW_FLUTE	Eine Glasflöte, die\nPokémon von Ver-\nwirrung befreit.
+ITEM_YELLOW_SCARF	Erhöht bei Wett-\nbewerben die\nStärke.
+ITEM_ZOOM_LENS	Erhöht die Genauig-\nkeit, wenn der\nTräger später zieht.
+ITEM_ZYGARDE_CUBE	Damit ändert man\ndie Form von\nZygarde.
+ITEM_Z_POWER_RING	Ein Ring, mit dem\nPokémon Z-Kraft\nnutzen können.

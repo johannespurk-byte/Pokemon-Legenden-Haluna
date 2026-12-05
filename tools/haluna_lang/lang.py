@@ -98,6 +98,9 @@ def extract():
                 texts.setdefault("=" + s, s)
     for key in keyed_descriptions().values():
         texts.setdefault(key, key[1:])
+    for keys in _variants.values():   # the #else text of descriptions with #if inside
+        for key in keys:
+            texts.setdefault(key, key[1:])
     return texts
 
 
@@ -133,6 +136,19 @@ def fnv(b):
 # German
 # --------------------------------------------------------------------------------------------
 _keyed = None
+_variants = {}   # ITEM_X / MOVE_X -> every "=English" variant of a description with #if inside
+
+
+def _compiled_strings():
+    """item.c and move.c run through the preprocessor with the game's configs, adjacent string
+    literals joined: tells which #if branch of a description is really built."""
+    out = []
+    for c in ("src/item.c", "src/move.c"):
+        r = subprocess.run(["arm-none-eabi-gcc", "-E", "-P", "-iquote", "include", "-I", "tools/agbcc/include",
+                            "-DMODERN=1", "-DTESTING=0", "-DEMERALD", "-std=gnu17", c],
+                           cwd=ROOT, capture_output=True, text=True)
+        out.append(re.sub(r'"\s*"', "", r.stdout))
+    return "\n".join(out)
 
 
 def keyed_descriptions():
@@ -183,8 +199,11 @@ def keyed_descriptions():
                 keys[m.group(1)] = "=" + texts[0]
             else:
                 multi[m.group(1)] = texts
+    blob = _compiled_strings() if multi else ""
     for n, texts in multi.items():
+        built = [t for t in texts if t in blob]   # the variant the configs really compile
         keys[n] = "=" + texts[0]
+        _variants[n] = ["=" + (built[0] if built else texts[0])]
     _keyed = keys
     return keys
 
@@ -226,10 +245,11 @@ def load_de():
     for label in [l for l in de if l.startswith(("ITEM_", "MOVE_"))]:
         if label not in keyed:
             raise SystemExit(f"lang: {label} has no COMPOUND_STRING description")
-        de[keyed[label]] = de.pop(label)
+        key = _variants.get(label, [keyed[label]])[0]   # descriptions with #if: the compiled variant
+        de[key] = de.pop(label)
         if label in raw:
             raw.discard(label)
-            raw.add(keyed[label])
+            raw.add(key)
     return de, raw
 
 

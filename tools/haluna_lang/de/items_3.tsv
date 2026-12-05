@@ -1,0 +1,128 @@
+# Item descriptions (German), part 3: A..G, keyed by item constant. Three short lines (\n).
+ITEM_ABILITY_CAPSULE	Mit dieser Kapsel\ntauscht ein Pokémon\nseine Fähigkeit.
+ITEM_ABILITY_PATCH	Macht eine normale\nFähigkeit zu einer\nseltenen.
+ITEM_ABILITY_SHIELD	Schützt die Fähig-\nkeit des Trägers\nvor Änderungen.
+ITEM_ABSORB_BULB	Erhöht Sp.-Angr.\nbei Treffern durch\nWasser-Attacken.
+ITEM_ACRO_BIKE	Ein Klapprad für\nSprünge und\nWheelies.
+ITEM_ADAMANT_CRYSTAL	Ein leuchtendes\nJuwel, das Dialgas\nForm ändert.
+ITEM_ADAMANT_ORB	Stärkt Dialgas\nDrachen- und\nStahl-Attacken.
+ITEM_ADRENALINE_ORB	Erhöht Initiative,\nwenn der Träger\nbedroht wird.
+ITEM_AGUAV_BERRY	Heilt KP, verwirrt\naber bei unbelieb-\ntem Geschmack.
+ITEM_AIR_BALLOON	Lässt den Träger\nschweben, platzt\naber bei Treffern.
+ITEM_ALORAICHIUM_Z	Macht Donnerblitz\nvon Alola-Raichu\nzur Z-Attacke.
+ITEM_AMAZE_MULCH	Dünger, der wie\nReich-, Wachs- und\nWundermulch wirkt.
+ITEM_AMULET_COIN	Verdoppelt das Geld\nim Kampf, wenn der\nTräger mitkämpft.
+ITEM_ARMORITE_ORE	Seltenes Erz von\nder Rüstungsinsel.
+ITEM_ARMOR_FOSSIL	Teil des Kragens\neines urzeitlichen\nLand-Pokémon.
+ITEM_ASSAULT_VEST	Erhöht Sp.-Vert.,\nverbietet aber\nStatus-Attacken.
+ITEM_AURORA_TICKET	Ein Ticket für das\nSchiff zur\nGeburtsinsel.
+ITEM_AUSPICIOUS_ARMOR	Eine Rüstung, die\nbestimmte Pokémon\nentwickelt.
+ITEM_AUX_EVASION	Erhöht im Kampf\nden Fluchtwert\nstark.
+ITEM_AUX_GUARD	Erhöht im Kampf\ndie Verteidigungs-\nwerte stark.
+ITEM_AUX_POWER	Erhöht im Kampf\ndie Angriffswerte\nstark.
+ITEM_AUX_POWERGUARD	Erhöht im Kampf\nAngriff und Vert.\nstark.
+ITEM_BALM_MUSHROOM	Duftet herrlich.\nLässt sich teuer\nverkaufen.
+ITEM_BASEMENT_KEY	Der Schlüssel zu\nNeu-Malvenfroh\nunter der Stadt.
+ITEM_BEAD_MAIL	Brief mit einer\nSkizze des\nTräger-Pokémon.
+ITEM_BEAST_BALL	Ein Spezialball zum\nFangen von\nUltrabestien.
+ITEM_BERRY_JUICE	Reiner Beerensaft.\nFüllt 20 KP auf.
+ITEM_BERRY_POUCH	Ein praktischer\nBeutel für Beeren.
+ITEM_BERRY_SWEET	Süßigkeit in Beeren-\nform. Hokumil hält\nsie gerne.
+ITEM_BERSERK_GENE	Erhöht Angriff\nstark, verwirrt\naber dauerhaft.
+ITEM_BICYCLE	Ein Klapprad, das\nschneller ist als\ndie Turbotreter.
+ITEM_BIG_BAMBOO_SHOOT	Ein großer Bambus-\nspross. Bei Fein-\nschmeckern beliebt.
+ITEM_BIG_MUSHROOM	Ein seltener Pilz,\nder sich teuer\nverkaufen lässt.
+ITEM_BIG_NUGGET	Ein großer Gold-\nklumpen. Lässt sich\nteuer verkaufen.
+ITEM_BIG_ROOT	Mehr KP durch\nAttacken, die KP\nabsaugen.
+ITEM_BIKE_VOUCHER	Ein Gutschein für\nein Fahrrad aus\ndem Radladen.
+ITEM_BINDING_BAND	Stärkt Attacken,\ndie den Gegner\numklammern.
+ITEM_BLACK_APRICORN	Eine schwarze\nAprikoko. Ihr Duft\nist unbeschreiblich.
+ITEM_BLACK_AUGURITE	Ein schwarzer Stein,\nden ein bestimmtes\nPokémon liebt.
+ITEM_BLACK_FLUTE	Eine Glasflöte, die\nwilde Pokémon\nfernhält.
+ITEM_BLACK_SLUDGE	Heilt nach und nach\nGift-Pokémon und\nschadet den übrigen.
+ITEM_BLUE_APRICORN	Eine blaue Aprikoko.\nSie riecht ein\nwenig nach Gras.
+ITEM_BLUE_FLUTE	Eine Glasflöte, die\nschlafende Pokémon\nweckt.
+ITEM_BLUE_ORB	Eine blau leuchtende\nKugel voll uralter\nKraft.
+ITEM_BLUE_SCARF	Erhöht bei Wett-\nbewerben die\nSchönheit.
+ITEM_BLUNDER_POLICY	Erhöht Initiative\nstark, wenn eine\nAttacke verfehlt.
+ITEM_BOOSTER_ENERGY	Stärkt Pokémon mit\nbestimmten\nFähigkeiten.
+ITEM_BOOST_MULCH	Mehr Beeren-Ernte\ndurch Gießen.
+ITEM_BOTTLE_CAP	Ein schöner Kron-\nkorken mit\nsilbernem Glanz.
+ITEM_BRIGHT_POWDER	Blendet den Gegner\nund senkt seine\nGenauigkeit.
+ITEM_CARD_KEY	Ein Kartenschlüssel\nfür das Büro der\nSilph Co.
+ITEM_CATCHING_CHARM	Erhöht die Chance\nauf einen\nkritischen Fang.
+ITEM_CELL_BATTERY	Erhöht Angriff bei\nTreffern durch\nElektro-Attacken.
+ITEM_CHERISH_BALL	Ein seltener Ball\nzur Erinnerung an\nein Ereignis.
+ITEM_CHIPPED_POT	Eine seltsame Kanne,\ndie bestimmte\nPokémon entwickelt.
+ITEM_CHOICE_BAND	Erhöht Angriff,\nerlaubt aber nur\neine Attacke.
+ITEM_CHOICE_SCARF	Erhöht Initiative,\nerlaubt aber nur\neine Attacke.
+ITEM_CHOICE_SPECS	Erhöht Sp.-Angr.,\nerlaubt aber nur\neine Attacke.
+ITEM_CLAW_FOSSIL	Fossil eines urzeit-\nlichen Pokémon vom\nMeeresgrund.
+ITEM_CLEANSE_TAG	Ein Item, das wilde\nPokémon fernhält.
+ITEM_CLEAR_AMULET	Schützt den Träger\nvor Statuswert-\nsenkungen.
+ITEM_CLOVER_SWEET	Süßigkeit in Klee-\nform. Hokumil hält\nsie gerne.
+ITEM_COIN_CASE	Ein Etui für bis zu\n9.999 Jetons.
+ITEM_COMET_SHARD	Splitter eines\nKometen. Lässt sich\nteuer verkaufen.
+ITEM_CONTEST_PASS	Der Pass für die\nTeilnahme an\nWettbewerben.
+ITEM_CORNERSTONE_MASK	Lässt Ogerpon im\nKampf den Typ\nGestein annehmen.
+ITEM_COVERT_CLOAK	Schützt den Träger\nvor Zusatzeffekten.
+ITEM_COVER_FOSSIL	Teil des Rückens\neines urzeitlichen\nMeeres-Pokémon.
+ITEM_CUSTAP_BERRY	Der Träger handelt\nin Not einmal\nzuerst.
+ITEM_DAMP_MULCH	Der Boden trocknet\nlangsamer, Beeren\nwachsen langsamer.
+ITEM_DAMP_ROCK	Verlängert Regen,\nden der Träger\nherbeiruft.
+ITEM_DECIDIUM_Z	Macht Schatten-\nfessel von Silvarro\nzur Z-Attacke.
+ITEM_DEEP_SEA_SCALE	Erhöht die Sp.-Vert.\nvon Perlu.
+ITEM_DEEP_SEA_TOOTH	Erhöht den Sp.-Angr.\nvon Perlu.
+ITEM_DESTINY_KNOT	Verliebt sich der\nTräger, verliebt\nsich auch der Feind.
+ITEM_DEVON_PARTS	Ein Paket mit\nMaschinenteilen\nvon Devon.
+ITEM_DEVON_SCOPE	Ein Gerät, das\nunsichtbare Pokémon\naufspürt.
+ITEM_DNA_SPLICERS	Verbindet Kyurem\nmit einem bestimmten\nPokémon.
+ITEM_DOME_FOSSIL	Teil des Panzers\neines urzeitlichen\nMeeres-Pokémon.
+ITEM_DOWSING_MACHINE	Ein Gerät, das\nversteckte Items\ndurch Töne anzeigt.
+ITEM_DREAM_BALL	Wirkt besser bei\nschlafenden\nPokémon.
+ITEM_DUBIOUS_DISC	Ein durchsichtiges\nGerät voll dubioser\nDaten.
+ITEM_DYNAMAX_BAND	Erlaubt Dynamax\nan Kraftpunkten.
+ITEM_DYNAMAX_CANDY	Erhöht das Dynamax-\nLevel eines Pokémon\num eins.
+ITEM_DYNITE_ORE	Rätselhaftes Erz\naus dem Dyna-Bau.
+ITEM_EEVIUM_Z	Macht Zuflucht\nvon Evoli zur\nZ-Attacke.
+ITEM_EJECT_BUTTON	Wird der Träger\ngetroffen, wird er\nausgewechselt.
+ITEM_EJECT_PACK	Sinken die Werte\ndes Trägers, wird\ner ausgewechselt.
+ITEM_ELECTIRIZER	Eine Kiste voller\nStrom, die ein\nPokémon liebt.
+ITEM_ELECTRIC_SEED	Erhöht einmalig die\nVert. auf Elektro-\nfeld.
+ITEM_ENERGY_POWDER	Ein bitteres Pulver.\nFüllt 60 KP auf.
+ITEM_ENERGY_ROOT	Eine bittere Wurzel.\nFüllt 120 KP auf.
+ITEM_ENIGMA_BERRY	Heilt KP bei einem\nsehr effektiven\nTreffer.
+ITEM_EON_TICKET	Ticket für die Fähre\nzu einer fernen\nInsel im Süden.
+ITEM_EVERSTONE	Ein seltsamer Stein,\nder Entwicklungen\nverhindert.
+ITEM_EVIOLITE	Erhöht die Vert.-\nWerte von Pokémon,\ndie sich entwickeln.
+ITEM_EXPERT_BELT	Ein Gürtel, der sehr\neffektive Attacken\nverstärkt.
+ITEM_EXP_CANDY_L	Gibt einem Pokémon\nviele E.-Punkte.
+ITEM_EXP_CANDY_M	Gibt einem Pokémon\neinige E.-Punkte.
+ITEM_EXP_CANDY_S	Gibt einem Pokémon\nein paar E.-Punkte.
+ITEM_EXP_CANDY_XL	Gibt einem Pokémon\nsehr viele\nE.-Punkte.
+ITEM_EXP_CANDY_XS	Gibt einem Pokémon\nsehr wenige\nE.-Punkte.
+ITEM_EXP_CHARM	Pokémon erhalten\nmehr E.-Punkte.
+ITEM_EXP_SHARE	Alle Pokémon im\nTeam erhalten\nE.-Punkte.
+ITEM_FAB_MAIL	Ein prächtiger Brief\nfür Pokémon.
+ITEM_FAME_CHECKER	Speichert Infos\nüber berühmte\nLeute.
+ITEM_FAST_BALL	Wirkt besser bei\nschnellen Pokémon.
+ITEM_FLAME_ORB	Eine seltsame Kugel,\ndie den Träger im\nKampf verbrennt.
+ITEM_FLOAT_STONE	Ein leichter Stein,\nder das Gewicht des\nTrägers senkt.
+ITEM_FLOWER_SWEET	Süßigkeit in Blüten-\nform. Hokumil hält\nsie gerne.
+ITEM_FLUFFY_TAIL	Damit flieht man aus\njedem Kampf gegen\nwilde Pokémon.
+ITEM_FOCUS_BAND	Verhindert manchmal,\ndass der Träger\nbesiegt wird.
+ITEM_FOCUS_SASH	Bei vollen KP über-\nsteht der Träger\neinen K.O. mit 1 KP.
+ITEM_FOSSILIZED_BIRD	Fossil eines urzeit-\nlichen Pokémon, das\nam Himmel flog.
+ITEM_FOSSILIZED_DINO	Fossil eines urzeit-\nlichen Pokémon aus\ndem Meer.
+ITEM_FOSSILIZED_DRAKE	Fossil eines urzeit-\nlichen Pokémon, das\nüber Land zog.
+ITEM_FRESH_START_MOCHI	Ein Kuchen, der alle\nFleißpunkte eines\nPokémon löscht.
+ITEM_FRIEND_BALL	Gefangene Pokémon\nwerden schneller\nzutraulich.
+ITEM_FULL_INCENSE	Der Träger handelt\nlangsamer als sonst.
+ITEM_GALARICA_CUFF	Ein Armreif, der\nGalar-Flegmon\nfroh macht.
+ITEM_GALARICA_TWIG	Ein Zweig des\nGalarnussbaums aus\nGalar.
+ITEM_GALARICA_WREATH	Ein Kranz, der\nGalar-Flegmon\nfroh macht.
+ITEM_GIMMIGHOUL_COIN	Eine Münze aus dem\nSchatz von\nGierspenst.
+ITEM_GLIMMERING_CHARM	Mehr Tera-Stücke\naus Raids.
+ITEM_GLITTER_MAIL	Ein Brief mit\nPikachu-Motiv.
+ITEM_GOLD_BOTTLE_CAP	Ein schöner Kron-\nkorken mit\ngoldenem Glanz.
+ITEM_GOLD_TEETH	Das Goldgebiss des\nSafari-Wärters.

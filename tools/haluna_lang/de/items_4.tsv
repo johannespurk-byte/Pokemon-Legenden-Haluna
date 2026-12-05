@@ -1,0 +1,144 @@
+# Item descriptions (German), part 4: G..R, keyed by item constant. Three short lines (\n).
+ITEM_GOOD_ROD	Eine brauchbare\nAngel für wilde\nPokémon.
+ITEM_GOOEY_MULCH	Neue Pflanzen\nwachsen öfter, wo\nalte verwelkt sind.
+ITEM_GO_GOGGLES	Eine Schutzbrille\ngegen Sandstürme\nin der Wüste.
+ITEM_GRACIDEA	Eine Blume, die man\nals Dank\nverschenkt.
+ITEM_GRASSY_SEED	Erhöht einmalig die\nVert. auf Gras-\nfeld.
+ITEM_GREEN_APRICORN	Eine grüne Aprikoko\nmit würzigem,\nrätselhaftem Duft.
+ITEM_GREEN_SCARF	Erhöht bei Wett-\nbewerben die\nKlugheit.
+ITEM_GREPA_BERRY	Macht zutraulicher,\nsenkt aber die\nSp.-Vert.-FP.
+ITEM_GRIP_CLAW	Attacken wie Wickel\nund Klammergriff\nhalten länger an.
+ITEM_GRISEOUS_CORE	Ein leuchtendes\nJuwel, das Giratinas\nForm ändert.
+ITEM_GRISEOUS_ORB	Stärkt Giratinas\nDrachen- und\nGeist-Attacken.
+ITEM_GROWTH_MULCH	Beeren wachsen\nschneller, der Boden\ntrocknet schneller.
+ITEM_GUARD_SPEC	Verhindert im Kampf\ndas Senken der\nStatuswerte.
+ITEM_HARBOR_MAIL	Ein Brief mit\nWingull-Motiv.
+ITEM_HEAL_POWDER	Ein bitteres Pulver,\ndas alle Status-\nprobleme heilt.
+ITEM_HEARTHFLAME_MASK	Lässt Ogerpon im\nKampf den Typ\nFeuer annehmen.
+ITEM_HEAT_ROCK	Verlängert Sonnen-\nschein, den der\nTräger herbeiruft.
+ITEM_HEAVY_BALL	Wirkt besser bei\nsehr schweren\nPokémon.
+ITEM_HEAVY_DUTY_BOOTS	Schützt vor Fallen,\ndie auf dem Feld\nausgelegt sind.
+ITEM_HELIX_FOSSIL	Teil der Muschel\neines urzeitlichen\nMeeres-Pokémon.
+ITEM_HM_CUT	Greift mit scharfen\nKlingen oder\nKrallen an.
+ITEM_HM_DIVE	Taucht in Runde 1\nab und greift in\nRunde 2 an.
+ITEM_HM_FLASH	Ein greller Blitz,\nder die Genauig-\nkeit senkt.
+ITEM_HM_FLY	Fliegt in Runde 1\nhoch und greift in\nRunde 2 an.
+ITEM_HM_ROCK_SMASH	Ein felsbrechender\nAngriff. Senkt evtl.\ndie Vert.
+ITEM_HM_STRENGTH	Sammelt große Kraft\nund rammt dann\nden Gegner.
+ITEM_HM_SURF	Eine riesige Welle,\ndie alle anderen\ntrifft.
+ITEM_HM_WATERFALL	Erklimmt Wasser-\nfälle. Lässt evtl.\nzurückschrecken.
+ITEM_HONDEW_BERRY	Macht zutraulicher,\nsenkt aber die\nSp.-Angr.-FP.
+ITEM_HONEY	Süßer Honig, der\nwilde Pokémon\nanlockt.
+ITEM_ICY_ROCK	Verlängert Hagel,\nden der Träger\nherbeiruft.
+ITEM_INCINIUM_Z	Macht Dark Lariat\nvon Fuegro zur\nZ-Attacke.
+ITEM_IRON_BALL	Senkt Initiative.\nBoden-Attacken\ntreffen den Träger.
+ITEM_JABOCA_BERRY	Physische Treffer\nschaden auch dem\nAngreifer.
+ITEM_JAW_FOSSIL	Teil des Kiefers\neines urzeitlichen\nLand-Pokémon.
+ITEM_KEE_BERRY	Erhöht die Vert.\nbei physischen\nTreffern.
+ITEM_KELPSY_BERRY	Macht zutraulicher,\nsenkt aber die\nAngriff-FP.
+ITEM_KEY_TO_ROOM_1	Öffnet eine Tür im\nverlassenen Schiff.
+ITEM_KINGS_ROCK	Lässt den Gegner bei\nTreffern evtl.\nzurückschrecken.
+ITEM_KOMMONIUM_Z	Macht Schuppen-\nrasseln von Grandi-\nras zur Z-Attacke.
+ITEM_LANSAT_BERRY	Erhöht in Not die\nVolltrefferquote.
+ITEM_LEADERS_CREST	Klingensplitter, den\nanführende Gladian-\ntri bei sich tragen.
+ITEM_LEEK	Erhöht die Voll-\ntrefferquote von\nPorenta, Lauchzelot.
+ITEM_LEFTOVERS	Füllt im Kampf nach\nund nach KP auf.
+ITEM_LETTER	Ein Brief des Devon-\nPräsidenten an\nTroy.
+ITEM_LEVEL_BALL	Wirkt besser bei\nPokémon mit\nniedrigem Level.
+ITEM_LIFE_ORB	Stärkt Attacken,\nkostet aber bei\nTreffern KP.
+ITEM_LIFT_KEY	Ein Liftschlüssel\naus dem Rocket-\nVersteck.
+ITEM_LIGHT_BALL	Erhöht Angriff und\nSp.-Angr. von\nPikachu.
+ITEM_LIGHT_CLAY	Schutzwände wie\nLichtschild halten\nlänger an.
+ITEM_LINKING_CORD	Ein Band voller\nEnergie, das manche\nPokémon lieben.
+ITEM_LOADED_DICE	Mehrfach-Attacken\ndes Trägers treffen\nöfter.
+ITEM_LOVE_BALL	Wirkt besser beim\nanderen Geschlecht.
+ITEM_LOVE_SWEET	Süßigkeit in Herz-\nform. Hokumil hält\nsie gerne.
+ITEM_LUCKY_EGG	Mehr E.-Punkte im\nKampf.
+ITEM_LUCKY_PUNCH	Erhöht die Voll-\ntrefferquote von\nChaneira.
+ITEM_LUMINOUS_MOSS	Erhöht Sp.-Vert. bei\nTreffern durch\nWasser-Attacken.
+ITEM_LUNALIUM_Z	Macht Schatten-\nstrahl von Lunala\nzur Z-Attacke.
+ITEM_LURE	Lockt 100 Schritte\nlang mehr Pokémon\nan.
+ITEM_LURE_BALL	Wirkt besser bei\nPokémon, die man\nangelt.
+ITEM_LUSTROUS_GLOBE	Ein leuchtendes\nJuwel, das Palkias\nForm ändert.
+ITEM_LUSTROUS_ORB	Stärkt Palkias\nDrachen- und\nWasser-Attacken.
+ITEM_LYCANIUM_Z	Macht Steinkante\nvon Wolwerock zur\nZ-Attacke.
+ITEM_MACHO_BRACE	Fördert das Wachs-\ntum, senkt aber\ndie Initiative.
+ITEM_MACH_BIKE	Ein Klapprad, das\nmindestens doppelt\nso schnell ist.
+ITEM_MAGMARIZER	Eine Kiste voller\nMagma-Energie, die\nein Pokémon liebt.
+ITEM_MAGMA_EMBLEM	Ein Abzeichen in\nForm des Zeichens\nvon Team Magma.
+ITEM_MARANGA_BERRY	Erhöht bei Spezial-\nTreffern die Sp.-\nVert. des Trägers.
+ITEM_MARSHADIUM_Z	Macht Diebesschat-\nten von Marshadow\nzur Z-Attacke.
+ITEM_MASTERPIECE_TEACUP	Eine seltsame Tasse,\ndie bestimmte\nPokémon entwickelt.
+ITEM_MAX_LURE	Lockt 250 Schritte\nlang mehr Pokémon\nan.
+ITEM_MAX_MUSHROOMS	Pilze, die im Kampf\nalle Werte erhöhen.
+ITEM_MECH_MAIL	Ein Brief mit\nMagnetilo-Motiv.
+ITEM_MEGA_RING	Pokémon mit Mega-\nsteinen können sich\nmega-entwickeln.
+ITEM_MENTAL_HERB	Befreit einmal von\nAttacken-Sperren.
+ITEM_METAL_ALLOY	Seltsames Metall,\ndas bestimmte\nPokémon entwickelt.
+ITEM_METAL_POWDER	Erhöht die Vert.\nvon Ditto.
+ITEM_METEORITE	Ein Stein, der die\nForm eines Pokémon\nändert.
+ITEM_METRONOME	Stärkt Attacken, die\nwiederholt\neingesetzt werden.
+ITEM_MEWNIUM_Z	Macht Psychokinese\nvon Mew zur\nZ-Attacke.
+ITEM_MICLE_BERRY	Erhöht in Not die\nGenauigkeit.
+ITEM_MIMIKIUM_Z	Macht Knuddler von\nMimigma zur\nZ-Attacke.
+ITEM_MIRROR_HERB	Kopiert einmal die\nWerterhöhungen des\nGegners.
+ITEM_MISTY_SEED	Erhöht einmalig die\nSp.-Vert. auf\nNebelfeld.
+ITEM_MOON_BALL	Wirkt besser bei\nPokémon, die sich\nmit Mondstein entw.
+ITEM_MUSCLE_BAND	Ein Stirnband, das\nphysische Attacken\netwas stärkt.
+ITEM_MYSTIC_TICKET	Ein Ticket für das\nSchiff zum\nNabelfelsen.
+ITEM_N_LUNARIZER	Verbindet Necrozma\nmit Lunala oder\ntrennt sie.
+ITEM_N_SOLARIZER	Verbindet Necrozma\nmit Solgaleo oder\ntrennt sie.
+ITEM_ODD_KEYSTONE	Ein wichtiges Item.\nManchmal hört man\nStimmen daraus.
+ITEM_OLD_AMBER	Ein Stein mit den\nGenen eines uralten\nPokémon.
+ITEM_OLD_ROD	Damit angelt man an\njedem Gewässer\nwilde Pokémon.
+ITEM_OLD_SEA_MAP	Eine verblichene\nSeekarte zu einer\nbestimmten Insel.
+ITEM_ORANGE_MAIL	Ein Brief mit\nZigzachs-Motiv.
+ITEM_OVAL_CHARM	Erhöht die Chance,\nPokémon-Eier zu\nfinden.
+ITEM_PARCEL	Ein Paket für Prof.\nEich vom Verkäufer\nim Pokémon-Markt.
+ITEM_PARK_BALL	Ein Spezialball\nfür den Park der\nFreunde.
+ITEM_PEARL_STRING	Sehr große Perlen,\ndie sich teuer\nverkaufen lassen.
+ITEM_PEAT_BLOCK	Ein Torfblock, den\nein bestimmtes\nPokémon liebt.
+ITEM_PERSIM_BERRY	Heilt im Kampf\nVerwirrung.
+ITEM_PIKANIUM_Z	Macht Volttackle\nvon Pikachu zur\nZ-Attacke.
+ITEM_PIKASHUNIUM_Z	Macht Donnerblitz\nvon Kappen-Pikachu\nzur Z-Attacke.
+ITEM_PINK_APRICORN	Eine rosa Aprikoko\nmit süßem Duft.
+ITEM_PINK_NECTAR	Blütennektar, der\ndie Form bestimmter\nPokémon ändert.
+ITEM_PINK_SCARF	Erhöht bei Wett-\nbewerben die\nAnmut.
+ITEM_PLUME_FOSSIL	Teil des Flügels\neines urzeitlichen\nFlug-Pokémon.
+ITEM_POKEBLOCK_CASE	Eine Box für\n{POKEBLOCK} aus dem\nBeerenmixer.
+ITEM_POKEMON_BOX_LINK	Zugriff auf das\nPokémon-Lagerungs-\nsystem.
+ITEM_POKESHI_DOLL	Ein Holzspielzeug\nin Pokémon-Form.\nBringt etwas Geld.
+ITEM_POKE_FLUTE	Eine wohlklingende\nFlöte, die Pokémon\nweckt.
+ITEM_POKE_RADAR	Spürt Pokémon auf,\ndie sich im Gras\nverstecken.
+ITEM_POMEG_BERRY	Macht zutraulicher,\nsenkt aber die\nKP-FP.
+ITEM_POWDER_JAR	Bewahrt Beeren-\npulver aus dem\nBeerenmörser auf.
+ITEM_POWER_ANKLET	Fördert Initiative-\nFP, senkt aber\ndie Initiative.
+ITEM_POWER_BAND	Fördert Sp.-Vert.-\nFP, senkt aber\ndie Initiative.
+ITEM_POWER_BELT	Fördert Vert.-FP,\nsenkt aber die\nInitiative.
+ITEM_POWER_BRACER	Fördert Angriff-FP,\nsenkt aber die\nInitiative.
+ITEM_POWER_HERB	Attacken mit Auf-\nladung wirken\nsofort.
+ITEM_POWER_LENS	Fördert Sp.-Angr.-\nFP, senkt aber\ndie Initiative.
+ITEM_POWER_WEIGHT	Fördert KP-FP,\nsenkt aber die\nInitiative.
+ITEM_PP_MAX	Erhöht die AP einer\nAttacke auf das\nMaximum.
+ITEM_PREMIER_BALL	Ein seltener Ball\nzur Erinnerung an\nein Ereignis.
+ITEM_PRETTY_FEATHER	Eine gewöhnliche\nFeder ohne Wirkung\nauf Pokémon.
+ITEM_PRIMARIUM_Z	Macht Schaum-\nserenade von Prima-\nrene zur Z-Attacke.
+ITEM_PRISM_SCALE	Eine rätselhafte\nSchuppe, die manche\nPokémon entwickelt.
+ITEM_PRISON_BOTTLE	Eine Flasche, in der\nvor langer Zeit ein\nPokémon steckte.
+ITEM_PROTECTIVE_PADS	Schützt vor Effek-\nten durch Körper-\nkontakt.
+ITEM_PROTECTOR	Ein Schutz, den ein\nbestimmtes Pokémon\nliebt.
+ITEM_PSYCHIC_SEED	Erhöht einmalig die\nSp.-Vert. auf\nPsychofeld.
+ITEM_PUNCHING_GLOVE	Stärkt Schlag-\nAttacken und ver-\nhindert Kontakt.
+ITEM_QUALOT_BERRY	Macht zutraulicher,\nsenkt aber die\nVert.-FP.
+ITEM_QUICK_CLAW	Erlaubt manchmal\nden ersten Schlag.
+ITEM_QUICK_POWDER	Erhöht die\nInitiative von\nDitto.
+ITEM_RAINBOW_PASS	Für die Fähren von\nOrania City zu den\nSevii-Inseln.
+ITEM_RARE_BONE	Ein Knochen für die\nForschung. Bringt\nviel Geld ein.
+ITEM_RAZOR_CLAW	Erhöht die Voll-\ntrefferquote.
+ITEM_REAPER_CLOTH	Ein Tuch voller\nEnergie, das ein\nPokémon liebt.
+ITEM_RED_APRICORN	Eine rote Aprikoko.\nSie sticht in\nder Nase.
+ITEM_RED_CARD	Wer den Träger\ntrifft, muss den\nKampf verlassen.
+ITEM_RED_FLUTE	Eine Glasflöte, die\nPokémon von Ver-\nliebtheit befreit.
+ITEM_RED_ORB	Eine rot leuchtende\nKugel voll uralter\nKraft.
+ITEM_RED_SCARF	Erhöht bei Wett-\nbewerben die\nCoolness.
+ITEM_REINS_OF_UNITY	Verbindet oder\ntrennt Coronospa\nund sein Ross.

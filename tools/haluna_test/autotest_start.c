@@ -27,6 +27,8 @@
 #include "text.h"
 #include "field_player_avatar.h"
 #include "haluna_pad.h"
+#include "haluna_lang.h"
+#include "strings.h"
 #include "field_effect.h"
 #include "constants/heal_locations.h"
 #include "../tools/haluna_test/screendump.h"
@@ -476,6 +478,22 @@ u16 HalunaAutotest_Keys(u16 real)
     }
 
     case MODE_DONE:
+    {
+        // German translations as the game looks them up (bag descriptions, move learning, summary)
+        static const u16 probeItems[] = {ITEM_LEFTOVERS, ITEM_GYARADOSITE, ITEM_WATERIUM_Z, ITEM_FIRE_TERA_SHARD,
+                                         ITEM_CHOICE_SCARF, ITEM_EXP_CANDY_M, ITEM_TM_ICE_BEAM, ITEM_MEGA_RING};
+        char buf[200];
+        u32 i;
+        for (i = 0; i < ARRAY_COUNT(probeItems); i++)
+        {
+            Decode(HalunaLang_Translate(GetItemDescription(probeItems[i])), buf, sizeof(buf));
+            LOG("  item %d: \"%s\"", probeItems[i], buf);
+        }
+        Decode(HalunaLang_Translate(gText_PkmnNeedsToReplaceMove), buf, sizeof(buf));
+        LOG("  learn: \"%s\"", buf);
+        Decode(HalunaLang_Translate(gText_XNatureMetAtYZ), buf, sizeof(buf));
+        LOG("  memo: \"%s\"", buf);
+    }
         LOG("DONE: player at %d,%d, party count %d", PX(), PY(), CalculatePlayerPartyCount());
         Exit(0);
         break;

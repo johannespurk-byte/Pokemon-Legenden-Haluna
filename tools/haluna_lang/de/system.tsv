@@ -1,0 +1,166 @@
+# System texts (German): link battles, item use, party menu, Z-Move info.
+sText_Badges	{STR_VAR_1}/8
+sText_PlayerDefeatedLinkTrainer	Du hast {B_LINK_OPPONENT1_NAME} besiegt!
+sText_TwoLinkTrainersDefeated	Du hast {B_LINK_OPPONENT1_NAME} und {B_LINK_OPPONENT2_NAME} besiegt!
+sText_PlayerLostAgainstLinkTrainer	Du hast gegen {B_LINK_OPPONENT1_NAME} verloren!
+sText_PlayerLostToTwo	Du hast gegen {B_LINK_OPPONENT1_NAME} und {B_LINK_OPPONENT2_NAME} verloren!
+sText_PlayerBattledToDrawLinkTrainer	Unentschieden gegen {B_LINK_OPPONENT1_NAME}!
+sText_PlayerBattledToDrawVsTwo	Unentschieden gegen {B_LINK_OPPONENT1_NAME} und {B_LINK_OPPONENT2_NAME}!
+sText_TwoWildFled	{PLAY_SE SE_FLEE}{B_LINK_OPPONENT1_NAME} und {B_LINK_OPPONENT2_NAME} sind geflohen!
+sText_PlayerDefeatedLinkTrainerTrainer1	Du hast {B_TRAINER1_NAME_WITH_CLASS} besiegt!\p
+sText_GhostAppearedCantId	Der GEIST erscheint!\pMist!\nDer GEIST lässt sich nicht erkennen!\p
+sText_TheGhostAppeared	Der GEIST erscheint!\p
+sText_LinkTrainerWantsToBattle	{B_LINK_OPPONENT1_NAME} fordert dich heraus!
+sText_TwoLinkTrainersWantToBattle	{B_LINK_OPPONENT1_NAME} und {B_LINK_OPPONENT2_NAME} fordern dich heraus!
+sText_LinkTrainerIntroSendOutPkmn	{B_LINK_OPPONENT1_NAME} schickt {B_LINK_OPPONENT_MON1_NAME} in den Kampf!
+sText_LinkTrainerSentOutPkmn	{B_LINK_OPPONENT1_NAME} schickt {B_BUFF1} in den Kampf!
+sText_LinkTrainer2SentOutPkmn2	{B_LINK_OPPONENT2_NAME} schickt {B_BUFF1} in den Kampf!
+sText_LinkTrainerSentOutTwoPkmn	{B_LINK_OPPONENT1_NAME} schickt {B_OPPONENT_MON1_NAME} und {B_OPPONENT_MON2_NAME} in den Kampf!
+sText_TwoLinkTrainersIntroSendOutPkmn	{B_LINK_OPPONENT1_NAME} schickt {B_LINK_OPPONENT_MON1_NAME}! {B_LINK_OPPONENT2_NAME} schickt {B_LINK_OPPONENT_MON2_NAME}!
+sText_LinkTrainerSentOutPkmn2	{B_LINK_OPPONENT1_NAME} schickt {B_LINK_OPPONENT_MON2_NAME} in den Kampf!
+sText_LinkTrainerMultiSentOutPkmn	{B_LINK_SCR_TRAINER_NAME} schickt {B_BUFF1} in den Kampf!
+sText_LinkPartnerSentOutPkmn1GoPkmn	{B_LINK_PARTNER_NAME} schickt {B_LINK_PLAYER_MON1_NAME}! Los, {B_LINK_PLAYER_MON2_NAME}!
+sText_LinkPartnerSentOutPkmn2GoPkmn	{B_LINK_PARTNER_NAME} schickt {B_LINK_PLAYER_MON2_NAME}! Los, {B_LINK_PLAYER_MON1_NAME}!
+sText_LinkPartnerSentOutPkmn1	{B_LINK_PARTNER_NAME} schickt {B_BUFF1} in den Kampf!
+sText_LinkPartnerWithdrewPkmn1	{B_LINK_PARTNER_NAME} ruft {B_LINK_PLAYER_MON1_NAME} zurück!
+sText_LinkPartnerWithdrewPkmn2	{B_LINK_PARTNER_NAME} ruft {B_LINK_PLAYER_MON2_NAME} zurück!
+sText_LinkTrainer1WithdrewPkmn	{B_LINK_OPPONENT1_NAME} ruft {B_BUFF1} zurück!
+sText_LinkTrainer2WithdrewPkmn	{B_LINK_OPPONENT2_NAME} ruft {B_BUFF1} zurück!
+sText_Lanettes	LANETTES
+sText_Bills	BILLS
+sText_EnigmaBerry	ENIGMABEERE
+sText_ResetStats	Gesenkte Werte zurück
+sText_StatsPlus	+ Alle Werte
+sText_StatsPlus2	++ Alle Werte
+sText_CritHitsPlus	+ Volltrefferquote
+sText_FollowMe	Spotlight
+sText_RecoverHP	KP-Heilung
+sText_HealAllyHP	Heilt Nachfolger
+sText_NoAdditionalEffect	Kein Zusatzeffekt
+sText_CantDismountBike	Hier kannst du nicht vom RAD steigen.{PAUSE_UNTIL_PRESS}
+sText_CoinCase	Deine JETONS:\n{STR_VAR_1}{PAUSE_UNTIL_PRESS}
+sText_PowderQty	PULVER: {STR_VAR_1}{PAUSE_UNTIL_PRESS}
+sText_BootedUpTM	Eine TM wurde gestartet.
+sText_BootedUpHM	Eine VM wurde gestartet.
+sText_TMHMContainedVar1	Sie enthält\n{STR_VAR_1}.\pSoll ein POKéMON\n{STR_VAR_1} lernen?
+sText_UsedVar2WildLured	{PLAYER} setzt\n{STR_VAR_2} ein.\pWilde POKéMON werden angelockt.{PAUSE_UNTIL_PRESS}
+sText_UsedVar2WildRepelled	{PLAYER} setzt\n{STR_VAR_2} ein.\pWilde POKéMON werden ferngehalten.{PAUSE_UNTIL_PRESS}
+sText_PlayedPokeFluteCatchy	Die POKéFLÖTE erklingt.\pWas für eine eingängige Melodie!{PAUSE_UNTIL_PRESS}
+sText_PlayedPokeFlute	Die POKéFLÖTE erklingt.
+sText_PokeFluteAwakenedMon	Die POKéFLÖTE hat schlafende\nPOKéMON geweckt.{PAUSE_UNTIL_PRESS}
+sText_CantThrowPokeBall_TwoMons	Du kannst keinen Ball werfen!\nEs sind zwei Pokémon da!\p
+sText_CantThrowPokeBall_SemiInvulnerable	Du kannst keinen Ball werfen!\nKein Pokémon in Sicht!\p
+sText_CantThrowPokeBall_Disabled	POKéBÄLLE können gerade\nnicht eingesetzt werden!\p
+sText_askText	Soll die Fähigkeit von {STR_VAR_1}\nzu {STR_VAR_2} werden?
+sText_doneText	{STR_VAR_1} hat jetzt die\nFähigkeit {STR_VAR_2}!{PAUSE_UNTIL_PRESS}
+sText_BasePointsResetToZero	Alle Fleißpunkte von\n{STR_VAR_1} sind jetzt null!{PAUSE_UNTIL_PRESS}
+sText_CannotSendMonToBoxHM	Dieses Pokémon kann nicht in die\nBox, es kennt eine VM-Attacke.{PAUSE_UNTIL_PRESS}
+sText_CannotSendMonToBoxPartner	Fremde Pokémon können nicht\nin die Box geschickt werden.{PAUSE_UNTIL_PRESS}
+gText_RibbonsVar1	BÄNDER: {STR_VAR_1}
+gText_ContestMoves	WETTBEWERB
+gText_RentalPkmn	LEIH-POKéMON
+gText_XNatureMetAtYZ	Wesen: {DYNAMIC 0}{DYNAMIC 2}{DYNAMIC 1}{DYNAMIC 5},\ngetroffen mit {LV_2}{DYNAMIC 0}{DYNAMIC 3}{DYNAMIC 1}\nin {DYNAMIC 0}{DYNAMIC 4}{DYNAMIC 1}.
+gText_XNatureHatchedAtYZ	Wesen: {DYNAMIC 0}{DYNAMIC 2}{DYNAMIC 1}{DYNAMIC 5},\ngeschlüpft mit {LV_2}{DYNAMIC 0}{DYNAMIC 3}{DYNAMIC 1}\nin {DYNAMIC 0}{DYNAMIC 4}{DYNAMIC 1}.
+gText_XNatureObtainedInTrade	Wesen: {DYNAMIC 0}{DYNAMIC 2}{DYNAMIC 1}{DYNAMIC 5},\nerhalten durch Tausch.
+gText_XNatureFatefulEncounter	Wesen: {DYNAMIC 0}{DYNAMIC 2}{DYNAMIC 1}{DYNAMIC 5},\nerhalten bei einem schicksal-\nhaften Treffen mit {LV_2}{DYNAMIC 0}{DYNAMIC 3}{DYNAMIC 1}.
+gText_XNatureProbablyMetAt	Wesen: {DYNAMIC 0}{DYNAMIC 2}{DYNAMIC 1}{DYNAMIC 5},\nwohl getroffen mit {LV_2}{DYNAMIC 0}{DYNAMIC 3}{DYNAMIC 1}\nin {DYNAMIC 0}{DYNAMIC 4}{DYNAMIC 1}.
+gText_XNature	Wesen: {DYNAMIC 0}{DYNAMIC 2}{DYNAMIC 1}{DYNAMIC 5}
+gText_XNatureMetSomewhereAt	Wesen: {DYNAMIC 0}{DYNAMIC 2}{DYNAMIC 1}{DYNAMIC 5},\nirgendwo getroffen mit {LV_2}{DYNAMIC 0}{DYNAMIC 3}{DYNAMIC 1}.
+gText_XNatureHatchedSomewhereAt	Wesen: {DYNAMIC 0}{DYNAMIC 2}{DYNAMIC 1}{DYNAMIC 5},\nirgendwo geschlüpft mit {LV_2}{DYNAMIC 0}{DYNAMIC 3}{DYNAMIC 1}.
+gText_OddEggFoundByCouple	Ein seltsames POKéMON-EI,\ngefunden vom PENSIONS-Paar.
+gText_PeculiarEggNicePlace	Ein seltsames POKéMON-EI\nvon einem schönen Ort.
+gText_PeculiarEggTrade	Ein seltsames POKéMON-EI\naus einem Tausch.
+gText_EggFromHotSprings	Ein POKéMON-EI aus den\nheißen Quellen.
+gText_EggFromTraveler	Ein seltsames POKéMON-EI\nvon einem Reisenden.
+gText_MailTransferredFromMailbox	Der BRIEF wurde aus dem\nBRIEFKASTEN geholt.{PAUSE_UNTIL_PRESS}
+gText_PkmnGainedExpAndElevatedToLvVar3	{STR_VAR_1} erhält {STR_VAR_2} E.-Punkte\nund erreicht Lv. {STR_VAR_3}!
+gText_PkmnFriendlyBaseVar2Fell	{STR_VAR_1} wird zutraulicher.\nDie {STR_VAR_2}-FP sinken!{PAUSE_UNTIL_PRESS}
+gText_PkmnAdoresBaseVar2Fell	{STR_VAR_1} vergöttert dich!\nDie {STR_VAR_2}-FP sinken!{PAUSE_UNTIL_PRESS}
+gText_PkmnFriendlyBaseVar2CantFall	{STR_VAR_1} wird zutraulicher.\nDie {STR_VAR_2}-FP sinken nicht!{PAUSE_UNTIL_PRESS}
+gText_XsYAnd	{STR_VAR_2} von {STR_VAR_1} und\n
+gText_PkmnCantParticipate	Dieses POKéMON kann nicht\nteilnehmen.{PAUSE_UNTIL_PRESS}
+gText_CancelParticipation	Teilnahme abbrechen?
+gText_CancelBattle	Kampf abbrechen?
+gText_ReturnToWaitingRoom	Zurück in den WARTERAUM?
+gText_CancelChallenge	Herausforderung abbrechen?
+gText_PkmnCantBeTradedNow	Dieses POKéMON kann jetzt\nnicht getauscht werden.
+gText_PkmnCantBeTraded	Dieses POKéMON kann nicht\ngetauscht werden.
+gText_EggCantBeTradedNow	Ein EI kann jetzt nicht\ngetauscht werden.
+gText_HallOfFameDebut	RUHMESHALLE SEIT
+gText_LinkBattles	LINK-KÄMPFE
+gText_LinkCableBattles	LINK-KABEL-KÄMPFE
+gText_WinsLosses	S:{COLOR RED}{SHADOW LIGHT_RED}{STR_VAR_1}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}  N:{COLOR RED}{SHADOW LIGHT_RED}{STR_VAR_2}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}
+gText_PokemonTrades	POKéMON-TAUSCH
+gText_UnionTradesAndBattles	UNION-TAUSCH & -KÄMPFE
+gText_BerryCrush	BEERENMÖRSER
+gText_WaitingTrainerFinishReading	Warte, bis der andere TRAINER\ndeinen TRAINERPASS gelesen hat.
+gText_PokeblocksWithFriends	{POKEBLOCK} MIT FREUNDEN
+gText_WonContestsWFriends	WETTBEWERBE MIT FREUNDEN
+gText_BattlePtsWon	GEWONNENE KAMPFPUNKTE
+gText_BattleTower	DUELLTURM
+gText_WinsStraight	S/{COLOR RED}{SHADOW LIGHT_RED}{STR_VAR_1}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}  SERIE/{COLOR RED}{SHADOW LIGHT_RED}{STR_VAR_2}
+gText_SafariBallStock	SAFARIBÄLLE\nVorrat: {STR_VAR_1}
+gText_MenuSafariStats	{STR_VAR_1}/{STR_VAR_2}\nBÄLLE  {STR_VAR_3}
+gText_Floor1	Ebene 1
+gText_Floor2	Ebene 2
+gText_Floor3	Ebene 3
+gText_Floor4	Ebene 4
+gText_Floor5	Ebene 5
+gText_Floor6	Ebene 6
+gText_Floor7	Ebene 7
+gText_Peak	Spitze
+gText_Are	sind
+gText_TheGreatNewHope	Die große neue Hoffnung!\p
+gText_WillChampionshipDreamComeTrue	Wird der Traum vom Titel wahr?!\p
+gText_AFormerChampion	Ein ehemaliger Champion!\p
+gText_ThePreviousChampion	Der vorherige Champion!\p
+gText_TheUnbeatenChampion	Der ungeschlagene Champion!\p
+gText_SaveFileCorrupted	Der Spielstand ist beschädigt.\nDer vorherige wird geladen.
+gText_SaveFileErased	Der Spielstand wurde wegen\nBeschädigung gelöscht.
+gText_BatteryRunDry	Die interne Batterie ist leer.\nDu kannst trotzdem spielen.\pZeitabhängige Ereignisse finden\naber nicht mehr statt.
+gText_MainMenuMysteryEvents	GEHEIMEREIGNISSE
+gText_WirelessNotConnected	Der Wireless-Adapter ist nicht\nangeschlossen.
+gText_MysteryGiftCantUse	GEHEIMGESCHEHEN geht nicht, solange\nder Wireless-Adapter steckt.
+gText_MysteryEventsCantUse	GEHEIMEREIGNISSE gehen nicht, solange\nder Wireless-Adapter steckt.
+gText_NoItems	Hier sind keine Items.{PAUSE_UNTIL_PRESS}
+gText_NoMailHere	Hier sind keine BRIEFE.{PAUSE_UNTIL_PRESS}
+gText_WhatToDoWithVar1sMail	Was soll mit dem BRIEF von\n{STR_VAR_1} geschehen?
+gText_MessageWillBeLost	Die Nachricht wird gelöscht.\nIn Ordnung?
+gText_BagIsFull	Der BEUTEL ist voll.{PAUSE_UNTIL_PRESS}
+gText_MailToBagMessageErased	Der BRIEF ist zurück im BEUTEL,\ndie Nachricht wurde gelöscht.{PAUSE_UNTIL_PRESS}
+gText_SaveFailedCheckingBackup	Speichern fehlgeschlagen. Prüfe den\nSpeicher… Bitte warten.\n{COLOR RED}“Dauer: etwa 1 Minute”
+gText_BackupMemoryDamaged	Der Speicher ist beschädigt oder die\nBatterie ist leer. Du kannst\nspielen, aber nicht speichern.
+gText_GamePlayCannotBeContinued	{COLOR RED}“Das Spiel kann nicht fortgesetzt\nwerden. Zurück zum Titelbild…”
+gText_CheckCompleted	Prüfung abgeschlossen.\nNeuer Speicherversuch.\nBitte warten.
+gText_SaveCompleteGameCannotContinue	Gespeichert.\n{COLOR RED}“Das Spiel kann nicht fortgesetzt\nwerden. Zurück zum Titelbild.”
+gText_SaveCompletePressA	Gespeichert.\n{COLOR RED}“Bitte drücke den A-Knopf.”
+gText_Ferry	FÄHRE
+gText_SecretBase	GEHEIMBASIS
+gText_Hideout	VERSTECK
+gText_5MarksPokemon	????? POKéMON
+gText_Name	NAME
+gText_PkmnNeedsToReplaceMove	{STR_VAR_1} möchte die Attacke\n{STR_VAR_2} erlernen.\p{STR_VAR_1} kennt aber schon\nvier Attacken.\pSoll eine Attacke für\n{STR_VAR_2} vergessen werden?
+gText_12PoofForgotMove	1, {PAUSE 15}2 und{PAUSE 15}… {PAUSE 15}… {PAUSE 15}… {PAUSE 15}{PLAY_SE SE_BALL_BOUNCE_1}Schwupp!\p{STR_VAR_1} hat {STR_VAR_2}\nvergessen.\pUnd…{PAUSE_UNTIL_PRESS}
+gText_Appeal	APPELL
+gText_Jam	STÖRUNG
+gText_OpenLevel	OFFENE KLASSE
+gText_Cool	COOL
+gText_Beauty	SCHÖNHEIT
+gText_Cute	ANMUT
+gText_Smart	KLUGHEIT
+gText_Tough	STÄRKE
+gText_ThreeQuestionMarks	???
+gText_CommunicationError	Verbindungsfehler.
+gText_WhatWillWallyDo	Was soll\nHEIKO tun?
+gText_Vs	VS
+gText_Mind	Geist
+gText_Skill	Technik
+gText_Body	Körper
+gText_Judgment	{B_BUFF1}{CLEAR 13}Urteil{CLEAR 13}{B_BUFF2}
+gText_Ghost	GEIST
+gText_Gold	GOLD
+gText_Silver	SILBER
+gText_SomeonesPC	JEMANDES PC
+gText_LanettesPC	LANETTES PC
+gText_BillsPc	BILLS PC
+gText_HallOfFame	RUHMESHALLE
