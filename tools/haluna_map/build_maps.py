@@ -1260,8 +1260,70 @@ SHOP_ITEMS = {
                                 "CALCIUM", "DAWN_STONE", "ICE_STONE", "DRAGON_SCALE"],
 }
 
+# Island stall in every Haluna Mart: the local specialities are sold there by a second vendor
+# (tools/haluna_ui/island_interiors.py draws the stall), the clerk keeps the everyday goods.
+SPECIALTIES = {
+    "HalunaPalmenhain_Mart": ["WATER_STONE", "ORAN_BERRY", "PECHA_BERRY"],
+    "HalunaAschental_Mart": ["HEAL_BALL", "RAWST_BERRY", "CHESTO_BERRY"],
+    "HalunaThermalstadt_Mart": ["LAVA_COOKIE", "FIRE_STONE", "ASPEAR_BERRY"],
+    "HalunaFallhoehe_Mart": ["QUICK_BALL", "LEAF_STONE", "CHERI_BERRY"],
+    "HalunaDuenenposten_Mart": ["DUSK_BALL", "SUN_STONE", "THUNDER_STONE", "SITRUS_BERRY"],
+    "HalunaSternhafen_Mart": ["DIVE_BALL", "LUXURY_BALL", "MOON_STONE", "LEPPA_BERRY"],
+    "HalunaBluetenhain_Mart": ["NEST_BALL", "SHINY_STONE", "PECHA_BERRY", "LUM_BERRY"],
+    "HalunaSternenatoll_Mart": ["DAWN_STONE", "ICE_STONE", "DRAGON_SCALE", "LUM_BERRY"],
+}
+
+
+def clerk_items(prefix, items=()):
+    return [i for i in SHOP_ITEMS.get(prefix, items) if i not in SPECIALTIES.get(prefix, [])]
+
+
+def island_upgrade(m):
+    """Haluna Pokemon Centers get the island cafe layout with a barista, Marts the island stall."""
+    n = m["name"]
+    if n.endswith("_PokemonCenter_1F") and m.get("layout_id") == "LAYOUT_POKEMON_CENTER_1F":
+        m["layout_id"] = "LAYOUT_HALUNA_POKEMON_CENTER"
+        m["objects"].append(npc("OBJ_EVENT_GFX_HALUNA_BARISTA", 1, 5, "MOVEMENT_TYPE_FACE_DOWN", 0, 0,
+                                "HalunaCafe_EventScript_Barista"))
+    elif n in SPECIALTIES and m.get("layout_id") == "LAYOUT_MART":
+        m["layout_id"] = "LAYOUT_HALUNA_MART"
+        for o in m["objects"]:
+            if not o["script"].endswith("_Clerk"):
+                o.update(x=4, y=5, movement_type="MOVEMENT_TYPE_WANDER_AROUND", movement_range_x=1, movement_range_y=1)
+        m["objects"].append(npc("OBJ_EVENT_GFX_HALUNA_VENDOR", 8, 2, "MOVEMENT_TYPE_FACE_DOWN", 0, 0,
+                                n + "_EventScript_Stall"))
+    return m
+
+
+def patch_mart_scripts(prefix):
+    """scripts.inc is only written once, so the item lists and the stall are patched in place"""
+    f = path("data", "maps", prefix, "scripts.inc")
+    text = open(f, encoding="utf-8").read()
+    lines = "".join(f"\t.2byte ITEM_{i}\n" for i in clerk_items(prefix))
+    text = re.sub(rf"({prefix}_Items:\n)(?:\t\.2byte ITEM_\w+\n)+", lambda mo: mo.group(1) + lines, text)
+    if f"{prefix}_EventScript_Stall::" not in text:
+        stall = "".join(f"\t.2byte ITEM_{i}\n" for i in SPECIALTIES[prefix])
+        text = text.rstrip("\n") + f"""
+
+{prefix}_EventScript_Stall::
+	lock
+	faceplayer
+	message HalunaStall_Text_Welcome
+	waitmessage
+	pokemart {prefix}_StallItems
+	msgbox HalunaStall_Text_Bye, MSGBOX_DEFAULT
+	release
+	end
+
+	.align 2
+{prefix}_StallItems:
+{stall}	pokemartlistend
+"""
+    open(f, "w", encoding="utf-8").write(text)
+
+
 def mart_scripts(prefix, items, text):
-    items = SHOP_ITEMS.get(prefix, items)
+    items = clerk_items(prefix, items)
     lines = "\n".join(f"\t.2byte ITEM_{i}" for i in items)
     return f"""{prefix}_MapScripts::
 	.byte 0
@@ -1331,7 +1393,7 @@ HalunaPalmenhain_Mart_EventScript_Clerk::
 
 	.align 2
 HalunaPalmenhain_Mart_Items:
-""" + "".join(f"\t.2byte ITEM_{x}\n" for x in SHOP_ITEMS["HalunaPalmenhain_Mart"]) + """	pokemartlistend
+""" + "".join(f"\t.2byte ITEM_{x}\n" for x in clerk_items("HalunaPalmenhain_Mart")) + """	pokemartlistend
 
 HalunaPalmenhain_Mart_EventScript_Boy::
 	msgbox HalunaPalmenhain_Mart_Text_Boy, MSGBOX_NPC
@@ -6021,7 +6083,9 @@ if __name__ == "__main__":
         write_map(m)
     for fn in INTERIORS:
         for m in fn():
-            write_map(m)
+            write_map(island_upgrade(m))
+            if m["name"] in SPECIALTIES:
+                patch_mart_scripts(m["name"])
     write_heal_locations()
     import items   # item balls and hidden items on the routes (needs the written maps)
     items.place_all(verbose=False)

@@ -15,7 +15,6 @@ HalunaDuenenposten_Mart_EventScript_Clerk::
 HalunaDuenenposten_Mart_Items:
 	.2byte ITEM_GREAT_BALL
 	.2byte ITEM_ULTRA_BALL
-	.2byte ITEM_DUSK_BALL
 	.2byte ITEM_SUPER_POTION
 	.2byte ITEM_HYPER_POTION
 	.2byte ITEM_FULL_HEAL
@@ -23,8 +22,6 @@ HalunaDuenenposten_Mart_Items:
 	.2byte ITEM_ESCAPE_ROPE
 	.2byte ITEM_SUPER_REPEL
 	.2byte ITEM_ETHER
-	.2byte ITEM_SUN_STONE
-	.2byte ITEM_THUNDER_STONE
 	pokemartlistend
 
 HalunaDuenenposten_Mart_EventScript_Npc::
@@ -34,3 +31,21 @@ HalunaDuenenposten_Mart_EventScript_Npc::
 HalunaDuenenposten_Mart_Text_Npc:
 	.string "In the desert, a Hyper Potion is worth\n"
 	.string "its weight in gold. Well, almost.$"
+
+HalunaDuenenposten_Mart_EventScript_Stall::
+	lock
+	faceplayer
+	message HalunaStall_Text_Welcome
+	waitmessage
+	pokemart HalunaDuenenposten_Mart_StallItems
+	msgbox HalunaStall_Text_Bye, MSGBOX_DEFAULT
+	release
+	end
+
+	.align 2
+HalunaDuenenposten_Mart_StallItems:
+	.2byte ITEM_DUSK_BALL
+	.2byte ITEM_SUN_STONE
+	.2byte ITEM_THUNDER_STONE
+	.2byte ITEM_SITRUS_BERRY
+	pokemartlistend

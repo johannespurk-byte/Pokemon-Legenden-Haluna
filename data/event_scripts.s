@@ -145,6 +145,7 @@ gStdScripts_End::
 	.include "data/maps/DewfordTown/scripts.inc"
 	.include "data/scripts/haluna_story.inc"
 	.include "data/scripts/haluna_pad.inc"
+	.include "data/scripts/haluna_shops.inc"
 	.include "data/scripts/haluna_route_trainers.inc"
 	.include "data/maps/HalunaWaechterschrein/scripts.inc"
 	.include "data/maps/HalunaUrzeitwald/scripts.inc"

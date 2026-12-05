@@ -15,7 +15,6 @@ HalunaAschental_Mart_EventScript_Clerk::
 HalunaAschental_Mart_Items:
 	.2byte ITEM_POKE_BALL
 	.2byte ITEM_GREAT_BALL
-	.2byte ITEM_HEAL_BALL
 	.2byte ITEM_POTION
 	.2byte ITEM_SUPER_POTION
 	.2byte ITEM_ANTIDOTE
@@ -34,3 +33,20 @@ HalunaAschental_Mart_EventScript_Npc::
 HalunaAschental_Mart_Text_Npc:
 	.string "Against the Fire Pokémon on the\n"
 	.string "volcano, you'll need Burn Heals.$"
+
+HalunaAschental_Mart_EventScript_Stall::
+	lock
+	faceplayer
+	message HalunaStall_Text_Welcome
+	waitmessage
+	pokemart HalunaAschental_Mart_StallItems
+	msgbox HalunaStall_Text_Bye, MSGBOX_DEFAULT
+	release
+	end
+
+	.align 2
+HalunaAschental_Mart_StallItems:
+	.2byte ITEM_HEAL_BALL
+	.2byte ITEM_RAWST_BERRY
+	.2byte ITEM_CHESTO_BERRY
+	pokemartlistend

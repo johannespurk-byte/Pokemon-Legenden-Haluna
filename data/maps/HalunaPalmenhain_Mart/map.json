@@ -1,7 +1,7 @@
 {
   "id": "MAP_HALUNA_PALMENHAIN_MART",
   "name": "HalunaPalmenhain_Mart",
-  "layout": "LAYOUT_MART",
+  "layout": "LAYOUT_HALUNA_MART",
   "music": "MUS_POKE_MART",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_HALUNA_PALMENHAIN",
@@ -30,15 +30,28 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_BOY_1",
-      "x": 9,
-      "y": 4,
+      "x": 4,
+      "y": 5,
       "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_type": "MOVEMENT_TYPE_WANDER_AROUND",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "HalunaPalmenhain_Mart_EventScript_Boy",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_HALUNA_VENDOR",
+      "x": 8,
+      "y": 2,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "HalunaPalmenhain_Mart_EventScript_Boy",
+      "script": "HalunaPalmenhain_Mart_EventScript_Stall",
       "flag": "0"
     }
   ],

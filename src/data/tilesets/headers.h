@@ -1541,3 +1541,25 @@ const struct Tileset gTileset_HallOfFame =
 };
 
 #endif // IS_FRLG
+
+const struct Tileset gTileset_HalunaCenter =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_HalunaCenter,
+    .palettes = gTilesetPalettes_HalunaCenter,
+    .metatiles = gMetatiles_HalunaCenter,
+    .metatileAttributes = gMetatileAttributes_HalunaCenter,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_HalunaMart =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_HalunaMart,
+    .palettes = gTilesetPalettes_HalunaMart,
+    .metatiles = gMetatiles_HalunaMart,
+    .metatileAttributes = gMetatileAttributes_HalunaMart,
+    .callback = NULL,
+};

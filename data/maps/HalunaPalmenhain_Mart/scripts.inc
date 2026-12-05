@@ -21,7 +21,6 @@ HalunaPalmenhain_Mart_Items:
 	.2byte ITEM_AWAKENING
 	.2byte ITEM_REPEL
 	.2byte ITEM_ESCAPE_ROPE
-	.2byte ITEM_WATER_STONE
 	pokemartlistend
 
 HalunaPalmenhain_Mart_EventScript_Boy::
@@ -31,3 +30,20 @@ HalunaPalmenhain_Mart_EventScript_Boy::
 HalunaPalmenhain_Mart_Text_Boy:
 	.string "With a Repel, you can walk right past\n"
 	.string "the Pokémon in the grass.$"
+
+HalunaPalmenhain_Mart_EventScript_Stall::
+	lock
+	faceplayer
+	message HalunaStall_Text_Welcome
+	waitmessage
+	pokemart HalunaPalmenhain_Mart_StallItems
+	msgbox HalunaStall_Text_Bye, MSGBOX_DEFAULT
+	release
+	end
+
+	.align 2
+HalunaPalmenhain_Mart_StallItems:
+	.2byte ITEM_WATER_STONE
+	.2byte ITEM_ORAN_BERRY
+	.2byte ITEM_PECHA_BERRY
+	pokemartlistend

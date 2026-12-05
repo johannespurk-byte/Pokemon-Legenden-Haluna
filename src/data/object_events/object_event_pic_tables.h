@@ -2503,3 +2503,11 @@ static const struct SpriteFrameImage sPicTable_MomFrlg[] = {
 };
 
 #endif // IS_FRLG
+
+static const struct SpriteFrameImage sPicTable_HalunaBarista[] = {
+    overworld_ascending_frames(gObjectEventPic_HalunaBarista, 2, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_HalunaVendor[] = {
+    overworld_ascending_frames(gObjectEventPic_HalunaVendor, 2, 4),
+};

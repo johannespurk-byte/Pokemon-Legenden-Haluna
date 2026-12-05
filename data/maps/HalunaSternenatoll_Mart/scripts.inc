@@ -25,9 +25,6 @@ HalunaSternenatoll_Mart_Items:
 	.2byte ITEM_HP_UP
 	.2byte ITEM_PROTEIN
 	.2byte ITEM_CALCIUM
-	.2byte ITEM_DAWN_STONE
-	.2byte ITEM_ICE_STONE
-	.2byte ITEM_DRAGON_SCALE
 	pokemartlistend
 
 HalunaSternenatoll_Mart_EventScript_Npc::
@@ -37,3 +34,21 @@ HalunaSternenatoll_Mart_EventScript_Npc::
 HalunaSternenatoll_Mart_Text_Npc:
 	.string "We sell goods here that only Champions\n"
 	.string "can get!$"
+
+HalunaSternenatoll_Mart_EventScript_Stall::
+	lock
+	faceplayer
+	message HalunaStall_Text_Welcome
+	waitmessage
+	pokemart HalunaSternenatoll_Mart_StallItems
+	msgbox HalunaStall_Text_Bye, MSGBOX_DEFAULT
+	release
+	end
+
+	.align 2
+HalunaSternenatoll_Mart_StallItems:
+	.2byte ITEM_DAWN_STONE
+	.2byte ITEM_ICE_STONE
+	.2byte ITEM_DRAGON_SCALE
+	.2byte ITEM_LUM_BERRY
+	pokemartlistend

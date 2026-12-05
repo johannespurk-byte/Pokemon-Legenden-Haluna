@@ -80,6 +80,15 @@ CHARACTERS = {
     "koa": ("calem", "victor", {"hat": H("e0b030"), "hair": H("3a3a3a"), "skin": H("b07850"), "top": H("b0a090"), "bottom": H("4a4440"), "accent": H("d0a040")}),
     "noa": ("serena", "hilda", {"hat": H("f0a0d0"), "hair": H("b070e0"), "skin": H("f4d0b8"), "top": H("d090f0"), "bottom": H("4a2a6a"), "accent": H("ffffff")}),
     "lani": ("dawn", "leaf", {"hat": H("ffffff"), "hair": H("f8b0c8"), "skin": H("d89a70"), "top": H("fff0f8"), "bottom": H("f080b0"), "accent": H("ffd0e0")}),
+    # Pokemon Center and Mart staff
+    "nurse": ("serena", "leaf", {"hat": H("f8f8f0"), "hair": H("f490b8"), "skin": H("f6c49a"),
+                                 "top": H("f8f8f0"), "bottom": H("f4a0c0"), "accent": H("f05090")}),
+    "clerk": ("calem", "elio", {"hat": H("e8c070"), "hair": H("3a2a20"), "skin": H("c88a60"),
+                                "top": H("2fb5b0"), "bottom": H("f0e8d0"), "accent": H("ffffff")}),
+    "barista": ("hilda", "rosa", {"hat": H("e85a48"), "hair": H("6a3a2a"), "skin": H("f0b888"),
+                                  "top": H("f4f0e4"), "bottom": H("6a4a34"), "accent": H("2fb5b0")}),
+    "vendor": ("victor", "hilbert", {"hat": H("e8c070"), "hair": H("2a2a2a"), "skin": H("b07850"),
+                                     "top": H("ff8a6a"), "bottom": H("c8b48a"), "accent": H("ffd040")}),
 }
 
 # target sheets of the NPCs (9 frames, 16x32)
@@ -111,6 +120,10 @@ NPC_SHEETS = {
     "koa": "frontier_brains/noland",
     "noa": "frontier_brains/lucy",
     "lani": "scott",
+    "nurse": "nurse",
+    "clerk": "mart_employee",
+    "barista": "haluna_barista",
+    "vendor": "haluna_vendor",
 }
 # sheets whose graphics info only uses the three standing frames (all others: 9 frames)
 NPC_FRAMES = {"gym_leaders/" + n: 3 for n in ("roxanne", "brawly", "flannery", "winona", "wattson", "tate")}
@@ -168,6 +181,17 @@ def compose(key):
                 fp[x, y] = hp[x, y]
         frames.append(f)
     return frames, pal
+
+
+def bow(frame):
+    """the nurse's bow: the upper body moves two pixels down"""
+    f = frame.copy()
+    src, dst = frame.load(), f.load()
+    for y in range(31, -1, -1):
+        for x in range(16):
+            if y < 22:
+                dst[x, y] = src[x, y - 2] if y >= 2 else 0
+    return f
 
 
 def save_sheet(frames, pal, path):
@@ -229,7 +253,10 @@ def main():
         preview.append((key, frames, pal))
     for key, sheet in NPC_SHEETS.items():
         frames, pal = compose(key)
-        save_sheet(frames[:NPC_FRAMES.get(sheet, 9)], pal, os.path.join(PEOPLE, sheet + ".png"))
+        out = frames[:NPC_FRAMES.get(sheet, 9)]
+        if sheet == "nurse":    # down, up, left + the bow when she heals your team
+            out = frames[:3] + [bow(frames[0])]
+        save_sheet(out, pal, os.path.join(PEOPLE, sheet + ".png"))
         preview.append((key, frames, pal))
     # preview: front, side, back of every character, 4x
     names = {"player_m": "Spieler", "player_f": "Spielerin", "rival": "Jonah", "professor": "Marino",
@@ -237,7 +264,8 @@ def main():
              "koralia": "Koralia", "sandro": "Sandro", "helios": "Helios", "falko": "Falko", "flora": "Flora",
              "rocco": "Rocco", "selene": "Selene", "perla": "Perla", "nox": "Nox", "mara": "Mara",
              "borea": "Borea", "draco": "Draco", "aurelia": "Aurelia",
-             "marlin": "Marlin", "baldur": "Baldur", "kiana": "Kiana", "auro": "Auro", "maile": "Maile", "koa": "Koa", "noa": "Noa", "lani": "Lani"}
+             "marlin": "Marlin", "baldur": "Baldur", "kiana": "Kiana", "auro": "Auro", "maile": "Maile", "koa": "Koa", "noa": "Noa", "lani": "Lani",
+             "nurse": "Schwester", "clerk": "Verkaeufer", "barista": "Barista", "vendor": "Haendler"}
     cell = 3 * 16 * 4 + 16
     rows = (len(preview) + 3) // 4
     sheet = Image.new("RGB", (cell * 4, rows * (32 * 4 + 24)), (34, 40, 52))

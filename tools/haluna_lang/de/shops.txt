@@ -1,0 +1,12 @@
+# Island cafe (Pokemon Centers) and island stall (Marts)
+HalunaCafe_Text_Welcome
+Aloha! Willkommen im Inselcafé. Lust auf etwas Kühles zu trinken?
+
+HalunaCafe_Text_Bye
+Mahalo! Deine Pokémon werden es lieben.
+
+HalunaStall_Text_Welcome
+Insel-Spezialitäten! Die gibt es nur hier auf dieser Insel.
+
+HalunaStall_Text_Bye
+Mahalo! Viel Glück auf deiner Reise!

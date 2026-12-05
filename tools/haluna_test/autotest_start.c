@@ -426,7 +426,37 @@ u16 HalunaAutotest_Keys(u16 real)
             LOG("huts: back out at map %d.%d %d,%d", gSaveBlock1Ptr->location.mapGroup, gSaveBlock1Ptr->location.mapNum, PX(), PY());
             ScreenDump("huts_out");
         }
-        if (f > 4060) { sT.mode = MODE_DONE; sT.modeFrames = 0; }
+        // island Pokemon Center (cafe + barista) and Mart (island stall)
+        if (f == 4070)
+        {
+            SetWarpDestination(MAP_GROUP(MAP_HALUNA_PALMENHAIN_POKEMON_CENTER_1F), MAP_NUM(MAP_HALUNA_PALMENHAIN_POKEMON_CENTER_1F), WARP_ID_NONE, 6, 7);
+            DoWarp();
+        }
+        if (f == 4300) ScreenDump("center");
+        if (f == 4310)
+        {
+            SetWarpDestination(MAP_GROUP(MAP_HALUNA_PALMENHAIN_POKEMON_CENTER_1F), MAP_NUM(MAP_HALUNA_PALMENHAIN_POKEMON_CENTER_1F), WARP_ID_NONE, 1, 7);
+            DoWarp();
+        }
+        if (f >= 4540 && f < 4542) keys = DPAD_UP;
+        if (f >= 4560 && f < 4563) keys = A_BUTTON;
+        if (f == 4680) { LogText(); ScreenDump("cafe_talk"); }
+        if (f >= 4690 && f < 4693) keys = A_BUTTON;
+        if (f == 4800) ScreenDump("cafe_menu");
+        if ((f >= 4810 && f < 4813) || (f >= 4850 && f < 4853) || (f >= 4890 && f < 4893)) keys = B_BUTTON;
+        if (f == 4940)
+        {
+            SetWarpDestination(MAP_GROUP(MAP_HALUNA_PALMENHAIN_MART), MAP_NUM(MAP_HALUNA_PALMENHAIN_MART), WARP_ID_NONE, 8, 4);
+            DoWarp();
+        }
+        if (f == 5170) ScreenDump("mart");
+        if (f >= 5180 && f < 5182) keys = DPAD_UP;
+        if (f >= 5200 && f < 5203) keys = A_BUTTON;
+        if (f == 5320) { LogText(); ScreenDump("stall_talk"); }
+        if (f >= 5330 && f < 5333) keys = A_BUTTON;
+        if (f == 5440) ScreenDump("stall_menu");
+        if ((f >= 5450 && f < 5453) || (f >= 5490 && f < 5493) || (f >= 5530 && f < 5533)) keys = B_BUTTON;
+        if (f > 5600) { sT.mode = MODE_DONE; sT.modeFrames = 0; }
         break;
     }
 

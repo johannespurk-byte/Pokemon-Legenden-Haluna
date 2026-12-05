@@ -16,7 +16,6 @@ HalunaFallhoehe_Mart_Items:
 	.2byte ITEM_POKE_BALL
 	.2byte ITEM_GREAT_BALL
 	.2byte ITEM_NET_BALL
-	.2byte ITEM_QUICK_BALL
 	.2byte ITEM_SUPER_POTION
 	.2byte ITEM_ANTIDOTE
 	.2byte ITEM_PARALYZE_HEAL
@@ -24,7 +23,6 @@ HalunaFallhoehe_Mart_Items:
 	.2byte ITEM_ESCAPE_ROPE
 	.2byte ITEM_SUPER_REPEL
 	.2byte ITEM_X_SPEED
-	.2byte ITEM_LEAF_STONE
 	pokemartlistend
 
 HalunaFallhoehe_Mart_EventScript_Npc::
@@ -34,3 +32,20 @@ HalunaFallhoehe_Mart_EventScript_Npc::
 HalunaFallhoehe_Mart_Text_Npc:
 	.string "Net Balls are great against the Bug and\n"
 	.string "Water Pokémon around here.$"
+
+HalunaFallhoehe_Mart_EventScript_Stall::
+	lock
+	faceplayer
+	message HalunaStall_Text_Welcome
+	waitmessage
+	pokemart HalunaFallhoehe_Mart_StallItems
+	msgbox HalunaStall_Text_Bye, MSGBOX_DEFAULT
+	release
+	end
+
+	.align 2
+HalunaFallhoehe_Mart_StallItems:
+	.2byte ITEM_QUICK_BALL
+	.2byte ITEM_LEAF_STONE
+	.2byte ITEM_CHERI_BERRY
+	pokemartlistend
