@@ -1,4 +1,5 @@
 #include "global.h"
+#include "battle_idle_anim.h"
 #include "battle.h"
 #include "battle_anim.h"
 #include "battle_arena.h"
@@ -237,6 +238,8 @@ static void HandleInputChooseAction(enum BattlerId battler)
 {
     enum Item itemId = gBattleResources->bufferA[battler][2] | (gBattleResources->bufferA[battler][3] << 8);
 
+    HalunaBattleIdle_Tick();   // Haluna: opponents breathe and move while the player chooses
+
     DoBounceEffect(battler, BOUNCE_HEALTHBOX, 7, 1);
     DoBounceEffect(battler, BOUNCE_MON, 7, 1);
 
@@ -424,6 +427,8 @@ void HandleInputChooseTarget(enum BattlerId battler)
     };
     enum Move move = GetMonData(GetBattlerMon(battler), MON_DATA_MOVE1 + gMoveSelectionCursor[battler]);
     enum MoveTarget moveTarget = GetBattlerMoveSelectionTargetType(battler, move);
+
+    HalunaBattleIdle_Tick();   // Haluna: opponents breathe and move while the player chooses
 
     DoBounceEffect(gMultiUsePlayerCursor, BOUNCE_HEALTHBOX, 15, 1);
     for (i = 0; i < gBattlersCount; i++)
@@ -680,6 +685,8 @@ void HandleInputChooseMove(enum BattlerId battler)
 {
     u32 canSelectTarget = 0;
     struct ChooseMoveStruct *moveInfo = (struct ChooseMoveStruct *)(&gBattleResources->bufferA[battler][4]);
+
+    HalunaBattleIdle_Tick();   // Haluna: opponents breathe and move while the player chooses
 
     if (JOY_HELD(DPAD_ANY) && gSaveBlock2Ptr->optionsButtonMode == OPTIONS_BUTTON_MODE_L_EQUALS_A)
         gPlayerDpadHoldFrames++;

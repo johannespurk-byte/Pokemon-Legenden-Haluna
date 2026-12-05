@@ -32,7 +32,8 @@ enum { MODE_BOOT, MODE_SCENE, MODE_SETUP, MODE_BATTLE, MODE_DONE };
 static EWRAM_DATA struct {
     u32 frame, modeFrames, quiet, lastHash, nextDump;
     u8 mode, opened, shot, lastGauge[2], toggled, used, usedDumps;
-    u32 lastCb, usedAt;
+    u32 lastCb, usedAt, idle, idleMoves;
+    s16 lastY2; u32 lastCbOpp;
 } sT = {0};
 
 static void Decode(const u8 *s, char *out, u32 max)
@@ -200,6 +201,27 @@ u16 HalunaAutotest_Keys(u16 real)
         {
             ScreenDump("battle_start");
             sT.nextDump = 1;
+        }
+        if (sT.nextDump == 1 && sT.idle < 320)   // idle: nothing pressed, the opponent should move
+        {
+            struct Sprite *opp = &gSprites[gBattlerSpriteIds[1]];
+            sT.idle++;
+            if (opp->y2 != sT.lastY2 || (u32)opp->callback != sT.lastCbOpp)
+            {
+                sT.idleMoves++;
+                sT.lastY2 = opp->y2; sT.lastCbOpp = (u32)opp->callback;
+            }
+            if (sT.idle % 40 == 0)
+                LOG("  idle %d: opponent y2 %d x2 %d anim %d callback 0x%08x", sT.idle, opp->y2, opp->x2, opp->animNum, (u32)opp->callback);
+            if (sT.idle >= 100 && sT.idle < 260 && sT.idle % 8 == 0)   // frames for an animated preview
+            {
+                static const char *const tags[] = {"idle_00", "idle_01", "idle_02", "idle_03", "idle_04",
+                    "idle_05", "idle_06", "idle_07", "idle_08", "idle_09", "idle_10", "idle_11", "idle_12",
+                    "idle_13", "idle_14", "idle_15", "idle_16", "idle_17", "idle_18", "idle_19"};
+                ScreenDump(tags[(sT.idle - 100) / 8]);
+            }
+            if (sT.idle == 319) LOG("  idle: opponent sprite changed %d times in 320 frames", sT.idleMoves);
+            break;
         }
         if (!sT.used && gBattleMons[1].hp != 0 && HasTrainerUsedGimmick(0, GIMMICK_Z_MOVE))
         {
