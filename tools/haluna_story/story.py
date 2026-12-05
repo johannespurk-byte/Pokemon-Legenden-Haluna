@@ -22,30 +22,30 @@ INCLUDE = '\t.include "data/scripts/haluna_story.inc"\n'
 
 GRUNTS = {
     # Kapitel 2 - Korallenriff
-    "TRAINER_GRUNT_PETALBURG_WOODS": ("GRUNT", "Aqua Grunt M", "Male", [("Mareanie", 10), ("Arrokuda", 10)]),
-    "TRAINER_GRUNT_RUSTURF_TUNNEL": ("GRUNT", "Aqua Grunt F", "Female", [("Wishiwashi", 10), ("Skrelp", 11)]),
-    "TRAINER_GRUNT_MUSEUM_1": ("GRUNT", "Aqua Grunt M", "Male", [("Clobbopus", 11), ("Mareanie", 11), ("Bruxish", 12)]),
+    "TRAINER_GRUNT_PETALBURG_WOODS": ("GRUNT", "Aqua Grunt M", "Male", [("Mareanie", 10), ("Skraiti", 10)]),
+    "TRAINER_GRUNT_RUSTURF_TUNNEL": ("GRUNT", "Aqua Grunt F", "Female", [("Aali", 10), ("Skrelp", 11)]),
+    "TRAINER_GRUNT_MUSEUM_1": ("GRUNT", "Aqua Grunt M", "Male", [("Schrimpo", 11), ("Mareanie", 11), ("Bruxish", 12)]),
     # Kapitel 3 - Glutkrater
-    "TRAINER_GRUNT_MT_CHIMNEY_1": ("GRUNT", "Aqua Grunt M", "Male", [("Wimpod", 19), ("Skrelp", 19)]),
-    "TRAINER_GRUNT_JAGGED_PASS": ("GRUNT", "Aqua Grunt F", "Female", [("Mareanie", 19), ("Wishiwashi", 20)]),
+    "TRAINER_GRUNT_MT_CHIMNEY_1": ("GRUNT", "Aqua Grunt M", "Male", [("Skraiti", 19), ("Skrelp", 19)]),
+    "TRAINER_GRUNT_JAGGED_PASS": ("GRUNT", "Aqua Grunt F", "Female", [("Mareanie", 19), ("Aali", 20)]),
     # Kapitel 4 - Dschungelruinen
-    "TRAINER_GRUNT_MT_PYRE_1": ("GRUNT", "Aqua Grunt M", "Male", [("Sandygast", 27), ("Mareanie", 28)]),
-    "TRAINER_GRUNT_MT_PYRE_2": ("GRUNT", "Aqua Grunt F", "Female", [("Golett", 28), ("Dhelmise", 29)]),
-    "TRAINER_GRUNT_MT_PYRE_3": ("GRUNT", "Aqua Grunt M", "Male", [("Bruxish", 29), ("Palossand", 30), ("Toxapex", 30)]),
+    "TRAINER_GRUNT_MT_PYRE_1": ("GRUNT", "Aqua Grunt M", "Male", [("Staubi", 27), ("Mareanie", 28)]),
+    "TRAINER_GRUNT_MT_PYRE_2": ("GRUNT", "Aqua Grunt F", "Female", [("Tikiwi", 28), ("Dhelmise", 29)]),
+    "TRAINER_GRUNT_MT_PYRE_3": ("GRUNT", "Aqua Grunt M", "Male", [("Bruxish", 29), ("Skraitor", 30), ("Toxapex", 30)]),
     # Kapitel 5 - Versteck in der Salzhoehle
-    "TRAINER_GRUNT_AQUA_HIDEOUT_1": ("GRUNT", "Aqua Grunt M", "Male", [("Naclstack", 38), ("Dhelmise", 39)]),
-    "TRAINER_GRUNT_AQUA_HIDEOUT_2": ("GRUNT", "Aqua Grunt F", "Female", [("Toxapex", 39), ("Clawitzer", 39)]),
-    "TRAINER_GRUNT_AQUA_HIDEOUT_3": ("GRUNT", "Aqua Grunt M", "Male", [("Garganacl", 40), ("Barraskewda", 40)]),
+    "TRAINER_GRUNT_AQUA_HIDEOUT_1": ("GRUNT", "Aqua Grunt M", "Male", [("Kristoll", 38), ("Dhelmise", 39)]),
+    "TRAINER_GRUNT_AQUA_HIDEOUT_2": ("GRUNT", "Aqua Grunt F", "Female", [("Toxapex", 39), ("Nachtaal", 39)]),
+    "TRAINER_GRUNT_AQUA_HIDEOUT_3": ("GRUNT", "Aqua Grunt M", "Male", [("Garganacl", 40), ("Panzrimp", 40)]),
 }
 
 # Team Ebbe leaders: id -> (name, class, pic, gender, items, party)
 LEADERS = {
     "TRAINER_SHELLY_WEATHER_INSTITUTE": ("MARINA", "Aqua Admin", "Aqua Admin F", "Female", ["Super Potion", "Super Potion"],
-                                         [("Mareanie", 20), ("Dewpider", 21), ("Bruxish", 21), ("Toxapex", 23, "Sitrus Berry")]),
+                                         [("Mareanie", 20), ("Skraiti", 21), ("Bruxish", 21), ("Toxapex", 23, "Sitrus Berry")]),
     "TRAINER_SHELLY_SEAFLOOR_CAVERN": ("MARINA", "Aqua Admin", "Aqua Admin F", "Female", ["Hyper Potion", "Hyper Potion"],
-                                       [("Bruxish", 40), ("Araquanid", 41), ("Lanturn", 41), ("Toxapex", 42, "Sitrus Berry")]),
+                                       [("Bruxish", 40), ("Araquanid", 41), ("Rochvolt", 41), ("Toxapex", 42, "Sitrus Berry")]),
     "TRAINER_ARCHIE": ("GRAUWAL", "Aqua Leader", "Aqua Leader Archie", "Male", ["Hyper Potion", "Full Restore"],
-                       [("Dhelmise", 42), ("Golisopod", 43), ("Barraskewda", 43), ("Dondozo", 44), ("Kingdra", 45, "Sitrus Berry")]),
+                       [("Dhelmise", 42), ("Golisopod", 43), ("Skraitor", 43), ("Nachtaal", 44), ("Kingdra", 45, "Sitrus Berry")]),
 }
 
 

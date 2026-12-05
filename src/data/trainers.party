@@ -96,7 +96,7 @@ Hakamo-o
 Level: 47
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
-Lycanroc
+Donnerfalk
 Level: 48
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -113,7 +113,7 @@ Music: Aqua
 Double Battle: No
 AI: Check Bad Move
 
-Naclstack
+Kristoll
 Level: 38
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -134,7 +134,7 @@ Toxapex
 Level: 39
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
-Clawitzer
+Nachtaal
 Level: 39
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -151,7 +151,7 @@ Garganacl
 Level: 40
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
-Barraskewda
+Panzrimp
 Level: 40
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -216,7 +216,7 @@ Music: Cool
 Double Battle: No
 AI: Check Bad Move
 
-Salazzle
+Vulkadrak
 Level: 48
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -224,7 +224,7 @@ Mimikyu
 Level: 48
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
-Ribombee
+Hulala
 Level: 49
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -241,7 +241,7 @@ Mareanie
 Level: 10
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
-Arrokuda
+Skraiti
 Level: 10
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -258,11 +258,11 @@ Shelgon
 Level: 49
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
-Zweilous
+Drakfru
 Level: 49
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
-Dragonair
+Duendrache
 Level: 50
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -275,7 +275,7 @@ Music: Swimmer
 Double Battle: No
 AI: Check Bad Move
 
-Chinchou
+Flunki
 Level: 32
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -292,11 +292,11 @@ Music: Swimmer
 Double Battle: No
 AI: Check Bad Move
 
-Luvdisc
+Honumi
 Level: 32
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
-Pelipper
+Brandor
 Level: 33
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -326,11 +326,11 @@ Sableye
 Level: 36
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
-Duskull
+Spukpilz
 Level: 36
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
-Shiinotic
+Moderpilz
 Level: 37
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -343,7 +343,7 @@ Music: Aqua
 Double Battle: No
 AI: Check Bad Move
 
-Wishiwashi
+Aali
 Level: 10
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -415,7 +415,7 @@ Music: Aqua
 Double Battle: No
 AI: Check Bad Move
 
-Clobbopus
+Schrimpo
 Level: 11
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -466,7 +466,7 @@ Music: Aqua
 Double Battle: No
 AI: Check Bad Move
 
-Sandygast
+Staubi
 Level: 27
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -483,7 +483,7 @@ Music: Aqua
 Double Battle: No
 AI: Check Bad Move
 
-Golett
+Tikiwi
 Level: 28
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -504,7 +504,7 @@ Bruxish
 Level: 29
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
-Palossand
+Skraitor
 Level: 30
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -595,7 +595,7 @@ Music: Intense
 Double Battle: No
 AI: Check Bad Move
 
-Munna
+Nauti
 Level: 36
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -603,7 +603,7 @@ Lunatone
 Level: 37
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
-Solrock
+Nautilor
 Level: 37
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -621,7 +621,7 @@ Mareanie
 Level: 20
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
-Dewpider
+Skraiti
 Level: 21
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -651,7 +651,7 @@ Araquanid
 Level: 41
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
-Lanturn
+Rochvolt
 Level: 41
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -677,11 +677,11 @@ Golisopod
 Level: 43
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
-Barraskewda
+Skraitor
 Level: 43
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
-Dondozo
+Nachtaal
 Level: 44
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -702,7 +702,7 @@ Lotad
 Level: 30
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
-Luvdisc
+Honumi
 Level: 31
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -719,7 +719,7 @@ Mantyke
 Level: 19
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
-Finizen
+Surfli
 Level: 19
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -736,7 +736,7 @@ Mantyke
 Level: 31
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
-Wingull
+Surfli
 Level: 30
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -774,7 +774,7 @@ Emolga
 Level: 38
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
-Heliolisk
+Donnerfalk
 Level: 39
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -871,7 +871,7 @@ Music: Cool
 Double Battle: No
 AI: Check Bad Move
 
-Corvisquire
+Hahnoa
 Level: 38
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -888,11 +888,11 @@ Music: Swimmer
 Double Battle: No
 AI: Check Bad Move
 
-Finneon
+Aali
 Level: 28
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
-Wattrel
+Gewitti
 Level: 29
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -905,7 +905,7 @@ Music: Hiker
 Double Battle: No
 AI: Check Bad Move
 
-Rolycoly
+Lavadi
 Level: 34
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -913,7 +913,7 @@ Charcadet
 Level: 35
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
-Heatmor
+Fackelhund
 Level: 35
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -1108,7 +1108,7 @@ Salazzle
 Level: 36
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
-Centiskorch
+Vulkadrak
 Level: 37
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -1121,11 +1121,11 @@ Music: Swimmer
 Double Battle: No
 AI: Check Bad Move
 
-Mareanie
+Schrimpo
 Level: 28
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
-Skrelp
+Skraitor
 Level: 29
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -1338,7 +1338,7 @@ Boldore
 Level: 39
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
-Naclstack
+Kristoll
 Level: 40
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -1351,7 +1351,7 @@ Music: Hiker
 Double Battle: No
 AI: Check Bad Move
 
-Archen
+Duenkrab
 Level: 39
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -1729,7 +1729,7 @@ Rockruff
 Level: 39
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
-Minior
+Totemoa
 Level: 40
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -1913,7 +1913,7 @@ Music: Cool
 Double Battle: No
 AI: Check Bad Move
 
-Cetoddle
+Quallmi
 Level: 39
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -1921,7 +1921,7 @@ Bergmite
 Level: 39
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
-Sandslash
+Sirupfee
 Level: 40
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -2197,7 +2197,7 @@ Wiglett
 Level: 20
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
-Pyukumuku
+Muschli
 Level: 20
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -2281,7 +2281,7 @@ Whimsicott
 Level: 51
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
-Azumarill
+Korallon
 Level: 51
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -2607,6 +2607,10 @@ Music: Male
 Double Battle: No
 AI: Check Bad Move
 
+Fackli
+Level: 18
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+
 Turtonator
 Level: 19
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
@@ -2754,7 +2758,7 @@ Music: Aqua
 Double Battle: No
 AI: Check Bad Move
 
-Wimpod
+Skraiti
 Level: 19
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -3259,7 +3263,7 @@ Diglett
 Level: 16
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
-Drilbur
+Sandoli
 Level: 17
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -3505,7 +3509,7 @@ Music: Suspicious
 Double Battle: No
 AI: Check Bad Move
 
-Morelull
+Tikiwi
 Level: 33
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -3640,7 +3644,7 @@ Music: Hiker
 Double Battle: No
 AI: Check Bad Move
 
-Sizzlipede
+Lavadi
 Level: 22
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -4090,7 +4094,7 @@ Music: Hiker
 Double Battle: No
 AI: Check Bad Move
 
-Mudbray
+Wurmi
 Level: 35
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -4221,7 +4225,7 @@ Kadabra
 Level: 45
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
-Meowstic
+Honustar
 Level: 46
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -4406,7 +4410,7 @@ Music: Suspicious
 Double Battle: No
 AI: Check Bad Move
 
-Flittle
+Eisqualle
 Level: 45
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -4427,7 +4431,7 @@ Music: Intense
 Double Battle: No
 AI: Check Bad Move
 
-Kirlia
+Nautilor
 Level: 45
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -4714,7 +4718,7 @@ Zoroark
 Level: 61
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
-Obstagoon
+Skraitor
 Level: 61
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -4722,7 +4726,7 @@ Grimmsnarl
 Level: 62
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
-Mabosstiff
+Nachtaal
 Level: 62
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -4744,15 +4748,15 @@ Gengar
 Level: 62
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
-Palossand
+Staubspuk
 Level: 62
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
-Dhelmise
+Moderpilz
 Level: 62
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
-Houndstone
+Totemoa
 Level: 63
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -4778,11 +4782,11 @@ Weavile
 Level: 62
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
-Frosmoth
+Eisqualle
 Level: 62
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
-Crabominable
+Kristoll
 Level: 62
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -4808,15 +4812,15 @@ Items: Full Restore / Full Restore
 Double Battle: No
 AI: Smart Trainer
 
-Noivern
+Drakfru
 Level: 63
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
-Drampa
+Vulkadrak
 Level: 63
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
-Haxorus
+Duendrache
 Level: 63
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -4842,7 +4846,7 @@ Items: Potion / Potion
 Double Battle: No
 AI: Smart Trainer
 
-Wiglett
+Muschli
 Level: 12
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -4854,7 +4858,7 @@ Dewpider
 Level: 13
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
-Wingull
+Surfli
 Level: 12
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -4884,11 +4888,11 @@ Hippopotas
 Level: 18
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
-Drilbur
+Sandoli
 Level: 18
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
-Wooper
+Wurmi
 Level: 18
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -4914,7 +4918,7 @@ Shiinotic
 Level: 35
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
-Lilligant
+Banaffe
 Level: 36
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -4922,11 +4926,11 @@ Comfey
 Level: 36
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
-Dhelmise
+Tikiwi
 Level: 36
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
-Gogoat
+Palmagon
 Level: 37
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -4956,11 +4960,11 @@ Charcadet
 Level: 25
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
-Ponyta
+Fackli
 Level: 24
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
-Growlithe
+Lavadi
 Level: 25
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -4990,11 +4994,11 @@ Glimmora
 Level: 42
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
-Aerodactyl
+Kristoll
 Level: 42
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
-Rhyperior
+Duenkrab
 Level: 43
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -5024,11 +5028,11 @@ Hawlucha
 Level: 31
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
-Swellow
+Brandor
 Level: 30
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
-Skarmory
+Donnerfalk
 Level: 31
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -5050,7 +5054,7 @@ Oranguru
 Level: 47
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
-Bruxish
+Honustar
 Level: 47
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -5058,7 +5062,7 @@ Hatterene
 Level: 48
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
-Bronzong
+Nautilor
 Level: 47
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -5084,7 +5088,7 @@ Tinkaton
 Level: 52
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
-Grimmsnarl
+Hulala
 Level: 53
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -5092,7 +5096,7 @@ Florges
 Level: 53
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
-Azumarill
+Sirupfee
 Level: 52
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -5117,7 +5121,7 @@ Mimikyu
 Level: 29
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
-Dhelmise
+Tikiwi
 Level: 29
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -5236,7 +5240,7 @@ Music: Girl
 Double Battle: No
 AI: Check Bad Move
 
-Bounsweet
+Banani
 Level: 25
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -5500,7 +5504,7 @@ Music: Swimmer
 Double Battle: No
 AI: Check Bad Move
 
-Tentacool
+Flunki
 Level: 20
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -5941,11 +5945,11 @@ Music: Male
 Double Battle: No
 AI: Check Bad Move
 
-Yungoos
+Mungino
 Level: 5
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
-Pikipek
+Kueki
 Level: 5
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -5962,7 +5966,7 @@ Rolycoly
 Level: 13
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
-Geodude
+Salzi
 Level: 14
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -5975,7 +5979,7 @@ Music: Male
 Double Battle: No
 AI: Check Bad Move
 
-Wingull
+Surfli
 Level: 10
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -5996,7 +6000,7 @@ Wishiwashi
 Level: 11
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
-Pyukumuku
+Muschli
 Level: 11
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -6009,7 +6013,7 @@ Music: Male
 Double Battle: No
 AI: Check Bad Move
 
-Pikipek
+Kueki
 Level: 25
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -6026,7 +6030,7 @@ Music: Cool
 Double Battle: No
 AI: Check Bad Move
 
-Skiddo
+Kokolu
 Level: 34
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -6249,11 +6253,11 @@ Golisopod
 Level: 64
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
-Salazzle
+Korallon
 Level: 64
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
-Bewear
+Banaffe
 Level: 65
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -6278,7 +6282,7 @@ Music: Hiker
 Double Battle: No
 AI: Check Bad Move
 
-Wishiwashi
+Schrimpo
 Level: 10
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -6337,11 +6341,11 @@ Music: Hiker
 Double Battle: No
 AI: Check Bad Move
 
-Nacli
+Salzi
 Level: 38
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
-Naclstack
+Kristoll
 Level: 40
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -6774,7 +6778,7 @@ Bruxish
 Level: 30
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
-Clauncher
+Panzrimp
 Level: 30
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -6847,11 +6851,11 @@ Sandile
 Level: 35
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
-Hippopotas
+Duenkrab
 Level: 35
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
-Sandygast
+Staubspuk
 Level: 36
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -6950,11 +6954,11 @@ Music: Swimmer
 Double Battle: No
 AI: Check Bad Move
 
-Wishiwashi
+Flunki
 Level: 28
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
-Mareanie
+Skraitor
 Level: 29
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -7271,7 +7275,7 @@ Music: Cool
 Double Battle: No
 AI: Check Bad Move
 
-Cryogonal
+Eisqualle
 Level: 42
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -7292,7 +7296,7 @@ Music: Suspicious
 Double Battle: No
 AI: Check Bad Move
 
-Snorunt
+Sirupfee
 Level: 41
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -7309,7 +7313,7 @@ Music: Swimmer
 Double Battle: No
 AI: Check Bad Move
 
-Toxapex
+Skraitor
 Level: 41
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -7339,7 +7343,7 @@ Music: Cool
 Double Battle: No
 AI: Check Bad Move
 
-Pikipek
+Gewitti
 Level: 28
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -7826,7 +7830,7 @@ Music: Girl
 Double Battle: No
 AI: Check Bad Move
 
-Sandshrew
+Staubi
 Level: 17
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -7843,7 +7847,7 @@ Music: Male
 Double Battle: No
 AI: Check Bad Move
 
-Trapinch
+Wurmi
 Level: 16
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -9518,11 +9522,11 @@ Music: Male
 Double Battle: No
 AI: Basic Trainer
 
-Pikipek
+Kueki
 Level: 12
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
-Yungoos
+Mungino
 Level: 13
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -9539,11 +9543,11 @@ Music: Male
 Double Battle: No
 AI: Basic Trainer
 
-Trumbeak
+Hahnoa
 Level: 28
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
-Gumshoos
+Mungard
 Level: 29
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -9577,11 +9581,11 @@ Music: Male
 Double Battle: No
 AI: Basic Trainer
 
-Pikipek
+Kueki
 Level: 12
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
-Yungoos
+Mungino
 Level: 13
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -9598,11 +9602,11 @@ Music: Male
 Double Battle: No
 AI: Basic Trainer
 
-Trumbeak
+Hahnoa
 Level: 28
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
-Gumshoos
+Mungard
 Level: 29
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -9636,11 +9640,11 @@ Music: Male
 Double Battle: No
 AI: Basic Trainer
 
-Pikipek
+Kueki
 Level: 12
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
-Yungoos
+Mungino
 Level: 13
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -9657,11 +9661,11 @@ Music: Male
 Double Battle: No
 AI: Basic Trainer
 
-Trumbeak
+Hahnoa
 Level: 28
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
-Gumshoos
+Mungard
 Level: 29
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -10050,7 +10054,7 @@ Music: Swimmer
 Double Battle: No
 AI: Check Bad Move
 
-Finizen
+Brandor
 Level: 29
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -10538,7 +10542,7 @@ Mareanie
 Level: 19
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
-Wishiwashi
+Aali
 Level: 20
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -10551,7 +10555,7 @@ Music: Hiker
 Double Battle: No
 AI: Check Bad Move
 
-Tentacool
+Flunki
 Level: 10
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -10847,11 +10851,11 @@ Items: Hyper Potion / Hyper Potion
 Double Battle: No
 AI: Basic Trainer
 
-Toucannon
+Hahnoa
 Level: 41
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
-Gumshoos
+Mungard
 Level: 41
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -10877,11 +10881,11 @@ Items: Hyper Potion / Hyper Potion
 Double Battle: No
 AI: Basic Trainer
 
-Toucannon
+Hahnoa
 Level: 41
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
-Gumshoos
+Mungard
 Level: 41
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -10997,11 +11001,11 @@ Items: Hyper Potion / Hyper Potion
 Double Battle: No
 AI: Basic Trainer
 
-Toucannon
+Hahnoa
 Level: 41
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
-Gumshoos
+Mungard
 Level: 41
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -11087,7 +11091,7 @@ Music: Female
 Double Battle: No
 AI: Check Bad Move
 
-Bounsweet
+Leili
 Level: 6
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -11100,11 +11104,11 @@ Music: Girl
 Double Battle: No
 AI: Check Bad Move
 
-Litleo
+Fackli
 Level: 14
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
-Cutiefly
+Leili
 Level: 13
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -11261,7 +11265,7 @@ Aromatisse
 Level: 50
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
-Slurpuff
+Sirupfee
 Level: 51
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -11278,7 +11282,7 @@ Clefable
 Level: 51
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
-Dachsbun
+Hulala
 Level: 50
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -11295,7 +11299,7 @@ Wimpod
 Level: 10
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
-Dewpider
+Sandoli
 Level: 10
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -11333,7 +11337,7 @@ Music: Male
 Double Battle: No
 AI: Check Bad Move
 
-Dewpider
+Tausi
 Level: 25
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -11341,7 +11345,7 @@ Fomantis
 Level: 25
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
-Cutiefly
+Hulala
 Level: 26
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -11587,7 +11591,7 @@ Music: Hiker
 Double Battle: No
 AI: Check Bad Move
 
-Sandygast
+Staubi
 Level: 28
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -11910,7 +11914,7 @@ Music: Female
 Double Battle: No
 AI: Check Bad Move
 
-Fennekin
+Fackli
 Level: 22
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -11927,7 +11931,7 @@ Music: Female
 Double Battle: No
 AI: Check Bad Move
 
-Petilil
+Banani
 Level: 33
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -12040,7 +12044,7 @@ Music: Male
 Double Battle: No
 AI: Check Bad Move
 
-Hoothoot
+Kueki
 Level: 28
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -12057,7 +12061,7 @@ Music: Female
 Double Battle: No
 AI: Check Bad Move
 
-Swablu
+Surfli
 Level: 28
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -12292,7 +12296,7 @@ Items: Hyper Potion / Hyper Potion
 Double Battle: No
 AI: Basic Trainer
 
-Toucannon
+Hahnoa
 Level: 50
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -12308,7 +12312,7 @@ Kommo-o
 Level: 51
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
-Mudsdale
+Banaffe
 Level: 51
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -12326,7 +12330,7 @@ Items: Hyper Potion / Hyper Potion
 Double Battle: No
 AI: Basic Trainer
 
-Toucannon
+Hahnoa
 Level: 50
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -12342,7 +12346,7 @@ Kommo-o
 Level: 51
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
-Mudsdale
+Banaffe
 Level: 51
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -12360,7 +12364,7 @@ Items: Hyper Potion / Hyper Potion
 Double Battle: No
 AI: Basic Trainer
 
-Toucannon
+Hahnoa
 Level: 50
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -12376,7 +12380,7 @@ Kommo-o
 Level: 51
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
-Mudsdale
+Banaffe
 Level: 51
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -13134,7 +13138,7 @@ Salandit
 Level: 17
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
-Sizzlipede
+Lavadi
 Level: 17
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -13633,7 +13637,7 @@ Finizen
 Level: 9
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
-Wingull
+Surfli
 Level: 9
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -13647,6 +13651,10 @@ Double Battle: No
 AI: Check Bad Move
 
 Mareanie
+Level: 9
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+
+Skraiti
 Level: 10
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -13783,7 +13791,7 @@ Music: Swimmer
 Double Battle: No
 AI: Check Bad Move
 
-Finizen
+Nautilor
 Level: 42
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -13804,7 +13812,7 @@ Dragalge
 Level: 43
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
-Veluza
+Rochvolt
 Level: 43
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -13987,7 +13995,7 @@ Dugtrio
 Level: 36
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
-Krookodile
+Duendrache
 Level: 37
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
