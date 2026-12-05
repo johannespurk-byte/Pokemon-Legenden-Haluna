@@ -1,0 +1,221 @@
+# Battle texts (German), part 3.
+PKMNSWITCHEDATKANDDEF	{B_ATK_NAME_WITH_PREFIX} tauscht Angriff und Verteidigung!
+PKMNSABILITYSUPPRESSED	Die Fähigkeit von {B_DEF_NAME_WITH_PREFIX} wurde unterdrückt!
+SHIELDEDFROMCRITICALHITS	Beschwörung schützt die Seite von {B_ATK_TEAM2} vor Volltreffern!
+PKMNACQUIREDABILITY	{B_DEF_NAME_WITH_PREFIX} erhält die Fähigkeit {B_DEF_ABILITY}!
+POISONSPIKESSCATTERED	Auf der Seite von {B_DEF_TEAM2} liegen jetzt überall Giftspitzen!
+PKMNSWITCHEDSTATCHANGES	{B_ATK_NAME_WITH_PREFIX} tauscht die Statusänderungen mit dem Ziel!
+PKMNSURROUNDEDWITHVEILOFWATER	{B_ATK_NAME_WITH_PREFIX} umgibt sich mit einem Wasserschleier!
+PKMNLEVITATEDONELECTROMAGNETISM	{B_ATK_NAME_WITH_PREFIX} schwebt durch Elektromagnetismus!
+PKMNTWISTEDDIMENSIONS	{B_ATK_NAME_WITH_PREFIX} verzerrt die Dimensionen!
+POINTEDSTONESFLOAT	Auf der Seite von {B_DEF_TEAM2} schweben spitze Steine!
+TRAPPEDBYSWIRLINGMAGMA	{B_EFF_NAME_WITH_PREFIX} ist in wirbelndem Magma gefangen!
+VANISHEDINSTANTLY	{B_ATK_NAME_WITH_PREFIX} ist plötzlich verschwunden!
+PROTECTEDTEAM	{B_CURRENT_MOVE} schützt jetzt die Seite von {B_ATK_TEAM2}!
+SHAREDITSGUARD	{B_ATK_NAME_WITH_PREFIX} teilt seine Abwehr mit dem Ziel!
+SHAREDITSPOWER	{B_ATK_NAME_WITH_PREFIX} teilt seine Kraft mit dem Ziel!
+SWAPSDEFANDSPDEFOFALLPOKEMON	Ein seltsamer Raum entsteht, in dem Verteidigung und Sp. Vert. vertauscht sind!
+BECAMENIMBLE	{B_EFF_NAME_WITH_PREFIX} wird flinker!
+HURLEDINTOTHEAIR	{B_DEF_NAME_WITH_PREFIX} wurde in die Luft geschleudert!
+HELDITEMSLOSEEFFECTS	Ein seltsamer Raum entsteht, in dem getragene Items wirkungslos sind!
+FELLSTRAIGHTDOWN	{B_EFF_NAME_WITH_PREFIX} stürzt zu Boden!
+TARGETCHANGEDTYPE	{B_DEF_NAME_WITH_PREFIX} nimmt den Typ {B_BUFF1} an!
+KINDOFFER	{B_DEF_NAME_WITH_PREFIX} nimmt das Angebot dankend an!
+RESETSTARGETSSTATLEVELS	Die Statusänderungen von {B_EFF_NAME_WITH_PREFIX} wurden aufgehoben!
+ALLYSWITCHPOSITION	{B_ATK_NAME_WITH_PREFIX} und {B_SCR_NAME_WITH_PREFIX2} tauschen die Plätze!
+REFLECTTARGETSTYPE	{B_ATK_NAME_WITH_PREFIX} nimmt den Typ von {B_DEF_NAME_WITH_PREFIX2} an!
+EMBARGOENDS	{B_ATK_NAME_WITH_PREFIX} kann wieder Items einsetzen!
+ELECTROMAGNETISM	Elektromagnetismus
+BUFFERENDS	{B_BUFF1} von {B_SCR_NAME_WITH_PREFIX} lässt nach!
+TELEKINESISENDS	{B_ATK_NAME_WITH_PREFIX} ist von der Telekinese befreit!
+TAILWINDENDS	{B_ATK_TEAM1}: Der Rückenwind legt sich!
+LUCKYCHANTENDS	{B_ATK_TEAM1}: Beschwörung lässt nach!
+TRICKROOMENDS	Die verzerrten Dimensionen sind wieder normal!
+WONDERROOMENDS	Der Wunderraum löst sich auf. Verteidigung und Sp. Vert. sind wieder normal!
+MAGICROOMENDS	Der Magieraum löst sich auf. Getragene Items wirken wieder!
+MUDSPORTENDS	Die Wirkung von Lehmsuhler lässt nach.
+WATERSPORTENDS	Die Wirkung von Nassmacher lässt nach.
+GRAVITYENDS	Die Erdanziehung ist wieder normal!
+AQUARINGHEAL	Ein Wasserschleier füllt die KP von {B_ATK_NAME_WITH_PREFIX2} auf!
+ELECTRICTERRAINENDS	Die Elektrizität verschwindet vom Kampffeld.
+MISTYTERRAINENDS	Der Nebel verschwindet vom Kampffeld.
+PSYCHICTERRAINENDS	Die seltsame Stimmung verschwindet vom Kampffeld!
+GRASSYTERRAINENDS	Das Gras verschwindet vom Kampffeld.
+TARGETABILITYSTATRAISE	{B_DEF_ABILITY} von {B_DEF_NAME_WITH_PREFIX} erhöht{B_BUFF2} {B_BUFF1}!
+STATWASMAXEDOUT	{B_SCR_NAME_WITH_PREFIX} maximiert {B_BUFF1}!
+ATTACKERABILITYSTATRAISE	{B_ATK_ABILITY} von {B_ATK_NAME_WITH_PREFIX} erhöht{B_BUFF2} {B_BUFF1}!
+POISONHEALHPUP	Die Vergiftung heilt {B_ATK_NAME_WITH_PREFIX2} ein wenig!
+BADDREAMSDMG	{B_DEF_NAME_WITH_PREFIX} wird gequält!
+MOLDBREAKERENTERS	{B_SCR_NAME_WITH_PREFIX} durchbricht die Form!
+TERAVOLTENTERS	{B_SCR_NAME_WITH_PREFIX} strahlt eine knisternde Aura aus!
+TURBOBLAZEENTERS	{B_SCR_NAME_WITH_PREFIX} strahlt eine lodernde Aura aus!
+SLOWSTARTENTERS	{B_SCR_NAME_WITH_PREFIX} kommt nur langsam in Fahrt!
+SLOWSTARTEND	{B_ATK_NAME_WITH_PREFIX} ist endlich in Fahrt!
+SOLARPOWERHPDROP	{B_ATK_ABILITY} von {B_ATK_NAME_WITH_PREFIX} fordert seinen Tribut!
+PKMNWASHURT	{B_ATK_NAME_WITH_PREFIX} wurde verletzt!
+ANTICIPATIONACTIVATES	{B_SCR_NAME_WITH_PREFIX} erschaudert!
+FOREWARNACTIVATES	{B_SCR_ABILITY} warnt {B_SCR_NAME_WITH_PREFIX2} vor {B_BUFF1} von {B_EFF_NAME_WITH_PREFIX2}!
+ICEBODYHPGAIN	{B_ATK_ABILITY} von {B_ATK_NAME_WITH_PREFIX} heilt es ein wenig!
+FRISKACTIVATES	{B_SCR_NAME_WITH_PREFIX} wurde durchsucht: Es trägt {B_LAST_ITEM}!
+UNNERVEENTERS	{B_EFF_TEAM1} ist zu nervös, um Beeren zu essen!
+HARVESTBERRY	{B_ATK_NAME_WITH_PREFIX} erntet {B_LAST_ITEM}!
+PROTEANTYPECHANGE	{B_ATK_ABILITY} von {B_ATK_NAME_WITH_PREFIX} verwandelt es in den Typ {B_BUFF1}!
+SYMBIOSISITEMPASS	{B_SCR_NAME_WITH_PREFIX} gibt {B_LAST_ITEM} an {B_EFF_NAME_WITH_PREFIX2} weiter!
+STEALTHROCKDMG	Spitze Steine bohren sich in {B_SCR_NAME_WITH_PREFIX2}!
+TOXICSPIKESABSORBED	Die Giftspitzen auf der Seite von {B_EFF_TEAM2} verschwinden!
+TOXICSPIKESPOISONED	{B_SCR_NAME_WITH_PREFIX} wurde vergiftet!
+TOXICSPIKESBADLYPOISONED	{B_SCR_NAME_WITH_PREFIX} wurde schwer vergiftet!
+STICKYWEBSWITCHIN	{B_EFF_NAME_WITH_PREFIX} hat sich im Klebenetz verfangen!
+HEALINGWISHCAMETRUE	Der Heilungswunsch für {B_SCR_NAME_WITH_PREFIX2} geht in Erfüllung!
+HEALINGWISHHEALED	{B_SCR_NAME_WITH_PREFIX} ist wieder fit!
+LUNARDANCECAMETRUE	{B_SCR_NAME_WITH_PREFIX} wird in mystisches Mondlicht gehüllt!
+CURSEDBODYDISABLED	{B_BUFF1} von {B_ATK_NAME_WITH_PREFIX} wurde blockiert!
+ATTACKERACQUIREDABILITY	{B_ATK_NAME_WITH_PREFIX} erhält die Fähigkeit {B_ATK_ABILITY}!
+TARGETABILITYSTATLOWER	{B_DEF_ABILITY} von {B_DEF_NAME_WITH_PREFIX} senkt{B_BUFF2} {B_BUFF1}!
+TARGETSTATWONTGOHIGHER	{B_BUFF1} von {B_DEF_NAME_WITH_PREFIX} kann nicht weiter steigen!
+PKMNMOVEBOUNCEDABILITY	{B_CURRENT_MOVE} von {B_DEF_NAME_WITH_PREFIX} wurde zurückgeworfen!
+IMPOSTERTRANSFORM	{B_ATK_NAME_WITH_PREFIX} verwandelt sich in {B_DEF_NAME_WITH_PREFIX2}!
+ASSAULTVESTDOESNTALLOW	Wegen {B_LAST_ITEM} können keine Status-Attacken eingesetzt werden!\p
+GRAVITYPREVENTSUSAGE	{B_ATK_NAME_WITH_PREFIX} kann {B_CURRENT_MOVE} wegen der Erdanziehung nicht einsetzen!\p
+HEALBLOCKPREVENTSUSAGE	{B_ATK_NAME_WITH_PREFIX} kann sich nicht heilen!\p
+NOTDONEYET	Dieser Attacken-Effekt ist noch nicht fertig!\p
+STICKYWEBUSED	Auf der Seite von {B_DEF_TEAM2} wurde ein Klebenetz ausgelegt!
+QUASHSUCCESS	Die Attacke von {B_DEF_NAME_WITH_PREFIX} wurde verschoben!
+PKMNBLEWAWAYTOXICSPIKES	{B_ATK_NAME_WITH_PREFIX} hat die Giftspitzen weggeblasen!
+PKMNBLEWAWAYSTICKYWEB	{B_ATK_NAME_WITH_PREFIX} hat das Klebenetz weggeblasen!
+PKMNBLEWAWAYSTEALTHROCK	{B_ATK_NAME_WITH_PREFIX} hat die Tarnsteine weggeblasen!
+IONDELUGEON	Ein Ionenschauer geht auf das Kampffeld nieder!
+TOPSYTURVYSWITCHEDSTATS	Alle Statusänderungen von {B_DEF_NAME_WITH_PREFIX2} wurden umgekehrt!
+TERRAINBECOMESMISTY	Nebel wabert über das Kampffeld!
+TERRAINBECOMESGRASSY	Gras überwuchert das Kampffeld!
+TERRAINBECOMESELECTRIC	Elektrischer Strom fließt über das Kampffeld!
+TERRAINBECOMESPSYCHIC	Das Kampffeld wird seltsam!
+TARGETELECTRIFIED	Die Attacken von {B_DEF_NAME_WITH_PREFIX} sind elektrisiert!
+MEGAEVOREACTING	{B_LAST_ITEM} von {B_ATK_NAME_WITH_PREFIX} reagiert auf den Mega-Ring von {B_ATK_TRAINER_NAME}!
+MEGAEVOEVOLVED	{B_ATK_NAME_WITH_PREFIX} hat sich zu Mega-{B_BUFF1} entwickelt!
+INFESTATION	{B_EFF_NAME_WITH_PREFIX} wird von {B_SCR_NAME_WITH_PREFIX2} plagegeistert!
+NOEFFECTONTARGET	Es hat keine Wirkung auf {B_DEF_NAME_WITH_PREFIX2}!
+BURSTINGFLAMESHIT	Die Funken treffen {B_EFF_NAME_WITH_PREFIX2}!
+BESTOWITEMGIVING	{B_DEF_NAME_WITH_PREFIX} erhält {B_LAST_ITEM} von {B_ATK_NAME_WITH_PREFIX2}!
+THIRDTYPEADDED	{B_DEF_NAME_WITH_PREFIX2} erhält zusätzlich den Typ {B_BUFF1}!
+FELLFORFEINT	{B_EFF_NAME_WITH_PREFIX} fällt auf die Finte herein!
+POKEMONCANNOTUSEMOVE	{B_ATK_NAME_WITH_PREFIX} kann {B_CURRENT_MOVE} nicht einsetzen!
+COVEREDINPOWDER	{B_DEF_NAME_WITH_PREFIX} ist mit Pulver bedeckt!
+POWDEREXPLODES	Als die Flamme das Pulver berührte, explodierte es!
+BELCHCANTSELECT	{B_ATK_NAME_WITH_PREFIX} hat keine Beere gegessen und kann daher nicht rülpsen!\p
+SPECTRALTHIEFSTEAL	{B_ATK_NAME_WITH_PREFIX} stiehlt die erhöhten Statuswerte des Ziels!
+GRAVITYGROUNDING	{B_DEF_NAME_WITH_PREFIX} fällt wegen der Erdanziehung vom Himmel!
+MISTYTERRAINPREVENTS	{B_DEF_NAME_WITH_PREFIX} umgibt sich mit schützendem Nebel!
+GRASSYTERRAINHEALS	{B_ATK_NAME_WITH_PREFIX} wird vom Grasfeld geheilt!
+ELECTRICTERRAINPREVENTS	{B_DEF_NAME_WITH_PREFIX} umgibt sich mit einem Elektrofeld!
+PSYCHICTERRAINPREVENTS	{B_SCR_NAME_WITH_PREFIX} wird vom Psychofeld geschützt!
+SAFETYGOGGLESPROTECTED	{B_SCR_NAME_WITH_PREFIX} bleibt dank {B_LAST_ITEM} unbeeindruckt!
+FLOWERVEILPROTECTED	{B_SCR_NAME_WITH_PREFIX} umgibt sich mit einem Blütenschleier!
+FLOWERVEILPROTECTEDTARGET	{B_DEF_NAME_WITH_PREFIX} umgibt sich mit einem Blütenschleier!
+AROMAVEILPROTECTED	{B_DEF_NAME_WITH_PREFIX} wird von einem Duftschleier geschützt!
+CELEBRATEMESSAGE	Herzlichen Glückwunsch, {B_PLAYER_NAME}!
+USEDINSTRUCTEDMOVE	{B_DEF_NAME_WITH_PREFIX} folgt den Anweisungen von {B_ATK_NAME_WITH_PREFIX2}!
+THROATCHOPENDS	{B_ATK_NAME_WITH_PREFIX} kann wieder Laut-Attacken einsetzen!
+PKMNCANTUSEMOVETHROATCHOP	Wegen Neck Strike kann {B_ATK_NAME_WITH_PREFIX2} manche Attacken nicht einsetzen!\p
+LASERFOCUS	{B_ATK_NAME_WITH_PREFIX} konzentriert sich intensiv!
+GEMACTIVATES	{B_LAST_ITEM} verstärkt die Kraft von {B_ATK_NAME_WITH_PREFIX2}!
+BERRYDMGREDUCES	{B_LAST_ITEM} von {B_SCR_NAME_WITH_PREFIX} schwächt den Schaden ab!
+AIRBALLOONFLOAT	{B_SCR_NAME_WITH_PREFIX} schwebt mit seinem Luftballon!
+AIRBALLOONPOP	Der Luftballon von {B_DEF_NAME_WITH_PREFIX} ist geplatzt!
+INCINERATEBURN	{B_LAST_ITEM} von {B_EFF_NAME_WITH_PREFIX} ist verbrannt!
+BUGBITE	{B_ATK_NAME_WITH_PREFIX} stiehlt und isst {B_LAST_ITEM} des Ziels!
+ILLUSIONWOREOFF	Die Illusion von {B_SCR_NAME_WITH_PREFIX} löst sich auf!
+ATTACKERCUREDTARGETSTATUS	{B_ATK_NAME_WITH_PREFIX} heilt {B_DEF_NAME_WITH_PREFIX2}!
+ATTACKERLOSTFIRETYPE	{B_EFF_NAME_WITH_PREFIX} ist ausgebrannt!
+HEALERCURE	{B_ATK_NAME_WITH_PREFIX} wurde von {B_SCR_NAME_WITH_PREFIX2} geheilt!
+SCRIPTINGABILITYSTATRAISE	{B_SCR_ABILITY} von {B_SCR_NAME_WITH_PREFIX} erhöht{B_BUFF2} {B_BUFF1}!
+RECEIVERABILITYTAKEOVER	{B_SCR_ABILITY} von {B_SCR_NAME_WITH_PREFIX} wurde übernommen!
+PKNMABSORBINGPOWER	{B_ATK_NAME_WITH_PREFIX} absorbiert Kraft!
+NOONEWILLBEABLETORUNAWAY	In der nächsten Runde kann niemand das Kampffeld verlassen!
+DESTINYKNOTACTIVATES	{B_DEF_NAME_WITH_PREFIX} hat sich wegen {B_LAST_ITEM} verliebt!
+CLOAKEDINAFREEZINGLIGHT	{B_ATK_NAME_WITH_PREFIX} wird in eisiges Licht gehüllt!
+CLEARAMULETWONTLOWERSTATS	{B_LAST_ITEM} von {B_SCR_NAME_WITH_PREFIX2} verhindert, dass seine Statuswerte sinken!
+FERVENTWISHREACHED	Der innige Wunsch von {B_ATK_TRAINER_NAME} hat {B_ATK_NAME_WITH_PREFIX2} erreicht!
+AIRLOCKACTIVATES	Die Wettereffekte verschwinden.
+PRESSUREENTERS	{B_SCR_NAME_WITH_PREFIX} übt Druck aus!
+DARKAURAENTERS	{B_SCR_NAME_WITH_PREFIX} strahlt eine dunkle Aura aus!
+FAIRYAURAENTERS	{B_SCR_NAME_WITH_PREFIX} strahlt eine Feen-Aura aus!
+AURABREAKENTERS	{B_SCR_NAME_WITH_PREFIX} kehrt die Auren aller anderen Pokémon um!
+COMATOSEENTERS	{B_SCR_NAME_WITH_PREFIX} döst vor sich hin!
+SCREENCLEANERENTERS	Alle Schutzwände auf dem Feld wurden beseitigt!
+FETCHEDPOKEBALL	{B_SCR_NAME_WITH_PREFIX} hat {B_LAST_ITEM} gefunden!
+PKMNSWILLPERISHIN3TURNS	Beide Pokémon werden in drei Runden besiegt!
+AURAFLAREDTOLIFE	Die Aura von {B_ATK_NAME_WITH_PREFIX} lodert auf!
+ASONEENTERS	{B_SCR_NAME_WITH_PREFIX} hat zwei Fähigkeiten!
+CANACTFASTERTHANKSTO	{B_ATK_NAME_WITH_PREFIX} handelt dank {B_BUFF1} schneller als sonst!
+MICLEBERRYACTIVATES	{B_SCR_NAME_WITH_PREFIX} erhöht mit {B_LAST_ITEM} die Genauigkeit der nächsten Attacke!
+PKMNSHOOKOFFTHETAUNT	{B_SCR_NAME_WITH_PREFIX} schüttelt den Verhöhner ab!
+PKMNGOTOVERITSINFATUATION	{B_SCR_NAME_WITH_PREFIX} ist nicht mehr verliebt!
+ITEMCANNOTBEREMOVED	Das Item von {B_ATK_NAME_WITH_PREFIX} kann nicht entfernt werden!
+STICKYBARBTRANSFER	{B_LAST_ITEM} heftet sich an {B_ATK_NAME_WITH_PREFIX2}!
+PKMNBURNHEALED	Die Verbrennung von {B_DEF_NAME_WITH_PREFIX} wurde geheilt!
+REDCARDACTIVATE	{B_SCR_NAME_WITH_PREFIX} zeigt {B_ATK_NAME_WITH_PREFIX2} die Rote Karte!
+EJECTBUTTONACTIVATE	{B_SCR_NAME_WITH_PREFIX} wird durch {B_LAST_ITEM} ausgewechselt!
+ATKGOTOVERINFATUATION	{B_SCR_NAME_WITH_PREFIX} heilt mit {B_LAST_ITEM} seine Verliebtheit!
+TORMENTEDNOMORE	{B_SCR_NAME_WITH_PREFIX} wird nicht mehr gequält!
+HEALBLOCKEDNOMORE	{B_SCR_NAME_WITH_PREFIX} kann sich wieder heilen!
+ATTACKERBECAMEFULLYCHARGED	{B_ATK_NAME_WITH_PREFIX} ist dank der Bindung zu seinem Trainer voll aufgeladen!\p
+ATTACKERBECAMEASHSPECIES	{B_ATK_NAME_WITH_PREFIX} wird zu Ash-Quajutsu!\p
+EXTREMELYHARSHSUNLIGHT	Das Sonnenlicht wird extrem stark!
+EXTREMESUNLIGHTFADED	Das extrem starke Sonnenlicht lässt nach!
+MOVEEVAPORATEDINTHEHARSHSUNLIGHT	Die Wasser-Attacke verdampft im extrem starken Sonnenlicht!
+EXTREMELYHARSHSUNLIGHTWASNOTLESSENED	Das extrem starke Sonnenlicht lässt kein bisschen nach!
+HEAVYRAIN	Ein starker Regen setzt ein!
+HEAVYRAINLIFTED	Der starke Regen hat aufgehört!
+MOVEFIZZLEDOUTINTHEHEAVYRAIN	Die Feuer-Attacke erlischt im starken Regen!
+NORELIEFROMHEAVYRAIN	Der starke Regen lässt nicht nach!
+MYSTERIOUSAIRCURRENT	Mysteriöse Winde schützen Flug-Pokémon!
+STRONGWINDSDISSIPATED	Die mysteriösen Winde haben sich gelegt!
+MYSTERIOUSAIRCURRENTBLOWSON	Die mysteriösen Winde wehen unbeirrt weiter!
+ATTACKWEAKENEDBSTRONGWINDS	Die mysteriösen Winde schwächen den Angriff!
+STUFFCHEEKSCANTSELECT	Ohne Beere kann es diese Attacke nicht einsetzen!\p
+PKMNREVERTEDTOPRIMAL	Protomorphose von {B_SCR_NAME_WITH_PREFIX}! Es kehrt zu seiner Urform zurück!
+BUTPOKEMONCANTUSETHEMOVE	Aber {B_ATK_NAME_WITH_PREFIX2} kann diese Attacke nicht einsetzen!
+BUTHOOPACANTUSEIT	Aber {B_ATK_NAME_WITH_PREFIX2} kann sie in dieser Form nicht einsetzen!
+BROKETHROUGHPROTECTION	Der Schutz von {B_EFF_NAME_WITH_PREFIX2} wurde durchbrochen!
+ABILITYALLOWSONLYMOVE	{B_ATK_ABILITY} erlaubt nur den Einsatz von {B_CURRENT_MOVE}!\p
+SWAPPEDABILITIES	{B_DEF_NAME_WITH_PREFIX} tauscht die Fähigkeiten mit dem Ziel!
+PKMNHEALEDPOISON	Die Vergiftung von {B_DEF_NAME_WITH_PREFIX} wurde geheilt!
+BATTLERTYPECHANGEDTO	{B_SCR_NAME_WITH_PREFIX} hat jetzt den Typ {B_BUFF1}!
+BOTHCANNOLONGERESCAPE	Keines der Pokémon kann mehr fliehen!
+CANTESCAPEDUETOUSEDMOVE	{B_ATK_NAME_WITH_PREFIX} kann wegen Finalformation nicht mehr fliehen!
+PKMNBECAMEWEAKERTOFIRE	{B_DEF_NAME_WITH_PREFIX} ist jetzt anfälliger für Feuer!
+ABOUTTOUSEPOLTERGEIST	{B_EFF_NAME_WITH_PREFIX} wird gleich von {B_LAST_ITEM} angegriffen!
+CANTESCAPEBECAUSEOFCURRENTMOVE	{B_DEF_NAME_WITH_PREFIX} kann wegen Oktoklammer nicht mehr fliehen!
+NEUTRALIZINGGASENTERS	Reaktionsgas breitet sich aus!
+NEUTRALIZINGGASOVER	Die Wirkung des Reaktionsgases lässt nach!
+TARGETTOOHEAVY	{B_DEF_NAME_WITH_PREFIX} ist zu schwer, um es hochzuheben!
+PKMNTOOKTARGETHIGH	{B_ATK_NAME_WITH_PREFIX} trägt {B_DEF_NAME_WITH_PREFIX2} in die Luft!
+PKMNINSNAPTRAP	{B_EFF_NAME_WITH_PREFIX} sitzt in einer Fangeisen-Falle fest!
+METEORBEAMCHARGING	{B_ATK_NAME_WITH_PREFIX} strotzt vor kosmischer Kraft!
+HEATUPBEAK	{B_SCR_NAME_WITH_PREFIX} heizt seinen Schnabel auf!
+COURTCHANGE	{B_ATK_NAME_WITH_PREFIX} vertauscht die Effekte auf beiden Seiten des Feldes!
+ZPOWERSURROUNDS	{B_ATK_NAME_WITH_PREFIX} ist erfüllt von INSELKRAFT!
+ZMOVEUNLEASHED	{B_ATK_NAME_WITH_PREFIX} entfesselt seine INSELKRAFT!
+ZMOVERESETSSTATS	{B_SCR_NAME_WITH_PREFIX} setzt mit INSELKRAFT seine gesenkten Statuswerte zurück!
+ZMOVEALLSTATSUP	{B_SCR_NAME_WITH_PREFIX} erhöht mit INSELKRAFT seine Statuswerte!
+ZMOVEZBOOSTCRIT	{B_SCR_NAME_WITH_PREFIX} erhöht mit INSELKRAFT seine Volltrefferquote!
+ZMOVERESTOREHP	{B_SCR_NAME_WITH_PREFIX} füllt mit INSELKRAFT seine KP auf!
+ZMOVEHPTRAP	Die KP von {B_SCR_NAME_WITH_PREFIX} wurden durch INSELKRAFT aufgefüllt!
+ATTACKEREXPELLEDTHEPOISON	{B_ATK_NAME_WITH_PREFIX} hat das Gift ausgestoßen, damit du dir keine Sorgen machst!
+ATTACKERSHOOKITSELFAWAKE	{B_ATK_NAME_WITH_PREFIX} hat sich wachgerüttelt, damit du dir keine Sorgen machst!
+ATTACKERBROKETHROUGHPARALYSIS	{B_ATK_NAME_WITH_PREFIX} hat mit aller Kraft die Paralyse überwunden, damit du dir keine Sorgen machst!
+ATTACKERHEALEDITSBURN	{B_ATK_NAME_WITH_PREFIX} hat die Verbrennung mit purer Willenskraft geheilt, damit du dir keine Sorgen machst!
+ATTACKERMELTEDTHEICE	{B_ATK_NAME_WITH_PREFIX} hat das Eis mit feuriger Entschlossenheit geschmolzen, damit du dir keine Sorgen machst!
+TARGETTOUGHEDITOUT	{B_DEF_NAME_WITH_PREFIX} hält durch, damit du nicht traurig bist!
+ATTACKERLOSTELECTRICTYPE	{B_EFF_NAME_WITH_PREFIX} hat seine ganze Elektrizität verbraucht!
+ATTACKERSWITCHEDSTATWITHTARGET	{B_ATK_NAME_WITH_PREFIX} tauscht {B_BUFF1} mit dem Ziel!
+BEINGHITCHARGEDPKMNWITHPOWER	Der Treffer von {B_CURRENT_MOVE} lädt {B_EFF_NAME_WITH_PREFIX2} mit Kraft auf!
+SUNLIGHTACTIVATEDABILITY	Das starke Sonnenlicht aktiviert die Paläosynthese von {B_SCR_NAME_WITH_PREFIX2}!
+ORICHALCUMPULSEACTIVATES	{B_SCR_NAME_WITH_PREFIX} lässt die Sonne grell scheinen und versetzt seinen urzeitlichen Puls in Raserei!
+ORICHALCUMPULSEACTIVATESINSUN	{B_SCR_NAME_WITH_PREFIX} badet im Sonnenlicht und versetzt seinen urzeitlichen Puls in Raserei!
+STATWASHEIGHTENED	{B_BUFF1} von {B_SCR_NAME_WITH_PREFIX} wurde verstärkt!
+ELECTRICTERRAINACTIVATEDABILITY	Das Elektrofeld aktiviert den Quantenantrieb von {B_SCR_NAME_WITH_PREFIX2}!
+HADRONENGINEACTIVATES	{B_SCR_NAME_WITH_PREFIX} erzeugt ein Elektrofeld und treibt seinen futuristischen Motor an!
+HADRONENGINEACTIVATESINTERRAIN	{B_SCR_NAME_WITH_PREFIX} nutzt das Elektrofeld, um seinen futuristischen Motor anzutreiben!
+ABILITYWEAKENEDSURROUNDINGMONSSTAT	{B_SCR_ABILITY} von {B_SCR_NAME_WITH_PREFIX} schwächt {B_BUFF1} aller umstehenden Pokémon!\p

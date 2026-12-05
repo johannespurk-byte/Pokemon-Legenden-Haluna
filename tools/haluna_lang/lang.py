@@ -39,7 +39,7 @@ WRAP = 208
 
 ASM_SOURCES = ["data/maps/Haluna*/scripts.inc", "data/scripts/haluna*.inc", "data/text/surf.inc",
                "data/text/birch_speech.inc"]
-C_SOURCES = ["src/haluna_*.c", "src/strings.c", "src/main_menu.c", "src/option_menu.c",
+C_SOURCES = ["src/haluna_*.c", "src/strings.c", "src/battle_message.c", "src/battle_z_move.c", "src/main_menu.c", "src/option_menu.c",
              "src/start_menu.c", "src/item_use.c", "src/data/items.h",
              "src/data/region_map/region_map_entries.h"]
 
@@ -83,7 +83,11 @@ def extract():
             for m in re.finditer(r'\b([A-Za-z0-9_]+)\s*\[\s*\]\s*=\s*_\(((?:\s*"(?:[^"\\]|\\.)*")+)\s*\)', src):
                 s = "".join(re.findall(r'"((?:[^"\\]|\\.)*)"', m.group(2)))
                 texts.setdefault(m.group(1), s)
-            # COMPOUND_STRING inside tables: key "<file>:<text>" is not stable, so use the text itself
+            # battle strings: [STRINGID_X] = COMPOUND_STRING("...") is keyed by the string id
+            for m in re.finditer(r'\[(STRINGID_[A-Z0-9_]+)\]\s*=\s*COMPOUND_STRING\(((?:\s*"(?:[^"\\]|\\.)*")+)\s*\)', src):
+                s = "".join(re.findall(r'"((?:[^"\\]|\\.)*)"', m.group(2)))
+                texts.setdefault(m.group(1), s)
+            # other COMPOUND_STRINGs inside tables have no stable name, so the text itself is the key
             for m in re.finditer(r'COMPOUND_STRING\(((?:\s*"(?:[^"\\]|\\.)*")+)\s*\)', src):
                 s = "".join(re.findall(r'"((?:[^"\\]|\\.)*)"', m.group(1)))
                 texts.setdefault("=" + s, s)
@@ -140,6 +144,19 @@ def load_de():
                 raw.add(label)
             if ispad:
                 PAD.add(label)
+    # label<TAB>German tables (kept exactly as written, e.g. battle texts that the game wraps itself)
+    for f in sorted(glob.glob(os.path.join(DE_DIR, "*.tsv"))):
+        if os.path.basename(f).startswith("names"):
+            continue
+        for line in open(f, encoding="utf-8"):
+            line = line.rstrip("\n")
+            if not line or line.startswith("#") or "\t" not in line:
+                continue
+            label, text = line.split("\t", 1)
+            if label in de:
+                raise SystemExit(f"lang: {label} translated twice ({f})")
+            de[label] = text
+            raw.add(label)
     return de, raw
 
 
@@ -226,6 +243,11 @@ def too_wide(text, limit=WRAP):
 def build(verbose=True):
     en = extract()
     de, raw = load_de()
+    for l in list(de):   # battle string ids may be written without the STRINGID_ prefix
+        if l not in en and "STRINGID_" + l in en:
+            de["STRINGID_" + l] = de.pop(l)
+            if l in raw:
+                raw.add("STRINGID_" + l)
     missing = [l for l in de if l not in en]
     if missing:
         raise SystemExit("lang: translations for unknown labels: " + ", ".join(missing[:20]))

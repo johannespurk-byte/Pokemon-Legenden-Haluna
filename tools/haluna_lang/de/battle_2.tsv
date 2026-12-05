@@ -1,0 +1,218 @@
+# Battle texts (German), part 2.
+PKMNMOVEDISABLEDNOMORE	Die Attacke von {B_SCR_NAME_WITH_PREFIX} ist nicht mehr blockiert!
+PKMNGOTENCORE	{B_DEF_NAME_WITH_PREFIX} muss eine Zugabe geben!
+PKMNGOTENCOREDMOVE	{B_SCR_NAME_WITH_PREFIX} kann nur {B_CURRENT_MOVE} einsetzen!\p
+PKMNENCOREENDED	Die Zugabe von {B_SCR_NAME_WITH_PREFIX} ist vorbei!
+PKMNTOOKAIM	{B_ATK_NAME_WITH_PREFIX} nimmt {B_DEF_NAME_WITH_PREFIX2} ins Visier!
+PKMNSKETCHEDMOVE	{B_ATK_NAME_WITH_PREFIX} hat {B_BUFF1} nachgeahmt!
+PKMNTRYINGTOTAKEFOE	{B_ATK_NAME_WITH_PREFIX} will den Angreifer mit sich reißen!
+PKMNTOOKFOE	{B_DEF_NAME_WITH_PREFIX} reißt den Angreifer mit sich!
+PKMNREDUCEDPP	{B_BUFF1} von {B_DEF_NAME_WITH_PREFIX} verliert {B_BUFF2} AP!
+PKMNSTOLEITEM	{B_ATK_NAME_WITH_PREFIX} stiehlt {B_LAST_ITEM} von {B_BUFF2}!
+TARGETCANTESCAPENOW	{B_DEF_NAME_WITH_PREFIX} kann nicht mehr fliehen!
+PKMNFELLINTONIGHTMARE	{B_DEF_NAME_WITH_PREFIX} hat einen Albtraum!
+PKMNLOCKEDINNIGHTMARE	{B_ATK_NAME_WITH_PREFIX} ist in einem Albtraum gefangen!
+PKMNLAIDCURSE	{B_ATK_NAME_WITH_PREFIX} opfert KP und verflucht {B_DEF_NAME_WITH_PREFIX2}!
+PKMNAFFLICTEDBYCURSE	{B_ATK_NAME_WITH_PREFIX} leidet unter dem Fluch!
+SPIKESSCATTERED	Auf der Seite von {B_DEF_TEAM2} liegen jetzt überall Stachler!
+PKMNHURTBYSPIKES	{B_SCR_NAME_WITH_PREFIX} wird von Stachlern verletzt!
+PKMNIDENTIFIED	{B_DEF_NAME_WITH_PREFIX} wurde erkannt!
+PKMNPERISHCOUNTFELL	Der Abgesang-Zähler von {B_ATK_NAME_WITH_PREFIX} sinkt auf {B_BUFF1}!
+PKMNBRACEDITSELF	{B_ATK_NAME_WITH_PREFIX} macht sich bereit!
+PKMNENDUREDHIT	{B_DEF_NAME_WITH_PREFIX} übersteht den Treffer!
+MAGNITUDESTRENGTH	Intensität {B_BUFF1}!
+PKMNCUTHPMAXEDATTACK	{B_ATK_NAME_WITH_PREFIX} opfert KP und maximiert seinen Angriff!
+PKMNCOPIEDSTATCHANGES	{B_SCR_NAME_WITH_PREFIX} kopiert die Statusänderungen von {B_EFF_NAME_WITH_PREFIX2}!
+PKMNSHEDLEECHSEED	{B_ATK_NAME_WITH_PREFIX} hat sich vom Egelsamen befreit!
+PKMNBLEWAWAYSPIKES	{B_ATK_NAME_WITH_PREFIX} hat die Stachler weggeblasen!
+PKMNFLEDFROMBATTLE	{B_ATK_NAME_WITH_PREFIX} flieht aus dem Kampf!
+PKMNFORESAWATTACK	{B_ATK_NAME_WITH_PREFIX} sieht einen Angriff voraus!
+PKMNTOOKATTACK	{B_DEF_NAME_WITH_PREFIX} wird von {B_BUFF1} getroffen!
+PKMNATTACK	Angriff von {B_BUFF1}!
+PKMNCENTERATTENTION	{B_DEF_NAME_WITH_PREFIX} zieht alle Aufmerksamkeit auf sich!
+PKMNCHARGINGPOWER	{B_ATK_NAME_WITH_PREFIX} lädt sich auf!
+NATUREPOWERTURNEDINTO	Natur-Kraft von {B_ATK_NAME_WITH_PREFIX} wird zu {B_CURRENT_MOVE}!
+PKMNSTATUSNORMAL	Der Status von {B_ATK_NAME_WITH_PREFIX} ist wieder normal!
+PKMNHASNOMOVESLEFT	{B_ATK_NAME_WITH_PREFIX} hat keine Attacken mehr, die es einsetzen kann!\p
+PKMNSUBJECTEDTOTORMENT	{B_DEF_NAME_WITH_PREFIX} wird gequält!
+PKMNCANTUSEMOVETORMENT	{B_ATK_NAME_WITH_PREFIX} kann wegen Folterknecht nicht zweimal hintereinander dieselbe Attacke einsetzen!\p
+PKMNTIGHTENINGFOCUS	{B_SCR_NAME_WITH_PREFIX} konzentriert sich!
+PKMNFELLFORTAUNT	{B_DEF_NAME_WITH_PREFIX} fällt auf den Verhöhner herein!
+PKMNCANTUSEMOVETAUNT	{B_ATK_NAME_WITH_PREFIX} kann nach dem Verhöhner {B_CURRENT_MOVE} nicht einsetzen!\p
+PKMNREADYTOHELP	{B_ATK_NAME_WITH_PREFIX} ist bereit, {B_DEF_NAME_WITH_PREFIX2} zu helfen!
+PKMNSWITCHEDITEMS	{B_ATK_NAME_WITH_PREFIX} tauscht die Items mit dem Ziel!
+PKMNCOPIEDFOE	{B_ATK_NAME_WITH_PREFIX} kopiert die Fähigkeit von {B_DEF_NAME_WITH_PREFIX2}!
+PKMNWISHCAMETRUE	Der Wunsch von {B_BUFF1} geht in Erfüllung!
+PKMNPLANTEDROOTS	{B_ATK_NAME_WITH_PREFIX} schlägt Wurzeln!
+PKMNABSORBEDNUTRIENTS	{B_ATK_NAME_WITH_PREFIX} nimmt mit den Wurzeln Nährstoffe auf!
+PKMNANCHOREDITSELF	{B_EFF_NAME_WITH_PREFIX} ist mit den Wurzeln fest verankert!
+PKMNWASMADEDROWSY	{B_DEF_NAME_WITH_PREFIX} wird schläfrig!
+PKMNKNOCKEDOFF	{B_ATK_NAME_WITH_PREFIX} schlägt {B_EFF_NAME_WITH_PREFIX2} das Item {B_LAST_ITEM} weg!
+PKMNSWAPPEDABILITIES	{B_ATK_NAME_WITH_PREFIX} tauscht die Fähigkeiten mit dem Ziel!
+PKMNSEALEDOPPONENTMOVE	{B_ATK_NAME_WITH_PREFIX} versiegelt die gemeinsamen Attacken des Ziels!
+PKMNCANTUSEMOVESEALED	{B_ATK_NAME_WITH_PREFIX} kann das versiegelte {B_CURRENT_MOVE} nicht einsetzen!\p
+PKMNWANTSGRUDGE	{B_ATK_NAME_WITH_PREFIX} will, dass das Ziel einen Groll hegt!
+PKMNLOSTPPGRUDGE	Wegen des Grolls verliert {B_BUFF1} von {B_ATK_NAME_WITH_PREFIX} alle AP!
+PKMNSHROUDEDITSELF	{B_ATK_NAME_WITH_PREFIX} hüllt sich in einen Magiemantel!
+PKMNMOVEBOUNCED	{B_ATK_NAME_WITH_PREFIX} wirft {B_CURRENT_MOVE} zurück!
+PKMNWAITSFORTARGET	{B_ATK_NAME_WITH_PREFIX} wartet auf die Attacke des Ziels!
+PKMNSNATCHEDMOVE	{B_ATK_NAME_WITH_PREFIX} schnappt sich die Attacke von {B_SCR_NAME_WITH_PREFIX2}!
+PKMNMADEITRAIN	{B_SCR_ABILITY} von {B_SCR_NAME_WITH_PREFIX} lässt es regnen!
+PKMNPROTECTEDBY	{B_DEF_NAME_WITH_PREFIX} wird von {B_DEF_ABILITY} geschützt!
+PKMNPREVENTSUSAGE	{B_DEF_ABILITY} von {B_DEF_NAME_WITH_PREFIX} hindert {B_ATK_NAME_WITH_PREFIX2} am Einsatz von {B_CURRENT_MOVE}!
+PKMNRESTOREDHPUSING	Die KP von {B_SCR_NAME_WITH_PREFIX} wurden aufgefüllt.
+PKMNCHANGEDTYPEWITH	{B_EFF_NAME_WITH_PREFIX} hat jetzt den Typ {B_BUFF1}!
+PKMNPREVENTSROMANCEWITH	{B_DEF_ABILITY} von {B_DEF_NAME_WITH_PREFIX} verhindert Verliebtheit!
+PKMNPREVENTSCONFUSIONWITH	{B_SCR_NAME_WITH_PREFIX} kann nicht verwirrt werden!
+PKMNRAISEDFIREPOWERWITH	Die Feuer-Attacken von {B_SCR_NAME_WITH_PREFIX} werden stärker!
+PKMNANCHORSITSELFWITH	{B_EFF_NAME_WITH_PREFIX} hält sich mit Saugnäpfen fest!
+PKMNPREVENTSSTATLOSSWITH	Die Statuswerte von {B_SCR_NAME_WITH_PREFIX} wurden nicht gesenkt!
+PKMNHURTSWITH	{B_ATK_NAME_WITH_PREFIX} wird von {B_BUFF1} von {B_DEF_NAME_WITH_PREFIX2} verletzt!
+PKMNTRACED	Es kopiert {B_BUFF2} von {B_BUFF1}!
+STATHARSHLY	 stark
+STATROSE	{B_BUFF1} von {B_SCR_NAME_WITH_PREFIX} steigt{B_BUFF2}!
+STATFELL	{B_BUFF1} von {B_SCR_NAME_WITH_PREFIX} sinkt{B_BUFF2}!
+CRITICALHIT	Ein Volltreffer!
+ONEHITKO	Ein K.O.-Treffer!
+123POOF	Eins…{PAUSE 10}zwei…{PAUSE 10}und…{PAUSE 10}{PAUSE 20}{PLAY_SE SE_BALL_BOUNCE_1}tadaa!\p
+ANDELLIPSIS	Und…\p
+NOTVERYEFFECTIVE	Das ist nicht sehr effektiv…
+SUPEREFFECTIVE	Das ist sehr effektiv!
+WILDPKMNFLED	{PLAY_SE SE_FLEE}{B_BUFF1} (wild) ist geflohen!
+NORUNNINGFROMTRAINERS	Nein! Aus einem Trainerkampf kann man nicht fliehen!\p
+CANTESCAPE	Du kannst nicht fliehen!\p
+DONTLEAVEBIRCH	PROF. BIRK: Lass mich nicht im Stich!\p
+BUTNOTHINGHAPPENED	Aber nichts geschieht!
+BUTITFAILED	Aber es schlägt fehl!
+ITHURTCONFUSION	Es hat sich vor Verwirrung selbst verletzt!
+STARTEDTORAIN	Es fängt an zu regnen!
+DOWNPOURSTARTED	Ein Wolkenbruch beginnt!
+RAINCONTINUES	Es regnet weiter.
+DOWNPOURCONTINUES	Der Wolkenbruch hält an.
+RAINSTOPPED	Der Regen hat aufgehört.
+SANDSTORMBREWED	Ein Sandsturm kommt auf!
+SANDSTORMRAGES	Der Sandsturm tobt.
+SANDSTORMSUBSIDED	Der Sandsturm legt sich.
+SUNLIGHTGOTBRIGHT	Das Sonnenlicht wird stärker!
+SUNLIGHTSTRONG	Das Sonnenlicht ist stark.
+SUNLIGHTFADED	Das Sonnenlicht wird schwächer.
+STARTEDHAIL	Es fängt an zu hageln!
+HAILCONTINUES	Der Hagel prasselt nieder.
+HAILSTOPPED	Der Hagel hat aufgehört.
+STATCHANGESGONE	Alle Statusänderungen wurden aufgehoben!
+COINSSCATTERED	Überall liegen Münzen herum!
+TOOWEAKFORSUBSTITUTE	Aber es hat nicht genug KP für einen Delegator!
+SHAREDPAIN	Die Kämpfer teilen ihren Schmerz!
+BELLCHIMED	Eine Glocke läutet!
+FAINTINTHREE	Alle Pokémon, die den Gesang hörten, werden in drei Runden besiegt!
+NOPPLEFT	Diese Attacke hat keine AP mehr!\p
+BUTNOPPLEFT	Aber die Attacke hat keine AP mehr!
+PLAYERUSEDITEM	Du setzt {B_LAST_ITEM} ein!
+TRAINERBLOCKEDBALL	Der Trainer hat deinen Pokéball abgewehrt!
+DONTBEATHIEF	Sei kein Dieb!
+ITDODGEDBALL	Es weicht deinem Pokéball aus! Dieses Pokémon kann nicht gefangen werden!
+PKMNBROKEFREE	Oh nein! Das Pokémon hat sich befreit!
+ITAPPEAREDCAUGHT	Mist! Es schien schon gefangen!
+AARGHALMOSTHADIT	Argh! Fast hätte es geklappt!
+SHOOTSOCLOSE	Mist! Das war ganz knapp!
+GOTCHAPKMNCAUGHTPLAYER	Toll! {B_DEF_NAME} wurde gefangen!{WAIT_SE}{PLAY_BGM MUS_CAUGHT}\p
+GOTCHAPKMNCAUGHTWALLY	Toll! {B_DEF_NAME} wurde gefangen!{WAIT_SE}{PLAY_BGM MUS_CAUGHT}{PAUSE 127}
+GIVENICKNAMECAPTURED	Möchtest du {B_DEF_NAME} einen Spitznamen geben?
+PKMNDATAADDEDTODEX	Die Daten von {B_DEF_NAME} wurden im Pokédex gespeichert!\p
+ITISRAINING	Es regnet!
+SANDSTORMISRAGING	Ein Sandsturm tobt!
+CANTESCAPE2	Du konntest nicht fliehen!\p
+PKMNIGNORESASLEEP	{B_ATK_NAME_WITH_PREFIX} ignoriert deine Befehle und schläft weiter!
+PKMNIGNOREDORDERS	{B_ATK_NAME_WITH_PREFIX} ignoriert deine Befehle!
+PKMNBEGANTONAP	{B_ATK_NAME_WITH_PREFIX} macht ein Nickerchen!
+PKMNLOAFING	{B_ATK_NAME_WITH_PREFIX} faulenzt!
+PKMNWONTOBEY	{B_ATK_NAME_WITH_PREFIX} gehorcht nicht!
+PKMNTURNEDAWAY	{B_ATK_NAME_WITH_PREFIX} wendet sich ab!
+PKMNPRETENDNOTNOTICE	{B_ATK_NAME_WITH_PREFIX} tut so, als hätte es nichts gehört!
+ENEMYABOUTTOSWITCHPKMN	{B_TRAINER1_NAME_WITH_CLASS} schickt gleich {B_BUFF2} in den Kampf. Möchtest du dein Pokémon wechseln?
+CREPTCLOSER	{B_PLAYER_NAME} schleicht sich näher an {B_OPPONENT_MON1_NAME} heran!
+CANTGETCLOSER	{B_PLAYER_NAME} kommt nicht näher heran!
+PKMNWATCHINGCAREFULLY	{B_OPPONENT_MON1_NAME} beobachtet dich genau!
+PKMNCURIOUSABOUTX	{B_OPPONENT_MON1_NAME} interessiert sich für {B_BUFF1}!
+PKMNENTHRALLEDBYX	{B_OPPONENT_MON1_NAME} ist ganz hingerissen von {B_BUFF1}!
+PKMNIGNOREDX	{B_OPPONENT_MON1_NAME} ignoriert {B_BUFF1} völlig!
+THREWPOKEBLOCKATPKMN	{B_PLAYER_NAME} wirft {B_OPPONENT_MON1_NAME} einen {POKEBLOCK} zu!
+OUTOFSAFARIBALLS	{PLAY_SE SE_DING_DONG}ANSAGE: Du hast keine Safaribälle mehr! Das Spiel ist aus!\p
+PKMNSITEMCUREDPARALYSIS	{B_LAST_ITEM} von {B_SCR_NAME_WITH_PREFIX} heilt die Paralyse!
+PKMNSITEMCUREDPOISON	{B_LAST_ITEM} von {B_SCR_NAME_WITH_PREFIX} heilt die Vergiftung!
+PKMNSITEMHEALEDBURN	{B_LAST_ITEM} von {B_SCR_NAME_WITH_PREFIX} heilt die Verbrennung!
+PKMNSITEMDEFROSTEDIT	{B_LAST_ITEM} von {B_SCR_NAME_WITH_PREFIX} taut es auf!
+PKMNSITEMWOKEIT	{B_LAST_ITEM} von {B_SCR_NAME_WITH_PREFIX} weckt es auf!
+PKMNSITEMSNAPPEDOUT	{B_LAST_ITEM} von {B_SCR_NAME_WITH_PREFIX} heilt die Verwirrung!
+PKMNSITEMCUREDPROBLEM	{B_LAST_ITEM} von {B_SCR_NAME_WITH_PREFIX} heilt: {B_BUFF1}!
+PKMNSITEMRESTOREDHEALTH	{B_SCR_NAME_WITH_PREFIX} füllt mit {B_LAST_ITEM} KP auf!
+PKMNSITEMRESTOREDPP	{B_SCR_NAME_WITH_PREFIX} füllt mit {B_LAST_ITEM} die AP von {B_BUFF1} auf!
+PKMNSITEMRESTOREDSTATUS	{B_SCR_NAME_WITH_PREFIX} setzt mit {B_LAST_ITEM} seine Statuswerte zurück!
+PKMNSITEMRESTOREDHPALITTLE	{B_SCR_NAME_WITH_PREFIX} füllt mit {B_LAST_ITEM} ein paar KP auf!
+ITEMALLOWSONLYYMOVE	{B_LAST_ITEM} erlaubt nur den Einsatz von {B_CURRENT_MOVE}!\p
+PKMNHUNGONWITHX	{B_DEF_NAME_WITH_PREFIX} hält dank {B_LAST_ITEM} durch!
+PKMNSXRESTOREDHPALITTLE2	Die KP von {B_ATK_NAME_WITH_PREFIX} wurden aufgefüllt.
+PKMNSXWHIPPEDUPSANDSTORM	{B_SCR_ABILITY} von {B_SCR_NAME_WITH_PREFIX} entfacht einen Sandsturm!
+PKMNSXPREVENTSYLOSS	{B_BUFF1} von {B_SCR_NAME_WITH_PREFIX} wurde nicht gesenkt!
+PKMNSXINFATUATEDY	{B_ATK_NAME_WITH_PREFIX} hat sich verliebt!
+PKMNSXMADEYINEFFECTIVE	Das Item von {B_SCR_NAME_WITH_PREFIX} kann nicht entfernt werden!
+ITSUCKEDLIQUIDOOZE	{B_EFF_NAME_WITH_PREFIX} hat die Kloakensoße aufgesaugt!
+PKMNTRANSFORMED	{B_SCR_NAME_WITH_PREFIX} hat sich verwandelt!
+ELECTRICITYWEAKENED	Elektro-Attacken werden geschwächt!
+FIREWEAKENED	Feuer-Attacken werden geschwächt!
+PKMNHIDUNDERWATER	{B_ATK_NAME_WITH_PREFIX} taucht unter!
+PKMNSPRANGUP	{B_ATK_NAME_WITH_PREFIX} springt hoch!
+HMMOVESCANTBEFORGOTTEN	VM-Attacken können jetzt nicht vergessen werden.\p
+XFOUNDONEY	{B_ATK_NAME_WITH_PREFIX} hat {B_LAST_ITEM} gefunden!
+SOOTHINGAROMA	Ein wohltuendes Aroma breitet sich aus!
+ITEMSCANTBEUSEDNOW	Items können jetzt nicht eingesetzt werden.{PAUSE 64}
+USINGITEMSTATOFPKMNROSE	{B_LAST_ITEM} steigert{B_BUFF2} {B_BUFF1} von {B_SCR_NAME_WITH_PREFIX2}!
+USINGITEMSTATOFPKMNFELL	{B_LAST_ITEM} senkt{B_BUFF2} {B_BUFF1} von {B_SCR_NAME_WITH_PREFIX2}!
+PKMNUSEDXTOGETPUMPED	{B_SCR_NAME_WITH_PREFIX} läuft mit {B_LAST_ITEM} zu Höchstform auf!
+PKMNSXMADEYUSELESS	{B_SCR_ABILITY} von {B_SCR_NAME_WITH_PREFIX} macht {B_CURRENT_MOVE} wirkungslos!
+PKMNTRAPPEDBYSANDTOMB	{B_EFF_NAME_WITH_PREFIX} steckt im Treibsand fest!
+ABOOSTED	 zusätzlich
+PKMNSXINTENSIFIEDSUN	{B_SCR_ABILITY} von {B_SCR_NAME_WITH_PREFIX} verstärkt die Sonnenstrahlen!
+YOUTHROWABALLNOWRIGHT	Du wirfst jetzt einen Ball, oder? Ich… ich gebe mein Bestes!
+PKMNSXTOOKATTACK	{B_DEF_NAME_WITH_PREFIX} zieht den Angriff auf sich!
+PKMNCHOSEXASDESTINY	{B_ATK_NAME_WITH_PREFIX} wählt Kismetwunsch als sein Schicksal!
+PKMNLOSTFOCUS	{B_ATK_NAME_WITH_PREFIX} verliert die Konzentration und kann nicht angreifen!
+USENEXTPKMN	Nächstes Pokémon einsetzen?
+PKMNFLEDUSINGITS	{PLAY_SE SE_FLEE}{B_ATK_NAME_WITH_PREFIX} flieht mit {B_LAST_ITEM}!\p
+PKMNFLEDUSING	{PLAY_SE SE_FLEE}{B_ATK_NAME_WITH_PREFIX} flieht dank {B_ATK_ABILITY}!\p
+PKMNWASDRAGGEDOUT	{B_DEF_NAME_WITH_PREFIX} wurde in den Kampf gezerrt!\p
+PKMNSITEMNORMALIZEDSTATUS	{B_LAST_ITEM} von {B_SCR_NAME_WITH_PREFIX} normalisiert den Status!
+TRAINER1USEDITEM	{B_ATK_TRAINER_NAME_WITH_CLASS} setzt {B_LAST_ITEM} ein!
+BOXISFULL	Die Box ist voll! Du kannst keine Pokémon mehr fangen!\p
+PKMNSXMADEITINEFFECTIVE	{B_SCR_NAME_WITH_PREFIX} macht es wirkungslos!
+PKMNSXPREVENTSFLINCHING	{B_EFF_ABILITY} von {B_EFF_NAME_WITH_PREFIX} verhindert das Zurückschrecken!
+PKMNALREADYHASBURN	{B_DEF_NAME_WITH_PREFIX} hat bereits Verbrennungen!
+PKMNSXBLOCKSY	{B_SCR_ABILITY} von {B_SCR_NAME_WITH_PREFIX} blockiert {B_CURRENT_MOVE}!
+PKMNSXWOREOFF	{B_ATK_TEAM1}: {B_BUFF1} lässt nach!
+THEWALLSHATTERED	Die Barriere zerbricht!
+PKMNSXCUREDITSYPROBLEM	{B_SCR_ABILITY} von {B_SCR_NAME_WITH_PREFIX} heilt: {B_BUFF1}!
+ATTACKERCANTESCAPE	{B_ATK_NAME_WITH_PREFIX} kann nicht fliehen!
+PKMNOBTAINEDX	{B_ATK_NAME_WITH_PREFIX} erhält {B_BUFF1}.
+PKMNOBTAINEDX2	{B_DEF_NAME_WITH_PREFIX} erhält {B_BUFF2}.
+PKMNOBTAINEDXYOBTAINEDZ	{B_ATK_NAME_WITH_PREFIX} erhält {B_BUFF1}.\p{B_DEF_NAME_WITH_PREFIX} erhält {B_BUFF2}.
+BUTNOEFFECT	Aber es hat keine Wirkung!
+PKMNINCAPABLEOFPOWER	{B_ATK_NAME_WITH_PREFIX} kann seine Kraft offenbar nicht einsetzen!
+GLINTAPPEARSINEYE	In den Augen von {B_SCR_NAME_WITH_PREFIX2} blitzt es auf!
+PKMNGETTINGINTOPOSITION	{B_SCR_NAME_WITH_PREFIX} bringt sich in Position!
+PKMNBEGANGROWLINGDEEPLY	{B_SCR_NAME_WITH_PREFIX} knurrt bedrohlich!
+PKMNEAGERFORMORE	{B_SCR_NAME_WITH_PREFIX} will mehr!
+DEFEATEDOPPONENTBYREFEREE	{B_PLAYER_MON1_NAME} besiegt {B_OPPONENT_MON1_NAME} durch Schiedsrichterentscheid!
+LOSTTOOPPONENTBYREFEREE	{B_PLAYER_MON1_NAME} verliert gegen {B_OPPONENT_MON1_NAME} durch Schiedsrichterentscheid!
+TIEDOPPONENTBYREFEREE	{B_PLAYER_MON1_NAME} und {B_OPPONENT_MON1_NAME} trennen sich unentschieden!
+QUESTIONFORFEITMATCH	Möchtest du aufgeben und den Kampf beenden?
+FORFEITEDMATCH	Der Kampf wurde aufgegeben.
+ENDUREDSTURDY	{B_DEF_NAME_WITH_PREFIX} übersteht den Treffer dank {B_DEF_ABILITY}!
+POWERHERB	{B_ATK_NAME_WITH_PREFIX} ist dank {B_LAST_ITEM} voll aufgeladen!
+HURTBYITEM	{B_ATK_NAME_WITH_PREFIX} wird von {B_LAST_ITEM} verletzt!
+GRAVITYINTENSIFIED	Die Erdanziehung wird stärker!
+TARGETWOKEUP	{B_EFF_NAME_WITH_PREFIX} ist aufgewacht!
+TAILWINDBLEW	Auf der Seite von {B_ATK_TEAM2} weht nun Rückenwind!
+PKMNWENTBACK	{B_ATK_NAME_WITH_PREFIX} kehrt zu {B_ATK_TRAINER_NAME} zurück!
+PKMNCANTUSEITEMSANYMORE	{B_DEF_NAME_WITH_PREFIX} kann keine Items mehr einsetzen!
+PKMNFLUNG	{B_EFF_NAME_WITH_PREFIX} schleudert {B_LAST_ITEM}!
+PKMNPREVENTEDFROMHEALING	{B_DEF_NAME_WITH_PREFIX} kann sich nicht mehr heilen!

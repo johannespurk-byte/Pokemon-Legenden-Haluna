@@ -2875,8 +2875,20 @@ static void GetBattlerNick(enum BattlerId battler, u8 *dst)
     StringGet_Nickname(dst);
 }
 
+// Haluna: German has no fitting "The wild"/"The opposing" prefix for every sentence, so the
+// German battle texts name foes as "Pikachu (wild)" / "Pikachu (Gegner)" instead.
+#define HALUNA_GERMAN (gSaveBlock2Ptr->optionsLanguage == HALUNA_LANG_DE)
+static const u8 sText_HalunaWildSuffix[] = _(" (wild)");
+static const u8 sText_HalunaFoeSuffix[] = _(" (Gegner)");
+
+static void HalunaGermanFoeSuffix(enum BattlerId battler, u8 *text)
+{
+    if (HALUNA_GERMAN && !IsOnPlayerSide(battler))
+        StringAppend(text, (gBattleTypeFlags & BATTLE_TYPE_TRAINER) ? sText_HalunaFoeSuffix : sText_HalunaWildSuffix);
+}
+
 #define HANDLE_NICKNAME_STRING_CASE(battler)                            \
-    if (!IsOnPlayerSide(battler))                                       \
+    if (!IsOnPlayerSide(battler) && !HALUNA_GERMAN)                     \
     {                                                                   \
         if (gBattleTypeFlags & BATTLE_TYPE_TRAINER)                     \
             toCpy = sText_FoePkmnPrefix;                                \
@@ -2890,10 +2902,11 @@ static void GetBattlerNick(enum BattlerId battler, u8 *dst)
         }                                                               \
     }                                                                   \
     GetBattlerNick(battler, text);                                      \
+    HalunaGermanFoeSuffix(battler, text);                               \
     toCpy = text;
 
 #define HANDLE_NICKNAME_STRING_LOWERCASE(battler)                       \
-    if (!IsOnPlayerSide(battler))                       \
+    if (!IsOnPlayerSide(battler) && !HALUNA_GERMAN)                     \
     {                                                                   \
         if (gBattleTypeFlags & BATTLE_TYPE_TRAINER)                     \
             toCpy = sText_FoePkmnPrefixLower;                           \
@@ -2907,6 +2920,7 @@ static void GetBattlerNick(enum BattlerId battler, u8 *dst)
         }                                                               \
     }                                                                   \
     GetBattlerNick(battler, text);                                      \
+    HalunaGermanFoeSuffix(battler, text);                               \
     toCpy = text;
 
 static const u8 *BattleStringGetOpponentNameByTrainerId(u16 trainerId, u8 *text, u8 multiplayerId, enum BattlerId battler)
@@ -3377,7 +3391,7 @@ u32 BattleStringExpandPlaceholders(const u8 *src, u8 *dst, u32 dstSize)
                 }
                 break;
             case B_TXT_26: // ?
-                if (!IsOnPlayerSide(gBattleScripting.battler))
+                if (!IsOnPlayerSide(gBattleScripting.battler) && !HALUNA_GERMAN)
                 {
                     if (gBattleTypeFlags & BATTLE_TYPE_TRAINER)
                         toCpy = sText_FoePkmnPrefix;
@@ -3392,6 +3406,7 @@ u32 BattleStringExpandPlaceholders(const u8 *src, u8 *dst, u32 dstSize)
                 }
                 GetMonData(&GetBattlerParty(gBattleScripting.battler)[gBattleStruct->scriptPartyIdx], MON_DATA_NICKNAME, text);
                 StringGet_Nickname(text);
+                HalunaGermanFoeSuffix(gBattleScripting.battler, text);
                 toCpy = text;
                 break;
             case B_TXT_PC_CREATOR_NAME: // lanette pc
@@ -3656,6 +3671,7 @@ u32 BattleStringExpandPlaceholders(const u8 *src, u8 *dst, u32 dstSize)
                 break;
             }
 
+            toCpy = HalunaLang_Translate(toCpy);   // Haluna: German prefixes, team names, trainer texts
             if (toCpy != NULL)
             {
                 while (*toCpy != EOS)

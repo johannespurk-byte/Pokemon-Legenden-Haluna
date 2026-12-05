@@ -411,7 +411,7 @@ static void ZMoveSelectionDisplayPower(enum Move move, enum Move zMove)
 
     if (GetMoveCategory(move) != DAMAGE_CATEGORY_STATUS)
     {
-        txtPtr = StringCopy(gDisplayedStringBattle, sText_PowerColon);
+        txtPtr = StringCopy(gDisplayedStringBattle, HalunaLang_Translate(sText_PowerColon));
         ConvertIntToDecimalStringN(txtPtr, power, STR_CONV_MODE_LEFT_ALIGN, 3);
         BattlePutTextOnWindow(gDisplayedStringBattle, B_WIN_MOVE_NAME_3);
     }
@@ -436,7 +436,7 @@ static void ZMoveSelectionDisplayMoveType(enum Move zMove, enum BattlerId battle
     u8 *txtPtr, *end;
     enum Type zMoveType = GetBattleMoveType(zMove);
 
-    txtPtr = StringCopy(gDisplayedStringBattle, gText_MoveInterfaceType);
+    txtPtr = StringCopy(gDisplayedStringBattle, HalunaLang_Translate(gText_MoveInterfaceType));
     *(txtPtr)++ = EXT_CTRL_CODE_BEGIN;
     *(txtPtr)++ = EXT_CTRL_CODE_FONT;
     *(txtPtr)++ = FONT_NORMAL;

@@ -1,0 +1,164 @@
+# Battle texts (German), part 1. Label<TAB>German, kept as written: the game breaks battle lines itself.
+# Foes are named "Pikachu (wild)" / "Pikachu (Gegner)" in German (see src/battle_message.c).
+gText_PkmnShroudedInMist	{B_ATK_NAME_WITH_PREFIX} hüllt sich in schützenden Nebel!
+gText_PkmnGettingPumped	{B_DEF_NAME_WITH_PREFIX} läuft zu Höchstform auf!
+gText_PkmnsXPreventsSwitching	{B_BUFF1} verhindert mit der Fähigkeit {B_LAST_ABILITY} einen Wechsel!\p
+gText_StatSharply	 stark
+gText_StatRose	steigt!
+gText_StatFell	sinkt!
+gText_DefendersStatRose	{B_BUFF1} von {B_DEF_NAME_WITH_PREFIX} steigt{B_BUFF2}!
+sText_GotAwaySafely	{PLAY_SE SE_FLEE}Du bist entkommen!\p
+sText_WildFled	{PLAY_SE SE_FLEE}{B_LINK_OPPONENT1_NAME} ist geflohen!
+sText_OpponentMon1Appeared	{B_OPPONENT_MON1_NAME} erscheint!\p
+sText_WildPkmnAppeared	Ein wildes {B_OPPONENT_MON1_NAME} erscheint!\p
+sText_WildPkmnAppearedPause	Ein wildes {B_OPPONENT_MON1_NAME} erscheint!{PAUSE 127}
+sText_TwoWildPkmnAppeared	Oh! Ein wildes {B_OPPONENT_MON1_NAME} und ein wildes {B_OPPONENT_MON2_NAME} erscheinen!\p
+sText_Trainer1WantsToBattle	{B_TRAINER1_NAME_WITH_CLASS} fordert dich heraus!\p
+sText_Trainer1SentOutPkmn	{B_TRAINER1_NAME_WITH_CLASS} schickt {B_OPPONENT_MON1_NAME} in den Kampf!
+sText_Trainer1SentOutTwoPkmn	{B_TRAINER1_NAME_WITH_CLASS} schickt {B_OPPONENT_MON1_NAME} und {B_OPPONENT_MON2_NAME} in den Kampf!
+sText_Trainer1SentOutPkmn2	{B_TRAINER1_NAME_WITH_CLASS} schickt {B_BUFF1} in den Kampf!
+sText_GoPkmn	Los, {B_PLAYER_MON1_NAME}!
+sText_GoTwoPkmn	Los, {B_PLAYER_MON1_NAME} und {B_PLAYER_MON2_NAME}!
+sText_GoPkmn2	Los, {B_BUFF1}!
+sText_DoItPkmn	Du bist dran, {B_BUFF1}!
+sText_GoForItPkmn	Gib alles, {B_BUFF1}!
+sText_BeCarefulPkmn	Sei vorsichtig, {B_PLAYER_MON1_NAME}!
+sText_JustALittleMorePkmn	Nur noch ein bisschen! Halte durch, {B_BUFF1}!
+sText_YourFoesWeakGetEmPkmn	Der Gegner ist geschwächt! Schnapp ihn dir, {B_BUFF1}!
+sText_PkmnSwitchOut	{B_BUFF1}, wechsel aus! Komm zurück!
+sText_PkmnThatsEnough	{B_BUFF1}, das reicht! Komm zurück!
+sText_PkmnComeBack	{B_BUFF1}, komm zurück!
+sText_PkmnOkComeBack	OK, {B_BUFF1}! Komm zurück!
+sText_PkmnGoodComeBack	Gut gemacht, {B_BUFF1}! Komm zurück!
+sText_Trainer1WithdrewPkmn	{B_TRAINER1_NAME_WITH_CLASS} ruft {B_BUFF1} zurück!
+sText_Trainer2WithdrewPkmn	{B_TRAINER2_NAME_WITH_CLASS} ruft {B_BUFF1} zurück!
+sText_FoePkmnPrefix2	Gegner
+sText_AllyPkmnPrefix	Partner
+sText_AttackerUsedX	{B_ATK_NAME_WITH_PREFIX} setzt {B_BUFF3} ein!
+sText_HP	KP
+sText_Attack	Angriff
+sText_Defense	Verteidigung
+sText_Speed	Initiative
+sText_SpAttack	Sp. Angr.
+sText_SpDefense	Sp. Vert.
+sText_Accuracy	Genauigkeit
+sText_Evasiveness	Ausweichwert
+sText_Someones	Jemandes
+sText_TwoInGameTrainersDefeated	Du hast {B_TRAINER1_NAME_WITH_CLASS} und {B_TRAINER2_NAME_WITH_CLASS} besiegt!\p
+gText_drastically	 drastisch
+gText_severely	 drastisch
+sText_TerrainReturnedToNormal	Das Feld ist wieder normal!
+PKMNGAINEDEXP	{B_BUFF1} erhält{B_BUFF2} {B_BUFF3} E.-Punkte!\p
+PKMNGREWTOLV	{B_BUFF1} erreicht Level {B_BUFF2}!{WAIT_SE}\p
+PKMNLEARNEDMOVE	{B_BUFF1} erlernt {B_BUFF2}!{WAIT_SE}\p
+TRYTOLEARNMOVE1	{B_BUFF1} möchte {B_BUFF2} erlernen.\p
+TRYTOLEARNMOVE2	Aber {B_BUFF1} kennt bereits vier Attacken.\p
+TRYTOLEARNMOVE3	Soll eine Attacke vergessen und durch {B_BUFF2} ersetzt werden?
+PKMNFORGOTMOVE	{B_BUFF1} hat {B_BUFF2} vergessen...\p
+STOPLEARNINGMOVE	{PAUSE 32}Soll {B_BUFF1} {B_BUFF2} wirklich nicht erlernen?
+DIDNOTLEARNMOVE	{B_BUFF1} hat {B_BUFF2} nicht erlernt.\p
+PKMNLEARNEDMOVE2	{B_ATK_NAME_WITH_PREFIX} erlernt {B_BUFF1}!
+PKMNPROTECTEDITSELF	{B_SCR_NAME_WITH_PREFIX} schützt sich selbst!
+ITDOESNTAFFECT	Es hat keine Wirkung auf {B_DEF_NAME_WITH_PREFIX2}...
+ITDOESNTAFFECTSCR	Es hat keine Wirkung auf {B_SCR_NAME_WITH_PREFIX2}...
+BATTLERFAINTED	{B_SCR_NAME_WITH_PREFIX} wurde besiegt!\p
+PLAYERGOTMONEY	Du erhältst ¥{B_BUFF1} für deinen Sieg!\p
+PLAYERWHITEOUT	Du hast keine kampffähigen Pokémon mehr!\p
+PLAYERWHITEOUT2_WILD	Du gerätst in Panik und verlierst ¥{B_BUFF1}...
+PLAYERWHITEOUT2_TRAINER	Du zahlst dem Sieger ¥{B_BUFF1}...
+PLAYERWHITEOUT3	Die Niederlage hat dich überwältigt!
+PREVENTSESCAPE	{B_SCR_NAME_WITH_PREFIX} verhindert mit {B_SCR_ABILITY} die Flucht!\p
+HITXTIMES	Das Pokémon wurde {B_BUFF1}-mal getroffen!
+PKMNFELLASLEEP	{B_EFF_NAME_WITH_PREFIX} schläft ein!
+PKMNMADESLEEP	{B_BUFF1} von {B_SCR_NAME_WITH_PREFIX} lässt {B_EFF_NAME_WITH_PREFIX2} einschlafen!
+PKMNALREADYASLEEP	{B_SCR_NAME_WITH_PREFIX} schläft bereits!
+PKMNALREADYASLEEP2	{B_ATK_NAME_WITH_PREFIX} schläft bereits!
+PKMNWASPOISONED	{B_EFF_NAME_WITH_PREFIX} wurde vergiftet!
+PKMNPOISONEDBY	{B_EFF_NAME_WITH_PREFIX} wurde durch {B_BUFF1} von {B_SCR_NAME_WITH_PREFIX2} vergiftet!
+PKMNHURTBYPOISON	{B_ATK_NAME_WITH_PREFIX} wird durch die Vergiftung geschwächt!
+PKMNALREADYPOISONED	{B_SCR_NAME_WITH_PREFIX} ist bereits vergiftet!
+PKMNBADLYPOISONED	{B_EFF_NAME_WITH_PREFIX} wurde schwer vergiftet!
+PKMNENERGYDRAINED	{B_SCR_NAME_WITH_PREFIX} wurde Energie entzogen!
+PKMNWASBURNED	{B_EFF_NAME_WITH_PREFIX} erleidet Verbrennungen!
+PKMNBURNEDBY	{B_BUFF1} von {B_SCR_NAME_WITH_PREFIX} verbrennt {B_EFF_NAME_WITH_PREFIX2}!
+PKMNHURTBYBURN	{B_ATK_NAME_WITH_PREFIX} wird durch die Verbrennung geschwächt!
+PKMNWASFROZEN	{B_EFF_NAME_WITH_PREFIX} wurde eingefroren!
+PKMNFROZENBY	{B_BUFF1} von {B_SCR_NAME_WITH_PREFIX} friert {B_EFF_NAME_WITH_PREFIX2} ein!
+PKMNISFROZEN	{B_ATK_NAME_WITH_PREFIX} ist eingefroren!
+PKMNWASDEFROSTED	{B_SCR_NAME_WITH_PREFIX} ist wieder aufgetaut!
+PKMNWASDEFROSTEDBY	{B_CURRENT_MOVE} von {B_SCR_NAME_WITH_PREFIX} hat das Eis geschmolzen!
+PKMNWASPARALYZED	{B_EFF_NAME_WITH_PREFIX} ist paralysiert und kann sich eventuell nicht bewegen!
+PKMNWASPARALYZEDBY	{B_BUFF1} von {B_SCR_NAME_WITH_PREFIX} paralysiert {B_EFF_NAME_WITH_PREFIX2}! Es kann sich eventuell nicht bewegen!
+PKMNISPARALYZED	{B_ATK_NAME_WITH_PREFIX} ist paralysiert und kann sich nicht bewegen!
+PKMNISALREADYPARALYZED	{B_SCR_NAME_WITH_PREFIX} ist bereits paralysiert!
+PKMNHEALEDPARALYSIS	{B_DEF_NAME_WITH_PREFIX} ist nicht mehr paralysiert!
+STATSWONTINCREASE	{B_BUFF1} von {B_SCR_NAME_WITH_PREFIX} kann nicht weiter steigen!
+STATSWONTDECREASE	{B_BUFF1} von {B_SCR_NAME_WITH_PREFIX} kann nicht weiter sinken!
+PKMNISCONFUSED	{B_ATK_NAME_WITH_PREFIX} ist verwirrt!
+PKMNHEALEDCONFUSION	{B_ATK_NAME_WITH_PREFIX} ist nicht mehr verwirrt!
+PKMNWASCONFUSED	{B_EFF_NAME_WITH_PREFIX} wurde verwirrt!
+PKMNALREADYCONFUSED	{B_DEF_NAME_WITH_PREFIX} ist bereits verwirrt!
+PKMNFELLINLOVE	{B_DEF_NAME_WITH_PREFIX} hat sich verliebt!
+PKMNINLOVE	{B_ATK_NAME_WITH_PREFIX} ist in {B_SCR_NAME_WITH_PREFIX2} verliebt!
+PKMNIMMOBILIZEDBYLOVE	{B_ATK_NAME_WITH_PREFIX} ist starr vor Liebe!
+PKMNCHANGEDTYPE	{B_ATK_NAME_WITH_PREFIX} nimmt den Typ {B_BUFF1} an!
+PKMNFLINCHED	{B_ATK_NAME_WITH_PREFIX} schreckt zurück und kann nicht angreifen!
+PKMNREGAINEDHEALTH	Die KP von {B_DEF_NAME_WITH_PREFIX} wurden aufgefüllt.
+PKMNHPFULL	Die KP von {B_DEF_NAME_WITH_PREFIX} sind bereits voll!
+PKMNRAISEDSPDEF	Lichtschild stärkt die Seite von {B_ATK_TEAM2} gegen Spezial-Attacken!
+PKMNRAISEDDEF	Reflektor stärkt die Seite von {B_ATK_TEAM2} gegen physische Attacken!
+PKMNAURORAVEIL	Auroraschleier stärkt die Seite von {B_ATK_TEAM2} gegen physische und Spezial-Attacken!
+PKMNCOVEREDBYVEIL	{B_ATK_TEAM1} wird von einem mystischen Schleier umhüllt!
+PKMNUSEDSAFEGUARD	{B_SCR_NAME_WITH_PREFIX} wird von Bodyguard beschützt!
+PKMNSAFEGUARDEXPIRED	{B_ATK_TEAM1} wird nicht mehr vom mystischen Schleier beschützt!
+PKMNWENTTOSLEEP	{B_ATK_NAME_WITH_PREFIX} ist eingeschlafen!
+PKMNSLEPTHEALTHY	{B_ATK_NAME_WITH_PREFIX} schläft und füllt seine KP auf!
+PKMNWHIPPEDWHIRLWIND	{B_ATK_NAME_WITH_PREFIX} erzeugt einen Wirbelwind!
+PKMNTOOKSUNLIGHT	{B_ATK_NAME_WITH_PREFIX} absorbiert Licht!
+PKMNLOWEREDHEAD	{B_ATK_NAME_WITH_PREFIX} zieht den Kopf ein!
+PKMNFLEWHIGH	{B_ATK_NAME_WITH_PREFIX} fliegt hoch empor!
+PKMNDUGHOLE	{B_ATK_NAME_WITH_PREFIX} gräbt sich in den Boden ein!
+PKMNSQUEEZEDBYBIND	{B_EFF_NAME_WITH_PREFIX} wird von {B_SCR_NAME_WITH_PREFIX2} umklammert!
+PKMNTRAPPEDINVORTEX	{B_EFF_NAME_WITH_PREFIX} ist im Strudel gefangen!
+PKMNWRAPPEDBY	{B_EFF_NAME_WITH_PREFIX} wird von {B_SCR_NAME_WITH_PREFIX2} eingewickelt!
+PKMNCLAMPED	{B_SCR_NAME_WITH_PREFIX} hat {B_EFF_NAME_WITH_PREFIX2} eingeklemmt!
+PKMNHURTBY	{B_ATK_NAME_WITH_PREFIX} wird durch {B_BUFF1} verletzt!
+PKMNFREEDFROM	{B_ATK_NAME_WITH_PREFIX} wurde von {B_BUFF1} befreit!
+PKMNCRASHED	{B_ATK_NAME_WITH_PREFIX} ist ins Leere gelaufen und abgestürzt!
+PKMNPROTECTEDBYMIST	{B_SCR_NAME_WITH_PREFIX} wird vom Nebel geschützt!
+PKMNHITWITHRECOIL	{B_ATK_NAME_WITH_PREFIX} wird vom Rückstoß getroffen!
+PKMNPROTECTEDITSELF2	{B_ATK_NAME_WITH_PREFIX} schützt sich selbst!
+PKMNBUFFETEDBYSANDSTORM	{B_ATK_NAME_WITH_PREFIX} wird vom Sandsturm getroffen!
+PKMNPELTEDBYHAIL	{B_ATK_NAME_WITH_PREFIX} wird vom Hagel getroffen!
+PKMNSEEDED	{B_DEF_NAME_WITH_PREFIX} wurde bepflanzt!
+PKMNAVOIDEDATTACK	{B_DEF_NAME_WITH_PREFIX} weicht dem Angriff aus!
+BATTLERAVOIDEDATTACK	{B_SCR_NAME_WITH_PREFIX} weicht dem Angriff aus!
+PKMNSAPPEDBYLEECHSEED	Egelsamen saugt {B_SCR_NAME_WITH_PREFIX} Energie ab!
+PKMNFASTASLEEP	{B_ATK_NAME_WITH_PREFIX} schläft tief und fest.
+PKMNWOKEUP	{B_ATK_NAME_WITH_PREFIX} ist aufgewacht!
+PKMNWOKEUPINUPROAR	Der Aufruhr weckt {B_EFF_NAME_WITH_PREFIX2}!
+PKMNCAUSEDUPROAR	{B_EFF_NAME_WITH_PREFIX} veranstaltet einen Aufruhr!
+PKMNMAKINGUPROAR	{B_ATK_NAME_WITH_PREFIX} veranstaltet einen Aufruhr!
+PKMNCALMEDDOWN	{B_ATK_NAME_WITH_PREFIX} hat sich beruhigt.
+PKMNSTOCKPILED	{B_ATK_NAME_WITH_PREFIX} hat {B_BUFF1} geladen!
+PKMNCANTSLEEPINUPROAR2	Aber {B_DEF_NAME_WITH_PREFIX2} kann im Aufruhr nicht schlafen!
+UPROARKEPTPKMNAWAKE	Aber der Aufruhr hält {B_DEF_NAME_WITH_PREFIX2} wach!
+PKMNSTAYEDAWAKEUSING	{B_DEF_NAME_WITH_PREFIX} bleibt wach!
+PKMNSTORINGENERGY	{B_ATK_NAME_WITH_PREFIX} sammelt Energie!
+PKMNUNLEASHEDENERGY	{B_ATK_NAME_WITH_PREFIX} entfesselt seine Energie!
+PKMNFATIGUECONFUSION	{B_SCR_NAME_WITH_PREFIX} ist vor Erschöpfung verwirrt!
+PLAYERPICKEDUPMONEY	Du hebst ¥{B_BUFF1} auf!\p
+PKMNUNAFFECTED	{B_DEF_NAME_WITH_PREFIX} bleibt unbeeindruckt!
+PKMNTRANSFORMEDINTO	{B_ATK_NAME_WITH_PREFIX} verwandelt sich in {B_BUFF1}!
+PKMNMADESUBSTITUTE	{B_ATK_NAME_WITH_PREFIX} setzt einen Delegator ein!
+PKMNHASSUBSTITUTE	{B_ATK_NAME_WITH_PREFIX} hat bereits einen Delegator!
+SUBSTITUTEDAMAGED	Der Delegator steckt den Schaden für {B_DEF_NAME_WITH_PREFIX2} ein!\p
+PKMNSUBSTITUTEFADED	Der Delegator von {B_SCR_NAME_WITH_PREFIX} verschwindet!\p
+PKMNMUSTRECHARGE	{B_ATK_NAME_WITH_PREFIX} muss sich erholen!
+PKMNRAGEBUILDING	Die Wut von {B_DEF_NAME_WITH_PREFIX} steigt!
+PKMNMOVEWASDISABLED	{B_BUFF1} von {B_DEF_NAME_WITH_PREFIX} wurde blockiert!
+PKMNMOVEISDISABLED	{B_CURRENT_MOVE} von {B_ATK_NAME_WITH_PREFIX} ist blockiert!\p
+sText_Your1	Dein Team
+sText_Opposing1	Das gegnerische Team
+sText_Your2	deinem Team
+sText_Opposing2	dem gegnerischen Team

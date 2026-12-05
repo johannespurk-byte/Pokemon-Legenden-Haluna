@@ -1,0 +1,175 @@
+# Battle texts (German), part 4: rarer messages, battle menu and move window.
+ATTACKERGAINEDSTRENGTHFROMTHEFALLEN	{B_SCR_NAME_WITH_PREFIX} schöpft Kraft aus den Besiegten!
+PKMNSABILITYPREVENTSABILITY	{B_SCR_ABILITY} von {B_SCR_NAME_WITH_PREFIX} verhindert, dass {B_DEF_ABILITY} von {B_DEF_NAME_WITH_PREFIX2} wirkt!
+PREPARESHELLTRAP	{B_SCR_NAME_WITH_PREFIX} stellt eine Panzerfalle!
+SHELLTRAPDIDNTWORK	Die Panzerfalle von {B_ATK_NAME_WITH_PREFIX} hat nicht funktioniert!
+SPIKESDISAPPEAREDFROMTEAM	Die Stachler auf der Seite von {B_ATK_TEAM2} verschwinden!
+TOXICSPIKESDISAPPEAREDFROMTEAM	Die Giftspitzen auf der Seite von {B_ATK_TEAM2} verschwinden!
+STICKYWEBDISAPPEAREDFROMTEAM	Das Klebenetz auf der Seite von {B_ATK_TEAM2} verschwindet!
+STEALTHROCKDISAPPEAREDFROMTEAM	Die spitzen Steine auf der Seite von {B_ATK_TEAM2} verschwinden!
+COULDNTFULLYPROTECT	{B_DEF_NAME_WITH_PREFIX} konnte sich nicht ganz schützen und wurde verletzt!
+STOCKPILEDEFFECTWOREOFF	Die Wirkung von Horter bei {B_ATK_NAME_WITH_PREFIX} lässt nach!
+PKMNREVIVEDREADYTOFIGHT	{B_BUFF1} wurde wiederbelebt und ist wieder kampfbereit!
+ITEMRESTOREDSPECIESHEALTH	Die KP von {B_BUFF1} wurden aufgefüllt.
+ITEMCUREDSPECIESSTATUS	Der Status von {B_BUFF1} wurde geheilt!
+ITEMRESTOREDSPECIESPP	Die AP von {B_BUFF2} von {B_BUFF1} wurden aufgefüllt!
+THUNDERCAGETRAPPED	{B_SCR_NAME_WITH_PREFIX} hat {B_EFF_NAME_WITH_PREFIX2} gefangen!
+PKMNHURTBYFROSTBITE	{B_ATK_NAME_WITH_PREFIX} wird durch die Erfrierung geschwächt!
+PKMNGOTFROSTBITE	{B_EFF_NAME_WITH_PREFIX} erleidet Erfrierungen!
+PKMNSITEMHEALEDFROSTBITE	{B_LAST_ITEM} von {B_SCR_NAME_WITH_PREFIX} heilt die Erfrierung!
+ATTACKERHEALEDITSFROSTBITE	{B_ATK_NAME_WITH_PREFIX} hat die Erfrierung mit purer Willenskraft geheilt, damit du dir keine Sorgen machst!
+PKMNFROSTBITEHEALED	Die Erfrierung von {B_SCR_NAME_WITH_PREFIX} wurde geheilt!
+PKMNFROSTBITEHEALEDBY	{B_CURRENT_MOVE} von {B_SCR_NAME_WITH_PREFIX} heilt die Erfrierung!
+MIRRORHERBCOPIED	{B_SCR_NAME_WITH_PREFIX} kopiert mit dem Spiegelkraut die Statusänderungen des Gegners!
+STARTEDSNOW	Es fängt an zu schneien!
+SNOWCONTINUES	Es schneit weiter.
+SNOWSTOPPED	Es hat aufgehört zu schneien.
+PKMNITEMMELTED	{B_ATK_NAME_WITH_PREFIX} zersetzt {B_LAST_ITEM} von {B_DEF_NAME_WITH_PREFIX2}!
+ULTRABURSTREACTING	Aus {B_ATK_NAME_WITH_PREFIX2} bricht gleich helles Licht hervor!
+ULTRABURSTCOMPLETED	{B_ATK_NAME_WITH_PREFIX} erlangt durch Ultra-Explosion seine wahre Kraft zurück!
+TEAMGAINEDEXP	Dank des EP-Teilers erhält der Rest deines Teams ebenfalls E.-Punkte!\p
+CURRENTMOVECANTSELECT	{B_BUFF1} kann nicht eingesetzt werden!\p
+TARGETISBEINGSALTCURED	{B_EFF_NAME_WITH_PREFIX} wird eingepökelt!
+TARGETCOVEREDINSTICKYCANDYSYRUP	{B_EFF_NAME_WITH_PREFIX} ist mit klebrigem Bonbonsirup bedeckt!
+SHARPSTEELFLOATS	Um die Pokémon von {B_DEF_TEAM2} schweben spitze Stahlsplitter!
+SHARPSTEELDMG	Spitzer Stahl bohrt sich in {B_DEF_NAME_WITH_PREFIX2}!
+PKMNBLEWAWAYSHARPSTEEL	{B_ATK_NAME_WITH_PREFIX} hat die Stahlsplitter weggeblasen!
+SHARPSTEELDISAPPEAREDFROMTEAM	Die Stahlsplitter um die Pokémon von {B_ATK_TEAM2} verschwinden!
+TEAMTRAPPEDWITHVINES	{B_EFF_TEAM1}: Die Pokémon sind von Ranken gefangen!
+PKMNHURTBYVINES	{B_ATK_NAME_WITH_PREFIX} wird von den Ranken gepeitscht!
+TEAMCAUGHTINVORTEX	{B_EFF_TEAM1}: Die Pokémon sind in einem Wasserwirbel gefangen!
+PKMNHURTBYVORTEX	{B_ATK_NAME_WITH_PREFIX} wird vom Wasserwirbel verletzt!
+TEAMSURROUNDEDBYFIRE	{B_EFF_TEAM1}: Die Pokémon sind von Feuer umgeben!
+PKMNBURNINGUP	{B_ATK_NAME_WITH_PREFIX} wird von den Flammen verbrannt!
+TEAMSURROUNDEDBYROCKS	{B_EFF_TEAM1}: Die Pokémon sind von Felsen umgeben!
+PKMNHURTBYROCKSTHROWN	{B_ATK_NAME_WITH_PREFIX} wird von geschleuderten Felsen verletzt!
+MOVEBLOCKEDBYDYNAMAX	Die Attacke wurde von der Dynamax-Kraft abgewehrt!
+ZEROTOHEROTRANSFORMATION	{B_SCR_NAME_WITH_PREFIX} hat eine heldenhafte Verwandlung durchlaufen!
+THETWOMOVESBECOMEONE	Die zwei Attacken werden eins! Eine kombinierte Attacke!{PAUSE 16}
+ARAINBOWAPPEAREDONSIDE	Auf der Seite von {B_EFF_TEAM2} erscheint ein Regenbogen!
+THERAINBOWDISAPPEARED	Der Regenbogen auf der Seite von {B_ATK_TEAM2} verschwindet!
+WAITINGFORPARTNERSMOVE	{B_ATK_NAME_WITH_PREFIX} wartet auf die Attacke von {B_ATK_PARTNER_NAME}…{PAUSE 16}
+SEAOFFIREENVELOPEDSIDE	Ein Feuermeer umgibt die Seite von {B_EFF_TEAM2}!
+HURTBYTHESEAOFFIRE	{B_ATK_NAME_WITH_PREFIX} wird vom Feuermeer verletzt!
+THESEAOFFIREDISAPPEARED	Das Feuermeer auf der Seite von {B_ATK_TEAM2} verschwindet!
+SWAMPENVELOPEDSIDE	Ein Sumpf umgibt die Seite von {B_EFF_TEAM2}!
+THESWAMPDISAPPEARED	Der Sumpf auf der Seite von {B_ATK_TEAM2} verschwindet!
+PKMNTELLCHILLINGRECEPTIONJOKE	{B_ATK_NAME_WITH_PREFIX} will einen eiskalten Witz erzählen!
+HOSPITALITYRESTORATION	{B_EFF_NAME_WITH_PREFIX} trinkt den Matcha von {B_SCR_NAME_WITH_PREFIX2} aus!
+ELECTROSHOTCHARGING	{B_ATK_NAME_WITH_PREFIX} absorbiert Elektrizität!
+ITEMWASUSEDUP	{B_LAST_ITEM} wurde aufgebraucht…
+ATTACKERLOSTITSTYPE	{B_EFF_NAME_WITH_PREFIX} verliert den Typ {B_BUFF1}!
+SHEDITSTAIL	{B_ATK_NAME_WITH_PREFIX} wirft seinen Schwanz ab und erschafft einen Doppelgänger!
+CLOAKEDINAHARSHLIGHT	{B_ATK_NAME_WITH_PREFIX} wird in grelles Licht gehüllt!
+SUPERSWEETAROMAWAFTS	Vom Sirup auf {B_EFF_NAME_WITH_PREFIX2} geht ein zuckersüßer Duft aus!
+DIMENSIONSWERETWISTED	Die Dimensionen wurden verzerrt!
+BIZARREARENACREATED	Ein seltsamer Raum entsteht, in dem getragene Items wirkungslos sind!
+BIZARREAREACREATED	Ein seltsamer Raum entsteht, in dem Verteidigung und Sp. Vert. vertauscht sind!
+TIDYINGUPCOMPLETE	Aufräumen erledigt!
+PKMNTERASTALLIZEDINTO	{B_ATK_NAME_WITH_PREFIX} hat sich in den Typ {B_BUFF1} terakristallisiert!
+BOOSTERENERGYACTIVATES	{B_SCR_NAME_WITH_PREFIX} aktiviert mit {B_LAST_ITEM} die Fähigkeit {B_SCR_ABILITY}!
+FOGCREPTUP	Dichter Nebel zieht auf!
+FOGISDEEP	Der Nebel ist dicht…
+FOGLIFTED	Der Nebel hat sich gelichtet.
+PKMNMADESHELLGLEAM	Der Panzer von {B_DEF_NAME_WITH_PREFIX} glänzt! Die Typ-Effektivität wird verzerrt!
+FICKLEBEAMDOUBLED	{B_ATK_NAME_WITH_PREFIX} legt alles in diesen Angriff!
+COMMANDERACTIVATES	{B_SCR_NAME_WITH_PREFIX} wurde von {B_BUFF1} verschluckt und übernimmt das Kommando!
+POKEFLUTECATCHY	{B_PLAYER_NAME} spielt auf der {B_LAST_ITEM}.\pWas für eine eingängige Melodie!
+POKEFLUTE	{B_PLAYER_NAME} spielt auf der {B_LAST_ITEM}.
+MONHEARINGFLUTEAWOKE	Die Pokémon, die die Flöte hörten, sind aufgewacht!
+SUNLIGHTISHARSH	Das Sonnenlicht ist stark!
+ITISHAILING	Es hagelt!
+ITISSNOWING	Es schneit!
+ISCOVEREDWITHGRASS	Das Kampffeld ist von Gras bedeckt!
+MISTSWIRLSAROUND	Nebel wabert über das Kampffeld!
+ELECTRICCURRENTISRUNNING	Elektrischer Strom fließt über das Kampffeld!
+SEEMSWEIRD	Das Kampffeld wirkt seltsam!
+WAGGLINGAFINGER	Durch Fingerzeig setzt es {B_CURRENT_MOVE} ein!
+BLOCKEDBYSLEEPCLAUSE	Die Schlafklausel hält {B_DEF_NAME_WITH_PREFIX2} wach!
+SUPEREFFECTIVETWOFOES	Das ist sehr effektiv gegen {B_DEF_NAME_WITH_PREFIX2} und {B_DEF_PARTNER_NAME}!
+NOTVERYEFFECTIVETWOFOES	Das ist nicht sehr effektiv gegen {B_DEF_NAME_WITH_PREFIX2} und {B_DEF_PARTNER_NAME}.
+ITDOESNTAFFECTTWOFOES	Es hat keine Wirkung auf {B_DEF_NAME_WITH_PREFIX2} und {B_DEF_PARTNER_NAME}…
+SENDCAUGHTMONPARTYORBOX	Soll {B_DEF_NAME} in dein Team aufgenommen werden?
+PKMNDYNAMAXED	{B_ATK_NAME_WITH_PREFIX} wächst zu seiner Dynamax-Form heran!
+PKMNGIGANTAMAXED	{B_ATK_NAME_WITH_PREFIX} wächst zu seiner Gigadynamax-Form heran!
+TIMETODYNAMAX	Zeit für Dynamax!
+TIMETOGIGANTAMAX	Zeit für Gigadynamax!
+QUESTIONFORFEITBATTLE	Möchtest du den Kampf aufgeben? Aufgeben zählt als Niederlage.
+POWERCONSTRUCTPRESENCEOFMANY	Du spürst die Gegenwart vieler!
+POWERCONSTRUCTTRANSFORM	{B_ATK_NAME_WITH_PREFIX} verwandelt sich in seine Optimumform!
+ABILITYSHIELDPROTECTS	{B_LAST_ITEM} schützt die Fähigkeit von {B_ATK_NAME_WITH_PREFIX}!
+MONTOOSCAREDTOMOVE	{B_ATK_NAME_WITH_PREFIX} hat zu viel Angst, um sich zu bewegen!
+TRAINER1MON1COMEBACK	{B_TRAINER1_NAME}: {B_OPPONENT_MON1_NAME}, komm zurück!
+PKMNDISGUISEWASBUSTED	Die Tarnung von {B_SCR_NAME_WITH_PREFIX} ist aufgeflogen!
+ZENMODETRIGGERED	{B_SCR_ABILITY} wurde aktiviert!
+ZENMODEENDED	{B_SCR_ABILITY} ist vorbei!
+SCRCUREDPARALYSIS	{B_SCR_NAME_WITH_PREFIX} ist nicht mehr paralysiert!
+SCRCUREDPOISON	Die Vergiftung von {B_SCR_NAME_WITH_PREFIX} wurde geheilt!
+SCRCUREDBURN	Die Verbrennung von {B_SCR_NAME_WITH_PREFIX} wurde geheilt!
+SCRCUREDSLEEP	{B_SCR_NAME_WITH_PREFIX} ist aufgewacht!
+SCRCUREDCONFUSION	{B_SCR_NAME_WITH_PREFIX} ist nicht mehr verwirrt!
+PARTYCUREDPARALYSIS	{B_BUFF1} ist nicht mehr paralysiert!
+PARTYCUREDPOISON	Die Vergiftung von {B_BUFF1} wurde geheilt!
+PARTYCUREDBURN	Die Verbrennung von {B_BUFF1} wurde geheilt!
+PARTYCUREDSLEEP	{B_BUFF1} ist aufgewacht!
+PARTYCUREDFREEZE	{B_BUFF1} ist wieder aufgetaut!
+PARTYCUREDFROSTBITE	Die Erfrierung von {B_BUFF1} wurde geheilt!
+PKMNATKNOTLOWERED	Der Angriff von {B_SCR_NAME_WITH_PREFIX} wurde nicht gesenkt!
+CANTUSEMOVE	Diese Attacke kann nicht eingesetzt werden!\p
+REFLECTWOREOFF	{B_DEF_TEAM1}: Reflektor lässt nach!
+LIGHTSCREENWOREOFF	{B_DEF_TEAM1}: Lichtschild lässt nach!
+AURORAVEILWOREOFF	{B_DEF_TEAM1}: Auroraschleier lässt nach!
+MOSTLYINEFFECTIVE	Das ist kaum effektiv…
+EXTREMELYEFFECTIVE	Das ist extrem effektiv!
+NOTVERYEFFECTIVEONDEF	Das ist nicht sehr effektiv gegen {B_DEF_NAME_WITH_PREFIX2}.
+SUPEREFFECTIVEONDEF	Das ist sehr effektiv gegen {B_DEF_NAME_WITH_PREFIX2}!
+MOSTLYINEFFECTIVEONDEF	Das ist kaum effektiv gegen {B_DEF_NAME_WITH_PREFIX2}.
+EXTREMELYEFFECTIVEONDEF	Das ist extrem effektiv gegen {B_DEF_NAME_WITH_PREFIX2}!
+EXTREMELYEFFECTIVETWOFOES	Das ist extrem effektiv gegen {B_DEF_NAME_WITH_PREFIX2} und {B_DEF_PARTNER_NAME}!
+MOSTLYINEFFECTIVETWOFOES	Das ist kaum effektiv gegen {B_DEF_NAME_WITH_PREFIX2} und {B_DEF_PARTNER_NAME}.
+CRITICALHITONDEF	Ein Volltreffer gegen {B_DEF_NAME_WITH_PREFIX2}!
+LOSTSOMEOFITSHP	{B_ATK_NAME_WITH_PREFIX} hat KP verloren!
+gText_PkmnIsEvolving	Nanu?\n{STR_VAR_1} entwickelt sich!
+gText_CongratsPkmnEvolved	Glückwunsch! {STR_VAR_1} hat\nsich zu {STR_VAR_2} entwickelt!{WAIT_SE}\p
+gText_PkmnStoppedEvolving	Hm? Die Entwicklung von\n{STR_VAR_1} wurde abgebrochen!\p
+gText_WhatWillPkmnDo	Was soll\n{B_BUFF1} tun?
+gText_WhatWillPkmnDo2	Was soll\n{B_PLAYER_NAME} tun?
+gText_LinkStandby	{PAUSE 16}Verbindung wird hergestellt…
+gText_BattleMenu	Kampf{CLEAR_TO 56}Beutel\nPokémon{CLEAR_TO 56}Flucht
+gText_SafariZoneMenu	Ball{CLEAR_TO 56}{POKEBLOCK}\nNähern{CLEAR_TO 56}Flucht
+gText_MoveInterfacePP	AP
+gText_MoveInterfaceType	TYP/
+gText_MoveInterfacePPType	{PALETTE 5}{BACKGROUND DYNAMIC_COLOR5}{TEXT_COLORS DYNAMIC_COLOR4 DYNAMIC_COLOR6 DYNAMIC_COLOR5}AP\nTYP/
+gText_WhichMoveToForget4	{PALETTE 5}{BACKGROUND DYNAMIC_COLOR5}{TEXT_COLORS DYNAMIC_COLOR4 DYNAMIC_COLOR6 DYNAMIC_COLOR5}Welche Attacke soll\nvergessen werden?
+gText_BattleCatchOrNot	{PALETTE 5}{BACKGROUND DYNAMIC_COLOR5}{TEXT_COLORS DYNAMIC_COLOR4 DYNAMIC_COLOR6 DYNAMIC_COLOR5}Fangen\nNicht fangen
+gText_BattleYesNoChoice	{PALETTE 5}{BACKGROUND DYNAMIC_COLOR5}{TEXT_COLORS DYNAMIC_COLOR4 DYNAMIC_COLOR6 DYNAMIC_COLOR5}Ja\nNein
+gText_BattleSwitchWhich	{PALETTE 5}{BACKGROUND DYNAMIC_COLOR5}{TEXT_COLORS DYNAMIC_COLOR4 DYNAMIC_COLOR6 DYNAMIC_COLOR5}Wohin\nwechseln?
+gText_SafariBalls	Safaribälle
+gText_SafariBallLeft	Übrig: $
+gText_Sleep	Schlaf
+gText_Poison	Vergiftung
+gText_Burn	Verbrennung
+gText_Paralysis	Paralyse
+gText_Ice	Einfrieren
+gText_Confusion	Verwirrung
+gText_Love	Verliebtheit
+gText_SpaceAndSpace	 und
+gText_BadEgg	Schlechtes Ei
+gText_Win	{BACKGROUND TRANSPARENT}{ACCENT TRANSPARENT}Sieg
+gText_Loss	{BACKGROUND TRANSPARENT}{ACCENT TRANSPARENT}Niederlage
+gText_Draw	{BACKGROUND TRANSPARENT}{ACCENT TRANSPARENT}Remis
+sText_TwoTrainersSentPkmn	{B_TRAINER1_NAME_WITH_CLASS} schickt {B_OPPONENT_MON1_NAME} in den Kampf!\p{B_TRAINER2_NAME_WITH_CLASS} schickt {B_OPPONENT_MON2_NAME} in den Kampf!
+sText_Trainer2SentOutPkmn	{B_TRAINER2_NAME_WITH_CLASS} schickt {B_BUFF1} in den Kampf!
+sText_TwoTrainersWantToBattle	{B_TRAINER1_NAME_WITH_CLASS} und {B_TRAINER2_NAME_WITH_CLASS} fordern dich heraus!\p
+sText_InGamePartnerSentOutZGoN	{B_PARTNER_NAME_WITH_CLASS} schickt {B_PLAYER_MON2_NAME} in den Kampf! Los, {B_PLAYER_MON1_NAME}!
+sText_InGamePartnerSentOutNGoZ	{B_PARTNER_NAME_WITH_CLASS} schickt {B_PLAYER_MON1_NAME} in den Kampf! Los, {B_PLAYER_MON2_NAME}!
+sText_InGamePartnerSentOutPkmn1	{B_PARTNER_NAME_WITH_CLASS} schickt {B_PLAYER_MON1_NAME} in den Kampf!
+sText_InGamePartnerSentOutPkmn2	{B_PARTNER_NAME_WITH_CLASS} schickt {B_PLAYER_MON2_NAME} in den Kampf!
+sText_InGamePartnerWithdrewPkmn1	{B_PARTNER_NAME_WITH_CLASS} ruft {B_PLAYER_MON1_NAME} zurück!
+sText_InGamePartnerWithdrewPkmn2	{B_PARTNER_NAME_WITH_CLASS} ruft {B_PLAYER_MON2_NAME} zurück!
+sText_Trainer1Fled	{PLAY_SE SE_FLEE}{B_TRAINER1_NAME_WITH_CLASS} ist geflohen!
+sText_PlayerLostAgainstTrainer1	Du hast gegen {B_TRAINER1_NAME_WITH_CLASS} verloren!
+sText_PlayerBattledToDrawTrainer1	Der Kampf gegen {B_TRAINER1_NAME_WITH_CLASS} endet unentschieden!
+sText_LinkTrainerWantsToBattlePause	{B_LINK_OPPONENT1_NAME} fordert dich heraus!\p
+sText_TwoLinkTrainersWantToBattlePause	{B_LINK_OPPONENT1_NAME} und {B_LINK_OPPONENT2_NAME} fordern dich heraus!\p
+sText_PowerColon	Stärke: 
