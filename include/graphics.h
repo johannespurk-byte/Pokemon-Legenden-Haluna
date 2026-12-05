@@ -3257,6 +3257,7 @@ extern const u32 gBattleAnimBgTilemap_Swamp[];
 
 // Pokédex Area Screen
 extern const u32 gPokedexAreaScreenAreaUnknown_Gfx[];
+extern const u32 gPokedexAreaScreenAreaUnknown_Gfx_De[];
 extern const u16 gPokedexAreaScreenAreaUnknown_Pal[];
 
 // Pokémon Storage System

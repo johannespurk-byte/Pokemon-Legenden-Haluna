@@ -186,6 +186,10 @@ def screen_labels(tiles_path, map_path, labels):
 # Labels inside sprites whose tiles are stored one after the other (1D) in a sheet that is
 # narrower than the sprite: (sheet, first tile, sprite width and height in tiles, (x, y, w, h)
 # inside the sprite, text). Sprites as wide as the sheet are simply in LABELS.
+# area screen: three 32x32 sprites stacked in a 32 px wide sheet, shown side by side
+AREA_UNKNOWN_GRID = [[(4 * i + r) * 4 + c for i in range(3) for c in range(4)] for r in range(4)]
+TILE_LABELS["graphics/pokedex/area_unknown.png"] = [(AREA_UNKNOWN_GRID, (6, 10, 76, 11), "=[1,2,a]~GEBIET UNBEKANNT")]
+
 SPRITE_LABELS = {
     "graphics/pokedex/interface.png": [
         (64, 8, 4, (0, 0, 64, 16), "~GESEHEN"), (96, 8, 4, (0, 0, 64, 16), "~GEFANGEN"),
@@ -210,7 +214,8 @@ def tile_label(im, grid, box, text):
     w, h = len(grid[0]) * 8, len(grid) * 8
     part = Image.new("P", (w, h))
     part.putpalette(im.getpalette())
-    pos = lambda t: ((t % 16) * 8, (t // 16) * 8)
+    per_row = im.width // 8
+    pos = lambda t: ((t % per_row) * 8, (t // per_row) * 8)
     for r, row in enumerate(grid):
         for k, t in enumerate(row):
             part.paste(im.crop((*pos(t), pos(t)[0] + 8, pos(t)[1] + 8)), (k * 8, r * 8))
