@@ -14,6 +14,7 @@ Die Story wird Kapitel für Kapitel eingebaut. Fortschritt steht in `VAR_HALUNA_
   - Rüpel: „Ebbe-Rüpel“.
   - Admiralin: **Marina**.
   - Anführer: **Kapitän Grauwal**.
+  - Abtrünniger: **Captain Brack**. Er will nach Grauwals Aufgabe nicht aufhören und ruft mit Splittern des Gezeitensteins Stürme herbei (Post-Game).
 
 ## Kapitel
 
@@ -25,7 +26,10 @@ Die Story wird Kapitel für Kapitel eingebaut. Fortschritt steht in `VAR_HALUNA_
 | 4 | Dschungelruinen / Lianendorf | Zwei Rüpel und ihr Truppführer graben in den Ruinen. Sie finden den Gezeitenstein und fliehen damit zum Versteck auf der Sichelinsel. Danach kämpft Jonah in Lianendorf (Kampf 3) und berichtet von Ebbe-Booten Richtung Westen. | gebaut |
 | 5 | Salzhöhle (Versteck) / Sternhafen | Ebbe-Boote sperren die Slipanlage von Sternhafen (kein Weg nach Route 8). In der Salzhöhle warten zwei Rüpel und Marina vor dem Gang zur Kristallkammer. Dort warten ein Rüpel und Kapitän Grauwal. Nach seinem Sieg gibt Team Ebbe auf, der Hafen ist frei, und Jonah kämpft in Sternhafen (Kampf 4). | gebaut |
 | 6 | Himmelspfad | Jonah hält dich auf dem Gipfelweg an und kämpft ein letztes Mal (Kampf 5). Danach geht es zur Gipfelliga. | gebaut |
-| Post-Game | Sternenatoll / Wächterschrein | Grauwal und Marina entschuldigen sich am Sternenatoll. Grauwal schenkt einen Meisterball für die vier Kapus im Wächterschrein. | gebaut |
+| Post-Game | Sternenatoll / Wächterschrein | Grauwal und Marina entschuldigen sich am Sternenatoll. Grauwal schenkt einen Meisterball für die vier Kapus im Wächterschrein und erzählt von Captain Brack. | gebaut |
+| 7 (Post-Game) | Sturmfels | „Die Sturmflut“: Nur als Champion sind dort zwei Rüpel aus Bracks Crew und Captain Brack (Kampf 1). Nach seiner Niederlage segelt er zur Mondgrotte. `VAR_HALUNA_FLOOD` 0 → 1. | gebaut |
+| 8 (Post-Game) | Mondgrotte (Perlendorf) | Drei Rüpel laden die Splitter mit Mondlicht auf. Marina hilft: Sind alle drei besiegt, heilt sie dein Team und verrät, dass Brack am Glasstrand ein uraltes Meeres-Pokémon wecken will. 1 → 2. | gebaut |
+| 9 (Post-Game) | Glasstrand | Zwei Rüpel und Captain Brack (Endkampf, Lv. 65–68). Danach fliegen die Splitter in die Lagune, Kyogre erwacht und Grauwal führt Brack ab. Grauwal schenkt den Blauen Edelstein, Kyogre (Lv. 70) wartet in der Lagune. 2 → 3. | gebaut |
 
 ## Namen im Spiel (Englisch)
 

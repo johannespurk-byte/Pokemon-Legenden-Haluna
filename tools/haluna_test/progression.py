@@ -374,9 +374,22 @@ def missing_gfx():
     return bad
 
 
-def visible(o, st):
+def visible(o, st, temp=frozenset()):
     f = o.get("flag", "0")
-    return f in ("0", "") or f not in st.flags
+    return f in ("0", "") or (f not in st.flags and f not in temp)
+
+
+def temp_flags(map_id, st):
+    """FLAG_TEMP_* the map's on-transition scripts set for this state (the game clears them on every map
+    change, so they never stay in the state; they only hide people while the player is on that map)"""
+    out = None
+    for lab in map_scripts(MAPS[map_id]["name"])[0]:
+        if lab not in SCRIPTS:
+            continue
+        for r in run(lab, st, set()) or []:
+            t = {f for f in r.flags if f.startswith("FLAG_TEMP_")}
+            out = t if out is None else out & t   # only what every branch sets
+    return frozenset(out or ())
 
 
 def heal_spots():
@@ -421,8 +434,9 @@ def explore(st, extra_starts):
     def objs_at(map_id):
         if map_id not in obj_at_cache:
             d = {}
+            temp = temp_flags(map_id, st)
             for i, o in enumerate(MAPS[map_id].get("object_events", [])):
-                if visible(o, st):
+                if visible(o, st, temp):
                     d[(o["x"], o["y"])] = (i, o)
             obj_at_cache[map_id] = d
         return obj_at_cache[map_id]
@@ -581,6 +595,7 @@ def main():
             if not res:
                 continue
             ns = merge(res)
+            ns.flags = {f for f in ns.flags if not f.startswith("FLAG_TEMP_")}   # cleared on every map change
             if ns.key() != st.key():
                 gained = sorted((ns.flags - st.flags)) + sorted(ns.items - st.items) + sorted(ns.beaten - st.beaten) + \
                     [f"{k}={v}" for k, v in sorted(ns.vars.items()) if st.var(k) != v]
@@ -610,6 +625,11 @@ GOALS = [
     ("Hall of Fame", lambda s, m: "MAP_EVER_GRANDE_CITY_HALL_OF_FAME" in m),
     ("Star Atoll (post-game)", lambda s, m: "MAP_HALUNA_STERNENATOLL" in m),
     ("Guardian Shrine (post-game)", lambda s, m: "MAP_HALUNA_WAECHTERSCHREIN" in m),
+    ("The Flood 7: Brack beaten at Stormrock", lambda s, m: s.var("VAR_HALUNA_FLOOD") >= 1),
+    ("The Flood 8: Moon Grotto cleared", lambda s, m: s.var("VAR_HALUNA_FLOOD") >= 2),
+    ("The Flood 9: Brack beaten at Glass Beach", lambda s, m: s.var("VAR_HALUNA_FLOOD") >= 3),
+    ("The Flood 9: Blue Orb", lambda s, m: "ITEM_BLUE_ORB" in s.items),
+    ("The Flood 9: Kyogre", lambda s, m: "FLAG_HALUNA_MET_KYOGRE" in s.flags),
 ]
 
 

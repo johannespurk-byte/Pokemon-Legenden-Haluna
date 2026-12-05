@@ -1,0 +1,95 @@
+HalunaStory_Storm_Text_Grunt1Intro
+Team Ebbe hat aufgegeben? Wir nicht! Wir segeln mit Captain BRACK!
+
+HalunaStory_Storm_Text_GruntDefeat
+Der Sturm hat mir gar nichts genützt…
+
+HalunaStory_Storm_Text_Grunt1Post
+GRAUWAL ist weich geworden. BRACK sagt, das Meer muss man zähmen, nicht lieben!
+
+HalunaStory_Storm_Text_Grunt2Intro
+Spürst du den Wind? Das ist die Kraft der GEZEITENSTEIN-Splitter!
+
+HalunaStory_Storm_Text_Grunt2Post
+Wir haben die Splitter abgeschlagen, bevor die Wächter den Stein geholt haben. Hehe!
+
+HalunaStory_Storm_Text_BrackIntro
+BRACK: Sieh an, der neue CHAMPION besucht meinen kleinen Sturm.\pIch bin Captain BRACK. Zwanzig Jahre bin ich unter GRAUWAL gesegelt.\pEr hat aufgegeben. Ich nicht! Mit diesen GEZEITENSTEIN-Splittern rufe ich die Stürme.\pUnd bald rufe ich etwas, das viel größer ist als ein Sturm!
+
+HalunaStory_Storm_Text_BrackDefeat
+Pah. Der Wind hat sich gedreht… vorerst.
+
+HalunaStory_Storm_Text_BrackAfter
+BRACK: Die Splitter sind noch zu schwach. Sie brauchen das Licht des Vollmonds.\pMannschaft! Kurs auf die Mondgrotte!
+
+HalunaStory_Storm_Text_Gone
+Captain BRACK und seine Crew sind Richtung Perlendorf und Mondgrotte davongesegelt!
+
+HalunaStory_Moon_Text_Grunt1Intro
+Der Captain ist am Mondsee beschäftigt. Keine Besucher!
+
+HalunaStory_Moon_Text_GruntDefeat
+Nicht mal der Mond ist auf unserer Seite…
+
+HalunaStory_Moon_Text_Grunt1Post
+Bei Vollmond saugen die Splitter das Mondlicht auf. Dann leuchten sie blau!
+
+HalunaStory_Moon_Text_Grunt2Intro
+Du hast uns am Sturmfels besiegt? Das war doch nur ein Nieselregen!
+
+HalunaStory_Moon_Text_Grunt2Post
+Die Piepi sind weggelaufen, als wir kamen. Irgendwie tut mir das leid…
+
+HalunaStory_Moon_Text_Grunt3Intro
+Die Splitter sind fast voll! Du kommst zu spät, CHAMPION!
+
+HalunaStory_Moon_Text_Grunt3Post
+In der Lagune am Glasstrand schläft etwas. Etwas Uraltes…
+
+HalunaStory_Moon_Text_MarinaWait
+MARINA: {PLAYER}! Ich bin BRACKS Booten bis hierher gefolgt.\pDrei von seiner Crew sind noch in der Grotte. Allein schaffe ich sie nicht alle.\pBitte vertreib sie. Dann komm zu mir zurück!
+
+HalunaStory_Moon_Text_MarinaDone
+MARINA: Du hast es geschafft! Aber wir sind zu spät… BRACK ist schon weg.\pDie Splitter haben das Mondlicht aufgesaugt. Er will sie am Glasstrand benutzen.\pDort schläft ein uraltes Pokémon des Meeres in der warmen Lagune.\pWenn BRACK es im Zorn weckt, verschlingt eine Flut die Inseln!\pWarte, ich kümmere mich erst um deine Pokémon.
+
+HalunaStory_Moon_Text_MarinaHeal
+Deine Pokémon sind wieder topfit!\pMARINA: Der Glasstrand liegt südlich von Route 2. Ich sage dem Captain Bescheid. Beeil dich, {PLAYER}!
+
+HalunaStory_Glass_Text_Grunt1Intro
+Gleich weckt der Captain es auf! Bleib zurück!
+
+HalunaStory_Glass_Text_GruntDefeat
+Das ist das Ende von Team Ebbe…
+
+HalunaStory_Glass_Text_Grunt1Post
+Vielleicht hatte GRAUWAL doch recht…
+
+HalunaStory_Glass_Text_Grunt2Intro
+Noch ein Schritt, und du schwimmst nach Hause, CHAMPION!
+
+HalunaStory_Glass_Text_Grunt2Post
+Die Asche in meinen Augen… Ich meine, ich weine nicht!
+
+HalunaStory_Glass_Text_KyogreSleeps
+Ein riesiges Pokémon schläft tief in der warmen Lagune…
+
+HalunaStory_Glass_Text_BrackIntro
+BRACK: Sieh nur, CHAMPION! Dort schläft der uralte Herrscher des Meeres.\pDie vom Mond geladenen Splitter werden ihn wecken. Dann gehorcht er nur mir!\pDie Meere steigen und sinken, wie ich es befehle. Keine Stürme mehr, keine gesunkenen Schiffe!\pJetzt hältst du mich nicht mehr auf!
+
+HalunaStory_Glass_Text_BrackDefeat
+Die Splitter… sie entgleiten mir!
+
+HalunaStory_Glass_Text_BrackAfter
+BRACK: Nein… Die Splitter fliegen von selbst in die Lagune!
+
+HalunaStory_Glass_Text_Stirs
+Das Wasser der Lagune beginnt zu wirbeln… Etwas erwacht!
+
+HalunaStory_Glass_Text_Graywhale
+Das Boot von Captain GRAUWAL landet am Strand. Seine Crew führt BRACK ab.\pGRAUWAL: BRACK war mein bester Matrose. Ich habe ihn gelehrt, gegen das Meer zu kämpfen.\pDas war mein Fehler, nicht seiner. Ab jetzt pflanzen wir gemeinsam Korallen.\pDie Splitter sind zu diesem Edelstein verschmolzen. Er gehört dem, dem das Meer vertraut.
+
+HalunaStory_Glass_Text_GraywhaleAfter
+GRAUWAL: Der Uralte in der Lagune ist wach, aber ruhig.\pGeh zu ihm, CHAMPION. Wenn du den BLAUEN EDELSTEIN trägst, erinnert er sich vielleicht an seine wahre Stärke.
+
+HalunaStory_Atoll_Text_BrackHint
+GRAUWAL: Noch etwas. Nicht meine ganze Crew hat aufgegeben.\pCaptain BRACK hat Splitter vom GEZEITENSTEIN abgeschlagen und ist davongesegelt.\pSeitdem tobt über dem Sturmfels ein Unwetter. Südlich von Route 2, hinter Route 11. Bitte halte ihn auf!

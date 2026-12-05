@@ -36,6 +36,16 @@ GRUNTS = {
     "TRAINER_GRUNT_AQUA_HIDEOUT_1": ("GRUNT", "Aqua Grunt M", "Male", [("Kristoll", 38), ("Dhelmise", 39)]),
     "TRAINER_GRUNT_AQUA_HIDEOUT_2": ("GRUNT", "Aqua Grunt F", "Female", [("Toxapex", 39), ("Nachtaal", 39)]),
     "TRAINER_GRUNT_AQUA_HIDEOUT_3": ("GRUNT", "Aqua Grunt M", "Male", [("Garganacl", 40), ("Panzrimp", 40)]),
+    # Post-Game Kapitel 7 - Sturmfels (Bracks Crew)
+    "TRAINER_GRUNT_SEAFLOOR_CAVERN_1": ("GRUNT", "Aqua Grunt M", "Male", [("Donnerfalk", 58), ("Rochvolt", 58)]),
+    "TRAINER_GRUNT_SEAFLOOR_CAVERN_2": ("GRUNT", "Aqua Grunt F", "Female", [("Nachtaal", 58), ("Kilowattrel", 59)]),
+    # Post-Game Kapitel 8 - Mondgrotte
+    "TRAINER_GRUNT_SEAFLOOR_CAVERN_3": ("GRUNT", "Aqua Grunt M", "Male", [("Moderpilz", 59), ("Nautilor", 59)]),
+    "TRAINER_GRUNT_SEAFLOOR_CAVERN_4": ("GRUNT", "Aqua Grunt F", "Female", [("Staubspuk", 59), ("Skraitor", 60)]),
+    "TRAINER_GRUNT_SEAFLOOR_CAVERN_5": ("GRUNT", "Aqua Grunt M", "Male", [("Eisqualle", 60), ("Toxapex", 60)]),
+    # Post-Game Kapitel 9 - Glasstrand
+    "TRAINER_GRUNT_WEATHER_INST_1": ("GRUNT", "Aqua Grunt F", "Female", [("Vulkadrak", 61), ("Panzrimp", 61)]),
+    "TRAINER_GRUNT_WEATHER_INST_2": ("GRUNT", "Aqua Grunt M", "Male", [("Fackelhund", 61), ("Duendrache", 62)]),
 }
 
 # Team Ebbe leaders: id -> (name, class, pic, gender, items, party)
@@ -46,6 +56,12 @@ LEADERS = {
                                        [("Bruxish", 40), ("Araquanid", 41), ("Rochvolt", 41), ("Toxapex", 42, "Sitrus Berry")]),
     "TRAINER_ARCHIE": ("GRAUWAL", "Aqua Leader", "Aqua Leader Archie", "Male", ["Hyper Potion", "Full Restore"],
                        [("Dhelmise", 42), ("Golisopod", 43), ("Skraitor", 43), ("Nachtaal", 44), ("Kingdra", 45, "Sitrus Berry")]),
+    # Post-Game: Captain Brack, the Team Ebb captain who would not give up
+    "TRAINER_MATT": ("BRACK", "Aqua Admin", "Aqua Admin M", "Male", ["Full Restore", "Full Restore"],
+                     [("Donnerfalk", 61), ("Nachtaal", 61), ("Pelipper", 62), ("Rochvolt", 62), ("Kingdra", 63, "Sitrus Berry")]),
+    "TRAINER_TABITHA_MOSSDEEP": ("BRACK", "Aqua Admin", "Aqua Admin M", "Male", ["Full Restore", "Full Restore"],
+                                 [("Pelipper", 65), ("Nachtaal", 65), ("Rochvolt", 66), ("Drakfru", 66), ("Golisopod", 67),
+                                  ("Kingdra", 68, "Sitrus Berry")]),
 }
 
 
@@ -120,6 +136,35 @@ OBJECTS = {
         obj("OBJ_EVENT_GFX_ARCHIE", 24, 15, "MOVEMENT_TYPE_FACE_LEFT", "HalunaStory_Atoll_Grauwal"),
         obj("OBJ_EVENT_GFX_MAGMA_MEMBER_F", 25, 14, "MOVEMENT_TYPE_FACE_LEFT", "HalunaStory_Atoll_Marina"),
     ],
+    # Post-Game "Die Sturmflut": FLAG_TEMP_1A hides the chapter's people (set in the maps' OnTransition)
+    "MAP_HALUNA_STURMFELS": [
+        obj("OBJ_EVENT_GFX_AQUA_MEMBER_M", 14, 18, "MOVEMENT_TYPE_LOOK_AROUND", "HalunaStory_Storm_Grunt1",
+            "FLAG_TEMP_1A", "LOCALID_HALUNA_STORM_GRUNT_1", trainer=True, sight=3),
+        obj("OBJ_EVENT_GFX_AQUA_MEMBER_F", 23, 14, "MOVEMENT_TYPE_LOOK_AROUND", "HalunaStory_Storm_Grunt2",
+            "FLAG_TEMP_1A", "LOCALID_HALUNA_STORM_GRUNT_2", trainer=True, sight=3),
+        obj("OBJ_EVENT_GFX_MAGMA_MEMBER_M", 21, 21, "MOVEMENT_TYPE_FACE_UP", "HalunaStory_Storm_Brack",
+            "FLAG_TEMP_1A", "LOCALID_HALUNA_STORM_BRACK"),
+    ],
+    "MAP_HALUNA_MONDGROTTE": [
+        obj("OBJ_EVENT_GFX_AQUA_MEMBER_M", 15, 22, "MOVEMENT_TYPE_FACE_DOWN", "HalunaStory_Moon_Grunt1",
+            "FLAG_TEMP_1A", "LOCALID_HALUNA_MOON_GRUNT_1", trainer=True, sight=4),
+        obj("OBJ_EVENT_GFX_AQUA_MEMBER_F", 8, 9, "MOVEMENT_TYPE_LOOK_AROUND", "HalunaStory_Moon_Grunt2",
+            "FLAG_TEMP_1A", "LOCALID_HALUNA_MOON_GRUNT_2", trainer=True, sight=3),
+        obj("OBJ_EVENT_GFX_AQUA_MEMBER_M", 22, 15, "MOVEMENT_TYPE_LOOK_AROUND", "HalunaStory_Moon_Grunt3",
+            "FLAG_TEMP_1A", "LOCALID_HALUNA_MOON_GRUNT_3", trainer=True, sight=3),
+        obj("OBJ_EVENT_GFX_MAGMA_MEMBER_F", 10, 17, "MOVEMENT_TYPE_FACE_RIGHT", "HalunaStory_Moon_Marina",
+            "FLAG_TEMP_1A", "LOCALID_HALUNA_MOON_MARINA"),
+    ],
+    "MAP_HALUNA_GLASSTRAND": [
+        obj("OBJ_EVENT_GFX_AQUA_MEMBER_F", 13, 12, "MOVEMENT_TYPE_LOOK_AROUND", "HalunaStory_Glass_Grunt1",
+            "FLAG_TEMP_1A", "LOCALID_HALUNA_GLASS_GRUNT_1", trainer=True, sight=3),
+        obj("OBJ_EVENT_GFX_AQUA_MEMBER_M", 9, 14, "MOVEMENT_TYPE_LOOK_AROUND", "HalunaStory_Glass_Grunt2",
+            "FLAG_TEMP_1A", "LOCALID_HALUNA_GLASS_GRUNT_2", trainer=True, sight=3),
+        obj("OBJ_EVENT_GFX_MAGMA_MEMBER_M", 16, 17, "MOVEMENT_TYPE_FACE_UP", "HalunaStory_Glass_Brack",
+            "FLAG_TEMP_1A", "LOCALID_HALUNA_GLASS_BRACK"),
+        obj("OBJ_EVENT_GFX_KYOGRE_ASLEEP", 15, 16, "MOVEMENT_TYPE_FACE_DOWN", "HalunaStory_Glass_Kyogre",
+            "FLAG_TEMP_1B", "LOCALID_HALUNA_GLASS_KYOGRE"),
+    ],
     "MAP_HALUNA_PALMENHAIN": [
         obj("OBJ_EVENT_GFX_WALLY", 18, 11, "MOVEMENT_TYPE_FACE_DOWN", "HalunaStory_Palmenhain_Jonah",
             "FLAG_HALUNA_JONAH_2", "LOCALID_HALUNA_PALMENHAIN_JONAH"),
@@ -128,7 +173,11 @@ OBJECTS = {
 
 
 def objects_for(map_id):
-    return [dict(o) for o in OBJECTS.get(map_id, [])]
+    objs = [dict(o) for o in OBJECTS.get(map_id, [])]
+    for o in objs:
+        if "KYOGRE" in o["graphics_id"]:
+            o["elevation"] = 1   # sleeps in the lagoon
+    return objs
 
 
 # coord triggers: map id -> list of (x, y, script, var, value)
@@ -702,11 +751,18 @@ HalunaStory_Atoll_Grauwal::
 	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
 	setflag FLAG_HALUNA_GRAUWAL_GIFT
 	msgbox HalunaStory_Atoll_Text_GrauwalGift, MSGBOX_DEFAULT
+	msgbox HalunaStory_Atoll_Text_BrackHint, MSGBOX_DEFAULT
 	release
 	end
 
 HalunaStory_Atoll_GrauwalAfter::
+	goto_if_eq VAR_HALUNA_FLOOD, 0, HalunaStory_Atoll_GrauwalHint
 	msgbox HalunaStory_Atoll_Text_GrauwalAfter, MSGBOX_DEFAULT
+	release
+	end
+
+HalunaStory_Atoll_GrauwalHint::
+	msgbox HalunaStory_Atoll_Text_BrackHint, MSGBOX_DEFAULT
 	release
 	end
 
@@ -844,6 +900,330 @@ HalunaStory_Palmenhain_Text_JonahAfter:
 	.string "JONAH: I'm heading to Ember Isle now.\n"
 	.string "They say there are hot springs there!\p"
 	.string "See you soon, {PLAYER}!$"
+@ ---------------------------------------------------------------- Post-Game Kapitel 7-9: Die Sturmflut
+@ Captain Brack refuses to give up. VAR_HALUNA_FLOOD: 0 Sturmfels, 1 Mondgrotte, 2 Glasstrand, 3 done.
+@ FLAG_TEMP_1A hides a chapter's people, FLAG_TEMP_1B hides Kyogre (both set in the maps' OnTransition).
+HalunaStory_HideChapter::
+	setflag FLAG_TEMP_1A
+	return
+
+HalunaStory_HideKyogre::
+	setflag FLAG_TEMP_1B
+	return
+
+HalunaStory_Sturmfels_OnTransition::
+	call_if_unset FLAG_IS_CHAMPION, HalunaStory_HideChapter
+	call_if_ne VAR_HALUNA_FLOOD, 0, HalunaStory_HideChapter
+	end
+
+HalunaStory_Mondgrotte_OnTransition::
+	call_if_ne VAR_HALUNA_FLOOD, 1, HalunaStory_HideChapter
+	end
+
+HalunaStory_Glasstrand_OnTransition::
+	call_if_ne VAR_HALUNA_FLOOD, 2, HalunaStory_HideChapter
+	call_if_lt VAR_HALUNA_FLOOD, 2, HalunaStory_HideKyogre
+	call_if_set FLAG_HALUNA_MET_KYOGRE, HalunaStory_HideKyogre
+	end
+
+@ --- Kapitel 7: Sturmfels
+HalunaStory_Storm_Grunt1::
+	trainerbattle_single TRAINER_GRUNT_SEAFLOOR_CAVERN_1, HalunaStory_Storm_Text_Grunt1Intro, HalunaStory_Storm_Text_GruntDefeat
+	msgbox HalunaStory_Storm_Text_Grunt1Post, MSGBOX_AUTOCLOSE
+	end
+
+HalunaStory_Storm_Grunt2::
+	trainerbattle_single TRAINER_GRUNT_SEAFLOOR_CAVERN_2, HalunaStory_Storm_Text_Grunt2Intro, HalunaStory_Storm_Text_GruntDefeat
+	msgbox HalunaStory_Storm_Text_Grunt2Post, MSGBOX_AUTOCLOSE
+	end
+
+HalunaStory_Storm_Brack::
+	lock
+	faceplayer
+	msgbox HalunaStory_Storm_Text_BrackIntro, MSGBOX_DEFAULT
+	trainerbattle_no_intro TRAINER_MATT, HalunaStory_Storm_Text_BrackDefeat
+	msgbox HalunaStory_Storm_Text_BrackAfter, MSGBOX_DEFAULT
+	closemessage
+	fadescreen FADE_TO_BLACK
+	removeobject LOCALID_HALUNA_STORM_BRACK
+	removeobject LOCALID_HALUNA_STORM_GRUNT_1
+	removeobject LOCALID_HALUNA_STORM_GRUNT_2
+	setflag FLAG_TEMP_1A
+	setvar VAR_HALUNA_FLOOD, 1
+	fadescreen FADE_FROM_BLACK
+	msgbox HalunaStory_Storm_Text_Gone, MSGBOX_DEFAULT
+	release
+	end
+
+HalunaStory_Storm_Text_Grunt1Intro:
+	.string "Team Ebb gave up? Not us!\n"
+	.string "We sail with Captain BRACK!$"
+
+HalunaStory_Storm_Text_GruntDefeat:
+	.string "The storm didn't help me at all…$"
+
+HalunaStory_Storm_Text_Grunt1Post:
+	.string "GRAYWHALE went soft. BRACK says the\n"
+	.string "sea must be tamed, not loved!$"
+
+HalunaStory_Storm_Text_Grunt2Intro:
+	.string "Feel that wind? That's the power of\n"
+	.string "the TIDE STONE shards!$"
+
+HalunaStory_Storm_Text_Grunt2Post:
+	.string "We chipped the shards off the stone\n"
+	.string "before the guardians took it. Hehe!$"
+
+HalunaStory_Storm_Text_BrackIntro:
+	.string "BRACK: So the new CHAMPION comes to\n"
+	.string "visit my little storm.\p"
+	.string "I am Captain BRACK. I sailed under\n"
+	.string "GRAYWHALE for twenty years.\p"
+	.string "He gave up. I did not! With these\n"
+	.string "TIDE STONE shards I call the storms.\p"
+	.string "And soon I'll call something far\n"
+	.string "bigger than a storm!$"
+
+HalunaStory_Storm_Text_BrackDefeat:
+	.string "Hmph. The wind has turned…\n"
+	.string "for now.$"
+
+HalunaStory_Storm_Text_BrackAfter:
+	.string "BRACK: The shards are still too weak.\n"
+	.string "They need the light of the full moon.\p"
+	.string "Crew! Set sail for the Moon Grotto!$"
+
+HalunaStory_Storm_Text_Gone:
+	.string "Captain BRACK and his crew sailed off\n"
+	.string "towards Pearlton and the Moon Grotto!$"
+
+@ --- Kapitel 8: Mondgrotte
+HalunaStory_Moon_Grunt1::
+	trainerbattle_single TRAINER_GRUNT_SEAFLOOR_CAVERN_3, HalunaStory_Moon_Text_Grunt1Intro, HalunaStory_Moon_Text_GruntDefeat
+	msgbox HalunaStory_Moon_Text_Grunt1Post, MSGBOX_AUTOCLOSE
+	end
+
+HalunaStory_Moon_Grunt2::
+	trainerbattle_single TRAINER_GRUNT_SEAFLOOR_CAVERN_4, HalunaStory_Moon_Text_Grunt2Intro, HalunaStory_Moon_Text_GruntDefeat
+	msgbox HalunaStory_Moon_Text_Grunt2Post, MSGBOX_AUTOCLOSE
+	end
+
+HalunaStory_Moon_Grunt3::
+	trainerbattle_single TRAINER_GRUNT_SEAFLOOR_CAVERN_5, HalunaStory_Moon_Text_Grunt3Intro, HalunaStory_Moon_Text_GruntDefeat
+	msgbox HalunaStory_Moon_Text_Grunt3Post, MSGBOX_AUTOCLOSE
+	end
+
+HalunaStory_Moon_Marina::
+	lock
+	faceplayer
+	goto_if_not_defeated TRAINER_GRUNT_SEAFLOOR_CAVERN_3, HalunaStory_Moon_MarinaWait
+	goto_if_not_defeated TRAINER_GRUNT_SEAFLOOR_CAVERN_4, HalunaStory_Moon_MarinaWait
+	goto_if_not_defeated TRAINER_GRUNT_SEAFLOOR_CAVERN_5, HalunaStory_Moon_MarinaWait
+	msgbox HalunaStory_Moon_Text_MarinaDone, MSGBOX_DEFAULT
+	special HealPlayerParty
+	msgbox HalunaStory_Moon_Text_MarinaHeal, MSGBOX_DEFAULT
+	closemessage
+	fadescreen FADE_TO_BLACK
+	removeobject LOCALID_HALUNA_MOON_MARINA
+	removeobject LOCALID_HALUNA_MOON_GRUNT_1
+	removeobject LOCALID_HALUNA_MOON_GRUNT_2
+	removeobject LOCALID_HALUNA_MOON_GRUNT_3
+	setflag FLAG_TEMP_1A
+	setvar VAR_HALUNA_FLOOD, 2
+	fadescreen FADE_FROM_BLACK
+	release
+	end
+
+HalunaStory_Moon_MarinaWait::
+	msgbox HalunaStory_Moon_Text_MarinaWait, MSGBOX_DEFAULT
+	release
+	end
+
+HalunaStory_Moon_Text_Grunt1Intro:
+	.string "The Captain is busy at the moon lake.\n"
+	.string "No visitors!$"
+
+HalunaStory_Moon_Text_GruntDefeat:
+	.string "Not even the moon is on our side…$"
+
+HalunaStory_Moon_Text_Grunt1Post:
+	.string "At full moon the shards drink up the\n"
+	.string "moonlight. Then they glow blue!$"
+
+HalunaStory_Moon_Text_Grunt2Intro:
+	.string "You beat us at Stormrock? That was\n"
+	.string "just a little drizzle!$"
+
+HalunaStory_Moon_Text_Grunt2Post:
+	.string "The Clefairy ran away when we came.\n"
+	.string "I kind of feel bad about it…$"
+
+HalunaStory_Moon_Text_Grunt3Intro:
+	.string "The shards are almost full!\n"
+	.string "You're too late, CHAMPION!$"
+
+HalunaStory_Moon_Text_Grunt3Post:
+	.string "Something sleeps in the lagoon at\n"
+	.string "Glass Beach. Something ancient…$"
+
+HalunaStory_Moon_Text_MarinaWait:
+	.string "MARINA: {PLAYER}! I followed BRACK's\n"
+	.string "boats here.\p"
+	.string "Three of his crew are still in the\n"
+	.string "grotto. I can't battle them all alone.\p"
+	.string "Please drive them out. Then come back\n"
+	.string "to me!$"
+
+HalunaStory_Moon_Text_MarinaDone:
+	.string "MARINA: You did it! But we're too\n"
+	.string "late… BRACK already left.\p"
+	.string "The shards soaked up the moonlight.\n"
+	.string "He wants to use them at Glass Beach.\p"
+	.string "An ancient Pokémon of the sea sleeps\n"
+	.string "in the warm lagoon there.\p"
+	.string "If BRACK wakes it in anger, a flood\n"
+	.string "will swallow the islands!\p"
+	.string "Here, let me look after your Pokémon\n"
+	.string "first.$"
+
+HalunaStory_Moon_Text_MarinaHeal:
+	.string "Your Pokémon are fully healed!\p"
+	.string "MARINA: Glass Beach lies south of\n"
+	.string "Route 2. I'll tell the Captain.\l"
+	.string "Hurry, {PLAYER}!$"
+
+@ --- Kapitel 9: Glasstrand
+HalunaStory_Glass_Grunt1::
+	trainerbattle_single TRAINER_GRUNT_WEATHER_INST_1, HalunaStory_Glass_Text_Grunt1Intro, HalunaStory_Glass_Text_GruntDefeat
+	msgbox HalunaStory_Glass_Text_Grunt1Post, MSGBOX_AUTOCLOSE
+	end
+
+HalunaStory_Glass_Grunt2::
+	trainerbattle_single TRAINER_GRUNT_WEATHER_INST_2, HalunaStory_Glass_Text_Grunt2Intro, HalunaStory_Glass_Text_GruntDefeat
+	msgbox HalunaStory_Glass_Text_Grunt2Post, MSGBOX_AUTOCLOSE
+	end
+
+HalunaStory_Glass_Brack::
+	lock
+	faceplayer
+	msgbox HalunaStory_Glass_Text_BrackIntro, MSGBOX_DEFAULT
+	trainerbattle_no_intro TRAINER_TABITHA_MOSSDEEP, HalunaStory_Glass_Text_BrackDefeat
+	msgbox HalunaStory_Glass_Text_BrackAfter, MSGBOX_DEFAULT
+	closemessage
+	waitse
+	playmoncry SPECIES_KYOGRE, CRY_MODE_ENCOUNTER
+	waitmoncry
+	msgbox HalunaStory_Glass_Text_Stirs, MSGBOX_DEFAULT
+	closemessage
+	fadescreen FADE_TO_BLACK
+	removeobject LOCALID_HALUNA_GLASS_BRACK
+	removeobject LOCALID_HALUNA_GLASS_GRUNT_1
+	removeobject LOCALID_HALUNA_GLASS_GRUNT_2
+	setflag FLAG_TEMP_1A
+	setvar VAR_HALUNA_FLOOD, 3
+	fadescreen FADE_FROM_BLACK
+	msgbox HalunaStory_Glass_Text_Graywhale, MSGBOX_DEFAULT
+	giveitem ITEM_BLUE_ORB
+	setflag FLAG_HALUNA_BLUE_ORB
+	msgbox HalunaStory_Glass_Text_GraywhaleAfter, MSGBOX_DEFAULT
+	release
+	end
+
+HalunaStory_Glass_Kyogre::
+	lock
+	goto_if_lt VAR_HALUNA_FLOOD, 3, HalunaStory_Glass_KyogreSleeps
+	waitse
+	playmoncry SPECIES_KYOGRE, CRY_MODE_ENCOUNTER
+	delay 40
+	waitmoncry
+	setwildbattle SPECIES_KYOGRE, 70
+	setflag FLAG_SYS_CTRL_OBJ_DELETE
+	dowildbattle
+	clearflag FLAG_SYS_CTRL_OBJ_DELETE
+	specialvar VAR_RESULT, GetBattleOutcome
+	goto_if_eq VAR_RESULT, B_OUTCOME_RAN, HalunaStory_Glass_KyogreStay
+	goto_if_eq VAR_RESULT, B_OUTCOME_PLAYER_TELEPORTED, HalunaStory_Glass_KyogreStay
+	setflag FLAG_HALUNA_MET_KYOGRE
+	goto Common_EventScript_RemoveStaticPokemon
+	end
+
+HalunaStory_Glass_KyogreStay::
+	release
+	end
+
+HalunaStory_Glass_KyogreSleeps::
+	msgbox HalunaStory_Glass_Text_KyogreSleeps, MSGBOX_DEFAULT
+	release
+	end
+
+HalunaStory_Glass_Text_Grunt1Intro:
+	.string "The Captain is about to wake it up!\n"
+	.string "Stay back!$"
+
+HalunaStory_Glass_Text_GruntDefeat:
+	.string "This is the end of Team Ebb…$"
+
+HalunaStory_Glass_Text_Grunt1Post:
+	.string "Maybe GRAYWHALE was right after all…$"
+
+HalunaStory_Glass_Text_Grunt2Intro:
+	.string "One more step and you'll be swimming\n"
+	.string "home, CHAMPION!$"
+
+HalunaStory_Glass_Text_Grunt2Post:
+	.string "The ash in my eyes… I mean, I'm not\n"
+	.string "crying!$"
+
+HalunaStory_Glass_Text_KyogreSleeps:
+	.string "A gigantic Pokémon is sleeping deep in\n"
+	.string "the warm lagoon…$"
+
+HalunaStory_Glass_Text_BrackIntro:
+	.string "BRACK: Look, CHAMPION! The ancient\n"
+	.string "ruler of the sea sleeps right there.\p"
+	.string "The moon-charged shards will wake it.\n"
+	.string "Then it will obey me alone!\p"
+	.string "The seas will rise or fall as I\n"
+	.string "command. No more storms, no more\l"
+	.string "sunken ships!\p"
+	.string "I won't let you stop me now!$"
+
+HalunaStory_Glass_Text_BrackDefeat:
+	.string "The shards… they're slipping away!$"
+
+HalunaStory_Glass_Text_BrackAfter:
+	.string "BRACK: No… The shards are flying into\n"
+	.string "the lagoon on their own!$"
+
+HalunaStory_Glass_Text_Stirs:
+	.string "The water of the lagoon begins to\n"
+	.string "swirl… Something is waking up!$"
+
+HalunaStory_Glass_Text_Graywhale:
+	.string "Captain GRAYWHALE's boat lands on the\n"
+	.string "beach. His crew leads BRACK away.\p"
+	.string "GRAYWHALE: BRACK was my best sailor.\n"
+	.string "I taught him to fight the sea.\p"
+	.string "That was my mistake, not his. We'll\n"
+	.string "plant coral together from now on.\p"
+	.string "The shards fused into this orb. It\n"
+	.string "belongs to the one the sea trusts.$"
+
+HalunaStory_Glass_Text_GraywhaleAfter:
+	.string "GRAYWHALE: The ancient one in the\n"
+	.string "lagoon is awake, but calm.\p"
+	.string "Go to it, CHAMPION. If you hold the\n"
+	.string "BLUE ORB, it may remember its true\l"
+	.string "strength.$"
+
+HalunaStory_Atoll_Text_BrackHint:
+	.string "GRAYWHALE: One more thing. Not all of\n"
+	.string "my crew gave up.\p"
+	.string "Captain BRACK chipped shards off the\n"
+	.string "TIDE STONE and sailed away.\p"
+	.string "Storms have been raging over Stormrock\n"
+	.string "ever since. South of Route 2, past\l"
+	.string "Route 11. Please stop him!$"
 """
 
 

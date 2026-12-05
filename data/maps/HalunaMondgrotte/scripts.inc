@@ -1,4 +1,5 @@
 HalunaMondgrotte_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, HalunaStory_Mondgrotte_OnTransition
 	.byte 0
 
 HalunaMondgrotte_EventScript_Psychic::

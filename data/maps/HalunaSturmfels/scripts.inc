@@ -1,4 +1,5 @@
 HalunaSturmfels_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, HalunaStory_Sturmfels_OnTransition
 	.byte 0
 
 HalunaSturmfels_EventScript_Scientist::

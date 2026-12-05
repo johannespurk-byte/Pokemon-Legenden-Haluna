@@ -94,8 +94,8 @@
 #define FLAG_HALUNA_DEXNAV_GET 0x45 // Haluna DexNav: received from Professor Marino (start menu entry)
 #define FLAG_HALUNA_DEXNAV_DETECTOR 0x46 // Haluna DexNav: hidden Pokemon can be found
 #define FLAG_HALUNA_TERA_ORB_CHARGED 0x47 // Haluna: the Tera Orb is charged (refills when the party is healed)
-#define FLAG_UNUSED_0x048    0x48 // Unused Flag
-#define FLAG_UNUSED_0x049    0x49 // Unused Flag
+#define FLAG_HALUNA_MET_KYOGRE 0x48 // Haluna post-game story: Kyogre in the Glasstrand lagoon caught or beaten
+#define FLAG_HALUNA_BLUE_ORB 0x49 // Haluna post-game story: Blue Orb received from Graywhale at Glasstrand
 #define FLAG_UNUSED_0x04A    0x4A // Unused Flag
 #define FLAG_UNUSED_0x04B    0x4B // Unused Flag
 #define FLAG_UNUSED_0x04C    0x4C // Unused Flag

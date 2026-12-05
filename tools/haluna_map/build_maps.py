@@ -3378,6 +3378,7 @@ def mondgrotte():
 
 
 MONDGROTTE_SCRIPTS = """HalunaMondgrotte_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, HalunaStory_Mondgrotte_OnTransition
 	.byte 0
 
 HalunaMondgrotte_EventScript_Psychic::
@@ -3709,6 +3710,7 @@ def sturmfels():
 
 
 STURMFELS_SCRIPTS = """HalunaSturmfels_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, HalunaStory_Sturmfels_OnTransition
 	.byte 0
 
 HalunaSturmfels_EventScript_Scientist::
@@ -3844,6 +3846,7 @@ def glasstrand():
 
 
 GLASSTRAND_SCRIPTS = """HalunaGlasstrand_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, HalunaStory_Glasstrand_OnTransition
 	.byte 0
 
 HalunaGlasstrand_EventScript_Camper::
