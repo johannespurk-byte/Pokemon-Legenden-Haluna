@@ -630,6 +630,7 @@ PALMENHAIN_SCRIPTS = """HalunaPalmenhain_MapScripts::
 
 HalunaPalmenhain_OnTransition:
 	setflag FLAG_VISITED_HALUNA_PALMENHAIN
+	call HalunaStory_Palmenhain_Tourney
 	end
 
 HalunaPalmenhain_EventScript_TownSign::
@@ -1887,6 +1888,7 @@ FALLHOEHE_SCRIPTS = """HalunaFallhoehe_MapScripts::
 
 HalunaFallhoehe_OnTransition:
 	setflag FLAG_VISITED_HALUNA_FALLHOEHE
+	call HalunaStory_Fallhoehe_Tourney
 	end
 
 HalunaFallhoehe_EventScript_TownSign::
@@ -3185,6 +3187,7 @@ PERLENDORF_SCRIPTS = """HalunaPerlendorf_MapScripts::
 
 HalunaPerlendorf_OnTransition:
 	setflag FLAG_VISITED_HALUNA_PERLENDORF
+	call HalunaStory_Perlendorf_Tourney
 	end
 
 HalunaPerlendorf_EventScript_TownSign::

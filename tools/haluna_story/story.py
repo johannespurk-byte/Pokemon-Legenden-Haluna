@@ -87,6 +87,25 @@ LEADERS = {
     "TRAINER_WALLY_VR_3": ("SILAS", "Ruin Maniac", "Ruin Maniac", "Male", ["Full Restore", "Full Restore", "Full Restore"],
                            [("Duenkrab", 76), ("Kristoll", 76), ("Staubspuk", 77), ("Garchomp", 77), ("Glimmora", 77),
                             ("Tyranitar", 78, "Sitrus Berry")]),
+    # Post-Game 5 "Turnier der Inselkoenige": rematches with the six kings without a post-game role
+    "TRAINER_ROXANNE_2": ("KORALIA", "Island Queen", "Leader Roxanne", "Female", ["Full Restore", "Full Restore"],
+                          [("Korallon", 76), ("Golisopod", 76), ("Toxapex", 77), ("Araquanid", 77), ("Clawitzer", 77),
+                           ("Wishiwashi", 78, "Sitrus Berry")]),
+    "TRAINER_BRAWLY_2": ("SANDRO", "Leader", "Leader Brawly", "Male", ["Full Restore", "Full Restore"],
+                         [("Krookodile", 76), ("Hippowdon", 76), ("Gliscor", 77), ("Mudsdale", 77), ("Sandaconda", 77),
+                          ("Excadrill", 78, "Sitrus Berry")]),
+    "TRAINER_WINONA_2": ("FALKO", "Leader", "Leader Winona", "Male", ["Full Restore", "Full Restore"],
+                         [("Corviknight", 77), ("Brandor", 77), ("Hawlucha", 77), ("Oricorio", 78), ("Donnerfalk", 78),
+                          ("Toucannon", 79, "Sitrus Berry")]),
+    "TRAINER_NORMAN_2": ("ROCCO", "Leader", "Leader Norman", "Male", ["Full Restore", "Full Restore"],
+                         [("Garganacl", 77), ("Glimmora", 77), ("Kristoll", 78), ("Duenkrab", 78), ("Carbink", 78),
+                          ("Lycanroc", 79, "Sitrus Berry")]),
+    "TRAINER_TATE_AND_LIZA_2": ("SELENE", "Island Queen", "Leader Tate And Liza", "Female", ["Full Restore", "Full Restore", "Full Restore"],
+                                [("Oranguru", 78), ("Honustar", 78), ("Nautilor", 78), ("Hatterene", 79), ("Alakazam", 79),
+                                 ("Espathra", 80, "Sitrus Berry")]),
+    "TRAINER_JUAN_2": ("PERLA", "Island Queen", "Leader Juan", "Female", ["Full Restore", "Full Restore", "Full Restore"],
+                       [("Tinkaton", 78), ("Hulala", 78), ("Florges", 79), ("Sirupfee", 79), ("Togekiss", 79),
+                        ("Sylveon", 80, "Sitrus Berry")]),
 }
 
 
@@ -242,6 +261,24 @@ OBJECTS = {
     "MAP_HALUNA_PALMENHAIN": [
         obj("OBJ_EVENT_GFX_WALLY", 18, 11, "MOVEMENT_TYPE_FACE_DOWN", "HalunaStory_Palmenhain_Jonah",
             "FLAG_HALUNA_JONAH_2", "LOCALID_HALUNA_PALMENHAIN_JONAH"),
+        # Post-Game 5, chapter 19
+        obj("OBJ_EVENT_GFX_ROXANNE", 12, 10, "MOVEMENT_TYPE_FACE_DOWN", "HalunaStory_Tourney_Round1",
+            "FLAG_TEMP_1A", "LOCALID_HALUNA_TOURNEY_KORALIA"),
+        obj("OBJ_EVENT_GFX_BRAWLY", 14, 10, "MOVEMENT_TYPE_FACE_DOWN", "HalunaStory_Tourney_Round1",
+            "FLAG_TEMP_1A", "LOCALID_HALUNA_TOURNEY_SANDRO"),
+    ],
+    # Post-Game 5 "Turnier der Inselkoenige": FLAG_TEMP_1A hides the round's two kings
+    "MAP_HALUNA_FALLHOEHE": [
+        obj("OBJ_EVENT_GFX_WINONA", 17, 21, "MOVEMENT_TYPE_FACE_DOWN", "HalunaStory_Tourney_Round2",
+            "FLAG_TEMP_1A", "LOCALID_HALUNA_TOURNEY_FALKO"),
+        obj("OBJ_EVENT_GFX_NORMAN", 19, 21, "MOVEMENT_TYPE_FACE_DOWN", "HalunaStory_Tourney_Round2",
+            "FLAG_TEMP_1A", "LOCALID_HALUNA_TOURNEY_ROCCO"),
+    ],
+    "MAP_HALUNA_PERLENDORF": [
+        obj("OBJ_EVENT_GFX_TATE", 11, 17, "MOVEMENT_TYPE_FACE_DOWN", "HalunaStory_Tourney_Round3",
+            "FLAG_TEMP_1A", "LOCALID_HALUNA_TOURNEY_SELENE"),
+        obj("OBJ_EVENT_GFX_JUAN", 13, 17, "MOVEMENT_TYPE_FACE_DOWN", "HalunaStory_Tourney_Round3",
+            "FLAG_TEMP_1A", "LOCALID_HALUNA_TOURNEY_PERLA"),
     ],
 }
 
@@ -1969,11 +2006,201 @@ HalunaStory_Treasure_Text_Silas2After:
 	.string "treasure to sell.\p"
 	.string "I found this stone in the crystal.\n"
 	.string "I think it belongs with the heart.\l"
-	.string "Take it.$"
+	.string "Take it.\p"
+	.string "Oh, and the six Island Kings are\n"
+	.string "holding a tournament. They're\l"
+	.string "waiting for you in PALMGROVE.$"
 
 HalunaStory_Treasure_Text_Silas2Appears:
 	.string "The crystal wall cracks open… A\n"
 	.string "sparkling Pokémon floats out!$"
+@ ---------------------------------------------------------------- Post-Game Kapitel 19-21: Turnier der Inselkoenige
+@ The six kings without a post-game role battle the Champion in pairs. VAR_HALUNA_TOURNEY: 0 Palmenhain
+@ (after the treasure hunt), 1 Fallhoehe, 2 Perlendorf, 3 done. FLAG_TEMP_1A hides the round's kings.
+HalunaStory_HideTourneyKings::
+	setflag FLAG_TEMP_1A
+	return
+
+HalunaStory_Palmenhain_Tourney::
+	call_if_lt VAR_HALUNA_TREASURE, 4, HalunaStory_HideTourneyKings
+	call_if_ne VAR_HALUNA_TOURNEY, 0, HalunaStory_HideTourneyKings
+	return
+
+HalunaStory_Fallhoehe_Tourney::
+	call_if_ne VAR_HALUNA_TOURNEY, 1, HalunaStory_HideTourneyKings
+	return
+
+HalunaStory_Perlendorf_Tourney::
+	call_if_ne VAR_HALUNA_TOURNEY, 2, HalunaStory_HideTourneyKings
+	return
+
+HalunaStory_Tourney_Round1::
+	lock
+	faceplayer
+	msgbox HalunaStory_Tourney_Text_KoraliaIntro, MSGBOX_DEFAULT
+	trainerbattle_no_intro TRAINER_ROXANNE_2, HalunaStory_Tourney_Text_KoraliaDefeat
+	msgbox HalunaStory_Tourney_Text_KoraliaAfter, MSGBOX_DEFAULT
+	msgbox HalunaStory_Tourney_Text_SandroIntro, MSGBOX_DEFAULT
+	trainerbattle_no_intro TRAINER_BRAWLY_2, HalunaStory_Tourney_Text_SandroDefeat
+	msgbox HalunaStory_Tourney_Text_SandroAfter, MSGBOX_DEFAULT
+	giveitem ITEM_RARE_CANDY, 3
+	closemessage
+	fadescreen FADE_TO_BLACK
+	removeobject LOCALID_HALUNA_TOURNEY_KORALIA
+	removeobject LOCALID_HALUNA_TOURNEY_SANDRO
+	setflag FLAG_TEMP_1A
+	setvar VAR_HALUNA_TOURNEY, 1
+	fadescreen FADE_FROM_BLACK
+	release
+	end
+
+HalunaStory_Tourney_Round2::
+	lock
+	faceplayer
+	msgbox HalunaStory_Tourney_Text_FalkoIntro, MSGBOX_DEFAULT
+	trainerbattle_no_intro TRAINER_WINONA_2, HalunaStory_Tourney_Text_FalkoDefeat
+	msgbox HalunaStory_Tourney_Text_FalkoAfter, MSGBOX_DEFAULT
+	msgbox HalunaStory_Tourney_Text_RoccoIntro, MSGBOX_DEFAULT
+	trainerbattle_no_intro TRAINER_NORMAN_2, HalunaStory_Tourney_Text_RoccoDefeat
+	msgbox HalunaStory_Tourney_Text_RoccoAfter, MSGBOX_DEFAULT
+	giveitem ITEM_BOTTLE_CAP, 3
+	closemessage
+	fadescreen FADE_TO_BLACK
+	removeobject LOCALID_HALUNA_TOURNEY_FALKO
+	removeobject LOCALID_HALUNA_TOURNEY_ROCCO
+	setflag FLAG_TEMP_1A
+	setvar VAR_HALUNA_TOURNEY, 2
+	fadescreen FADE_FROM_BLACK
+	release
+	end
+
+HalunaStory_Tourney_Round3::
+	lock
+	faceplayer
+	msgbox HalunaStory_Tourney_Text_SeleneIntro, MSGBOX_DEFAULT
+	trainerbattle_no_intro TRAINER_TATE_AND_LIZA_2, HalunaStory_Tourney_Text_SeleneDefeat
+	msgbox HalunaStory_Tourney_Text_SeleneAfter, MSGBOX_DEFAULT
+	msgbox HalunaStory_Tourney_Text_PerlaIntro, MSGBOX_DEFAULT
+	trainerbattle_no_intro TRAINER_JUAN_2, HalunaStory_Tourney_Text_PerlaDefeat
+	msgbox HalunaStory_Tourney_Text_PerlaAfter, MSGBOX_DEFAULT
+	msgbox HalunaStory_Tourney_Text_Crown, MSGBOX_DEFAULT
+	giveitem ITEM_SHINY_CHARM
+	giveitem ITEM_MASTER_BALL
+	closemessage
+	fadescreen FADE_TO_BLACK
+	removeobject LOCALID_HALUNA_TOURNEY_SELENE
+	removeobject LOCALID_HALUNA_TOURNEY_PERLA
+	setflag FLAG_TEMP_1A
+	setvar VAR_HALUNA_TOURNEY, 3
+	fadescreen FADE_FROM_BLACK
+	msgbox HalunaStory_Tourney_Text_End, MSGBOX_DEFAULT
+	release
+	end
+
+HalunaStory_Tourney_Text_KoraliaIntro:
+	.string "KORALIA: {PLAYER}! Welcome to the\n"
+	.string "Tournament of the Island Kings!\p"
+	.string "Six of us never got a rematch with\n"
+	.string "the new CHAMPION. That ends today.\p"
+	.string "Three rounds on three islands, two\n"
+	.string "kings each round. No breaks!\p"
+	.string "SANDRO and I are the first round.\n"
+	.string "The tide is coming in. Ready?$"
+
+HalunaStory_Tourney_Text_KoraliaDefeat:
+	.string "Washed away like sand at high tide!$"
+
+HalunaStory_Tourney_Text_KoraliaAfter:
+	.string "KORALIA: You've grown so much since\n"
+	.string "your first badge. I'm proud of you!$"
+
+HalunaStory_Tourney_Text_SandroIntro:
+	.string "SANDRO: My turn! Don't even think\n"
+	.string "about healing up.\p"
+	.string "The ground of Ashvale has made my\n"
+	.string "Pokémon hard as stone. Let's go!$"
+
+HalunaStory_Tourney_Text_SandroDefeat:
+	.string "The ground… just gave way.$"
+
+HalunaStory_Tourney_Text_SandroAfter:
+	.string "SANDRO: Round one goes to you!\p"
+	.string "FALKO and ROCCO wait for round two\n"
+	.string "in FALLTOP. Take this for the road.$"
+
+HalunaStory_Tourney_Text_FalkoIntro:
+	.string "FALKO: There you are! The wind told\n"
+	.string "me you beat KORALIA and SANDRO.\p"
+	.string "Up here by the falls, my birds fly\n"
+	.string "faster than anywhere. Round two!$"
+
+HalunaStory_Tourney_Text_FalkoDefeat:
+	.string "Grounded… by a CHAMPION.$"
+
+HalunaStory_Tourney_Text_FalkoAfter:
+	.string "FALKO: The wind is on your side.\n"
+	.string "But ROCCO doesn't care about wind.$"
+
+HalunaStory_Tourney_Text_RoccoIntro:
+	.string "ROCCO: Rock does not move. Rock does\n"
+	.string "not give way.\p"
+	.string "I've waited a long time for this.\n"
+	.string "Show me if you can crack it!$"
+
+HalunaStory_Tourney_Text_RoccoDefeat:
+	.string "Cracked. Clean through.$"
+
+HalunaStory_Tourney_Text_RoccoAfter:
+	.string "ROCCO: Hmph. Good battle.\p"
+	.string "The final round is in PEARLTON.\n"
+	.string "SELENE and PERLA are waiting.\l"
+	.string "Here, you've earned these.$"
+
+HalunaStory_Tourney_Text_SeleneIntro:
+	.string "SELENE: I saw you coming in the\n"
+	.string "stars, {PLAYER}.\p"
+	.string "Four kings have fallen. Only two of\n"
+	.string "us are left. The final round!\p"
+	.string "I already know how this ends…\n"
+	.string "But I want to feel it myself!$"
+
+HalunaStory_Tourney_Text_SeleneDefeat:
+	.string "The stars were right after all.$"
+
+HalunaStory_Tourney_Text_SeleneAfter:
+	.string "SELENE: Go on. PERLA has been\n"
+	.string "looking forward to this all day.$"
+
+HalunaStory_Tourney_Text_PerlaIntro:
+	.string "PERLA: The last battle of the\n"
+	.string "tournament! How beautiful!\p"
+	.string "I was the last badge on your way to\n"
+	.string "the league. Now I'm the last king\l"
+	.string "on your way to the crown.\p"
+	.string "Let's make it shine!$"
+
+HalunaStory_Tourney_Text_PerlaDefeat:
+	.string "Like a pearl… you shine brightest.$"
+
+HalunaStory_Tourney_Text_PerlaAfter:
+	.string "PERLA: That's it! All six kings\n"
+	.string "beaten in a row!$"
+
+HalunaStory_Tourney_Text_Crown:
+	.string "SELENE: By the old law of HALUNA,\n"
+	.string "whoever beats all the kings wins\l"
+	.string "the CROWN OF ALL ISLANDS.\p"
+	.string "PERLA: Take these as a sign of the\n"
+	.string "crown. You've earned them!$"
+
+HalunaStory_Tourney_Text_End:
+	.string "PERLA: KORALIA, SANDRO, FALKO and\n"
+	.string "ROCCO are already celebrating at\l"
+	.string "the beach. Everyone is so proud!\p"
+	.string "SELENE: The archipelago is safe,\n"
+	.string "the legends are at peace…\p"
+	.string "And it's all thanks to you,\n"
+	.string "{PLAYER}. Thank you!$"
 """
 
 

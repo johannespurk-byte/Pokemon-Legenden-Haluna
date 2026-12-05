@@ -4,6 +4,7 @@ HalunaFallhoehe_MapScripts::
 
 HalunaFallhoehe_OnTransition:
 	setflag FLAG_VISITED_HALUNA_FALLHOEHE
+	call HalunaStory_Fallhoehe_Tourney
 	end
 
 HalunaFallhoehe_EventScript_TownSign::

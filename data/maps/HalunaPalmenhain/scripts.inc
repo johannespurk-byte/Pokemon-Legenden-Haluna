@@ -4,6 +4,7 @@ HalunaPalmenhain_MapScripts::
 
 HalunaPalmenhain_OnTransition:
 	setflag FLAG_VISITED_HALUNA_PALMENHAIN
+	call HalunaStory_Palmenhain_Tourney
 	end
 
 HalunaPalmenhain_EventScript_TownSign::

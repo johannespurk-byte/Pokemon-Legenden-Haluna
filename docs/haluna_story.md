@@ -41,6 +41,9 @@ Die Story wird Kapitel für Kapitel eingebaut. Fortschritt steht in `VAR_HALUNA_
 | 16 (Post-Game) | Sternenatoll / Dünenposten | „Die Schatzkarte“: Marina gibt dir das erste Stück von Grauwals Schatzkarte zum KRISTALLHERZ. In Dünenposten gräbt Schatzjäger Silas, und du gewinnst im Kampf sein Stück (Lv. 72–74). `VAR_HALUNA_TREASURE` 0 → 1 → 2. | gebaut |
 | 17 (Post-Game) | Lianendorf | Inselkönigin Flora hütet das letzte Kartenstück und gibt es erst nach einem Rückkampf her (Lv. 74–76). 2 → 3. | gebaut |
 | 18 (Post-Game) | Kristallkammer der Salzhöhle | Silas hat sich schon zur Kristallwand durchgegraben. Nach dem letzten Kampf (Lv. 76–78) schenkt er dir das Diancit, und Diancie (Lv. 70) schwebt aus dem Kristall. 3 → 4. | gebaut |
+| 19 (Post-Game) | Palmenhain | „Turnier der Inselkönige“: Nach der Schatzsuche lädt Silas dich ein. Koralia und Sandro kämpfen nacheinander gegen dich, ohne Heilpause (Lv. 76–78). Belohnung: 3 Sonderbonbons. `VAR_HALUNA_TOURNEY` 0 → 1. | gebaut |
+| 20 (Post-Game) | Fallhöhe | Runde zwei: Falko und Rocco direkt hintereinander (Lv. 77–79). Belohnung: 3 Silberkronkorken. 1 → 2. | gebaut |
+| 21 (Post-Game) | Perlendorf | Finale: Selene und Perla (Lv. 78–80). Wer alle sechs Könige besiegt, erhält die „Krone aller Inseln“: Schillerpin und Meisterball. Abschluss der Post-Game-Story. 2 → 3. | gebaut |
 
 ## Namen im Spiel (Englisch)
 

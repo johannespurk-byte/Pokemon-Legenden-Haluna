@@ -4,6 +4,7 @@ HalunaPerlendorf_MapScripts::
 
 HalunaPerlendorf_OnTransition:
 	setflag FLAG_VISITED_HALUNA_PERLENDORF
+	call HalunaStory_Perlendorf_Tourney
 	end
 
 HalunaPerlendorf_EventScript_TownSign::

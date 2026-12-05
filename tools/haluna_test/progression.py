@@ -649,6 +649,10 @@ GOALS = [
     ("Treasure 18: Silas beaten in the Crystal Chamber", lambda s, m: s.var("VAR_HALUNA_TREASURE") >= 4),
     ("Treasure 18: Diancite", lambda s, m: "ITEM_DIANCITE" in s.items),
     ("Treasure 18: Diancie", lambda s, m: "FLAG_HALUNA_MET_DIANCIE" in s.flags),
+    ("Tourney 19: Koralia and Sandro beaten in Palmgrove", lambda s, m: s.var("VAR_HALUNA_TOURNEY") >= 1),
+    ("Tourney 20: Falko and Rocco beaten in Falltop", lambda s, m: s.var("VAR_HALUNA_TOURNEY") >= 2),
+    ("Tourney 21: Selene and Perla beaten in Pearlton", lambda s, m: s.var("VAR_HALUNA_TOURNEY") >= 3),
+    ("Tourney 21: Shiny Charm", lambda s, m: "ITEM_SHINY_CHARM" in s.items),
 ]
 
 

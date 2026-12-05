@@ -35,7 +35,7 @@ HalunaStory_Treasure_Text_Silas2Defeat
 Meine Schaufel… zittert.
 
 HalunaStory_Treasure_Text_Silas2After
-SILAS: Du hast gewonnen. Und ehrlich gesagt…\pAls ich das Leuchten sah, wusste ich: Das ist kein Schatz zum Verkaufen.\pDiesen Stein habe ich im Kristall gefunden. Ich glaube, er gehört zum Herz. Nimm ihn.
+SILAS: Du hast gewonnen. Und ehrlich gesagt…\pAls ich das Leuchten sah, wusste ich: Das ist kein Schatz zum Verkaufen.\pDiesen Stein habe ich im Kristall gefunden. Ich glaube, er gehört zum Herz. Nimm ihn.\pÜbrigens: Die sechs Inselkönige veranstalten ein Turnier. Sie warten in PALMENHAIN auf dich.
 
 HalunaStory_Treasure_Text_Silas2Appears
 Die Kristallwand bricht auf… Ein funkelndes Pokémon schwebt heraus!

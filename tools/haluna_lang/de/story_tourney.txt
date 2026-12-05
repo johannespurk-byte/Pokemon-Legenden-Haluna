@@ -1,0 +1,59 @@
+HalunaStory_Tourney_Text_KoraliaIntro
+KORALIA: {PLAYER}! Willkommen beim Turnier der Inselkönige!\pSechs von uns hatten noch keine Revanche gegen den neuen CHAMPION. Das ändert sich heute.\pDrei Runden auf drei Inseln, zwei Könige pro Runde. Ohne Pause!\pSANDRO und ich sind die erste Runde. Die Flut kommt. Bereit?
+
+HalunaStory_Tourney_Text_KoraliaDefeat
+Weggespült wie Sand bei Flut!
+
+HalunaStory_Tourney_Text_KoraliaAfter
+KORALIA: Du bist so gewachsen seit deinem ersten Orden. Ich bin stolz auf dich!
+
+HalunaStory_Tourney_Text_SandroIntro
+SANDRO: Jetzt ich! Ans Heilen brauchst du gar nicht erst zu denken.\pDer Boden von Aschental hat meine Pokémon hart wie Stein gemacht. Los geht's!
+
+HalunaStory_Tourney_Text_SandroDefeat
+Der Boden… hat einfach nachgegeben.
+
+HalunaStory_Tourney_Text_SandroAfter
+SANDRO: Runde eins geht an dich!\pFALKO und ROCCO warten in FALLHÖHE auf Runde zwei. Nimm das für unterwegs.
+
+HalunaStory_Tourney_Text_FalkoIntro
+FALKO: Da bist du ja! Der Wind hat mir erzählt, dass du KORALIA und SANDRO besiegt hast.\pHier oben an den Fällen fliegen meine Vögel schneller als überall sonst. Runde zwei!
+
+HalunaStory_Tourney_Text_FalkoDefeat
+Zur Landung gezwungen… von einem CHAMPION.
+
+HalunaStory_Tourney_Text_FalkoAfter
+FALKO: Der Wind ist auf deiner Seite. Aber ROCCO ist der Wind egal.
+
+HalunaStory_Tourney_Text_RoccoIntro
+ROCCO: Fels bewegt sich nicht. Fels weicht nicht.\pIch habe lange auf diesen Kampf gewartet. Zeig mir, ob du ihn knacken kannst!
+
+HalunaStory_Tourney_Text_RoccoDefeat
+Geknackt. Glatt durch.
+
+HalunaStory_Tourney_Text_RoccoAfter
+ROCCO: Hmpf. Guter Kampf.\pDie Finalrunde findet in PERLENDORF statt. SELENE und PERLA warten. Hier, die hast du dir verdient.
+
+HalunaStory_Tourney_Text_SeleneIntro
+SELENE: Ich habe dich in den Sternen kommen sehen, {PLAYER}.\pVier Könige sind gefallen. Nur noch zwei von uns sind übrig. Die Finalrunde!\pIch weiß schon, wie es endet… Aber ich will es selbst spüren!
+
+HalunaStory_Tourney_Text_SeleneDefeat
+Die Sterne hatten doch recht.
+
+HalunaStory_Tourney_Text_SeleneAfter
+SELENE: Geh nur. PERLA freut sich schon den ganzen Tag darauf.
+
+HalunaStory_Tourney_Text_PerlaIntro
+PERLA: Der letzte Kampf des Turniers! Wie wunderschön!\pIch war der letzte Orden auf deinem Weg zur Liga. Jetzt bin ich die letzte Königin auf deinem Weg zur Krone.\pLass ihn glänzen!
+
+HalunaStory_Tourney_Text_PerlaDefeat
+Wie eine Perle… du glänzt am hellsten.
+
+HalunaStory_Tourney_Text_PerlaAfter
+PERLA: Geschafft! Alle sechs Könige hintereinander besiegt!
+
+HalunaStory_Tourney_Text_Crown
+SELENE: Nach dem alten Gesetz von HALUNA erhält, wer alle Könige besiegt, die KRONE ALLER INSELN.\pPERLA: Nimm diese als Zeichen der Krone. Du hast sie dir verdient!
+
+HalunaStory_Tourney_Text_End
+PERLA: KORALIA, SANDRO, FALKO und ROCCO feiern schon am Strand. Alle sind so stolz!\pSELENE: Der Archipel ist sicher, die Legenden haben ihren Frieden…\pUnd das alles dank dir, {PLAYER}. Danke!
