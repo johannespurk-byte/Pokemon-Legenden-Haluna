@@ -80,8 +80,8 @@ gText_CantBuyKeyItem	{STR_VAR_2}? Oh nein.\nDas kann ich nicht kaufen.{PAUSE_UNT
 gText_HowManyToSell	{STR_VAR_2}?\nWie viele möchtest du verkaufen?
 gText_ICanPayVar1	Ich kann dir ¥{STR_VAR_1} zahlen.\nIst das in Ordnung?
 gText_TurnedOverVar1ForVar2	{STR_VAR_2} abgegeben und\n¥{STR_VAR_1} erhalten.
-gText_SpAtk3	SP.-ANG.
-gText_SpDef3	SP.-VERT.
+gText_SpAtk3	SP.ANG.
+gText_SpDef3	SP.VER.
 gText_WontHaveEffect	Das hätte keine Wirkung.{PAUSE_UNTIL_PRESS}
 gText_NextFusionMon	Wähle ein {PKMN} zum Fusionieren.
 gText_CantBeUsedOnPkmn	Das kann bei diesem POKéMON\nnicht eingesetzt werden.{PAUSE_UNTIL_PRESS}
@@ -137,7 +137,7 @@ gText_ChoosePokemon	Wähle ein POKéMON.
 gText_MoveToWhere	Wohin verschieben?
 gText_UseOnWhichPokemon	Bei welchem POKéMON?
 gText_GiveToWhichPokemon	Welchem POKéMON geben?
-gText_DoWhatWithPokemon	Was tun mit diesem {PKMN}?
+gText_DoWhatWithPokemon	Was soll es tun?
 gText_NothingToCut	Hier gibt es nichts zu schneiden.
 gText_CantSurfHere	Hier kannst du nicht SURFEN.
 gText_AlreadySurfing	Du SURFST bereits.
@@ -171,8 +171,8 @@ gText_Attack3	ANGRIFF
 gText_Defense3	VERT.
 gText_Speed2	INIT.
 gText_OTSlash	OT/
-gText_Power	STÄRKE
-gText_Accuracy2	GENAUIGK.
+gText_Power	KRAFT
+gText_Accuracy2	GENAU.
 gText_Status	STATUS
 gText_ExpPoints	E.-PUNKTE
 gText_NextLv	BIS LV.
@@ -227,3 +227,7 @@ gText_Berry	BEERE
 gText_Berries	BEEREN
 gText_ExpShareOn	Der EP-Teiler ist jetzt eingeschaltet.{PAUSE_UNTIL_PRESS}
 gText_ExpShareOff	Der EP-Teiler ist jetzt ausgeschaltet.{PAUSE_UNTIL_PRESS}
+=TMs & HMs	TM & VM
+=KEY ITEMS	BASISITEMS
+=RENAME	NAME
+=STATS	WERTE

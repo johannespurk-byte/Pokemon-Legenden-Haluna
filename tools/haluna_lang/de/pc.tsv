@@ -1,0 +1,68 @@
+# PC (Pokemon storage system): main menu, box messages and box menus. Label<TAB>German.
+gText_JustOnePkmn	Du hast nur noch ein POKéMON dabei.
+gText_PartyFull	Dein Team ist voll!
+gText_Box	BOX
+=WITHDRAW POKéMON	POKéMON NEHMEN
+=Move POKéMON stored in BOXES to\nyour party.	POKéMON aus den BOXEN in dein\nTeam holen.
+=DEPOSIT POKéMON	POKéMON ABLEGEN
+=Store POKéMON in your party in BOXES.	POKéMON aus dem Team in BOXEN ablegen.
+=MOVE POKéMON	POKéMON ORDNEN
+=Organize the POKéMON in BOXES and\nin your party.	POKéMON in den BOXEN und im Team\nordnen.
+=MOVE ITEMS	ITEMS ORDNEN
+=Move items held by any POKéMON\nin a BOX or your party.	Items von POKéMON in BOXEN oder\nim Team umverteilen.
+=SEE YA!	TSCHÜSS!
+=Return to the previous menu.	Zurück zum vorherigen Menü.
+gText_PkmnIsSelected	{DYNAMIC 0} gewählt.
+=Exit from the BOX?	Die BOX verlassen?
+=What do you want to do?	Was möchtest du tun?
+=Please pick a theme.	Wähle ein Thema.
+=Pick the wallpaper.	Wähle ein Hintergrundbild.
+=Jump to which BOX?	Zu welcher BOX springen?
+=Deposit in which BOX?	In welche BOX ablegen?
+={DYNAMIC 0} was deposited.	{DYNAMIC 0} abgelegt.
+=The BOX is full.	Die BOX ist voll.
+=Release this POKéMON?	POKéMON freilassen?
+={DYNAMIC 0} was released.	{DYNAMIC 0} ist frei.
+=Bye-bye, {DYNAMIC 0}!	Tschüss, {DYNAMIC 0}!
+=Mark your POKéMON.	Markiere dein POKéMON.
+=That's your last POKéMON!	Dein letztes POKéMON!
+=You're holding a POKéMON!	Du hältst ein POKéMON!
+=Which one will you take?	Welches nimmst du?
+=You can't release an EGG.	Ein EI kann nicht frei.
+=Can't release a fused mon.	Fusion nicht freilassbar.
+=Continue BOX operations?	Weiter in der BOX?
+={DYNAMIC 0} came back!	{DYNAMIC 0} kam zurück!
+=Was it worried about you?	Hat es sich gesorgt?
+=Please remove the MAIL.	Bitte nimm den BRIEF ab.
+=GIVE to a POKéMON?	Einem POKéMON geben?
+=Placed item in the BAG.	Item in den BEUTEL gelegt.
+=The BAG is full.	Der BEUTEL ist voll.
+=Put this item in the BAG?	Item in den BEUTEL legen?
+={DYNAMIC 0} is now held.	Trägt jetzt {DYNAMIC 0}.
+=Changed to {DYNAMIC 0}.	Jetzt: {DYNAMIC 0}.
+=MAIL can't be stored!	BRIEFE nicht lagerbar!
+gPCText_Give	GEBEN
+=STORE	ABLEGEN
+=WITHDRAW	NEHMEN
+=MOVE	BEWEGEN
+=SHIFT	TAUSCHEN
+=PLACE	SETZEN
+=SUMMARY	BERICHT
+=RELEASE	FREILASSEN
+=MARK	MARKIEREN
+=JUMP	SPRINGEN
+=WALLPAPER	HINTERGRUND
+=TAKE	NEHMEN
+=BAG	BEUTEL
+=ISLANDS 2	INSELN 2
+=ISLANDS 3	INSELN 3
+=ETCETERA	SONSTIGES
+=FRIENDS	FREUNDE
+=MISTWOOD	NEBELWALD
+=DUNES	DÜNEN
+=EMBER ISLE	GLUTINSEL
+=REEF	RIFF
+=PEARLS	PERLEN
+=POKéCENTER	POKéCENTER
+=MACHINE	MASCHINE
+=SELECT	WÄHLEN

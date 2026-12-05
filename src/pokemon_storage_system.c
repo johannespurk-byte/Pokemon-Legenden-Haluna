@@ -1,4 +1,5 @@
 #include "global.h"
+#include "haluna_lang.h"
 #include "malloc.h"
 #include "bg.h"
 #include "data.h"
@@ -4345,7 +4346,7 @@ static void PrintMessage(u8 id)
         break;
     }
 
-    DynamicPlaceholderTextUtil_ExpandPlaceholders(sStorage->messageText, sMessages[id].text);
+    DynamicPlaceholderTextUtil_ExpandPlaceholders(sStorage->messageText, HalunaLang_Translate(sMessages[id].text));   // Haluna: German
     FillWindowPixelBuffer(WIN_MESSAGE, PIXEL_FILL(1));
     AddTextPrinterParameterized(WIN_MESSAGE, FONT_NORMAL, sStorage->messageText, 0, 1, TEXT_SKIP_DRAW, NULL);
     DrawTextBorderOuter(WIN_MESSAGE, 2, 14);
@@ -8137,7 +8138,7 @@ static void SetMenuText(u8 textId)
 
         menu->text = sMenuTexts[textId];
         menu->textId = textId;
-        len = StringLength(menu->text);
+        len = StringLength(HalunaLang_Translate(menu->text));   // Haluna: width of the German text
         if (len > sStorage->menuWidth)
             sStorage->menuWidth = len;
 
