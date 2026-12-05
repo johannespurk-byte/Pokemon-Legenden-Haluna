@@ -2,6 +2,7 @@
 #define GUARD_MOVES_H
 
 #include "config_changes.h"
+#include "haluna_lang.h"
 #include "contest_effect.h"
 #include "constants/battle.h"
 #include "constants/battle_factory.h"
@@ -253,7 +254,7 @@ static inline enum Move SanitizeMoveId(enum Move moveId)
 
 static inline const u8 *GetMoveName(enum Move moveId)
 {
-    return gMovesInfo[SanitizeMoveId(moveId)].name;
+    return HalunaLang_Translate(gMovesInfo[SanitizeMoveId(moveId)].name);   // Haluna: German names
 }
 
 static inline enum BattleMoveEffects GetMoveEffect(enum Move moveId)

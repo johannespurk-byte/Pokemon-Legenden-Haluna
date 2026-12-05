@@ -1,0 +1,82 @@
+move: no German name for Island Rush
+move: no German name for Breaker Fist
+move: no German name for Trade Wind Gale
+move: no German name for Coral Venom
+move: no German name for Island Quake
+move: no German name for Lava Rock Hail
+move: no German name for Jungle Swarm
+move: no German name for Spirit Tide
+move: no German name for Anchor Strike
+move: no German name for Volcano Burst
+move: no German name for Titan Swell
+move: no German name for Vine Cyclone
+move: no German name for Storm Front
+move: no German name for Star Call
+move: no German name for Glacier Break
+move: no German name for Dragon Volcano
+move: no German name for New Moon Shade
+move: no German name for Pearl Gleam
+move: too long (24 > 16): Catastropika -> Perfektes Pika-Projektil
+move: too long (25 > 16): 10,000,000 Volt Thunderbolt -> Tausendfacher Donnerblitz
+move: too long (18 > 16): Pulverizing Pancake -> Schluss mit lustig
+move: too long (23 > 16): Genesis Supernova -> Supernova des Ursprungs
+move: too long (19 > 16): Sinister Arrow Raid -> Schatten-Pfeilregen
+move: too long (18 > 16): Malicious Moonsault -> Hyper Dark Crusher
+move: too long (25 > 16): Oceanic Operetta -> Grandiose Meeressymphonie
+move: too long (18 > 16): Splintered Stormshards -> Fataler Steinregen
+move: too long (23 > 16): Let's Snuggle Forever -> Herzliche Knuddelkloppe
+move: too long (21 > 16): Clangorous Soulblaze -> Rasselnder Seelentanz
+move: too long (24 > 16): Searing Sunraze Smash -> Schmetternde Sonnenwalze
+move: too long (19 > 16): Menacing Moonraze Maelstrom -> Geballter Mondlaser
+move: too long (20 > 16): Light That Burns the Sky -> Licht des Erlöschens
+move: too long (26 > 16): Soul-Stealing 7-Star Strike -> Sternbild des Seelenraubes
+move: no German name for G-Max Vine Lash
+move: no German name for G-Max Wildfire
+move: no German name for G-Max Cannonade
+move: no German name for G-Max Befuddle
+move: no German name for G-Max Volt Crash
+move: no German name for G-Max Gold Rush
+move: no German name for G-Max Chi Strike
+move: no German name for G-Max Terror
+move: no German name for G-Max Foam Burst
+move: no German name for G-Max Resonance
+move: no German name for G-Max Cuddle
+move: no German name for G-Max Replenish
+move: no German name for G-Max Malodor
+move: no German name for G-Max Meltdown
+move: no German name for G-Max Drum Solo
+move: no German name for G-Max Fireball
+move: no German name for G-Max Hydrosnipe
+move: no German name for G-Max Wind Rage
+move: no German name for G-Max Gravitas
+move: no German name for G-Max Stonesurge
+move: no German name for G-Max Volcalith
+move: no German name for G-Max Tartness
+move: no German name for G-Max Sweetness
+move: no German name for G-Max Sandblast
+move: no German name for G-Max Stun Shock
+move: no German name for G-Max Centiferno
+move: no German name for G-Max Smite
+move: no German name for G-Max Snooze
+move: no German name for G-Max Finale
+move: no German name for G-Max Steelsurge
+move: no German name for G-Max Depletion
+move: no German name for G-Max One Blow
+move: no German name for G-Max Rapid Flow
+item: no German name for Poké Vial
+item: no German name for Island Pad
+item: no German name for {PKMN} Box Link
+item: no German name for Berserk Gene
+item: no German name for Stellar Tera Shard
+item: no German name for Jubilife Muffin
+item: no German name for Remedy
+item: no German name for Fine Remedy
+item: no German name for Superb Remedy
+item: no German name for Aux Evasion
+item: no German name for Aux Guard
+item: no German name for Aux Power
+item: no German name for Aux Powerguard
+item: no German name for Choice Dumpling
+item: no German name for Swap Snack
+item: no German name for Twice-Spiced Radish
+item: no German name for Pokéshi Doll

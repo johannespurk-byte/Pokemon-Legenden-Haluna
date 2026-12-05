@@ -1,4 +1,5 @@
 #include "global.h"
+#include "haluna_lang.h"
 #include "debug.h"
 #include "malloc.h"
 #include "battle.h"
@@ -4668,7 +4669,7 @@ bool8 CapeBrinkGetMoveToTeachLeadPokemon(void)
         return FALSE;
     }
 
-    StringCopy(gStringVar2, gMovesInfo[moveId].name);
+    StringCopy(gStringVar2, HalunaLang_Translate(gMovesInfo[moveId].name));
     if (FlagGet(tutorFlag) == TRUE)
         return FALSE;
 
@@ -5579,7 +5580,7 @@ void SampleResortGorgeousMonAndReward(void)
         VarSet(VAR_RESORT_GORGEOUS_REWARD, SampleResortGorgeousReward());
         VarSet(VAR_RESORT_GOREGEOUS_STEP_COUNTER, 0);
     }
-    StringCopy(gStringVar1, gSpeciesInfo[VarGet(VAR_RESORT_GORGEOUS_REQUESTED_MON)].speciesName);
+    StringCopy(gStringVar1, HalunaLang_Translate(gSpeciesInfo[VarGet(VAR_RESORT_GORGEOUS_REQUESTED_MON)].speciesName));
 }
 
 static enum Species SampleResortGorgeousMon(void)

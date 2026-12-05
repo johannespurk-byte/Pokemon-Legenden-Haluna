@@ -1,4 +1,5 @@
 #include "global.h"
+#include "haluna_lang.h"
 #include "malloc.h"
 #include "battle_island_power.h"
 #include "battle.h"
@@ -440,7 +441,7 @@ static void ZMoveSelectionDisplayMoveType(enum Move zMove, enum BattlerId battle
     *(txtPtr)++ = EXT_CTRL_CODE_FONT;
     *(txtPtr)++ = FONT_NORMAL;
 
-    end = StringCopy(txtPtr, gTypesInfo[zMoveType].name);
+    end = StringCopy(txtPtr, HalunaLang_Translate(gTypesInfo[zMoveType].name));
     PrependFontIdToFit(txtPtr, end, FONT_NORMAL, WindowWidthPx(B_WIN_MOVE_TYPE) - 25);
     BattlePutTextOnWindow(gDisplayedStringBattle, B_WIN_MOVE_TYPE);
 }

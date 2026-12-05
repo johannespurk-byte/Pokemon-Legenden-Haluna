@@ -1,4 +1,5 @@
 #include "global.h"
+#include "haluna_lang.h"
 #include "malloc.h"
 #include "battle.h"
 #include "pokemon.h"
@@ -1164,7 +1165,7 @@ UNUSED static void PrintSafariMonInfo(u8 healthboxSpriteId, struct Pokemon *mon)
     barFontGfx = &gMonSpritesGfxPtr->barFontGfx[0x520 + (GetBattlerPosition(gSprites[healthboxSpriteId].hMain_Battler) * 384)];
     var = 5;
     nature = GetNature(mon);
-    StringCopy(&text[9], gNaturesInfo[nature].name);
+    StringCopy(&text[9], HalunaLang_Translate(gNaturesInfo[nature].name));
     RenderTextHandleBold(barFontGfx, FONT_BOLD, text);
 
     for (j = 9, i = 0; i < var; i++, j++)
@@ -2616,7 +2617,7 @@ static void PrintAbilityOnAbilityPopUp(enum Ability ability, u8 spriteId1, u8 sp
     else
         x = 8;
 
-    PrintOnAbilityPopUp(gAbilitiesInfo[ability].name, spriteId1, spriteId2, x, y, FALSE);
+    PrintOnAbilityPopUp(HalunaLang_Translate(gAbilitiesInfo[ability].name), spriteId1, spriteId2, x, y, FALSE);
 }
 
 static void PrintItemOnItemPopUp(enum Item item, u8 spriteId1, u8 spriteId2)

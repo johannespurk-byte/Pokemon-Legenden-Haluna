@@ -1,4 +1,5 @@
 #include "global.h"
+#include "haluna_lang.h"
 #include "battle_idle_anim.h"
 #include "battle.h"
 #include "battle_anim.h"
@@ -1752,7 +1753,7 @@ static void MoveSelectionDisplayMoveType(enum BattlerId battler)
         struct Pokemon *mon = GetBattlerMon(battler);
         type = CheckDynamicMoveType(mon, move, battler, MON_IN_BATTLE);
     }
-    end = StringCopy(txtPtr, gTypesInfo[type].name);
+    end = StringCopy(txtPtr, HalunaLang_Translate(gTypesInfo[type].name));
 
     PrependFontIdToFit(txtPtr, end, FONT_NORMAL, WindowWidthPx(B_WIN_MOVE_TYPE) - 25);
     BattlePutTextOnWindow(gDisplayedStringBattle, B_WIN_MOVE_TYPE);

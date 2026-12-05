@@ -1,4 +1,5 @@
 #include "global.h"
+#include "haluna_lang.h"
 #include "battle_main.h"
 #include "battle_setup.h"
 #include "bg.h"
@@ -485,7 +486,7 @@ static void AddSearchWindowText(enum Species species, u8 proximity, u8 searchLev
         if (searchLevel > 2)
         {
             // ability name
-            StringCopy(gStringVar1, gAbilitiesInfo[GetAbilityBySpecies(species, sDexNavSearchDataPtr->abilityNum)].name);
+            StringCopy(gStringVar1, HalunaLang_Translate(gAbilitiesInfo[GetAbilityBySpecies(species, sDexNavSearchDataPtr->abilityNum)].name));
             AddTextPrinterParameterized3(windowId, FONT_SMALL, WINDOW_COL_1 + 16, 12, sSearchFontColor, TEXT_SKIP_DRAW, gStringVar1);
 
             // item name

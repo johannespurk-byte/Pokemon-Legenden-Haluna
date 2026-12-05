@@ -1,4 +1,5 @@
 #include "global.h"
+#include "haluna_lang.h"
 #include "main.h"
 #include "dma3.h"
 #include "pokeblock.h"
@@ -1389,7 +1390,7 @@ static void UpdateMonInfoText(u16 loadId, bool8 firstPrint)
         partyIndex = GetPartyIdFromSelectionId(sMenu->info.curSelection);
         nature = GetNature(&gParties[B_TRAINER_PLAYER][partyIndex]);
         str = StringCopy(sMenu->info.natureText, sText_NatureSlash);
-        str = StringCopy(str, gNaturesInfo[nature].name);
+        str = StringCopy(str, HalunaLang_Translate(gNaturesInfo[nature].name));
         AddTextPrinterParameterized3(WIN_NATURE, FONT_NORMAL, 2, 1, sNatureTextColors, 0, sMenu->info.natureText);
     }
 

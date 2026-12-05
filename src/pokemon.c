@@ -1,4 +1,5 @@
 #include "global.h"
+#include "haluna_lang.h"
 #include "malloc.h"
 #include "apprentice.h"
 #include "battle.h"
@@ -3181,7 +3182,7 @@ const u8 *GetSpeciesName(enum Species species)
     species = SanitizeSpeciesId(species);
     if (gSpeciesInfo[species].speciesName[0] == 0)
         return gSpeciesInfo[SPECIES_NONE].speciesName;
-    return gSpeciesInfo[species].speciesName;
+    return HalunaLang_Translate(gSpeciesInfo[species].speciesName);   // Haluna: German names
 }
 
 const u8 *GetSpeciesCategory(enum Species species)

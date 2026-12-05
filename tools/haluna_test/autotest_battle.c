@@ -112,7 +112,8 @@ u16 HalunaAutotest_Keys(u16 real)
     u16 keys = 0;
     char tag[24];
     (void)real;
-    if (!sT.opened) { MgbaOpen(); sT.opened = TRUE; LOG("Haluna island power autotest"); }
+    if (!sT.opened) { MgbaOpen(); sT.opened = TRUE; LOG("Haluna island power autotest (German)"); }
+    gSaveBlock2Ptr->optionsLanguage = 1;   // this pilot battles in German (the trial pilot in English)
     sT.frame++; sT.modeFrames++;
     if (sT.frame > 40000) { LOG("TIMEOUT mode=%d", sT.mode); Exit(1); }
 

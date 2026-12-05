@@ -1,4 +1,5 @@
 #include "global.h"
+#include "haluna_lang.h"
 #include "item.h"
 #include "berry.h"
 #include "pokeball.h"
@@ -174,7 +175,7 @@ const u8 sText_s[] =_("s");
 
 u8 *CopyItemNameHandlePlural(enum Item itemId, u8 *dst, u32 quantity)
 {
-    if (quantity == 1)
+    if (quantity == 1 || gSaveBlock2Ptr->optionsLanguage == HALUNA_LANG_DE)   // Haluna: no English plural in German
     {
         return StringCopy(dst, GetItemName(itemId));
     }
@@ -814,7 +815,7 @@ const u8 *GetItemName(enum Item itemId)
 {
     const u8 *name = gItemsInfo[SanitizeItemId(itemId)].name;
 
-    return name == NULL ? gQuestionMarksItemName : name;
+    return name == NULL ? gQuestionMarksItemName : HalunaLang_Translate(name);   // Haluna: German names
 }
 
 u32 GetItemPrice(enum Item itemId)
