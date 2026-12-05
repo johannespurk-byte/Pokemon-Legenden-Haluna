@@ -1,0 +1,23 @@
+# Day care, trading, save/clock screens and other single texts. Label<TAB>German.
+gDaycareText_GetAlongVeryWell	Die beiden scheinen sich\nprächtig zu verstehen.
+gDaycareText_GetAlong	Die beiden scheinen sich zu verstehen.
+gDaycareText_DontLikeOther	Die beiden scheinen sich nicht\nbesonders zu mögen.
+gDaycareText_PlayOther	Die beiden spielen lieber mit\nanderen POKéMON als miteinander.
+gText_SorryTradeCenterInspections	Es tut mir sehr leid. Das TAUSCHCENTER\nwird gerade überprüft.
+gText_OtherTrainersPkmnCantBeTraded	Das POKéMON des anderen TRAINERS\nkann gerade nicht getauscht werden.
+gText_CantTradeWithTrainer	Mit diesem TRAINER kannst du\ngerade nicht tauschen.
+gText_ThatIsntAnEgg	Das ist kein EI.
+gText_Trade	TAUSCH
+gText_ResetRTCConfirmCancel	Uhr zurücksetzen?\nA: Ja, B: Abbrechen
+gText_PresentTime	Aktuelle Spielzeit
+gText_PreviousTime	Bisherige Spielzeit
+gText_PleaseResetTime	Bitte stelle die Uhr neu.
+gText_ClockHasBeenReset	Die Uhr wurde zurückgesetzt.\nSpeichere Daten. Bitte warten.
+gText_NoSaveFileCantSetTime	Es gibt keinen Spielstand, daher\nkann die Uhr nicht gestellt werden.
+gText_InGameClockUsable	Die Uhr im Spiel kann jetzt\neingestellt werden.
+gText_RTCTime	RTC-Zeit
+gText_UpdatedTime	Neue Uhrzeit
+gText_IsThisTheCorrectTime	Ist das die richtige Uhrzeit?
+gText_ClearAllSaveData	Alle Spielstände löschen?
+gText_ClearingData	Daten werden gelöscht…\nBitte warten.
+gFallbackPokedexText	Dieses POKéMON wurde gerade erst\nentdeckt und wird noch erforscht.\nGenauere Informationen gibt es\nderzeit noch nicht.
