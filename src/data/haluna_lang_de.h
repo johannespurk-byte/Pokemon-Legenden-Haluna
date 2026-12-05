@@ -8347,640 +8347,641 @@ static const u8 sLangDe_8343[] = _("???,? kg");   // sText_UnkWeightMetric
 static const u8 sLangDe_8344[] = _("Lava-Pokémon");   // ~Lava POKéMON
 static const u8 sLangDe_8345[] = _("Quetschwalze");   // ~Steamroller
 static const u8 sLangDe_8346[] = _("Trifft alle und opfert sich.\nAuf Nebelfeld stärker.");   // =Hit everything and faint.\nPowers up on Misty Terrain.
-static const u8 sLangDe_8347[] = _("Je öfter es getroffen\nwurde, desto stärker.");   // =The more the user has been\nhit, the stronger the move.
-static const u8 sLangDe_8348[] = _("Hochmut");   // ~Moxie
-static const u8 sLangDe_8349[] = _("Gesichert.");   // gText_SaveCompleted
-static const u8 sLangDe_8350[] = _("WETTBEWERB");   // gText_ContestMoves
-static const u8 sLangDe_8351[] = _("Ein Diamantensturm. Kann\ndie Vert. erhöhen.");   // =Whips up a storm of\ndiamonds. May up Defense.
-static const u8 sLangDe_8352[] = _("Entlädt allen Strom und\nverliert den Typ Elektro.");   // =Discharges all electricity,\nlosing the Electric type.
-static const u8 sLangDe_8353[] = _("Affiti");   // ~Grafaiai
-static const u8 sLangDe_8354[] = _("Rückzug");   // ~Emergency Exit
-static const u8 sLangDe_8355[] = _("{B_PLAYER_MON1_NAME} verliert gegen {B_OPPONENT_MON1_NAME} durch Schiedsrichterentscheid!");   // STRINGID_LOSTTOOPPONENTBYREFEREE
-static const u8 sLangDe_8356[] = _("Durch häufige Kopfstöße ist sein Schädel\nhart und dick geworden. Seine Hirnmasse\nlitt darunter und ist kleiner als bei\nKoknodon.");   // =The result of repeated headbutts\nis a skull grown thick an
-static const u8 sLangDe_8357[] = _("Gigantenhieb");   // ~Behemoth Blade
-static const u8 sLangDe_8358[] = _("{B_DEF_NAME_WITH_PREFIX} fällt auf den Verhöhner herein!");   // STRINGID_PKMNFELLFORTAUNT
-static const u8 sLangDe_8359[] = _("{B_SCR_NAME_WITH_PREFIX} setzt mit INSELKRAFT seine gesenkten Statuswerte zurück!");   // STRINGID_ZMOVERESETSSTATS
-static const u8 sLangDe_8360[] = _("Felsnatter-Pokémon");   // ~Rock Snake POKéMON
-static const u8 sLangDe_8361[] = _("Deponitox");   // ~Garbodor
-static const u8 sLangDe_8362[] = _("Dazu gibt es {STR_VAR_1} PREMIERBÄLLE.{PAUSE_UNTIL_PRESS}");   // gText_ThrowInPremierBalls
-static const u8 sLangDe_8363[] = _("Schwächenschutz");   // ~Weakness Policy
-static const u8 sLangDe_8364[] = _("Raufturbo");   // ~Combat Torque
-static const u8 sLangDe_8365[] = _("EBBE-RÜPEL: Halt! Der Hafen ist\ngesperrt! Befehl von Admin MARINA.\pSie ist oben im Glutkrater. Da hast du\nnichts verloren!");   // HalunaStory_Thermal_Text_Block
-static const u8 sLangDe_8366[] = _("Bauchtrommel");   // ~Belly Drum
-static const u8 sLangDe_8367[] = _("{B_EFF_TEAM1}: Die Pokémon sind von Felsen umgeben!");   // STRINGID_TEAMSURROUNDEDBYROCKS
-static const u8 sLangDe_8368[] = _("Schneemantel");   // ~Snow Cloak
-static const u8 sLangDe_8369[] = _("Kreuzdonner");   // ~Fusion Bolt
-static const u8 sLangDe_8370[] = _("Ihr Duft erhöht\nSp.-Angr. und\nsenkt Initiative.");   // =When smelled, it\nraises Sp. Atk and\nlowers Speed.
-static const u8 sLangDe_8371[] = _("Eine Muschel aus dem\nInneren der\nKüstenhöhle.");   // =A seashell found\ndeep inside the\nShoal Cave.
-static const u8 sLangDe_8372[] = _("Erzeugt mit seinen Wangen für Menschen\nunhörbare Schallwellen. Es verständigt sich\nüber den Rhythmus dieser Wellen.");   // =By vibrating its cheeks, it emits sound\nwaves imperceptibl
-static const u8 sLangDe_8373[] = _("Trainiert die Partner. Erhöht\nihren Angriff und ihre Vert.");   // =Properly coaches allies to\nup their Attack and Defense.
-static const u8 sLangDe_8374[] = _("Pfiffig");   // ~Impish
-static const u8 sLangDe_8375[] = _("Es trainiert ständig sehr intensiv, um alle\nKampfsportarten perfekt zu beherrschen.\nSelbst einen Sumoringer kann es leicht auf\ndie Matte werfen.");   // =It continually undertakes strenuous\ntraining to master all
-static const u8 sLangDe_8376[] = _("Meine Konzentration ist weg.");   // HalunaRouteTrainer_Zander_Text_Defeat
-static const u8 sLangDe_8377[] = _("Fiffyen");   // ~Poochyena
-static const u8 sLangDe_8378[] = _("Es liebt Streiche mit Wasser. Das\nWaschmaschinenmodell, das Rotom bewohnen\nkann, wird nicht mehr hergestellt und ist\nheiß begehrt.");   // =It enjoys coming up with water-based\npranks. The model of 
-static const u8 sLangDe_8379[] = _("{B_DEF_NAME_WITH_PREFIX} wird gequält!");   // STRINGID_BADDREAMSDMG
-static const u8 sLangDe_8380[] = _("Füllt die AP aller\nAttacken um\n10 auf.");   // =Restores the PP\nof all moves by 10.
-static const u8 sLangDe_8381[] = _("Snobilikat hat sechs dicke Schnurrhaare,\nwomit es Bewegungen in seiner Nähe\nbemerkt. Es wird sehr zutraulich, wenn man\nes an den Schnurrhaaren berührt.");   // =A Persian's six bold whiskers sense air\nmovements to deter
-static const u8 sLangDe_8382[] = _("Stromfrosch-Pokémon");   // ~EleFrog POKéMON
-static const u8 sLangDe_8383[] = _("Durch das Zittern seines gefrorenen\nOberkörpers entsteht Elektrizität. Das\nLaufen fällt ihm äußerst schwer.");   // =The shaking of its freezing upper half is\nwhat generates i
-static const u8 sLangDe_8384[] = _("Nimm auch dieses TERRIUM Z.\pEs macht aus einer Boden-Attacke\neine gewaltige Z-ATTACKE!");   // HalunaAschental_Arena_Text_GiftZ
-static const u8 sLangDe_8385[] = _("Legierungsmetall");   // ~Metal Alloy
-static const u8 sLangDe_8386[] = _("Durch die gewaltige Kraft, die in es\nströmte, ist sein Rücken aufgeplatzt. Nur\nsein Zerstörungstrieb hält es noch in\nBewegung.");   // =Due to the colossal power poured into it,\nthis Pokémon's b
-static const u8 sLangDe_8387[] = _("Dummimisel");   // ~Dudunsparce
-static const u8 sLangDe_8388[] = _("Kelleröffner");   // ~Basement Key
-static const u8 sLangDe_8389[] = _("Voltrel");   // ~Wattrel
-static const u8 sLangDe_8390[] = _("Gigadynamax-Turtok. Trifft\n4 Runden alle außer Wasser.");   // =G-Max Blastoise attack.\nHurts non-Water for 4 turns.
-static const u8 sLangDe_8391[] = _("Fliegen");   // ~Fly
-static const u8 sLangDe_8392[] = _("Flughörnchen-Pokémon");   // ~Sky Squirrel POKéMON
-static const u8 sLangDe_8393[] = _("Eine Ultraschall-\nwelle, die verwirren\nkann.");   // =Generates an\nultrasonic wave\nthat may confuse.
-static const u8 sLangDe_8394[] = _("Tangmimikry-Pokémon");   // ~Mock Kelp POKéMON
-static const u8 sLangDe_8395[] = _("{B_ATK_NAME_WITH_PREFIX} opfert KP und maximiert seinen Angriff!");   // STRINGID_PKMNCUTHPMAXEDATTACK
-static const u8 sLangDe_8396[] = _("Treffer: erzeugt Grasfeld.");   // =Makes field grassy if hit.
-static const u8 sLangDe_8397[] = _("Greift zuletzt an,\ntrifft aber immer.");   // =Makes the user's move last,\nbut it never misses.
-static const u8 sLangDe_8398[] = _("Swaroness");   // ~Swanna
-static const u8 sLangDe_8399[] = _("NAME:");   // gText_TrainerCardName
-static const u8 sLangDe_8400[] = _("Jedes Chelcarain kennt seine ganz eigene\nStelle im Wald, wo es stets frisches\nQuellwasser findet.");   // =A Grotle that lives in the forest is said\nto have its own 
-static const u8 sLangDe_8401[] = _("Das Gift aus dem Giftsack in seinem Körper\nsondert es über die Haut ab. Berührt man es,\nbekommt man einen lähmenden Schock\nverpasst.");   // =It stores poison in an internal poison\nsac and secretes th
-static const u8 sLangDe_8402[] = _("Es steigt von Bergen herab, indem es sich\nsteile Abhänge hinunterfallen lässt. Dabei\nstößt es mit voller Wucht gegen Bäume und\nFelsblöcke, die ihm im Weg stehen.");   // =They descend from mountains by tumbling\ndown steep slopes.
-static const u8 sLangDe_8403[] = _("{B_EFF_NAME_WITH_PREFIX} verliert den Typ {B_BUFF1}!");   // STRINGID_ATTACKERLOSTITSTYPE
-static const u8 sLangDe_8404[] = _("Baojian kann bis zu 100 t Schnee\nkontrollieren. In den Lawinen, die es\nauslöst, tollt es ganz arglos herum.");   // =This Pokémon can control 100 tons\nof fallen snow. It plays
-static const u8 sLangDe_8405[] = _("Ihr Duft erhöht\nSp.-Angr. und\nsenkt Vert..");   // =When smelled, it\nraises Sp. Atk and\nlowers Defense.
-static const u8 sLangDe_8406[] = _("Trägt gern Knochenschmuck, um Männchen zu\ngefallen. Niemand hat bisher aber jemals ein\nmännliches Grypheldis gesehen.");   // =They adorn themselves beautifully with\nbones. This is supp
-static const u8 sLangDe_8407[] = _("Es weiß Objekte geschickt einzusetzen. So\ngreift und wirft es zum Beispiel kleine\nSteine mit seinen Krallen oder wickelt Seile\num Gegner.");   // =Smart enough to use tools in battle,\nthese Pokémon have be
-static const u8 sLangDe_8408[] = _("Kleinhahn-Pokémon");   // ~Young Fowl POKéMON
-static const u8 sLangDe_8409[] = _("Die Mega-Entwicklung versetzt es in\nständige Erregung. Es durchbohrt Gegner\nmit seinen zwei großen Hörnern und\nzerfetzt sie dann.");   // =The influence of Mega Evolution leaves it\nin a state of co
-static const u8 sLangDe_8410[] = _("Die beste Angel für\nwilde Pokémon.");   // =The best fishing\nrod for catching\nwild Pokémon.
-static const u8 sLangDe_8411[] = _("Mopex");   // ~Cyclizar
-static const u8 sLangDe_8412[] = _("Korrosion");   // ~Corrosion
-static const u8 sLangDe_8413[] = _("Eine Glasflöte, die\nwilde Pokémon\nanlockt.");   // =A glass flute that\nlures wild Pokémon.
-static const u8 sLangDe_8414[] = _("Ich bin SELENE. Ich wusste, dass du\nheute kommst.\pDie Sterne über dem Hafen haben es mir\nverraten.\pAber wie dieser Kampf endet... das\nzeigen sie mir nicht!");   // HalunaSternhafen_Arena_Text_LeaderIntro
-static const u8 sLangDe_8415[] = _("Knarksel");   // ~Gabite
-static const u8 sLangDe_8416[] = _("Es besitzt die wundersame Fähigkeit, das\nHerz eines jeden anderen Pokémon\nanzurühren.");   // =Water makes up 80% of its body.\nIt starts its life with a 
-static const u8 sLangDe_8417[] = _("Pampuli");   // ~Mudbray
-static const u8 sLangDe_8418[] = _("Stärker, je mehr sich der\nGegner verstärkt hat.");   // =Does more damage the more\nthe foe has powered up.
-static const u8 sLangDe_8419[] = _("Kehrt Wertänderungen um.");   // =Reverses stat changes.
-static const u8 sLangDe_8420[] = _("Ränkeschmied");   // ~Nasty Plot
-static const u8 sLangDe_8421[] = _("Ein Magnet, der immer\ntrifft.");   // =Launches a magnet that\nstrikes without fail.
-static const u8 sLangDe_8422[] = _("Zwieps");   // ~Tandemaus
-static const u8 sLangDe_8423[] = _("Mit dem Stein kann\nsich Lahmus\nmega-entwickeln.");   // =This stone enables\nSlowbro to Mega\nEvolve in battle.
-static const u8 sLangDe_8424[] = _("Seelentanz");   // ~Clangorous Soul
-static const u8 sLangDe_8425[] = _("Noctuh");   // ~Noctowl
-static const u8 sLangDe_8426[] = _("Nimmt Typ der Attacke an.");   // =Changes type to foe's move.
-static const u8 sLangDe_8427[] = _("POKéMON aus den BOXEN in dein\nTeam holen.");   // =Move POKéMON stored in BOXES to\nyour party.
-static const u8 sLangDe_8428[] = _("Unheilskörper");   // ~Perish Body
-static const u8 sLangDe_8429[] = _("Drifzepeli");   // ~Drifblim
-static const u8 sLangDe_8430[] = _("Als die an einem Meteoriten haftende DNA\neines außerirdischen Virus mutierte,\nentstand dadurch dieses Pokémon.");   // =Deoxys emerged from a virus that came\nfrom space. It is hi
-static const u8 sLangDe_8431[] = _("Aufräumen erledigt!");   // STRINGID_TIDYINGUPCOMPLETE
-static const u8 sLangDe_8432[] = _("Die Wirkung von Lehmsuhler lässt nach.");   // STRINGID_MUDSPORTENDS
-static const u8 sLangDe_8433[] = _("Eisige Stimmung");   // ~Chilly Reception
-static const u8 sLangDe_8434[] = _("Finstertreffer");   // ~Wicked Blow
-static const u8 sLangDe_8435[] = _("In der Wüste ist ein Hypertrank Gold\nwert. Na ja, fast.");   // HalunaDuenenposten_Mart_Text_Npc
-static const u8 sLangDe_8436[] = _("Streusaat");   // ~Seed Sower
-static const u8 sLangDe_8437[] = _("Je kälter es ist, desto munterer sind sie.\nSie frieren ihren Atem zu Schneebällen und\nnutzen sie für ausgelassene\nSchneeballschlachten.");   // =The colder they get, the more\nenergetic they are. They fre
-static const u8 sLangDe_8438[] = _("In den letzten Jahren gab es Sichtungen\ndieses Pokémon. Eine Kreatur aus einem\ngewissen Buch stand Pate für den Namen\nRiesenzahn.");   // =Sightings of this Pokémon have\noccurred in recent years. T
-static const u8 sLangDe_8439[] = _("Die Blumen hier oben blühen das ganze\nJahr. Die Wolken geben ihnen genug\lWasser.");   // HalunaGipfelliga_Text_CooltrainerF
-static const u8 sLangDe_8440[] = _("Verbrennt Gegner, deren\nWerte stiegen.");   // =Foes that have stats upped\nduring the turn get burned.
-static const u8 sLangDe_8441[] = _("Ein lebender Schild erhöht\nVert. und Sp.-Vert.");   // =Raises Defense and Sp. Def\nwith a living shield.
-static const u8 sLangDe_8442[] = _("Zähigkeit");   // ~Stamina
-static const u8 sLangDe_8443[] = _("Die mysteriösen Winde wehen unbeirrt weiter!");   // STRINGID_MYSTERIOUSAIRCURRENTBLOWSON
-static const u8 sLangDe_8444[] = _("Das Ticket für die\nFahrt mit einer\nFähre.");   // =The ticket required\nfor sailing on a\nferry.
-static const u8 sLangDe_8445[] = _("Jeden Tag schwimme ich ein bisschen\nnäher an die Himmelsinsel heran.\lIrgendwann schaffe ich es!");   // HalunaRoute8_Text_SwimmerF
-static const u8 sLangDe_8446[] = _("Urzeitvogel-Pokémon");   // ~First Bird POKéMON
-static const u8 sLangDe_8447[] = _("Hunde-Pokémon");   // ~Dog POKéMON
-static const u8 sLangDe_8448[] = _("{B_ATK_NAME_WITH_PREFIX} tauscht die Items mit dem Ziel!");   // STRINGID_PKMNSWITCHEDITEMS
-static const u8 sLangDe_8449[] = _("Durch Gigadynamax-Energie ist seine linke\nZange gewaltig gewachsen. Diese Schere\nzermalmt einfach alles.");   // =The flow of Gigantamax energy has\nspurred this Pokémon's l
-static const u8 sLangDe_8450[] = _("Mit dem Stein kann\nsich Frosdedje\nmega-entwickeln.");   // =This stone enables\nFroslass to Mega\nEvolve in battle.
-static const u8 sLangDe_8451[] = _("Loturzel");   // ~Lotad
-static const u8 sLangDe_8452[] = _("Coronospa");   // ~Calyrex
-static const u8 sLangDe_8453[] = _("X-Angriff");   // ~X Attack
-static const u8 sLangDe_8454[] = _("Schwälblein-Pokémon");   // ~Tiny Swallow POKéMON
-static const u8 sLangDe_8455[] = _("Krabbelkracher");   // ~Skitter Smack
-static const u8 sLangDe_8456[] = _("Hehehe... Die Geister der Ruinen haben\ndich schon erwartet...");   // HalunaRouteTrainer_Jerry1_Text_Intro
-static const u8 sLangDe_8457[] = _("Unheilböen");   // ~Ominous Wind
-static const u8 sLangDe_8458[] = _("Ein Armreif einer\nKultur von vor\n3.000 Jahren.");   // =A bracelet made\nby a civilization\n3,000 years ago.
-static const u8 sLangDe_8459[] = _("Drummer-Pokémon");   // ~Drummer POKéMON
-static const u8 sLangDe_8460[] = _("Mystische Augenstrahlen.\nTrifft zweimal.");   // =Mystical eye-beams that hit\nthe target twice in a row.
-static const u8 sLangDe_8461[] = _("Forsch-Minze");   // ~Sassy Mint
-static const u8 sLangDe_8462[] = _("{B_EFF_ABILITY} von {B_EFF_NAME_WITH_PREFIX} verhindert das Zurückschrecken!");   // STRINGID_PKMNSXPREVENTSFLINCHING
-static const u8 sLangDe_8463[] = _("Jirachi soll Wünsche wahr werden lassen.\nWährend es schläft, beschützt eine\nkristalline Hülle seinen Körper vor\nAngriffen.");   // =Jirachi is said to make wishes come true.\nWhile it sleeps,
-static const u8 sLangDe_8464[] = _("In der Oase leben Paldea-Felino. Sie\nsind giftig, aber sehr gemütlich.");   // HalunaDuenenposten_Text_Woman
-static const u8 sLangDe_8465[] = _("Stampfer");   // ~Stomp
-static const u8 sLangDe_8466[] = _("Porenta, die viele Schlachten überstanden\nhaben, entwickeln sich zu Lauchzelot.\nVerwelkt seine Lauchstange, zieht es sich\nvom Kämpfen zurück.");   // =Only Farfetch'd that have survived many\nbattles can attain
-static const u8 sLangDe_8467[] = _("Siegeswille");   // ~Defiant
-static const u8 sLangDe_8468[] = _("Vorsicht in der Asche! Dort verstecken\nsich Thermopod. Die sind heißer als mein\lTee!");   // HalunaGlasstrand_Text_Picnicker
-static const u8 sLangDe_8469[] = _("Eiszeit");   // ~Glaciate
-static const u8 sLangDe_8470[] = _("Bodenschmaus");   // ~Earth Eater
-static const u8 sLangDe_8471[] = _("Minikröten-Pokémon");   // ~Tiny Turtle POKéMON
-static const u8 sLangDe_8472[] = _("Mit dem Stein kann\nsich Lohgock\nmega-entwickeln.");   // =This stone enables\nBlaziken to Mega\nEvolve in battle.
-static const u8 sLangDe_8473[] = _("Es sendet beruhigende Wellen aus, die\nFeindseligkeit mindern. Wer seine zweiten\nFühler berührt, fällt in tiefen Schlaf.");   // =Mega Audino emits a soothing pulse from\nits body that redu
-static const u8 sLangDe_8474[] = _("Trotzfuchs-Pokémon");   // ~Spiteful Fox POKéMON
-static const u8 sLangDe_8475[] = _("Hadronen-Motor");   // ~Hadron Engine
-static const u8 sLangDe_8476[] = _("Seiner Psychoklinge ist kaum etwas\ngewachsen. Aus dem Horn entfesselt,\nschlägt sie ein Loch durch eine dicke\nMetallplatte.");   // =Little can stand up to its psycho cut.\nUnleashed from this
-static const u8 sLangDe_8477[] = _("Taut ein\neingefrorenes\nPokémon auf.");   // =Defrosts a frozen\nPokémon.
-static const u8 sLangDe_8478[] = _("Mit einem einzigen Tritt kann es Lastwagen\numwerfen. Es nutzt seine kräftigen Beine,\num Tänze aus fernen Ländern aufzuführen.");   // =A single kick from a Quaquaval can\nsend a truck rolling. T
-static const u8 sLangDe_8479[] = _("Zurück in\n{STR_VAR_1}.");   // gText_ReturnToVar1
-static const u8 sLangDe_8480[] = _("Das Elektrofeld aktiviert den Quantenantrieb von {B_SCR_NAME_WITH_PREFIX2}!");   // STRINGID_ELECTRICTERRAINACTIVATEDABILITY
-static const u8 sLangDe_8481[] = _("Verzierung");   // ~Decorate
-static const u8 sLangDe_8482[] = _("{B_ATK_NAME_WITH_PREFIX} stiehlt {B_LAST_ITEM} von {B_BUFF2}!");   // STRINGID_PKMNSTOLEITEM
-static const u8 sLangDe_8483[] = _("Erst einsetzbar, wenn alle\nanderen genutzt wurden.");   // =Can only be used if every\nother move has been used.
-static const u8 sLangDe_8484[] = _("Tera-Stück (Boden)");   // ~Ground Tera Shard
-static const u8 sLangDe_8485[] = _("Ein starker Feuerangriff,\nder verbrennen kann.");   // =A powerful fire attack that\nmay inflict a burn.
-static const u8 sLangDe_8486[] = _("Fehlschlagschutz");   // ~Blunder Policy
-static const u8 sLangDe_8487[] = _("Schwerttanz");   // ~Swords Dance
-static const u8 sLangDe_8488[] = _("Ein mystisches Feuer, das\nverbrennen kann.");   // =A mystical fire attack that\nmay inflict a burn.
-static const u8 sLangDe_8489[] = _("Es wird kräftiger, indem es die von\nunzufriedenen Menschen und Pokémon\nausgestoßene negative Energie einatmet.");   // =Through its nose, it sucks in the\nemanations produced by p
-static const u8 sLangDe_8490[] = _("Refugium");   // ~Shelter
-static const u8 sLangDe_8491[] = _("Es hat keinen festen Schlafplatz, sondern\nsucht sich gewöhnlich ein gemütliches\nPlätzchen und schläft dort. Es wird bei\nEinbruch der Dunkelheit aktiv.");   // =Rather than keeping a permanent lair,\nit habitually seeks 
-static const u8 sLangDe_8492[] = _("Ein Ticket für das\nSchiff zum\nNabelfelsen.");   // =A ticket required\nto board the ship\nto Navel Rock.
-static const u8 sLangDe_8493[] = _("Es bereitet sich auf die Entwicklung vor\nund nutzt dabei die Energie, die es als\nWaumpel gespeichert hat. Mit seinen beiden\nAugen beobachtet es die Umgebung.");   // =It prepares for evolution using the\nenergy it stored while
-static const u8 sLangDe_8494[] = _("Prisma-Laser");   // ~Prismatic Laser
-static const u8 sLangDe_8495[] = _("Primarene ruft gewaltige\nWassermassen herbei.");   // =Primarina summons a massive\namount of water at the foe.
-static const u8 sLangDe_8496[] = _("{B_ATK_NAME_WITH_PREFIX} wird vom Grasfeld geheilt!");   // STRINGID_GRASSYTERRAINHEALS
-static const u8 sLangDe_8497[] = _("Großbrand");   // ~Blaze
-static const u8 sLangDe_8498[] = _("Kupferfant-Pokémon");   // ~Copperderm POKéMON
-static const u8 sLangDe_8499[] = _("Wirft Schlamm ins Gesicht\nund senkt die Genauigkeit.");   // =Hurls mud in the foe's face\nto lower its accuracy.
-static const u8 sLangDe_8500[] = _("Es entfaltet seine wahre Stärke, wenn sich\ndie zusammenlebende launische Gruppe\nsogenannter “Schlangel” ausnahmsweise mal\neinig ist.");   // =These capricious syrpents have\nbanded together. On the rar
-static const u8 sLangDe_8501[] = _("In seinem Revier legt Florges einen\nprächtigen Blumengarten an. Es schöpft\nseine Kraft aus den roten Blumen um seinen\nHals.");   // =This Pokémon battles by drawing\nforth the power of yellow 
-static const u8 sLangDe_8502[] = _("Die lange Zunge ist immer feucht. Ihr\nSpeichel enthält eine Substanz, die\nTaubheit hervorrufen kann.");   // =The long tongue is always soggy with\nslobber. The saliva c
-static const u8 sLangDe_8503[] = _("Ich kann dir ¥{STR_VAR_1} zahlen.\nIst das in Ordnung?");   // gText_ICanPayVar1
-static const u8 sLangDe_8504[] = _("Verdoppelt das Gewicht.");   // =Doubles weight.
-static const u8 sLangDe_8505[] = _("Dynamax-Geisterangriff.\nSenkt Vert. der Gegner.");   // =Ghost Dynamax attack.\nLowers foes' Defense.
-static const u8 sLangDe_8506[] = _("Tronzibeere");   // ~Nomel Berry
-static const u8 sLangDe_8507[] = _("Die mysteriösen Winde schwächen den Angriff!");   // STRINGID_ATTACKWEAKENEDBSTRONGWINDS
-static const u8 sLangDe_8508[] = _("Von hier oben sieht man den ganzen\nHaluna-Archipel. Jede Insel hat ihre\leigenen Pokémon!");   // HalunaGipfelliga_Text_OldMan
-static const u8 sLangDe_8509[] = _("Der EP-Teiler ist jetzt ausgeschaltet.{PAUSE_UNTIL_PRESS}");   // gText_ExpShareOff
-static const u8 sLangDe_8510[] = _("Feelinara");   // ~Sylveon
-static const u8 sLangDe_8511[] = _("Mit dem Stein kann\nsich Tohaido\nmega-entwickeln.");   // =This stone enables\nSharpedo to Mega\nEvolve in battle.
-static const u8 sLangDe_8512[] = _("Klingensplitter, den\nanführende Gladian-\ntri bei sich tragen.");   // =A shard of a blade.\nBisharp that head\na group hold it.
-static const u8 sLangDe_8513[] = _("Eisbrocken");   // ~Icy Rock
-static const u8 sLangDe_8514[] = _("Sesokitz");   // ~Deerling
-static const u8 sLangDe_8515[] = _("Psycho-Plus");   // ~Psych Up
-static const u8 sLangDe_8516[] = _("Ein sehr bitteres\nKraut, das besiegte\nPokémon belebt.");   // =A very bitter herb\nthat revives a\nfainted Pokémon.
-static const u8 sLangDe_8517[] = _("Schneidet mit Psychoklingen.\nHohe Volltrefferquote.");   // =Tears with psychic blades.\nHigh critical-hit ratio.
-static const u8 sLangDe_8518[] = _("Enthält Geist-\nDaten. Ändert den\nTyp von Amigento.");   // =Contains Ghost-\ntype data. Changes\nSilvally's type.
-static const u8 sLangDe_8519[] = _("Mist! Es schien schon gefangen!");   // STRINGID_ITAPPEAREDCAUGHT
-static const u8 sLangDe_8520[] = _("Flinkblut-Pokémon");   // ~Swift Horse POKéMON
-static const u8 sLangDe_8521[] = _("Es markiert heimlich die Beute, auf die es\nein Auge geworfen hat. Dann folgt es dem\nGeruch und stiehlt sie, wenn sich die\nGelegenheit bietet.");   // =It secretly marks potential targets with\na scent. By follo
-static const u8 sLangDe_8522[] = _("Wähle ein Thema.");   // =Please pick a theme.
-static const u8 sLangDe_8523[] = _("Turbodreher");   // ~Rapid Spin
-static const u8 sLangDe_8524[] = _("Halbiert Spezialschaden.");   // =Halves special damage.
-static const u8 sLangDe_8525[] = _("Schlitzer");   // ~Slash
-static const u8 sLangDe_8526[] = _("Die Beine von Bisaknosp sind kräftig im\nWuchs, da sie die Knospe tragen müssen.\nWenn es lange in der Sonne liegt, beginnt\ndie Knospe bald zu blühen.");   // =To support its bulb, Ivysaur's legs\ngrow sturdy. If it spe
-static const u8 sLangDe_8527[] = _("Irokex");   // ~Scrafty
-static const u8 sLangDe_8528[] = _("Dyna-Dunkel");   // ~Max Darkness
-static const u8 sLangDe_8529[] = _("Tera-Stück (Fee)");   // ~Fairy Tera Shard
-static const u8 sLangDe_8530[] = _("Ein Brief mit\nWingull-Motiv.");   // =A Wingull-print\nMail to be held by\na Pokémon.
-static const u8 sLangDe_8531[] = _("Mollimorba");   // ~Gothita
-static const u8 sLangDe_8532[] = _("Tornupto");   // ~Typhlosion
-static const u8 sLangDe_8533[] = _("Mit dem Stein kann\nsich Nigiragi\nmega-entwickeln.");   // =This stone enables\nTatsugiri to Mega\nEvolve in battle.
-static const u8 sLangDe_8534[] = _("Netzball");   // ~Net Ball
-static const u8 sLangDe_8535[] = _("Wirft den Gegner. Er wird\ngetauscht oder flieht.");   // =The foe is thrown to switch\nit out or end wild battles.
-static const u8 sLangDe_8536[] = _("Überflutung");   // ~Soak
-static const u8 sLangDe_8537[] = _("Steigt auf und stürzt herab.\nStärke variiert.");   // =Soars up and plummets toward\nthe target. Power varies.
-static const u8 sLangDe_8538[] = _("Ein Hieb wie ein Meteor.\nKann den Angriff erhöhen.");   // =Fires a meteor-like punch.\nMay raise Attack.
-static const u8 sLangDe_8539[] = _("Dieses Deoxys hat sich in seine aggressive\nForm verwandelt. Es kann Gegner täuschen,\nindem es sein Erscheinungsbild ändert.");   // =This Deoxys has transformed into its\naggressive guise. It 
-static const u8 sLangDe_8540[] = _("Wer zur Gipfelliga will, muss erst an mir\nvorbei!");   // HalunaRouteTrainer_Sawyer1_Text_Intro
-static const u8 sLangDe_8541[] = _("{B_ATK_NAME_WITH_PREFIX} tauscht die Statusänderungen mit dem Ziel!");   // STRINGID_PKMNSWITCHEDSTATCHANGES
-static const u8 sLangDe_8542[] = _("Klingenschwall");   // ~Ceaseless Edge
-static const u8 sLangDe_8543[] = _("Ein durchsichtiges\nGerät voll dubioser\nDaten.");   // =A transparent\ndevice overflowing\nwith dubious data.
-static const u8 sLangDe_8544[] = _("Vivillons Musterung variiert je nach\ngeografischer Beschaffenheit und Klima\nder Heimat. Diese Form stammt aus\nbitterkalten Gebieten.");   // =Its pattern depends on the climate and\ntopography of the l
-static const u8 sLangDe_8545[] = _("Danke fürs Warten!");   // gText_ThankYouForWaiting
-static const u8 sLangDe_8546[] = _("Errichtet mit elektrisch geladenen Fäden\nBarrieren, die lähmend wirken und ihm zur\nVerteidigung und zum Angriff dienen.");   // =It creates barriers from electrified silk\nthat stun foes. 
-static const u8 sLangDe_8547[] = _("Entfessler");   // ~Spit Up
-static const u8 sLangDe_8548[] = _("Verwurzler");   // ~Ingrain
-static const u8 sLangDe_8549[] = _("{B_SCR_NAME_WITH_PREFIX} gibt {B_LAST_ITEM} an {B_EFF_NAME_WITH_PREFIX2} weiter!");   // STRINGID_SYMBIOSISITEMPASS
-static const u8 sLangDe_8550[] = _("Müllhalden-Pokémon");   // ~Trash Heap POKéMON
-static const u8 sLangDe_8551[] = _("Feuer-Disc");   // ~Fire Memory
-static const u8 sLangDe_8552[] = _("Mit dem Stein kann\nsich Glurak\nmega-entwickeln.");   // =This stone enables\nCharizard to Mega\nEvolve in battle.
-static const u8 sLangDe_8553[] = _("{B_ATK_TEAM1}: Der Rückenwind legt sich!");   // STRINGID_TAILWINDENDS
-static const u8 sLangDe_8554[] = _("Schau aufs Meer, und WAILORD trägt\ndich über die Wellen!");   // =Face the sea and WAILORD carries\nyou across the waves!
-static const u8 sLangDe_8555[] = _("Schlukwech");   // ~Swalot
-static const u8 sLangDe_8556[] = _("POKéMON wählen oder ZURÜCK.");   // gText_ChoosePokemonCancel
-static const u8 sLangDe_8557[] = _("Ein Item zum Tragen,\ndas im Kampf\n10 KP auffüllt.");   // =A held item that\nrestores 10 HP in\nbattle.
-static const u8 sLangDe_8558[] = _("Knirscher");   // ~Crunch
-static const u8 sLangDe_8559[] = _("Krawumms");   // ~Exploud
-static const u8 sLangDe_8560[] = _("Oh! Ein wildes {B_OPPONENT_MON1_NAME} und ein wildes {B_OPPONENT_MON2_NAME} erscheinen!\p");   // sText_TwoWildPkmnAppeared
-static const u8 sLangDe_8561[] = _("Lockstimme");   // ~Alluring Voice
-static const u8 sLangDe_8562[] = _("Dynamax-Stahlangriff.\nErhöht Vert. der Partner.");   // =Steel Dynamax attack.\nRaises allies' Defense.
-static const u8 sLangDe_8563[] = _("Dieses Pokémon entwurzelt große Bäume und\nschwingt sie herum. Es lässt Pflanzen üppig\ngedeihen und absorbiert dann ihre Energie.");   // =It causes vegetation to grow, and then\nit absorbs energy f
-static const u8 sLangDe_8564[] = _("Willkommen in der Perlenhalle! Hier\nzeigen wir die schönsten Perlen des\lArchipels.");   // HalunaPerlendorf_Perlenhalle_Text_Npc1
-static const u8 sLangDe_8565[] = _("L-Knopf");   // gText_LButton
-static const u8 sLangDe_8566[] = _("Ein Tuch voller\nEnergie, das ein\nPokémon liebt.");   // =A cloth imbued with\nenergy loved by\na certain Pokémon.
-static const u8 sLangDe_8567[] = _("Meeraal-Pokémon");   // ~Garden Eel POKéMON
-static const u8 sLangDe_8568[] = _("Scope-Linse");   // ~Scope Lens
-static const u8 sLangDe_8569[] = _("Steinwurf");   // ~Rock Throw
-static const u8 sLangDe_8570[] = _("Je weniger AP die Attacke\nhat, desto stärker ist sie.");   // =The less PP the move has\nthe more damage it does.
-static const u8 sLangDe_8571[] = _("Funkensprung");   // ~Spark
-static const u8 sLangDe_8572[] = _("Traumato");   // ~Drowzee
-static const u8 sLangDe_8573[] = _("Heilung");   // ~Refresh
-static const u8 sLangDe_8574[] = _("Peppeck fliegt weg, sobald es mich\nsieht. Aber Manguspektor rennt direkt\lauf mich zu!");   // HalunaRoute1_Text_BugCatcher
-static const u8 sLangDe_8575[] = _("Rammt eine Energiekugel ins\nZiel. Stärke variiert.");   // =Rams an energy orb into\nthe target. Power varies.
-static const u8 sLangDe_8576[] = _("Hebt Fluchtwert und die\nImmunitäten von Unlicht auf.");   // =Negates evasion and the\nDark type's immunities.
-static const u8 sLangDe_8577[] = _("Stärkt Drachen-Attacken.");   // =Ups Dragon-type moves.
-static const u8 sLangDe_8578[] = _("Rollwende");   // ~Flip Turn
-static const u8 sLangDe_8579[] = _("Das Sonnenlicht ist stark.");   // STRINGID_SUNLIGHTSTRONG
-static const u8 sLangDe_8580[] = _("Fühlt es sich wohl, wird der Schleim, der aus\nseiner Nase trieft, klebrig und die Stärke\nseiner Eis-Attacken nimmt zu.");   // =Its nose is always running.\nTheir snot is a barometer of h
-static const u8 sLangDe_8581[] = _("Vielleicht gibt es in der Salzhöhle noch\nmehr Fossilien.");   // HalunaDuenenposten_Arena_Text_EmilPost
-static const u8 sLangDe_8582[] = _("Hehehe... In der Dunkelheit leuchten\nLunastein und Sonnfel. Aber nie beide\lgleichzeitig...");   // HalunaMondgrotte_Text_HexManiac
-static const u8 sLangDe_8583[] = _("Tempohieb");   // ~Mach Punch
-static const u8 sLangDe_8584[] = _("Dieses Pokémon wurde vor über 500 Jahren\nkünstlich erschaffen. Es versteht die\nSprache der Menschen, ohne sie selbst zu\nsprechen.");   // =This artificial Pokémon, constructed more\nthan 500 years a
-static const u8 sLangDe_8585[] = _("Brüller");   // ~Roar
-static const u8 sLangDe_8586[] = _("Eine mächtige Aura liegt über dem\nAltar...\pBesiege zuerst die drei Wellenreiter\nvon Captain MARLIN!");   // HalunaPalmenhain_Arena_Text_TotemWait
-static const u8 sLangDe_8587[] = _("Auflockern");   // ~Defog
-static const u8 sLangDe_8588[] = _("Nutzlos.");   // gText_NoUse
-static const u8 sLangDe_8589[] = _("Ein Legendäres Eis-Pokémon, das auf den\nHelden wartet, der seinen verstümmelten\nKörper mit Wunsch und Wirklichkeit heilt.");   // =This legendary ice Pokémon waits for a\nhero to fill in the
-static const u8 sLangDe_8590[] = _("Willkommen! Ich bin Captain MARLIN.\pHier beginnt die INSELPRÜFUNG von\nPalmenhain!\pBesiege zuerst die drei Wellenreiter in\ndieser Halle.\pDann fordere Inselkönigin KORALIA\nheraus.\pZum Schluss wartet das TOTEM-POKéMON\nam Altar!\pInselkönigin KORALIA setzt auf\nWasser-Pokémon.\pPflanzen- und Elektro-Attacken sind\nhier Gold wert!");   // HalunaPalmenhain_Arena_Text_Captain
-static const u8 sLangDe_8591[] = _("Gegner können 5 Runden\nlang keine KP auffüllen.");   // =Prevents the foes from\nrecovering HP for 5 turns.
-static const u8 sLangDe_8592[] = _("Knechtung-Pokémon");   // ~Subjugation POKéMON
-static const u8 sLangDe_8593[] = _("Aufbereitung");   // ~Recycle
-static const u8 sLangDe_8594[] = _("Nachspiel");   // ~Grudge
-static const u8 sLangDe_8595[] = _("Eiskreisel");   // ~Ice Spinner
-static const u8 sLangDe_8596[] = _("Tortunator");   // ~Turtonator
-static const u8 sLangDe_8597[] = _("Feen-Pokémon sind süß UND stark. Pass\nauf!");   // HalunaPerlendorf_Arena_Text_BellaIntro
-static const u8 sLangDe_8598[] = _("Sein flauschiges Fell schützt es vor Kälte\nund ermöglicht es ihm, noch heißere\nFeuer-Attacken auszuteilen.");   // =Its thick and fluffy fur protects it\nfrom the cold and ena
-static const u8 sLangDe_8599[] = _("Rabigator ist der Herrscher der Wüste.\nRespekt!");   // HalunaRouteTrainer_Brandi_Text_Post
-static const u8 sLangDe_8600[] = _("Pssst! Du verscheuchst mir die Fische!\nJetzt musst du kämpfen!");   // HalunaRouteTrainer_Andrew_Text_Intro
-static const u8 sLangDe_8601[] = _("Dyna-Stahlzacken");   // ~Max Steelspike
-static const u8 sLangDe_8602[] = _("Hier sind keine Items.{PAUSE_UNTIL_PRESS}");   // gText_NoItems
-static const u8 sLangDe_8603[] = _("Sirapfel");   // ~Dipplin
-static const u8 sLangDe_8604[] = _("Gigantenstoß");   // ~Behemoth Bash
-static const u8 sLangDe_8605[] = _("Tarabeere");   // ~Maranga Berry
-static const u8 sLangDe_8606[] = _("Das Haus auf seinem Rücken ist erhärtetes\nMagma. Zehntausende von Jahren in\nVulkankratern ließen den Körper von\nMagcargo zu Magma werden.");   // =The shell on its back is made of hardened\nmagma. Tens of t
-static const u8 sLangDe_8607[] = _("Mit dem STERNEN-SIEGEL gehorchen dir\nPokémon bis Level 55.\pNimm das hier auch noch mit!");   // HalunaSternhafen_Arena_Text_BadgeInfo
-static const u8 sLangDe_8608[] = _("Im Süden liegt die Wüste. An der Küste\nim Westen soll es eine Höhle aus reinem\lSalz geben.");   // HalunaSternhafen_Text_OldMan
-static const u8 sLangDe_8609[] = _("{B_SCR_NAME_WITH_PREFIX} döst vor sich hin!");   // STRINGID_COMATOSEENTERS
-static const u8 sLangDe_8610[] = _("Kürbis-Pokémon");   // ~Pumpkin POKéMON
-static const u8 sLangDe_8611[] = _("Mit dem Stein kann\nsich Brigaron\nmega-entwickeln.");   // =This stone enables\nChesnaught to Mega\nEvolve in battle.
-static const u8 sLangDe_8612[] = _("Exotherm-Pokémon");   // ~Radiator POKéMON
-static const u8 sLangDe_8613[] = _("Eisenfels");   // ~Iron Boulder
-static const u8 sLangDe_8614[] = _("Kreuzflamme");   // ~Fusion Flare
-static const u8 sLangDe_8615[] = _("Stollunior");   // ~Aron
-static const u8 sLangDe_8616[] = _("Prunusbeere");   // ~Lum Berry
-static const u8 sLangDe_8617[] = _("Duftbeutel");   // ~Sachet
-static const u8 sLangDe_8618[] = _("Olive-Pokémon");   // ~Olive POKéMON
-static const u8 sLangDe_8619[] = _("Klauenfossil");   // ~Claw Fossil
-static const u8 sLangDe_8620[] = _("{B_ATK_NAME_WITH_PREFIX} kann seine Kraft offenbar nicht einsetzen!");   // STRINGID_PKMNINCAPABLEOFPOWER
-static const u8 sLangDe_8621[] = _("Alter Heller");   // ~Relic Copper
-static const u8 sLangDe_8622[] = _("Finsterball");   // ~Dusk Ball
-static const u8 sLangDe_8623[] = _("Alola bietet ihm den besten Lebensraum. Die\nEinheimischen sind stolz auf sein Aussehen\nund sagen, so sollte ein Kokowei aussehen.");   // =Alola is the best environment for\nthis Pokémon. Local peop
-static const u8 sLangDe_8624[] = _("Immun gegen Boden-Attacken.");   // =Not hit by Ground attacks.
-static const u8 sLangDe_8625[] = _("Steuert Partner Heerashai.");   // =Commands from ally Dondozo.
-static const u8 sLangDe_8626[] = _("Eine Box für\n{POKEBLOCK} aus dem\nBeerenmixer.");   // =A case for holding\n{POKEBLOCK}s made with\na Berry Blender
-static const u8 sLangDe_8627[] = _("Es verbirgt sich im Sand und wartet auf\nBeute, um sie von unten in die Beine zu\nbeißen. Besonders gern frisst es Knacklion.");   // =It conceals itself in the sand and\nchomps down on the legs
-static const u8 sLangDe_8628[] = _("Eisiger Blick");   // ~Freezing Glare
-static const u8 sLangDe_8629[] = _("Der Faden, den Tarundel über seinen\nHinterleib absondert, ist so stark wie\nDraht. Das Geheimnis dieser Stärke wird\nnoch erforscht.");   // =The thread it secretes from its\nrear is as strong as wire.
-static const u8 sLangDe_8630[] = _("Elektrojuwel");   // ~Electric Gem
-static const u8 sLangDe_8631[] = _("{STR_VAR_1} ist wieder gesund.{PAUSE_UNTIL_PRESS}");   // gText_PkmnBecameHealthy
-static const u8 sLangDe_8632[] = _("Mehr Schaden bei Gegnern\nmit Item. Schlägt es weg.");   // =Deals more damage to a foe\nwith an item and removes it.
-static const u8 sLangDe_8633[] = _("Dyna-Brand");   // ~Max Flare
-static const u8 sLangDe_8634[] = _("Orichalkum-Puls");   // ~Orichalcum Pulse
-static const u8 sLangDe_8635[] = _("Ein Holzspielzeug\nin Pokémon-Form.\nBringt etwas Geld.");   // =A wooden toy in the\nimage of a Pokémon.\nIt can be sold.
-static const u8 sLangDe_8636[] = _("TOP VIER NOX");   // sText_Nox
-static const u8 sLangDe_8637[] = _("Panzerfossil");   // ~Armor Fossil
-static const u8 sLangDe_8638[] = _("Sammelt in Runde 1\nSonnenlicht, greift\nin Runde 2 an.");   // =Absorbs sunlight in\nthe 1st turn, then\nattacks next turn.
-static const u8 sLangDe_8639[] = _("Libelle-Pokémon");   // ~Clear Wing POKéMON
-static const u8 sLangDe_8640[] = _("Du hast gegen {B_LINK_OPPONENT1_NAME} verloren!");   // sText_PlayerLostAgainstLinkTrainer
-static const u8 sLangDe_8641[] = _("Bibornit");   // ~Beedrillite
-static const u8 sLangDe_8642[] = _("Bei Vollmond wird es sehr aktiv. Dieses\nPokémon wurde erst vor 40 Jahren neben der\nEinschlagstelle eines Meteoriten entdeckt.");   // =It becomes very active on the night of\na full moon. This P
-static const u8 sLangDe_8643[] = _("Gluraknit Y");   // ~Charizardite Y
-static const u8 sLangDe_8644[] = _("Erhöht es durch Rennen seine\nKörpertemperatur, strömt Feuer-Energie\ndurch seinen Körper. Dann kann es seine\nwahre Kraft entfesseln.");   // =A warm-up of running around gets fire\nenergy coursing thro
-static const u8 sLangDe_8645[] = _("Treffer: Vert. -, Init. +.");   // =Hits change Def and Speed.
-static const u8 sLangDe_8646[] = _("Es lebt häufig an Stränden. Seine\nSchleimschicht eignet sich nach jedem\nSonnenbad optimal zur Hautpflege.");   // =It lives in shallow seas, such as areas\nnear a beach. The 
-static const u8 sLangDe_8647[] = _("Dunkelbrief");   // ~Shadow Mail
-static const u8 sLangDe_8648[] = _("Samurzel");   // ~Seedot
-static const u8 sLangDe_8649[] = _("Simple Teeschale");   // ~Unremarkable Teacup
-static const u8 sLangDe_8650[] = _("ROT");   // =RED
-static const u8 sLangDe_8651[] = _("{PLAY_SE SE_DING_DONG}ANSAGE: Du hast keine Safaribälle mehr! Das Spiel ist aus!\p");   // STRINGID_OUTOFSAFARIBALLS
-static const u8 sLangDe_8652[] = _("Fesselt mit Fäden und\nsenkt die Init. stark.");   // =Binds the foe with string\nto harshly lower its Speed.
-static const u8 sLangDe_8653[] = _("Urgolem-Pokémon");   // ~Automaton POKéMON
-static const u8 sLangDe_8654[] = _("Wüstenbrille");   // ~Go-Goggles
-static const u8 sLangDe_8655[] = _("Elektrofeld: Init. +.");   // =Electric Terrain ups Speed.
-static const u8 sLangDe_8656[] = _("Schocksamen");   // ~Seed Flare
-static const u8 sLangDe_8657[] = _("Vorahnung");   // ~Anticipation
-static const u8 sLangDe_8658[] = _("Torschützen-Pokémon");   // ~Striker POKéMON
-static const u8 sLangDe_8659[] = _("Es lähmt seine Beute mit Psycho-Kräften\nund zerkaut sie mit seinen kräftigen\nZähnen. Auch die Schale von Muschas knackt\nes problemlos.");   // =It stuns its prey with its psychic powers\nand then grinds 
-static const u8 sLangDe_8660[] = _("Zum Schutz versprüht es eine enorm\nstinkende Flüssigkeit aus seinem\nHinterleib, deren Geruch 24 Stunden lang\nanhält.");   // =It protects itself by spraying a\nnose-curling, stinky flui
-static const u8 sLangDe_8661[] = _("Botogel");   // ~Delibird
-static const u8 sLangDe_8662[] = _("Schwächt eine\nsehr effektive\nUnlicht-Attacke.");   // =Weakens one\nsupereffective\nDark-type move.
-static const u8 sLangDe_8663[] = _("Schnellkonter");   // ~Upper Hand
-static const u8 sLangDe_8664[] = _("X-Sp.-Vert.");   // ~X Sp. Def
-static const u8 sLangDe_8665[] = _("Aber der Aufruhr hält {B_DEF_NAME_WITH_PREFIX2} wach!");   // STRINGID_UPROARKEPTPKMNAWAKE
-static const u8 sLangDe_8666[] = _("Schlammbad");   // ~Sludge
-static const u8 sLangDe_8667[] = _("Die seltsame Stimmung verschwindet vom Kampffeld!");   // STRINGID_PSYCHICTERRAINENDS
-static const u8 sLangDe_8668[] = _("Gluraknit X");   // ~Charizardite X
-static const u8 sLangDe_8669[] = _("Wunderhaut");   // ~Wonder Skin
-static const u8 sLangDe_8670[] = _("Du hast keine kampffähigen Pokémon mehr!\p");   // STRINGID_PLAYERWHITEOUT
-static const u8 sLangDe_8671[] = _("Blauer Schal");   // ~Blue Scarf
-static const u8 sLangDe_8672[] = _("Brutal-Pokémon");   // ~Brutal POKéMON
-static const u8 sLangDe_8673[] = _("Schwächt man es im Kampf, wird es reglos wie\nein Stein und horcht in sich hinein, um mit\nder Kraft seines Geistes zu kämpfen.");   // =When one is injured in a fierce battle,\nit transforms into
-static const u8 sLangDe_8674[] = _("Dyna-Brocken");   // ~Max Rockfall
-static const u8 sLangDe_8675[] = _("Tera-Stück (Flug)");   // ~Flying Tera Shard
-static const u8 sLangDe_8676[] = _("Melodie-Pokémon");   // ~Melody POKéMON
-static const u8 sLangDe_8677[] = _("Macht Drache-\nAttacken zu\nZ-Attacken.");   // =Upgrades Dragon-\ntype moves to\nZ-Moves.
-static const u8 sLangDe_8678[] = _("Mottineva");   // ~Frosmoth
-static const u8 sLangDe_8679[] = _("Aussetzer");   // ~Disable
-static const u8 sLangDe_8680[] = _("Ein wichtiges Item.\nManchmal hört man\nStimmen daraus.");   // =A vital item. Voices\ncan be heard from\nit occasionally.
-static const u8 sLangDe_8681[] = _("Voltium Z");   // ~Electrium Z
-static const u8 sLangDe_8682[] = _("Es stellt seinen Hammer her, indem es\nEisenspäne zusammenstampft. Diesen\nVorgang wiederholt es so oft, bis es mit dem\nErgebnis zufrieden ist.");   // =This Pokémon pounds iron scraps\ntogether to make a hammer.
-static const u8 sLangDe_8683[] = _("Die AP von {B_BUFF2} von {B_BUFF1} wurden aufgefüllt!");   // STRINGID_ITEMRESTOREDSPECIESPP
-static const u8 sLangDe_8684[] = _("Lädt in Runde 1 auf, dann\nein Hieb mit Lichtklinge.");   // =Charges first turn, then\nchops with a blade of light.
-static const u8 sLangDe_8685[] = _("Die Verbrennung von {B_DEF_NAME_WITH_PREFIX} wurde geheilt!");   // STRINGID_PKMNBURNHEALED
-static const u8 sLangDe_8686[] = _("Ein Aufwärtshaken wie ein\nSprung in den Himmel.");   // =An uppercut thrown as if\nleaping into the sky.
-static const u8 sLangDe_8687[] = _("Muschelwaffe");   // ~Shell Side Arm
-static const u8 sLangDe_8688[] = _("Dank STÄRKE lassen sich nun\nFelsbrocken verschieben.");   // Text_StrengthActivated
-static const u8 sLangDe_8689[] = _("Fordert grimmig einen Kuss.\nLässt einschlafen.");   // =Demands a kiss with a scary\nface that induces sleep.
-static const u8 sLangDe_8690[] = _("Dragoranit");   // ~Dragoninite
-static const u8 sLangDe_8691[] = _("Smogon");   // ~Koffing
-static const u8 sLangDe_8692[] = _("{STR_VAR_1}s {STR_VAR_2}\nwurden getauscht!{PAUSE_UNTIL_PRESS}");   // gText_XsYWereSwapped
-static const u8 sLangDe_8693[] = _("Galagladi");   // ~Gallade
-static const u8 sLangDe_8694[] = _("Flampivian");   // ~Darmanitan
-static const u8 sLangDe_8695[] = _("Ich tauche jeden Morgen nach Perlen.\nDie Perlu hier helfen mir beim Suchen!");   // HalunaPerlendorf_Text_Diver
-static const u8 sLangDe_8696[] = _("Leuchtstein");   // ~Shiny Stone
-static const u8 sLangDe_8697[] = _("Kopiert Partner-Werte.");   // =Copies ally's stat changes.
-static const u8 sLangDe_8698[] = _("Krawellonit");   // ~Crabominite
-static const u8 sLangDe_8699[] = _("Goldene Zeiten");   // ~Happy Hour
-static const u8 sLangDe_8700[] = _("Der GEIST erscheint!\pMist!\nDer GEIST lässt sich nicht erkennen!\p");   // sText_GhostAppearedCantId
-static const u8 sLangDe_8701[] = _("Schlitzt mit scharfen\nKlauen.");   // =Slashes the foe with sharp\nclaws.
-static const u8 sLangDe_8702[] = _("Pyroleo");   // ~Pyroar
-static const u8 sLangDe_8703[] = _("Soll die Fähigkeit von {STR_VAR_1}\nzu {STR_VAR_2} werden?");   // sText_askText
-static const u8 sLangDe_8704[] = _("Ihr Duft lässt alle\nWerte eines Pokémon\ngleich wachsen.");   // =When smelled, it\nmakes a Pokémon's\nstats grow equally.
-static const u8 sLangDe_8705[] = _("Einfrieren");   // gText_Ice
-static const u8 sLangDe_8706[] = _("Stärkt Attacken, die\nwiederholt\neingesetzt werden.");   // =Boosts the power\nof a move that is\nused repeatedly.
-static const u8 sLangDe_8707[] = _("Meine Pokémon lieben die Blumen hier.\nSie riechen nach Sommer!");   // HalunaPalmenhain_PokemonCenter_1F_Text_Npc
-static const u8 sLangDe_8708[] = _("GENAU.");   // gText_Accuracy2
-static const u8 sLangDe_8709[] = _("Schützt den Träger\nvor Zusatzeffekten.");   // =Conceals the\nholder from\nadditional effects.
-static const u8 sLangDe_8710[] = _("Schatzwesen-Pokémon");   // ~Coin Entity POKéMON
-static const u8 sLangDe_8711[] = _("SPRINGEN");   // =JUMP
-static const u8 sLangDe_8712[] = _("Sorgensamen");   // ~Worry Seed
-static const u8 sLangDe_8713[] = _("Flammen versengen das Ziel.\nErhöht den Sp.-Ang.");   // =Flames scorch the target.\nRaises the user's Sp. Atk.
-static const u8 sLangDe_8714[] = _("Marikeck");   // ~Brionne
-static const u8 sLangDe_8715[] = _("Anpassung");   // ~Adaptability
-static const u8 sLangDe_8716[] = _("{B_ATK_NAME_WITH_PREFIX} will, dass das Ziel einen Groll hegt!");   // STRINGID_PKMNWANTSGRUDGE
-static const u8 sLangDe_8717[] = _("Pikachus Zuneigung macht es\nstärker. Trifft immer.");   // =Pikachu's love increases its\npower. It never misses.
-static const u8 sLangDe_8718[] = _("Wommel");   // ~Cutiefly
-static const u8 sLangDe_8719[] = _("Item weg: Init. steigt.");   // =Item loss boosts Speed.
-static const u8 sLangDe_8720[] = _("Formeo");   // ~Castform
-static const u8 sLangDe_8721[] = _("Beißt mit scharfen Zähnen.\nLässt evtl. zurückschrecken.");   // =Bites with vicious fangs.\nMay cause flinching.
-static const u8 sLangDe_8722[] = _("Ein Blick seines purpurroten Auges jagt\nsogar gestandenen Personen einen Schauer\nüber den Rücken. Es ist nachtaktiv und\nnutzt die Dunkelheit für seine Zwecke.");   // =A glare from its single scarlet eye makes\neven burly grown
-static const u8 sLangDe_8723[] = _("Zirpeise");   // ~Kricketune
-static const u8 sLangDe_8724[] = _("Jetzt friere ich doch...");   // HalunaRouteTrainer_Caroline_Text_Defeat
-static const u8 sLangDe_8725[] = _("Mein Schirm schützt mich vor der Gischt.\nUnd vor dir!");   // HalunaFallhoehe_Arena_Text_MiraIntro
-static const u8 sLangDe_8726[] = _("Pflanzt einen Samen, der\nSchlaflosigkeit verleiht.");   // =Plants a seed on the foe\ngiving it Insomnia.
-static const u8 sLangDe_8727[] = _("Auroraschleier stärkt die Seite von {B_ATK_TEAM2} gegen physische und Spezial-Attacken!");   // STRINGID_PKMNAURORAVEIL
-static const u8 sLangDe_8728[] = _("{STR_VAR_1}? Gern.\nWie viele möchtest du?");   // gText_Var1CertainlyHowMany
-static const u8 sLangDe_8729[] = _("Suche läuft…\nBitte warten.");   // sText_SearchingPleaseWait
-static const u8 sLangDe_8730[] = _("Hoheit-Pokémon");   // ~Regal POKéMON
-static const u8 sLangDe_8731[] = _("Meganie");   // ~Meganium
-static const u8 sLangDe_8732[] = _("Geowaz");   // ~Golem
-static const u8 sLangDe_8733[] = _("Ein Nebel, der das Senken\nder Statuswerte verhindert.");   // =Creates a mist that stops\nlowering of allies' stats.
-static const u8 sLangDe_8734[] = _("Neidflammen");   // ~Burning Jealousy
-static const u8 sLangDe_8735[] = _("{B_DEF_NAME_WITH_PREFIX} ist mit Pulver bedeckt!");   // STRINGID_COVEREDINPOWDER
-static const u8 sLangDe_8736[] = _("In {DYNAMIC 0} abgelegt.");   // =Sent to {DYNAMIC 0}.
-static const u8 sLangDe_8737[] = _("Drachenrute");   // ~Dragon Tail
-static const u8 sLangDe_8738[] = _("Blicken Menschen und Pokémon in das Licht,\ndas aus den Löchern seines Kürbisses\ndringt, werden sie hypnotisiert und von\nIrrbis kontrolliert.");   // =The light that streams out from\nthe holes in the pumpkin c
-static const u8 sLangDe_8739[] = _("Wirft Sand ins Gesicht und\nsenkt die Genauigkeit.");   // =Lowers the foe's accuracy\nby hurling sand in its face.
-static const u8 sLangDe_8740[] = _("Aschiger Sand wirbelt am Altar auf...\pDas TOTEM-POKéMON erscheint!");   // HalunaAschental_Arena_Text_TotemAppears
-static const u8 sLangDe_8741[] = _("{B_SCR_NAME_WITH_PREFIX} wurde Energie entzogen!");   // STRINGID_PKMNENERGYDRAINED
-static const u8 sLangDe_8742[] = _("Dieses Pokémon vereinte seine Kräfte mit\neinem Menschenkönig und rettete die\nGalar-Region. Es nimmt Metall in sich auf\nund kämpft damit.");   // =In times past, it worked together with a\nking of the peopl
-static const u8 sLangDe_8743[] = _("Wehrt Angriffe ab, kann bei\nWiederholung scheitern.");   // =Evades attack, but may fail\nif used in succession.
-static const u8 sLangDe_8744[] = _("Cupidos");   // ~Enamorus
-static const u8 sLangDe_8745[] = _("{B_LINK_OPPONENT1_NAME} schickt {B_BUFF1} in den Kampf!");   // sText_LinkTrainerSentOutPkmn
-static const u8 sLangDe_8746[] = _("Weckt ein\nschlafendes\nPokémon auf.");   // =Awakens a sleeping\nPokémon.
-static const u8 sLangDe_8747[] = _("Grasaffe-Pokémon");   // ~Grass Monkey POKéMON
-static const u8 sLangDe_8748[] = _("Es schützt sich, indem es Energie in harten\nKristall umwandelt. Dieses Pokémon ist der\nUrsprung der Terakristallisierung.");   // =Terapagos protects itself using its\npower to transform ene
-static const u8 sLangDe_8749[] = _("Rote Karte");   // ~Red Card
-static const u8 sLangDe_8750[] = _("Gaumenfolter-Pokémon");   // ~Junkivore POKéMON
-static const u8 sLangDe_8751[] = _("{B_LAST_ITEM} heftet sich an {B_ATK_NAME_WITH_PREFIX2}!");   // STRINGID_STICKYBARBTRANSFER
-static const u8 sLangDe_8752[] = _("Du heißt also {PLAYER}?");   // gText_Birch_SoItsPlayer
-static const u8 sLangDe_8753[] = _("Die starken Psycho-Kräfte, die es\nausstrahlt, rufen Kopfschmerzen hervor. So\nhält es andere Lebewesen von sich fern.");   // =It emits psychic power strong enough to\ncause headaches as
-static const u8 sLangDe_8754[] = _("Dyna-Wyrm");   // ~Max Wyrmwind
-static const u8 sLangDe_8755[] = _("Puppe-Pokémon");   // ~Puppet POKéMON
-static const u8 sLangDe_8756[] = _("Fynx ist so süß, oder? Und es beißt\nnicht. Meistens.");   // HalunaThermalstadt_Arena_Text_LenaPost
-static const u8 sLangDe_8757[] = _("{STR_VAR_1} beherrscht\n{STR_VAR_2} bereits.{PAUSE_UNTIL_PRESS}");   // gText_PkmnAlreadyKnows
-static const u8 sLangDe_8758[] = _("Wasserechsen-Pokémon");   // ~Water Lizard POKéMON
-static const u8 sLangDe_8759[] = _("Hypnose-Pokémon");   // ~Hypnosis POKéMON
-static const u8 sLangDe_8760[] = _("Honweisel");   // ~Vespiquen
-static const u8 sLangDe_8761[] = _("Ein bitteres Pulver.\nFüllt 20 KP auf.");   // =A bitter powder\nthat restores HP\nby 20 points.
-static const u8 sLangDe_8762[] = _("Klingen-Pokémon");   // ~Blade POKéMON
-static const u8 sLangDe_8763[] = _("Apikobeere");   // ~Apicot Berry
-static const u8 sLangDe_8764[] = _("Es setzt Attacken ein, die sich die\nZentrifugalkraft zunutze machen, indem es\nseine Betonpfeiler umherschwingt.");   // =They use concrete pillars as walking\ncanes. Rather than re
-static const u8 sLangDe_8765[] = _("Luxtra");   // ~Luxray
-static const u8 sLangDe_8766[] = _("Mutig");   // ~Brave
-static const u8 sLangDe_8767[] = _("Boxhandschuh");   // ~Punching Glove
-static const u8 sLangDe_8768[] = _("Flauschling");   // ~Swirlix
-static const u8 sLangDe_8769[] = _("Antlitz-Pokémon");   // ~Face POKéMON
-static const u8 sLangDe_8770[] = _("Gras überwuchert das Kampffeld!");   // STRINGID_TERRAINBECOMESGRASSY
-static const u8 sLangDe_8771[] = _("Gigadynamax-Drapfel. Senkt\nden Fluchtwert der Gegner.");   // =G-Max Flapple attack.\nLowers foes' evasiveness.
-static const u8 sLangDe_8772[] = _("{B_ATK_NAME_WITH_PREFIX} hüllt sich in einen Magiemantel!");   // STRINGID_PKMNSHROUDEDITSELF
-static const u8 sLangDe_8773[] = _("Heilt Vergiftung, Paralyse\noder Verbrennung.");   // =Heals poisoning, paralysis,\nor a burn.
-static const u8 sLangDe_8774[] = _("POKéMON in den BOXEN und im Team\nordnen.");   // =Organize the POKéMON in BOXES and\nin your party.
-static const u8 sLangDe_8775[] = _("Braucht 5 Runden zum Start.");   // =Takes 5 turns to get going.
-static const u8 sLangDe_8776[] = _("Hart");   // ~Adamant
-static const u8 sLangDe_8777[] = _("Die Hitze eines Gigadynamax-Infernopod\nkann Luftströmungen stören und manchmal\nsogar Stürme auslösen.");   // =The heat that comes off a\nGigantamax Centiskorch may\ndest
-static const u8 sLangDe_8778[] = _("JONAH: Ich habe die Boote von Team Ebbe\ngesehen. Sie fuhren nach Westen, zur\lSichelinsel.\pIch gehe schon mal vor. Wir sehen uns\ndort!");   // HalunaStory_Lianendorf_Text_JonahAfter
-static const u8 sLangDe_8779[] = _("Erzeugt durch rhythmische Bewegungen\nTöne, die dem Klang von Maracas ähneln und\nüberraschte Pokémon verjagen.");   // =Arid regions are their habitat.\nWhen it moves rhythmically
-static const u8 sLangDe_8780[] = _("Die Verbrennung von {B_SCR_NAME_WITH_PREFIX} wurde geheilt!");   // STRINGID_SCRCUREDBURN
-static const u8 sLangDe_8781[] = _("{B_EFF_NAME_WITH_PREFIX} wurde vergiftet!");   // STRINGID_PKMNWASPOISONED
-static const u8 sLangDe_8782[] = _("Ultranecronium Z");   // ~Ultranecrozium Z
-static const u8 sLangDe_8783[] = _("Magier-Pokémon");   // ~Magician POKéMON
-static const u8 sLangDe_8784[] = _("Stärkt einmalig\ndie Kraft einer\nGeist-Attacke.");   // =Boosts the power\nof a Ghost-\ntype move once.
-static const u8 sLangDe_8785[] = _("Greift zuletzt an. Verbrennt,\nwer den Schnabel berührt.");   // =Heats beak to attack last.\nBurns foe on contact.
-static const u8 sLangDe_8786[] = _("Isso liebt süße Früchte. Geschickt pflückt\nes mit seinen ohrenartigen Armen Obst. Sie\nversammeln sich in Obstgärten, da sie vom\nGeruch angezogen werden.");   // =A Wynaut loves to eat sweet fruits.\nIt cleverly picks frui
-static const u8 sLangDe_8787[] = _("Weibchen sind etwas egoistischer und\nangriffslustiger als Männchen. Bekommen\nsie nicht, was sie wollen, quälen sie einen\nmit Psycho-Kräften.");   // =Females are a bit more selfish and\naggressive than males. 
-static const u8 sLangDe_8788[] = _("Ang. + wenn vergiftet.");   // =Boosts Attack if poisoned.
-static const u8 sLangDe_8789[] = _("Mit dem LIANEN-SIEGEL gehorchen dir\nPokémon bis Level 44.\pNimm das hier auch noch mit!");   // HalunaLianendorf_Arena_Text_BadgeInfo
-static const u8 sLangDe_8790[] = _("Dieser heftige Hieb ist\nimmer ein Volltreffer.");   // =This fierce blow always\nlands a critical hit.
-static const u8 sLangDe_8791[] = _("{B_SCR_NAME_WITH_PREFIX} füllt mit {B_LAST_ITEM} ein paar KP auf!");   // STRINGID_PKMNSITEMRESTOREDHPALITTLE
-static const u8 sLangDe_8792[] = _("Schützt sich. Senkt die\nInit. von Angreifern.");   // =Protects itself, lowering\nSpeed on contact.
-static const u8 sLangDe_8793[] = _("Quartermak spielen gern Ball. Meistens\nmit Beeren.");   // HalunaRouteTrainer_Joey_Text_Post
-static const u8 sLangDe_8794[] = _("Bidifas");   // ~Bibarel
-static const u8 sLangDe_8795[] = _("Dratini häutet sich ständig und entledigt\nsich so seiner Haut, da die Lebensenergie in\nseinem Körper stetig und unkontrollierbar\nansteigt.");   // =A Dratini continually molts and sloughs\noff its old skin. 
-static const u8 sLangDe_8796[] = _("Da es noch nie gefangen wurde, ist die\nDatenlage dürftig. Seine Merkmale decken\nsich mit einem Objekt, das in einer alten\nSchrift erwähnt wurde.");   // =No records exist of this species\nbeing caught. Data is lac
-static const u8 sLangDe_8797[] = _("Heißer Atem auf die Gegner.\nKann verbrennen.");   // =Exhales a hot breath on the\nfoes. May inflict a burn.
-static const u8 sLangDe_8798[] = _("{B_ATK_NAME_WITH_PREFIX} ist aufgewacht!");   // STRINGID_PKMNWOKEUP
-static const u8 sLangDe_8799[] = _("Schadet schlafenden Gegnern.");   // =Damages sleeping foes.
-static const u8 sLangDe_8800[] = _(" Punkte");   // gText_Points
-static const u8 sLangDe_8801[] = _("Stark, aber danach eine\nRunde lang bewegungslos.");   // =Powerful, but leaves the\nuser immobile the next turn.
-static const u8 sLangDe_8802[] = _("Zerschneider");   // ~Cut
-static const u8 sLangDe_8803[] = _("Riechst du die Blumen? Die machen so\nschläfrig...");   // HalunaLianendorf_Arena_Text_RosaIntro
-static const u8 sLangDe_8804[] = _("Gibt einem Pokémon\neinige E.-Punkte.");   // =Grants a moderate\namount of Exp. to\na single Pokémon.
-static const u8 sLangDe_8805[] = _("In Perlendorf taucht man nach Perlen.\nSchau es dir an!");   // HalunaRouteTrainer_Alberto_Text_Post
-static const u8 sLangDe_8806[] = _("UNION-TAUSCH & -KÄMPFE");   // gText_UnionTradesAndBattles
-static const u8 sLangDe_8807[] = _("Ferkokel");   // ~Pignite
-static const u8 sLangDe_8808[] = _("Habitak kann sehr laute Schreie ausstoßen,\ndie man über mehr als 1 km vernehmen kann.\nDas Echo der Schreie warnt andere Pokémon\nvor drohender Gefahr.");   // =Its loud cry can be heard over half a mile\naway. If its hi
-static const u8 sLangDe_8809[] = _("Es kontrolliert die Stärke des Feuers an\nseinem Schweif geschickt, um Gegner auf\nidealer Distanz zu halten.");   // =It carefully controls the intensity of\nthe flame on its ta
-static const u8 sLangDe_8810[] = _("Owei");   // ~Exeggcute
-static const u8 sLangDe_8811[] = _("Trotz seiner geringen Größe ist es mutig. Es\nstellt sich einem großen Panzaeron tapfer\nentgegen. Sein Kampfeswille wird jedoch\ndurch Hunger geschwächt.");   // =Although it is small, it is very courageous.\nIt will take 
-static const u8 sLangDe_8812[] = _("Rosenrauch");   // ~Rose Incense
-static const u8 sLangDe_8813[] = _("Fluch");   // ~Curse
-static const u8 sLangDe_8814[] = _("Giftgriff");   // ~Poison Touch
-static const u8 sLangDe_8815[] = _("Hier bauen wir Dämme aus Salz. Damit\nhalten wir das Meer zurück!");   // HalunaStory_Hideout_Text_Grunt1Post
-static const u8 sLangDe_8816[] = _("Feuerstein");   // ~Fire Stone
-static const u8 sLangDe_8817[] = _("Patrouille-Pokémon");   // ~Loitering POKéMON
-static const u8 sLangDe_8818[] = _("Klirrfrost");   // ~Freezy Frost
-static const u8 sLangDe_8819[] = _("Knakracknit Z");   // ~Garchompite Z
-static const u8 sLangDe_8820[] = _("Es haust in einer alten Schatztruhe und\nlandet manchmal bei Antiquitätenhändlern\nin der Ladenecke, da man es nicht als\nPokémon erkennt.");   // =It lives inside an old treasure\nchest. Sometimes it gets l
-static const u8 sLangDe_8821[] = _("Krieger-Pokémon");   // ~Warrior POKéMON
-static const u8 sLangDe_8822[] = _("Bei so einem Wetter fliegen nur Kramurx\nund Krarmor. Sogar die Wingull bleiben\lzu Hause.");   // HalunaSturmfels_Text_Hiker
-static const u8 sLangDe_8823[] = _("Wikinger-Pokémon");   // ~Viking POKéMON
-static const u8 sLangDe_8824[] = _("Tafforgita");   // ~Tinkatuff
-static const u8 sLangDe_8825[] = _("Cerapendra");   // ~Scolipede
-static const u8 sLangDe_8826[] = _("Wenn es seinen Körper zusammenfaltet und\nseine Flügel ausbreitet, ähnelt es einem\nJet. Es fliegt mit Schallgeschwindigkeit.");   // =When it folds up its body and extends its\nwings, it looks 
-static const u8 sLangDe_8827[] = _("Rauchball");   // ~Smoke Ball
-static const u8 sLangDe_8828[] = _("Leidteiler");   // ~Pain Split
-static const u8 sLangDe_8829[] = _("Erhöht die Angriffe bei\nPlus- und Minus-Pokémon.");   // =Raises the offenses of\nthose with Plus or Minus.
-static const u8 sLangDe_8830[] = _("Der Wunderraum löst sich auf. Verteidigung und Sp. Vert. sind wieder normal!");   // STRINGID_WONDERROOMENDS
-static const u8 sLangDe_8831[] = _("Lenkt alle Angriffe der\nGegner auf sich.");   // =Draws attention to make\nfoes attack only the user.
-static const u8 sLangDe_8832[] = _("Verhindert Schlaf.");   // =Prevents sleep.
-static const u8 sLangDe_8833[] = _("Kopierkraut");   // ~Mirror Herb
-static const u8 sLangDe_8834[] = _("{B_SCR_NAME_WITH_PREFIX} hat {B_LAST_ITEM} gefunden!");   // STRINGID_FETCHEDPOKEBALL
-static const u8 sLangDe_8835[] = _("Eisentafel");   // ~Iron Plate
-static const u8 sLangDe_8836[] = _("Als Groudon heulte, schwoll die Erde an und\ndas Land wuchs. Die Sonne brannte, und die\nWelt um das Wesen wurde in glühende Hitze\ngetaucht.");   // =When Groudon howled, the earth swelled and\nthe land grew w
-static const u8 sLangDe_8837[] = _("Wird Suelord angegriffen, wehrt es sich,\nindem es dicke Stacheln ausfährt. Setzt es\ndiese riskante Attacke ein, ist es bereit,\naufs Ganze zu gehen.");   // =When attacked, this Pokémon will\nretaliate by sticking thi
-static const u8 sLangDe_8838[] = _("Der Schlüssel zu\nNeu-Malvenfroh\nunter der Stadt.");   // =The key for New\nMauville beneath\nMauville City.
-static const u8 sLangDe_8839[] = _("Erzeugt eine Schockwelle\ngegen den Gegner.");   // =Generates a shock wave to\ndamage the foe.
-static const u8 sLangDe_8840[] = _("Körper");   // gText_Body
-static const u8 sLangDe_8841[] = _("Stählerner Wille");   // ~Steely Spirit
-static const u8 sLangDe_8842[] = _("Treffer: Init. aller anderen -.");   // =Lowers others' Speed if hit.
-static const u8 sLangDe_8843[] = _("Es ist unmöglich, den Fäusten und Tritten\ndieses vierarmigen Pokémon auszuweichen.\nSteht es einem starken Konkurrenten\ngegenüber, entfacht sein Kampfgeist.");   // =It is impossible to defend against punches\nand chops doled
-static const u8 sLangDe_8844[] = _("Sniebel");   // ~Sneasel
-static const u8 sLangDe_8845[] = _("Weniger Schaden bei vollen KP.");   // =Reduces damage at full HP.
-static const u8 sLangDe_8846[] = _("BEEREN");   // gText_Berries
-static const u8 sLangDe_8847[] = _("Parabolladung");   // ~Parabolic Charge
-static const u8 sLangDe_8848[] = _("Schutzwände wie\nLichtschild halten\nlänger an.");   // =Barrier moves\nlike Light Screen\nlast longer.
-static const u8 sLangDe_8849[] = _("Sein Körper ist mit einem schleimigen Film\nüberzogen. Dieser Film dient zum Schutz vor\nKeimen, die sich im Schlammwasser tummeln.");   // =Its body is covered with a slimy film.\nThe film acts as a 
-static const u8 sLangDe_8850[] = _("Eine von einem Schnuthelm gestohlene\nMuschel dient ihm als Helm. Es greift Gegner\nmit seinen beiden Lanzen an.");   // =Wearing the shell covering they stole\nfrom Shelmet, they d
-static const u8 sLangDe_8851[] = _("Ein schwarzer Klumpen. Kann\ndie Sp.-Vert. senken.");   // =Hurls a black blob that may\nlower the foe's Sp. Def.
-static const u8 sLangDe_8852[] = _("Schwächt eine\nsehr effektive\nWasser-Attacke.");   // =Weakens one\nsupereffective\nWater-type move.
-static const u8 sLangDe_8853[] = _("Gigadynamax-Pokusan.\nHeilt die Partner.");   // =G-Max Alcremie attack.\nHeals allies' HP.
-static const u8 sLangDe_8854[] = _("Wellentackle");   // ~Wave Crash
-static const u8 sLangDe_8855[] = _("Stahlrückgrat");   // ~Stalwart
-static const u8 sLangDe_8856[] = _("Entwickelt sich Burmadame bei niedriger\nTemperatur, so ist sein Umhang dicker als\ngewöhnlich.");   // =Its earthen skin is reasonably hard, it has\nno problem rep
-static const u8 sLangDe_8857[] = _("Ein Flammenstrahl.\nKann den Gegner\nverbrennen.");   // =Looses a stream of\nfire that may burn\nthe foe.
-static const u8 sLangDe_8858[] = _("{B_SCR_NAME_WITH_PREFIX} ist bereits paralysiert!");   // STRINGID_PKMNISALREADYPARALYZED
-static const u8 sLangDe_8859[] = _("Alle Pokémon im\nTeam erhalten\nE.-Punkte.");   // =This device allows\nall party members\nto share in Exp.
-static const u8 sLangDe_8860[] = _("Lärmschutz");   // ~Soundproof
-static const u8 sLangDe_8861[] = _("Verlängert Regen,\nden der Träger\nherbeiruft.");   // =Extends rain\nwhen the\nholder summons it.
-static const u8 sLangDe_8862[] = _("Alle acht Siegel! Jetzt wartet nur noch\ndie Gipfelliga!");   // HalunaPerlendorf_Arena_Text_CaptainAfter
-static const u8 sLangDe_8863[] = _("Bei einem Kongress von Pokémon-Weisen\nwurde bekannt gegeben, dass die\nElektrizität von Plusle und Minun den\nKreislauf und die Vitalität steigert.");   // =At a meeting of Pokémon academics, it was\nannounced that s
-static const u8 sLangDe_8864[] = _("Rostiges Schwert");   // ~Rusted Sword
-static const u8 sLangDe_8865[] = _("Mantirps schwimmen in Gruppen. Das\nsieht aus wie Ballett.");   // HalunaRouteTrainer_Rose1_Text_Post
-static const u8 sLangDe_8866[] = _("Gerade ist ein riesiger Schatten unter\nmir vorbeigeschwommen. Ich schwimme\ljetzt schneller!");   // HalunaRoute6_Text_SwimmerM
-static const u8 sLangDe_8867[] = _("Aufhören, {STR_VAR_2}\nzu erlernen?");   // gText_StopLearningMove2
-static const u8 sLangDe_8868[] = _("{B_EFF_NAME_WITH_PREFIX} erleidet Erfrierungen!");   // STRINGID_PKMNGOTFROSTBITE
-static const u8 sLangDe_8869[] = _("Purpurner Nektar");   // ~Purple Nectar
-static const u8 sLangDe_8870[] = _("Quartermak");   // ~Passimian
-static const u8 sLangDe_8871[] = _("Mit dem Stein kann\nsich Darkrai\nmega-entwickeln.");   // =This stone enables\nDarkrai to Mega\nEvolve in battle.
-static const u8 sLangDe_8872[] = _("Erhöht Angriffe und Init.\nstark, senkt die Abwehr.");   // =Sharply raises offenses and\nSpeed, but lowers defenses.
-static const u8 sLangDe_8873[] = _("Erhöht den\nBasiswert Vert.\neines Pokémon.");   // =Raises the base\nDefense stat of\none Pokémon.
-static const u8 sLangDe_8874[] = _("Pflanzensäulen");   // ~Grass Pledge
-static const u8 sLangDe_8875[] = _("Elezard");   // ~Heliolisk
-static const u8 sLangDe_8876[] = _("Schnapper");   // ~Clamp
-static const u8 sLangDe_8877[] = _("V-Generator");   // ~V-create
-static const u8 sLangDe_8878[] = _("Eissplitter");   // ~Ice Shard
-static const u8 sLangDe_8879[] = _("Schwein/Affe-Pokémon");   // ~Pig Monkey POKéMON
-static const u8 sLangDe_8880[] = _("{B_BUFF1} von {B_SCR_NAME_WITH_PREFIX} verbrennt {B_EFF_NAME_WITH_PREFIX2}!");   // STRINGID_PKMNBURNEDBY
-static const u8 sLangDe_8881[] = _("Käfertod-Pokémon");   // ~Bug Catcher POKéMON
-static const u8 sLangDe_8882[] = _("{B_BUFF1} von {B_DEF_NAME_WITH_PREFIX} steigt{B_BUFF2}!");   // gText_DefendersStatRose
-static const u8 sLangDe_8883[] = _("Erdanziehung");   // ~Gravity
-static const u8 sLangDe_8884[] = _("Delfin-Pokémon");   // ~Dolphin POKéMON
-static const u8 sLangDe_8885[] = _("Amoroso");   // ~Omastar
-static const u8 sLangDe_8886[] = _("Der Hagel prasselt nieder.");   // STRINGID_HAILCONTINUES
-static const u8 sLangDe_8887[] = _("Dschungelschwarm");   // ~Jungle Swarm
-static const u8 sLangDe_8888[] = _("Erhöht Sp.-Angr.,\nerlaubt aber nur\neine Attacke.");   // =Boosts Sp. Atk,\nbut permits\nonly one move.
-static const u8 sLangDe_8889[] = _("Die Kraft der Mega-Entwicklung hat seine\nGene vollständig wiederhergestellt. Die\nFelsen an seinem Körper sind härter als\nDiamant.");   // =The power of Mega Evolution has\ncompletely restored its ge
-static const u8 sLangDe_8890[] = _("Felskern");   // ~Solid Rock
-static const u8 sLangDe_8891[] = _("Es bewegt sich manchmal.\nEs schlüpft wohl bald.");   // gText_EggWillHatchSoon
-static const u8 sLangDe_8892[] = _("Eine seltsame Kugel,\ndie den Träger\nschwer vergiftet.");   // =A bizarre orb that\nbadly poisons the\nholder in battle.
-static const u8 sLangDe_8893[] = _("Eisenkrieger");   // ~Iron Valiant
-static const u8 sLangDe_8894[] = _("Ich sehe einen Champion in deiner\nZukunft. Vielleicht.");   // HalunaSternhafen_Arena_Text_LeaderPostBattle
-static const u8 sLangDe_8895[] = _("{B_ATK_NAME_WITH_PREFIX} wird durch die Erfrierung geschwächt!");   // STRINGID_PKMNHURTBYFROSTBITE
-static const u8 sLangDe_8896[] = _("{B_ATK_NAME_WITH_PREFIX} kann {B_CURRENT_MOVE} wegen der Erdanziehung nicht einsetzen!\p");   // STRINGID_GRAVITYPREVENTSUSAGE
-static const u8 sLangDe_8897[] = _("Meereswiesel-Pokémon");   // ~Sea Weasel POKéMON
-static const u8 sLangDe_8898[] = _("Mild-Minze");   // ~Mild Mint
-static const u8 sLangDe_8899[] = _("Mit seinen bunten Lichtern überschreibt es\nPersönlichkeit und Erinnerungen anderer\nund steuert sie so.");   // =It uses its colorful lights to\noverwrite the personality a
-static const u8 sLangDe_8900[] = _("Sirupbombe");   // ~Syrup Bomb
-static const u8 sLangDe_8901[] = _("Seine Aquaknarre schießt mit Mach 7. Beim\nZielen misst es mit dem Kamm auf seinem\nKopf Wind und Temperatur.");   // =Gigantamax Inteleon's Water Gun\nmove fires at Mach 7. As t
-static const u8 sLangDe_8902[] = _("Eine wohlklingende\nFlöte, die Pokémon\nweckt.");   // =A sweet-sounding\nflute that awakens\nPokémon.
-static const u8 sLangDe_8903[] = _("Ein Blitzschlag, der\nparalysieren kann.");   // =A lightning attack that may\ncause paralysis.
-static const u8 sLangDe_8904[] = _("Mit dem Stein kann\nsich Hundemon\nmega-entwickeln.");   // =This stone enables\nHoundoom to Mega\nEvolve in battle.
-static const u8 sLangDe_8905[] = _("Brenner-Pokémon");   // ~Spitfire POKéMON
-static const u8 sLangDe_8906[] = _("Viscogon");   // ~Goodra
-static const u8 sLangDe_8907[] = _("Das TOTEM-POKéMON zieht sich zurück.\pDu hast die INSELPRÜFUNG von\nThermalstadt bestanden!");   // HalunaThermalstadt_Arena_Text_TrialCleared
-static const u8 sLangDe_8908[] = _("Stachelkopf-Pokémon");   // ~Spiny Nut POKéMON
-static const u8 sLangDe_8909[] = _("Dieses Pokémon rollt Blütenstaub zu\nKugeln. Manche dieser Pollenknödel dienen\nals Nahrung, andere setzt es aber auch im\nKampf ein.");   // gRibombeePokedexText
-static const u8 sLangDe_8910[] = _("Schadet jede Runde. Doppelt\ngegen Stahl und Wasser.");   // =Hurts foe every turn. Double\ndamage to Steel and Water.
-static const u8 sLangDe_8911[] = _("Der Typ hängt vom\ngetragenen Modul ab.");   // =The type varies with the\nkind of Drive held.
-static const u8 sLangDe_8912[] = _("Du hältst ein POKéMON!");   // =You're holding a POKéMON!
-static const u8 sLangDe_8913[] = _("Scharfer Wind schneidet.\nHohe Volltrefferquote.");   // =Hacks with razorlike wind.\nHigh critical-hit ratio.
-static const u8 sLangDe_8914[] = _("Nebel wabert über das Kampffeld!");   // STRINGID_TERRAINBECOMESMISTY
-static const u8 sLangDe_8915[] = _("PANZAERONs Körper und Flügel sind aus\nStahl. Einst haben die Menschen seine\nabgefallenen Federn zu Schwertern und\nMessern weiterverarbeitet.");   // =A Pokémon that has a body and wings of\nsteel. People in th
-static const u8 sLangDe_8916[] = _("Sanft");   // ~Docile
-static const u8 sLangDe_8917[] = _("Mit gewaltigen Blitzen aus der Kugelkette\nan seinem Schweif zermalmt es Gegner zu\nNichts.");   // =It pulverizes foes into nothingness\nwith showers of devast
-static const u8 sLangDe_8918[] = _("{B_ATK_NAME_WITH_PREFIX} muss sich erholen!");   // STRINGID_PKMNMUSTRECHARGE
-static const u8 sLangDe_8919[] = _("ORDEN");   // gText_ContinueMenuBadges
-static const u8 sLangDe_8920[] = _("Nagelotz");   // ~Patrat
-static const u8 sLangDe_8921[] = _("Du konntest nicht fliehen!\p");   // STRINGID_CANTESCAPE2
-static const u8 sLangDe_8922[] = _("Feuerfeger");   // ~Blaze Kick
-static const u8 sLangDe_8923[] = _("Umwandlung");   // ~Conversion
-static const u8 sLangDe_8924[] = _("Schade! Es ist kein Platz mehr\nfür {STR_VAR_2}…");   // gText_NoRoomLeftForAnother
-static const u8 sLangDe_8925[] = _("Fennexis");   // ~Delphox
-static const u8 sLangDe_8926[] = _("{PLAYER} setzt\n{STR_VAR_2} ein.\pWilde POKéMON werden ferngehalten.{PAUSE_UNTIL_PRESS}");   // sText_UsedVar2WildRepelled
-static const u8 sLangDe_8927[] = _("Lässt einen Felsberg fallen.\nStärke variiert.");   // =Drops a huge rock mountain\non the foe. Power varies.
-static const u8 sLangDe_8928[] = _("Blumenkranz-Pokémon");   // ~Posy Picker POKéMON
-static const u8 sLangDe_8929[] = _("Kleinvogel-Pokémon");   // ~Tiny Bird POKéMON
-static const u8 sLangDe_8930[] = _("Wie-Shu");   // ~Mienshao
-static const u8 sLangDe_8931[] = _("Chimstix");   // ~Thwackey
-static const u8 sLangDe_8932[] = _("Teil des Flügels\neines urzeitlichen\nFlug-Pokémon.");   // =A part of an\nancient sky\nPokémon's wing.
-static const u8 sLangDe_8933[] = _("Batterie");   // ~Battery
-static const u8 sLangDe_8934[] = _("Ein heilender Ball.\nGefangene Pokémon\nwerden geheilt.");   // =A remedial Ball\nthat restores\ncaught Pokémon.
-static const u8 sLangDe_8935[] = _("Sensibel gegenüber Wetterveränderungen.\nSpürt es die Wärme der Sonne, erblüht seine\nKnospe.");   // =Over the winter, it closes its bud and\nendures the cold. S
-static const u8 sLangDe_8936[] = _("Durch die Entwicklung ist sein Körper wie\ngeschaffen für das Leben unter Wasser. Es\nwird eins mit dem Wasser und somit\nunsichtbar.");   // =Vaporeon underwent a spontaneous\nmutation and grew fins an
-static const u8 sLangDe_8937[] = _("Wunschtraum");   // ~Wish
-static const u8 sLangDe_8938[] = _("Auf diesen Inseln laufen wilde Pokémon\nfrei herum. Du siehst sie, bevor du\lkämpfst!");   // HalunaMuschelbucht_Strandlabor_Text_Aide
-static const u8 sLangDe_8939[] = _("Lebenstropfen");   // ~Life Dew
-static const u8 sLangDe_8940[] = _("Sein Rückenpanzer ist explosiv, man sollte\nihm also niemals auf den Rücken klopfen.\nDas Loch in seinem Bauch ist seine\nSchwachstelle.");   // =The shell on its back is chemically\nunstable and explodes 
-static const u8 sLangDe_8941[] = _("Gesang");   // ~Sing
-static const u8 sLangDe_8942[] = _("Glaziola");   // ~Glaceon
-static const u8 sLangDe_8943[] = _("Lehrer-Attacken");   // MoveRelearner_Text_TutormoveMoves
-static const u8 sLangDe_8944[] = _("Nestbälle wirken besonders gut bei\njungen Pokémon. Perfekt für die\lBlumenwiesen!");   // HalunaBluetenhain_Mart_Text_Npc
-static const u8 sLangDe_8945[] = _("Doppelte Kraft, wenn der\nAnwender zuerst handelt.");   // =Power is doubled if the\nuser moves before the foe.
-static const u8 sLangDe_8946[] = _("Magiespiegel");   // ~Magic Bounce
-static const u8 sLangDe_8947[] = _("Sternensturm");   // ~Meteor Assault
-static const u8 sLangDe_8948[] = _("Es webt seinen Umhang aus Sand, Schlamm\nund Seide. Wind und Regen zerstören diesen\nErdumhang, daher versteckt es sich in\nHöhlen und Ähnlichem.");   // =It weaves a cloak together with sand, mud,\nand silk it spi
-static const u8 sLangDe_8949[] = _("Wenn es sich mit Müll vollstopft, rülpst es\ngiftige Gase. Wer diese unabsichtlich\neinatmet, muss sofort ins Krankenhaus.");   // =It gorges on trash until its stomach\nis full. Then it belc
-static const u8 sLangDe_8950[] = _("Zeitenlärm");   // ~Roar of Time
-static const u8 sLangDe_8951[] = _("Schwächt eine\nsehr effektive\nGeist-Attacke.");   // =Weakens one\nsupereffective\nGhost-type move.
-static const u8 sLangDe_8952[] = _("Zucker-Stern");   // ~Star Sweet
-static const u8 sLangDe_8953[] = _("Mehrzylinder-Pokémon");   // ~Multi-Cyl POKéMON
-static const u8 sLangDe_8954[] = _("{B_ATK_NAME_WITH_PREFIX} will den Angreifer mit sich reißen!");   // STRINGID_PKMNTRYINGTOTAKEFOE
-static const u8 sLangDe_8955[] = _("{DPAD_UPDOWN}WÄHLEN {A_BUTTON}OK");   // gText_PickOk
-static const u8 sLangDe_8956[] = _("Umspinnt den Gegner, damit\ner nicht fliehen kann.");   // =Ensnares the foe to stop it\nfrom fleeing or switching.
-static const u8 sLangDe_8957[] = _("Tectass");   // ~Golisopod
-static const u8 sLangDe_8958[] = _("Ein Angriff über 5 Runden\nmit steigender Kraft.");   // =An attack lasting 5 turns\nwith rising intensity.
-static const u8 sLangDe_8959[] = _("Füllt KP auf. Im Sandsturm\nmehr KP.");   // =Restores the user's HP.\nMore HP in a sandstorm.
-static const u8 sLangDe_8960[] = _("Je schwerer als der Gegner,\ndesto stärker.");   // =Greater power the more the\nuser outweighs the foe.
-static const u8 sLangDe_8961[] = _("Dank der Wissenschaft konnte Anorith aus\neinem Fossil wiederhergestellt werden. Es\nschwimmt, indem es seine acht Flügel, die\nsich dem Meer angepasst haben, bewegt.");   // =It was resurrected from a fossil using the\npower of scienc
-static const u8 sLangDe_8962[] = _("Wechselt jede Runde die Form.");   // =Changes form every turn.
-static const u8 sLangDe_8963[] = _("Kanon");   // ~Round
-static const u8 sLangDe_8964[] = _("Schlagbefehl");   // ~Attack Order
-static const u8 sLangDe_8965[] = _("Tentantel");   // ~Ferrothorn
-static const u8 sLangDe_8966[] = _("Garados");   // ~Gyarados
-static const u8 sLangDe_8967[] = _("Ticket für die Fähre\nzu einer fernen\nInsel im Süden.");   // =The ticket for a\nferry to a distant\nsouthern island.
-static const u8 sLangDe_8968[] = _("Camerupt lebt in einem Vulkankrater. Alle 10\nJahre brechen die Vulkane auf seinem\nRücken aus. Forschungen beschäftigen sich\nbereits mit diesen Eruptionen.");   // =A Pokémon that lives in the crater of\na volcano. Every 10 
-static const u8 sLangDe_8969[] = _("Vert. + beim 1. Einsatz.");   // =Ups Defense on entry once.
-static const u8 sLangDe_8970[] = _("Ein Wasserschleier, der\nKP auffüllt.");   // =Forms a veil of water\nthat restores HP.
-static const u8 sLangDe_8971[] = _("Kein Status bei Sonne.");   // =Blocks status in sunlight.
-static const u8 sLangDe_8972[] = _("GEW.");   // sText_WTWeight
-static const u8 sLangDe_8973[] = _("Monetigo");   // ~Gholdengo
-static const u8 sLangDe_8974[] = _("Himmelhoch-Pokémon");   // ~Sky High POKéMON
-static const u8 sLangDe_8975[] = _("POKéDEX-Modus wählen.");   // sText_SelectPokedexMode
-static const u8 sLangDe_8976[] = _("Raichunit Y");   // ~Raichunite Y
-static const u8 sLangDe_8977[] = _("RIFF");   // =REEF
-static const u8 sLangDe_8978[] = _("Erhöht die Vert.\nbei physischen\nTreffern.");   // =If hit by a physical\nmove, it raises the\nholder's Defense
-static const u8 sLangDe_8979[] = _("GEIST");   // gText_Ghost
-static const u8 sLangDe_8980[] = _("{B_EFF_NAME_WITH_PREFIX} schläft ein!");   // STRINGID_PKMNFELLASLEEP
+static const u8 sLangDe_8347[] = _("{START_BUTTON} NEU LERNEN");   // sText_Relearn
+static const u8 sLangDe_8348[] = _("Je öfter es getroffen\nwurde, desto stärker.");   // =The more the user has been\nhit, the stronger the move.
+static const u8 sLangDe_8349[] = _("Hochmut");   // ~Moxie
+static const u8 sLangDe_8350[] = _("Gesichert.");   // gText_SaveCompleted
+static const u8 sLangDe_8351[] = _("WETTBEWERB");   // gText_ContestMoves
+static const u8 sLangDe_8352[] = _("Ein Diamantensturm. Kann\ndie Vert. erhöhen.");   // =Whips up a storm of\ndiamonds. May up Defense.
+static const u8 sLangDe_8353[] = _("Entlädt allen Strom und\nverliert den Typ Elektro.");   // =Discharges all electricity,\nlosing the Electric type.
+static const u8 sLangDe_8354[] = _("Affiti");   // ~Grafaiai
+static const u8 sLangDe_8355[] = _("Rückzug");   // ~Emergency Exit
+static const u8 sLangDe_8356[] = _("{B_PLAYER_MON1_NAME} verliert gegen {B_OPPONENT_MON1_NAME} durch Schiedsrichterentscheid!");   // STRINGID_LOSTTOOPPONENTBYREFEREE
+static const u8 sLangDe_8357[] = _("Durch häufige Kopfstöße ist sein Schädel\nhart und dick geworden. Seine Hirnmasse\nlitt darunter und ist kleiner als bei\nKoknodon.");   // =The result of repeated headbutts\nis a skull grown thick an
+static const u8 sLangDe_8358[] = _("Gigantenhieb");   // ~Behemoth Blade
+static const u8 sLangDe_8359[] = _("{B_DEF_NAME_WITH_PREFIX} fällt auf den Verhöhner herein!");   // STRINGID_PKMNFELLFORTAUNT
+static const u8 sLangDe_8360[] = _("{B_SCR_NAME_WITH_PREFIX} setzt mit INSELKRAFT seine gesenkten Statuswerte zurück!");   // STRINGID_ZMOVERESETSSTATS
+static const u8 sLangDe_8361[] = _("Felsnatter-Pokémon");   // ~Rock Snake POKéMON
+static const u8 sLangDe_8362[] = _("Deponitox");   // ~Garbodor
+static const u8 sLangDe_8363[] = _("Dazu gibt es {STR_VAR_1} PREMIERBÄLLE.{PAUSE_UNTIL_PRESS}");   // gText_ThrowInPremierBalls
+static const u8 sLangDe_8364[] = _("Schwächenschutz");   // ~Weakness Policy
+static const u8 sLangDe_8365[] = _("Raufturbo");   // ~Combat Torque
+static const u8 sLangDe_8366[] = _("EBBE-RÜPEL: Halt! Der Hafen ist\ngesperrt! Befehl von Admin MARINA.\pSie ist oben im Glutkrater. Da hast du\nnichts verloren!");   // HalunaStory_Thermal_Text_Block
+static const u8 sLangDe_8367[] = _("Bauchtrommel");   // ~Belly Drum
+static const u8 sLangDe_8368[] = _("{B_EFF_TEAM1}: Die Pokémon sind von Felsen umgeben!");   // STRINGID_TEAMSURROUNDEDBYROCKS
+static const u8 sLangDe_8369[] = _("Schneemantel");   // ~Snow Cloak
+static const u8 sLangDe_8370[] = _("Kreuzdonner");   // ~Fusion Bolt
+static const u8 sLangDe_8371[] = _("Ihr Duft erhöht\nSp.-Angr. und\nsenkt Initiative.");   // =When smelled, it\nraises Sp. Atk and\nlowers Speed.
+static const u8 sLangDe_8372[] = _("Eine Muschel aus dem\nInneren der\nKüstenhöhle.");   // =A seashell found\ndeep inside the\nShoal Cave.
+static const u8 sLangDe_8373[] = _("Erzeugt mit seinen Wangen für Menschen\nunhörbare Schallwellen. Es verständigt sich\nüber den Rhythmus dieser Wellen.");   // =By vibrating its cheeks, it emits sound\nwaves imperceptibl
+static const u8 sLangDe_8374[] = _("Trainiert die Partner. Erhöht\nihren Angriff und ihre Vert.");   // =Properly coaches allies to\nup their Attack and Defense.
+static const u8 sLangDe_8375[] = _("Pfiffig");   // ~Impish
+static const u8 sLangDe_8376[] = _("Es trainiert ständig sehr intensiv, um alle\nKampfsportarten perfekt zu beherrschen.\nSelbst einen Sumoringer kann es leicht auf\ndie Matte werfen.");   // =It continually undertakes strenuous\ntraining to master all
+static const u8 sLangDe_8377[] = _("Meine Konzentration ist weg.");   // HalunaRouteTrainer_Zander_Text_Defeat
+static const u8 sLangDe_8378[] = _("Fiffyen");   // ~Poochyena
+static const u8 sLangDe_8379[] = _("Es liebt Streiche mit Wasser. Das\nWaschmaschinenmodell, das Rotom bewohnen\nkann, wird nicht mehr hergestellt und ist\nheiß begehrt.");   // =It enjoys coming up with water-based\npranks. The model of 
+static const u8 sLangDe_8380[] = _("{B_DEF_NAME_WITH_PREFIX} wird gequält!");   // STRINGID_BADDREAMSDMG
+static const u8 sLangDe_8381[] = _("Füllt die AP aller\nAttacken um\n10 auf.");   // =Restores the PP\nof all moves by 10.
+static const u8 sLangDe_8382[] = _("Snobilikat hat sechs dicke Schnurrhaare,\nwomit es Bewegungen in seiner Nähe\nbemerkt. Es wird sehr zutraulich, wenn man\nes an den Schnurrhaaren berührt.");   // =A Persian's six bold whiskers sense air\nmovements to deter
+static const u8 sLangDe_8383[] = _("Stromfrosch-Pokémon");   // ~EleFrog POKéMON
+static const u8 sLangDe_8384[] = _("Durch das Zittern seines gefrorenen\nOberkörpers entsteht Elektrizität. Das\nLaufen fällt ihm äußerst schwer.");   // =The shaking of its freezing upper half is\nwhat generates i
+static const u8 sLangDe_8385[] = _("Nimm auch dieses TERRIUM Z.\pEs macht aus einer Boden-Attacke\neine gewaltige Z-ATTACKE!");   // HalunaAschental_Arena_Text_GiftZ
+static const u8 sLangDe_8386[] = _("Legierungsmetall");   // ~Metal Alloy
+static const u8 sLangDe_8387[] = _("Durch die gewaltige Kraft, die in es\nströmte, ist sein Rücken aufgeplatzt. Nur\nsein Zerstörungstrieb hält es noch in\nBewegung.");   // =Due to the colossal power poured into it,\nthis Pokémon's b
+static const u8 sLangDe_8388[] = _("Dummimisel");   // ~Dudunsparce
+static const u8 sLangDe_8389[] = _("Kelleröffner");   // ~Basement Key
+static const u8 sLangDe_8390[] = _("Voltrel");   // ~Wattrel
+static const u8 sLangDe_8391[] = _("Gigadynamax-Turtok. Trifft\n4 Runden alle außer Wasser.");   // =G-Max Blastoise attack.\nHurts non-Water for 4 turns.
+static const u8 sLangDe_8392[] = _("Fliegen");   // ~Fly
+static const u8 sLangDe_8393[] = _("Flughörnchen-Pokémon");   // ~Sky Squirrel POKéMON
+static const u8 sLangDe_8394[] = _("Eine Ultraschall-\nwelle, die verwirren\nkann.");   // =Generates an\nultrasonic wave\nthat may confuse.
+static const u8 sLangDe_8395[] = _("Tangmimikry-Pokémon");   // ~Mock Kelp POKéMON
+static const u8 sLangDe_8396[] = _("{B_ATK_NAME_WITH_PREFIX} opfert KP und maximiert seinen Angriff!");   // STRINGID_PKMNCUTHPMAXEDATTACK
+static const u8 sLangDe_8397[] = _("Treffer: erzeugt Grasfeld.");   // =Makes field grassy if hit.
+static const u8 sLangDe_8398[] = _("Greift zuletzt an,\ntrifft aber immer.");   // =Makes the user's move last,\nbut it never misses.
+static const u8 sLangDe_8399[] = _("Swaroness");   // ~Swanna
+static const u8 sLangDe_8400[] = _("NAME:");   // gText_TrainerCardName
+static const u8 sLangDe_8401[] = _("Jedes Chelcarain kennt seine ganz eigene\nStelle im Wald, wo es stets frisches\nQuellwasser findet.");   // =A Grotle that lives in the forest is said\nto have its own 
+static const u8 sLangDe_8402[] = _("Das Gift aus dem Giftsack in seinem Körper\nsondert es über die Haut ab. Berührt man es,\nbekommt man einen lähmenden Schock\nverpasst.");   // =It stores poison in an internal poison\nsac and secretes th
+static const u8 sLangDe_8403[] = _("Es steigt von Bergen herab, indem es sich\nsteile Abhänge hinunterfallen lässt. Dabei\nstößt es mit voller Wucht gegen Bäume und\nFelsblöcke, die ihm im Weg stehen.");   // =They descend from mountains by tumbling\ndown steep slopes.
+static const u8 sLangDe_8404[] = _("{B_EFF_NAME_WITH_PREFIX} verliert den Typ {B_BUFF1}!");   // STRINGID_ATTACKERLOSTITSTYPE
+static const u8 sLangDe_8405[] = _("Baojian kann bis zu 100 t Schnee\nkontrollieren. In den Lawinen, die es\nauslöst, tollt es ganz arglos herum.");   // =This Pokémon can control 100 tons\nof fallen snow. It plays
+static const u8 sLangDe_8406[] = _("Ihr Duft erhöht\nSp.-Angr. und\nsenkt Vert..");   // =When smelled, it\nraises Sp. Atk and\nlowers Defense.
+static const u8 sLangDe_8407[] = _("Trägt gern Knochenschmuck, um Männchen zu\ngefallen. Niemand hat bisher aber jemals ein\nmännliches Grypheldis gesehen.");   // =They adorn themselves beautifully with\nbones. This is supp
+static const u8 sLangDe_8408[] = _("Es weiß Objekte geschickt einzusetzen. So\ngreift und wirft es zum Beispiel kleine\nSteine mit seinen Krallen oder wickelt Seile\num Gegner.");   // =Smart enough to use tools in battle,\nthese Pokémon have be
+static const u8 sLangDe_8409[] = _("Kleinhahn-Pokémon");   // ~Young Fowl POKéMON
+static const u8 sLangDe_8410[] = _("Die Mega-Entwicklung versetzt es in\nständige Erregung. Es durchbohrt Gegner\nmit seinen zwei großen Hörnern und\nzerfetzt sie dann.");   // =The influence of Mega Evolution leaves it\nin a state of co
+static const u8 sLangDe_8411[] = _("Die beste Angel für\nwilde Pokémon.");   // =The best fishing\nrod for catching\nwild Pokémon.
+static const u8 sLangDe_8412[] = _("Mopex");   // ~Cyclizar
+static const u8 sLangDe_8413[] = _("Korrosion");   // ~Corrosion
+static const u8 sLangDe_8414[] = _("Eine Glasflöte, die\nwilde Pokémon\nanlockt.");   // =A glass flute that\nlures wild Pokémon.
+static const u8 sLangDe_8415[] = _("Ich bin SELENE. Ich wusste, dass du\nheute kommst.\pDie Sterne über dem Hafen haben es mir\nverraten.\pAber wie dieser Kampf endet... das\nzeigen sie mir nicht!");   // HalunaSternhafen_Arena_Text_LeaderIntro
+static const u8 sLangDe_8416[] = _("Knarksel");   // ~Gabite
+static const u8 sLangDe_8417[] = _("Es besitzt die wundersame Fähigkeit, das\nHerz eines jeden anderen Pokémon\nanzurühren.");   // =Water makes up 80% of its body.\nIt starts its life with a 
+static const u8 sLangDe_8418[] = _("Pampuli");   // ~Mudbray
+static const u8 sLangDe_8419[] = _("Stärker, je mehr sich der\nGegner verstärkt hat.");   // =Does more damage the more\nthe foe has powered up.
+static const u8 sLangDe_8420[] = _("Kehrt Wertänderungen um.");   // =Reverses stat changes.
+static const u8 sLangDe_8421[] = _("Ränkeschmied");   // ~Nasty Plot
+static const u8 sLangDe_8422[] = _("Ein Magnet, der immer\ntrifft.");   // =Launches a magnet that\nstrikes without fail.
+static const u8 sLangDe_8423[] = _("Zwieps");   // ~Tandemaus
+static const u8 sLangDe_8424[] = _("Mit dem Stein kann\nsich Lahmus\nmega-entwickeln.");   // =This stone enables\nSlowbro to Mega\nEvolve in battle.
+static const u8 sLangDe_8425[] = _("Seelentanz");   // ~Clangorous Soul
+static const u8 sLangDe_8426[] = _("Noctuh");   // ~Noctowl
+static const u8 sLangDe_8427[] = _("Nimmt Typ der Attacke an.");   // =Changes type to foe's move.
+static const u8 sLangDe_8428[] = _("POKéMON aus den BOXEN in dein\nTeam holen.");   // =Move POKéMON stored in BOXES to\nyour party.
+static const u8 sLangDe_8429[] = _("Unheilskörper");   // ~Perish Body
+static const u8 sLangDe_8430[] = _("Drifzepeli");   // ~Drifblim
+static const u8 sLangDe_8431[] = _("Als die an einem Meteoriten haftende DNA\neines außerirdischen Virus mutierte,\nentstand dadurch dieses Pokémon.");   // =Deoxys emerged from a virus that came\nfrom space. It is hi
+static const u8 sLangDe_8432[] = _("Aufräumen erledigt!");   // STRINGID_TIDYINGUPCOMPLETE
+static const u8 sLangDe_8433[] = _("Die Wirkung von Lehmsuhler lässt nach.");   // STRINGID_MUDSPORTENDS
+static const u8 sLangDe_8434[] = _("Eisige Stimmung");   // ~Chilly Reception
+static const u8 sLangDe_8435[] = _("Finstertreffer");   // ~Wicked Blow
+static const u8 sLangDe_8436[] = _("In der Wüste ist ein Hypertrank Gold\nwert. Na ja, fast.");   // HalunaDuenenposten_Mart_Text_Npc
+static const u8 sLangDe_8437[] = _("Streusaat");   // ~Seed Sower
+static const u8 sLangDe_8438[] = _("Je kälter es ist, desto munterer sind sie.\nSie frieren ihren Atem zu Schneebällen und\nnutzen sie für ausgelassene\nSchneeballschlachten.");   // =The colder they get, the more\nenergetic they are. They fre
+static const u8 sLangDe_8439[] = _("In den letzten Jahren gab es Sichtungen\ndieses Pokémon. Eine Kreatur aus einem\ngewissen Buch stand Pate für den Namen\nRiesenzahn.");   // =Sightings of this Pokémon have\noccurred in recent years. T
+static const u8 sLangDe_8440[] = _("Die Blumen hier oben blühen das ganze\nJahr. Die Wolken geben ihnen genug\lWasser.");   // HalunaGipfelliga_Text_CooltrainerF
+static const u8 sLangDe_8441[] = _("Verbrennt Gegner, deren\nWerte stiegen.");   // =Foes that have stats upped\nduring the turn get burned.
+static const u8 sLangDe_8442[] = _("Ein lebender Schild erhöht\nVert. und Sp.-Vert.");   // =Raises Defense and Sp. Def\nwith a living shield.
+static const u8 sLangDe_8443[] = _("Zähigkeit");   // ~Stamina
+static const u8 sLangDe_8444[] = _("Die mysteriösen Winde wehen unbeirrt weiter!");   // STRINGID_MYSTERIOUSAIRCURRENTBLOWSON
+static const u8 sLangDe_8445[] = _("Das Ticket für die\nFahrt mit einer\nFähre.");   // =The ticket required\nfor sailing on a\nferry.
+static const u8 sLangDe_8446[] = _("Jeden Tag schwimme ich ein bisschen\nnäher an die Himmelsinsel heran.\lIrgendwann schaffe ich es!");   // HalunaRoute8_Text_SwimmerF
+static const u8 sLangDe_8447[] = _("Urzeitvogel-Pokémon");   // ~First Bird POKéMON
+static const u8 sLangDe_8448[] = _("Hunde-Pokémon");   // ~Dog POKéMON
+static const u8 sLangDe_8449[] = _("{B_ATK_NAME_WITH_PREFIX} tauscht die Items mit dem Ziel!");   // STRINGID_PKMNSWITCHEDITEMS
+static const u8 sLangDe_8450[] = _("Durch Gigadynamax-Energie ist seine linke\nZange gewaltig gewachsen. Diese Schere\nzermalmt einfach alles.");   // =The flow of Gigantamax energy has\nspurred this Pokémon's l
+static const u8 sLangDe_8451[] = _("Mit dem Stein kann\nsich Frosdedje\nmega-entwickeln.");   // =This stone enables\nFroslass to Mega\nEvolve in battle.
+static const u8 sLangDe_8452[] = _("Loturzel");   // ~Lotad
+static const u8 sLangDe_8453[] = _("Coronospa");   // ~Calyrex
+static const u8 sLangDe_8454[] = _("X-Angriff");   // ~X Attack
+static const u8 sLangDe_8455[] = _("Schwälblein-Pokémon");   // ~Tiny Swallow POKéMON
+static const u8 sLangDe_8456[] = _("Krabbelkracher");   // ~Skitter Smack
+static const u8 sLangDe_8457[] = _("Hehehe... Die Geister der Ruinen haben\ndich schon erwartet...");   // HalunaRouteTrainer_Jerry1_Text_Intro
+static const u8 sLangDe_8458[] = _("Unheilböen");   // ~Ominous Wind
+static const u8 sLangDe_8459[] = _("Ein Armreif einer\nKultur von vor\n3.000 Jahren.");   // =A bracelet made\nby a civilization\n3,000 years ago.
+static const u8 sLangDe_8460[] = _("Drummer-Pokémon");   // ~Drummer POKéMON
+static const u8 sLangDe_8461[] = _("Mystische Augenstrahlen.\nTrifft zweimal.");   // =Mystical eye-beams that hit\nthe target twice in a row.
+static const u8 sLangDe_8462[] = _("Forsch-Minze");   // ~Sassy Mint
+static const u8 sLangDe_8463[] = _("{B_EFF_ABILITY} von {B_EFF_NAME_WITH_PREFIX} verhindert das Zurückschrecken!");   // STRINGID_PKMNSXPREVENTSFLINCHING
+static const u8 sLangDe_8464[] = _("Jirachi soll Wünsche wahr werden lassen.\nWährend es schläft, beschützt eine\nkristalline Hülle seinen Körper vor\nAngriffen.");   // =Jirachi is said to make wishes come true.\nWhile it sleeps,
+static const u8 sLangDe_8465[] = _("In der Oase leben Paldea-Felino. Sie\nsind giftig, aber sehr gemütlich.");   // HalunaDuenenposten_Text_Woman
+static const u8 sLangDe_8466[] = _("Stampfer");   // ~Stomp
+static const u8 sLangDe_8467[] = _("Porenta, die viele Schlachten überstanden\nhaben, entwickeln sich zu Lauchzelot.\nVerwelkt seine Lauchstange, zieht es sich\nvom Kämpfen zurück.");   // =Only Farfetch'd that have survived many\nbattles can attain
+static const u8 sLangDe_8468[] = _("Siegeswille");   // ~Defiant
+static const u8 sLangDe_8469[] = _("Vorsicht in der Asche! Dort verstecken\nsich Thermopod. Die sind heißer als mein\lTee!");   // HalunaGlasstrand_Text_Picnicker
+static const u8 sLangDe_8470[] = _("Eiszeit");   // ~Glaciate
+static const u8 sLangDe_8471[] = _("Bodenschmaus");   // ~Earth Eater
+static const u8 sLangDe_8472[] = _("Minikröten-Pokémon");   // ~Tiny Turtle POKéMON
+static const u8 sLangDe_8473[] = _("Mit dem Stein kann\nsich Lohgock\nmega-entwickeln.");   // =This stone enables\nBlaziken to Mega\nEvolve in battle.
+static const u8 sLangDe_8474[] = _("Es sendet beruhigende Wellen aus, die\nFeindseligkeit mindern. Wer seine zweiten\nFühler berührt, fällt in tiefen Schlaf.");   // =Mega Audino emits a soothing pulse from\nits body that redu
+static const u8 sLangDe_8475[] = _("Trotzfuchs-Pokémon");   // ~Spiteful Fox POKéMON
+static const u8 sLangDe_8476[] = _("Hadronen-Motor");   // ~Hadron Engine
+static const u8 sLangDe_8477[] = _("Seiner Psychoklinge ist kaum etwas\ngewachsen. Aus dem Horn entfesselt,\nschlägt sie ein Loch durch eine dicke\nMetallplatte.");   // =Little can stand up to its psycho cut.\nUnleashed from this
+static const u8 sLangDe_8478[] = _("Taut ein\neingefrorenes\nPokémon auf.");   // =Defrosts a frozen\nPokémon.
+static const u8 sLangDe_8479[] = _("Mit einem einzigen Tritt kann es Lastwagen\numwerfen. Es nutzt seine kräftigen Beine,\num Tänze aus fernen Ländern aufzuführen.");   // =A single kick from a Quaquaval can\nsend a truck rolling. T
+static const u8 sLangDe_8480[] = _("Zurück in\n{STR_VAR_1}.");   // gText_ReturnToVar1
+static const u8 sLangDe_8481[] = _("Das Elektrofeld aktiviert den Quantenantrieb von {B_SCR_NAME_WITH_PREFIX2}!");   // STRINGID_ELECTRICTERRAINACTIVATEDABILITY
+static const u8 sLangDe_8482[] = _("Verzierung");   // ~Decorate
+static const u8 sLangDe_8483[] = _("{B_ATK_NAME_WITH_PREFIX} stiehlt {B_LAST_ITEM} von {B_BUFF2}!");   // STRINGID_PKMNSTOLEITEM
+static const u8 sLangDe_8484[] = _("Erst einsetzbar, wenn alle\nanderen genutzt wurden.");   // =Can only be used if every\nother move has been used.
+static const u8 sLangDe_8485[] = _("Tera-Stück (Boden)");   // ~Ground Tera Shard
+static const u8 sLangDe_8486[] = _("Ein starker Feuerangriff,\nder verbrennen kann.");   // =A powerful fire attack that\nmay inflict a burn.
+static const u8 sLangDe_8487[] = _("Fehlschlagschutz");   // ~Blunder Policy
+static const u8 sLangDe_8488[] = _("Schwerttanz");   // ~Swords Dance
+static const u8 sLangDe_8489[] = _("Ein mystisches Feuer, das\nverbrennen kann.");   // =A mystical fire attack that\nmay inflict a burn.
+static const u8 sLangDe_8490[] = _("Es wird kräftiger, indem es die von\nunzufriedenen Menschen und Pokémon\nausgestoßene negative Energie einatmet.");   // =Through its nose, it sucks in the\nemanations produced by p
+static const u8 sLangDe_8491[] = _("Refugium");   // ~Shelter
+static const u8 sLangDe_8492[] = _("Es hat keinen festen Schlafplatz, sondern\nsucht sich gewöhnlich ein gemütliches\nPlätzchen und schläft dort. Es wird bei\nEinbruch der Dunkelheit aktiv.");   // =Rather than keeping a permanent lair,\nit habitually seeks 
+static const u8 sLangDe_8493[] = _("Ein Ticket für das\nSchiff zum\nNabelfelsen.");   // =A ticket required\nto board the ship\nto Navel Rock.
+static const u8 sLangDe_8494[] = _("Es bereitet sich auf die Entwicklung vor\nund nutzt dabei die Energie, die es als\nWaumpel gespeichert hat. Mit seinen beiden\nAugen beobachtet es die Umgebung.");   // =It prepares for evolution using the\nenergy it stored while
+static const u8 sLangDe_8495[] = _("Prisma-Laser");   // ~Prismatic Laser
+static const u8 sLangDe_8496[] = _("Primarene ruft gewaltige\nWassermassen herbei.");   // =Primarina summons a massive\namount of water at the foe.
+static const u8 sLangDe_8497[] = _("{B_ATK_NAME_WITH_PREFIX} wird vom Grasfeld geheilt!");   // STRINGID_GRASSYTERRAINHEALS
+static const u8 sLangDe_8498[] = _("Großbrand");   // ~Blaze
+static const u8 sLangDe_8499[] = _("Kupferfant-Pokémon");   // ~Copperderm POKéMON
+static const u8 sLangDe_8500[] = _("Wirft Schlamm ins Gesicht\nund senkt die Genauigkeit.");   // =Hurls mud in the foe's face\nto lower its accuracy.
+static const u8 sLangDe_8501[] = _("Es entfaltet seine wahre Stärke, wenn sich\ndie zusammenlebende launische Gruppe\nsogenannter “Schlangel” ausnahmsweise mal\neinig ist.");   // =These capricious syrpents have\nbanded together. On the rar
+static const u8 sLangDe_8502[] = _("In seinem Revier legt Florges einen\nprächtigen Blumengarten an. Es schöpft\nseine Kraft aus den roten Blumen um seinen\nHals.");   // =This Pokémon battles by drawing\nforth the power of yellow 
+static const u8 sLangDe_8503[] = _("Die lange Zunge ist immer feucht. Ihr\nSpeichel enthält eine Substanz, die\nTaubheit hervorrufen kann.");   // =The long tongue is always soggy with\nslobber. The saliva c
+static const u8 sLangDe_8504[] = _("Ich kann dir ¥{STR_VAR_1} zahlen.\nIst das in Ordnung?");   // gText_ICanPayVar1
+static const u8 sLangDe_8505[] = _("Verdoppelt das Gewicht.");   // =Doubles weight.
+static const u8 sLangDe_8506[] = _("Dynamax-Geisterangriff.\nSenkt Vert. der Gegner.");   // =Ghost Dynamax attack.\nLowers foes' Defense.
+static const u8 sLangDe_8507[] = _("Tronzibeere");   // ~Nomel Berry
+static const u8 sLangDe_8508[] = _("Die mysteriösen Winde schwächen den Angriff!");   // STRINGID_ATTACKWEAKENEDBSTRONGWINDS
+static const u8 sLangDe_8509[] = _("Von hier oben sieht man den ganzen\nHaluna-Archipel. Jede Insel hat ihre\leigenen Pokémon!");   // HalunaGipfelliga_Text_OldMan
+static const u8 sLangDe_8510[] = _("Der EP-Teiler ist jetzt ausgeschaltet.{PAUSE_UNTIL_PRESS}");   // gText_ExpShareOff
+static const u8 sLangDe_8511[] = _("Feelinara");   // ~Sylveon
+static const u8 sLangDe_8512[] = _("Mit dem Stein kann\nsich Tohaido\nmega-entwickeln.");   // =This stone enables\nSharpedo to Mega\nEvolve in battle.
+static const u8 sLangDe_8513[] = _("Klingensplitter, den\nanführende Gladian-\ntri bei sich tragen.");   // =A shard of a blade.\nBisharp that head\na group hold it.
+static const u8 sLangDe_8514[] = _("Eisbrocken");   // ~Icy Rock
+static const u8 sLangDe_8515[] = _("Sesokitz");   // ~Deerling
+static const u8 sLangDe_8516[] = _("Psycho-Plus");   // ~Psych Up
+static const u8 sLangDe_8517[] = _("Ein sehr bitteres\nKraut, das besiegte\nPokémon belebt.");   // =A very bitter herb\nthat revives a\nfainted Pokémon.
+static const u8 sLangDe_8518[] = _("Schneidet mit Psychoklingen.\nHohe Volltrefferquote.");   // =Tears with psychic blades.\nHigh critical-hit ratio.
+static const u8 sLangDe_8519[] = _("Enthält Geist-\nDaten. Ändert den\nTyp von Amigento.");   // =Contains Ghost-\ntype data. Changes\nSilvally's type.
+static const u8 sLangDe_8520[] = _("Mist! Es schien schon gefangen!");   // STRINGID_ITAPPEAREDCAUGHT
+static const u8 sLangDe_8521[] = _("Flinkblut-Pokémon");   // ~Swift Horse POKéMON
+static const u8 sLangDe_8522[] = _("Es markiert heimlich die Beute, auf die es\nein Auge geworfen hat. Dann folgt es dem\nGeruch und stiehlt sie, wenn sich die\nGelegenheit bietet.");   // =It secretly marks potential targets with\na scent. By follo
+static const u8 sLangDe_8523[] = _("Wähle ein Thema.");   // =Please pick a theme.
+static const u8 sLangDe_8524[] = _("Turbodreher");   // ~Rapid Spin
+static const u8 sLangDe_8525[] = _("Halbiert Spezialschaden.");   // =Halves special damage.
+static const u8 sLangDe_8526[] = _("Schlitzer");   // ~Slash
+static const u8 sLangDe_8527[] = _("Die Beine von Bisaknosp sind kräftig im\nWuchs, da sie die Knospe tragen müssen.\nWenn es lange in der Sonne liegt, beginnt\ndie Knospe bald zu blühen.");   // =To support its bulb, Ivysaur's legs\ngrow sturdy. If it spe
+static const u8 sLangDe_8528[] = _("Irokex");   // ~Scrafty
+static const u8 sLangDe_8529[] = _("Dyna-Dunkel");   // ~Max Darkness
+static const u8 sLangDe_8530[] = _("Tera-Stück (Fee)");   // ~Fairy Tera Shard
+static const u8 sLangDe_8531[] = _("Ein Brief mit\nWingull-Motiv.");   // =A Wingull-print\nMail to be held by\na Pokémon.
+static const u8 sLangDe_8532[] = _("Mollimorba");   // ~Gothita
+static const u8 sLangDe_8533[] = _("Tornupto");   // ~Typhlosion
+static const u8 sLangDe_8534[] = _("Mit dem Stein kann\nsich Nigiragi\nmega-entwickeln.");   // =This stone enables\nTatsugiri to Mega\nEvolve in battle.
+static const u8 sLangDe_8535[] = _("Netzball");   // ~Net Ball
+static const u8 sLangDe_8536[] = _("Wirft den Gegner. Er wird\ngetauscht oder flieht.");   // =The foe is thrown to switch\nit out or end wild battles.
+static const u8 sLangDe_8537[] = _("Überflutung");   // ~Soak
+static const u8 sLangDe_8538[] = _("Steigt auf und stürzt herab.\nStärke variiert.");   // =Soars up and plummets toward\nthe target. Power varies.
+static const u8 sLangDe_8539[] = _("Ein Hieb wie ein Meteor.\nKann den Angriff erhöhen.");   // =Fires a meteor-like punch.\nMay raise Attack.
+static const u8 sLangDe_8540[] = _("Dieses Deoxys hat sich in seine aggressive\nForm verwandelt. Es kann Gegner täuschen,\nindem es sein Erscheinungsbild ändert.");   // =This Deoxys has transformed into its\naggressive guise. It 
+static const u8 sLangDe_8541[] = _("Wer zur Gipfelliga will, muss erst an mir\nvorbei!");   // HalunaRouteTrainer_Sawyer1_Text_Intro
+static const u8 sLangDe_8542[] = _("{B_ATK_NAME_WITH_PREFIX} tauscht die Statusänderungen mit dem Ziel!");   // STRINGID_PKMNSWITCHEDSTATCHANGES
+static const u8 sLangDe_8543[] = _("Klingenschwall");   // ~Ceaseless Edge
+static const u8 sLangDe_8544[] = _("Ein durchsichtiges\nGerät voll dubioser\nDaten.");   // =A transparent\ndevice overflowing\nwith dubious data.
+static const u8 sLangDe_8545[] = _("Vivillons Musterung variiert je nach\ngeografischer Beschaffenheit und Klima\nder Heimat. Diese Form stammt aus\nbitterkalten Gebieten.");   // =Its pattern depends on the climate and\ntopography of the l
+static const u8 sLangDe_8546[] = _("Danke fürs Warten!");   // gText_ThankYouForWaiting
+static const u8 sLangDe_8547[] = _("Errichtet mit elektrisch geladenen Fäden\nBarrieren, die lähmend wirken und ihm zur\nVerteidigung und zum Angriff dienen.");   // =It creates barriers from electrified silk\nthat stun foes. 
+static const u8 sLangDe_8548[] = _("Entfessler");   // ~Spit Up
+static const u8 sLangDe_8549[] = _("Verwurzler");   // ~Ingrain
+static const u8 sLangDe_8550[] = _("{B_SCR_NAME_WITH_PREFIX} gibt {B_LAST_ITEM} an {B_EFF_NAME_WITH_PREFIX2} weiter!");   // STRINGID_SYMBIOSISITEMPASS
+static const u8 sLangDe_8551[] = _("Müllhalden-Pokémon");   // ~Trash Heap POKéMON
+static const u8 sLangDe_8552[] = _("Feuer-Disc");   // ~Fire Memory
+static const u8 sLangDe_8553[] = _("Mit dem Stein kann\nsich Glurak\nmega-entwickeln.");   // =This stone enables\nCharizard to Mega\nEvolve in battle.
+static const u8 sLangDe_8554[] = _("{B_ATK_TEAM1}: Der Rückenwind legt sich!");   // STRINGID_TAILWINDENDS
+static const u8 sLangDe_8555[] = _("Schau aufs Meer, und WAILORD trägt\ndich über die Wellen!");   // =Face the sea and WAILORD carries\nyou across the waves!
+static const u8 sLangDe_8556[] = _("Schlukwech");   // ~Swalot
+static const u8 sLangDe_8557[] = _("POKéMON wählen oder ZURÜCK.");   // gText_ChoosePokemonCancel
+static const u8 sLangDe_8558[] = _("Ein Item zum Tragen,\ndas im Kampf\n10 KP auffüllt.");   // =A held item that\nrestores 10 HP in\nbattle.
+static const u8 sLangDe_8559[] = _("Knirscher");   // ~Crunch
+static const u8 sLangDe_8560[] = _("Krawumms");   // ~Exploud
+static const u8 sLangDe_8561[] = _("Oh! Ein wildes {B_OPPONENT_MON1_NAME} und ein wildes {B_OPPONENT_MON2_NAME} erscheinen!\p");   // sText_TwoWildPkmnAppeared
+static const u8 sLangDe_8562[] = _("Lockstimme");   // ~Alluring Voice
+static const u8 sLangDe_8563[] = _("Dynamax-Stahlangriff.\nErhöht Vert. der Partner.");   // =Steel Dynamax attack.\nRaises allies' Defense.
+static const u8 sLangDe_8564[] = _("Dieses Pokémon entwurzelt große Bäume und\nschwingt sie herum. Es lässt Pflanzen üppig\ngedeihen und absorbiert dann ihre Energie.");   // =It causes vegetation to grow, and then\nit absorbs energy f
+static const u8 sLangDe_8565[] = _("Willkommen in der Perlenhalle! Hier\nzeigen wir die schönsten Perlen des\lArchipels.");   // HalunaPerlendorf_Perlenhalle_Text_Npc1
+static const u8 sLangDe_8566[] = _("L-Knopf");   // gText_LButton
+static const u8 sLangDe_8567[] = _("Ein Tuch voller\nEnergie, das ein\nPokémon liebt.");   // =A cloth imbued with\nenergy loved by\na certain Pokémon.
+static const u8 sLangDe_8568[] = _("Meeraal-Pokémon");   // ~Garden Eel POKéMON
+static const u8 sLangDe_8569[] = _("Scope-Linse");   // ~Scope Lens
+static const u8 sLangDe_8570[] = _("Steinwurf");   // ~Rock Throw
+static const u8 sLangDe_8571[] = _("Je weniger AP die Attacke\nhat, desto stärker ist sie.");   // =The less PP the move has\nthe more damage it does.
+static const u8 sLangDe_8572[] = _("Funkensprung");   // ~Spark
+static const u8 sLangDe_8573[] = _("Traumato");   // ~Drowzee
+static const u8 sLangDe_8574[] = _("Heilung");   // ~Refresh
+static const u8 sLangDe_8575[] = _("Peppeck fliegt weg, sobald es mich\nsieht. Aber Manguspektor rennt direkt\lauf mich zu!");   // HalunaRoute1_Text_BugCatcher
+static const u8 sLangDe_8576[] = _("Rammt eine Energiekugel ins\nZiel. Stärke variiert.");   // =Rams an energy orb into\nthe target. Power varies.
+static const u8 sLangDe_8577[] = _("Hebt Fluchtwert und die\nImmunitäten von Unlicht auf.");   // =Negates evasion and the\nDark type's immunities.
+static const u8 sLangDe_8578[] = _("Stärkt Drachen-Attacken.");   // =Ups Dragon-type moves.
+static const u8 sLangDe_8579[] = _("Rollwende");   // ~Flip Turn
+static const u8 sLangDe_8580[] = _("Das Sonnenlicht ist stark.");   // STRINGID_SUNLIGHTSTRONG
+static const u8 sLangDe_8581[] = _("Fühlt es sich wohl, wird der Schleim, der aus\nseiner Nase trieft, klebrig und die Stärke\nseiner Eis-Attacken nimmt zu.");   // =Its nose is always running.\nTheir snot is a barometer of h
+static const u8 sLangDe_8582[] = _("Vielleicht gibt es in der Salzhöhle noch\nmehr Fossilien.");   // HalunaDuenenposten_Arena_Text_EmilPost
+static const u8 sLangDe_8583[] = _("Hehehe... In der Dunkelheit leuchten\nLunastein und Sonnfel. Aber nie beide\lgleichzeitig...");   // HalunaMondgrotte_Text_HexManiac
+static const u8 sLangDe_8584[] = _("Tempohieb");   // ~Mach Punch
+static const u8 sLangDe_8585[] = _("Dieses Pokémon wurde vor über 500 Jahren\nkünstlich erschaffen. Es versteht die\nSprache der Menschen, ohne sie selbst zu\nsprechen.");   // =This artificial Pokémon, constructed more\nthan 500 years a
+static const u8 sLangDe_8586[] = _("Brüller");   // ~Roar
+static const u8 sLangDe_8587[] = _("Eine mächtige Aura liegt über dem\nAltar...\pBesiege zuerst die drei Wellenreiter\nvon Captain MARLIN!");   // HalunaPalmenhain_Arena_Text_TotemWait
+static const u8 sLangDe_8588[] = _("Auflockern");   // ~Defog
+static const u8 sLangDe_8589[] = _("Nutzlos.");   // gText_NoUse
+static const u8 sLangDe_8590[] = _("Ein Legendäres Eis-Pokémon, das auf den\nHelden wartet, der seinen verstümmelten\nKörper mit Wunsch und Wirklichkeit heilt.");   // =This legendary ice Pokémon waits for a\nhero to fill in the
+static const u8 sLangDe_8591[] = _("Willkommen! Ich bin Captain MARLIN.\pHier beginnt die INSELPRÜFUNG von\nPalmenhain!\pBesiege zuerst die drei Wellenreiter in\ndieser Halle.\pDann fordere Inselkönigin KORALIA\nheraus.\pZum Schluss wartet das TOTEM-POKéMON\nam Altar!\pInselkönigin KORALIA setzt auf\nWasser-Pokémon.\pPflanzen- und Elektro-Attacken sind\nhier Gold wert!");   // HalunaPalmenhain_Arena_Text_Captain
+static const u8 sLangDe_8592[] = _("Gegner können 5 Runden\nlang keine KP auffüllen.");   // =Prevents the foes from\nrecovering HP for 5 turns.
+static const u8 sLangDe_8593[] = _("Knechtung-Pokémon");   // ~Subjugation POKéMON
+static const u8 sLangDe_8594[] = _("Aufbereitung");   // ~Recycle
+static const u8 sLangDe_8595[] = _("Nachspiel");   // ~Grudge
+static const u8 sLangDe_8596[] = _("Eiskreisel");   // ~Ice Spinner
+static const u8 sLangDe_8597[] = _("Tortunator");   // ~Turtonator
+static const u8 sLangDe_8598[] = _("Feen-Pokémon sind süß UND stark. Pass\nauf!");   // HalunaPerlendorf_Arena_Text_BellaIntro
+static const u8 sLangDe_8599[] = _("Sein flauschiges Fell schützt es vor Kälte\nund ermöglicht es ihm, noch heißere\nFeuer-Attacken auszuteilen.");   // =Its thick and fluffy fur protects it\nfrom the cold and ena
+static const u8 sLangDe_8600[] = _("Rabigator ist der Herrscher der Wüste.\nRespekt!");   // HalunaRouteTrainer_Brandi_Text_Post
+static const u8 sLangDe_8601[] = _("Pssst! Du verscheuchst mir die Fische!\nJetzt musst du kämpfen!");   // HalunaRouteTrainer_Andrew_Text_Intro
+static const u8 sLangDe_8602[] = _("Dyna-Stahlzacken");   // ~Max Steelspike
+static const u8 sLangDe_8603[] = _("Hier sind keine Items.{PAUSE_UNTIL_PRESS}");   // gText_NoItems
+static const u8 sLangDe_8604[] = _("Sirapfel");   // ~Dipplin
+static const u8 sLangDe_8605[] = _("Gigantenstoß");   // ~Behemoth Bash
+static const u8 sLangDe_8606[] = _("Tarabeere");   // ~Maranga Berry
+static const u8 sLangDe_8607[] = _("Das Haus auf seinem Rücken ist erhärtetes\nMagma. Zehntausende von Jahren in\nVulkankratern ließen den Körper von\nMagcargo zu Magma werden.");   // =The shell on its back is made of hardened\nmagma. Tens of t
+static const u8 sLangDe_8608[] = _("Mit dem STERNEN-SIEGEL gehorchen dir\nPokémon bis Level 55.\pNimm das hier auch noch mit!");   // HalunaSternhafen_Arena_Text_BadgeInfo
+static const u8 sLangDe_8609[] = _("Im Süden liegt die Wüste. An der Küste\nim Westen soll es eine Höhle aus reinem\lSalz geben.");   // HalunaSternhafen_Text_OldMan
+static const u8 sLangDe_8610[] = _("{B_SCR_NAME_WITH_PREFIX} döst vor sich hin!");   // STRINGID_COMATOSEENTERS
+static const u8 sLangDe_8611[] = _("Kürbis-Pokémon");   // ~Pumpkin POKéMON
+static const u8 sLangDe_8612[] = _("Mit dem Stein kann\nsich Brigaron\nmega-entwickeln.");   // =This stone enables\nChesnaught to Mega\nEvolve in battle.
+static const u8 sLangDe_8613[] = _("Exotherm-Pokémon");   // ~Radiator POKéMON
+static const u8 sLangDe_8614[] = _("Eisenfels");   // ~Iron Boulder
+static const u8 sLangDe_8615[] = _("Kreuzflamme");   // ~Fusion Flare
+static const u8 sLangDe_8616[] = _("Stollunior");   // ~Aron
+static const u8 sLangDe_8617[] = _("Prunusbeere");   // ~Lum Berry
+static const u8 sLangDe_8618[] = _("Duftbeutel");   // ~Sachet
+static const u8 sLangDe_8619[] = _("Olive-Pokémon");   // ~Olive POKéMON
+static const u8 sLangDe_8620[] = _("Klauenfossil");   // ~Claw Fossil
+static const u8 sLangDe_8621[] = _("{B_ATK_NAME_WITH_PREFIX} kann seine Kraft offenbar nicht einsetzen!");   // STRINGID_PKMNINCAPABLEOFPOWER
+static const u8 sLangDe_8622[] = _("Alter Heller");   // ~Relic Copper
+static const u8 sLangDe_8623[] = _("Finsterball");   // ~Dusk Ball
+static const u8 sLangDe_8624[] = _("Alola bietet ihm den besten Lebensraum. Die\nEinheimischen sind stolz auf sein Aussehen\nund sagen, so sollte ein Kokowei aussehen.");   // =Alola is the best environment for\nthis Pokémon. Local peop
+static const u8 sLangDe_8625[] = _("Immun gegen Boden-Attacken.");   // =Not hit by Ground attacks.
+static const u8 sLangDe_8626[] = _("Steuert Partner Heerashai.");   // =Commands from ally Dondozo.
+static const u8 sLangDe_8627[] = _("Eine Box für\n{POKEBLOCK} aus dem\nBeerenmixer.");   // =A case for holding\n{POKEBLOCK}s made with\na Berry Blender
+static const u8 sLangDe_8628[] = _("Es verbirgt sich im Sand und wartet auf\nBeute, um sie von unten in die Beine zu\nbeißen. Besonders gern frisst es Knacklion.");   // =It conceals itself in the sand and\nchomps down on the legs
+static const u8 sLangDe_8629[] = _("Eisiger Blick");   // ~Freezing Glare
+static const u8 sLangDe_8630[] = _("Der Faden, den Tarundel über seinen\nHinterleib absondert, ist so stark wie\nDraht. Das Geheimnis dieser Stärke wird\nnoch erforscht.");   // =The thread it secretes from its\nrear is as strong as wire.
+static const u8 sLangDe_8631[] = _("Elektrojuwel");   // ~Electric Gem
+static const u8 sLangDe_8632[] = _("{STR_VAR_1} ist wieder gesund.{PAUSE_UNTIL_PRESS}");   // gText_PkmnBecameHealthy
+static const u8 sLangDe_8633[] = _("Mehr Schaden bei Gegnern\nmit Item. Schlägt es weg.");   // =Deals more damage to a foe\nwith an item and removes it.
+static const u8 sLangDe_8634[] = _("Dyna-Brand");   // ~Max Flare
+static const u8 sLangDe_8635[] = _("Orichalkum-Puls");   // ~Orichalcum Pulse
+static const u8 sLangDe_8636[] = _("Ein Holzspielzeug\nin Pokémon-Form.\nBringt etwas Geld.");   // =A wooden toy in the\nimage of a Pokémon.\nIt can be sold.
+static const u8 sLangDe_8637[] = _("TOP VIER NOX");   // sText_Nox
+static const u8 sLangDe_8638[] = _("Panzerfossil");   // ~Armor Fossil
+static const u8 sLangDe_8639[] = _("Sammelt in Runde 1\nSonnenlicht, greift\nin Runde 2 an.");   // =Absorbs sunlight in\nthe 1st turn, then\nattacks next turn.
+static const u8 sLangDe_8640[] = _("Libelle-Pokémon");   // ~Clear Wing POKéMON
+static const u8 sLangDe_8641[] = _("Du hast gegen {B_LINK_OPPONENT1_NAME} verloren!");   // sText_PlayerLostAgainstLinkTrainer
+static const u8 sLangDe_8642[] = _("Bibornit");   // ~Beedrillite
+static const u8 sLangDe_8643[] = _("Bei Vollmond wird es sehr aktiv. Dieses\nPokémon wurde erst vor 40 Jahren neben der\nEinschlagstelle eines Meteoriten entdeckt.");   // =It becomes very active on the night of\na full moon. This P
+static const u8 sLangDe_8644[] = _("Gluraknit Y");   // ~Charizardite Y
+static const u8 sLangDe_8645[] = _("Erhöht es durch Rennen seine\nKörpertemperatur, strömt Feuer-Energie\ndurch seinen Körper. Dann kann es seine\nwahre Kraft entfesseln.");   // =A warm-up of running around gets fire\nenergy coursing thro
+static const u8 sLangDe_8646[] = _("Treffer: Vert. -, Init. +.");   // =Hits change Def and Speed.
+static const u8 sLangDe_8647[] = _("Es lebt häufig an Stränden. Seine\nSchleimschicht eignet sich nach jedem\nSonnenbad optimal zur Hautpflege.");   // =It lives in shallow seas, such as areas\nnear a beach. The 
+static const u8 sLangDe_8648[] = _("Dunkelbrief");   // ~Shadow Mail
+static const u8 sLangDe_8649[] = _("Samurzel");   // ~Seedot
+static const u8 sLangDe_8650[] = _("Simple Teeschale");   // ~Unremarkable Teacup
+static const u8 sLangDe_8651[] = _("ROT");   // =RED
+static const u8 sLangDe_8652[] = _("{PLAY_SE SE_DING_DONG}ANSAGE: Du hast keine Safaribälle mehr! Das Spiel ist aus!\p");   // STRINGID_OUTOFSAFARIBALLS
+static const u8 sLangDe_8653[] = _("Fesselt mit Fäden und\nsenkt die Init. stark.");   // =Binds the foe with string\nto harshly lower its Speed.
+static const u8 sLangDe_8654[] = _("Urgolem-Pokémon");   // ~Automaton POKéMON
+static const u8 sLangDe_8655[] = _("Wüstenbrille");   // ~Go-Goggles
+static const u8 sLangDe_8656[] = _("Elektrofeld: Init. +.");   // =Electric Terrain ups Speed.
+static const u8 sLangDe_8657[] = _("Schocksamen");   // ~Seed Flare
+static const u8 sLangDe_8658[] = _("Vorahnung");   // ~Anticipation
+static const u8 sLangDe_8659[] = _("Torschützen-Pokémon");   // ~Striker POKéMON
+static const u8 sLangDe_8660[] = _("Es lähmt seine Beute mit Psycho-Kräften\nund zerkaut sie mit seinen kräftigen\nZähnen. Auch die Schale von Muschas knackt\nes problemlos.");   // =It stuns its prey with its psychic powers\nand then grinds 
+static const u8 sLangDe_8661[] = _("Zum Schutz versprüht es eine enorm\nstinkende Flüssigkeit aus seinem\nHinterleib, deren Geruch 24 Stunden lang\nanhält.");   // =It protects itself by spraying a\nnose-curling, stinky flui
+static const u8 sLangDe_8662[] = _("Botogel");   // ~Delibird
+static const u8 sLangDe_8663[] = _("Schwächt eine\nsehr effektive\nUnlicht-Attacke.");   // =Weakens one\nsupereffective\nDark-type move.
+static const u8 sLangDe_8664[] = _("Schnellkonter");   // ~Upper Hand
+static const u8 sLangDe_8665[] = _("X-Sp.-Vert.");   // ~X Sp. Def
+static const u8 sLangDe_8666[] = _("Aber der Aufruhr hält {B_DEF_NAME_WITH_PREFIX2} wach!");   // STRINGID_UPROARKEPTPKMNAWAKE
+static const u8 sLangDe_8667[] = _("Schlammbad");   // ~Sludge
+static const u8 sLangDe_8668[] = _("Die seltsame Stimmung verschwindet vom Kampffeld!");   // STRINGID_PSYCHICTERRAINENDS
+static const u8 sLangDe_8669[] = _("Gluraknit X");   // ~Charizardite X
+static const u8 sLangDe_8670[] = _("Wunderhaut");   // ~Wonder Skin
+static const u8 sLangDe_8671[] = _("Du hast keine kampffähigen Pokémon mehr!\p");   // STRINGID_PLAYERWHITEOUT
+static const u8 sLangDe_8672[] = _("Blauer Schal");   // ~Blue Scarf
+static const u8 sLangDe_8673[] = _("Brutal-Pokémon");   // ~Brutal POKéMON
+static const u8 sLangDe_8674[] = _("Schwächt man es im Kampf, wird es reglos wie\nein Stein und horcht in sich hinein, um mit\nder Kraft seines Geistes zu kämpfen.");   // =When one is injured in a fierce battle,\nit transforms into
+static const u8 sLangDe_8675[] = _("Dyna-Brocken");   // ~Max Rockfall
+static const u8 sLangDe_8676[] = _("Tera-Stück (Flug)");   // ~Flying Tera Shard
+static const u8 sLangDe_8677[] = _("Melodie-Pokémon");   // ~Melody POKéMON
+static const u8 sLangDe_8678[] = _("Macht Drache-\nAttacken zu\nZ-Attacken.");   // =Upgrades Dragon-\ntype moves to\nZ-Moves.
+static const u8 sLangDe_8679[] = _("Mottineva");   // ~Frosmoth
+static const u8 sLangDe_8680[] = _("Aussetzer");   // ~Disable
+static const u8 sLangDe_8681[] = _("Ein wichtiges Item.\nManchmal hört man\nStimmen daraus.");   // =A vital item. Voices\ncan be heard from\nit occasionally.
+static const u8 sLangDe_8682[] = _("Voltium Z");   // ~Electrium Z
+static const u8 sLangDe_8683[] = _("Es stellt seinen Hammer her, indem es\nEisenspäne zusammenstampft. Diesen\nVorgang wiederholt es so oft, bis es mit dem\nErgebnis zufrieden ist.");   // =This Pokémon pounds iron scraps\ntogether to make a hammer.
+static const u8 sLangDe_8684[] = _("Die AP von {B_BUFF2} von {B_BUFF1} wurden aufgefüllt!");   // STRINGID_ITEMRESTOREDSPECIESPP
+static const u8 sLangDe_8685[] = _("Lädt in Runde 1 auf, dann\nein Hieb mit Lichtklinge.");   // =Charges first turn, then\nchops with a blade of light.
+static const u8 sLangDe_8686[] = _("Die Verbrennung von {B_DEF_NAME_WITH_PREFIX} wurde geheilt!");   // STRINGID_PKMNBURNHEALED
+static const u8 sLangDe_8687[] = _("Ein Aufwärtshaken wie ein\nSprung in den Himmel.");   // =An uppercut thrown as if\nleaping into the sky.
+static const u8 sLangDe_8688[] = _("Muschelwaffe");   // ~Shell Side Arm
+static const u8 sLangDe_8689[] = _("Dank STÄRKE lassen sich nun\nFelsbrocken verschieben.");   // Text_StrengthActivated
+static const u8 sLangDe_8690[] = _("Fordert grimmig einen Kuss.\nLässt einschlafen.");   // =Demands a kiss with a scary\nface that induces sleep.
+static const u8 sLangDe_8691[] = _("Dragoranit");   // ~Dragoninite
+static const u8 sLangDe_8692[] = _("Smogon");   // ~Koffing
+static const u8 sLangDe_8693[] = _("{STR_VAR_1}s {STR_VAR_2}\nwurden getauscht!{PAUSE_UNTIL_PRESS}");   // gText_XsYWereSwapped
+static const u8 sLangDe_8694[] = _("Galagladi");   // ~Gallade
+static const u8 sLangDe_8695[] = _("Flampivian");   // ~Darmanitan
+static const u8 sLangDe_8696[] = _("Ich tauche jeden Morgen nach Perlen.\nDie Perlu hier helfen mir beim Suchen!");   // HalunaPerlendorf_Text_Diver
+static const u8 sLangDe_8697[] = _("Leuchtstein");   // ~Shiny Stone
+static const u8 sLangDe_8698[] = _("Kopiert Partner-Werte.");   // =Copies ally's stat changes.
+static const u8 sLangDe_8699[] = _("Krawellonit");   // ~Crabominite
+static const u8 sLangDe_8700[] = _("Goldene Zeiten");   // ~Happy Hour
+static const u8 sLangDe_8701[] = _("Der GEIST erscheint!\pMist!\nDer GEIST lässt sich nicht erkennen!\p");   // sText_GhostAppearedCantId
+static const u8 sLangDe_8702[] = _("Schlitzt mit scharfen\nKlauen.");   // =Slashes the foe with sharp\nclaws.
+static const u8 sLangDe_8703[] = _("Pyroleo");   // ~Pyroar
+static const u8 sLangDe_8704[] = _("Soll die Fähigkeit von {STR_VAR_1}\nzu {STR_VAR_2} werden?");   // sText_askText
+static const u8 sLangDe_8705[] = _("Ihr Duft lässt alle\nWerte eines Pokémon\ngleich wachsen.");   // =When smelled, it\nmakes a Pokémon's\nstats grow equally.
+static const u8 sLangDe_8706[] = _("Einfrieren");   // gText_Ice
+static const u8 sLangDe_8707[] = _("Stärkt Attacken, die\nwiederholt\neingesetzt werden.");   // =Boosts the power\nof a move that is\nused repeatedly.
+static const u8 sLangDe_8708[] = _("Meine Pokémon lieben die Blumen hier.\nSie riechen nach Sommer!");   // HalunaPalmenhain_PokemonCenter_1F_Text_Npc
+static const u8 sLangDe_8709[] = _("GENAU.");   // gText_Accuracy2
+static const u8 sLangDe_8710[] = _("Schützt den Träger\nvor Zusatzeffekten.");   // =Conceals the\nholder from\nadditional effects.
+static const u8 sLangDe_8711[] = _("Schatzwesen-Pokémon");   // ~Coin Entity POKéMON
+static const u8 sLangDe_8712[] = _("SPRINGEN");   // =JUMP
+static const u8 sLangDe_8713[] = _("Sorgensamen");   // ~Worry Seed
+static const u8 sLangDe_8714[] = _("Flammen versengen das Ziel.\nErhöht den Sp.-Ang.");   // =Flames scorch the target.\nRaises the user's Sp. Atk.
+static const u8 sLangDe_8715[] = _("Marikeck");   // ~Brionne
+static const u8 sLangDe_8716[] = _("Anpassung");   // ~Adaptability
+static const u8 sLangDe_8717[] = _("{B_ATK_NAME_WITH_PREFIX} will, dass das Ziel einen Groll hegt!");   // STRINGID_PKMNWANTSGRUDGE
+static const u8 sLangDe_8718[] = _("Pikachus Zuneigung macht es\nstärker. Trifft immer.");   // =Pikachu's love increases its\npower. It never misses.
+static const u8 sLangDe_8719[] = _("Wommel");   // ~Cutiefly
+static const u8 sLangDe_8720[] = _("Item weg: Init. steigt.");   // =Item loss boosts Speed.
+static const u8 sLangDe_8721[] = _("Formeo");   // ~Castform
+static const u8 sLangDe_8722[] = _("Beißt mit scharfen Zähnen.\nLässt evtl. zurückschrecken.");   // =Bites with vicious fangs.\nMay cause flinching.
+static const u8 sLangDe_8723[] = _("Ein Blick seines purpurroten Auges jagt\nsogar gestandenen Personen einen Schauer\nüber den Rücken. Es ist nachtaktiv und\nnutzt die Dunkelheit für seine Zwecke.");   // =A glare from its single scarlet eye makes\neven burly grown
+static const u8 sLangDe_8724[] = _("Zirpeise");   // ~Kricketune
+static const u8 sLangDe_8725[] = _("Jetzt friere ich doch...");   // HalunaRouteTrainer_Caroline_Text_Defeat
+static const u8 sLangDe_8726[] = _("Mein Schirm schützt mich vor der Gischt.\nUnd vor dir!");   // HalunaFallhoehe_Arena_Text_MiraIntro
+static const u8 sLangDe_8727[] = _("Pflanzt einen Samen, der\nSchlaflosigkeit verleiht.");   // =Plants a seed on the foe\ngiving it Insomnia.
+static const u8 sLangDe_8728[] = _("Auroraschleier stärkt die Seite von {B_ATK_TEAM2} gegen physische und Spezial-Attacken!");   // STRINGID_PKMNAURORAVEIL
+static const u8 sLangDe_8729[] = _("{STR_VAR_1}? Gern.\nWie viele möchtest du?");   // gText_Var1CertainlyHowMany
+static const u8 sLangDe_8730[] = _("Suche läuft…\nBitte warten.");   // sText_SearchingPleaseWait
+static const u8 sLangDe_8731[] = _("Hoheit-Pokémon");   // ~Regal POKéMON
+static const u8 sLangDe_8732[] = _("Meganie");   // ~Meganium
+static const u8 sLangDe_8733[] = _("Geowaz");   // ~Golem
+static const u8 sLangDe_8734[] = _("Ein Nebel, der das Senken\nder Statuswerte verhindert.");   // =Creates a mist that stops\nlowering of allies' stats.
+static const u8 sLangDe_8735[] = _("Neidflammen");   // ~Burning Jealousy
+static const u8 sLangDe_8736[] = _("{B_DEF_NAME_WITH_PREFIX} ist mit Pulver bedeckt!");   // STRINGID_COVEREDINPOWDER
+static const u8 sLangDe_8737[] = _("In {DYNAMIC 0} abgelegt.");   // =Sent to {DYNAMIC 0}.
+static const u8 sLangDe_8738[] = _("Drachenrute");   // ~Dragon Tail
+static const u8 sLangDe_8739[] = _("Blicken Menschen und Pokémon in das Licht,\ndas aus den Löchern seines Kürbisses\ndringt, werden sie hypnotisiert und von\nIrrbis kontrolliert.");   // =The light that streams out from\nthe holes in the pumpkin c
+static const u8 sLangDe_8740[] = _("Wirft Sand ins Gesicht und\nsenkt die Genauigkeit.");   // =Lowers the foe's accuracy\nby hurling sand in its face.
+static const u8 sLangDe_8741[] = _("Aschiger Sand wirbelt am Altar auf...\pDas TOTEM-POKéMON erscheint!");   // HalunaAschental_Arena_Text_TotemAppears
+static const u8 sLangDe_8742[] = _("{B_SCR_NAME_WITH_PREFIX} wurde Energie entzogen!");   // STRINGID_PKMNENERGYDRAINED
+static const u8 sLangDe_8743[] = _("Dieses Pokémon vereinte seine Kräfte mit\neinem Menschenkönig und rettete die\nGalar-Region. Es nimmt Metall in sich auf\nund kämpft damit.");   // =In times past, it worked together with a\nking of the peopl
+static const u8 sLangDe_8744[] = _("Wehrt Angriffe ab, kann bei\nWiederholung scheitern.");   // =Evades attack, but may fail\nif used in succession.
+static const u8 sLangDe_8745[] = _("Cupidos");   // ~Enamorus
+static const u8 sLangDe_8746[] = _("{B_LINK_OPPONENT1_NAME} schickt {B_BUFF1} in den Kampf!");   // sText_LinkTrainerSentOutPkmn
+static const u8 sLangDe_8747[] = _("Weckt ein\nschlafendes\nPokémon auf.");   // =Awakens a sleeping\nPokémon.
+static const u8 sLangDe_8748[] = _("Grasaffe-Pokémon");   // ~Grass Monkey POKéMON
+static const u8 sLangDe_8749[] = _("Es schützt sich, indem es Energie in harten\nKristall umwandelt. Dieses Pokémon ist der\nUrsprung der Terakristallisierung.");   // =Terapagos protects itself using its\npower to transform ene
+static const u8 sLangDe_8750[] = _("Rote Karte");   // ~Red Card
+static const u8 sLangDe_8751[] = _("Gaumenfolter-Pokémon");   // ~Junkivore POKéMON
+static const u8 sLangDe_8752[] = _("{B_LAST_ITEM} heftet sich an {B_ATK_NAME_WITH_PREFIX2}!");   // STRINGID_STICKYBARBTRANSFER
+static const u8 sLangDe_8753[] = _("Du heißt also {PLAYER}?");   // gText_Birch_SoItsPlayer
+static const u8 sLangDe_8754[] = _("Die starken Psycho-Kräfte, die es\nausstrahlt, rufen Kopfschmerzen hervor. So\nhält es andere Lebewesen von sich fern.");   // =It emits psychic power strong enough to\ncause headaches as
+static const u8 sLangDe_8755[] = _("Dyna-Wyrm");   // ~Max Wyrmwind
+static const u8 sLangDe_8756[] = _("Puppe-Pokémon");   // ~Puppet POKéMON
+static const u8 sLangDe_8757[] = _("Fynx ist so süß, oder? Und es beißt\nnicht. Meistens.");   // HalunaThermalstadt_Arena_Text_LenaPost
+static const u8 sLangDe_8758[] = _("{STR_VAR_1} beherrscht\n{STR_VAR_2} bereits.{PAUSE_UNTIL_PRESS}");   // gText_PkmnAlreadyKnows
+static const u8 sLangDe_8759[] = _("Wasserechsen-Pokémon");   // ~Water Lizard POKéMON
+static const u8 sLangDe_8760[] = _("Hypnose-Pokémon");   // ~Hypnosis POKéMON
+static const u8 sLangDe_8761[] = _("Honweisel");   // ~Vespiquen
+static const u8 sLangDe_8762[] = _("Ein bitteres Pulver.\nFüllt 20 KP auf.");   // =A bitter powder\nthat restores HP\nby 20 points.
+static const u8 sLangDe_8763[] = _("Klingen-Pokémon");   // ~Blade POKéMON
+static const u8 sLangDe_8764[] = _("Apikobeere");   // ~Apicot Berry
+static const u8 sLangDe_8765[] = _("Es setzt Attacken ein, die sich die\nZentrifugalkraft zunutze machen, indem es\nseine Betonpfeiler umherschwingt.");   // =They use concrete pillars as walking\ncanes. Rather than re
+static const u8 sLangDe_8766[] = _("Luxtra");   // ~Luxray
+static const u8 sLangDe_8767[] = _("Mutig");   // ~Brave
+static const u8 sLangDe_8768[] = _("Boxhandschuh");   // ~Punching Glove
+static const u8 sLangDe_8769[] = _("Flauschling");   // ~Swirlix
+static const u8 sLangDe_8770[] = _("Antlitz-Pokémon");   // ~Face POKéMON
+static const u8 sLangDe_8771[] = _("Gras überwuchert das Kampffeld!");   // STRINGID_TERRAINBECOMESGRASSY
+static const u8 sLangDe_8772[] = _("Gigadynamax-Drapfel. Senkt\nden Fluchtwert der Gegner.");   // =G-Max Flapple attack.\nLowers foes' evasiveness.
+static const u8 sLangDe_8773[] = _("{B_ATK_NAME_WITH_PREFIX} hüllt sich in einen Magiemantel!");   // STRINGID_PKMNSHROUDEDITSELF
+static const u8 sLangDe_8774[] = _("Heilt Vergiftung, Paralyse\noder Verbrennung.");   // =Heals poisoning, paralysis,\nor a burn.
+static const u8 sLangDe_8775[] = _("POKéMON in den BOXEN und im Team\nordnen.");   // =Organize the POKéMON in BOXES and\nin your party.
+static const u8 sLangDe_8776[] = _("Braucht 5 Runden zum Start.");   // =Takes 5 turns to get going.
+static const u8 sLangDe_8777[] = _("Hart");   // ~Adamant
+static const u8 sLangDe_8778[] = _("Die Hitze eines Gigadynamax-Infernopod\nkann Luftströmungen stören und manchmal\nsogar Stürme auslösen.");   // =The heat that comes off a\nGigantamax Centiskorch may\ndest
+static const u8 sLangDe_8779[] = _("JONAH: Ich habe die Boote von Team Ebbe\ngesehen. Sie fuhren nach Westen, zur\lSichelinsel.\pIch gehe schon mal vor. Wir sehen uns\ndort!");   // HalunaStory_Lianendorf_Text_JonahAfter
+static const u8 sLangDe_8780[] = _("Erzeugt durch rhythmische Bewegungen\nTöne, die dem Klang von Maracas ähneln und\nüberraschte Pokémon verjagen.");   // =Arid regions are their habitat.\nWhen it moves rhythmically
+static const u8 sLangDe_8781[] = _("Die Verbrennung von {B_SCR_NAME_WITH_PREFIX} wurde geheilt!");   // STRINGID_SCRCUREDBURN
+static const u8 sLangDe_8782[] = _("{B_EFF_NAME_WITH_PREFIX} wurde vergiftet!");   // STRINGID_PKMNWASPOISONED
+static const u8 sLangDe_8783[] = _("Ultranecronium Z");   // ~Ultranecrozium Z
+static const u8 sLangDe_8784[] = _("Magier-Pokémon");   // ~Magician POKéMON
+static const u8 sLangDe_8785[] = _("Stärkt einmalig\ndie Kraft einer\nGeist-Attacke.");   // =Boosts the power\nof a Ghost-\ntype move once.
+static const u8 sLangDe_8786[] = _("Greift zuletzt an. Verbrennt,\nwer den Schnabel berührt.");   // =Heats beak to attack last.\nBurns foe on contact.
+static const u8 sLangDe_8787[] = _("Isso liebt süße Früchte. Geschickt pflückt\nes mit seinen ohrenartigen Armen Obst. Sie\nversammeln sich in Obstgärten, da sie vom\nGeruch angezogen werden.");   // =A Wynaut loves to eat sweet fruits.\nIt cleverly picks frui
+static const u8 sLangDe_8788[] = _("Weibchen sind etwas egoistischer und\nangriffslustiger als Männchen. Bekommen\nsie nicht, was sie wollen, quälen sie einen\nmit Psycho-Kräften.");   // =Females are a bit more selfish and\naggressive than males. 
+static const u8 sLangDe_8789[] = _("Ang. + wenn vergiftet.");   // =Boosts Attack if poisoned.
+static const u8 sLangDe_8790[] = _("Mit dem LIANEN-SIEGEL gehorchen dir\nPokémon bis Level 44.\pNimm das hier auch noch mit!");   // HalunaLianendorf_Arena_Text_BadgeInfo
+static const u8 sLangDe_8791[] = _("Dieser heftige Hieb ist\nimmer ein Volltreffer.");   // =This fierce blow always\nlands a critical hit.
+static const u8 sLangDe_8792[] = _("{B_SCR_NAME_WITH_PREFIX} füllt mit {B_LAST_ITEM} ein paar KP auf!");   // STRINGID_PKMNSITEMRESTOREDHPALITTLE
+static const u8 sLangDe_8793[] = _("Schützt sich. Senkt die\nInit. von Angreifern.");   // =Protects itself, lowering\nSpeed on contact.
+static const u8 sLangDe_8794[] = _("Quartermak spielen gern Ball. Meistens\nmit Beeren.");   // HalunaRouteTrainer_Joey_Text_Post
+static const u8 sLangDe_8795[] = _("Bidifas");   // ~Bibarel
+static const u8 sLangDe_8796[] = _("Dratini häutet sich ständig und entledigt\nsich so seiner Haut, da die Lebensenergie in\nseinem Körper stetig und unkontrollierbar\nansteigt.");   // =A Dratini continually molts and sloughs\noff its old skin. 
+static const u8 sLangDe_8797[] = _("Da es noch nie gefangen wurde, ist die\nDatenlage dürftig. Seine Merkmale decken\nsich mit einem Objekt, das in einer alten\nSchrift erwähnt wurde.");   // =No records exist of this species\nbeing caught. Data is lac
+static const u8 sLangDe_8798[] = _("Heißer Atem auf die Gegner.\nKann verbrennen.");   // =Exhales a hot breath on the\nfoes. May inflict a burn.
+static const u8 sLangDe_8799[] = _("{B_ATK_NAME_WITH_PREFIX} ist aufgewacht!");   // STRINGID_PKMNWOKEUP
+static const u8 sLangDe_8800[] = _("Schadet schlafenden Gegnern.");   // =Damages sleeping foes.
+static const u8 sLangDe_8801[] = _(" Punkte");   // gText_Points
+static const u8 sLangDe_8802[] = _("Stark, aber danach eine\nRunde lang bewegungslos.");   // =Powerful, but leaves the\nuser immobile the next turn.
+static const u8 sLangDe_8803[] = _("Zerschneider");   // ~Cut
+static const u8 sLangDe_8804[] = _("Riechst du die Blumen? Die machen so\nschläfrig...");   // HalunaLianendorf_Arena_Text_RosaIntro
+static const u8 sLangDe_8805[] = _("Gibt einem Pokémon\neinige E.-Punkte.");   // =Grants a moderate\namount of Exp. to\na single Pokémon.
+static const u8 sLangDe_8806[] = _("In Perlendorf taucht man nach Perlen.\nSchau es dir an!");   // HalunaRouteTrainer_Alberto_Text_Post
+static const u8 sLangDe_8807[] = _("UNION-TAUSCH & -KÄMPFE");   // gText_UnionTradesAndBattles
+static const u8 sLangDe_8808[] = _("Ferkokel");   // ~Pignite
+static const u8 sLangDe_8809[] = _("Habitak kann sehr laute Schreie ausstoßen,\ndie man über mehr als 1 km vernehmen kann.\nDas Echo der Schreie warnt andere Pokémon\nvor drohender Gefahr.");   // =Its loud cry can be heard over half a mile\naway. If its hi
+static const u8 sLangDe_8810[] = _("Es kontrolliert die Stärke des Feuers an\nseinem Schweif geschickt, um Gegner auf\nidealer Distanz zu halten.");   // =It carefully controls the intensity of\nthe flame on its ta
+static const u8 sLangDe_8811[] = _("Owei");   // ~Exeggcute
+static const u8 sLangDe_8812[] = _("Trotz seiner geringen Größe ist es mutig. Es\nstellt sich einem großen Panzaeron tapfer\nentgegen. Sein Kampfeswille wird jedoch\ndurch Hunger geschwächt.");   // =Although it is small, it is very courageous.\nIt will take 
+static const u8 sLangDe_8813[] = _("Rosenrauch");   // ~Rose Incense
+static const u8 sLangDe_8814[] = _("Fluch");   // ~Curse
+static const u8 sLangDe_8815[] = _("Giftgriff");   // ~Poison Touch
+static const u8 sLangDe_8816[] = _("Hier bauen wir Dämme aus Salz. Damit\nhalten wir das Meer zurück!");   // HalunaStory_Hideout_Text_Grunt1Post
+static const u8 sLangDe_8817[] = _("Feuerstein");   // ~Fire Stone
+static const u8 sLangDe_8818[] = _("Patrouille-Pokémon");   // ~Loitering POKéMON
+static const u8 sLangDe_8819[] = _("Klirrfrost");   // ~Freezy Frost
+static const u8 sLangDe_8820[] = _("Knakracknit Z");   // ~Garchompite Z
+static const u8 sLangDe_8821[] = _("Es haust in einer alten Schatztruhe und\nlandet manchmal bei Antiquitätenhändlern\nin der Ladenecke, da man es nicht als\nPokémon erkennt.");   // =It lives inside an old treasure\nchest. Sometimes it gets l
+static const u8 sLangDe_8822[] = _("Krieger-Pokémon");   // ~Warrior POKéMON
+static const u8 sLangDe_8823[] = _("Bei so einem Wetter fliegen nur Kramurx\nund Krarmor. Sogar die Wingull bleiben\lzu Hause.");   // HalunaSturmfels_Text_Hiker
+static const u8 sLangDe_8824[] = _("Wikinger-Pokémon");   // ~Viking POKéMON
+static const u8 sLangDe_8825[] = _("Tafforgita");   // ~Tinkatuff
+static const u8 sLangDe_8826[] = _("Cerapendra");   // ~Scolipede
+static const u8 sLangDe_8827[] = _("Wenn es seinen Körper zusammenfaltet und\nseine Flügel ausbreitet, ähnelt es einem\nJet. Es fliegt mit Schallgeschwindigkeit.");   // =When it folds up its body and extends its\nwings, it looks 
+static const u8 sLangDe_8828[] = _("Rauchball");   // ~Smoke Ball
+static const u8 sLangDe_8829[] = _("Leidteiler");   // ~Pain Split
+static const u8 sLangDe_8830[] = _("Erhöht die Angriffe bei\nPlus- und Minus-Pokémon.");   // =Raises the offenses of\nthose with Plus or Minus.
+static const u8 sLangDe_8831[] = _("Der Wunderraum löst sich auf. Verteidigung und Sp. Vert. sind wieder normal!");   // STRINGID_WONDERROOMENDS
+static const u8 sLangDe_8832[] = _("Lenkt alle Angriffe der\nGegner auf sich.");   // =Draws attention to make\nfoes attack only the user.
+static const u8 sLangDe_8833[] = _("Verhindert Schlaf.");   // =Prevents sleep.
+static const u8 sLangDe_8834[] = _("Kopierkraut");   // ~Mirror Herb
+static const u8 sLangDe_8835[] = _("{B_SCR_NAME_WITH_PREFIX} hat {B_LAST_ITEM} gefunden!");   // STRINGID_FETCHEDPOKEBALL
+static const u8 sLangDe_8836[] = _("Eisentafel");   // ~Iron Plate
+static const u8 sLangDe_8837[] = _("Als Groudon heulte, schwoll die Erde an und\ndas Land wuchs. Die Sonne brannte, und die\nWelt um das Wesen wurde in glühende Hitze\ngetaucht.");   // =When Groudon howled, the earth swelled and\nthe land grew w
+static const u8 sLangDe_8838[] = _("Wird Suelord angegriffen, wehrt es sich,\nindem es dicke Stacheln ausfährt. Setzt es\ndiese riskante Attacke ein, ist es bereit,\naufs Ganze zu gehen.");   // =When attacked, this Pokémon will\nretaliate by sticking thi
+static const u8 sLangDe_8839[] = _("Der Schlüssel zu\nNeu-Malvenfroh\nunter der Stadt.");   // =The key for New\nMauville beneath\nMauville City.
+static const u8 sLangDe_8840[] = _("Erzeugt eine Schockwelle\ngegen den Gegner.");   // =Generates a shock wave to\ndamage the foe.
+static const u8 sLangDe_8841[] = _("Körper");   // gText_Body
+static const u8 sLangDe_8842[] = _("Stählerner Wille");   // ~Steely Spirit
+static const u8 sLangDe_8843[] = _("Treffer: Init. aller anderen -.");   // =Lowers others' Speed if hit.
+static const u8 sLangDe_8844[] = _("Es ist unmöglich, den Fäusten und Tritten\ndieses vierarmigen Pokémon auszuweichen.\nSteht es einem starken Konkurrenten\ngegenüber, entfacht sein Kampfgeist.");   // =It is impossible to defend against punches\nand chops doled
+static const u8 sLangDe_8845[] = _("Sniebel");   // ~Sneasel
+static const u8 sLangDe_8846[] = _("Weniger Schaden bei vollen KP.");   // =Reduces damage at full HP.
+static const u8 sLangDe_8847[] = _("BEEREN");   // gText_Berries
+static const u8 sLangDe_8848[] = _("Parabolladung");   // ~Parabolic Charge
+static const u8 sLangDe_8849[] = _("Schutzwände wie\nLichtschild halten\nlänger an.");   // =Barrier moves\nlike Light Screen\nlast longer.
+static const u8 sLangDe_8850[] = _("Sein Körper ist mit einem schleimigen Film\nüberzogen. Dieser Film dient zum Schutz vor\nKeimen, die sich im Schlammwasser tummeln.");   // =Its body is covered with a slimy film.\nThe film acts as a 
+static const u8 sLangDe_8851[] = _("Eine von einem Schnuthelm gestohlene\nMuschel dient ihm als Helm. Es greift Gegner\nmit seinen beiden Lanzen an.");   // =Wearing the shell covering they stole\nfrom Shelmet, they d
+static const u8 sLangDe_8852[] = _("Ein schwarzer Klumpen. Kann\ndie Sp.-Vert. senken.");   // =Hurls a black blob that may\nlower the foe's Sp. Def.
+static const u8 sLangDe_8853[] = _("Schwächt eine\nsehr effektive\nWasser-Attacke.");   // =Weakens one\nsupereffective\nWater-type move.
+static const u8 sLangDe_8854[] = _("Gigadynamax-Pokusan.\nHeilt die Partner.");   // =G-Max Alcremie attack.\nHeals allies' HP.
+static const u8 sLangDe_8855[] = _("Wellentackle");   // ~Wave Crash
+static const u8 sLangDe_8856[] = _("Stahlrückgrat");   // ~Stalwart
+static const u8 sLangDe_8857[] = _("Entwickelt sich Burmadame bei niedriger\nTemperatur, so ist sein Umhang dicker als\ngewöhnlich.");   // =Its earthen skin is reasonably hard, it has\nno problem rep
+static const u8 sLangDe_8858[] = _("Ein Flammenstrahl.\nKann den Gegner\nverbrennen.");   // =Looses a stream of\nfire that may burn\nthe foe.
+static const u8 sLangDe_8859[] = _("{B_SCR_NAME_WITH_PREFIX} ist bereits paralysiert!");   // STRINGID_PKMNISALREADYPARALYZED
+static const u8 sLangDe_8860[] = _("Alle Pokémon im\nTeam erhalten\nE.-Punkte.");   // =This device allows\nall party members\nto share in Exp.
+static const u8 sLangDe_8861[] = _("Lärmschutz");   // ~Soundproof
+static const u8 sLangDe_8862[] = _("Verlängert Regen,\nden der Träger\nherbeiruft.");   // =Extends rain\nwhen the\nholder summons it.
+static const u8 sLangDe_8863[] = _("Alle acht Siegel! Jetzt wartet nur noch\ndie Gipfelliga!");   // HalunaPerlendorf_Arena_Text_CaptainAfter
+static const u8 sLangDe_8864[] = _("Bei einem Kongress von Pokémon-Weisen\nwurde bekannt gegeben, dass die\nElektrizität von Plusle und Minun den\nKreislauf und die Vitalität steigert.");   // =At a meeting of Pokémon academics, it was\nannounced that s
+static const u8 sLangDe_8865[] = _("Rostiges Schwert");   // ~Rusted Sword
+static const u8 sLangDe_8866[] = _("Mantirps schwimmen in Gruppen. Das\nsieht aus wie Ballett.");   // HalunaRouteTrainer_Rose1_Text_Post
+static const u8 sLangDe_8867[] = _("Gerade ist ein riesiger Schatten unter\nmir vorbeigeschwommen. Ich schwimme\ljetzt schneller!");   // HalunaRoute6_Text_SwimmerM
+static const u8 sLangDe_8868[] = _("Aufhören, {STR_VAR_2}\nzu erlernen?");   // gText_StopLearningMove2
+static const u8 sLangDe_8869[] = _("{B_EFF_NAME_WITH_PREFIX} erleidet Erfrierungen!");   // STRINGID_PKMNGOTFROSTBITE
+static const u8 sLangDe_8870[] = _("Purpurner Nektar");   // ~Purple Nectar
+static const u8 sLangDe_8871[] = _("Quartermak");   // ~Passimian
+static const u8 sLangDe_8872[] = _("Mit dem Stein kann\nsich Darkrai\nmega-entwickeln.");   // =This stone enables\nDarkrai to Mega\nEvolve in battle.
+static const u8 sLangDe_8873[] = _("Erhöht Angriffe und Init.\nstark, senkt die Abwehr.");   // =Sharply raises offenses and\nSpeed, but lowers defenses.
+static const u8 sLangDe_8874[] = _("Erhöht den\nBasiswert Vert.\neines Pokémon.");   // =Raises the base\nDefense stat of\none Pokémon.
+static const u8 sLangDe_8875[] = _("Pflanzensäulen");   // ~Grass Pledge
+static const u8 sLangDe_8876[] = _("Elezard");   // ~Heliolisk
+static const u8 sLangDe_8877[] = _("Schnapper");   // ~Clamp
+static const u8 sLangDe_8878[] = _("V-Generator");   // ~V-create
+static const u8 sLangDe_8879[] = _("Eissplitter");   // ~Ice Shard
+static const u8 sLangDe_8880[] = _("Schwein/Affe-Pokémon");   // ~Pig Monkey POKéMON
+static const u8 sLangDe_8881[] = _("{B_BUFF1} von {B_SCR_NAME_WITH_PREFIX} verbrennt {B_EFF_NAME_WITH_PREFIX2}!");   // STRINGID_PKMNBURNEDBY
+static const u8 sLangDe_8882[] = _("Käfertod-Pokémon");   // ~Bug Catcher POKéMON
+static const u8 sLangDe_8883[] = _("{B_BUFF1} von {B_DEF_NAME_WITH_PREFIX} steigt{B_BUFF2}!");   // gText_DefendersStatRose
+static const u8 sLangDe_8884[] = _("Erdanziehung");   // ~Gravity
+static const u8 sLangDe_8885[] = _("Delfin-Pokémon");   // ~Dolphin POKéMON
+static const u8 sLangDe_8886[] = _("Amoroso");   // ~Omastar
+static const u8 sLangDe_8887[] = _("Der Hagel prasselt nieder.");   // STRINGID_HAILCONTINUES
+static const u8 sLangDe_8888[] = _("Dschungelschwarm");   // ~Jungle Swarm
+static const u8 sLangDe_8889[] = _("Erhöht Sp.-Angr.,\nerlaubt aber nur\neine Attacke.");   // =Boosts Sp. Atk,\nbut permits\nonly one move.
+static const u8 sLangDe_8890[] = _("Die Kraft der Mega-Entwicklung hat seine\nGene vollständig wiederhergestellt. Die\nFelsen an seinem Körper sind härter als\nDiamant.");   // =The power of Mega Evolution has\ncompletely restored its ge
+static const u8 sLangDe_8891[] = _("Felskern");   // ~Solid Rock
+static const u8 sLangDe_8892[] = _("Es bewegt sich manchmal.\nEs schlüpft wohl bald.");   // gText_EggWillHatchSoon
+static const u8 sLangDe_8893[] = _("Eine seltsame Kugel,\ndie den Träger\nschwer vergiftet.");   // =A bizarre orb that\nbadly poisons the\nholder in battle.
+static const u8 sLangDe_8894[] = _("Eisenkrieger");   // ~Iron Valiant
+static const u8 sLangDe_8895[] = _("Ich sehe einen Champion in deiner\nZukunft. Vielleicht.");   // HalunaSternhafen_Arena_Text_LeaderPostBattle
+static const u8 sLangDe_8896[] = _("{B_ATK_NAME_WITH_PREFIX} wird durch die Erfrierung geschwächt!");   // STRINGID_PKMNHURTBYFROSTBITE
+static const u8 sLangDe_8897[] = _("{B_ATK_NAME_WITH_PREFIX} kann {B_CURRENT_MOVE} wegen der Erdanziehung nicht einsetzen!\p");   // STRINGID_GRAVITYPREVENTSUSAGE
+static const u8 sLangDe_8898[] = _("Meereswiesel-Pokémon");   // ~Sea Weasel POKéMON
+static const u8 sLangDe_8899[] = _("Mild-Minze");   // ~Mild Mint
+static const u8 sLangDe_8900[] = _("Mit seinen bunten Lichtern überschreibt es\nPersönlichkeit und Erinnerungen anderer\nund steuert sie so.");   // =It uses its colorful lights to\noverwrite the personality a
+static const u8 sLangDe_8901[] = _("Sirupbombe");   // ~Syrup Bomb
+static const u8 sLangDe_8902[] = _("Seine Aquaknarre schießt mit Mach 7. Beim\nZielen misst es mit dem Kamm auf seinem\nKopf Wind und Temperatur.");   // =Gigantamax Inteleon's Water Gun\nmove fires at Mach 7. As t
+static const u8 sLangDe_8903[] = _("Eine wohlklingende\nFlöte, die Pokémon\nweckt.");   // =A sweet-sounding\nflute that awakens\nPokémon.
+static const u8 sLangDe_8904[] = _("Ein Blitzschlag, der\nparalysieren kann.");   // =A lightning attack that may\ncause paralysis.
+static const u8 sLangDe_8905[] = _("Mit dem Stein kann\nsich Hundemon\nmega-entwickeln.");   // =This stone enables\nHoundoom to Mega\nEvolve in battle.
+static const u8 sLangDe_8906[] = _("Brenner-Pokémon");   // ~Spitfire POKéMON
+static const u8 sLangDe_8907[] = _("Viscogon");   // ~Goodra
+static const u8 sLangDe_8908[] = _("Das TOTEM-POKéMON zieht sich zurück.\pDu hast die INSELPRÜFUNG von\nThermalstadt bestanden!");   // HalunaThermalstadt_Arena_Text_TrialCleared
+static const u8 sLangDe_8909[] = _("Stachelkopf-Pokémon");   // ~Spiny Nut POKéMON
+static const u8 sLangDe_8910[] = _("Dieses Pokémon rollt Blütenstaub zu\nKugeln. Manche dieser Pollenknödel dienen\nals Nahrung, andere setzt es aber auch im\nKampf ein.");   // gRibombeePokedexText
+static const u8 sLangDe_8911[] = _("Schadet jede Runde. Doppelt\ngegen Stahl und Wasser.");   // =Hurts foe every turn. Double\ndamage to Steel and Water.
+static const u8 sLangDe_8912[] = _("Der Typ hängt vom\ngetragenen Modul ab.");   // =The type varies with the\nkind of Drive held.
+static const u8 sLangDe_8913[] = _("Du hältst ein POKéMON!");   // =You're holding a POKéMON!
+static const u8 sLangDe_8914[] = _("Scharfer Wind schneidet.\nHohe Volltrefferquote.");   // =Hacks with razorlike wind.\nHigh critical-hit ratio.
+static const u8 sLangDe_8915[] = _("Nebel wabert über das Kampffeld!");   // STRINGID_TERRAINBECOMESMISTY
+static const u8 sLangDe_8916[] = _("PANZAERONs Körper und Flügel sind aus\nStahl. Einst haben die Menschen seine\nabgefallenen Federn zu Schwertern und\nMessern weiterverarbeitet.");   // =A Pokémon that has a body and wings of\nsteel. People in th
+static const u8 sLangDe_8917[] = _("Sanft");   // ~Docile
+static const u8 sLangDe_8918[] = _("Mit gewaltigen Blitzen aus der Kugelkette\nan seinem Schweif zermalmt es Gegner zu\nNichts.");   // =It pulverizes foes into nothingness\nwith showers of devast
+static const u8 sLangDe_8919[] = _("{B_ATK_NAME_WITH_PREFIX} muss sich erholen!");   // STRINGID_PKMNMUSTRECHARGE
+static const u8 sLangDe_8920[] = _("ORDEN");   // gText_ContinueMenuBadges
+static const u8 sLangDe_8921[] = _("Nagelotz");   // ~Patrat
+static const u8 sLangDe_8922[] = _("Du konntest nicht fliehen!\p");   // STRINGID_CANTESCAPE2
+static const u8 sLangDe_8923[] = _("Feuerfeger");   // ~Blaze Kick
+static const u8 sLangDe_8924[] = _("Umwandlung");   // ~Conversion
+static const u8 sLangDe_8925[] = _("Schade! Es ist kein Platz mehr\nfür {STR_VAR_2}…");   // gText_NoRoomLeftForAnother
+static const u8 sLangDe_8926[] = _("Fennexis");   // ~Delphox
+static const u8 sLangDe_8927[] = _("{PLAYER} setzt\n{STR_VAR_2} ein.\pWilde POKéMON werden ferngehalten.{PAUSE_UNTIL_PRESS}");   // sText_UsedVar2WildRepelled
+static const u8 sLangDe_8928[] = _("Lässt einen Felsberg fallen.\nStärke variiert.");   // =Drops a huge rock mountain\non the foe. Power varies.
+static const u8 sLangDe_8929[] = _("Blumenkranz-Pokémon");   // ~Posy Picker POKéMON
+static const u8 sLangDe_8930[] = _("Kleinvogel-Pokémon");   // ~Tiny Bird POKéMON
+static const u8 sLangDe_8931[] = _("Wie-Shu");   // ~Mienshao
+static const u8 sLangDe_8932[] = _("Chimstix");   // ~Thwackey
+static const u8 sLangDe_8933[] = _("Teil des Flügels\neines urzeitlichen\nFlug-Pokémon.");   // =A part of an\nancient sky\nPokémon's wing.
+static const u8 sLangDe_8934[] = _("Batterie");   // ~Battery
+static const u8 sLangDe_8935[] = _("Ein heilender Ball.\nGefangene Pokémon\nwerden geheilt.");   // =A remedial Ball\nthat restores\ncaught Pokémon.
+static const u8 sLangDe_8936[] = _("Sensibel gegenüber Wetterveränderungen.\nSpürt es die Wärme der Sonne, erblüht seine\nKnospe.");   // =Over the winter, it closes its bud and\nendures the cold. S
+static const u8 sLangDe_8937[] = _("Durch die Entwicklung ist sein Körper wie\ngeschaffen für das Leben unter Wasser. Es\nwird eins mit dem Wasser und somit\nunsichtbar.");   // =Vaporeon underwent a spontaneous\nmutation and grew fins an
+static const u8 sLangDe_8938[] = _("Wunschtraum");   // ~Wish
+static const u8 sLangDe_8939[] = _("Auf diesen Inseln laufen wilde Pokémon\nfrei herum. Du siehst sie, bevor du\lkämpfst!");   // HalunaMuschelbucht_Strandlabor_Text_Aide
+static const u8 sLangDe_8940[] = _("Lebenstropfen");   // ~Life Dew
+static const u8 sLangDe_8941[] = _("Sein Rückenpanzer ist explosiv, man sollte\nihm also niemals auf den Rücken klopfen.\nDas Loch in seinem Bauch ist seine\nSchwachstelle.");   // =The shell on its back is chemically\nunstable and explodes 
+static const u8 sLangDe_8942[] = _("Gesang");   // ~Sing
+static const u8 sLangDe_8943[] = _("Glaziola");   // ~Glaceon
+static const u8 sLangDe_8944[] = _("Lehrer-Attacken");   // MoveRelearner_Text_TutormoveMoves
+static const u8 sLangDe_8945[] = _("Nestbälle wirken besonders gut bei\njungen Pokémon. Perfekt für die\lBlumenwiesen!");   // HalunaBluetenhain_Mart_Text_Npc
+static const u8 sLangDe_8946[] = _("Doppelte Kraft, wenn der\nAnwender zuerst handelt.");   // =Power is doubled if the\nuser moves before the foe.
+static const u8 sLangDe_8947[] = _("Magiespiegel");   // ~Magic Bounce
+static const u8 sLangDe_8948[] = _("Sternensturm");   // ~Meteor Assault
+static const u8 sLangDe_8949[] = _("Es webt seinen Umhang aus Sand, Schlamm\nund Seide. Wind und Regen zerstören diesen\nErdumhang, daher versteckt es sich in\nHöhlen und Ähnlichem.");   // =It weaves a cloak together with sand, mud,\nand silk it spi
+static const u8 sLangDe_8950[] = _("Wenn es sich mit Müll vollstopft, rülpst es\ngiftige Gase. Wer diese unabsichtlich\neinatmet, muss sofort ins Krankenhaus.");   // =It gorges on trash until its stomach\nis full. Then it belc
+static const u8 sLangDe_8951[] = _("Zeitenlärm");   // ~Roar of Time
+static const u8 sLangDe_8952[] = _("Schwächt eine\nsehr effektive\nGeist-Attacke.");   // =Weakens one\nsupereffective\nGhost-type move.
+static const u8 sLangDe_8953[] = _("Zucker-Stern");   // ~Star Sweet
+static const u8 sLangDe_8954[] = _("Mehrzylinder-Pokémon");   // ~Multi-Cyl POKéMON
+static const u8 sLangDe_8955[] = _("{B_ATK_NAME_WITH_PREFIX} will den Angreifer mit sich reißen!");   // STRINGID_PKMNTRYINGTOTAKEFOE
+static const u8 sLangDe_8956[] = _("{DPAD_UPDOWN}WÄHLEN {A_BUTTON}OK");   // gText_PickOk
+static const u8 sLangDe_8957[] = _("Umspinnt den Gegner, damit\ner nicht fliehen kann.");   // =Ensnares the foe to stop it\nfrom fleeing or switching.
+static const u8 sLangDe_8958[] = _("Tectass");   // ~Golisopod
+static const u8 sLangDe_8959[] = _("Ein Angriff über 5 Runden\nmit steigender Kraft.");   // =An attack lasting 5 turns\nwith rising intensity.
+static const u8 sLangDe_8960[] = _("Füllt KP auf. Im Sandsturm\nmehr KP.");   // =Restores the user's HP.\nMore HP in a sandstorm.
+static const u8 sLangDe_8961[] = _("Je schwerer als der Gegner,\ndesto stärker.");   // =Greater power the more the\nuser outweighs the foe.
+static const u8 sLangDe_8962[] = _("Dank der Wissenschaft konnte Anorith aus\neinem Fossil wiederhergestellt werden. Es\nschwimmt, indem es seine acht Flügel, die\nsich dem Meer angepasst haben, bewegt.");   // =It was resurrected from a fossil using the\npower of scienc
+static const u8 sLangDe_8963[] = _("Wechselt jede Runde die Form.");   // =Changes form every turn.
+static const u8 sLangDe_8964[] = _("Kanon");   // ~Round
+static const u8 sLangDe_8965[] = _("Schlagbefehl");   // ~Attack Order
+static const u8 sLangDe_8966[] = _("Tentantel");   // ~Ferrothorn
+static const u8 sLangDe_8967[] = _("Garados");   // ~Gyarados
+static const u8 sLangDe_8968[] = _("Ticket für die Fähre\nzu einer fernen\nInsel im Süden.");   // =The ticket for a\nferry to a distant\nsouthern island.
+static const u8 sLangDe_8969[] = _("Camerupt lebt in einem Vulkankrater. Alle 10\nJahre brechen die Vulkane auf seinem\nRücken aus. Forschungen beschäftigen sich\nbereits mit diesen Eruptionen.");   // =A Pokémon that lives in the crater of\na volcano. Every 10 
+static const u8 sLangDe_8970[] = _("Vert. + beim 1. Einsatz.");   // =Ups Defense on entry once.
+static const u8 sLangDe_8971[] = _("Ein Wasserschleier, der\nKP auffüllt.");   // =Forms a veil of water\nthat restores HP.
+static const u8 sLangDe_8972[] = _("Kein Status bei Sonne.");   // =Blocks status in sunlight.
+static const u8 sLangDe_8973[] = _("GEW.");   // sText_WTWeight
+static const u8 sLangDe_8974[] = _("Monetigo");   // ~Gholdengo
+static const u8 sLangDe_8975[] = _("Himmelhoch-Pokémon");   // ~Sky High POKéMON
+static const u8 sLangDe_8976[] = _("POKéDEX-Modus wählen.");   // sText_SelectPokedexMode
+static const u8 sLangDe_8977[] = _("Raichunit Y");   // ~Raichunite Y
+static const u8 sLangDe_8978[] = _("RIFF");   // =REEF
+static const u8 sLangDe_8979[] = _("Erhöht die Vert.\nbei physischen\nTreffern.");   // =If hit by a physical\nmove, it raises the\nholder's Defense
+static const u8 sLangDe_8980[] = _("GEIST");   // gText_Ghost
+static const u8 sLangDe_8981[] = _("{B_EFF_NAME_WITH_PREFIX} schläft ein!");   // STRINGID_PKMNFELLASLEEP
 
 static const struct HalunaLangEntry sLangDe[] = {
     {0x000198F7, sLangDe_0},
@@ -17330,638 +17331,639 @@ static const struct HalunaLangEntry sLangDe[] = {
     {0xED8A6DCE, sLangDe_8344},
     {0xED938D45, sLangDe_8345},
     {0xED9C971D, sLangDe_8346},
-    {0xEDAA6BBE, sLangDe_8347},
-    {0xEDAA7E7F, sLangDe_8348},
-    {0xEDAAD596, sLangDe_8349},
-    {0xEDB61B05, sLangDe_8350},
-    {0xEDBBD031, sLangDe_8351},
-    {0xEDBD4077, sLangDe_8352},
-    {0xEDBE802D, sLangDe_8353},
-    {0xEDF77E6E, sLangDe_8354},
-    {0xEE09D151, sLangDe_8355},
-    {0xEE0B79E4, sLangDe_8356},
-    {0xEE1014B1, sLangDe_8357},
-    {0xEE16E99E, sLangDe_8358},
-    {0xEE1702D0, sLangDe_8359},
-    {0xEE176CAF, sLangDe_8360},
-    {0xEE18A715, sLangDe_8361},
-    {0xEE273EF4, sLangDe_8362},
-    {0xEE2ADB44, sLangDe_8363},
-    {0xEE2E1501, sLangDe_8364},
-    {0xEE3A85AF, sLangDe_8365},
-    {0xEE4A8D4D, sLangDe_8366},
-    {0xEE52B0D1, sLangDe_8367},
-    {0xEE568E2A, sLangDe_8368},
-    {0xEE5AAB50, sLangDe_8369},
-    {0xEE6D535A, sLangDe_8370},
-    {0xEE6E3AD9, sLangDe_8371},
-    {0xEE6F5977, sLangDe_8372},
-    {0xEE763AFE, sLangDe_8373},
-    {0xEE7C7A65, sLangDe_8374},
-    {0xEE7DBEDA, sLangDe_8375},
-    {0xEE8F83DA, sLangDe_8376},
-    {0xEE92E89F, sLangDe_8377},
-    {0xEE9E1668, sLangDe_8378},
-    {0xEE9E913D, sLangDe_8379},
-    {0xEE9F3D82, sLangDe_8380},
-    {0xEEA4BC75, sLangDe_8381},
-    {0xEEA92E76, sLangDe_8382},
-    {0xEEB7466E, sLangDe_8383},
-    {0xEEC78A87, sLangDe_8384},
-    {0xEEE11153, sLangDe_8385},
-    {0xEEE85807, sLangDe_8386},
-    {0xEEF00C57, sLangDe_8387},
-    {0xEEFEDAC7, sLangDe_8388},
-    {0xEF0A9B96, sLangDe_8389},
-    {0xEF17D47A, sLangDe_8390},
-    {0xEF1EE540, sLangDe_8391},
-    {0xEF20FCB6, sLangDe_8392},
-    {0xEF2207E3, sLangDe_8393},
-    {0xEF26E252, sLangDe_8394},
-    {0xEF37B15F, sLangDe_8395},
-    {0xEF418762, sLangDe_8396},
-    {0xEF41BCE9, sLangDe_8397},
-    {0xEF47C0AF, sLangDe_8398},
-    {0xEF4F63B2, sLangDe_8399},
-    {0xEF54FBC2, sLangDe_8400},
-    {0xEF5874E7, sLangDe_8401},
-    {0xEF6A9E69, sLangDe_8402},
-    {0xEF8E031F, sLangDe_8403},
-    {0xEF91C7D1, sLangDe_8404},
-    {0xEF967F77, sLangDe_8405},
-    {0xEF984DAC, sLangDe_8406},
-    {0xEF9FC05F, sLangDe_8407},
-    {0xEFB6BA72, sLangDe_8408},
-    {0xEFC484E6, sLangDe_8409},
-    {0xEFC96CA5, sLangDe_8410},
-    {0xEFCDAD3C, sLangDe_8411},
-    {0xEFD16593, sLangDe_8412},
-    {0xEFE1C068, sLangDe_8413},
-    {0xEFE51F28, sLangDe_8414},
-    {0xEFEEFB81, sLangDe_8415},
-    {0xEFEF479F, sLangDe_8416},
-    {0xEFEF8731, sLangDe_8417},
-    {0xEFF5CD67, sLangDe_8418},
-    {0xEFF6CA56, sLangDe_8419},
-    {0xF005C0C5, sLangDe_8420},
-    {0xF0122C76, sLangDe_8421},
-    {0xF015664B, sLangDe_8422},
-    {0xF01FB9EA, sLangDe_8423},
-    {0xF0245F63, sLangDe_8424},
-    {0xF032279B, sLangDe_8425},
-    {0xF03999BA, sLangDe_8426},
-    {0xF03D9D55, sLangDe_8427},
-    {0xF0425D60, sLangDe_8428},
-    {0xF043DB52, sLangDe_8429},
-    {0xF04628D2, sLangDe_8430},
-    {0xF04667F6, sLangDe_8431},
-    {0xF049E90E, sLangDe_8432},
-    {0xF05920AD, sLangDe_8433},
-    {0xF06FE55A, sLangDe_8434},
-    {0xF0705BA1, sLangDe_8435},
-    {0xF072C084, sLangDe_8436},
-    {0xF07B758B, sLangDe_8437},
-    {0xF07EA952, sLangDe_8438},
-    {0xF080E1D7, sLangDe_8439},
-    {0xF0879E0C, sLangDe_8440},
-    {0xF090FA2A, sLangDe_8441},
-    {0xF09C4390, sLangDe_8442},
-    {0xF0A0E9E2, sLangDe_8443},
-    {0xF0A2BF4E, sLangDe_8444},
-    {0xF0B38E67, sLangDe_8445},
-    {0xF0C2C327, sLangDe_8446},
-    {0xF0C5BA64, sLangDe_8447},
-    {0xF0D54BD2, sLangDe_8448},
-    {0xF0D703B8, sLangDe_8449},
-    {0xF0E57273, sLangDe_8450},
-    {0xF0E87DC7, sLangDe_8451},
-    {0xF0E99B0F, sLangDe_8452},
-    {0xF0EA1011, sLangDe_8453},
-    {0xF0ED08EF, sLangDe_8454},
-    {0xF0F05870, sLangDe_8455},
-    {0xF106E50A, sLangDe_8456},
-    {0xF11251F3, sLangDe_8457},
-    {0xF11E560D, sLangDe_8458},
-    {0xF125794E, sLangDe_8459},
-    {0xF1277D91, sLangDe_8460},
-    {0xF12E4C9A, sLangDe_8461},
-    {0xF1371928, sLangDe_8462},
-    {0xF13F4254, sLangDe_8463},
-    {0xF1481795, sLangDe_8464},
-    {0xF14DFA14, sLangDe_8465},
-    {0xF1529EAC, sLangDe_8466},
-    {0xF15D1F06, sLangDe_8467},
-    {0xF1602687, sLangDe_8468},
-    {0xF1609635, sLangDe_8469},
-    {0xF170D94A, sLangDe_8470},
-    {0xF1716730, sLangDe_8471},
-    {0xF1857026, sLangDe_8472},
-    {0xF1916AFA, sLangDe_8473},
-    {0xF19480CB, sLangDe_8474},
-    {0xF1949939, sLangDe_8475},
-    {0xF19C8765, sLangDe_8476},
-    {0xF19C9504, sLangDe_8477},
-    {0xF19D7018, sLangDe_8478},
-    {0xF1A408CA, sLangDe_8479},
-    {0xF1AA610D, sLangDe_8480},
-    {0xF1AB21B8, sLangDe_8481},
-    {0xF1AD6261, sLangDe_8482},
-    {0xF1BCBB52, sLangDe_8483},
-    {0xF1BF60BA, sLangDe_8484},
-    {0xF1C719D4, sLangDe_8485},
-    {0xF1D7E303, sLangDe_8486},
-    {0xF1D81E24, sLangDe_8487},
-    {0xF1DB6408, sLangDe_8488},
-    {0xF1EFBA28, sLangDe_8489},
-    {0xF1F23ACC, sLangDe_8490},
-    {0xF1F71A47, sLangDe_8491},
-    {0xF1F95644, sLangDe_8492},
-    {0xF1FD0C6D, sLangDe_8493},
-    {0xF2030664, sLangDe_8494},
-    {0xF20CBC40, sLangDe_8495},
-    {0xF20D20B5, sLangDe_8496},
-    {0xF20F9EDD, sLangDe_8497},
-    {0xF22FF84B, sLangDe_8498},
-    {0xF2393D57, sLangDe_8499},
-    {0xF23D63EB, sLangDe_8500},
-    {0xF243BECD, sLangDe_8501},
-    {0xF249A4FF, sLangDe_8502},
-    {0xF24AE464, sLangDe_8503},
-    {0xF257D228, sLangDe_8504},
-    {0xF26356DF, sLangDe_8505},
-    {0xF269CFFC, sLangDe_8506},
-    {0xF27F77D4, sLangDe_8507},
-    {0xF28B76E1, sLangDe_8508},
-    {0xF28E7FD6, sLangDe_8509},
-    {0xF28F5365, sLangDe_8510},
-    {0xF29D5D46, sLangDe_8511},
-    {0xF2A2CF4A, sLangDe_8512},
-    {0xF2B673B1, sLangDe_8513},
-    {0xF2BE23D7, sLangDe_8514},
-    {0xF2CDF05D, sLangDe_8515},
-    {0xF2D0024E, sLangDe_8516},
-    {0xF2D93D7F, sLangDe_8517},
-    {0xF2DA70B7, sLangDe_8518},
-    {0xF2DB7C1B, sLangDe_8519},
-    {0xF2E59E2E, sLangDe_8520},
-    {0xF2EB1C9E, sLangDe_8521},
-    {0xF2EBE827, sLangDe_8522},
-    {0xF2F8FEAB, sLangDe_8523},
-    {0xF2FECAB9, sLangDe_8524},
-    {0xF308BA34, sLangDe_8525},
-    {0xF30A4076, sLangDe_8526},
-    {0xF3269CB9, sLangDe_8527},
-    {0xF3286C2C, sLangDe_8528},
-    {0xF3310DBA, sLangDe_8529},
-    {0xF332B4A3, sLangDe_8530},
-    {0xF33778EB, sLangDe_8531},
-    {0xF3471B94, sLangDe_8532},
-    {0xF34803BC, sLangDe_8533},
-    {0xF34BC935, sLangDe_8534},
-    {0xF3539D42, sLangDe_8535},
-    {0xF3590579, sLangDe_8536},
-    {0xF35F7034, sLangDe_8537},
-    {0xF3714405, sLangDe_8538},
-    {0xF3717A87, sLangDe_8539},
-    {0xF374DC5F, sLangDe_8540},
-    {0xF378228B, sLangDe_8541},
-    {0xF3794B2A, sLangDe_8542},
-    {0xF379A768, sLangDe_8543},
-    {0xF3811FCB, sLangDe_8544},
-    {0xF3816A91, sLangDe_8545},
-    {0xF3816E52, sLangDe_8546},
-    {0xF385EBC8, sLangDe_8547},
-    {0xF392E9BF, sLangDe_8548},
-    {0xF3A1223F, sLangDe_8549},
-    {0xF3A14AB2, sLangDe_8550},
-    {0xF3A53DD0, sLangDe_8551},
-    {0xF3A7A958, sLangDe_8552},
-    {0xF3B1DF2D, sLangDe_8553},
-    {0xF3B6717E, sLangDe_8554},
-    {0xF3C1FF9F, sLangDe_8555},
-    {0xF3C35737, sLangDe_8556},
-    {0xF3C41137, sLangDe_8557},
-    {0xF3CD59FA, sLangDe_8558},
-    {0xF3D05392, sLangDe_8559},
-    {0xF3D1D01F, sLangDe_8560},
-    {0xF3D9B377, sLangDe_8561},
-    {0xF3DE6957, sLangDe_8562},
-    {0xF3E6C818, sLangDe_8563},
-    {0xF3ECA6C8, sLangDe_8564},
-    {0xF3F145C5, sLangDe_8565},
-    {0xF3FF1F70, sLangDe_8566},
-    {0xF4049F01, sLangDe_8567},
-    {0xF40942BD, sLangDe_8568},
-    {0xF41F2EF0, sLangDe_8569},
-    {0xF42BE39D, sLangDe_8570},
-    {0xF432F5B0, sLangDe_8571},
-    {0xF43707A1, sLangDe_8572},
-    {0xF4405EA6, sLangDe_8573},
-    {0xF4576529, sLangDe_8574},
-    {0xF45CB599, sLangDe_8575},
-    {0xF4608ACB, sLangDe_8576},
-    {0xF4636B03, sLangDe_8577},
-    {0xF46794E1, sLangDe_8578},
-    {0xF473F0E2, sLangDe_8579},
-    {0xF47481F0, sLangDe_8580},
-    {0xF4767C75, sLangDe_8581},
-    {0xF48CD48F, sLangDe_8582},
-    {0xF491F02C, sLangDe_8583},
-    {0xF4954624, sLangDe_8584},
-    {0xF49CB143, sLangDe_8585},
-    {0xF4A9CBFE, sLangDe_8586},
-    {0xF4AAF87C, sLangDe_8587},
-    {0xF4AB2082, sLangDe_8588},
-    {0xF4B39692, sLangDe_8589},
-    {0xF4B62178, sLangDe_8590},
-    {0xF4B7A550, sLangDe_8591},
-    {0xF4C1DFA3, sLangDe_8592},
-    {0xF4C804E4, sLangDe_8593},
-    {0xF4D70627, sLangDe_8594},
-    {0xF4DF015D, sLangDe_8595},
-    {0xF4E20647, sLangDe_8596},
-    {0xF4E2C75D, sLangDe_8597},
-    {0xF4FCFEE5, sLangDe_8598},
-    {0xF500775C, sLangDe_8599},
-    {0xF50A7397, sLangDe_8600},
-    {0xF512F170, sLangDe_8601},
-    {0xF5133A18, sLangDe_8602},
-    {0xF51D37AB, sLangDe_8603},
-    {0xF521000B, sLangDe_8604},
-    {0xF533C7BC, sLangDe_8605},
-    {0xF546D80B, sLangDe_8606},
-    {0xF54FCCD1, sLangDe_8607},
-    {0xF5546289, sLangDe_8608},
-    {0xF55682FB, sLangDe_8609},
-    {0xF55AF3EE, sLangDe_8610},
-    {0xF560F2A6, sLangDe_8611},
-    {0xF5670E92, sLangDe_8612},
-    {0xF57266EE, sLangDe_8613},
-    {0xF573C589, sLangDe_8614},
-    {0xF57E6C75, sLangDe_8615},
-    {0xF580D579, sLangDe_8616},
-    {0xF58DBD6D, sLangDe_8617},
-    {0xF590632D, sLangDe_8618},
-    {0xF5A5D6CE, sLangDe_8619},
-    {0xF5A6460D, sLangDe_8620},
-    {0xF5A98325, sLangDe_8621},
-    {0xF5B9FCE5, sLangDe_8622},
-    {0xF5BB56B4, sLangDe_8623},
-    {0xF5C458A1, sLangDe_8624},
-    {0xF5C6688D, sLangDe_8625},
-    {0xF5C7BF6D, sLangDe_8626},
-    {0xF5C94D1B, sLangDe_8627},
-    {0xF5CFB90E, sLangDe_8628},
-    {0xF5D6397A, sLangDe_8629},
-    {0xF5EE2F6D, sLangDe_8630},
-    {0xF5EEDFB8, sLangDe_8631},
-    {0xF5F287E4, sLangDe_8632},
-    {0xF5F31CD1, sLangDe_8633},
-    {0xF5F906C1, sLangDe_8634},
-    {0xF5FC6E18, sLangDe_8635},
-    {0xF5FE6D0D, sLangDe_8636},
-    {0xF5FE82B0, sLangDe_8637},
-    {0xF6011834, sLangDe_8638},
-    {0xF60299C6, sLangDe_8639},
-    {0xF6085CE1, sLangDe_8640},
-    {0xF60B27A2, sLangDe_8641},
-    {0xF6133E14, sLangDe_8642},
-    {0xF613C42A, sLangDe_8643},
-    {0xF6197287, sLangDe_8644},
-    {0xF61D6855, sLangDe_8645},
-    {0xF62E0B28, sLangDe_8646},
-    {0xF633356C, sLangDe_8647},
-    {0xF63627D1, sLangDe_8648},
-    {0xF63E4FF4, sLangDe_8649},
-    {0xF6485CE6, sLangDe_8650},
-    {0xF66AB5C3, sLangDe_8651},
-    {0xF6803934, sLangDe_8652},
-    {0xF68A88EC, sLangDe_8653},
-    {0xF6958171, sLangDe_8654},
-    {0xF6A6C53F, sLangDe_8655},
-    {0xF6A92BAC, sLangDe_8656},
-    {0xF6B9B80E, sLangDe_8657},
-    {0xF6BE5E42, sLangDe_8658},
-    {0xF6C085F6, sLangDe_8659},
-    {0xF6CA0742, sLangDe_8660},
-    {0xF6CFCADC, sLangDe_8661},
-    {0xF6D9E3EF, sLangDe_8662},
-    {0xF6DA8540, sLangDe_8663},
-    {0xF6F54040, sLangDe_8664},
-    {0xF6FF0B02, sLangDe_8665},
-    {0xF7104A65, sLangDe_8666},
-    {0xF712D006, sLangDe_8667},
-    {0xF713C5BD, sLangDe_8668},
-    {0xF7238CB3, sLangDe_8669},
-    {0xF73CA974, sLangDe_8670},
-    {0xF73F9A1C, sLangDe_8671},
-    {0xF7471338, sLangDe_8672},
-    {0xF74D9304, sLangDe_8673},
-    {0xF74F4983, sLangDe_8674},
-    {0xF7520986, sLangDe_8675},
-    {0xF75A83B0, sLangDe_8676},
-    {0xF765D569, sLangDe_8677},
-    {0xF76E8381, sLangDe_8678},
-    {0xF77724D1, sLangDe_8679},
-    {0xF77838D3, sLangDe_8680},
-    {0xF77A61C5, sLangDe_8681},
-    {0xF782AAAD, sLangDe_8682},
-    {0xF783189B, sLangDe_8683},
-    {0xF7876382, sLangDe_8684},
-    {0xF78A3D45, sLangDe_8685},
-    {0xF798F976, sLangDe_8686},
-    {0xF79D3148, sLangDe_8687},
-    {0xF7B01FF9, sLangDe_8688},
-    {0xF7BDBE60, sLangDe_8689},
-    {0xF7BDFAFD, sLangDe_8690},
-    {0xF7C178A3, sLangDe_8691},
-    {0xF7C4BD6C, sLangDe_8692},
-    {0xF7CB3E85, sLangDe_8693},
-    {0xF7E64650, sLangDe_8694},
-    {0xF7EFEFC7, sLangDe_8695},
-    {0xF7F56DED, sLangDe_8696},
-    {0xF7FDE1F7, sLangDe_8697},
-    {0xF8041F0E, sLangDe_8698},
-    {0xF807A61D, sLangDe_8699},
-    {0xF8088FFB, sLangDe_8700},
-    {0xF80D6270, sLangDe_8701},
-    {0xF816A29C, sLangDe_8702},
-    {0xF81B87A6, sLangDe_8703},
-    {0xF81F8548, sLangDe_8704},
-    {0xF825DB7C, sLangDe_8705},
-    {0xF82A34F2, sLangDe_8706},
-    {0xF8371CE4, sLangDe_8707},
-    {0xF838926C, sLangDe_8708},
-    {0xF83CE9A2, sLangDe_8709},
-    {0xF8435310, sLangDe_8710},
-    {0xF845A619, sLangDe_8711},
-    {0xF8499D3B, sLangDe_8712},
-    {0xF849E03D, sLangDe_8713},
-    {0xF84D1F2A, sLangDe_8714},
-    {0xF8522045, sLangDe_8715},
-    {0xF85EF9DA, sLangDe_8716},
-    {0xF8610B26, sLangDe_8717},
-    {0xF86216C8, sLangDe_8718},
-    {0xF86B135F, sLangDe_8719},
-    {0xF86BAE6E, sLangDe_8720},
-    {0xF87AEE31, sLangDe_8721},
-    {0xF88C2B7A, sLangDe_8722},
-    {0xF894ED90, sLangDe_8723},
-    {0xF8972358, sLangDe_8724},
-    {0xF8980C69, sLangDe_8725},
-    {0xF89D4A15, sLangDe_8726},
-    {0xF8B0B0A9, sLangDe_8727},
-    {0xF8B4FBF2, sLangDe_8728},
-    {0xF8C0DA73, sLangDe_8729},
-    {0xF8E9A0D9, sLangDe_8730},
-    {0xF8E9A8C6, sLangDe_8731},
-    {0xF8FA56E1, sLangDe_8732},
-    {0xF8FB03DE, sLangDe_8733},
-    {0xF9016E5C, sLangDe_8734},
-    {0xF9085047, sLangDe_8735},
-    {0xF90A5B50, sLangDe_8736},
-    {0xF90C3CFC, sLangDe_8737},
-    {0xF913112E, sLangDe_8738},
-    {0xF92D44ED, sLangDe_8739},
-    {0xF93533A8, sLangDe_8740},
-    {0xF93B4A26, sLangDe_8741},
-    {0xF93D7FDE, sLangDe_8742},
-    {0xF94199B0, sLangDe_8743},
-    {0xF943EAC3, sLangDe_8744},
-    {0xF9479328, sLangDe_8745},
-    {0xF94A58BF, sLangDe_8746},
-    {0xF94BA5E9, sLangDe_8747},
-    {0xF953BB34, sLangDe_8748},
-    {0xF96284DA, sLangDe_8749},
-    {0xF963DD91, sLangDe_8750},
-    {0xF9830A03, sLangDe_8751},
-    {0xF9855D37, sLangDe_8752},
-    {0xF98BF9AC, sLangDe_8753},
-    {0xF9942ED8, sLangDe_8754},
-    {0xF9A9EEBE, sLangDe_8755},
-    {0xF9EEE890, sLangDe_8756},
-    {0xF9F25DD8, sLangDe_8757},
-    {0xF9F7096F, sLangDe_8758},
-    {0xF9F70B27, sLangDe_8759},
-    {0xF9F92265, sLangDe_8760},
-    {0xF9FF2F62, sLangDe_8761},
-    {0xFA06A41C, sLangDe_8762},
-    {0xFA0F25E3, sLangDe_8763},
-    {0xFA14FEAD, sLangDe_8764},
-    {0xFA16E31C, sLangDe_8765},
-    {0xFA1CF4B7, sLangDe_8766},
-    {0xFA29A8C0, sLangDe_8767},
-    {0xFA2FF19B, sLangDe_8768},
-    {0xFA34A56D, sLangDe_8769},
-    {0xFA358E14, sLangDe_8770},
-    {0xFA35EB77, sLangDe_8771},
-    {0xFA3FB3ED, sLangDe_8772},
-    {0xFA4BE0D8, sLangDe_8773},
-    {0xFA600E9E, sLangDe_8774},
-    {0xFA63FF91, sLangDe_8775},
-    {0xFA665CC5, sLangDe_8776},
-    {0xFA7FEC47, sLangDe_8777},
-    {0xFA826622, sLangDe_8778},
-    {0xFA8375A8, sLangDe_8779},
-    {0xFA84C9F0, sLangDe_8780},
-    {0xFA95C61C, sLangDe_8781},
-    {0xFA9D5EEB, sLangDe_8782},
-    {0xFAAA26F5, sLangDe_8783},
-    {0xFAACF42F, sLangDe_8784},
-    {0xFAB8DC6B, sLangDe_8785},
-    {0xFABD2C49, sLangDe_8786},
-    {0xFAC99E80, sLangDe_8787},
-    {0xFAD7C46A, sLangDe_8788},
-    {0xFAD97FFF, sLangDe_8789},
-    {0xFADB4CCA, sLangDe_8790},
-    {0xFADC679C, sLangDe_8791},
-    {0xFAE44756, sLangDe_8792},
-    {0xFAE794C6, sLangDe_8793},
-    {0xFAE91AEE, sLangDe_8794},
-    {0xFAEC09FC, sLangDe_8795},
-    {0xFAF0178A, sLangDe_8796},
-    {0xFAF85174, sLangDe_8797},
-    {0xFAF92B53, sLangDe_8798},
-    {0xFB0E07EE, sLangDe_8799},
-    {0xFB0E88EC, sLangDe_8800},
-    {0xFB0F2F88, sLangDe_8801},
-    {0xFB106FA1, sLangDe_8802},
-    {0xFB139625, sLangDe_8803},
-    {0xFB139FE3, sLangDe_8804},
-    {0xFB1783B5, sLangDe_8805},
-    {0xFB25B16F, sLangDe_8806},
-    {0xFB26CAAF, sLangDe_8807},
-    {0xFB27211D, sLangDe_8808},
-    {0xFB2842EF, sLangDe_8809},
-    {0xFB36351C, sLangDe_8810},
-    {0xFB37A57E, sLangDe_8811},
-    {0xFB3AB015, sLangDe_8812},
-    {0xFB442593, sLangDe_8813},
-    {0xFB4F1A96, sLangDe_8814},
-    {0xFB542505, sLangDe_8815},
-    {0xFB5ACE34, sLangDe_8816},
-    {0xFB5E459F, sLangDe_8817},
-    {0xFB6AA7C8, sLangDe_8818},
-    {0xFBB0E488, sLangDe_8819},
-    {0xFBBBA064, sLangDe_8820},
-    {0xFBBF7984, sLangDe_8821},
-    {0xFBC7FD4B, sLangDe_8822},
-    {0xFBD59C02, sLangDe_8823},
-    {0xFBE2EA99, sLangDe_8824},
-    {0xFBE7AC7D, sLangDe_8825},
-    {0xFBF9A649, sLangDe_8826},
-    {0xFBFD12B7, sLangDe_8827},
-    {0xFC039301, sLangDe_8828},
-    {0xFC08A962, sLangDe_8829},
-    {0xFC0C2B9F, sLangDe_8830},
-    {0xFC10A83D, sLangDe_8831},
-    {0xFC1E7DBE, sLangDe_8832},
-    {0xFC2F3F9D, sLangDe_8833},
-    {0xFC30CBBA, sLangDe_8834},
-    {0xFC35FA13, sLangDe_8835},
-    {0xFC388200, sLangDe_8836},
-    {0xFC38C438, sLangDe_8837},
-    {0xFC395BA1, sLangDe_8838},
-    {0xFC3A31DF, sLangDe_8839},
-    {0xFC477667, sLangDe_8840},
-    {0xFC4A40B8, sLangDe_8841},
-    {0xFC4B0BF4, sLangDe_8842},
-    {0xFC5B933E, sLangDe_8843},
-    {0xFC5F225C, sLangDe_8844},
-    {0xFC60B352, sLangDe_8845},
-    {0xFC61A259, sLangDe_8846},
-    {0xFC6611EC, sLangDe_8847},
-    {0xFC6637D7, sLangDe_8848},
-    {0xFC6B82C2, sLangDe_8849},
-    {0xFC6BAA16, sLangDe_8850},
-    {0xFC79C6A3, sLangDe_8851},
-    {0xFC79E9C0, sLangDe_8852},
-    {0xFC7E60A1, sLangDe_8853},
-    {0xFC86D03F, sLangDe_8854},
-    {0xFC8B9C43, sLangDe_8855},
-    {0xFC94688F, sLangDe_8856},
-    {0xFC9B5939, sLangDe_8857},
-    {0xFCA472F8, sLangDe_8858},
-    {0xFCA4E9BE, sLangDe_8859},
-    {0xFCA6C9D0, sLangDe_8860},
-    {0xFCA83F31, sLangDe_8861},
-    {0xFCAE499D, sLangDe_8862},
-    {0xFCB9C266, sLangDe_8863},
-    {0xFCBA4F33, sLangDe_8864},
-    {0xFCC47DFE, sLangDe_8865},
-    {0xFCCC04FE, sLangDe_8866},
-    {0xFCCC17A4, sLangDe_8867},
-    {0xFCD12892, sLangDe_8868},
-    {0xFCD243E0, sLangDe_8869},
-    {0xFCD40144, sLangDe_8870},
-    {0xFCD4D874, sLangDe_8871},
-    {0xFCE4972B, sLangDe_8872},
-    {0xFCF2A025, sLangDe_8873},
-    {0xFCF8D172, sLangDe_8874},
-    {0xFCF90F7D, sLangDe_8875},
-    {0xFCFB3172, sLangDe_8876},
-    {0xFCFEC4A3, sLangDe_8877},
-    {0xFD006578, sLangDe_8878},
-    {0xFD0875FB, sLangDe_8879},
-    {0xFD0F7209, sLangDe_8880},
-    {0xFD11F782, sLangDe_8881},
-    {0xFD158320, sLangDe_8882},
-    {0xFD162ABB, sLangDe_8883},
-    {0xFD2A2136, sLangDe_8884},
-    {0xFD2A75B6, sLangDe_8885},
-    {0xFD30A7DE, sLangDe_8886},
-    {0xFD32CE74, sLangDe_8887},
-    {0xFD33CD40, sLangDe_8888},
-    {0xFD36CE20, sLangDe_8889},
-    {0xFD44ABB1, sLangDe_8890},
-    {0xFD547904, sLangDe_8891},
-    {0xFD5BA333, sLangDe_8892},
-    {0xFD5FF1FC, sLangDe_8893},
-    {0xFD61FD58, sLangDe_8894},
-    {0xFD6F4E81, sLangDe_8895},
-    {0xFD741A0A, sLangDe_8896},
-    {0xFD74A9EE, sLangDe_8897},
-    {0xFD7AB4C1, sLangDe_8898},
-    {0xFD8008DC, sLangDe_8899},
-    {0xFD86DEF8, sLangDe_8900},
-    {0xFD8839B2, sLangDe_8901},
-    {0xFD8CC4F0, sLangDe_8902},
-    {0xFD8DE182, sLangDe_8903},
-    {0xFD90D6B7, sLangDe_8904},
-    {0xFD994976, sLangDe_8905},
-    {0xFD9CD06F, sLangDe_8906},
-    {0xFDA06132, sLangDe_8907},
-    {0xFDA68CB0, sLangDe_8908},
-    {0xFDABF07F, sLangDe_8909},
-    {0xFDB296C9, sLangDe_8910},
-    {0xFDB4CA88, sLangDe_8911},
-    {0xFDBA3A6D, sLangDe_8912},
-    {0xFDC512A1, sLangDe_8913},
-    {0xFDFAA1C1, sLangDe_8914},
-    {0xFE0C2C1A, sLangDe_8915},
-    {0xFE10F3B5, sLangDe_8916},
-    {0xFE11A818, sLangDe_8917},
-    {0xFE12E334, sLangDe_8918},
-    {0xFE18D7F5, sLangDe_8919},
-    {0xFE1B4667, sLangDe_8920},
-    {0xFE1DCA21, sLangDe_8921},
-    {0xFE27A547, sLangDe_8922},
-    {0xFE28E2D7, sLangDe_8923},
-    {0xFE2B2E6D, sLangDe_8924},
-    {0xFE4C4CD7, sLangDe_8925},
-    {0xFE61653E, sLangDe_8926},
-    {0xFE66437A, sLangDe_8927},
-    {0xFE6A8A95, sLangDe_8928},
-    {0xFE72D251, sLangDe_8929},
-    {0xFE7EF129, sLangDe_8930},
-    {0xFE8A9E47, sLangDe_8931},
-    {0xFE8C13AC, sLangDe_8932},
-    {0xFE8C3AD0, sLangDe_8933},
-    {0xFE8D8CB6, sLangDe_8934},
-    {0xFE9108F1, sLangDe_8935},
-    {0xFE914ECD, sLangDe_8936},
-    {0xFEA6B160, sLangDe_8937},
-    {0xFEAA62CE, sLangDe_8938},
-    {0xFEAB1F73, sLangDe_8939},
-    {0xFEC9547F, sLangDe_8940},
-    {0xFEC9F514, sLangDe_8941},
-    {0xFED27E02, sLangDe_8942},
-    {0xFED5C445, sLangDe_8943},
-    {0xFED7B473, sLangDe_8944},
-    {0xFEEA9D49, sLangDe_8945},
-    {0xFEF39C6C, sLangDe_8946},
-    {0xFEFB6AA2, sLangDe_8947},
-    {0xFF01277C, sLangDe_8948},
-    {0xFF171000, sLangDe_8949},
-    {0xFF216473, sLangDe_8950},
-    {0xFF280E0C, sLangDe_8951},
-    {0xFF309DC5, sLangDe_8952},
-    {0xFF3A2363, sLangDe_8953},
-    {0xFF3A7DCB, sLangDe_8954},
-    {0xFF3E3BD0, sLangDe_8955},
-    {0xFF4526ED, sLangDe_8956},
-    {0xFF4A10F7, sLangDe_8957},
-    {0xFF5797BE, sLangDe_8958},
-    {0xFF5AA661, sLangDe_8959},
-    {0xFF5CB921, sLangDe_8960},
-    {0xFF5CCA4C, sLangDe_8961},
-    {0xFF60F637, sLangDe_8962},
-    {0xFF622651, sLangDe_8963},
-    {0xFF63D659, sLangDe_8964},
-    {0xFF6BD5B0, sLangDe_8965},
-    {0xFF787B3B, sLangDe_8966},
-    {0xFF805D07, sLangDe_8967},
-    {0xFF85900A, sLangDe_8968},
-    {0xFF8688EE, sLangDe_8969},
-    {0xFFB938EA, sLangDe_8970},
-    {0xFFBD5BD9, sLangDe_8971},
-    {0xFFC04A36, sLangDe_8972},
-    {0xFFC2843C, sLangDe_8973},
-    {0xFFD1BEF5, sLangDe_8974},
-    {0xFFD29056, sLangDe_8975},
-    {0xFFD7E5E6, sLangDe_8976},
-    {0xFFED1D3B, sLangDe_8977},
-    {0xFFEEAA9C, sLangDe_8978},
-    {0xFFF2C9D6, sLangDe_8979},
-    {0xFFFE6F47, sLangDe_8980},
+    {0xEDA3E1AE, sLangDe_8347},
+    {0xEDAA6BBE, sLangDe_8348},
+    {0xEDAA7E7F, sLangDe_8349},
+    {0xEDAAD596, sLangDe_8350},
+    {0xEDB61B05, sLangDe_8351},
+    {0xEDBBD031, sLangDe_8352},
+    {0xEDBD4077, sLangDe_8353},
+    {0xEDBE802D, sLangDe_8354},
+    {0xEDF77E6E, sLangDe_8355},
+    {0xEE09D151, sLangDe_8356},
+    {0xEE0B79E4, sLangDe_8357},
+    {0xEE1014B1, sLangDe_8358},
+    {0xEE16E99E, sLangDe_8359},
+    {0xEE1702D0, sLangDe_8360},
+    {0xEE176CAF, sLangDe_8361},
+    {0xEE18A715, sLangDe_8362},
+    {0xEE273EF4, sLangDe_8363},
+    {0xEE2ADB44, sLangDe_8364},
+    {0xEE2E1501, sLangDe_8365},
+    {0xEE3A85AF, sLangDe_8366},
+    {0xEE4A8D4D, sLangDe_8367},
+    {0xEE52B0D1, sLangDe_8368},
+    {0xEE568E2A, sLangDe_8369},
+    {0xEE5AAB50, sLangDe_8370},
+    {0xEE6D535A, sLangDe_8371},
+    {0xEE6E3AD9, sLangDe_8372},
+    {0xEE6F5977, sLangDe_8373},
+    {0xEE763AFE, sLangDe_8374},
+    {0xEE7C7A65, sLangDe_8375},
+    {0xEE7DBEDA, sLangDe_8376},
+    {0xEE8F83DA, sLangDe_8377},
+    {0xEE92E89F, sLangDe_8378},
+    {0xEE9E1668, sLangDe_8379},
+    {0xEE9E913D, sLangDe_8380},
+    {0xEE9F3D82, sLangDe_8381},
+    {0xEEA4BC75, sLangDe_8382},
+    {0xEEA92E76, sLangDe_8383},
+    {0xEEB7466E, sLangDe_8384},
+    {0xEEC78A87, sLangDe_8385},
+    {0xEEE11153, sLangDe_8386},
+    {0xEEE85807, sLangDe_8387},
+    {0xEEF00C57, sLangDe_8388},
+    {0xEEFEDAC7, sLangDe_8389},
+    {0xEF0A9B96, sLangDe_8390},
+    {0xEF17D47A, sLangDe_8391},
+    {0xEF1EE540, sLangDe_8392},
+    {0xEF20FCB6, sLangDe_8393},
+    {0xEF2207E3, sLangDe_8394},
+    {0xEF26E252, sLangDe_8395},
+    {0xEF37B15F, sLangDe_8396},
+    {0xEF418762, sLangDe_8397},
+    {0xEF41BCE9, sLangDe_8398},
+    {0xEF47C0AF, sLangDe_8399},
+    {0xEF4F63B2, sLangDe_8400},
+    {0xEF54FBC2, sLangDe_8401},
+    {0xEF5874E7, sLangDe_8402},
+    {0xEF6A9E69, sLangDe_8403},
+    {0xEF8E031F, sLangDe_8404},
+    {0xEF91C7D1, sLangDe_8405},
+    {0xEF967F77, sLangDe_8406},
+    {0xEF984DAC, sLangDe_8407},
+    {0xEF9FC05F, sLangDe_8408},
+    {0xEFB6BA72, sLangDe_8409},
+    {0xEFC484E6, sLangDe_8410},
+    {0xEFC96CA5, sLangDe_8411},
+    {0xEFCDAD3C, sLangDe_8412},
+    {0xEFD16593, sLangDe_8413},
+    {0xEFE1C068, sLangDe_8414},
+    {0xEFE51F28, sLangDe_8415},
+    {0xEFEEFB81, sLangDe_8416},
+    {0xEFEF479F, sLangDe_8417},
+    {0xEFEF8731, sLangDe_8418},
+    {0xEFF5CD67, sLangDe_8419},
+    {0xEFF6CA56, sLangDe_8420},
+    {0xF005C0C5, sLangDe_8421},
+    {0xF0122C76, sLangDe_8422},
+    {0xF015664B, sLangDe_8423},
+    {0xF01FB9EA, sLangDe_8424},
+    {0xF0245F63, sLangDe_8425},
+    {0xF032279B, sLangDe_8426},
+    {0xF03999BA, sLangDe_8427},
+    {0xF03D9D55, sLangDe_8428},
+    {0xF0425D60, sLangDe_8429},
+    {0xF043DB52, sLangDe_8430},
+    {0xF04628D2, sLangDe_8431},
+    {0xF04667F6, sLangDe_8432},
+    {0xF049E90E, sLangDe_8433},
+    {0xF05920AD, sLangDe_8434},
+    {0xF06FE55A, sLangDe_8435},
+    {0xF0705BA1, sLangDe_8436},
+    {0xF072C084, sLangDe_8437},
+    {0xF07B758B, sLangDe_8438},
+    {0xF07EA952, sLangDe_8439},
+    {0xF080E1D7, sLangDe_8440},
+    {0xF0879E0C, sLangDe_8441},
+    {0xF090FA2A, sLangDe_8442},
+    {0xF09C4390, sLangDe_8443},
+    {0xF0A0E9E2, sLangDe_8444},
+    {0xF0A2BF4E, sLangDe_8445},
+    {0xF0B38E67, sLangDe_8446},
+    {0xF0C2C327, sLangDe_8447},
+    {0xF0C5BA64, sLangDe_8448},
+    {0xF0D54BD2, sLangDe_8449},
+    {0xF0D703B8, sLangDe_8450},
+    {0xF0E57273, sLangDe_8451},
+    {0xF0E87DC7, sLangDe_8452},
+    {0xF0E99B0F, sLangDe_8453},
+    {0xF0EA1011, sLangDe_8454},
+    {0xF0ED08EF, sLangDe_8455},
+    {0xF0F05870, sLangDe_8456},
+    {0xF106E50A, sLangDe_8457},
+    {0xF11251F3, sLangDe_8458},
+    {0xF11E560D, sLangDe_8459},
+    {0xF125794E, sLangDe_8460},
+    {0xF1277D91, sLangDe_8461},
+    {0xF12E4C9A, sLangDe_8462},
+    {0xF1371928, sLangDe_8463},
+    {0xF13F4254, sLangDe_8464},
+    {0xF1481795, sLangDe_8465},
+    {0xF14DFA14, sLangDe_8466},
+    {0xF1529EAC, sLangDe_8467},
+    {0xF15D1F06, sLangDe_8468},
+    {0xF1602687, sLangDe_8469},
+    {0xF1609635, sLangDe_8470},
+    {0xF170D94A, sLangDe_8471},
+    {0xF1716730, sLangDe_8472},
+    {0xF1857026, sLangDe_8473},
+    {0xF1916AFA, sLangDe_8474},
+    {0xF19480CB, sLangDe_8475},
+    {0xF1949939, sLangDe_8476},
+    {0xF19C8765, sLangDe_8477},
+    {0xF19C9504, sLangDe_8478},
+    {0xF19D7018, sLangDe_8479},
+    {0xF1A408CA, sLangDe_8480},
+    {0xF1AA610D, sLangDe_8481},
+    {0xF1AB21B8, sLangDe_8482},
+    {0xF1AD6261, sLangDe_8483},
+    {0xF1BCBB52, sLangDe_8484},
+    {0xF1BF60BA, sLangDe_8485},
+    {0xF1C719D4, sLangDe_8486},
+    {0xF1D7E303, sLangDe_8487},
+    {0xF1D81E24, sLangDe_8488},
+    {0xF1DB6408, sLangDe_8489},
+    {0xF1EFBA28, sLangDe_8490},
+    {0xF1F23ACC, sLangDe_8491},
+    {0xF1F71A47, sLangDe_8492},
+    {0xF1F95644, sLangDe_8493},
+    {0xF1FD0C6D, sLangDe_8494},
+    {0xF2030664, sLangDe_8495},
+    {0xF20CBC40, sLangDe_8496},
+    {0xF20D20B5, sLangDe_8497},
+    {0xF20F9EDD, sLangDe_8498},
+    {0xF22FF84B, sLangDe_8499},
+    {0xF2393D57, sLangDe_8500},
+    {0xF23D63EB, sLangDe_8501},
+    {0xF243BECD, sLangDe_8502},
+    {0xF249A4FF, sLangDe_8503},
+    {0xF24AE464, sLangDe_8504},
+    {0xF257D228, sLangDe_8505},
+    {0xF26356DF, sLangDe_8506},
+    {0xF269CFFC, sLangDe_8507},
+    {0xF27F77D4, sLangDe_8508},
+    {0xF28B76E1, sLangDe_8509},
+    {0xF28E7FD6, sLangDe_8510},
+    {0xF28F5365, sLangDe_8511},
+    {0xF29D5D46, sLangDe_8512},
+    {0xF2A2CF4A, sLangDe_8513},
+    {0xF2B673B1, sLangDe_8514},
+    {0xF2BE23D7, sLangDe_8515},
+    {0xF2CDF05D, sLangDe_8516},
+    {0xF2D0024E, sLangDe_8517},
+    {0xF2D93D7F, sLangDe_8518},
+    {0xF2DA70B7, sLangDe_8519},
+    {0xF2DB7C1B, sLangDe_8520},
+    {0xF2E59E2E, sLangDe_8521},
+    {0xF2EB1C9E, sLangDe_8522},
+    {0xF2EBE827, sLangDe_8523},
+    {0xF2F8FEAB, sLangDe_8524},
+    {0xF2FECAB9, sLangDe_8525},
+    {0xF308BA34, sLangDe_8526},
+    {0xF30A4076, sLangDe_8527},
+    {0xF3269CB9, sLangDe_8528},
+    {0xF3286C2C, sLangDe_8529},
+    {0xF3310DBA, sLangDe_8530},
+    {0xF332B4A3, sLangDe_8531},
+    {0xF33778EB, sLangDe_8532},
+    {0xF3471B94, sLangDe_8533},
+    {0xF34803BC, sLangDe_8534},
+    {0xF34BC935, sLangDe_8535},
+    {0xF3539D42, sLangDe_8536},
+    {0xF3590579, sLangDe_8537},
+    {0xF35F7034, sLangDe_8538},
+    {0xF3714405, sLangDe_8539},
+    {0xF3717A87, sLangDe_8540},
+    {0xF374DC5F, sLangDe_8541},
+    {0xF378228B, sLangDe_8542},
+    {0xF3794B2A, sLangDe_8543},
+    {0xF379A768, sLangDe_8544},
+    {0xF3811FCB, sLangDe_8545},
+    {0xF3816A91, sLangDe_8546},
+    {0xF3816E52, sLangDe_8547},
+    {0xF385EBC8, sLangDe_8548},
+    {0xF392E9BF, sLangDe_8549},
+    {0xF3A1223F, sLangDe_8550},
+    {0xF3A14AB2, sLangDe_8551},
+    {0xF3A53DD0, sLangDe_8552},
+    {0xF3A7A958, sLangDe_8553},
+    {0xF3B1DF2D, sLangDe_8554},
+    {0xF3B6717E, sLangDe_8555},
+    {0xF3C1FF9F, sLangDe_8556},
+    {0xF3C35737, sLangDe_8557},
+    {0xF3C41137, sLangDe_8558},
+    {0xF3CD59FA, sLangDe_8559},
+    {0xF3D05392, sLangDe_8560},
+    {0xF3D1D01F, sLangDe_8561},
+    {0xF3D9B377, sLangDe_8562},
+    {0xF3DE6957, sLangDe_8563},
+    {0xF3E6C818, sLangDe_8564},
+    {0xF3ECA6C8, sLangDe_8565},
+    {0xF3F145C5, sLangDe_8566},
+    {0xF3FF1F70, sLangDe_8567},
+    {0xF4049F01, sLangDe_8568},
+    {0xF40942BD, sLangDe_8569},
+    {0xF41F2EF0, sLangDe_8570},
+    {0xF42BE39D, sLangDe_8571},
+    {0xF432F5B0, sLangDe_8572},
+    {0xF43707A1, sLangDe_8573},
+    {0xF4405EA6, sLangDe_8574},
+    {0xF4576529, sLangDe_8575},
+    {0xF45CB599, sLangDe_8576},
+    {0xF4608ACB, sLangDe_8577},
+    {0xF4636B03, sLangDe_8578},
+    {0xF46794E1, sLangDe_8579},
+    {0xF473F0E2, sLangDe_8580},
+    {0xF47481F0, sLangDe_8581},
+    {0xF4767C75, sLangDe_8582},
+    {0xF48CD48F, sLangDe_8583},
+    {0xF491F02C, sLangDe_8584},
+    {0xF4954624, sLangDe_8585},
+    {0xF49CB143, sLangDe_8586},
+    {0xF4A9CBFE, sLangDe_8587},
+    {0xF4AAF87C, sLangDe_8588},
+    {0xF4AB2082, sLangDe_8589},
+    {0xF4B39692, sLangDe_8590},
+    {0xF4B62178, sLangDe_8591},
+    {0xF4B7A550, sLangDe_8592},
+    {0xF4C1DFA3, sLangDe_8593},
+    {0xF4C804E4, sLangDe_8594},
+    {0xF4D70627, sLangDe_8595},
+    {0xF4DF015D, sLangDe_8596},
+    {0xF4E20647, sLangDe_8597},
+    {0xF4E2C75D, sLangDe_8598},
+    {0xF4FCFEE5, sLangDe_8599},
+    {0xF500775C, sLangDe_8600},
+    {0xF50A7397, sLangDe_8601},
+    {0xF512F170, sLangDe_8602},
+    {0xF5133A18, sLangDe_8603},
+    {0xF51D37AB, sLangDe_8604},
+    {0xF521000B, sLangDe_8605},
+    {0xF533C7BC, sLangDe_8606},
+    {0xF546D80B, sLangDe_8607},
+    {0xF54FCCD1, sLangDe_8608},
+    {0xF5546289, sLangDe_8609},
+    {0xF55682FB, sLangDe_8610},
+    {0xF55AF3EE, sLangDe_8611},
+    {0xF560F2A6, sLangDe_8612},
+    {0xF5670E92, sLangDe_8613},
+    {0xF57266EE, sLangDe_8614},
+    {0xF573C589, sLangDe_8615},
+    {0xF57E6C75, sLangDe_8616},
+    {0xF580D579, sLangDe_8617},
+    {0xF58DBD6D, sLangDe_8618},
+    {0xF590632D, sLangDe_8619},
+    {0xF5A5D6CE, sLangDe_8620},
+    {0xF5A6460D, sLangDe_8621},
+    {0xF5A98325, sLangDe_8622},
+    {0xF5B9FCE5, sLangDe_8623},
+    {0xF5BB56B4, sLangDe_8624},
+    {0xF5C458A1, sLangDe_8625},
+    {0xF5C6688D, sLangDe_8626},
+    {0xF5C7BF6D, sLangDe_8627},
+    {0xF5C94D1B, sLangDe_8628},
+    {0xF5CFB90E, sLangDe_8629},
+    {0xF5D6397A, sLangDe_8630},
+    {0xF5EE2F6D, sLangDe_8631},
+    {0xF5EEDFB8, sLangDe_8632},
+    {0xF5F287E4, sLangDe_8633},
+    {0xF5F31CD1, sLangDe_8634},
+    {0xF5F906C1, sLangDe_8635},
+    {0xF5FC6E18, sLangDe_8636},
+    {0xF5FE6D0D, sLangDe_8637},
+    {0xF5FE82B0, sLangDe_8638},
+    {0xF6011834, sLangDe_8639},
+    {0xF60299C6, sLangDe_8640},
+    {0xF6085CE1, sLangDe_8641},
+    {0xF60B27A2, sLangDe_8642},
+    {0xF6133E14, sLangDe_8643},
+    {0xF613C42A, sLangDe_8644},
+    {0xF6197287, sLangDe_8645},
+    {0xF61D6855, sLangDe_8646},
+    {0xF62E0B28, sLangDe_8647},
+    {0xF633356C, sLangDe_8648},
+    {0xF63627D1, sLangDe_8649},
+    {0xF63E4FF4, sLangDe_8650},
+    {0xF6485CE6, sLangDe_8651},
+    {0xF66AB5C3, sLangDe_8652},
+    {0xF6803934, sLangDe_8653},
+    {0xF68A88EC, sLangDe_8654},
+    {0xF6958171, sLangDe_8655},
+    {0xF6A6C53F, sLangDe_8656},
+    {0xF6A92BAC, sLangDe_8657},
+    {0xF6B9B80E, sLangDe_8658},
+    {0xF6BE5E42, sLangDe_8659},
+    {0xF6C085F6, sLangDe_8660},
+    {0xF6CA0742, sLangDe_8661},
+    {0xF6CFCADC, sLangDe_8662},
+    {0xF6D9E3EF, sLangDe_8663},
+    {0xF6DA8540, sLangDe_8664},
+    {0xF6F54040, sLangDe_8665},
+    {0xF6FF0B02, sLangDe_8666},
+    {0xF7104A65, sLangDe_8667},
+    {0xF712D006, sLangDe_8668},
+    {0xF713C5BD, sLangDe_8669},
+    {0xF7238CB3, sLangDe_8670},
+    {0xF73CA974, sLangDe_8671},
+    {0xF73F9A1C, sLangDe_8672},
+    {0xF7471338, sLangDe_8673},
+    {0xF74D9304, sLangDe_8674},
+    {0xF74F4983, sLangDe_8675},
+    {0xF7520986, sLangDe_8676},
+    {0xF75A83B0, sLangDe_8677},
+    {0xF765D569, sLangDe_8678},
+    {0xF76E8381, sLangDe_8679},
+    {0xF77724D1, sLangDe_8680},
+    {0xF77838D3, sLangDe_8681},
+    {0xF77A61C5, sLangDe_8682},
+    {0xF782AAAD, sLangDe_8683},
+    {0xF783189B, sLangDe_8684},
+    {0xF7876382, sLangDe_8685},
+    {0xF78A3D45, sLangDe_8686},
+    {0xF798F976, sLangDe_8687},
+    {0xF79D3148, sLangDe_8688},
+    {0xF7B01FF9, sLangDe_8689},
+    {0xF7BDBE60, sLangDe_8690},
+    {0xF7BDFAFD, sLangDe_8691},
+    {0xF7C178A3, sLangDe_8692},
+    {0xF7C4BD6C, sLangDe_8693},
+    {0xF7CB3E85, sLangDe_8694},
+    {0xF7E64650, sLangDe_8695},
+    {0xF7EFEFC7, sLangDe_8696},
+    {0xF7F56DED, sLangDe_8697},
+    {0xF7FDE1F7, sLangDe_8698},
+    {0xF8041F0E, sLangDe_8699},
+    {0xF807A61D, sLangDe_8700},
+    {0xF8088FFB, sLangDe_8701},
+    {0xF80D6270, sLangDe_8702},
+    {0xF816A29C, sLangDe_8703},
+    {0xF81B87A6, sLangDe_8704},
+    {0xF81F8548, sLangDe_8705},
+    {0xF825DB7C, sLangDe_8706},
+    {0xF82A34F2, sLangDe_8707},
+    {0xF8371CE4, sLangDe_8708},
+    {0xF838926C, sLangDe_8709},
+    {0xF83CE9A2, sLangDe_8710},
+    {0xF8435310, sLangDe_8711},
+    {0xF845A619, sLangDe_8712},
+    {0xF8499D3B, sLangDe_8713},
+    {0xF849E03D, sLangDe_8714},
+    {0xF84D1F2A, sLangDe_8715},
+    {0xF8522045, sLangDe_8716},
+    {0xF85EF9DA, sLangDe_8717},
+    {0xF8610B26, sLangDe_8718},
+    {0xF86216C8, sLangDe_8719},
+    {0xF86B135F, sLangDe_8720},
+    {0xF86BAE6E, sLangDe_8721},
+    {0xF87AEE31, sLangDe_8722},
+    {0xF88C2B7A, sLangDe_8723},
+    {0xF894ED90, sLangDe_8724},
+    {0xF8972358, sLangDe_8725},
+    {0xF8980C69, sLangDe_8726},
+    {0xF89D4A15, sLangDe_8727},
+    {0xF8B0B0A9, sLangDe_8728},
+    {0xF8B4FBF2, sLangDe_8729},
+    {0xF8C0DA73, sLangDe_8730},
+    {0xF8E9A0D9, sLangDe_8731},
+    {0xF8E9A8C6, sLangDe_8732},
+    {0xF8FA56E1, sLangDe_8733},
+    {0xF8FB03DE, sLangDe_8734},
+    {0xF9016E5C, sLangDe_8735},
+    {0xF9085047, sLangDe_8736},
+    {0xF90A5B50, sLangDe_8737},
+    {0xF90C3CFC, sLangDe_8738},
+    {0xF913112E, sLangDe_8739},
+    {0xF92D44ED, sLangDe_8740},
+    {0xF93533A8, sLangDe_8741},
+    {0xF93B4A26, sLangDe_8742},
+    {0xF93D7FDE, sLangDe_8743},
+    {0xF94199B0, sLangDe_8744},
+    {0xF943EAC3, sLangDe_8745},
+    {0xF9479328, sLangDe_8746},
+    {0xF94A58BF, sLangDe_8747},
+    {0xF94BA5E9, sLangDe_8748},
+    {0xF953BB34, sLangDe_8749},
+    {0xF96284DA, sLangDe_8750},
+    {0xF963DD91, sLangDe_8751},
+    {0xF9830A03, sLangDe_8752},
+    {0xF9855D37, sLangDe_8753},
+    {0xF98BF9AC, sLangDe_8754},
+    {0xF9942ED8, sLangDe_8755},
+    {0xF9A9EEBE, sLangDe_8756},
+    {0xF9EEE890, sLangDe_8757},
+    {0xF9F25DD8, sLangDe_8758},
+    {0xF9F7096F, sLangDe_8759},
+    {0xF9F70B27, sLangDe_8760},
+    {0xF9F92265, sLangDe_8761},
+    {0xF9FF2F62, sLangDe_8762},
+    {0xFA06A41C, sLangDe_8763},
+    {0xFA0F25E3, sLangDe_8764},
+    {0xFA14FEAD, sLangDe_8765},
+    {0xFA16E31C, sLangDe_8766},
+    {0xFA1CF4B7, sLangDe_8767},
+    {0xFA29A8C0, sLangDe_8768},
+    {0xFA2FF19B, sLangDe_8769},
+    {0xFA34A56D, sLangDe_8770},
+    {0xFA358E14, sLangDe_8771},
+    {0xFA35EB77, sLangDe_8772},
+    {0xFA3FB3ED, sLangDe_8773},
+    {0xFA4BE0D8, sLangDe_8774},
+    {0xFA600E9E, sLangDe_8775},
+    {0xFA63FF91, sLangDe_8776},
+    {0xFA665CC5, sLangDe_8777},
+    {0xFA7FEC47, sLangDe_8778},
+    {0xFA826622, sLangDe_8779},
+    {0xFA8375A8, sLangDe_8780},
+    {0xFA84C9F0, sLangDe_8781},
+    {0xFA95C61C, sLangDe_8782},
+    {0xFA9D5EEB, sLangDe_8783},
+    {0xFAAA26F5, sLangDe_8784},
+    {0xFAACF42F, sLangDe_8785},
+    {0xFAB8DC6B, sLangDe_8786},
+    {0xFABD2C49, sLangDe_8787},
+    {0xFAC99E80, sLangDe_8788},
+    {0xFAD7C46A, sLangDe_8789},
+    {0xFAD97FFF, sLangDe_8790},
+    {0xFADB4CCA, sLangDe_8791},
+    {0xFADC679C, sLangDe_8792},
+    {0xFAE44756, sLangDe_8793},
+    {0xFAE794C6, sLangDe_8794},
+    {0xFAE91AEE, sLangDe_8795},
+    {0xFAEC09FC, sLangDe_8796},
+    {0xFAF0178A, sLangDe_8797},
+    {0xFAF85174, sLangDe_8798},
+    {0xFAF92B53, sLangDe_8799},
+    {0xFB0E07EE, sLangDe_8800},
+    {0xFB0E88EC, sLangDe_8801},
+    {0xFB0F2F88, sLangDe_8802},
+    {0xFB106FA1, sLangDe_8803},
+    {0xFB139625, sLangDe_8804},
+    {0xFB139FE3, sLangDe_8805},
+    {0xFB1783B5, sLangDe_8806},
+    {0xFB25B16F, sLangDe_8807},
+    {0xFB26CAAF, sLangDe_8808},
+    {0xFB27211D, sLangDe_8809},
+    {0xFB2842EF, sLangDe_8810},
+    {0xFB36351C, sLangDe_8811},
+    {0xFB37A57E, sLangDe_8812},
+    {0xFB3AB015, sLangDe_8813},
+    {0xFB442593, sLangDe_8814},
+    {0xFB4F1A96, sLangDe_8815},
+    {0xFB542505, sLangDe_8816},
+    {0xFB5ACE34, sLangDe_8817},
+    {0xFB5E459F, sLangDe_8818},
+    {0xFB6AA7C8, sLangDe_8819},
+    {0xFBB0E488, sLangDe_8820},
+    {0xFBBBA064, sLangDe_8821},
+    {0xFBBF7984, sLangDe_8822},
+    {0xFBC7FD4B, sLangDe_8823},
+    {0xFBD59C02, sLangDe_8824},
+    {0xFBE2EA99, sLangDe_8825},
+    {0xFBE7AC7D, sLangDe_8826},
+    {0xFBF9A649, sLangDe_8827},
+    {0xFBFD12B7, sLangDe_8828},
+    {0xFC039301, sLangDe_8829},
+    {0xFC08A962, sLangDe_8830},
+    {0xFC0C2B9F, sLangDe_8831},
+    {0xFC10A83D, sLangDe_8832},
+    {0xFC1E7DBE, sLangDe_8833},
+    {0xFC2F3F9D, sLangDe_8834},
+    {0xFC30CBBA, sLangDe_8835},
+    {0xFC35FA13, sLangDe_8836},
+    {0xFC388200, sLangDe_8837},
+    {0xFC38C438, sLangDe_8838},
+    {0xFC395BA1, sLangDe_8839},
+    {0xFC3A31DF, sLangDe_8840},
+    {0xFC477667, sLangDe_8841},
+    {0xFC4A40B8, sLangDe_8842},
+    {0xFC4B0BF4, sLangDe_8843},
+    {0xFC5B933E, sLangDe_8844},
+    {0xFC5F225C, sLangDe_8845},
+    {0xFC60B352, sLangDe_8846},
+    {0xFC61A259, sLangDe_8847},
+    {0xFC6611EC, sLangDe_8848},
+    {0xFC6637D7, sLangDe_8849},
+    {0xFC6B82C2, sLangDe_8850},
+    {0xFC6BAA16, sLangDe_8851},
+    {0xFC79C6A3, sLangDe_8852},
+    {0xFC79E9C0, sLangDe_8853},
+    {0xFC7E60A1, sLangDe_8854},
+    {0xFC86D03F, sLangDe_8855},
+    {0xFC8B9C43, sLangDe_8856},
+    {0xFC94688F, sLangDe_8857},
+    {0xFC9B5939, sLangDe_8858},
+    {0xFCA472F8, sLangDe_8859},
+    {0xFCA4E9BE, sLangDe_8860},
+    {0xFCA6C9D0, sLangDe_8861},
+    {0xFCA83F31, sLangDe_8862},
+    {0xFCAE499D, sLangDe_8863},
+    {0xFCB9C266, sLangDe_8864},
+    {0xFCBA4F33, sLangDe_8865},
+    {0xFCC47DFE, sLangDe_8866},
+    {0xFCCC04FE, sLangDe_8867},
+    {0xFCCC17A4, sLangDe_8868},
+    {0xFCD12892, sLangDe_8869},
+    {0xFCD243E0, sLangDe_8870},
+    {0xFCD40144, sLangDe_8871},
+    {0xFCD4D874, sLangDe_8872},
+    {0xFCE4972B, sLangDe_8873},
+    {0xFCF2A025, sLangDe_8874},
+    {0xFCF8D172, sLangDe_8875},
+    {0xFCF90F7D, sLangDe_8876},
+    {0xFCFB3172, sLangDe_8877},
+    {0xFCFEC4A3, sLangDe_8878},
+    {0xFD006578, sLangDe_8879},
+    {0xFD0875FB, sLangDe_8880},
+    {0xFD0F7209, sLangDe_8881},
+    {0xFD11F782, sLangDe_8882},
+    {0xFD158320, sLangDe_8883},
+    {0xFD162ABB, sLangDe_8884},
+    {0xFD2A2136, sLangDe_8885},
+    {0xFD2A75B6, sLangDe_8886},
+    {0xFD30A7DE, sLangDe_8887},
+    {0xFD32CE74, sLangDe_8888},
+    {0xFD33CD40, sLangDe_8889},
+    {0xFD36CE20, sLangDe_8890},
+    {0xFD44ABB1, sLangDe_8891},
+    {0xFD547904, sLangDe_8892},
+    {0xFD5BA333, sLangDe_8893},
+    {0xFD5FF1FC, sLangDe_8894},
+    {0xFD61FD58, sLangDe_8895},
+    {0xFD6F4E81, sLangDe_8896},
+    {0xFD741A0A, sLangDe_8897},
+    {0xFD74A9EE, sLangDe_8898},
+    {0xFD7AB4C1, sLangDe_8899},
+    {0xFD8008DC, sLangDe_8900},
+    {0xFD86DEF8, sLangDe_8901},
+    {0xFD8839B2, sLangDe_8902},
+    {0xFD8CC4F0, sLangDe_8903},
+    {0xFD8DE182, sLangDe_8904},
+    {0xFD90D6B7, sLangDe_8905},
+    {0xFD994976, sLangDe_8906},
+    {0xFD9CD06F, sLangDe_8907},
+    {0xFDA06132, sLangDe_8908},
+    {0xFDA68CB0, sLangDe_8909},
+    {0xFDABF07F, sLangDe_8910},
+    {0xFDB296C9, sLangDe_8911},
+    {0xFDB4CA88, sLangDe_8912},
+    {0xFDBA3A6D, sLangDe_8913},
+    {0xFDC512A1, sLangDe_8914},
+    {0xFDFAA1C1, sLangDe_8915},
+    {0xFE0C2C1A, sLangDe_8916},
+    {0xFE10F3B5, sLangDe_8917},
+    {0xFE11A818, sLangDe_8918},
+    {0xFE12E334, sLangDe_8919},
+    {0xFE18D7F5, sLangDe_8920},
+    {0xFE1B4667, sLangDe_8921},
+    {0xFE1DCA21, sLangDe_8922},
+    {0xFE27A547, sLangDe_8923},
+    {0xFE28E2D7, sLangDe_8924},
+    {0xFE2B2E6D, sLangDe_8925},
+    {0xFE4C4CD7, sLangDe_8926},
+    {0xFE61653E, sLangDe_8927},
+    {0xFE66437A, sLangDe_8928},
+    {0xFE6A8A95, sLangDe_8929},
+    {0xFE72D251, sLangDe_8930},
+    {0xFE7EF129, sLangDe_8931},
+    {0xFE8A9E47, sLangDe_8932},
+    {0xFE8C13AC, sLangDe_8933},
+    {0xFE8C3AD0, sLangDe_8934},
+    {0xFE8D8CB6, sLangDe_8935},
+    {0xFE9108F1, sLangDe_8936},
+    {0xFE914ECD, sLangDe_8937},
+    {0xFEA6B160, sLangDe_8938},
+    {0xFEAA62CE, sLangDe_8939},
+    {0xFEAB1F73, sLangDe_8940},
+    {0xFEC9547F, sLangDe_8941},
+    {0xFEC9F514, sLangDe_8942},
+    {0xFED27E02, sLangDe_8943},
+    {0xFED5C445, sLangDe_8944},
+    {0xFED7B473, sLangDe_8945},
+    {0xFEEA9D49, sLangDe_8946},
+    {0xFEF39C6C, sLangDe_8947},
+    {0xFEFB6AA2, sLangDe_8948},
+    {0xFF01277C, sLangDe_8949},
+    {0xFF171000, sLangDe_8950},
+    {0xFF216473, sLangDe_8951},
+    {0xFF280E0C, sLangDe_8952},
+    {0xFF309DC5, sLangDe_8953},
+    {0xFF3A2363, sLangDe_8954},
+    {0xFF3A7DCB, sLangDe_8955},
+    {0xFF3E3BD0, sLangDe_8956},
+    {0xFF4526ED, sLangDe_8957},
+    {0xFF4A10F7, sLangDe_8958},
+    {0xFF5797BE, sLangDe_8959},
+    {0xFF5AA661, sLangDe_8960},
+    {0xFF5CB921, sLangDe_8961},
+    {0xFF5CCA4C, sLangDe_8962},
+    {0xFF60F637, sLangDe_8963},
+    {0xFF622651, sLangDe_8964},
+    {0xFF63D659, sLangDe_8965},
+    {0xFF6BD5B0, sLangDe_8966},
+    {0xFF787B3B, sLangDe_8967},
+    {0xFF805D07, sLangDe_8968},
+    {0xFF85900A, sLangDe_8969},
+    {0xFF8688EE, sLangDe_8970},
+    {0xFFB938EA, sLangDe_8971},
+    {0xFFBD5BD9, sLangDe_8972},
+    {0xFFC04A36, sLangDe_8973},
+    {0xFFC2843C, sLangDe_8974},
+    {0xFFD1BEF5, sLangDe_8975},
+    {0xFFD29056, sLangDe_8976},
+    {0xFFD7E5E6, sLangDe_8977},
+    {0xFFED1D3B, sLangDe_8978},
+    {0xFFEEAA9C, sLangDe_8979},
+    {0xFFF2C9D6, sLangDe_8980},
+    {0xFFFE6F47, sLangDe_8981},
 };

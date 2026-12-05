@@ -93,3 +93,5 @@ FlyPromptText
 gText_AreaUnknown
 =LIGHTEST MODE
 ={DPAD_UPDOWN} DAY
+# summary: START prompt in the 88 px small-font window
+sText_Relearn

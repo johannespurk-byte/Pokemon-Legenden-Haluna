@@ -231,3 +231,4 @@ gText_ExpShareOff	Der EP-Teiler ist jetzt ausgeschaltet.{PAUSE_UNTIL_PRESS}
 =KEY ITEMS	BASISITEMS
 =RENAME	NAME
 =STATS	WERTE
+sText_Relearn	{START_BUTTON} NEU LERNEN
