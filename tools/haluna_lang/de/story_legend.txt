@@ -1,0 +1,32 @@
+HalunaStory_Legend_Text_HeliosIntro
+HELIOS: CHAMPION! Gut, dass du da bist.\pSeit der Uralte im Meer erwacht ist, brodelt der Krater.\pDort unten erwacht der Herrscher des Landes. Er spürt seinen alten Rivalen.\pBevor ich dich zu ihm lasse, will ich dein Feuer selbst spüren. Inselkönig HELIOS, mit voller Kraft!
+
+HalunaStory_Legend_Text_HeliosDefeat
+Dein Feuer brennt heißer als Lava!
+
+HalunaStory_Legend_Text_HeliosAfter
+HELIOS: Die Könige der Glutinsel haben diese Kugel über Generationen gehütet.\pSie antwortet dem Herrscher des Landes. Jetzt gehört sie dir.
+
+HalunaStory_Legend_Text_HeliosAppears
+Der Boden bebt! Ein gewaltiges Pokémon steigt aus dem glühenden Fels!
+
+HalunaStory_Legend_Text_DracoIntro
+DRACO: Du hast also Meer und Land beruhigt. Aber der Himmel hat es bemerkt.\pWenn Meer und Land gemeinsam erwachen, steigt der Herrscher des Himmels herab, um zu richten.\pGerade kreist er über dem Himmelspfad.\pNur wer Drachen meistern kann, darf vor ihn treten. Zeig es mir!
+
+HalunaStory_Legend_Text_DracoDefeat
+Ha! Selbst meine Drachen verneigen sich vor dir.
+
+HalunaStory_Legend_Text_DracoAfter
+DRACO: Geh hinauf zum Gipfel. Der Himmel wartet auf dich.
+
+HalunaStory_Legend_Text_DracoAppears
+Mit gewaltigem Brüllen steigt ein langer grüner Drache aus den Wolken herab!
+
+HalunaStory_Legend_Text_AureliaIntro
+AURELIA: Willkommen in der Perlenhalle, CHAMPION.\pMeer, Land und Himmel sind wieder in Frieden. Die Wächter wachen über die Inseln, und die Risse sind geschlossen.\pDie alten Legenden von Haluna erzählten von einem Trainer, der all das ins Gleichgewicht bringt.\pIch hielt das immer für eine Geschichte. Ein letzter Kampf, CHAMPION. Champion gegen Champion!
+
+HalunaStory_Legend_Text_AureliaDefeat
+Die Legende war also doch wahr.
+
+HalunaStory_Legend_Text_AureliaAfter
+AURELIA: Der Archipel ist in guten Händen. Nimm das als Zeichen meines Respekts.

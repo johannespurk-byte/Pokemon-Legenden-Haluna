@@ -864,9 +864,15 @@ def nurse_room(prefix, map_id, town, town_warp, mapsec, music, heal, extra_npc, 
                     [nurse, other], scripts=scripts)
 
 
+# story hooks for rooms built by talk_room (tools/haluna_story/story.py)
+STORY_ON_TRANSITION = {"HalunaPerlendorf_Perlenhalle": "HalunaStory_Perlenhalle_OnTransition"}
+
+
 def talk_room(prefix, map_id, src, town, town_warp, mapsec, music, people):
     """people: list of (graphics, x, y, movement, text)"""
-    objs, lines = [], [f"{prefix}_MapScripts::\n\t.byte 0\n"]
+    hook = STORY_ON_TRANSITION.get(prefix)
+    head = f"\tmap_script MAP_SCRIPT_ON_TRANSITION, {hook}\n" if hook else ""
+    objs, lines = [], [f"{prefix}_MapScripts::\n{head}\t.byte 0\n"]
     for i, (gfx, x, y, move, text) in enumerate(people):
         label = f"{prefix}_EventScript_Npc{i + 1}"
         objs.append(npc(gfx, x, y, move, 1 if "WANDER" in move else 0, 1 if "WANDER" in move else 0, label))
@@ -1628,6 +1634,7 @@ def glutkrater():
 
 
 GLUTKRATER_SCRIPTS = """HalunaGlutkrater_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, HalunaStory_Glutkrater_OnTransition
 	.byte 0
 
 HalunaGlutkrater_EventScript_Hiker::
@@ -2914,6 +2921,7 @@ def himmelspfad():
 
 
 HIMMELSPFAD_SCRIPTS = """HalunaHimmelspfad_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, HalunaStory_Himmelspfad_OnTransition
 	.byte 0
 
 HalunaHimmelspfad_EventScript_Sign::

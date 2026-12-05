@@ -1304,9 +1304,193 @@ HalunaStory_Rift_Text_Nova2After:
 HalunaStory_Rift_Text_Nova2Bye:
 	.string "NOVA: Once the last creature is safe,\n"
 	.string "the rifts will close.\p"
+	.string "But the rifts shook more than the sky.\n"
+	.string "Deep under the Ember Crater, something\l"
+	.string "huge has begun to stir.\p"
+	.string "The Island King of Ember Isle is\n"
+	.string "already on his way there.\p"
 	.string "Perhaps we'll meet again… in another\n"
 	.string "world.$"
 
 HalunaStory_Rift_Text_Celesteela:
 	.string "With a roar like a rocket, a towering\n"
 	.string "creature lands by the lagoon!$"
+@ ---------------------------------------------------------------- Post-Game Kapitel 13-15: Himmel, Meer und Erde
+@ After the rifts, Groudon stirs and Rayquaza comes down. VAR_HALUNA_LEGEND: 0 Glutkrater, 1 Himmelspfad,
+@ 2 Perlenhalle, 3 done. FLAG_TEMP_1A hides the chapter's person, FLAG_TEMP_1B the legendary (maps' OnTransition).
+HalunaStory_HideLegendPerson::
+	setflag FLAG_TEMP_1A
+	return
+
+HalunaStory_HideLegendMon::
+	setflag FLAG_TEMP_1B
+	return
+
+HalunaStory_Glutkrater_OnTransition::
+	call_if_ne VAR_HALUNA_RIFT, 4, HalunaStory_HideLegendPerson
+	call_if_ne VAR_HALUNA_LEGEND, 0, HalunaStory_HideLegendPerson
+	call_if_lt VAR_HALUNA_LEGEND, 1, HalunaStory_HideLegendMon
+	call_if_set FLAG_HALUNA_MET_GROUDON, HalunaStory_HideLegendMon
+	end
+
+HalunaStory_Himmelspfad_OnTransition::
+	call_if_ne VAR_HALUNA_LEGEND, 1, HalunaStory_HideLegendPerson
+	call_if_lt VAR_HALUNA_LEGEND, 2, HalunaStory_HideLegendMon
+	call_if_set FLAG_HALUNA_MET_RAYQUAZA, HalunaStory_HideLegendMon
+	end
+
+HalunaStory_Perlenhalle_OnTransition::
+	call_if_ne VAR_HALUNA_LEGEND, 2, HalunaStory_HideLegendPerson
+	end
+
+HalunaStory_Legend_Helios::
+	lock
+	faceplayer
+	msgbox HalunaStory_Legend_Text_HeliosIntro, MSGBOX_DEFAULT
+	trainerbattle_no_intro TRAINER_FLANNERY_2, HalunaStory_Legend_Text_HeliosDefeat
+	msgbox HalunaStory_Legend_Text_HeliosAfter, MSGBOX_DEFAULT
+	giveitem ITEM_RED_ORB
+	closemessage
+	fadescreen FADE_TO_BLACK
+	removeobject LOCALID_HALUNA_LEGEND_HELIOS
+	setflag FLAG_TEMP_1A
+	setvar VAR_HALUNA_LEGEND, 1
+	clearflag FLAG_TEMP_1B
+	addobject LOCALID_HALUNA_LEGEND_GROUDON
+	fadescreen FADE_FROM_BLACK
+	msgbox HalunaStory_Legend_Text_HeliosAppears, MSGBOX_DEFAULT
+	release
+	end
+
+HalunaStory_Legend_Draco::
+	lock
+	faceplayer
+	msgbox HalunaStory_Legend_Text_DracoIntro, MSGBOX_DEFAULT
+	trainerbattle_no_intro TRAINER_WALLY_VR_1, HalunaStory_Legend_Text_DracoDefeat
+	msgbox HalunaStory_Legend_Text_DracoAfter, MSGBOX_DEFAULT
+	closemessage
+	fadescreen FADE_TO_BLACK
+	removeobject LOCALID_HALUNA_LEGEND_DRACO
+	setflag FLAG_TEMP_1A
+	setvar VAR_HALUNA_LEGEND, 2
+	clearflag FLAG_TEMP_1B
+	addobject LOCALID_HALUNA_LEGEND_RAYQUAZA
+	fadescreen FADE_FROM_BLACK
+	msgbox HalunaStory_Legend_Text_DracoAppears, MSGBOX_DEFAULT
+	release
+	end
+
+HalunaStory_Legend_Aurelia::
+	lock
+	faceplayer
+	msgbox HalunaStory_Legend_Text_AureliaIntro, MSGBOX_DEFAULT
+	trainerbattle_no_intro TRAINER_STEVEN, HalunaStory_Legend_Text_AureliaDefeat
+	msgbox HalunaStory_Legend_Text_AureliaAfter, MSGBOX_DEFAULT
+	giveitem ITEM_GOLD_BOTTLE_CAP
+	closemessage
+	fadescreen FADE_TO_BLACK
+	removeobject LOCALID_HALUNA_LEGEND_AURELIA
+	setflag FLAG_TEMP_1A
+	setvar VAR_HALUNA_LEGEND, 3
+	fadescreen FADE_FROM_BLACK
+	release
+	end
+
+HalunaStory_Legend_Groudon::
+	lock
+	waitse
+	playmoncry SPECIES_GROUDON, CRY_MODE_ENCOUNTER
+	delay 40
+	waitmoncry
+	setwildbattle SPECIES_GROUDON, 70
+	setflag FLAG_SYS_CTRL_OBJ_DELETE
+	dowildbattle
+	clearflag FLAG_SYS_CTRL_OBJ_DELETE
+	specialvar VAR_RESULT, GetBattleOutcome
+	goto_if_eq VAR_RESULT, B_OUTCOME_RAN, HalunaStory_Rift_BeastStay
+	goto_if_eq VAR_RESULT, B_OUTCOME_PLAYER_TELEPORTED, HalunaStory_Rift_BeastStay
+	setflag FLAG_HALUNA_MET_GROUDON
+	goto Common_EventScript_RemoveStaticPokemon
+	end
+
+HalunaStory_Legend_Rayquaza::
+	lock
+	waitse
+	playmoncry SPECIES_RAYQUAZA, CRY_MODE_ENCOUNTER
+	delay 40
+	waitmoncry
+	setwildbattle SPECIES_RAYQUAZA, 70
+	setflag FLAG_SYS_CTRL_OBJ_DELETE
+	dowildbattle
+	clearflag FLAG_SYS_CTRL_OBJ_DELETE
+	specialvar VAR_RESULT, GetBattleOutcome
+	goto_if_eq VAR_RESULT, B_OUTCOME_RAN, HalunaStory_Rift_BeastStay
+	goto_if_eq VAR_RESULT, B_OUTCOME_PLAYER_TELEPORTED, HalunaStory_Rift_BeastStay
+	setflag FLAG_HALUNA_MET_RAYQUAZA
+	goto Common_EventScript_RemoveStaticPokemon
+	end
+
+HalunaStory_Legend_Text_HeliosIntro:
+	.string "HELIOS: CHAMPION! Good, you came.\p"
+	.string "Since the ancient one woke in the sea,\n"
+	.string "the crater has been boiling.\p"
+	.string "The ruler of the land is waking up\n"
+	.string "down there. It feels its old rival.\p"
+	.string "Before I let you face it, I want to\n"
+	.string "feel your fire myself. Island King\l"
+	.string "HELIOS, at full strength!$"
+
+HalunaStory_Legend_Text_HeliosDefeat:
+	.string "Your fire burns hotter than lava!$"
+
+HalunaStory_Legend_Text_HeliosAfter:
+	.string "HELIOS: The kings of Ember Isle kept\n"
+	.string "this orb for generations.\p"
+	.string "It answers the ruler of the land.\n"
+	.string "Now it belongs to you.$"
+
+HalunaStory_Legend_Text_HeliosAppears:
+	.string "The ground shakes! A colossal Pokémon\n"
+	.string "rises out of the glowing rock!$"
+
+HalunaStory_Legend_Text_DracoIntro:
+	.string "DRACO: So you calmed the sea and the\n"
+	.string "land. But the sky has noticed.\p"
+	.string "When sea and land wake together, the\n"
+	.string "ruler of the sky comes down to judge.\p"
+	.string "It is circling above the Sky Path\n"
+	.string "right now.\p"
+	.string "Only a trainer who can master dragons\n"
+	.string "may stand before it. Show me!$"
+
+HalunaStory_Legend_Text_DracoDefeat:
+	.string "Hah! Even my dragons bow to you.$"
+
+HalunaStory_Legend_Text_DracoAfter:
+	.string "DRACO: Go up to the summit. The sky\n"
+	.string "is waiting for you.$"
+
+HalunaStory_Legend_Text_DracoAppears:
+	.string "With a mighty roar, a long green\n"
+	.string "dragon descends from the clouds!$"
+
+HalunaStory_Legend_Text_AureliaIntro:
+	.string "AURELIA: Welcome to the Pearl Hall,\n"
+	.string "CHAMPION.\p"
+	.string "The sea, the land and the sky are at\n"
+	.string "peace again. The guardians watch over\l"
+	.string "the islands, and the rifts are closed.\p"
+	.string "The old legends of Haluna told of a\n"
+	.string "trainer who would bring all of this\l"
+	.string "into balance.\p"
+	.string "I always thought it was just a story.\n"
+	.string "One last battle, CHAMPION. Champion\l"
+	.string "against Champion!$"
+
+HalunaStory_Legend_Text_AureliaDefeat:
+	.string "The legend was true after all.$"
+
+HalunaStory_Legend_Text_AureliaAfter:
+	.string "AURELIA: The archipelago is in good\n"
+	.string "hands. Take this as a sign of my\l"
+	.string "respect.$"

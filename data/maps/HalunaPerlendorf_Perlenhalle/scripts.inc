@@ -1,4 +1,5 @@
 HalunaPerlendorf_Perlenhalle_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, HalunaStory_Perlenhalle_OnTransition
 	.byte 0
 
 HalunaPerlendorf_Perlenhalle_EventScript_Npc1::

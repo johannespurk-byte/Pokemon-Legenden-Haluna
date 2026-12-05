@@ -1,4 +1,5 @@
 HalunaHimmelspfad_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, HalunaStory_Himmelspfad_OnTransition
 	.byte 0
 
 HalunaHimmelspfad_EventScript_Sign::

@@ -99,8 +99,8 @@
 #define FLAG_HALUNA_MET_NIHILEGO 0x4A // Haluna post-game story 2: Nihilego in Bluetenhain caught or beaten
 #define FLAG_HALUNA_MET_BUZZWOLE 0x4B // Haluna post-game story 2: Buzzwole in the Urzeitwald caught or beaten
 #define FLAG_HALUNA_MET_CELESTEELA 0x4C // Haluna post-game story 2: Celesteela on the Sternenatoll caught or beaten
-#define FLAG_UNUSED_0x04D    0x4D // Unused Flag
-#define FLAG_UNUSED_0x04E    0x4E // Unused Flag
+#define FLAG_HALUNA_MET_GROUDON 0x4D // Haluna post-game story 3: Groudon in the Glutkrater caught or beaten
+#define FLAG_HALUNA_MET_RAYQUAZA 0x4E // Haluna post-game story 3: Rayquaza on the Himmelspfad caught or beaten
 #define FLAG_UNUSED_0x04F    0x4F // Unused Flag
 
 // Scripts

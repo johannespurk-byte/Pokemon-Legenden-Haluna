@@ -637,6 +637,12 @@ GOALS = [
     ("Rifts 11: Buzzwole", lambda s, m: "FLAG_HALUNA_MET_BUZZWOLE" in s.flags),
     ("Rifts 12: Nova beaten on Star Atoll", lambda s, m: s.var("VAR_HALUNA_RIFT") >= 4),
     ("Rifts 12: Celesteela", lambda s, m: "FLAG_HALUNA_MET_CELESTEELA" in s.flags),
+    ("Legend 13: Helios beaten in the Ember Crater", lambda s, m: s.var("VAR_HALUNA_LEGEND") >= 1),
+    ("Legend 13: Red Orb", lambda s, m: "ITEM_RED_ORB" in s.items),
+    ("Legend 13: Groudon", lambda s, m: "FLAG_HALUNA_MET_GROUDON" in s.flags),
+    ("Legend 14: Draco beaten on the Sky Path", lambda s, m: s.var("VAR_HALUNA_LEGEND") >= 2),
+    ("Legend 14: Rayquaza", lambda s, m: "FLAG_HALUNA_MET_RAYQUAZA" in s.flags),
+    ("Legend 15: Aurelia beaten in the Pearl Hall", lambda s, m: s.var("VAR_HALUNA_LEGEND") >= 3),
 ]
 
 

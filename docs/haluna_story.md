@@ -34,6 +34,9 @@ Die Story wird Kapitel für Kapitel eingebaut. Fortschritt steht in `VAR_HALUNA_
 | 10 (Post-Game) | Muschelbucht / Blütenhain | „Risse im Himmel“: Nach der Sturmflut wartet Jonah in Muschelbucht und erzählt vom Riss über Blütenhain. Dort testet dich Nova von der Risswache im Kampf, schenkt 5 Ultrabälle, und Anego (Lv. 70) schwebt über den Blumen. `VAR_HALUNA_RIFT` 0 → 1 → 2. | gebaut |
 | 11 (Post-Game) | Urzeitwald | Jonah kämpft ein sechstes Mal (Lv. 67–70). Danach posiert Masskito (Lv. 70) auf der Lichtung. 2 → 3. | gebaut |
 | 12 (Post-Game) | Sternenatoll | Novas Endkampf (Lv. 70–72). Sie schenkt ein Fähigkeitspflaster, danach landet Kopplosio (Lv. 70) an der Lagune. 3 → 4. | gebaut |
+| 13 (Post-Game) | Glutkrater | „Himmel, Meer und Erde“: Nova erzählt, dass sich unter dem Glutkrater etwas regt. Dort wartet Inselkönig Helios zum Rückkampf (Lv. 70–72). Er schenkt die Rote Kugel, danach steigt Groudon (Lv. 70) aus dem Fels. `VAR_HALUNA_LEGEND` 0 → 1. | gebaut |
+| 14 (Post-Game) | Himmelspfad | Draco aus den Top Vier prüft dich am Gipfelweg (Lv. 72–74). Danach steigt Rayquaza (Lv. 70) aus den Wolken herab. 1 → 2. | gebaut |
+| 15 (Post-Game) | Perlenhalle (Perlendorf) | Finale: Championesse Aurelia fordert dich zu „Champion gegen Champion“ heraus (Lv. 75–77) und schenkt einen Goldkronkorken. 2 → 3. | gebaut |
 
 ## Namen im Spiel (Englisch)
 

@@ -155,6 +155,34 @@
       "local_id": "LOCALID_HALUNA_CRATER_MARINA"
     },
     {
+      "graphics_id": "OBJ_EVENT_GFX_FLANNERY",
+      "x": 16,
+      "y": 19,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "HalunaStory_Legend_Helios",
+      "flag": "FLAG_TEMP_1A",
+      "local_id": "LOCALID_HALUNA_LEGEND_HELIOS"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(GROUDON)",
+      "x": 16,
+      "y": 17,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "HalunaStory_Legend_Groudon",
+      "flag": "FLAG_TEMP_1B",
+      "local_id": "LOCALID_HALUNA_LEGEND_GROUDON"
+    },
+    {
       "graphics_id": "OBJ_EVENT_GFX_HALUNA_ITEM",
       "x": 3,
       "y": 7,
@@ -163,9 +191,22 @@
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "ITEM_TM_BULK_UP",
+      "trainer_sight_or_berry_tree_id": "ITEM_THUNDER_STONE",
       "script": "Common_EventScript_FindItem",
       "flag": "FLAG_ITEM_ROUTE_110_RARE_CANDY"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_HALUNA_ITEM",
+      "x": 24,
+      "y": 19,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "ITEM_REPEL",
+      "script": "Common_EventScript_FindItem",
+      "flag": "FLAG_ITEM_ROUTE_110_DIRE_HIT"
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_HALUNA_ITEM",
@@ -176,20 +217,7 @@
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "ITEM_X_ATTACK",
-      "script": "Common_EventScript_FindItem",
-      "flag": "FLAG_ITEM_ROUTE_110_DIRE_HIT"
-    },
-    {
-      "graphics_id": "OBJ_EVENT_GFX_HALUNA_ITEM",
-      "x": 8,
-      "y": 19,
-      "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
-      "movement_range_x": 0,
-      "movement_range_y": 0,
-      "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "ITEM_REPEL",
+      "trainer_sight_or_berry_tree_id": "ITEM_ESCAPE_ROPE",
       "script": "Common_EventScript_FindItem",
       "flag": "FLAG_ITEM_ROUTE_111_TM_SANDSTORM"
     }
@@ -199,24 +227,24 @@
   "bg_events": [
     {
       "type": "hidden_item",
-      "x": 17,
-      "y": 3,
+      "x": 21,
+      "y": 8,
       "elevation": 3,
       "item": "ITEM_SUPER_POTION",
       "flag": "FLAG_HIDDEN_ITEM_ROUTE_114_CARBOS"
     },
     {
       "type": "hidden_item",
-      "x": 12,
-      "y": 20,
+      "x": 9,
+      "y": 19,
       "elevation": 3,
-      "item": "ITEM_HEART_SCALE",
+      "item": "ITEM_RAWST_BERRY",
       "flag": "FLAG_HIDDEN_ITEM_ROUTE_119_CALCIUM"
     },
     {
       "type": "hidden_item",
-      "x": 26,
-      "y": 19,
+      "x": 4,
+      "y": 15,
       "elevation": 3,
       "item": "ITEM_FIRE_TERA_SHARD",
       "flag": "FLAG_HIDDEN_ITEM_SAFARI_ZONE_SOUTH_EAST_PP_UP"

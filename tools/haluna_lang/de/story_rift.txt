@@ -38,7 +38,7 @@ HalunaStory_Rift_Text_Nova2After
 NOVA: Die RISSWACHE dankt dir, CHAMPION.\pNimm das hier. Es weckt das seltenste Talent eines Pokémon.
 
 HalunaStory_Rift_Text_Nova2Bye
-NOVA: Sobald das letzte Wesen in Sicherheit ist, schließen sich die Risse.\pVielleicht sehen wir uns wieder… in einer anderen Welt.
+NOVA: Sobald das letzte Wesen in Sicherheit ist, schließen sich die Risse.\pAber die Risse haben nicht nur den Himmel erschüttert. Tief unter dem Glutkrater regt sich etwas Gewaltiges.\pDer Inselkönig der Glutinsel ist schon auf dem Weg dorthin.\pVielleicht sehen wir uns wieder… in einer anderen Welt.
 
 HalunaStory_Rift_Text_Celesteela
 Mit einem Donnern wie eine Rakete landet ein riesiges Wesen an der Lagune!
