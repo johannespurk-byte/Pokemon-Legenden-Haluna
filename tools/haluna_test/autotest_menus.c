@@ -77,8 +77,9 @@ static const struct Step sPC[] = {
     {640, B_BUTTON, NULL}, {700, B_BUTTON, NULL}, {820, 0, NULL},
 };
 static const struct Step sPCDeposit[] = {
-    {60, DPAD_DOWN, NULL}, {80, A_BUTTON, NULL}, {260, 0, "pc_deposit"}, {270, B_BUTTON, NULL},
-    {330, A_BUTTON, NULL}, {480, B_BUTTON, NULL}, {540, B_BUTTON, NULL}, {660, 0, NULL},
+    {60, DPAD_DOWN, NULL}, {80, A_BUTTON, NULL}, {260, 0, "pc_deposit"}, {270, A_BUTTON, NULL},
+    {330, 0, "pc_deposit_menu"}, {340, A_BUTTON, NULL}, {400, 0, "pc_deposited"}, {460, B_BUTTON, NULL},
+    {520, B_BUTTON, NULL}, {580, A_BUTTON, NULL}, {720, B_BUTTON, NULL}, {780, B_BUTTON, NULL}, {900, 0, NULL},
 };
 static const struct Screen sScreens[] = {
     {"bag", OpenBag, sBag}, {"party", OpenParty, sParty}, {"summary", OpenSummary, sSummary},
@@ -196,6 +197,13 @@ u16 HalunaAutotest_Keys(u16 real)
     }
 
     case MODE_DONE:
+        {
+            u32 b, n = 0;
+            for (b = 0; b < IN_BOX_COUNT; b++)
+                if (GetBoxMonDataAt(HALUNA_BOX_EXTRA, b, MON_DATA_SPECIES) != SPECIES_NONE)
+                    n++;
+            LOG("EXTRA 1 holds %d (Raupy + deposited Pikachu = 2)", n);
+        }
         LOG("DONE");
         Exit(0);
         break;

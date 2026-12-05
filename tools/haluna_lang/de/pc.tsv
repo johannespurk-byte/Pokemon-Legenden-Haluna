@@ -1,7 +1,6 @@
 # PC (Pokemon storage system): main menu, box messages and box menus. Label<TAB>German.
 gText_JustOnePkmn	Du hast nur noch ein POKéMON dabei.
 gText_PartyFull	Dein Team ist voll!
-gText_Box	BOX
 =WITHDRAW POKéMON	POKéMON NEHMEN
 =Move POKéMON stored in BOXES to\nyour party.	POKéMON aus den BOXEN in dein\nTeam holen.
 =DEPOSIT POKéMON	POKéMON ABLEGEN
@@ -67,3 +66,4 @@ gPCText_Give	GEBEN
 =MACHINE	MASCHINE
 =SELECT	WÄHLEN
 =UNOVA	EINALL
+=Sent to {DYNAMIC 0}.	In {DYNAMIC 0} abgelegt.

@@ -111,6 +111,7 @@ enum {
     MSG_ITEM_IS_HELD,
     MSG_CHANGED_TO_ITEM,
     MSG_CANT_STORE_MAIL,
+    MSG_DEPOSITED_IN_BOX,   // Haluna
 };
 
 // IDs for how to resolve variables in the above messages
@@ -123,6 +124,7 @@ enum {
     MSG_VAR_RELEASE_MON_2, // Unused
     MSG_VAR_RELEASE_MON_3,
     MSG_VAR_ITEM_NAME,
+    MSG_VAR_DEPOSIT_BOX,    // Haluna: name of the box the mon was put in
 };
 
 // IDs for menu selection items. See SetMenuText, HandleMenuInput, etc
@@ -1059,6 +1061,7 @@ static const struct StorageMessage sMessages[] =
     [MSG_DEPOSIT_IN_WHICH_BOX]   = {COMPOUND_STRING("Deposit in which BOX?"),      MSG_VAR_NONE},
     [MSG_WAS_DEPOSITED]          = {COMPOUND_STRING("{DYNAMIC 0} was deposited."), MSG_VAR_MON_NAME_1},
     [MSG_BOX_IS_FULL]            = {COMPOUND_STRING("The BOX is full."),           MSG_VAR_NONE},
+    [MSG_DEPOSITED_IN_BOX]       = {COMPOUND_STRING("Sent to {DYNAMIC 0}."),       MSG_VAR_DEPOSIT_BOX},
     [MSG_RELEASE_POKE]           = {COMPOUND_STRING("Release this POKéMON?"),      MSG_VAR_NONE},
     [MSG_WAS_RELEASED]           = {COMPOUND_STRING("{DYNAMIC 0} was released."),  MSG_VAR_RELEASE_MON_1},
     [MSG_BYE_BYE]                = {COMPOUND_STRING("Bye-bye, {DYNAMIC 0}!"),      MSG_VAR_RELEASE_MON_3},
@@ -2879,6 +2882,30 @@ static void Task_WithdrawMon(u8 taskId)
     }
 }
 
+// Haluna: the box a deposited mon goes to: its region's box, else an EXTRA box, else any box
+// with room (BOXID_NONE_CHOSEN when all are full). Same order as CopyMonToPC.
+static u8 GetRegionDepositBox(void)
+{
+    struct BoxPokemon *mon = sIsMonBeingMoved ? &sStorage->movingMon.box : &gParties[B_TRAINER_PLAYER][sCursorPosition].box;
+    u32 target = HalunaRegionBoxOf(mon);
+    u32 i;
+
+    if (GetFirstFreeBoxSpot(target) != -1)
+        return target;
+    for (i = HALUNA_BOX_EXTRA; i < TOTAL_BOXES_COUNT; i++)
+    {
+        if (GetFirstFreeBoxSpot(i) != -1)
+            return i;
+    }
+    for (i = 0; i < HALUNA_BOX_EXTRA; i++)
+    {
+        if (GetFirstFreeBoxSpot(i) != -1)
+            return i;
+    }
+    return BOXID_NONE_CHOSEN;
+}
+
+// Haluna: no "Deposit in which BOX?" menu, the mon goes straight into its region's box
 static void Task_DepositMenu(u8 taskId)
 {
     u8 boxId;
@@ -2886,46 +2913,25 @@ static void Task_DepositMenu(u8 taskId)
     switch (sStorage->state)
     {
     case 0:
-        PrintMessage(MSG_DEPOSIT_IN_WHICH_BOX);
-        LoadChooseBoxMenuGfx(&sStorage->chooseBoxMenu, GFXTAG_CHOOSE_BOX_MENU, PALTAG_MISC_1, 3, FALSE);
-        CreateChooseBoxMenuSprites(sDepositBoxId);
-        sStorage->state++;
-        break;
-    case 1:
-        boxId = HandleChooseBoxMenuInput();
-        switch (boxId)
+        boxId = GetRegionDepositBox();
+        if (boxId != BOXID_NONE_CHOSEN && TryStorePartyMonInBox(boxId))
         {
-        case BOXID_NONE_CHOSEN:
-            break;
-        case BOXID_CANCELED:
-            ClearBottomWindow();
-            DestroyChooseBoxMenuSprites();
-            FreeChooseBoxMenu();
-            SetPokeStorageTask(Task_PokeStorageMain);
-            break;
-        default:
-            if (TryStorePartyMonInBox(boxId))
-            {
-                sDepositBoxId = boxId;
-                ClearBottomWindow();
-                DestroyChooseBoxMenuSprites();
-                FreeChooseBoxMenu();
-                sStorage->state = 2;
-            }
-            else
-            {
-                PrintMessage(MSG_BOX_IS_FULL);
-                sStorage->state = 4;
-            }
-            break;
+            sDepositBoxId = boxId;
+            PrintMessage(MSG_DEPOSITED_IN_BOX);
+            sStorage->state = 1;
+        }
+        else
+        {
+            PrintMessage(MSG_BOX_IS_FULL);
+            sStorage->state = 3;
         }
         break;
-    case 2:
+    case 1:
         CompactPartySlots();
         CompactPartySprites();
         sStorage->state++;
         break;
-    case 3:
+    case 2:
         if (GetNumPartySpritesCompacting() == 0)
         {
             ResetSelectionAfterDeposit();
@@ -2934,11 +2940,11 @@ static void Task_DepositMenu(u8 taskId)
             SetPokeStorageTask(Task_PokeStorageMain);
         }
         break;
-    case 4:
+    case 3:
         if (JOY_NEW(A_BUTTON | B_BUTTON | DPAD_ANY))
         {
-            PrintMessage(MSG_DEPOSIT_IN_WHICH_BOX);
-            sStorage->state = 1;
+            ClearBottomWindow();
+            SetPokeStorageTask(Task_PokeStorageMain);
         }
         break;
     }
@@ -4362,6 +4368,9 @@ static void PrintMessage(u8 id)
 
         *txtPtr = EOS;
         DynamicPlaceholderTextUtil_SetPlaceholderPtr(0, sStorage->itemName);
+        break;
+    case MSG_VAR_DEPOSIT_BOX:
+        DynamicPlaceholderTextUtil_SetPlaceholderPtr(0, GetBoxNamePtr(sDepositBoxId));
         break;
     }
 
