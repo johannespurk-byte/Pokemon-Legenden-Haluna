@@ -5453,7 +5453,7 @@ static const u8 sLangDe_5449[] = _("Möchtest du das Spiel sichern?");   // gTex
 static const u8 sLangDe_5450[] = _("Durch die spezielle Membran um seine Augen\nkann es seine Umgebung auch im Dunkeln\ndeutlich sehen.");   // =They move in groups of a few individuals.\nThanks to the sp
 static const u8 sLangDe_5451[] = _("Stärkt Puls-Attacken.");   // =Powers up pulse moves.
 static const u8 sLangDe_5452[] = _("Astralfragmente");   // ~Astral Barrage
-static const u8 sLangDe_5453[] = _("Erhöht Sp.-Angr.,\nwenn der Träger\nLaut-Attacken nutzt.");   // =Raises Sp. Atk if\nthe holder uses a\nsound-based move.
+static const u8 sLangDe_5453[] = _("Erhöht Sp.-Angr.,\nwenn der Träger eine\nLaut-Attacke nutzt.");   // =Raises Sp. Atk if\nthe holder uses a\nsound-based move.
 static const u8 sLangDe_5454[] = _("Prognose");   // ~Forecast
 static const u8 sLangDe_5455[] = _("Blendet den Gegner\nund senkt seine\nGenauigkeit.");   // =A held item that\ncasts a glare to\nreduce accuracy.
 static const u8 sLangDe_5456[] = _("Ein Wellness-Bad mit seinen Blüten hilft,\ndem Alltag zu entfliehen und gut zu\nentspannen. Bei vielen Menschen daher\näußerst beliebt.");   // =It attaches flowers to its nutritious\nvine. Baths prepared

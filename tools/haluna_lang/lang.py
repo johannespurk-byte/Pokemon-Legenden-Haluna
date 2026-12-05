@@ -442,11 +442,22 @@ def check(prefixes=None, slack=4):
     dex_keys = set()
     if os.path.exists(os.path.join(DE_DIR, "pokedex.tsv")):
         dex_keys = {x.split("\t", 1)[0] for x in open(os.path.join(DE_DIR, "pokedex.tsv"), encoding="utf-8") if "\t" in x}
+    battle_keys = set()   # texts printed through BattleStringExpandPlaceholders (auto-wrapped)
+    for f in glob.glob(os.path.join(DE_DIR, "battle_*.tsv")) + [os.path.join(DE_DIR, "system.tsv")]:
+        for x in open(f, encoding="utf-8"):
+            if "\t" in x and not x.startswith("#"):
+                k = x.split("\t", 1)[0]
+                if f.endswith("system.tsv") and not (k.startswith("sText_") and "Link" in k):
+                    continue   # system.tsv: only the link battle messages
+                battle_keys |= {k, "STRINGID_" + k}
+    battle_keys |= {l for l in de if l.startswith("STRINGID_")}
     for l, t in de.items():
         if l not in raw or l not in en or (prefixes and not any(l.startswith(x) for x in prefixes)):
             continue
         lines = lambda x: [y for y in re.split(r"\\[nlp]", x)]
         limit = max(width(y) for y in lines(en[l]))
+        if l in battle_keys and not re.search(r"\\[nl]", t):
+            continue   # battle messages without manual breaks: BreakStringAutomatic wraps them in the game
         if l in dex_keys:   # Pokedex entries use the whole 4-line window (wrapped by dex.py)
             limit = max(limit, DEX_WIDTH - slack)
         for y in lines(t):
