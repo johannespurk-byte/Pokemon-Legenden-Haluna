@@ -1,4 +1,5 @@
 #include "global.h"
+#include "haluna_battle_bg.h"
 #include "battle.h"
 #include "battle_anim.h"
 #include "battle_bg.h"
@@ -876,6 +877,14 @@ static void LoadBattleEnvironmentGfx(u16 environment)
     if (environment >= NELEMS(gBattleEnvironmentInfo))
         environment = BATTLE_ENVIRONMENT_PLAIN;  // If higher than the number of entries in gBattleEnvironmentInfo, use the default.
     // Copy to bg3
+    if (HalunaBattleBg_Get(environment) != NULL)   // Haluna: the island scenes
+    {
+        const struct HalunaBattleBg *bg = HalunaBattleBg_Get(environment);
+        DecompressDataWithHeaderVram(bg->tiles, (void *)(BG_CHAR_ADDR(2)));
+        DecompressDataWithHeaderVram(bg->tilemap, (void *)(BG_SCREEN_ADDR(26)));
+        LoadPalette(bg->palette, BG_PLTT_ID(2), 3 * PLTT_SIZE_4BPP);
+        return;
+    }
     DecompressDataWithHeaderVram(gBattleEnvironmentInfo[environment].background.tileset, (void *)(BG_CHAR_ADDR(2)));
     DecompressDataWithHeaderVram(gBattleEnvironmentInfo[environment].background.tilemap, (void *)(BG_SCREEN_ADDR(26)));
     LoadPalette(gBattleEnvironmentInfo[environment].palette, BG_PLTT_ID(2), 3 * PLTT_SIZE_4BPP);
@@ -883,8 +892,23 @@ static void LoadBattleEnvironmentGfx(u16 environment)
 
 // Loads the entry associated with the battle environment.
 // This can be the grass moving on the screen at the start of a wild encounter in tall grass.
+// Haluna: TRUE when the island strip of the scene is loaded for the battle intro
+EWRAM_DATA bool8 gHalunaIntroStrip = FALSE;
+static EWRAM_DATA bool8 sHalunaStripOnly = FALSE;
+
 static void LoadBattleEnvironmentEntryGfx(u16 environment)
 {
+    const struct HalunaBattleBg *haluna = HalunaBattleBg_Get(environment);
+
+    gHalunaIntroStrip = (haluna != NULL);
+    if (haluna != NULL)
+    {
+        DecompressDataWithHeaderVram(haluna->entryTiles, (void *)BG_CHAR_ADDR(1));
+        DecompressDataWithHeaderVram(haluna->entryTilemap, (void *)BG_SCREEN_ADDR(28));
+        return;
+    }
+    if (sHalunaStripOnly)
+        return;
     if (environment >= NELEMS(gBattleEnvironmentInfo))
         environment = BATTLE_ENVIRONMENT_PLAIN;
     // Copy to bg1
@@ -1260,6 +1284,7 @@ void InitLinkBattleVsScreen(u8 taskId)
 
 void DrawBattleEntryBackground(void)
 {
+    gHalunaIntroStrip = FALSE;
     if (gBattleTypeFlags & BATTLE_TYPE_LINK)
     {
         DecompressDataWithHeaderVram(gBattleVSFrame_Gfx, (void *)(BG_CHAR_ADDR(1)));
@@ -1321,6 +1346,18 @@ void DrawBattleEntryBackground(void)
     }
 }
 
+// Haluna: with the fast intro (no slide) only the island strip is loaded, the short Haluna intro shows it
+void DrawHalunaBattleEntryStrip(void)
+{
+    gHalunaIntroStrip = FALSE;
+    if (gBattleTypeFlags & (BATTLE_TYPE_LINK | BATTLE_TYPE_FRONTIER | BATTLE_TYPE_RECORDED_LINK
+                          | BATTLE_TYPE_EREADER_TRAINER | BATTLE_TYPE_INGAME_PARTNER))
+        return;
+    sHalunaStripOnly = TRUE;
+    DrawBattleEntryBackground();
+    sHalunaStripOnly = FALSE;
+}
+
 bool8 LoadChosenBattleElement(u8 caseId)
 {
     bool8 ret = FALSE;
@@ -1338,13 +1375,22 @@ bool8 LoadChosenBattleElement(u8 caseId)
         LoadPalette(gBattleTextboxPalette, BG_PLTT_ID(0), 2 * PLTT_SIZE_4BPP);
         break;
     case 3:
-        DecompressDataWithHeaderVram(gBattleEnvironmentInfo[GetBattleEnvironmentOverride()].background.tileset, (void *)(BG_CHAR_ADDR(2)));
+        if (HalunaBattleBg_Get(GetBattleEnvironmentOverride()) != NULL)
+            DecompressDataWithHeaderVram(HalunaBattleBg_Get(GetBattleEnvironmentOverride())->tiles, (void *)(BG_CHAR_ADDR(2)));
+        else
+            DecompressDataWithHeaderVram(gBattleEnvironmentInfo[GetBattleEnvironmentOverride()].background.tileset, (void *)(BG_CHAR_ADDR(2)));
         break;
     case 4:
-        DecompressDataWithHeaderVram(gBattleEnvironmentInfo[GetBattleEnvironmentOverride()].background.tilemap, (void *)(BG_SCREEN_ADDR(26)));
+        if (HalunaBattleBg_Get(GetBattleEnvironmentOverride()) != NULL)
+            DecompressDataWithHeaderVram(HalunaBattleBg_Get(GetBattleEnvironmentOverride())->tilemap, (void *)(BG_SCREEN_ADDR(26)));
+        else
+            DecompressDataWithHeaderVram(gBattleEnvironmentInfo[GetBattleEnvironmentOverride()].background.tilemap, (void *)(BG_SCREEN_ADDR(26)));
         break;
     case 5:
-        LoadPalette(gBattleEnvironmentInfo[GetBattleEnvironmentOverride()].palette, BG_PLTT_ID(2), 3 * PLTT_SIZE_4BPP);
+        if (HalunaBattleBg_Get(GetBattleEnvironmentOverride()) != NULL)
+            LoadPalette(HalunaBattleBg_Get(GetBattleEnvironmentOverride())->palette, BG_PLTT_ID(2), 3 * PLTT_SIZE_4BPP);
+        else
+            LoadPalette(gBattleEnvironmentInfo[GetBattleEnvironmentOverride()].palette, BG_PLTT_ID(2), 3 * PLTT_SIZE_4BPP);
         break;
     case 6:
         LoadBattleMenuWindowGfx();

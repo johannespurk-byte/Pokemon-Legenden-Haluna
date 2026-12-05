@@ -1,4 +1,5 @@
 #include "global.h"
+#include "haluna_battle_transition.h"
 #include "battle.h"
 #include "battle_transition.h"
 #include "battle_transition_frontier.h"
@@ -383,6 +384,8 @@ static const TaskFunc sTasks_Main[B_TRANSITION_COUNT] =
     [B_TRANSITION_FRONTIER_CIRCLES_CROSS_IN_SEQ] = Task_FrontierCirclesCrossInSeq,
     [B_TRANSITION_FRONTIER_CIRCLES_ASYMMETRIC_SPIRAL_IN_SEQ] = Task_FrontierCirclesAsymmetricSpiralInSeq,
     [B_TRANSITION_FRONTIER_CIRCLES_SYMMETRIC_SPIRAL_IN_SEQ] = Task_FrontierCirclesSymmetricSpiralInSeq,
+    [B_TRANSITION_HALUNA_WAVE] = Task_HalunaWave,
+    [B_TRANSITION_HALUNA_HIBISCUS] = Task_HalunaHibiscus,
 };
 
 static const TransitionStateFunc sTaskHandlers[] =

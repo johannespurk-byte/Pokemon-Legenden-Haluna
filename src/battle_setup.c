@@ -107,18 +107,20 @@ EWRAM_DATA static u8 sNoOfPossibleTrainerRetScripts = 0;
 // Otherwise, the second transition is used.
 static const u8 sBattleTransitionTable_Wild[][2] =
 {
-    [TRANSITION_TYPE_NORMAL] = {B_TRANSITION_SLICE,          B_TRANSITION_WHITE_BARS_FADE},
+    // Haluna: wild Pokémon outside and on the water come in with a breaking wave
+    [TRANSITION_TYPE_NORMAL] = {B_TRANSITION_HALUNA_WAVE,    B_TRANSITION_HALUNA_WAVE},
     [TRANSITION_TYPE_CAVE]   = {B_TRANSITION_CLOCKWISE_WIPE, B_TRANSITION_GRID_SQUARES},
     [TRANSITION_TYPE_FLASH]  = {B_TRANSITION_BLUR,           B_TRANSITION_GRID_SQUARES},
-    [TRANSITION_TYPE_WATER]  = {B_TRANSITION_WAVE,           B_TRANSITION_RIPPLE},
+    [TRANSITION_TYPE_WATER]  = {B_TRANSITION_HALUNA_WAVE,    B_TRANSITION_RIPPLE},
 };
 
 static const u8 sBattleTransitionTable_Trainer[][2] =
 {
-    [TRANSITION_TYPE_NORMAL] = {B_TRANSITION_POKEBALLS_TRAIL, B_TRANSITION_ANGLED_WIPES},
+    // Haluna: trainers come in with an opening hibiscus blossom
+    [TRANSITION_TYPE_NORMAL] = {B_TRANSITION_HALUNA_HIBISCUS, B_TRANSITION_HALUNA_HIBISCUS},
     [TRANSITION_TYPE_CAVE]   = {B_TRANSITION_SHUFFLE,         B_TRANSITION_BIG_POKEBALL},
     [TRANSITION_TYPE_FLASH]  = {B_TRANSITION_BLUR,            B_TRANSITION_GRID_SQUARES},
-    [TRANSITION_TYPE_WATER]  = {B_TRANSITION_SWIRL,           B_TRANSITION_RIPPLE},
+    [TRANSITION_TYPE_WATER]  = {B_TRANSITION_HALUNA_HIBISCUS, B_TRANSITION_RIPPLE},
 };
 
 // Battle Frontier (excluding Pyramid and Dome, which have their own tables below)

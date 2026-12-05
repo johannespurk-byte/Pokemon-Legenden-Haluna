@@ -146,9 +146,43 @@ def render(d):
                         c = color(pal, 256 + (v if bpp8 else palno * 16 + v))
                         put(x, y, p * 2 + 0.5 + i * 0.0001, c)   # lower OAM index = smaller value = in front
 
+    pix = [[out[y][x] or backdrop for x in range(W)] for y in range(H)]
+    if "win" in d:
+        apply_windows(d, pix, reg, backdrop)
     im = Image.new("RGB", (W, H))
-    im.putdata([out[y][x] or backdrop for y in range(H) for x in range(W)])
+    im.putdata([pix[y][x] for y in range(H) for x in range(W)])
     return im
+
+
+def apply_windows(d, pix, reg, backdrop):
+    """Windows from a "win" dump (WIN0H, WIN1H per scanline, as the Haluna transitions set them).
+    Simplified: a window either shows the layers or only the backdrop, and its colour effect
+    (lighten/darken by BLDY) is applied to the whole pixel."""
+    win, dispcnt, winin, winout = d["win"], reg(0), reg(0x48), reg(0x4A)
+    bldcnt, bldy = reg(0x50), min(16, reg(0x54) & 31)
+    effect = (bldcnt >> 6) & 3
+    for y in range(H):
+        spans = []
+        for k in range(2):
+            if dispcnt & (0x2000 << k):
+                h = u16(win, (y * 2 + k) * 2)
+                spans.append((h >> 8, h & 0xFF, (winin >> (8 * k)) & 0x3F))
+            else:
+                spans.append(None)
+        for x in range(W):
+            mask = winout & 0x3F
+            for sp in spans:
+                if sp and sp[0] <= x < sp[1]:
+                    mask = sp[2]
+                    break
+            if not mask & 0x1F:
+                pix[y][x] = backdrop
+            if mask & 0x20 and effect in (2, 3):
+                r, g, b = pix[y][x]
+                if effect == 2:
+                    pix[y][x] = tuple(c + (255 - c) * bldy // 16 for c in (r, g, b))
+                else:
+                    pix[y][x] = tuple(c - c * bldy // 16 for c in (r, g, b))
 
 
 def main():

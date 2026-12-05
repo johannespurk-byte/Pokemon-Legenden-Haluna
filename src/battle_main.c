@@ -11,6 +11,7 @@
 #include "battle_hold_effects.h"
 #include "battle_interface.h"
 #include "battle_main.h"
+#include "haluna_battle_bg.h"
 #include "battle_message.h"
 #include "battle_pyramid.h"
 #include "battle_scripts.h"
@@ -576,6 +577,10 @@ static void CB2_InitBattleInternal(void)
     ResetTasks();
     if (B_FAST_INTRO_NO_SLIDE == FALSE && !gTestRunnerHeadless)
         DrawBattleEntryBackground();
+    else if (!gTestRunnerHeadless)
+        DrawHalunaBattleEntryStrip();
+    else
+        gHalunaIntroStrip = FALSE;
     FreeAllSpritePalettes();
     gReservedSpritePaletteCount = MAX_BATTLERS_COUNT;
     SetVBlankCallback(VBlankCB_Battle);

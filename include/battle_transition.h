@@ -61,6 +61,8 @@ enum BattleTransition
     B_TRANSITION_FRONTIER_CIRCLES_CROSS_IN_SEQ,
     B_TRANSITION_FRONTIER_CIRCLES_ASYMMETRIC_SPIRAL_IN_SEQ,
     B_TRANSITION_FRONTIER_CIRCLES_SYMMETRIC_SPIRAL_IN_SEQ,
+    B_TRANSITION_HALUNA_WAVE,       // Haluna: wild battles, a breaking wave
+    B_TRANSITION_HALUNA_HIBISCUS,   // Haluna: trainer battles, an opening hibiscus blossom
     B_TRANSITION_COUNT
 };
 

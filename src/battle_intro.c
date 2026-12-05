@@ -6,6 +6,7 @@
 #include "battle_setup.h"
 #include "bg.h"
 #include "gpu_regs.h"
+#include "haluna_battle_bg.h"
 #include "main.h"
 #include "scanline_effect.h"
 #include "task.h"
@@ -20,6 +21,7 @@ void BattleIntroSlide3(u8);
 static void BattleIntroSlideLink(u8);
 static void BattleIntroSlidePartner(u8);
 static void BattleIntroNoSlide(u8);
+static void BattleIntroHaluna(u8);
 
 #define tState data[0]
 #define tEnvironment data[1]
@@ -39,6 +41,10 @@ void HandleIntroSlide(u8 environment)
     else if (gBattleTypeFlags & BATTLE_TYPE_FRONTIER)
     {
         taskId = CreateTask(BattleIntroSlide3, 0);
+    }
+    else if (gHalunaIntroStrip)
+    {
+        taskId = CreateTask(BattleIntroHaluna, 0);    // Haluna: the island strip rushes past
     }
     else
     {
@@ -114,6 +120,54 @@ static void BattleIntroNoSlide(u8 taskId)
         SetGpuReg(REG_OFFSET_BG2CNT, BGCNT_PRIORITY(0) | BGCNT_CHARBASE(0) | BGCNT_16COLOR | BGCNT_SCREENBASE(30) | BGCNT_TXT512x256);
         break;
     case 4:
+        BattleIntroSlideEnd(taskId);
+        break;
+    }
+}
+
+// Haluna: a short intro (about as long as the fast one without a slide). The screen opens quickly,
+// the island strip of the scene rushes past in the foreground and then sinks away.
+static void BattleIntroHaluna(u8 taskId)
+{
+    struct Task *task = &gTasks[taskId];
+
+    gBattle_BG1_X += 6;
+    switch (task->tState)
+    {
+    case 0:
+        gIntroSlideFlags &= ~1;
+        task->tState++;
+        break;
+    case 1:
+        SetGpuReg(REG_OFFSET_WININ, WININ_WIN0_BG_ALL | WININ_WIN0_OBJ | WININ_WIN0_CLR);
+        gScanlineEffect.state = 3;
+        task->tState++;
+        break;
+    case 2:
+        gBattle_WIN0V -= 0x3FC;
+        if ((gBattle_WIN0V & 0xFF00) == 0)
+        {
+            task->data[2] = 12;
+            task->tState++;
+        }
+        break;
+    case 3:
+        if (task->data[2] != 0)
+            task->data[2]--;
+        else if (gBattle_BG1_Y != (u16)(-56))
+            gBattle_BG1_Y -= 4;
+        else
+            task->tState++;
+        break;
+    case 4:
+        CpuFill32(0, (void *)BG_SCREEN_ADDR(28), BG_SCREEN_SIZE);
+        SetBgAttribute(1, BG_ATTR_CHARBASEINDEX, 0);
+        SetBgAttribute(2, BG_ATTR_CHARBASEINDEX, 0);
+        SetGpuReg(REG_OFFSET_BG1CNT, BGCNT_PRIORITY(0) | BGCNT_CHARBASE(0) | BGCNT_16COLOR | BGCNT_SCREENBASE(28) | BGCNT_TXT256x512);
+        SetGpuReg(REG_OFFSET_BG2CNT, BGCNT_PRIORITY(0) | BGCNT_CHARBASE(0) | BGCNT_16COLOR | BGCNT_SCREENBASE(30) | BGCNT_TXT512x256);
+        task->tState++;
+        break;
+    case 5:
         BattleIntroSlideEnd(taskId);
         break;
     }
