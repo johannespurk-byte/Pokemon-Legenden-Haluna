@@ -2062,6 +2062,7 @@ LIANENDORF_SCRIPTS = """HalunaLianendorf_MapScripts::
 
 HalunaLianendorf_OnTransition:
 	setflag FLAG_VISITED_HALUNA_LIANENDORF
+	call HalunaStory_Lianendorf_Treasure
 	end
 
 HalunaLianendorf_EventScript_TownSign::
@@ -2229,6 +2230,7 @@ DUENENPOSTEN_SCRIPTS = """HalunaDuenenposten_MapScripts::
 
 HalunaDuenenposten_OnTransition:
 	setflag FLAG_VISITED_HALUNA_DUENENPOSTEN
+	call HalunaStory_Duenenposten_Treasure
 	end
 
 HalunaDuenenposten_EventScript_TownSign::
@@ -2769,6 +2771,7 @@ def salzhoehle_kammer():
 
 
 KAMMER_SCRIPTS = """HalunaSalzhoehle_Kristallkammer_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, HalunaStory_Kammer_OnTransition
 	.byte 0
 
 HalunaSalzhoehleKammer_EventScript_Scientist::

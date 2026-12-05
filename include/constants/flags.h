@@ -101,7 +101,7 @@
 #define FLAG_HALUNA_MET_CELESTEELA 0x4C // Haluna post-game story 2: Celesteela on the Sternenatoll caught or beaten
 #define FLAG_HALUNA_MET_GROUDON 0x4D // Haluna post-game story 3: Groudon in the Glutkrater caught or beaten
 #define FLAG_HALUNA_MET_RAYQUAZA 0x4E // Haluna post-game story 3: Rayquaza on the Himmelspfad caught or beaten
-#define FLAG_UNUSED_0x04F    0x4F // Unused Flag
+#define FLAG_HALUNA_MET_DIANCIE 0x4F // Haluna post-game story 4: Diancie in the Kristallkammer caught or beaten
 
 // Scripts
 #define FLAG_HIDE_SKY_PILLAR_TOP_RAYQUAZA_STILL  0x50

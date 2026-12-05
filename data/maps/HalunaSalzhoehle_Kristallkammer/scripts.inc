@@ -1,4 +1,5 @@
 HalunaSalzhoehle_Kristallkammer_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, HalunaStory_Kammer_OnTransition
 	.byte 0
 
 HalunaSalzhoehleKammer_EventScript_Scientist::

@@ -643,6 +643,12 @@ GOALS = [
     ("Legend 14: Draco beaten on the Sky Path", lambda s, m: s.var("VAR_HALUNA_LEGEND") >= 2),
     ("Legend 14: Rayquaza", lambda s, m: "FLAG_HALUNA_MET_RAYQUAZA" in s.flags),
     ("Legend 15: Aurelia beaten in the Pearl Hall", lambda s, m: s.var("VAR_HALUNA_LEGEND") >= 3),
+    ("Treasure: map piece from Marina", lambda s, m: s.var("VAR_HALUNA_TREASURE") >= 1),
+    ("Treasure 16: Silas beaten in Dune Post", lambda s, m: s.var("VAR_HALUNA_TREASURE") >= 2),
+    ("Treasure 17: Flora beaten in Vineville", lambda s, m: s.var("VAR_HALUNA_TREASURE") >= 3),
+    ("Treasure 18: Silas beaten in the Crystal Chamber", lambda s, m: s.var("VAR_HALUNA_TREASURE") >= 4),
+    ("Treasure 18: Diancite", lambda s, m: "ITEM_DIANCITE" in s.items),
+    ("Treasure 18: Diancie", lambda s, m: "FLAG_HALUNA_MET_DIANCIE" in s.flags),
 ]
 
 

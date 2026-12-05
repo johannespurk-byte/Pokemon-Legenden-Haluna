@@ -78,6 +78,20 @@
       "script": "HalunaStory_Lianendorf_Jonah",
       "flag": "FLAG_HALUNA_JONAH_3",
       "local_id": "LOCALID_HALUNA_LIANENDORF_JONAH"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_WATTSON",
+      "x": 18,
+      "y": 20,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "HalunaStory_Treasure_Flora",
+      "flag": "FLAG_TEMP_1A",
+      "local_id": "LOCALID_HALUNA_TREASURE_FLORA"
     }
   ],
   "warp_events": [

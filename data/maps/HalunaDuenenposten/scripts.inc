@@ -4,6 +4,7 @@ HalunaDuenenposten_MapScripts::
 
 HalunaDuenenposten_OnTransition:
 	setflag FLAG_VISITED_HALUNA_DUENENPOSTEN
+	call HalunaStory_Duenenposten_Treasure
 	end
 
 HalunaDuenenposten_EventScript_TownSign::

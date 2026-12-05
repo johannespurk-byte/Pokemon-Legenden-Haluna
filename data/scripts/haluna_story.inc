@@ -569,7 +569,24 @@ HalunaStory_Atoll_GrauwalHint::
 	end
 
 HalunaStory_Atoll_Marina::
-	msgbox HalunaStory_Atoll_Text_Marina, MSGBOX_NPC
+	lock
+	faceplayer
+	goto_if_ne VAR_HALUNA_LEGEND, 3, HalunaStory_Atoll_MarinaPlain
+	goto_if_ne VAR_HALUNA_TREASURE, 0, HalunaStory_Atoll_MarinaHunt
+	msgbox HalunaStory_Treasure_Text_MarinaStart, MSGBOX_DEFAULT
+	setvar VAR_HALUNA_TREASURE, 1
+	release
+	end
+
+HalunaStory_Atoll_MarinaHunt::
+	goto_if_eq VAR_HALUNA_TREASURE, 4, HalunaStory_Atoll_MarinaPlain
+	msgbox HalunaStory_Treasure_Text_MarinaHint, MSGBOX_DEFAULT
+	release
+	end
+
+HalunaStory_Atoll_MarinaPlain::
+	msgbox HalunaStory_Atoll_Text_Marina, MSGBOX_DEFAULT
+	release
 	end
 
 HalunaStory_Atoll_Text_Grauwal:
@@ -1493,4 +1510,195 @@ HalunaStory_Legend_Text_AureliaDefeat:
 HalunaStory_Legend_Text_AureliaAfter:
 	.string "AURELIA: The archipelago is in good\n"
 	.string "hands. Take this as a sign of my\l"
-	.string "respect.$"
+	.string "respect.\p"
+	.string "Oh, and MARINA on Star Atoll was\n"
+	.string "looking for you. Something about an\l"
+	.string "old map…$"
+@ ---------------------------------------------------------------- Post-Game Kapitel 16-18: Die Schatzkarte
+@ Graywhale's old treasure map in three pieces. VAR_HALUNA_TREASURE: 0 Marina, 1 Duenenposten, 2 Lianendorf,
+@ 3 Kristallkammer, 4 done. FLAG_TEMP_1A hides the chapter's person, FLAG_TEMP_1B Diancie (maps' OnTransition).
+HalunaStory_HideTreasurePerson::
+	setflag FLAG_TEMP_1A
+	return
+
+HalunaStory_HideTreasureMon::
+	setflag FLAG_TEMP_1B
+	return
+
+HalunaStory_Duenenposten_Treasure::
+	call_if_ne VAR_HALUNA_TREASURE, 1, HalunaStory_HideTreasurePerson
+	return
+
+HalunaStory_Lianendorf_Treasure::
+	call_if_ne VAR_HALUNA_TREASURE, 2, HalunaStory_HideTreasurePerson
+	return
+
+HalunaStory_Kammer_OnTransition::
+	call_if_ne VAR_HALUNA_TREASURE, 3, HalunaStory_HideTreasurePerson
+	call_if_lt VAR_HALUNA_TREASURE, 4, HalunaStory_HideTreasureMon
+	call_if_set FLAG_HALUNA_MET_DIANCIE, HalunaStory_HideTreasureMon
+	end
+
+HalunaStory_Treasure_Silas1::
+	lock
+	faceplayer
+	msgbox HalunaStory_Treasure_Text_Silas1Intro, MSGBOX_DEFAULT
+	trainerbattle_no_intro TRAINER_WALLY_VR_2, HalunaStory_Treasure_Text_Silas1Defeat
+	msgbox HalunaStory_Treasure_Text_Silas1After, MSGBOX_DEFAULT
+	playfanfare MUS_OBTAIN_ITEM
+	msgbox HalunaStory_Treasure_Text_Silas1Piece, MSGBOX_DEFAULT
+	waitfanfare
+	closemessage
+	fadescreen FADE_TO_BLACK
+	removeobject LOCALID_HALUNA_TREASURE_SILAS_1
+	setflag FLAG_TEMP_1A
+	setvar VAR_HALUNA_TREASURE, 2
+	fadescreen FADE_FROM_BLACK
+	release
+	end
+
+HalunaStory_Treasure_Flora::
+	lock
+	faceplayer
+	msgbox HalunaStory_Treasure_Text_FloraIntro, MSGBOX_DEFAULT
+	trainerbattle_no_intro TRAINER_WATTSON_2, HalunaStory_Treasure_Text_FloraDefeat
+	msgbox HalunaStory_Treasure_Text_FloraAfter, MSGBOX_DEFAULT
+	playfanfare MUS_OBTAIN_ITEM
+	msgbox HalunaStory_Treasure_Text_FloraPiece, MSGBOX_DEFAULT
+	waitfanfare
+	closemessage
+	fadescreen FADE_TO_BLACK
+	removeobject LOCALID_HALUNA_TREASURE_FLORA
+	setflag FLAG_TEMP_1A
+	setvar VAR_HALUNA_TREASURE, 3
+	fadescreen FADE_FROM_BLACK
+	release
+	end
+
+HalunaStory_Treasure_Silas2::
+	lock
+	faceplayer
+	msgbox HalunaStory_Treasure_Text_Silas2Intro, MSGBOX_DEFAULT
+	trainerbattle_no_intro TRAINER_WALLY_VR_3, HalunaStory_Treasure_Text_Silas2Defeat
+	msgbox HalunaStory_Treasure_Text_Silas2After, MSGBOX_DEFAULT
+	giveitem ITEM_DIANCITE
+	closemessage
+	fadescreen FADE_TO_BLACK
+	removeobject LOCALID_HALUNA_TREASURE_SILAS_2
+	setflag FLAG_TEMP_1A
+	setvar VAR_HALUNA_TREASURE, 4
+	clearflag FLAG_TEMP_1B
+	addobject LOCALID_HALUNA_TREASURE_DIANCIE
+	fadescreen FADE_FROM_BLACK
+	msgbox HalunaStory_Treasure_Text_Silas2Appears, MSGBOX_DEFAULT
+	release
+	end
+
+HalunaStory_Treasure_Diancie::
+	lock
+	waitse
+	playmoncry SPECIES_DIANCIE, CRY_MODE_ENCOUNTER
+	delay 40
+	waitmoncry
+	setwildbattle SPECIES_DIANCIE, 70
+	setflag FLAG_SYS_CTRL_OBJ_DELETE
+	dowildbattle
+	clearflag FLAG_SYS_CTRL_OBJ_DELETE
+	specialvar VAR_RESULT, GetBattleOutcome
+	goto_if_eq VAR_RESULT, B_OUTCOME_RAN, HalunaStory_Rift_BeastStay
+	goto_if_eq VAR_RESULT, B_OUTCOME_PLAYER_TELEPORTED, HalunaStory_Rift_BeastStay
+	setflag FLAG_HALUNA_MET_DIANCIE
+	goto Common_EventScript_RemoveStaticPokemon
+	end
+
+HalunaStory_Treasure_Text_MarinaStart:
+	.string "MARINA: {PLAYER}! I heard you even\n"
+	.string "beat AURELIA. You're the right one!\p"
+	.string "While cleaning the Captain's old ship,\n"
+	.string "I found this: a treasure map!\p"
+	.string "It leads to the CRYSTAL HEART, a\n"
+	.string "treasure deep in the Salt Cave.\p"
+	.string "But the map was torn into three\n"
+	.string "pieces. This is only the first one.\p"
+	.string "A treasure hunter called SILAS bought\n"
+	.string "the second piece. He's digging in\l"
+	.string "Dune Post right now.\p"
+	.string "Find the other pieces before he does!$"
+
+HalunaStory_Treasure_Text_MarinaHint:
+	.string "MARINA: How is the treasure hunt\n"
+	.string "going? The Captain is so curious!$"
+
+HalunaStory_Treasure_Text_Silas1Intro:
+	.string "SILAS: Huh? Another treasure hunter?\p"
+	.string "I'm SILAS. I've dug up ruins on every\n"
+	.string "island of the archipelago.\p"
+	.string "You have the first map piece? And I\n"
+	.string "have the second. Let's battle for it!\l"
+	.string "Winner takes both!$"
+
+HalunaStory_Treasure_Text_Silas1Defeat:
+	.string "Buried by my own sandstorm…$"
+
+HalunaStory_Treasure_Text_Silas1After:
+	.string "SILAS: A deal is a deal. Here's my\n"
+	.string "piece of the map.\p"
+	.string "The third piece is kept by the Island\n"
+	.string "Queen of Vineville. She'll never give\l"
+	.string "it to me…\p"
+	.string "But I'm not giving up! See you at the\n"
+	.string "treasure, rival!$"
+
+HalunaStory_Treasure_Text_Silas1Piece:
+	.string "{PLAYER} received the second\n"
+	.string "map piece!$"
+
+HalunaStory_Treasure_Text_FloraIntro:
+	.string "FLORA: You're looking for the CRYSTAL\n"
+	.string "HEART too?\p"
+	.string "My grandmother hid the last map piece\n"
+	.string "in the roots of the oldest tree.\p"
+	.string "The treasure is no gold. It's a living\n"
+	.string "being that must be protected.\p"
+	.string "I'll only give the piece to someone\n"
+	.string "whose heart is as strong as a jungle\l"
+	.string "tree. Show me!$"
+
+HalunaStory_Treasure_Text_FloraDefeat:
+	.string "Your roots run deep, CHAMPION.$"
+
+HalunaStory_Treasure_Text_FloraAfter:
+	.string "FLORA: Take the last piece. With all\n"
+	.string "three, the way is clear: the Crystal\l"
+	.string "Chamber of the Salt Cave.\p"
+	.string "But hurry. A man with a shovel ran\n"
+	.string "past here this morning…$"
+
+HalunaStory_Treasure_Text_FloraPiece:
+	.string "{PLAYER} received the third\n"
+	.string "map piece!\p"
+	.string "The map is complete!$"
+
+HalunaStory_Treasure_Text_Silas2Intro:
+	.string "SILAS: So you came after all!\p"
+	.string "I didn't need the map. I just dug\n"
+	.string "until I hit crystal!\p"
+	.string "Something is glowing behind this wall.\n"
+	.string "The CRYSTAL HEART!\p"
+	.string "One last battle, rival. Whoever wins\n"
+	.string "gets to see it first!$"
+
+HalunaStory_Treasure_Text_Silas2Defeat:
+	.string "My shovel… is shaking.$"
+
+HalunaStory_Treasure_Text_Silas2After:
+	.string "SILAS: You win. And to be honest…\p"
+	.string "When I saw the glow, I knew it's no\n"
+	.string "treasure to sell.\p"
+	.string "I found this stone in the crystal.\n"
+	.string "I think it belongs with the heart.\l"
+	.string "Take it.$"
+
+HalunaStory_Treasure_Text_Silas2Appears:
+	.string "The crystal wall cracks open… A\n"
+	.string "sparkling Pokémon floats out!$"

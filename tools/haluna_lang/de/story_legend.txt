@@ -29,4 +29,4 @@ HalunaStory_Legend_Text_AureliaDefeat
 Die Legende war also doch wahr.
 
 HalunaStory_Legend_Text_AureliaAfter
-AURELIA: Der Archipel ist in guten Händen. Nimm das als Zeichen meines Respekts.
+AURELIA: Der Archipel ist in guten Händen. Nimm das als Zeichen meines Respekts.\pÜbrigens hat MARINA am Sternenatoll nach dir gesucht. Es ging um eine alte Karte…

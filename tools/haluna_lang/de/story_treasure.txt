@@ -1,0 +1,41 @@
+HalunaStory_Treasure_Text_MarinaStart
+MARINA: {PLAYER}! Ich hab gehört, du hast sogar AURELIA besiegt. Dann bist du genau richtig!\pBeim Aufräumen auf dem alten Schiff des Captains habe ich das gefunden: eine Schatzkarte!\pSie führt zum KRISTALLHERZ, einem Schatz tief in der Salzhöhle.\pAber die Karte wurde in drei Stücke gerissen. Das hier ist nur das erste.\pEin Schatzjäger namens SILAS hat das zweite Stück gekauft. Er gräbt gerade in Dünenposten.\pFinde die anderen Stücke, bevor er es tut!
+
+HalunaStory_Treasure_Text_MarinaHint
+MARINA: Wie läuft die Schatzsuche? Der Captain ist so neugierig!
+
+HalunaStory_Treasure_Text_Silas1Intro
+SILAS: Hm? Noch ein Schatzjäger?\pIch bin SILAS. Ich habe auf jeder Insel des Archipels Ruinen ausgegraben.\pDu hast das erste Kartenstück? Und ich das zweite. Kämpfen wir darum! Der Sieger bekommt beide!
+
+HalunaStory_Treasure_Text_Silas1Defeat
+Begraben von meinem eigenen Sandsturm…
+
+HalunaStory_Treasure_Text_Silas1After
+SILAS: Abgemacht ist abgemacht. Hier ist mein Stück der Karte.\pDas dritte Stück hütet die Inselkönigin von Lianendorf. Mir gibt sie es nie…\pAber ich gebe nicht auf! Wir sehen uns beim Schatz, Rivale!
+
+HalunaStory_Treasure_Text_Silas1Piece
+{PLAYER} erhält das zweite Kartenstück!
+
+HalunaStory_Treasure_Text_FloraIntro
+FLORA: Du suchst auch das KRISTALLHERZ?\pMeine Großmutter hat das letzte Kartenstück in den Wurzeln des ältesten Baums versteckt.\pDer Schatz ist kein Gold. Er ist ein Lebewesen, das beschützt werden muss.\pIch gebe das Stück nur jemandem, dessen Herz so stark ist wie ein Dschungelbaum. Zeig es mir!
+
+HalunaStory_Treasure_Text_FloraDefeat
+Deine Wurzeln reichen tief, CHAMPION.
+
+HalunaStory_Treasure_Text_FloraAfter
+FLORA: Nimm das letzte Stück. Mit allen dreien ist der Weg klar: die Kristallkammer der Salzhöhle.\pAber beeil dich. Heute Morgen ist ein Mann mit einer Schaufel hier vorbeigerannt…
+
+HalunaStory_Treasure_Text_FloraPiece
+{PLAYER} erhält das dritte Kartenstück!\pDie Karte ist vollständig!
+
+HalunaStory_Treasure_Text_Silas2Intro
+SILAS: Du bist also doch gekommen!\pIch brauchte die Karte gar nicht. Ich habe einfach gegraben, bis ich auf Kristall gestoßen bin!\pHinter dieser Wand leuchtet etwas. Das KRISTALLHERZ!\pEin letzter Kampf, Rivale. Wer gewinnt, darf es zuerst sehen!
+
+HalunaStory_Treasure_Text_Silas2Defeat
+Meine Schaufel… zittert.
+
+HalunaStory_Treasure_Text_Silas2After
+SILAS: Du hast gewonnen. Und ehrlich gesagt…\pAls ich das Leuchten sah, wusste ich: Das ist kein Schatz zum Verkaufen.\pDiesen Stein habe ich im Kristall gefunden. Ich glaube, er gehört zum Herz. Nimm ihn.
+
+HalunaStory_Treasure_Text_Silas2Appears
+Die Kristallwand bricht auf… Ein funkelndes Pokémon schwebt heraus!

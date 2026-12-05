@@ -9,6 +9,7 @@ Die Story wird Kapitel für Kapitel eingebaut. Fortschritt steht in `VAR_HALUNA_
   - Er nimmt das Alola-Pokémon mit Typvorteil gegen deinen Starter. Hast du Pflanze gewählt, nimmt er Flamiau, bei Feuer Robball, bei Wasser Bauz.
   - Er kämpft fünfmal mit dir, im Post-Game ein sechstes Mal im Urzeitwald. Gespeichert wird das in `VAR_HALUNA_STARTER`: 0 = Pflanze, 1 = Feuer, 2 = Wasser.
 - **Nova**: Agentin der Risswache, die die Grenzen zwischen den Welten bewacht (Post-Game, Kapitel 10–12).
+- **Silas**: Schatzjäger, gräbt seit Jahren die Ruinen des Archipels aus (Post-Game, Kapitel 16–18).
 - **Team Ebbe**: will das Meer zurückdrängen.
   - Ihr Ziel: Korallen und Salz abbauen und neues Land für eine Firmen-Insel gewinnen.
   - Erkennungszeichen sind graue Seemannsjacken.
@@ -36,7 +37,10 @@ Die Story wird Kapitel für Kapitel eingebaut. Fortschritt steht in `VAR_HALUNA_
 | 12 (Post-Game) | Sternenatoll | Novas Endkampf (Lv. 70–72). Sie schenkt ein Fähigkeitspflaster, danach landet Kopplosio (Lv. 70) an der Lagune. 3 → 4. | gebaut |
 | 13 (Post-Game) | Glutkrater | „Himmel, Meer und Erde“: Nova erzählt, dass sich unter dem Glutkrater etwas regt. Dort wartet Inselkönig Helios zum Rückkampf (Lv. 70–72). Er schenkt die Rote Kugel, danach steigt Groudon (Lv. 70) aus dem Fels. `VAR_HALUNA_LEGEND` 0 → 1. | gebaut |
 | 14 (Post-Game) | Himmelspfad | Draco aus den Top Vier prüft dich am Gipfelweg (Lv. 72–74). Danach steigt Rayquaza (Lv. 70) aus den Wolken herab. 1 → 2. | gebaut |
-| 15 (Post-Game) | Perlenhalle (Perlendorf) | Finale: Championesse Aurelia fordert dich zu „Champion gegen Champion“ heraus (Lv. 75–77) und schenkt einen Goldkronkorken. 2 → 3. | gebaut |
+| 15 (Post-Game) | Perlenhalle (Perlendorf) | Finale: Championesse Aurelia fordert dich zu „Champion gegen Champion“ heraus (Lv. 75–77) und schenkt einen Goldkronkorken. Danach schickt sie dich zu Marina. 2 → 3. | gebaut |
+| 16 (Post-Game) | Sternenatoll / Dünenposten | „Die Schatzkarte“: Marina gibt dir das erste Stück von Grauwals Schatzkarte zum KRISTALLHERZ. In Dünenposten gräbt Schatzjäger Silas, und du gewinnst im Kampf sein Stück (Lv. 72–74). `VAR_HALUNA_TREASURE` 0 → 1 → 2. | gebaut |
+| 17 (Post-Game) | Lianendorf | Inselkönigin Flora hütet das letzte Kartenstück und gibt es erst nach einem Rückkampf her (Lv. 74–76). 2 → 3. | gebaut |
+| 18 (Post-Game) | Kristallkammer der Salzhöhle | Silas hat sich schon zur Kristallwand durchgegraben. Nach dem letzten Kampf (Lv. 76–78) schenkt er dir das Diancit, und Diancie (Lv. 70) schwebt aus dem Kristall. 3 → 4. | gebaut |
 
 ## Namen im Spiel (Englisch)
 

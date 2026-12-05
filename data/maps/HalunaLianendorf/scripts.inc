@@ -4,6 +4,7 @@ HalunaLianendorf_MapScripts::
 
 HalunaLianendorf_OnTransition:
 	setflag FLAG_VISITED_HALUNA_LIANENDORF
+	call HalunaStory_Lianendorf_Treasure
 	end
 
 HalunaLianendorf_EventScript_TownSign::
