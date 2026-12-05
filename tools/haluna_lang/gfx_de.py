@@ -1,0 +1,265 @@
+#!/usr/bin/env python3
+"""
+Pokemon Legenden Haluna - German versions of graphics with English lettering.
+
+Some labels are drawn into the graphics themselves (summary headers, type icons, trainer card,
+money label, ...). This tool copies those PNGs to graphics/haluna_de/<same path> and redraws
+each label in German with the game's small font (bold, with the usual shadow), keeping the
+palette. The game loads the German file when the language option is German (see
+include/haluna_lang.h: HALUNA_GFX).
+
+    python3 tools/haluna_lang/gfx_de.py          # writes graphics/haluna_de/...
+
+Each label: (x, y, w, h) = the box the English text sits in. The tool removes the old text
+(pixels in the label's text and shadow colours are replaced by the row's background colour)
+and centres the German text where the old text was.
+"""
+import os
+import sys
+from collections import Counter
+
+from PIL import Image
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+OUT = os.path.join(ROOT, "graphics", "haluna_de")
+sys.path.insert(0, os.path.dirname(__file__))
+import lang  # noqa: E402
+
+FONT = Image.open(os.path.join(ROOT, "graphics", "fonts", "latin_small.png"))
+UMLAUT_BASE = {"Ä": "A", "Ö": "O", "Ü": "U"}
+
+# file -> [(x, y, w, h, German text)]
+TYPES = ["normal", "fight", "flying", "poison", "ground", "rock", "bug", "ghost", "steel", "mystery",
+         "fire", "water", "grass", "electric", "psychic", "ice", "dragon", "dark", "fairy", "stellar", "none"]
+TYPE_DE = {"normal": "NORMAL", "fight": "KAMPF", "flying": "FLUG", "poison": "GIFT", "ground": "BODEN",
+           "rock": "GESTEIN", "bug": "KÄFER", "ghost": "GEIST", "steel": "STAHL", "fire": "FEUER",
+           "water": "WASSER", "grass": "PFLANZE", "electric": "ELEKTRO", "psychic": "PSYCHO", "ice": "EIS",
+           "dragon": "DRACHE", "dark": "UNLICHT", "fairy": "FEE", "stellar": "STELLAR"}
+
+LABELS = {
+    "graphics/summary_screen/tiles.png": [
+        (0, 64, 72, 8, "PROFIL"), (0, 72, 72, 8, "FÄHIGKEIT"), (0, 88, 72, 8, "STATUS"),
+        (0, 96, 72, 8, "ATTACKEN"), (0, 104, 80, 8, "BESCHREIBUNG"), (0, 112, 80, 8, "TRAINER-MEMO"),
+        (72, 64, 56, 8, "ITEM"), (72, 72, 56, 8, "BAND"), (72, 80, 56, 8, "WERTE"), (72, 88, 56, 8, "EP"),
+        (80, 96, 48, 8, "EFFEKT"),
+    ],
+    "graphics/interface/menu_info.png": [
+        (32, 0, 32, 16, "FEE"),
+        (0, 16, 32, 16, "NORMAL"), (32, 16, 32, 16, "FEUER"), (64, 16, 32, 16, "WASSER"), (96, 16, 32, 16, "PFLANZE"),
+        (0, 32, 32, 16, "ELEKTRO"), (32, 32, 32, 16, "GESTEIN"), (64, 32, 32, 16, "BODEN"), (96, 32, 32, 16, "EIS"),
+        (0, 48, 32, 16, "FLUG"), (32, 48, 32, 16, "KAMPF"), (64, 48, 32, 16, "GEIST"), (96, 48, 32, 16, "KÄFER"),
+        (0, 64, 32, 16, "GIFT"), (32, 64, 32, 16, "PSYCHO"), (64, 64, 32, 16, "STAHL"), (96, 64, 32, 16, "UNLICHT"),
+        (0, 80, 32, 16, "DRACHE"),
+        (64, 80, 40, 16, "#TYP"), (0, 96, 40, 16, "#STÄRKE"), (64, 96, 40, 16, "#GENAU"),
+        (0, 112, 40, 16, "#AP"), (64, 112, 40, 16, "#EFFEKT"),
+    ],
+    "graphics/trainer_card/tiles.png": [
+        (48, 0, 48, 8, "ORDEN"), (0, 64, 92, 16, "!TRAINERPASS"),
+    ],
+    "graphics/shop/money.png": [
+        (0, 0, 32, 16, "%GELD"),
+    ],
+}
+for t in TYPES:
+    if t in TYPE_DE:
+        LABELS[f"graphics/types/{t}.png"] = [(0, 0, 32, 16, TYPE_DE[t])]
+
+
+def glyph(ch):
+    """7-row mask (list of strings of 0/1) of a capital letter of the small font; umlauts squeezed
+    into the same height (dots on top, one row of the letter dropped)."""
+    base = UMLAUT_BASE.get(ch, ch)
+    lang.char_width("a")
+    b = lang._charmap[base]
+    gx, gy = (b % 16) * 16, (b // 16) * 16
+    w = 8
+    rows = [[1 if FONT.getpixel((gx + x, gy + y)) == 1 else 0 for x in range(w)] for y in range(4, 11)]
+    if ch in UMLAUT_BASE:
+        cols = [x for x in range(w) if any(r[x] for r in rows)]
+        left, right = min(cols), max(cols)
+        dots = [0] * w
+        dots[left] = dots[right] = 1
+        rows = [dots, [0] * w] + [rows[i] for i in (0, 1, 3, 5, 6)]   # dots, gap, a 5-row letter
+    xs = [x for x in range(w) if any(r[x] for r in rows)]
+    if not xs:   # space
+        return [[0, 0, 0]] * 7
+    return [r[min(xs):max(xs) + 1] for r in rows]
+
+
+def render(text, bold=True, gap=1):
+    """Returns (width, mask, shadow) for the text: mask/shadow are sets of (x, y)."""
+    x = 0
+    mask = set()
+    for ch in text:
+        if ch == " ":
+            x += 3
+            continue
+        g = glyph(ch)
+        gw = len(g[0])
+        for y, row in enumerate(g):
+            for gx, v in enumerate(row):
+                if v:
+                    mask.add((x + gx, y))
+                    if bold:
+                        mask.add((x + gx + 1, y))
+        x += gw + (1 if bold else 0) + gap
+    w = x - gap
+    shadow = {(px + 1, py + 1) for px, py in mask} - mask
+    return w, mask, shadow
+
+
+def label_colours(im, x, y, w, h, dark_text=False):
+    """(fg, shadow) palette indices of the old text. fg: the brightest colour (darkest with
+    dark_text); shadow: the colour most often found one pixel down-right of an fg pixel."""
+    pal = im.getpalette()
+    lum = lambda i: pal[3 * i] * 3 + pal[3 * i + 1] * 6 + pal[3 * i + 2]
+    cnt = Counter(im.getpixel((xx, yy)) for xx in range(x, x + w) for yy in range(y, y + h))
+    pick = min if dark_text else max
+    fg = pick((i for i in cnt if cnt[i] > 3), key=lum)
+    near = Counter()
+    for xx in range(x, x + w - 1):
+        for yy in range(y, y + h - 1):
+            if im.getpixel((xx, yy)) == fg and im.getpixel((xx + 1, yy + 1)) != fg:
+                near[im.getpixel((xx + 1, yy + 1))] += 1
+    sh = near.most_common(1)[0][0]
+    return fg, sh
+
+
+def redraw_pill(im, x, y, w, h, text):
+    """Labels on a dark bar (move info: TYPE, POWER, ...): thin white letters with a dark
+    outline sitting on the bar. The bar is redrawn clean, then the text goes on top."""
+    rows = {yy: [xx for xx in range(x, x + w) if im.getpixel((xx, yy)) != 0]
+            for yy in range(y, y + h)}
+    bar = [yy for yy in rows if im.getpixel((x + 1, yy)) != 0]   # rows the bar reaches the left end
+    col = im.getpixel((x + 1, bar[len(bar) // 2]))
+    fg = Counter(im.getpixel((xx, yy)) for yy in rows for xx in rows[yy]
+                 if im.getpixel((xx, yy)) != col).most_common(1)[0][0]
+    for yy in range(y, y + h):
+        for xx in range(x, x + w):
+            im.putpixel((xx, yy), 0)
+    for yy in bar:   # bar shape: rounded ends on the first and last row
+        lo, hi = (x + 1, x + w - 2) if yy in (bar[0], bar[-1]) else (x, x + w - 1)
+        for xx in range(lo, hi + 1):
+            im.putpixel((xx, yy), col)
+    tw, mask, _ = render(text, bold=False)
+    if tw > w - 4:
+        tw, mask, _ = render(text, bold=False, gap=0)
+    if tw > w - 2:
+        raise SystemExit(f"gfx_de: '{text}' is {tw} px, the label has {w}")
+    ox, oy = x + (w - tw) // 2, bar[0] - 1
+    outline = {(px + dx, py + dy) for px, py in mask for dx in (-1, 0, 1) for dy in (-1, 0, 1)} - mask
+    for px, py in outline:
+        im.putpixel((ox + px, oy + py), col)
+    for px, py in mask:
+        im.putpixel((ox + px, oy + py), fg)
+
+
+# 5-row letters for the shop's money label (the original uses its own tiny gradient font)
+TINY = {"G": [".###", "#...", "#.##", "#..#", ".###"], "E": ["###", "#..", "###", "#..", "###"],
+        "L": ["#..", "#..", "#..", "#..", "###"], "D": ["###.", "#..#", "#..#", "#..#", "###."]}
+
+
+def redraw_tiny(im, x, y, w, h, text):
+    """Money label: 5-row letters with a colour gradient (taken row by row from the old text)
+    and a one-pixel outline."""
+    rows = [yy for yy in range(y, y + h) if any(im.getpixel((xx, yy)) for xx in range(x, x + w))]
+    top = rows[0] + 1   # first letter row (rows[0] is the outline)
+    outline_col = im.getpixel((x + 3, rows[0]))
+    grad = [Counter(im.getpixel((xx, top + r)) for xx in range(x, x + w)
+                    if im.getpixel((xx, top + r)) not in (0, outline_col)).most_common(1)[0][0] for r in range(5)]
+    mask, cx = {}, 0
+    for ch in text:
+        for r, line in enumerate(TINY[ch]):
+            for gx, v in enumerate(line):
+                if v == "#":
+                    mask[(cx + gx, r)] = grad[r]
+        cx += len(TINY[ch][0]) + 1
+    tw = cx - 1
+    ox = x + (w - tw) // 2
+    for yy in range(y, y + h):
+        for xx in range(x, x + w):
+            im.putpixel((xx, yy), 0)
+    for px, py in mask:
+        for dx in (-1, 0, 1):
+            for dy in (-1, 0, 1):
+                im.putpixel((ox + px + dx, top + py + dy), outline_col)
+    for (px, py), c in mask.items():
+        im.putpixel((ox + px, top + py), c)
+
+
+def redraw(im, x, y, w, h, text, small=False):
+    if text.startswith("%"):   # "%": the tiny gradient font of the money label
+        return redraw_tiny(im, x, y, w, h, text[1:])
+    if text.startswith("#"):   # "#": thin letters with an outline on a dark bar
+        return redraw_pill(im, x, y, w, h, text[1:])
+    dark = text.startswith("!")   # "!": dark letters on a light label (trainer card)
+    small = small or text.startswith("~")   # "~": thin letters
+    text = text.lstrip("!~")
+    fg, sh = label_colours(im, x, y, w, h, dark)
+    old = [(xx, yy) for xx in range(x, x + w) for yy in range(y, y + h) if im.getpixel((xx, yy)) == fg]
+    top = min(yy for _, yy in old) if old else y
+    # text colours: fg, its shadow, and outline colours that only occur right next to fg pixels
+    oldset = set(old)
+    textcols = {fg, sh}
+    cnt = Counter(im.getpixel((xx, yy)) for xx in range(x, x + w) for yy in range(y, y + h))
+    for c in cnt:
+        if c in textcols:
+            continue
+        pix = [(xx, yy) for xx in range(x, x + w) for yy in range(y, y + h) if im.getpixel((xx, yy)) == c]
+        near = sum(1 for px, py in pix if any((px + dx, py + dy) in oldset for dx in (-1, 0, 1) for dy in (-1, 0, 1)))
+        if near >= 0.9 * len(pix) and len(pix) < 4 * len(old):
+            textcols.add(c)
+    # remove the old text: each text pixel takes the colour of the nearest non-text pixel in its row
+    istext = lambda xx, yy: im.getpixel((xx, yy)) in textcols and \
+        any((xx + dx, yy + dy) in oldset for dx in (-2, -1, 0, 1, 2) for dy in (-2, -1, 0, 1, 2))
+    mark = {(xx, yy) for xx in range(x, x + w) for yy in range(y, y + h) if istext(xx, yy)}
+    fill = {}
+    for xx, yy in mark:
+        for d in range(1, w):
+            for nx in (xx - d, xx + d):
+                if x <= nx < x + w and (nx, yy) not in mark:
+                    fill[(xx, yy)] = im.getpixel((nx, yy))
+                    break
+            if (xx, yy) in fill:
+                break
+    for (xx, yy), c in fill.items():
+        im.putpixel((xx, yy), c)
+    bold = not small
+    tw, mask, shadow = render(text, bold)
+    if tw > w - 2 and bold:
+        tw, mask, shadow = render(text, bold=False)
+        bold = False
+    if tw > w - 2:   # last resort: letters one pixel closer
+        tw, mask, shadow = render(text, bold=False, gap=0)
+    if tw > w:
+        raise SystemExit(f"gfx_de: '{text}' is {tw} px, the label has {w}")
+    ox = x + (w - tw) // 2
+    oy = min(top, y + h - 8)
+    for px, py in shadow:
+        if x <= ox + px < x + w and y <= oy + py < y + h:
+            im.putpixel((ox + px, oy + py), sh)
+    for px, py in mask:
+        if x <= ox + px < x + w and y <= oy + py < y + h:
+            im.putpixel((ox + px, oy + py), fg)
+    return bold
+
+
+def main():
+    import shutil
+    for t in TYPES:   # untranslated type icons too, the German icon sheet needs all of them
+        if t not in TYPE_DE:
+            os.makedirs(os.path.join(OUT, "types"), exist_ok=True)
+            shutil.copy(os.path.join(ROOT, "graphics", "types", t + ".png"), os.path.join(OUT, "types", t + ".png"))
+    for path, labels in LABELS.items():
+        im = Image.open(os.path.join(ROOT, path))
+        assert im.mode == "P", path
+        for x, y, w, h, text in labels:
+            redraw(im, x, y, w, h, text, small=(w <= 32 and h == 16))   # type icons: thin letters like the originals
+        out = os.path.join(OUT, os.path.relpath(path, "graphics"))
+        os.makedirs(os.path.dirname(out), exist_ok=True)
+        im.save(out, transparency=im.info.get("transparency"))
+        print("gfx_de:", os.path.relpath(out, ROOT))
+
+
+if __name__ == "__main__":
+    main()

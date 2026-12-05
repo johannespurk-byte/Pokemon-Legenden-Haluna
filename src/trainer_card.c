@@ -1,4 +1,5 @@
 #include "global.h"
+#include "haluna_lang.h"
 #include "scanline_effect.h"
 #include "palette.h"
 #include "task.h"
@@ -569,7 +570,7 @@ static bool8 LoadCardGfx(void)
         break;
     case 4:
         if (sData->cardType != CARD_TYPE_FRLG)
-            DecompressDataWithHeaderWram(gHoennTrainerCard_Gfx, sData->cardTiles);
+            DecompressDataWithHeaderWram(HALUNA_GFX(gHoennTrainerCard_Gfx), sData->cardTiles);
         else
             DecompressDataWithHeaderWram(gKantoTrainerCard_Gfx, sData->cardTiles);
         break;

@@ -1784,6 +1784,7 @@ extern const u16 gMenuInfoElements1_Pal[16];
 extern const u16 gMenuInfoElements2_Pal[16];
 extern const u16 gMenuInfoElements3_Pal[16];
 extern const u8 gMenuInfoElements_Gfx[];
+extern const u8 gMenuInfoElements_Gfx_De[];
 
 // item menu graphics
 extern const u32 gBagScreen_Gfx[];
@@ -2006,6 +2007,7 @@ extern const u32 gPokenavRibbonsSummaryBg_Gfx[];
 extern const u32 gPokenavRibbonsSummaryBg_Tilemap[];
 
 extern const u32 gSummaryScreen_Gfx[];
+extern const u32 gSummaryScreen_Gfx_De[];
 extern const u16 gSummaryScreen_Pal[];
 extern const u32 gSummaryPage_Info_Tilemap[];
 extern const u32 gSummaryPage_InfoEgg_Tilemap[];
@@ -2020,6 +2022,7 @@ extern const u16 gSummaryScreen_MoveEffect_Contest_Tilemap[];
 extern const u16 gSummaryScreen_MoveEffect_Cancel_Tilemap[];
 
 extern const u32 gMoveTypes_Gfx[];
+extern const u32 gMoveTypes_Gfx_De[];
 extern const u32 gSummaryMoveSelect_Gfx[];
 extern const u16 gSummaryMoveSelect_Pal[];
 extern const u32 gStatusGfx_Icons[];
@@ -2031,6 +2034,7 @@ extern const u32 gShopMenu_Gfx[];
 extern const u32 gShopMenu_Tilemap[];
 extern const u16 gShopMenu_Pal[];
 extern const u32 gShopMenuMoney_Gfx[];
+extern const u32 gShopMenuMoney_Gfx_De[];
 
 extern const u32 gBattleInterface_BallStatusBarGfx[];
 extern const u8 gBattleInterface_BallDisplayGfx[];
@@ -3317,6 +3321,7 @@ extern const u16 gContestResultsTitle_Tilemap[];
 // Trainer Card.
 extern const u16 gHoennTrainerCardGreen_Pal[];
 extern const u32 gHoennTrainerCard_Gfx[];
+extern const u32 gHoennTrainerCard_Gfx_De[];
 extern const u16 gKantoTrainerCardBlue_Pal[];
 extern const u32 gKantoTrainerCard_Gfx[];
 extern const u32 gKantoTrainerCardBg_Tilemap[];

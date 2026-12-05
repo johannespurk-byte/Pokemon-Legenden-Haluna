@@ -992,6 +992,14 @@ const struct CompressedSpriteSheet gSpriteSheet_MoveTypes =
     .size = (NUMBER_OF_MON_TYPES + CONTEST_CATEGORIES_COUNT) * 0x100,
     .tag = TAG_MOVE_TYPES
 };
+// Haluna: the move type icons in the game language
+void LoadMoveTypesSpriteSheet(void)
+{
+    struct CompressedSpriteSheet sheet = gSpriteSheet_MoveTypes;
+    sheet.data = HALUNA_GFX(gMoveTypes_Gfx);
+    LoadCompressedSpriteSheet(&sheet);
+}
+
 const struct SpriteTemplate gSpriteTemplate_MoveTypes =
 {
     .tileTag = TAG_MOVE_TYPES,
@@ -1437,7 +1445,7 @@ static bool8 DecompressGraphics(void)
     {
     case 0:
         ResetTempTileDataBuffers();
-        DecompressAndCopyTileDataToVram(1, &gSummaryScreen_Gfx, 0, 0, 0);
+        DecompressAndCopyTileDataToVram(1, HALUNA_GFX(gSummaryScreen_Gfx), 0, 0, 0);
         sMonSummaryScreen->switchCounter++;
         break;
     case 1:
@@ -1469,7 +1477,7 @@ static bool8 DecompressGraphics(void)
         sMonSummaryScreen->switchCounter++;
         break;
     case 7:
-        LoadCompressedSpriteSheet(&gSpriteSheet_MoveTypes);
+        LoadMoveTypesSpriteSheet();
         sMonSummaryScreen->switchCounter++;
         break;
     case 8:

@@ -1,4 +1,5 @@
 #include "global.h"
+#include "haluna_lang.h"
 #include "money.h"
 #include "graphics.h"
 #include "event_data.h"
@@ -198,7 +199,11 @@ void HideMoneyBox(void)
 
 void AddMoneyLabelObject(u16 x, u16 y)
 {
-    LoadCompressedSpriteSheet(&sSpriteSheet_MoneyLabel);
+    {
+        struct CompressedSpriteSheet sheet = sSpriteSheet_MoneyLabel;
+        sheet.data = HALUNA_GFX(gShopMenuMoney_Gfx);   // Haluna: German label
+        LoadCompressedSpriteSheet(&sheet);
+    }
     LoadSpritePalette(&sSpritePalette_MoneyLabel);
     sMoneyLabelSpriteId = CreateSprite(&sSpriteTemplate_MoneyLabel, x, y, 0);
 }

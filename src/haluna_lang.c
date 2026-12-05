@@ -51,3 +51,8 @@ const u8 *HalunaLang_Translate(const u8 *str)
     }
     return str;
 }
+
+bool32 HalunaLang_IsGerman(void)
+{
+    return gSaveBlock2Ptr->optionsLanguage == HALUNA_LANG_DE;
+}
