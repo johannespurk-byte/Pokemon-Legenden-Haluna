@@ -1,0 +1,54 @@
+# Starter choice in the beach lab, party/field texts and Pokedex entries of some forms (German).
+HalunaMuschelbucht_Strandlabor_Text_Mon0_0	BAUZ
+HalunaMuschelbucht_Strandlabor_Text_Mon0_1	FLAMIAU
+HalunaMuschelbucht_Strandlabor_Text_Mon0_2	ROBBALL
+HalunaMuschelbucht_Strandlabor_Text_Mon1_0	BISASAM
+HalunaMuschelbucht_Strandlabor_Text_Mon1_1	GLUMANDA
+HalunaMuschelbucht_Strandlabor_Text_Mon1_2	SCHIGGY
+HalunaMuschelbucht_Strandlabor_Text_Mon2_0	ENDIVIE
+HalunaMuschelbucht_Strandlabor_Text_Mon2_1	FEURIGEL
+HalunaMuschelbucht_Strandlabor_Text_Mon2_2	KARNIMANI
+HalunaMuschelbucht_Strandlabor_Text_Mon3_0	GECKARBOR
+HalunaMuschelbucht_Strandlabor_Text_Mon3_1	FLEMMLI
+HalunaMuschelbucht_Strandlabor_Text_Mon3_2	HYDROPI
+HalunaMuschelbucht_Strandlabor_Text_Mon4_0	CHELAST
+HalunaMuschelbucht_Strandlabor_Text_Mon4_1	PANFLAM
+HalunaMuschelbucht_Strandlabor_Text_Mon4_2	PLINFA
+HalunaMuschelbucht_Strandlabor_Text_Mon5_0	SERPIFEU
+HalunaMuschelbucht_Strandlabor_Text_Mon5_1	FLOINK
+HalunaMuschelbucht_Strandlabor_Text_Mon5_2	OTTARO
+HalunaMuschelbucht_Strandlabor_Text_Mon6_0	IGAMARO
+HalunaMuschelbucht_Strandlabor_Text_Mon6_1	FYNX
+HalunaMuschelbucht_Strandlabor_Text_Mon6_2	FROXY
+HalunaMuschelbucht_Strandlabor_Text_Mon7_0	CHIMPEP
+HalunaMuschelbucht_Strandlabor_Text_Mon7_1	HOPPLO
+HalunaMuschelbucht_Strandlabor_Text_Mon7_2	MEMMEL
+HalunaMuschelbucht_Strandlabor_Text_Mon8_0	FELORI
+HalunaMuschelbucht_Strandlabor_Text_Mon8_1	KROKEL
+HalunaMuschelbucht_Strandlabor_Text_Mon8_2	KWAKS
+HalunaMuschelbucht_Strandlabor_Text_Mon9_1	EVOLI
+HalunaMuschelbucht_Strandlabor_Text_Mon9_2	ALOLA-VULPIX
+gText_AccessedBillsPC	BILLS PC geöffnet.
+gText_WhichAppliance	Welches Gerät\nsoll es sein?
+gText_InUseAlready_PM	Das ist schon in Gebrauch.
+gText_EnjoyCycling	Viel Spaß beim Radfahren!
+gNotDoneYetDescription	Diese Attacke geht nicht.\nIhre Wirkung fehlt noch.
+=It might affect {STR_VAR_1}'s stats.\nAre you sure you want to use it?	Das kann die Werte von {STR_VAR_1}\nändern. Wirklich benutzen?
+={STR_VAR_1}'s stats may have changed due\nto the effects of the {STR_VAR_2}!{PAUSE_UNTIL_PRESS}	Die Werte von {STR_VAR_1} haben sich\ndurch {STR_VAR_2} vielleicht geändert!{PAUSE_UNTIL_PRESS}
+={STR_VAR_1}'s Dynamax Level\nincreased by 1!{PAUSE_UNTIL_PRESS}	Das Dynamax-Level von {STR_VAR_1}\nist um 1 gestiegen!{PAUSE_UNTIL_PRESS}
+={STR_VAR_1}'s {STR_VAR_2}\lwere swapped!{PAUSE_UNTIL_PRESS}	{STR_VAR_2} von {STR_VAR_1}\lwurden getauscht!{PAUSE_UNTIL_PRESS}
+={STR_VAR_1} survived the poisoning.\nThe poison faded away!\p	{STR_VAR_1} hat die Vergiftung\nüberstanden. Das Gift ist weg!\p
+={STR_VAR_1}'s nickname?	Spitzname für {STR_VAR_1}?
+gSilvallyNormalPokedexText	Das Vertrauen zu seinem Partner hat es\nerweckt. Es kann seinen Typ ändern, indem\nes besondere Disks trägt. Diese Fähigkeit\nzeigt sich besonders im Kampf.
+gSilvallyMemoryPokedexText	Beim Erwachen wird sein RKS-System aktiv.\nMit bestimmten Disks passt es seinen Typ\nan, um seine Gegner zu verwirren.
+gAlcremieRubyCreamPokedexText	Im Moment der Entwicklung bekam es einen\nsüß-sauren Geschmack, weil sich seine\nZellen dabei spontan verändert haben.
+gAlcremieMatchaCreamPokedexText	Im Moment der Entwicklung bekam es einen\nwürzigen Geschmack, weil sich seine Zellen\ndabei spontan verändert haben.
+gAlcremieMintCreamPokedexText	Im Moment der Entwicklung bekam es einen\nerfrischenden Geschmack, weil sich seine\nZellen dabei spontan verändert haben.
+gAlcremieLemonCreamPokedexText	Im Moment der Entwicklung bekam es einen\nsauren Geschmack, weil sich seine Zellen\ndabei spontan verändert haben.
+gAlcremieSaltedCreamPokedexText	Im Moment der Entwicklung bekam es einen\nsalzigen Geschmack, weil sich seine Zellen\ndabei spontan verändert haben.
+gAlcremieRubySwirlPokedexText	Im Moment der Entwicklung bekam es einen\ngemischten Geschmack, weil sich seine\nZellen dabei spontan verändert haben.
+gAlcremieCaramelSwirlPokedexText	Im Moment der Entwicklung bekam es einen\nbitteren Geschmack, weil sich seine Zellen\ndabei spontan verändert haben.
+gAlcremieRainbowSwirlPokedexText	Im Moment der Entwicklung bekam es einen\nvielschichtigen Geschmack, weil sich seine\nZellen dabei spontan verändert haben.
+gOgerponTealMaskPokedexText	Sein Typ hängt davon ab, welche Maske es\nträgt. Mit flinken Bewegungen und Tritten\nbringt es seine Gegner durcheinander.
+gOgerponWellspringMaskPokedexText	Diese Form ist stark im Angriff und in der\nVerteidigung. Wie eine sprudelnde Quelle\nsetzt es pausenlos Attacken ein.
+gOgerponCornerstoneMaskPokedexText	In dieser Form nutzt es die Kraft des\nSteins. Sein Körper ist felsenfest und\nschützt es vor allen möglichen Angriffen.

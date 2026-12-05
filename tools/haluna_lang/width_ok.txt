@@ -95,3 +95,17 @@ gText_AreaUnknown
 ={DPAD_UPDOWN} DAY
 # summary: START prompt in the 88 px small-font window
 sText_Relearn
+# Pokedex entries of forms (misc_2.tsv): 4-line Pokedex window, 228 px
+gSilvallyNormalPokedexText
+gSilvallyMemoryPokedexText
+gAlcremieRubyCreamPokedexText
+gAlcremieMatchaCreamPokedexText
+gAlcremieMintCreamPokedexText
+gAlcremieLemonCreamPokedexText
+gAlcremieSaltedCreamPokedexText
+gAlcremieRubySwirlPokedexText
+gAlcremieCaramelSwirlPokedexText
+gAlcremieRainbowSwirlPokedexText
+gOgerponTealMaskPokedexText
+gOgerponWellspringMaskPokedexText
+gOgerponCornerstoneMaskPokedexText
