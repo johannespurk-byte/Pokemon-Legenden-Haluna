@@ -75,7 +75,7 @@ static void PlayBlip(void)
 
     PlaySE(voice->song);
     // a little random pitch so it sounds like talking, not beeping
-    m4aMPlayPitchControl(&gMPlayInfo_SE2, TRACKS_ALL, voice->semitones * 256 + (s32)(Random() % 385) - 192);
+    m4aMPlayPitchControl(&gMPlayInfo_SE1, TRACKS_ALL, voice->semitones * 256 + (s32)(Random() % 385) - 192);
     gHalunaVoiceBlips++;
 }
 

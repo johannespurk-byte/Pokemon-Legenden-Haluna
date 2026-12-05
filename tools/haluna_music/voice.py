@@ -11,7 +11,7 @@ This script makes everything the blips need, all original:
   sound/songs/midi/se_haluna_voice_a/b.mid        one note each (C4); the game shifts the pitch
 
 It also registers the samples, the voicegroup and the two songs (SE_HALUNA_VOICE_A/B,
-music player SE2) if they are missing. Run from the repository root:
+music player SE1 (SE2 is the select beep of every A press)) if they are missing. Run from the repository root:
     python3 tools/haluna_music/voice.py
 """
 import math
@@ -27,24 +27,24 @@ from compose import MIDI_DIR, ROOT, Song  # noqa: E402
 RATE = 13379
 SAMPLES = {
     # name: (fundamental Hz, length s, partials [(harmonic, amplitude)], decay per second)
-    "haluna_voice_a": (262.0, 0.075, [(1, 1.0), (2, 0.55), (3, 0.45), (4, 0.25), (5, 0.18)], 28.0),
-    "haluna_voice_b": (262.0, 0.095, [(1, 1.0), (2, 0.30), (3, 0.08)], 20.0),
+    "haluna_voice_a": (262.0, 0.120, [(1, 1.0), (2, 0.55), (3, 0.45), (4, 0.25), (5, 0.18)], 9.0),
+    "haluna_voice_b": (262.0, 0.140, [(1, 1.0), (2, 0.30), (3, 0.08)], 7.0),
 }
 SONGS = [("se_haluna_voice_a", 0), ("se_haluna_voice_b", 1)]
 
 
 def make_sample(name, f0, length, partials, decay):
     n = int(RATE * length)
-    total = sum(a for _, a in partials)
-    data = bytearray()
+    vals = []
     for i in range(n):
         t = i / RATE
         attack = min(1.0, t / 0.004)
         env = attack * math.exp(-decay * t)
-        if i > n - 40:                       # fade the last samples so the end never clicks
-            env *= (n - i) / 40
-        v = sum(a * math.sin(2 * math.pi * f0 * h * t) for h, a in partials) / total
-        data.append(max(0, min(255, int(128 + 118 * env * v))))
+        if i > n - 60:                       # fade the last samples so the end never clicks
+            env *= (n - i) / 60
+        vals.append(env * sum(a * math.sin(2 * math.pi * f0 * h * t) for h, a in partials))
+    peak = max(abs(v) for v in vals)
+    data = bytearray(max(0, min(255, int(128 + 124 * v / peak))) for v in vals)   # loud: it plays next to the music
     path = os.path.join(ROOT, "sound", "direct_sound_samples", name + ".wav")
     with wave.open(path, "wb") as w:
         w.setnchannels(1)
@@ -59,7 +59,7 @@ def make_voicegroup():
     with open(path, "w") as f:
         f.write("voice_group haluna_voice\n")
         for name in SAMPLES:
-            f.write(f"\tvoice_directsound 60, 0, DirectSoundWaveData_{name}, 255, 0, 255, 200\n")
+            f.write(f"\tvoice_directsound 60, 0, DirectSoundWaveData_{name}, 255, 0, 255, 235\n")
     print("voice:", os.path.relpath(path, ROOT))
 
 
@@ -67,7 +67,7 @@ def make_songs():
     for name, program in SONGS:
         s = Song(150)
         s.setup(0, program, 127)
-        s.note(0, 0, 60, 6, 127)
+        s.note(0, 0, 60, 12, 127)
         path = os.path.join(MIDI_DIR, name + ".mid")
         s.save(path)
         print("voice:", os.path.relpath(path, ROOT))
@@ -96,7 +96,7 @@ def register():
     header = os.path.join(ROOT, "include", "constants", "songs.h")
     for name, _ in SONGS:
         add_once(os.path.join(MIDI_DIR, "midi.cfg"), f"{name}.mid:",
-                 f"{name + '.mid:':<31}-E -R50 -G_haluna_voice -V100 -P4\n")
+                 f"{name + '.mid:':<31}-E -R50 -G_haluna_voice -V127 -P4\n")
         table = os.path.join(ROOT, "sound", "song_table.inc")
         with open(table) as f:
             t = f.read()
@@ -104,7 +104,7 @@ def register():
             last = t.rindex("\tsong ")
             end = t.index("\n", last) + 1
             with open(table, "w") as f:
-                f.write(t[:end] + f"\tsong {name}, MUSIC_PLAYER_SE2, 2\n" + t[end:])
+                f.write(t[:end] + f"\tsong {name}, MUSIC_PLAYER_SE1, 1\n" + t[end:])
         with open(header) as f:
             h = f.read()
         const = name.upper()
