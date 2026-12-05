@@ -3254,6 +3254,7 @@ extern const u16 gPokedexAreaScreenAreaUnknown_Pal[];
 
 // Pokémon Storage System
 extern const u32 gStorageSystemMenu_Gfx[];
+extern const u32 gStorageSystemMenu_Gfx_De[];
 extern const u16 gStorageSystemPartyMenu_Pal[];
 extern const u32 gStorageSystemPartyMenu_Tilemap[];
 extern const u32 gWallpaperIcon_Plusle[];

@@ -60,6 +60,62 @@ LABELS = {
         (0, 0, 32, 16, "%GELD"),
     ],
 }
+# Labels spread over tiles that are not next to each other in the sheet: the tiles (rows of
+# tile numbers, 16 tiles per sheet row) are put together, the label is redrawn, the tiles go back.
+TILE_LABELS = {
+    "graphics/pokemon_storage/menu.png": [
+        ([[*range(0x28, 0x30), 0x66], [*range(0x38, 0x40), 0x67]], (2, 2, 68, 12), "~TEAM-POKéMON"),
+        ([[0x4c, 0x4d, 0x4e, 0x4f, *range(0x70, 0x75)], [*range(0x5c, 0x60), *range(0x80, 0x85)]],
+         (4, 4, 62, 9), "~SCHLIESSEN"),
+        ([[*range(0x75, 0x7e)], [*range(0x85, 0x8e)]], (4, 4, 62, 9), "!~SCHLIESSEN"),
+        ([[0x49, 0x4a, 0x4b, 0x69], [0x59, 0x5a, 0x5b, 0x6a]], (0, 3, 31, 9), "~ZURÜCK"),
+    ],
+}
+
+# "PKMN DATA" (PC, top left) has its own big gradient font: "DATA" becomes "INFO"
+BIG = {"I": ["##"] * 6,
+       "N": ["##..##", "###.##", "######", "##.###", "##..##", "##..##"],
+       "F": ["#####", "##...", "####.", "##...", "##...", "##..."],
+       "O": [".###.", "##.##", "##.##", "##.##", "##.##", ".###."]}
+
+
+def pkmn_info(im):
+    x0, x1, top = 8 + 33, 8 + 60, 6   # the word DATA (sheet pixels), first letter row
+    grad = [im.getpixel((8 + 35, top + r)) for r in range(6)]   # left stroke of the D
+    bg, outline = im.getpixel((8 + 33, 4)), im.getpixel((8 + 34, 6))
+    for yy in range(5, 14):
+        for xx in range(x0, x1):
+            im.putpixel((xx, yy), bg)
+    mask, cx = {}, 0
+    for ch in "INFO":
+        for r, line in enumerate(BIG[ch]):
+            for gx, v in enumerate(line):
+                if v == "#":
+                    mask[(cx + gx, r)] = grad[r]
+        cx += len(BIG[ch][0]) + 1
+    ox = x0 + 2
+    for px, py in mask:
+        for dx in (-1, 0, 1):
+            for dy in (-1, 0, 1):
+                im.putpixel((ox + px + dx, top + py + dy), outline)
+    for (px, py), c in mask.items():
+        im.putpixel((ox + px, top + py), c)
+
+
+def tile_label(im, grid, box, text):
+    w, h = len(grid[0]) * 8, len(grid) * 8
+    part = Image.new("P", (w, h))
+    part.putpalette(im.getpalette())
+    pos = lambda t: ((t % 16) * 8, (t // 16) * 8)
+    for r, row in enumerate(grid):
+        for k, t in enumerate(row):
+            part.paste(im.crop((*pos(t), pos(t)[0] + 8, pos(t)[1] + 8)), (k * 8, r * 8))
+    redraw(part, *box, text)
+    for r, row in enumerate(grid):
+        for k, t in enumerate(row):
+            im.paste(part.crop((k * 8, r * 8, k * 8 + 8, r * 8 + 8)), pos(t))
+
+
 for t in TYPES:
     if t in TYPE_DE:
         LABELS[f"graphics/types/{t}.png"] = [(0, 0, 32, 16, TYPE_DE[t])]
@@ -193,7 +249,7 @@ def redraw(im, x, y, w, h, text, small=False):
     if text.startswith("#"):   # "#": thin letters with an outline on a dark bar
         return redraw_pill(im, x, y, w, h, text[1:])
     dark = text.startswith("!")   # "!": dark letters on a light label (trainer card)
-    small = small or text.startswith("~")   # "~": thin letters
+    small = small or "~" in text[:2]   # "~": thin letters
     text = text.lstrip("!~")
     fg, sh = label_colours(im, x, y, w, h, dark)
     old = [(xx, yy) for xx in range(x, x + w) for yy in range(y, y + h) if im.getpixel((xx, yy)) == fg]
@@ -215,7 +271,7 @@ def redraw(im, x, y, w, h, text, small=False):
     mark = {(xx, yy) for xx in range(x, x + w) for yy in range(y, y + h) if istext(xx, yy)}
     fill = {}
     for xx, yy in mark:
-        for d in range(1, w):
+        for d in list(range(2, w, 2)) + list(range(1, w, 2)):   # even first: keeps checker patterns
             for nx in (xx - d, xx + d):
                 if x <= nx < x + w and (nx, yy) not in mark:
                     fill[(xx, yy)] = im.getpixel((nx, yy))
@@ -255,10 +311,21 @@ def main():
         assert im.mode == "P", path
         for x, y, w, h, text in labels:
             redraw(im, x, y, w, h, text, small=(w <= 32 and h == 16))   # type icons: thin letters like the originals
-        out = os.path.join(OUT, os.path.relpath(path, "graphics"))
-        os.makedirs(os.path.dirname(out), exist_ok=True)
-        im.save(out, transparency=im.info.get("transparency"))
-        print("gfx_de:", os.path.relpath(out, ROOT))
+        save(im, path)
+    for path, labels in TILE_LABELS.items():
+        im = Image.open(os.path.join(ROOT, path))
+        for grid, box, text in labels:
+            tile_label(im, grid, box, text)
+        if path.endswith("pokemon_storage/menu.png"):
+            pkmn_info(im)
+        save(im, path)
+
+
+def save(im, path):
+    out = os.path.join(OUT, os.path.relpath(path, "graphics"))
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    im.save(out, transparency=im.info.get("transparency"))
+    print("gfx_de:", os.path.relpath(out, ROOT))
 
 
 if __name__ == "__main__":

@@ -76,9 +76,13 @@ static const struct Step sPC[] = {
     {360, 0, "pc_box_menu"}, {370, B_BUTTON, NULL}, {420, B_BUTTON, NULL}, {470, 0, "pc_exit"}, {480, A_BUTTON, NULL},
     {640, B_BUTTON, NULL}, {700, B_BUTTON, NULL}, {820, 0, NULL},
 };
+static const struct Step sPCDeposit[] = {
+    {60, DPAD_DOWN, NULL}, {80, A_BUTTON, NULL}, {260, 0, "pc_deposit"}, {270, B_BUTTON, NULL},
+    {330, A_BUTTON, NULL}, {480, B_BUTTON, NULL}, {540, B_BUTTON, NULL}, {660, 0, NULL},
+};
 static const struct Screen sScreens[] = {
     {"bag", OpenBag, sBag}, {"party", OpenParty, sParty}, {"summary", OpenSummary, sSummary},
-    {"trainer card", OpenCard, sCard}, {"pc", OpenPC, sPC},
+    {"trainer card", OpenCard, sCard}, {"pc", OpenPC, sPC}, {"pc deposit", OpenPC, sPCDeposit},
 };
 
 u16 HalunaAutotest_Keys(u16 real)
