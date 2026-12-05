@@ -83,6 +83,8 @@ static void LogText(void)
         LOG("    text: \"%s\"", buf);
 }
 
+extern u16 gHalunaVoiceBlips;   // src/haluna_voice.c
+
 static void Exit(u32 code)
 {
     register u32 r0 asm("r0") = code;
@@ -154,6 +156,8 @@ u16 HalunaAutotest_Keys(u16 real)
         {
             LOG("scene over: player at %d,%d facing %d, woke_up=%d", PX(), PY(), Player()->facingDirection,
                 FlagGet(FLAG_HALUNA_WOKE_UP));
+            LOG("talk sounds during the scene: %d", gHalunaVoiceBlips);
+            if (gHalunaVoiceBlips == 0) { LOG("FAIL: no talk sounds"); Exit(1); }
             ScriptGiveMon(SPECIES_PIKACHU, 5, ITEM_NONE);
             FlagSet(FLAG_SYS_POKEMON_GET);
             sT.mode = MODE_MENU; sT.modeFrames = 0; sT.op = 0;

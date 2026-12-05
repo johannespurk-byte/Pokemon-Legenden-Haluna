@@ -14,6 +14,7 @@
 #include "sound.h"
 #include "sprite.h"
 #include "string_util.h"
+#include "haluna_voice.h"
 #include "text.h"
 #include "window.h"
 #include "constants/songs.h"
@@ -1620,6 +1621,7 @@ static u16 RenderText(struct TextPrinter *textPrinter)
             break;
         }
 
+        HalunaVoice_OnChar(currChar, textPrinter);
         PrintGlyph(textPrinter);
 
         return RENDER_PRINT;

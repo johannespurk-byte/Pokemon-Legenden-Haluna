@@ -550,6 +550,8 @@
 #define MUS_HALUNA_ROUTE            611 // Pokemon Legenden ALOLA (tools/haluna_music)
 #define MUS_HALUNA_VS_WILD          612 // Pokemon Legenden ALOLA (tools/haluna_music)
 #define MUS_HALUNA_OPENING          613 // Pokemon Legenden ALOLA (tools/haluna_music)
+#define SE_HALUNA_VOICE_A           614 // Pokemon Legenden Haluna talk sound (tools/haluna_music/voice.py)
+#define SE_HALUNA_VOICE_B           615 // Pokemon Legenden Haluna talk sound (tools/haluna_music/voice.py)
 
 #define MUS_ROUTE118                0x7FFF  // Map is split into 2 music sections. controlled by GetCurrLocationDefaultMusic().
 

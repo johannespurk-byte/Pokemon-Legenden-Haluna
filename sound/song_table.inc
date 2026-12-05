@@ -620,6 +620,8 @@ gSongTable::
 	song mus_haluna_route, MUSIC_PLAYER_BGM, 0
 	song mus_haluna_vs_wild, MUSIC_PLAYER_BGM, 0
 	song mus_haluna_opening, MUSIC_PLAYER_BGM, 0
+	song se_haluna_voice_a, MUSIC_PLAYER_SE2, 2
+	song se_haluna_voice_b, MUSIC_PLAYER_SE2, 2
 
 	.align 2
 dummy_song_header:

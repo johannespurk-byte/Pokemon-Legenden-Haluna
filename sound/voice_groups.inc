@@ -65,6 +65,7 @@
 .include "sound/voicegroups/victory_trainer.inc"
 .include "sound/voicegroups/title.inc"
 .include "sound/voicegroups/haluna.inc"
+.include "sound/voicegroups/haluna_voice.inc"
 .include "sound/voicegroups/intro.inc"
 .include "sound/voicegroups/encounter_may.inc"
 .include "sound/voicegroups/encounter_intense.inc"
