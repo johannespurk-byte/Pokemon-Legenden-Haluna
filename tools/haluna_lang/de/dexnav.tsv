@@ -1,0 +1,13 @@
+# DexNav (src/dexnav.c, data/scripts/dexnav.inc)
+sText_DexNav_CaptureToSee	Erst fangen!
+sText_DexNav_PressRToRegister	R: SPEICHERN!
+sText_DexNav_SearchForRegisteredSpecies	{STR_VAR_1} suchen
+sText_DexNav_NotFoundHere	Dieses Pokémon gibt es hier nicht!
+sText_SearchLevel	SUCHE {LV}. {STR_VAR_1}
+sText_EggMove	ATK: {STR_VAR_1}
+sText_StartExit	{START_BUTTON} ENDE
+sText_NotFoundNearby	Hier ist es nicht. Versuch es\nwoanders!
+sText_TryMovingSlower	Das Pokémon ist geflohen! Beweg\ndich langsamer.
+sText_PokemonGotAway	Das Pokémon ist geflohen!
+sText_LostSignal	Keine Reaktion mehr. Das Signal\nist weg!
+sText_TooDark	Zu dunkel, um Pokémon zu suchen!

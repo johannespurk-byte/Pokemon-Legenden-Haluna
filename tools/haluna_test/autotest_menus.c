@@ -5,7 +5,9 @@
 // the other, and writes a screen dump of each (tools/haluna_test/render_dump.py).
 #include "global.h"
 #include "main.h"
+#include "dexnav.h"
 #include "event_data.h"
+#include "task.h"
 #include "event_object_movement.h"
 #include "field_player_avatar.h"
 #include "item.h"
@@ -46,6 +48,7 @@ static void OpenParty(void)    { SetMainCallback2(CB2_PartyMenuFromStartMenu); }
 static void OpenSummary(void)  { ShowPokemonSummaryScreen(SUMMARY_MODE_NORMAL, gPlayerParty, 0, CalculatePlayerPartyCount() - 1, CB2_ReturnToFieldWithOpenMenu); }
 static void OpenCard(void)     { ShowPlayerTrainerCard(CB2_ReturnToFieldWithOpenMenu); }
 static void OpenPC(void)       { ShowPokemonStorageSystemPC(); }
+static void OpenDexNav(void)   { CreateTask(Task_OpenDexNavFromStartMenu, 0); }
 
 // one screen: opener, then {frame, keys, dump tag} steps; the last step's frame ends the screen
 struct Step { u16 at; u16 keys; const char *dump; };
@@ -81,9 +84,13 @@ static const struct Step sPCDeposit[] = {
     {330, 0, "pc_deposit_menu"}, {340, A_BUTTON, NULL}, {400, 0, "pc_deposited"}, {460, B_BUTTON, NULL},
     {520, B_BUTTON, NULL}, {580, A_BUTTON, NULL}, {720, B_BUTTON, NULL}, {780, B_BUTTON, NULL}, {900, 0, NULL},
 };
+static const struct Step sDexNav[] = {
+    {150, 0, "dexnav"}, {160, A_BUTTON, NULL}, {220, 0, "dexnav_select"}, {230, B_BUTTON, NULL}, {400, 0, NULL},
+};
 static const struct Screen sScreens[] = {
     {"bag", OpenBag, sBag}, {"party", OpenParty, sParty}, {"summary", OpenSummary, sSummary},
     {"trainer card", OpenCard, sCard}, {"pc", OpenPC, sPC}, {"pc deposit", OpenPC, sPCDeposit},
+    {"dexnav", OpenDexNav, sDexNav},
 };
 
 u16 HalunaAutotest_Keys(u16 real)

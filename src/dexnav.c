@@ -166,6 +166,8 @@ static void RevealHiddenMon(void);
 // gui image data
 static const u32 sDexNavGuiTiles[] = INCGFX_U32("graphics/dexnav/gui_tiles.png", ".4bpp.smol");
 static const u32 sDexNavGuiTilemap[] = INCGFX_U32("graphics/dexnav/gui_tilemap.bin", ".smolTM");
+static const u32 sDexNavGuiTiles_De[] = INCGFX_U32("graphics/haluna_de/dexnav/gui_tiles.png", ".4bpp.smol");   // Haluna: German labels
+static const u32 sDexNavGuiTilemap_De[] = INCGFX_U32("graphics/haluna_de/dexnav/gui_tilemap.bin", ".smolTM");
 static const u32 sDexNavGuiPal[] = INCGFX_U32("graphics/dexnav/gui.pal", ".gbapal");
 
 static const u32 sSelectionCursorGfx[] = INCGFX_U32("graphics/dexnav/cursor.png", ".4bpp.smol");
@@ -1607,13 +1609,13 @@ static bool8 DexNav_LoadGraphics(void)
     {
     case 0:
         ResetTempTileDataBuffers();
-        DecompressAndCopyTileDataToVram(1, sDexNavGuiTiles, 0, 0, 0);
+        DecompressAndCopyTileDataToVram(1, HALUNA_GFX(sDexNavGuiTiles), 0, 0, 0);
         sDexNavUiDataPtr->state++;
         break;
     case 1:
         if (FreeTempTileDataBuffersIfPossible() != TRUE)
         {
-            DecompressDataWithHeaderWram(sDexNavGuiTilemap, sBg1TilemapBuffer);
+            DecompressDataWithHeaderWram(HALUNA_GFX(sDexNavGuiTilemap), sBg1TilemapBuffer);
             sDexNavUiDataPtr->state++;
         }
         break;

@@ -102,6 +102,66 @@ def pkmn_info(im):
         im.putpixel((ox + px, top + py), c)
 
 
+# Labels on a screen made of a tile sheet and a tilemap (32x32 entries) that reuses tiles in
+# many places: the screen is put together, the labels are redrawn on it, and it is cut back
+# into tiles. Tiles that changed are added to the end of the sheet and the German tilemap
+# points to them (graphics/haluna_de/<same paths>). (x, y, w, h) are screen pixels.
+SCREEN_LABELS = {
+    ("graphics/dexnav/gui_tiles.png", "graphics/dexnav/gui_tilemap.bin"): [
+        (9, 13, 44, 9, "<~WASSER"), (34, 119, 80, 9, "<~VERSTECKT"), (168, 19, 50, 8, "=SUCHEN"),
+        (162, 37, 74, 8, "<~POKéMON"), (162, 61, 74, 8, "<~TYP"), (162, 85, 74, 8, "<~SUCHSTUFE"),
+        (162, 109, 74, 8, "<~VERST. FÄHIGKEIT"), (162, 133, 74, 8, "<~AKTUELLE KETTE"),
+    ],
+}
+
+
+def screen_labels(tiles_path, map_path, labels):
+    import struct
+    sheet = Image.open(os.path.join(ROOT, tiles_path))
+    raw = open(os.path.join(ROOT, map_path), "rb").read()
+    entries = list(struct.unpack("<%dH" % (len(raw) // 2), raw))
+    per_row = sheet.width // 8
+    count = per_row * (sheet.height // 8)
+
+    def get_tile(i):
+        return sheet.crop(((i % per_row) * 8, (i // per_row) * 8, (i % per_row) * 8 + 8, (i // per_row) * 8 + 8))
+
+    screen = Image.new("P", (256, 8 * (len(entries) // 32)))
+    screen.putpalette(sheet.getpalette())
+    for k, v in enumerate(entries):
+        t = get_tile(v & 0x3FF)
+        if v & 0x400:
+            t = t.transpose(Image.FLIP_LEFT_RIGHT)
+        if v & 0x800:
+            t = t.transpose(Image.FLIP_TOP_BOTTOM)
+        screen.paste(t, ((k % 32) * 8, (k // 32) * 8))
+    before = screen.copy()
+    for x, y, w, h, text in labels:
+        redraw(screen, x, y, w, h, text)
+    new_tiles = []
+    known = {get_tile(i).tobytes(): i for i in range(count)}
+    for k, v in enumerate(entries):
+        box = ((k % 32) * 8, (k // 32) * 8, (k % 32) * 8 + 8, (k // 32) * 8 + 8)
+        t = screen.crop(box)
+        if t.tobytes() == before.crop(box).tobytes():
+            continue
+        if t.tobytes() not in known:
+            known[t.tobytes()] = count + len(new_tiles)
+            new_tiles.append(t)
+        entries[k] = (v & 0xF000) | known[t.tobytes()]
+    rows = (count + len(new_tiles) + per_row - 1) // per_row
+    out = Image.new("P", (sheet.width, rows * 8))
+    out.putpalette(sheet.getpalette())
+    out.paste(sheet, (0, 0))
+    for n, t in enumerate(new_tiles):
+        i = count + n
+        out.paste(t, ((i % per_row) * 8, (i // per_row) * 8))
+    save(out, tiles_path)
+    path = os.path.join(OUT, os.path.relpath(map_path, "graphics"))
+    open(path, "wb").write(struct.pack("<%dH" % len(entries), *entries))
+    print("gfx_de:", os.path.relpath(path, ROOT), f"({len(new_tiles)} new tiles)")
+
+
 def tile_label(im, grid, box, text):
     w, h = len(grid[0]) * 8, len(grid) * 8
     part = Image.new("P", (w, h))
@@ -244,16 +304,31 @@ def redraw_tiny(im, x, y, w, h, text):
 
 
 def redraw(im, x, y, w, h, text, small=False):
+    if text.startswith("="):   # "=": plain label: clear the box (each row in its left pixel's colour)
+        text = text[1:]
+        fg, _ = label_colours(im, x, y, w, h)
+        for yy in range(y, y + h):
+            c = im.getpixel((x, yy))
+            for xx in range(x, x + w):
+                im.putpixel((xx, yy), c)
+        tw, mask, _ = render(text, bold=True)
+        ox, oy = x + (w - tw) // 2, y
+        for px, py in mask:
+            im.putpixel((ox + px, oy + py), fg)
+        return True
     if text.startswith("%"):   # "%": the tiny gradient font of the money label
         return redraw_tiny(im, x, y, w, h, text[1:])
     if text.startswith("#"):   # "#": thin letters with an outline on a dark bar
         return redraw_pill(im, x, y, w, h, text[1:])
+    left = "<" in text[:3]   # "<": left-aligned at the old text's left edge
+    text = text.replace("<", "", 1) if left else text
     dark = text.startswith("!")   # "!": dark letters on a light label (trainer card)
     small = small or "~" in text[:2]   # "~": thin letters
     text = text.lstrip("!~")
     fg, sh = label_colours(im, x, y, w, h, dark)
     old = [(xx, yy) for xx in range(x, x + w) for yy in range(y, y + h) if im.getpixel((xx, yy)) == fg]
     top = min(yy for _, yy in old) if old else y
+    oldleft = min(xx for xx, _ in old) if old else x
     # text colours: fg, its shadow, and outline colours that only occur right next to fg pixels
     oldset = set(old)
     textcols = {fg, sh}
@@ -289,7 +364,7 @@ def redraw(im, x, y, w, h, text, small=False):
         tw, mask, shadow = render(text, bold=False, gap=0)
     if tw > w:
         raise SystemExit(f"gfx_de: '{text}' is {tw} px, the label has {w}")
-    ox = x + (w - tw) // 2
+    ox = oldleft if left else x + (w - tw) // 2
     oy = min(top, y + h - 8)
     for px, py in shadow:
         if x <= ox + px < x + w and y <= oy + py < y + h:
@@ -319,6 +394,8 @@ def main():
         if path.endswith("pokemon_storage/menu.png"):
             pkmn_info(im)
         save(im, path)
+    for (tiles_path, map_path), labels in SCREEN_LABELS.items():
+        screen_labels(tiles_path, map_path, labels)
 
 
 def save(im, path):
