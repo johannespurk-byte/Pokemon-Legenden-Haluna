@@ -33,6 +33,9 @@
 #include "field_effect.h"
 #include "constants/heal_locations.h"
 #include "../tools/haluna_test/screendump.h"
+#include "battle_setup.h"
+#include "haluna_starters.h"
+#include "constants/opponents.h"
 
 #define LOG(...) MgbaPrintf(MGBA_LOG_WARN, __VA_ARGS__)
 
@@ -165,6 +168,7 @@ u16 HalunaAutotest_Keys(u16 real)
 
     case MODE_SCENE:
         CountVoiceFrames();
+        if (sT.modeFrames == 30) ScreenDump("bedroom_start");
         if (ArePlayerFieldControlsLocked())
         {
             LogText();
@@ -175,6 +179,19 @@ u16 HalunaAutotest_Keys(u16 real)
         {
             LOG("scene over: player at %d,%d facing %d, woke_up=%d", PX(), PY(), Player()->facingDirection,
                 FlagGet(FLAG_HALUNA_WOKE_UP));
+            ScreenDump("bedroom_after");
+            {   // the rival's starter follows the player's starter region
+                u16 sp, mv;
+                VarSet(VAR_HALUNA_STARTER_REGION, HALUNA_STARTER_REGION_KANTO);
+                CreateNPCTrainerPartyFromTrainer(gEnemyParty, GetTrainerStructFromId(TRAINER_BRENDAN_ROUTE_119_TORCHIC));
+                HalunaStarters_AdaptRivalParty(gEnemyParty);
+                sp = GetMonData(&gEnemyParty[3], MON_DATA_SPECIES);
+                mv = GetMonData(&gEnemyParty[3], MON_DATA_MOVE1);
+                LOG("rival starter with Kanto: species %d (Charmeleon %d), first move %d, level %d", sp, SPECIES_CHARMELEON, mv, GetMonData(&gEnemyParty[3], MON_DATA_LEVEL));
+                if (sp != SPECIES_CHARMELEON) { LOG("FAIL: rival starter not swapped"); Exit(1); }
+                VarSet(VAR_HALUNA_STARTER_REGION, 0);
+                ZeroEnemyPartyMons();
+            }
             LOG("talk sounds during the scene: %d started, %d frames audible on a sound channel", gHalunaVoiceBlips, sVoiceFrames);
             if (gHalunaVoiceBlips == 0 || sVoiceFrames < 3u * gHalunaVoiceBlips) { LOG("FAIL: talk sounds missing or cut off"); Exit(1); }
             ScriptGiveMon(SPECIES_PIKACHU, 5, ITEM_NONE);

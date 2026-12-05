@@ -147,7 +147,7 @@
 #define VAR_ROUTE130_STATE                               0x407D // Unused Var
 #define VAR_ROUTE131_STATE                               0x407E // Unused Var
 #define VAR_ROUTE132_STATE                               0x407F // Unused Var
-#define VAR_ROUTE133_STATE                               0x4080 // Unused Var
+#define VAR_HALUNA_STARTER_REGION                        0x4080 // Haluna: starter region picked in the lab (0 Alola .. 9 partner), the rival's starter comes from it
 #define VAR_ROUTE134_STATE                               0x4081 // Unused Var
 #define VAR_LITTLEROOT_HOUSES_STATE_MAY                  0x4082
 #define VAR_HALUNA_STARTER                               0x4083 // Haluna: 0 grass, 1 fire, 2 water starter (rival takes the counter)

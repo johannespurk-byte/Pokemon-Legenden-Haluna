@@ -10,6 +10,7 @@ HalunaMuschelbucht_Strandlabor_EventScript_ChooseStarter::
 	message HalunaMuschelbucht_Strandlabor_Text_WhichRegion
 	waitmessage
 	dynmultichoice 0, 0, TRUE, 5, 0, DYN_MULTICHOICE_CB_NONE, HalunaMuschelbucht_Strandlabor_Text_Region0, HalunaMuschelbucht_Strandlabor_Text_Region1, HalunaMuschelbucht_Strandlabor_Text_Region2, HalunaMuschelbucht_Strandlabor_Text_Region3, HalunaMuschelbucht_Strandlabor_Text_Region4, HalunaMuschelbucht_Strandlabor_Text_Region5, HalunaMuschelbucht_Strandlabor_Text_Region6, HalunaMuschelbucht_Strandlabor_Text_Region7, HalunaMuschelbucht_Strandlabor_Text_Region8, HalunaMuschelbucht_Strandlabor_Text_Region9
+	copyvar VAR_HALUNA_STARTER_REGION, VAR_RESULT
 	switch VAR_RESULT
 	case 0, HalunaMuschelbucht_Strandlabor_EventScript_Region0
 	case 1, HalunaMuschelbucht_Strandlabor_EventScript_Region1
@@ -431,7 +432,8 @@ HalunaMuschelbucht_Strandlabor_EventScript_ReceivedStarter::
 	goto HalunaMuschelbucht_Strandlabor_EventScript_RivalBattle
 	end
 
-@ Jonah takes the Alola starter with the type advantage and battles right away.
+@ Jonah takes the starter with the type advantage from the same region and battles right away
+@ (src/haluna_starters.c swaps his Alola starter line for that region's line).
 @ An early-rival battle: losing does not black out.
 HalunaMuschelbucht_Strandlabor_EventScript_RivalBattle::
 	msgbox HalunaMuschelbucht_Strandlabor_Text_RivalChallenge, MSGBOX_DEFAULT

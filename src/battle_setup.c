@@ -5,6 +5,7 @@
 #include "battle_frontier.h"
 #include "battle_pike.h"
 #include "battle_pyramid.h"
+#include "haluna_starters.h"
 #include "battle_setup.h"
 #include "battle_special.h"
 #include "battle_partner.h"
@@ -2270,6 +2271,8 @@ static void CreateNPCTrainerParty(struct Pokemon *party, u16 trainerNum)
     {
         CreateNPCTrainerPartyFromTrainer(party, GetTrainerStructFromId(trainerNum));
         sLevelScalingTrainerId = TRAINER_NONE;
+        if (GetTrainerStructFromId(trainerNum)->trainerClass == TRAINER_CLASS_RIVAL)
+            HalunaStarters_AdaptRivalParty(party);   // Haluna: the rival's starter comes from the player's region
         return;
     }
 
