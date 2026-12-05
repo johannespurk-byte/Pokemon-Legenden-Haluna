@@ -417,6 +417,7 @@ MUSCHELBUCHT_SCRIPTS = """HalunaMuschelbucht_MapScripts::
 
 HalunaMuschelbucht_OnTransition:
 	setflag FLAG_VISITED_HALUNA_MUSCHELBUCHT
+	call HalunaStory_Muschelbucht_Rift
 	end
 
 HalunaMuschelbucht_EventScript_TownSign::
@@ -3473,6 +3474,7 @@ BLUETENHAIN_SCRIPTS = """HalunaBluetenhain_MapScripts::
 
 HalunaBluetenhain_OnTransition:
 	setflag FLAG_VISITED_HALUNA_BLUETENHAIN
+	call HalunaStory_Bluetenhain_Rift
 	end
 
 HalunaBluetenhain_EventScript_TownSign::
@@ -5444,6 +5446,7 @@ STERNENATOLL_SCRIPTS = """HalunaSternenatoll_MapScripts::
 
 HalunaSternenatoll_OnTransition:
 	setflag FLAG_VISITED_HALUNA_STERNENATOLL
+	call HalunaStory_Sternenatoll_Rift
 	end
 
 HalunaSternenatoll_EventScript_Sign::
@@ -5562,6 +5565,7 @@ def urzeitwald():
 
 
 URZEITWALD_SCRIPTS = """HalunaUrzeitwald_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, HalunaStory_Urzeitwald_OnTransition
 	.byte 0
 
 HalunaUrzeitwald_EventScript_Sign::

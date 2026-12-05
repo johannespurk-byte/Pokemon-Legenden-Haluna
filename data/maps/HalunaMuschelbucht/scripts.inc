@@ -4,6 +4,7 @@ HalunaMuschelbucht_MapScripts::
 
 HalunaMuschelbucht_OnTransition:
 	setflag FLAG_VISITED_HALUNA_MUSCHELBUCHT
+	call HalunaStory_Muschelbucht_Rift
 	end
 
 HalunaMuschelbucht_EventScript_TownSign::

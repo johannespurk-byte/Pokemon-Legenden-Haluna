@@ -7,7 +7,8 @@ Die Story wird Kapitel für Kapitel eingebaut. Fortschritt steht in `VAR_HALUNA_
 - **Professor Marino**: Pokémon-Forscher in Muschelbucht. Er gibt den Starter.
 - **Jonah**: freundlicher Rivale, Nachbarskind aus Muschelbucht.
   - Er nimmt das Alola-Pokémon mit Typvorteil gegen deinen Starter. Hast du Pflanze gewählt, nimmt er Flamiau, bei Feuer Robball, bei Wasser Bauz.
-  - Er kämpft fünfmal mit dir. Gespeichert wird das in `VAR_HALUNA_STARTER`: 0 = Pflanze, 1 = Feuer, 2 = Wasser.
+  - Er kämpft fünfmal mit dir, im Post-Game ein sechstes Mal im Urzeitwald. Gespeichert wird das in `VAR_HALUNA_STARTER`: 0 = Pflanze, 1 = Feuer, 2 = Wasser.
+- **Nova**: Agentin der Risswache, die die Grenzen zwischen den Welten bewacht (Post-Game, Kapitel 10–12).
 - **Team Ebbe**: will das Meer zurückdrängen.
   - Ihr Ziel: Korallen und Salz abbauen und neues Land für eine Firmen-Insel gewinnen.
   - Erkennungszeichen sind graue Seemannsjacken.
@@ -30,6 +31,9 @@ Die Story wird Kapitel für Kapitel eingebaut. Fortschritt steht in `VAR_HALUNA_
 | 7 (Post-Game) | Sturmfels | „Die Sturmflut“: Nur als Champion sind dort zwei Rüpel aus Bracks Crew und Captain Brack (Kampf 1). Nach seiner Niederlage segelt er zur Mondgrotte. `VAR_HALUNA_FLOOD` 0 → 1. | gebaut |
 | 8 (Post-Game) | Mondgrotte (Perlendorf) | Drei Rüpel laden die Splitter mit Mondlicht auf. Marina hilft: Sind alle drei besiegt, heilt sie dein Team und verrät, dass Brack am Glasstrand ein uraltes Meeres-Pokémon wecken will. 1 → 2. | gebaut |
 | 9 (Post-Game) | Glasstrand | Zwei Rüpel und Captain Brack (Endkampf, Lv. 65–68). Danach fliegen die Splitter in die Lagune, Kyogre erwacht und Grauwal führt Brack ab. Grauwal schenkt den Blauen Edelstein, Kyogre (Lv. 70) wartet in der Lagune. 2 → 3. | gebaut |
+| 10 (Post-Game) | Muschelbucht / Blütenhain | „Risse im Himmel“: Nach der Sturmflut wartet Jonah in Muschelbucht und erzählt vom Riss über Blütenhain. Dort testet dich Nova von der Risswache im Kampf, schenkt 5 Ultrabälle, und Anego (Lv. 70) schwebt über den Blumen. `VAR_HALUNA_RIFT` 0 → 1 → 2. | gebaut |
+| 11 (Post-Game) | Urzeitwald | Jonah kämpft ein sechstes Mal (Lv. 67–70). Danach posiert Masskito (Lv. 70) auf der Lichtung. 2 → 3. | gebaut |
+| 12 (Post-Game) | Sternenatoll | Novas Endkampf (Lv. 70–72). Sie schenkt ein Fähigkeitspflaster, danach landet Kopplosio (Lv. 70) an der Lagune. 3 → 4. | gebaut |
 
 ## Namen im Spiel (Englisch)
 

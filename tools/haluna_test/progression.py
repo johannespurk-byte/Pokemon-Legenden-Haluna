@@ -630,6 +630,13 @@ GOALS = [
     ("The Flood 9: Brack beaten at Glass Beach", lambda s, m: s.var("VAR_HALUNA_FLOOD") >= 3),
     ("The Flood 9: Blue Orb", lambda s, m: "ITEM_BLUE_ORB" in s.items),
     ("The Flood 9: Kyogre", lambda s, m: "FLAG_HALUNA_MET_KYOGRE" in s.flags),
+    ("Rifts: Jonah back in Shellcove", lambda s, m: s.var("VAR_HALUNA_RIFT") >= 1),
+    ("Rifts 10: Nova beaten in Bloomgrove", lambda s, m: s.var("VAR_HALUNA_RIFT") >= 2),
+    ("Rifts 10: Nihilego", lambda s, m: "FLAG_HALUNA_MET_NIHILEGO" in s.flags),
+    ("Rifts 11: Jonah beaten in the Primeval Forest", lambda s, m: s.var("VAR_HALUNA_RIFT") >= 3),
+    ("Rifts 11: Buzzwole", lambda s, m: "FLAG_HALUNA_MET_BUZZWOLE" in s.flags),
+    ("Rifts 12: Nova beaten on Star Atoll", lambda s, m: s.var("VAR_HALUNA_RIFT") >= 4),
+    ("Rifts 12: Celesteela", lambda s, m: "FLAG_HALUNA_MET_CELESTEELA" in s.flags),
 ]
 
 

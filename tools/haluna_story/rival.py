@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Rival Jonah: five battles, each in three variants (he takes the Alola starter with the
+Rival Jonah: six battles, each in three variants (he takes the Alola starter with the
 type advantage over the player's choice). Reuses the Hoenn rival trainer ids
 (Brendan's TREECKO / TORCHIC / MUDKIP variants = Jonah with Rowlet / Litten / Popplio).
 
@@ -29,6 +29,9 @@ BATTLES = [
      [("Hahnoa", 41), ("Mungard", 41), ("Crabominable", 42), ("Lycanroc", 43)]),
     ("TRAINER_BRENDAN_LILYCOVE_{}", "RS Brendan", 53, 2,
      [("Hahnoa", 50), ("Crabominable", 50), ("Lycanroc", 51), ("Kommo-o", 51), ("Banaffe", 51)]),
+    # post-game "Rifts in the Sky": Jonah in the Urzeitwald
+    ("TRAINER_MAY_LILYCOVE_{}", "RS Brendan", 70, 2,
+     [("Hahnoa", 67), ("Crabominable", 67), ("Lycanroc", 68), ("Kommo-o", 68), ("Banaffe", 69)]),
 ]
 
 

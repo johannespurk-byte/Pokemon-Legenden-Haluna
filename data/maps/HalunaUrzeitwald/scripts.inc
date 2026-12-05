@@ -1,4 +1,5 @@
 HalunaUrzeitwald_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, HalunaStory_Urzeitwald_OnTransition
 	.byte 0
 
 HalunaUrzeitwald_EventScript_Sign::

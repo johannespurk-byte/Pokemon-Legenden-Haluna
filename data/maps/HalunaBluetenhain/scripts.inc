@@ -4,6 +4,7 @@ HalunaBluetenhain_MapScripts::
 
 HalunaBluetenhain_OnTransition:
 	setflag FLAG_VISITED_HALUNA_BLUETENHAIN
+	call HalunaStory_Bluetenhain_Rift
 	end
 
 HalunaBluetenhain_EventScript_TownSign::

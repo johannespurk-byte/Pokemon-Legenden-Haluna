@@ -1,0 +1,44 @@
+HalunaStory_Rift_Text_JonahHome
+JONAH: {PLAYER}! Ich hab gehört, du hast den Uralten am Glasstrand beruhigt. Wahnsinn!\pAber irgendwas Seltsames geht vor sich. Letzte Nacht ist der Himmel über Blütenhain wie Glas zersprungen!\pDie Blumen dort sind über Nacht verwelkt. Eine Frau im silbernen Mantel untersucht das.\pBlütenhain liegt nördlich von Route 10, hinter Route 6. Finden wir heraus, was da los ist!
+
+HalunaStory_Rift_Text_Nova1Intro
+NOVA: Du musst der CHAMPION sein. Ich bin NOVA von der RISSWACHE.\pWir bewachen die Grenzen zwischen den Welten. Hier ist letzte Nacht ein Riss aufgegangen.\pEtwas ist hindurchgekommen. Ein Wesen von jenseits des Himmels.\pBevor ich dich in seine Nähe lasse, zeig mir deine Stärke!
+
+HalunaStory_Rift_Text_Nova1Defeat
+Deine Bindung zu deinen Pokémon… sie ist stärker als jeder Riss.
+
+HalunaStory_Rift_Text_Nova1After
+NOVA: Die Wesen aus den Rissen heißen ULTRABESTIEN.\pIn unserer Welt sind sie verloren und verängstigt. Normale Pokébälle halten sie kaum.\pNimm diese hier. Sie wurden extra für sie gemacht.
+
+HalunaStory_Rift_Text_Nova1Balls
+NOVA: Es öffnen sich weitere Risse. Ich folge ihrem Licht.\pKümmere dich um das Wesen hier, CHAMPION!
+
+HalunaStory_Rift_Text_Nihilego
+Ein gläsernes Wesen schwebt über den verwelkten Blumen…
+
+HalunaStory_Rift_Text_JonahForest
+JONAH: {PLAYER}! Ich hab einen Blitz über dem Urzeitwald gesehen und bin sofort hergerannt!\pAuf der Lichtung sitzt etwas Riesiges. Es lässt vor den Bäumen die Muskeln spielen!\pAber zuerst… Du bist jetzt CHAMPION, und ich habe jeden einzelnen Tag trainiert.\pKämpf gegen mich! Ich will wissen, wie weit ich gekommen bin!
+
+HalunaStory_Rift_Text_JonahDefeat
+Immer noch nicht genug… aber so knapp!
+
+HalunaStory_Rift_Text_JonahAfter
+JONAH: Das war mein bester Kampf überhaupt! Danke, {PLAYER}.\pSchau, das Wesen auf der Lichtung hat uns bemerkt! Es gehört ganz dir.\pNOVA hat mich gebeten, dir etwas auszurichten: Der letzte und größte Riss öffnet sich über dem Sternenatoll!
+
+HalunaStory_Rift_Text_Buzzwole
+Ein gigantisches, muskulöses Wesen posiert auf der Lichtung!
+
+HalunaStory_Rift_Text_Nova2Intro
+NOVA: Du bist gekommen, CHAMPION.\pSieh nach oben. Über dem Atoll öffnet sich der größte Riss von allen.\pWas da hindurchkommt, könnte zwischen den Sternen fliegen. Ich muss sicher sein, dass du dich ihm stellen kannst.\pDiesmal halte ich nichts zurück!
+
+HalunaStory_Rift_Text_Nova2Defeat
+Kein Zweifel mehr. Du bist bereit.
+
+HalunaStory_Rift_Text_Nova2After
+NOVA: Die RISSWACHE dankt dir, CHAMPION.\pNimm das hier. Es weckt das seltenste Talent eines Pokémon.
+
+HalunaStory_Rift_Text_Nova2Bye
+NOVA: Sobald das letzte Wesen in Sicherheit ist, schließen sich die Risse.\pVielleicht sehen wir uns wieder… in einer anderen Welt.
+
+HalunaStory_Rift_Text_Celesteela
+Mit einem Donnern wie eine Rakete landet ein riesiges Wesen an der Lagune!

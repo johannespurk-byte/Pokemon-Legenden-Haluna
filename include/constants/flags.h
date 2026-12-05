@@ -96,9 +96,9 @@
 #define FLAG_HALUNA_TERA_ORB_CHARGED 0x47 // Haluna: the Tera Orb is charged (refills when the party is healed)
 #define FLAG_HALUNA_MET_KYOGRE 0x48 // Haluna post-game story: Kyogre in the Glasstrand lagoon caught or beaten
 #define FLAG_HALUNA_BLUE_ORB 0x49 // Haluna post-game story: Blue Orb received from Graywhale at Glasstrand
-#define FLAG_UNUSED_0x04A    0x4A // Unused Flag
-#define FLAG_UNUSED_0x04B    0x4B // Unused Flag
-#define FLAG_UNUSED_0x04C    0x4C // Unused Flag
+#define FLAG_HALUNA_MET_NIHILEGO 0x4A // Haluna post-game story 2: Nihilego in Bluetenhain caught or beaten
+#define FLAG_HALUNA_MET_BUZZWOLE 0x4B // Haluna post-game story 2: Buzzwole in the Urzeitwald caught or beaten
+#define FLAG_HALUNA_MET_CELESTEELA 0x4C // Haluna post-game story 2: Celesteela on the Sternenatoll caught or beaten
 #define FLAG_UNUSED_0x04D    0x4D // Unused Flag
 #define FLAG_UNUSED_0x04E    0x4E // Unused Flag
 #define FLAG_UNUSED_0x04F    0x4F // Unused Flag

@@ -4,6 +4,7 @@ HalunaSternenatoll_MapScripts::
 
 HalunaSternenatoll_OnTransition:
 	setflag FLAG_VISITED_HALUNA_STERNENATOLL
+	call HalunaStory_Sternenatoll_Rift
 	end
 
 HalunaSternenatoll_EventScript_Sign::

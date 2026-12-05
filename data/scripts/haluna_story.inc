@@ -1026,3 +1026,287 @@ HalunaStory_Atoll_Text_BrackHint:
 	.string "Storms have been raging over Stormrock\n"
 	.string "ever since. South of Route 2, past\l"
 	.string "Route 11. Please stop him!$"
+@ ---------------------------------------------------------------- Post-Game Kapitel 10-12: Risse im Himmel
+@ Rifts open over the islands. VAR_HALUNA_RIFT: 0 Jonah in Muschelbucht, 1 Bluetenhain, 2 Urzeitwald, 3 Sternenatoll, 4 done.
+@ FLAG_TEMP_1C hides a chapter's people, FLAG_TEMP_1D its Ultra Beast (set from the maps' OnTransition).
+HalunaStory_HideRiftPeople::
+	setflag FLAG_TEMP_1C
+	return
+
+HalunaStory_HideRiftBeast::
+	setflag FLAG_TEMP_1D
+	return
+
+HalunaStory_Rift_BeastStay::
+	release
+	end
+
+HalunaStory_Muschelbucht_Rift::
+	call_if_ne VAR_HALUNA_FLOOD, 3, HalunaStory_HideRiftPeople
+	call_if_ne VAR_HALUNA_RIFT, 0, HalunaStory_HideRiftPeople
+	return
+
+HalunaStory_Bluetenhain_Rift::
+	call_if_ne VAR_HALUNA_RIFT, 1, HalunaStory_HideRiftPeople
+	call_if_lt VAR_HALUNA_RIFT, 2, HalunaStory_HideRiftBeast
+	call_if_set FLAG_HALUNA_MET_NIHILEGO, HalunaStory_HideRiftBeast
+	return
+
+HalunaStory_Urzeitwald_Rift::
+	call_if_ne VAR_HALUNA_RIFT, 2, HalunaStory_HideRiftPeople
+	call_if_lt VAR_HALUNA_RIFT, 3, HalunaStory_HideRiftBeast
+	call_if_set FLAG_HALUNA_MET_BUZZWOLE, HalunaStory_HideRiftBeast
+	return
+
+HalunaStory_Sternenatoll_Rift::
+	call_if_ne VAR_HALUNA_RIFT, 3, HalunaStory_HideRiftPeople
+	call_if_lt VAR_HALUNA_RIFT, 4, HalunaStory_HideRiftBeast
+	call_if_set FLAG_HALUNA_MET_CELESTEELA, HalunaStory_HideRiftBeast
+	return
+
+HalunaStory_Urzeitwald_OnTransition::
+	call HalunaStory_Urzeitwald_Rift
+	end
+
+@ --- Muschelbucht: Jonah is back
+HalunaStory_Rift_JonahHome::
+	lock
+	faceplayer
+	msgbox HalunaStory_Rift_Text_JonahHome, MSGBOX_DEFAULT
+	closemessage
+	fadescreen FADE_TO_BLACK
+	removeobject LOCALID_HALUNA_RIFT_JONAH_HOME
+	setflag FLAG_TEMP_1C
+	setvar VAR_HALUNA_RIFT, 1
+	fadescreen FADE_FROM_BLACK
+	release
+	end
+
+@ --- Kapitel 10: Bluetenhain
+HalunaStory_Rift_Nova1::
+	lock
+	faceplayer
+	msgbox HalunaStory_Rift_Text_Nova1Intro, MSGBOX_DEFAULT
+	trainerbattle_no_intro TRAINER_MAXIE_MT_CHIMNEY, HalunaStory_Rift_Text_Nova1Defeat
+	msgbox HalunaStory_Rift_Text_Nova1After, MSGBOX_DEFAULT
+	giveitem ITEM_BEAST_BALL, 5
+	msgbox HalunaStory_Rift_Text_Nova1Balls, MSGBOX_DEFAULT
+	closemessage
+	fadescreen FADE_TO_BLACK
+	removeobject LOCALID_HALUNA_RIFT_NOVA_1
+	setflag FLAG_TEMP_1C
+	setvar VAR_HALUNA_RIFT, 2
+	clearflag FLAG_TEMP_1D
+	addobject LOCALID_HALUNA_RIFT_NIHILEGO
+	fadescreen FADE_FROM_BLACK
+	msgbox HalunaStory_Rift_Text_Nihilego, MSGBOX_DEFAULT
+	release
+	end
+
+@ --- Kapitel 11: Urzeitwald
+HalunaStory_Rift_JonahForest::
+	lock
+	faceplayer
+	msgbox HalunaStory_Rift_Text_JonahForest, MSGBOX_DEFAULT
+	switch VAR_HALUNA_STARTER
+	case 0, HalunaStory_Rift_JonahFire
+	case 1, HalunaStory_Rift_JonahWater
+	goto HalunaStory_Rift_JonahGrass
+
+HalunaStory_Rift_JonahFire::
+	trainerbattle_no_intro TRAINER_MAY_LILYCOVE_TORCHIC, HalunaStory_Rift_Text_JonahDefeat
+	goto HalunaStory_Rift_JonahAfter
+
+HalunaStory_Rift_JonahWater::
+	trainerbattle_no_intro TRAINER_MAY_LILYCOVE_MUDKIP, HalunaStory_Rift_Text_JonahDefeat
+	goto HalunaStory_Rift_JonahAfter
+
+HalunaStory_Rift_JonahGrass::
+	trainerbattle_no_intro TRAINER_MAY_LILYCOVE_TREECKO, HalunaStory_Rift_Text_JonahDefeat
+	goto HalunaStory_Rift_JonahAfter
+
+HalunaStory_Rift_JonahAfter::
+	msgbox HalunaStory_Rift_Text_JonahAfter, MSGBOX_DEFAULT
+	closemessage
+	fadescreen FADE_TO_BLACK
+	removeobject LOCALID_HALUNA_RIFT_JONAH_FOREST
+	setflag FLAG_TEMP_1C
+	setvar VAR_HALUNA_RIFT, 3
+	clearflag FLAG_TEMP_1D
+	addobject LOCALID_HALUNA_RIFT_BUZZWOLE
+	fadescreen FADE_FROM_BLACK
+	msgbox HalunaStory_Rift_Text_Buzzwole, MSGBOX_DEFAULT
+	release
+	end
+
+@ --- Kapitel 12: Sternenatoll
+HalunaStory_Rift_Nova2::
+	lock
+	faceplayer
+	msgbox HalunaStory_Rift_Text_Nova2Intro, MSGBOX_DEFAULT
+	trainerbattle_no_intro TRAINER_MAXIE_MOSSDEEP, HalunaStory_Rift_Text_Nova2Defeat
+	msgbox HalunaStory_Rift_Text_Nova2After, MSGBOX_DEFAULT
+	giveitem ITEM_ABILITY_PATCH
+	msgbox HalunaStory_Rift_Text_Nova2Bye, MSGBOX_DEFAULT
+	closemessage
+	fadescreen FADE_TO_BLACK
+	removeobject LOCALID_HALUNA_RIFT_NOVA_2
+	setflag FLAG_TEMP_1C
+	setvar VAR_HALUNA_RIFT, 4
+	clearflag FLAG_TEMP_1D
+	addobject LOCALID_HALUNA_RIFT_CELESTEELA
+	fadescreen FADE_FROM_BLACK
+	msgbox HalunaStory_Rift_Text_Celesteela, MSGBOX_DEFAULT
+	release
+	end
+
+HalunaStory_Rift_Nihilego::
+	lock
+	waitse
+	playmoncry SPECIES_NIHILEGO, CRY_MODE_ENCOUNTER
+	delay 40
+	waitmoncry
+	setwildbattle SPECIES_NIHILEGO, 70
+	setflag FLAG_SYS_CTRL_OBJ_DELETE
+	dowildbattle
+	clearflag FLAG_SYS_CTRL_OBJ_DELETE
+	specialvar VAR_RESULT, GetBattleOutcome
+	goto_if_eq VAR_RESULT, B_OUTCOME_RAN, HalunaStory_Rift_BeastStay
+	goto_if_eq VAR_RESULT, B_OUTCOME_PLAYER_TELEPORTED, HalunaStory_Rift_BeastStay
+	setflag FLAG_HALUNA_MET_NIHILEGO
+	goto Common_EventScript_RemoveStaticPokemon
+	end
+
+HalunaStory_Rift_Buzzwole::
+	lock
+	waitse
+	playmoncry SPECIES_BUZZWOLE, CRY_MODE_ENCOUNTER
+	delay 40
+	waitmoncry
+	setwildbattle SPECIES_BUZZWOLE, 70
+	setflag FLAG_SYS_CTRL_OBJ_DELETE
+	dowildbattle
+	clearflag FLAG_SYS_CTRL_OBJ_DELETE
+	specialvar VAR_RESULT, GetBattleOutcome
+	goto_if_eq VAR_RESULT, B_OUTCOME_RAN, HalunaStory_Rift_BeastStay
+	goto_if_eq VAR_RESULT, B_OUTCOME_PLAYER_TELEPORTED, HalunaStory_Rift_BeastStay
+	setflag FLAG_HALUNA_MET_BUZZWOLE
+	goto Common_EventScript_RemoveStaticPokemon
+	end
+
+HalunaStory_Rift_Celesteela::
+	lock
+	waitse
+	playmoncry SPECIES_CELESTEELA, CRY_MODE_ENCOUNTER
+	delay 40
+	waitmoncry
+	setwildbattle SPECIES_CELESTEELA, 70
+	setflag FLAG_SYS_CTRL_OBJ_DELETE
+	dowildbattle
+	clearflag FLAG_SYS_CTRL_OBJ_DELETE
+	specialvar VAR_RESULT, GetBattleOutcome
+	goto_if_eq VAR_RESULT, B_OUTCOME_RAN, HalunaStory_Rift_BeastStay
+	goto_if_eq VAR_RESULT, B_OUTCOME_PLAYER_TELEPORTED, HalunaStory_Rift_BeastStay
+	setflag FLAG_HALUNA_MET_CELESTEELA
+	goto Common_EventScript_RemoveStaticPokemon
+	end
+
+HalunaStory_Rift_Text_JonahHome:
+	.string "JONAH: {PLAYER}! I heard you calmed\n"
+	.string "the ancient one at Glass Beach.\l"
+	.string "Amazing!\p"
+	.string "But something strange is going on.\n"
+	.string "Last night the sky over Bloomgrove\l"
+	.string "cracked open like glass!\p"
+	.string "The flowers there wilted overnight.\n"
+	.string "A woman in a silver coat is looking\l"
+	.string "into it.\p"
+	.string "Bloomgrove is north of Route 10,\n"
+	.string "past Route 6. Let's find out what's\l"
+	.string "happening!$"
+
+HalunaStory_Rift_Text_Nova1Intro:
+	.string "NOVA: You must be the CHAMPION. I am\n"
+	.string "NOVA of the RIFT WATCH.\p"
+	.string "We guard the borders between worlds.\n"
+	.string "Here, a rift tore open last night.\p"
+	.string "Something came through. A creature\n"
+	.string "from beyond the sky.\p"
+	.string "Before I let you near it, show me\n"
+	.string "your strength!$"
+
+HalunaStory_Rift_Text_Nova1Defeat:
+	.string "Your bond with your Pokémon… it's\n"
+	.string "stronger than any rift.$"
+
+HalunaStory_Rift_Text_Nova1After:
+	.string "NOVA: The creatures from the rifts are\n"
+	.string "called ULTRA BEASTS.\p"
+	.string "They are lost and scared in our world.\n"
+	.string "Normal Poké Balls barely hold them.\p"
+	.string "Take these. They were made just for\n"
+	.string "them.$"
+
+HalunaStory_Rift_Text_Nova1Balls:
+	.string "NOVA: More rifts are opening. I'll\n"
+	.string "follow their light.\p"
+	.string "Look after the creature here,\n"
+	.string "CHAMPION!$"
+
+HalunaStory_Rift_Text_Nihilego:
+	.string "A glassy creature floats over the\n"
+	.string "wilted flowers…$"
+
+HalunaStory_Rift_Text_JonahForest:
+	.string "JONAH: {PLAYER}! I saw a flash over\n"
+	.string "the Primeval Forest and ran here!\p"
+	.string "Something huge is sitting in the\n"
+	.string "clearing. It's flexing at the trees!\p"
+	.string "But first… you're the CHAMPION now,\n"
+	.string "and I've trained every single day.\p"
+	.string "Battle me! I want to know how far\n"
+	.string "I've come!$"
+
+HalunaStory_Rift_Text_JonahDefeat:
+	.string "Still not enough… but so close!$"
+
+HalunaStory_Rift_Text_JonahAfter:
+	.string "JONAH: That was my best battle ever!\n"
+	.string "Thanks, {PLAYER}.\p"
+	.string "Look, the creature in the clearing\n"
+	.string "noticed us! It's all yours.\p"
+	.string "NOVA asked me to tell you: the last\n"
+	.string "and biggest rift opens over Star\l"
+	.string "Atoll!$"
+
+HalunaStory_Rift_Text_Buzzwole:
+	.string "A gigantic, muscular creature is\n"
+	.string "posing in the clearing!$"
+
+HalunaStory_Rift_Text_Nova2Intro:
+	.string "NOVA: You came, CHAMPION.\p"
+	.string "Look up. The biggest rift of all is\n"
+	.string "opening over the atoll.\p"
+	.string "What comes through could fly between\n"
+	.string "the stars. I must be sure you can\l"
+	.string "face it.\p"
+	.string "This time I hold nothing back!$"
+
+HalunaStory_Rift_Text_Nova2Defeat:
+	.string "No doubt left. You are ready.$"
+
+HalunaStory_Rift_Text_Nova2After:
+	.string "NOVA: The RIFT WATCH thanks you,\n"
+	.string "CHAMPION.\p"
+	.string "Take this. It awakens a Pokémon's\n"
+	.string "rarest talent.$"
+
+HalunaStory_Rift_Text_Nova2Bye:
+	.string "NOVA: Once the last creature is safe,\n"
+	.string "the rifts will close.\p"
+	.string "Perhaps we'll meet again… in another\n"
+	.string "world.$"
+
+HalunaStory_Rift_Text_Celesteela:
+	.string "With a roar like a rocket, a towering\n"
+	.string "creature lands by the lagoon!$"
