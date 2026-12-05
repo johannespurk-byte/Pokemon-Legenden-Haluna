@@ -1,4 +1,5 @@
 #include "global.h"
+#include "haluna_battle.h"
 #include "battle.h"
 #include "battle_anim.h"
 #include "battle_anim_scripts.h"
@@ -2921,7 +2922,7 @@ bool32 TryFieldEffects(enum FieldEffectCases caseId)
     case FIELD_EFFECT_OVERWORLD_WEATHER:
         if (!(gBattleTypeFlags & BATTLE_TYPE_RECORDED))
         {
-            switch (GetCurrentWeather())
+            switch (HalunaBattle_GetOverworldWeather())   // Haluna: volcanic ash = sun, tropical showers
             {
             case WEATHER_RAIN:
             case WEATHER_RAIN_THUNDERSTORM:
@@ -2976,11 +2977,16 @@ bool32 TryFieldEffects(enum FieldEffectCases caseId)
                 break;
             }
         }
-        if (effect)
+        if (effect && HalunaBattle_IsTropicalShower())
+        {
+            gBattleStruct->weatherDuration = 5;   // a passing shower, not the island's weather
+            BattleScriptPushCursorAndCallback(BattleScript_HalunaTropicalShower);
+        }
+        else if (effect)
         {
             if (GetConfig(B_OVERWORLD_WEATHER_OVERRIDE) >= GEN_9)
                 gBattleStruct->overworldWeatherPresent = TRUE;
-            gBattleCommunication[MULTISTRING_CHOOSER] = GetCurrentWeather();
+            gBattleCommunication[MULTISTRING_CHOOSER] = HalunaBattle_GetOverworldWeather();
             BattleScriptPushCursorAndCallback(BattleScript_OverworldWeatherStarts);
         }
         break;

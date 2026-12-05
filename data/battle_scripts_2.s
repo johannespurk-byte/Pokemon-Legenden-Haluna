@@ -342,3 +342,17 @@ BattleScript_ActionThrowBait::
 	waitmessage B_WAIT_TIME_LONG
 	playanimation BS_ATTACKER, B_ANIM_POKEBLOCK_THROW
 	end
+
+@ Pokemon Legenden Haluna (src/haluna_battle.c)
+BattleScript_HalunaTropicalShower::
+	printstring STRINGID_HALUNATROPICALSHOWER
+	waitmessage B_WAIT_TIME_LONG
+	playanimation BS_BATTLER_0, B_ANIM_RAIN_CONTINUES
+	end3
+
+BattleScript_HalunaBossEvent::
+	call BattleScript_TrainerASlideMsgRet
+	playanimation BS_ATTACKER, B_ANIM_TOTEM_FLARE
+	printstring STRINGID_HALUNABOSSSURGE
+	waitmessage B_WAIT_TIME_LONG
+	return

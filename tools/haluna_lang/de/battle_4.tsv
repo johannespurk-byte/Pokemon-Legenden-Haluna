@@ -173,3 +173,8 @@ sText_PlayerBattledToDrawTrainer1	Der Kampf gegen {B_TRAINER1_NAME_WITH_CLASS} e
 sText_LinkTrainerWantsToBattlePause	{B_LINK_OPPONENT1_NAME} fordert dich heraus!\p
 sText_TwoLinkTrainersWantToBattlePause	{B_LINK_OPPONENT1_NAME} und {B_LINK_OPPONENT2_NAME} fordern dich heraus!\p
 sText_PowerColon	Stärke: 
+HALUNATROPICALSHOWER	Ein tropischer Regenschauer zieht über die Insel!
+HALUNABOSSSURGE	{B_ATK_NAME_WITH_PREFIX} schöpft neue Kraft! Seine Statuswerte steigen!
+sText_BossIsland	Du bist gut, aber diese Insel kämpft mit uns! Spür ihre Kraft!
+sText_BossLeague	Das ist der Gipfel von Haluna! Jetzt gebe ich alles!
+sText_BossEbbe	Die Flut kehrt sich um, Kleiner! Team Ebbe gibt niemals kampflos auf!

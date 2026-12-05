@@ -1,4 +1,5 @@
 #include "global.h"
+#include "haluna_battle.h"
 #include "main.h"
 #include "malloc.h"
 #include "battle.h"
@@ -283,7 +284,7 @@ static u64 GetAiFlags(u16 trainerId, enum BattlerId battler)
         else if (gBattleTypeFlags & (BATTLE_TYPE_FRONTIER | BATTLE_TYPE_EREADER_TRAINER | BATTLE_TYPE_TRAINER_HILL | BATTLE_TYPE_SECRET_BASE))
             flags = AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_CHECK_VIABILITY | AI_FLAG_TRY_TO_FAINT;
         else
-            flags = GetTrainerAIFlagsFromId(trainerId);
+            flags = HalunaBattle_AdjustTrainerAiFlags(GetTrainerAIFlagsFromId(trainerId));   // Haluna: AI grows with the badges
     }
 
     if (IsDoubleBattle() && flags != 0)

@@ -1,4 +1,5 @@
 #include "global.h"
+#include "haluna_battle.h"
 #include "battle_island_power.h"
 #include "battle.h"
 #include "battle_anim.h"
@@ -3412,6 +3413,7 @@ static void DoBattleIntro(void)
                     statusesOpponentB = GetTrainerStartingStatusFromId(TRAINER_BATTLE_PARAM.opponentB);
             }
             STARTING_STATUS_DEFINITIONS(UNPACK_STARTING_STATUS_TO_BATTLE);
+            HalunaBattle_InitField();   // Haluna: island terrain, tropical showers
             gBattleMainFunc = TryDoEventsBeforeFirstTurn;
         }
         break;

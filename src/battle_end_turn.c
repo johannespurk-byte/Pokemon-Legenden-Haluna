@@ -1,4 +1,5 @@
 #include "global.h"
+#include "haluna_battle.h"
 #include "battle.h"
 #include "battle_hold_effects.h"
 #include "battle_setup.h"
@@ -1455,7 +1456,9 @@ static bool32 HandleEndTurnTrainerASlides(enum BattlerId battler)
 {
     gBattleStruct->eventState.endTurnBattler++;
     bool32 slide = TryEndTurnTrainerSlide(B_BATTLER_1);
-    if (slide == TRUE)
+    if (slide == TRUE && HalunaBattle_TryBossSurge(B_BATTLER_1))
+        BattleScriptCall(BattleScript_HalunaBossEvent);   // Haluna: the boss powers up its last Pokemon
+    else if (slide == TRUE)
         BattleScriptCall(BattleScript_TrainerASlideMsgRet);
     return slide;
 }

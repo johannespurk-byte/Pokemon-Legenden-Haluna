@@ -1,4 +1,5 @@
 #include "global.h"
+#include "haluna_battle.h"
 #include "battle.h"
 #include "battle_ai_util.h"
 #include "battle_anim.h"
@@ -127,6 +128,8 @@ static const u8* const *GetTrainerSlideArray(enum DifficultyLevel difficulty, u3
 #else
     if (gBattleTypeFlags & BATTLE_TYPE_FRONTIER)
         return sFrontierTrainerSlides[difficulty][trainerId];
+    if (HalunaBattle_GetBossSlides(trainerId) != NULL)   // Haluna: boss moments
+        return HalunaBattle_GetBossSlides(trainerId);
     else
         return sTrainerSlides[difficulty][trainerId];
 #endif // TESTING
