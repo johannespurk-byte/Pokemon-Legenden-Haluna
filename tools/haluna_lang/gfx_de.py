@@ -56,6 +56,12 @@ LABELS = {
     "graphics/trainer_card/tiles.png": [
         (48, 0, 48, 8, "ORDEN"), (0, 64, 92, 16, "!TRAINERPASS"),
     ],
+    "graphics/naming_screen/back_button.png": [
+        (8, 4, 25, 9, "=~LÖSCH"), (4, 17, 33, 5, "=%B-TASTE"),
+    ],
+    "graphics/naming_screen/page_swap_upper.png": [(0, 0, 24, 8, "=*~ABC")],
+    "graphics/naming_screen/page_swap_lower.png": [(0, 0, 24, 8, "=*~abc")],
+    "graphics/naming_screen/page_swap_others.png": [(0, 0, 24, 8, "=*~123")],
     "graphics/shop/money.png": [
         (0, 0, 32, 16, "%GELD"),
     ],
@@ -272,7 +278,10 @@ def redraw_pill(im, x, y, w, h, text):
 
 # 5-row letters for the shop's money label (the original uses its own tiny gradient font)
 TINY = {"G": [".###", "#...", "#.##", "#..#", ".###"], "E": ["###", "#..", "###", "#..", "###"],
-        "L": ["#..", "#..", "#..", "#..", "###"], "D": ["###.", "#..#", "#..#", "#..#", "###."]}
+        "L": ["#..", "#..", "#..", "#..", "###"], "D": ["###.", "#..#", "#..#", "#..#", "###."],
+        "B": ["##.", "#.#", "##.", "#.#", "##."], "T": ["###", ".#.", ".#.", ".#.", ".#."],
+        "A": [".#.", "#.#", "###", "#.#", "#.#"], "S": [".##", "#..", ".#.", "..#", "##."],
+        "-": ["..", "..", "##", "..", ".."]}
 
 
 def redraw_tiny(im, x, y, w, h, text):
@@ -305,14 +314,37 @@ def redraw_tiny(im, x, y, w, h, text):
 
 def redraw(im, x, y, w, h, text, small=False):
     if text.startswith("="):   # "=": plain label: clear the box (each row in its left pixel's colour)
-        text = text[1:]
-        fg, _ = label_colours(im, x, y, w, h)
+        text = text[1:]   # then "*": one background colour (the commonest), "~": thin letters,
+        fg, sh = label_colours(im, x, y, w, h)   # "%": the tiny 5-row font
+        flat = text.startswith("*")
+        text = text.lstrip("*")
+        common = Counter(im.getpixel((xx, yy)) for xx in range(x, x + w) for yy in range(y, y + h)
+                         if im.getpixel((xx, yy)) not in (fg, sh)).most_common(1)
+        common = common[0][0] if common else im.getpixel((x, y))
         for yy in range(y, y + h):
-            c = im.getpixel((x, yy))
+            c = common if flat else im.getpixel((x, yy))
             for xx in range(x, x + w):
                 im.putpixel((xx, yy), c)
-        tw, mask, _ = render(text, bold=True)
+        if text.startswith("%"):
+            mask, cx = set(), 0
+            for ch in text[1:]:
+                for r, line in enumerate(TINY[ch]):
+                    mask |= {(cx + gx, r) for gx, v in enumerate(line) if v == "#"}
+                cx += len(TINY[ch][0]) + 1
+            tw = cx - 1
+        elif text.startswith("~"):
+            tw, mask, _ = render(text[1:], bold=False)
+            if tw > w:
+                tw, mask, _ = render(text[1:], bold=False, gap=0)
+        else:
+            tw, mask, _ = render(text, bold=True)
+        if tw > w:
+            raise SystemExit(f"gfx_de: '{text}' is {tw} px, the label has {w}")
         ox, oy = x + (w - tw) // 2, y
+        if flat:   # with the shadow one pixel down-right, like the original
+            for px, py in {(px + 1, py + 1) for px, py in mask} - mask:
+                if ox + px < x + w and oy + py < y + h:
+                    im.putpixel((ox + px, oy + py), sh)
         for px, py in mask:
             im.putpixel((ox + px, oy + py), fg)
         return True

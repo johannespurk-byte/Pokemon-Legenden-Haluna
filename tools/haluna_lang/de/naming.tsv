@@ -1,0 +1,8 @@
+# Naming screen (src/naming_screen.c) and town map (src/field_region_map.c). Label<TAB>German.
+=YOUR NAME?	DEIN NAME?
+=BOX NAME?	BOX-NAME?
+=Tell him the words.	Sag ihm die Worte.
+=Enter code:	Code eingeben:
+sText_RivalsName	NAME DES RIVALEN?
+sText_MoveOkBack	{DPAD_NONE}BEWEGEN  {A_BUTTON}OK  {B_BUTTON}ZURÜCK
+FlyPromptText	{R_BUTTON} FLIEGEN

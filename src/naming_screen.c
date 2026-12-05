@@ -1,4 +1,5 @@
 #include "global.h"
+#include "haluna_lang.h"
 #include "naming_screen.h"
 #include "malloc.h"
 #include "palette.h"
@@ -1779,9 +1780,22 @@ static void DrawMonTextEntryBox(void)
 {
     u8 buffer[64];
 
-    u8 *end = StringCopy(buffer, GetSpeciesName(sNamingScreen->monSpecies));
-    WrapFontIdToFit(buffer, end, FONT_NORMAL, 128 - 64);
-    StringAppendN(end, sNamingScreen->template->title, 15);
+    u8 *end;
+
+    if (HalunaLang_IsGerman())   // Haluna: "Name für PIKACHU?"
+    {
+        end = StringCopy(buffer, COMPOUND_STRING("Name für "));
+        u8 *name = end;
+        end = StringCopy(name, GetSpeciesName(sNamingScreen->monSpecies));
+        WrapFontIdToFit(name, end, FONT_NORMAL, 128 - 64);
+        StringAppend(end, COMPOUND_STRING("?"));
+    }
+    else
+    {
+        end = StringCopy(buffer, GetSpeciesName(sNamingScreen->monSpecies));
+        WrapFontIdToFit(buffer, end, FONT_NORMAL, 128 - 64);
+        StringAppendN(end, sNamingScreen->template->title, 15);
+    }
     FillWindowPixelBuffer(sNamingScreen->windows[WIN_TEXT_ENTRY_BOX], PIXEL_FILL(1));
     AddTextPrinterParameterized(sNamingScreen->windows[WIN_TEXT_ENTRY_BOX], FONT_NORMAL, buffer, 8, 1, 0, 0);
     PutWindowTilemap(sNamingScreen->windows[WIN_TEXT_ENTRY_BOX]);
@@ -1938,7 +1952,30 @@ static void LoadGfx(void)
     LoadBgTiles(1, sNamingScreen->tileBuffer, sizeof(sNamingScreen->tileBuffer), 0);
     LoadBgTiles(2, sNamingScreen->tileBuffer, sizeof(sNamingScreen->tileBuffer), 0);
     LoadBgTiles(3, sNamingScreen->tileBuffer, sizeof(sNamingScreen->tileBuffer), 0);
-    LoadSpriteSheets(sSpriteSheets);
+    if (HalunaLang_IsGerman())   // Haluna: German button labels (LÖSCH, B-TASTE, ABC/abc/123)
+    {
+        struct SpriteSheet sheets[16];   // sSpriteSheets ends with an empty entry
+        u32 i;
+        for (i = 0; i < ARRAY_COUNT(sheets); i++)
+        {
+            sheets[i] = sSpriteSheets[i];
+            if (sheets[i].data == gNamingScreenBackButton_Gfx)
+                sheets[i].data = gNamingScreenBackButton_Gfx_De;
+            else if (sheets[i].data == gNamingScreenPageSwapUpper_Gfx)
+                sheets[i].data = gNamingScreenPageSwapUpper_Gfx_De;
+            else if (sheets[i].data == gNamingScreenPageSwapLower_Gfx)
+                sheets[i].data = gNamingScreenPageSwapLower_Gfx_De;
+            else if (sheets[i].data == gNamingScreenPageSwapOthers_Gfx)
+                sheets[i].data = gNamingScreenPageSwapOthers_Gfx_De;
+            if (sheets[i].data == NULL)
+                break;
+        }
+        LoadSpriteSheets(sheets);
+    }
+    else
+    {
+        LoadSpriteSheets(sSpriteSheets);
+    }
     LoadSpritePalettes(sSpritePalettes);
 }
 

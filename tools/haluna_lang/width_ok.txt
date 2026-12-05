@@ -84,3 +84,7 @@ gText_Beauty
 gText_Smart
 # bag: second line is "<count>× weggeworfen." (the count has at most 3 digits)
 gText_ThrewAwayVar2Var1s
+# naming screen banner: small font across the whole top of the screen
+sText_MoveOkBack
+# town map: R button hint in the 56 px title window
+FlyPromptText

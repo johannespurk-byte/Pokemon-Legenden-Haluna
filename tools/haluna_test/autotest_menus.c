@@ -6,6 +6,10 @@
 #include "global.h"
 #include "main.h"
 #include "dexnav.h"
+#include "fieldmap.h"
+#include "naming_screen.h"
+#include "option_menu.h"
+#include "pokedex.h"
 #include "event_data.h"
 #include "task.h"
 #include "event_object_movement.h"
@@ -49,6 +53,11 @@ static void OpenSummary(void)  { ShowPokemonSummaryScreen(SUMMARY_MODE_NORMAL, g
 static void OpenCard(void)     { ShowPlayerTrainerCard(CB2_ReturnToFieldWithOpenMenu); }
 static void OpenPC(void)       { ShowPokemonStorageSystemPC(); }
 static void OpenDexNav(void)   { CreateTask(Task_OpenDexNavFromStartMenu, 0); }
+static void OpenDex(void)      { SetMainCallback2(CB2_OpenPokedex); }
+static void OpenNaming(void)   { static EWRAM_DATA u8 sName[16] = {0}; DoNamingScreen(NAMING_SCREEN_PLAYER, sName, 0, 0, 0, CB2_ReturnToFieldWithOpenMenu); }
+static void OpenTownMap(void)  { FieldInitRegionMap(CB2_ReturnToFieldWithOpenMenu); }
+static void OpenOptions(void)  { gMain.savedCallback = CB2_ReturnToFieldWithOpenMenu; SetMainCallback2(CB2_InitOptionMenu); }
+static void OpenStartMenu(void) { }
 
 // one screen: opener, then {frame, keys, dump tag} steps; the last step's frame ends the screen
 struct Step { u16 at; u16 keys; const char *dump; };
@@ -94,10 +103,30 @@ static const struct Step sPCDeposit[] = {
 static const struct Step sDexNav[] = {
     {150, 0, "dexnav"}, {160, A_BUTTON, NULL}, {220, 0, "dexnav_select"}, {230, B_BUTTON, NULL}, {400, 0, NULL},
 };
+static const struct Step sStart[] = {
+    {10, START_BUTTON, NULL}, {80, 0, "start_menu"}, {90, B_BUTTON, NULL}, {200, 0, NULL},
+};
+static const struct Step sDex[] = {
+    {200, 0, "dex_list"}, {210, A_BUTTON, NULL}, {330, 0, "dex_entry"}, {340, DPAD_RIGHT, NULL},
+    {420, 0, "dex_page2"}, {430, DPAD_RIGHT, NULL}, {510, 0, "dex_page3"}, {520, B_BUTTON, NULL},
+    {620, B_BUTTON, NULL}, {720, B_BUTTON, NULL}, {900, 0, NULL},
+};
+static const struct Step sNaming[] = {
+    {150, 0, "naming"}, {160, SELECT_BUTTON, NULL}, {220, 0, "naming_lower"}, {230, START_BUTTON, NULL},
+    {260, A_BUTTON, NULL}, {420, 0, NULL},
+};
+static const struct Step sTownMap[] = {
+    {150, 0, "town_map"}, {160, B_BUTTON, NULL}, {320, 0, NULL},
+};
+static const struct Step sOptions[] = {
+    {120, 0, "options"}, {130, B_BUTTON, NULL}, {280, 0, NULL},
+};
 static const struct Screen sScreens[] = {
     {"bag", OpenBag, sBag}, {"bag toss", OpenBag, sBagToss}, {"party", OpenParty, sParty}, {"summary", OpenSummary, sSummary},
     {"trainer card", OpenCard, sCard}, {"pc", OpenPC, sPC}, {"pc deposit", OpenPC, sPCDeposit},
     {"dexnav", OpenDexNav, sDexNav},
+    {"start menu", OpenStartMenu, sStart}, {"pokedex", OpenDex, sDex}, {"naming", OpenNaming, sNaming},
+    {"town map", OpenTownMap, sTownMap}, {"options", OpenOptions, sOptions},
 };
 
 u16 HalunaAutotest_Keys(u16 real)
