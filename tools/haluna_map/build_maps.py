@@ -2902,8 +2902,8 @@ def gipfelliga():
     border = [[ROCK, ROCK], [ROCK, ROCK]]
 
     obj = [
-        npc("OBJ_EVENT_GFX_COOLTRAINER_M", 13, 12, "MOVEMENT_TYPE_FACE_RIGHT", 0, 0, "HalunaGipfelliga_EventScript_CooltrainerM"),
-        npc("OBJ_EVENT_GFX_COOLTRAINER_F", 19, 20, "MOVEMENT_TYPE_WANDER_AROUND", 1, 1, "HalunaGipfelliga_EventScript_CooltrainerF"),
+        npc("OBJ_EVENT_GFX_MAN_3", 13, 12, "MOVEMENT_TYPE_FACE_RIGHT", 0, 0, "HalunaGipfelliga_EventScript_CooltrainerM"),
+        npc("OBJ_EVENT_GFX_WOMAN_5", 19, 20, "MOVEMENT_TYPE_WANDER_AROUND", 1, 1, "HalunaGipfelliga_EventScript_CooltrainerF"),
         npc("OBJ_EVENT_GFX_OLD_MAN", 18, 27, "MOVEMENT_TYPE_FACE_LEFT", 0, 0, "HalunaGipfelliga_EventScript_OldMan"),
     ]
     bg = [
@@ -2969,7 +2969,7 @@ HalunaGipfelliga_Text_OldMan:
 def gipfelliga_interiors():
     town, sec = "MAP_HALUNA_GIPFELLIGA", "MAPSEC_HALUNA_GIPFELLIGA"
     pc = nurse_room("HalunaGipfelliga_PokemonCenter_1F", "MAP_HALUNA_GIPFELLIGA_POKEMON_CENTER_1F",
-                    town, 1, sec, "MUS_POKE_CENTER", "HEAL_LOCATION_HALUNA_GIPFELLIGA", "OBJ_EVENT_GFX_COOLTRAINER_F",
+                    town, 1, sec, "MUS_POKE_CENTER", "HEAL_LOCATION_HALUNA_GIPFELLIGA", "OBJ_EVENT_GFX_WOMAN_5",
                     s("Anyone challenging the Summit League", "should rest well first. The air is thin", "up here!"))
     P = "HalunaGipfelliga_Halle"
     nurse = npc("OBJ_EVENT_GFX_NURSE", 3, 2, "MOVEMENT_TYPE_FACE_DOWN", 0, 0, P + "_EventScript_Nurse")
@@ -5326,7 +5326,7 @@ def sternenatoll():
 
     obj = [
         npc("OBJ_EVENT_GFX_SAILOR", 15, 18, "MOVEMENT_TYPE_FACE_DOWN", 0, 0, "HalunaSternenatoll_EventScript_Sailor"),
-        npc("OBJ_EVENT_GFX_COOLTRAINER_M", 8, 11, "MOVEMENT_TYPE_WANDER_UP_AND_DOWN", 0, 2, "HalunaSternenatoll_EventScript_Cooltrainer"),
+        npc("OBJ_EVENT_GFX_MAN_3", 8, 11, "MOVEMENT_TYPE_WANDER_UP_AND_DOWN", 0, 2, "HalunaSternenatoll_EventScript_Cooltrainer"),
         npc("OBJ_EVENT_GFX_EXPERT_F", 22, 12, "MOVEMENT_TYPE_FACE_LEFT", 0, 0, "HalunaSternenatoll_EventScript_Expert"),
     ]
     bg = [
@@ -5407,7 +5407,7 @@ HalunaSternenatoll_Text_Expert:
 def sternenatoll_interiors():
     town, sec, mus = "MAP_HALUNA_STERNENATOLL", "MAPSEC_HALUNA_STERNENATOLL", "MUS_HALUNA_TOWN"
     pc = nurse_room("HalunaSternenatoll_PokemonCenter_1F", "MAP_HALUNA_STERNENATOLL_POKEMON_CENTER_1F",
-                    town, 0, sec, "MUS_POKE_CENTER", "HEAL_LOCATION_HALUNA_STERNENATOLL", "OBJ_EVENT_GFX_COOLTRAINER_F",
+                    town, 0, sec, "MUS_POKE_CENTER", "HEAL_LOCATION_HALUNA_STERNENATOLL", "OBJ_EVENT_GFX_WOMAN_5",
                     s("The strongest Trainers of the whole", "archipelago meet here!"))
     P = "HalunaSternenatoll_Mart"
     mart = interior(P, "MAP_HALUNA_STERNENATOLL_MART", "OldaleTown_Mart", town, 1, sec, "MUS_POKE_MART",
@@ -5453,7 +5453,7 @@ def urzeitwald():
 
     obj = [
         npc("OBJ_EVENT_GFX_EXPERT_M", 22, 24, "MOVEMENT_TYPE_FACE_LEFT", 0, 0, "HalunaUrzeitwald_EventScript_Researcher"),
-        npc("OBJ_EVENT_GFX_COOLTRAINER_F", 6, 18, "MOVEMENT_TYPE_WANDER_UP_AND_DOWN", 0, 2, "HalunaUrzeitwald_EventScript_Cooltrainer"),
+        npc("OBJ_EVENT_GFX_WOMAN_5", 6, 18, "MOVEMENT_TYPE_WANDER_UP_AND_DOWN", 0, 2, "HalunaUrzeitwald_EventScript_Cooltrainer"),
         npc("OBJ_EVENT_GFX_BREAKABLE_ROCK", 4, 12, "MOVEMENT_TYPE_LOOK_AROUND", 0, 0, "EventScript_RockSmash", flag="FLAG_TEMP_11"),
         npc("OBJ_EVENT_GFX_BREAKABLE_ROCK", 26, 20, "MOVEMENT_TYPE_LOOK_AROUND", 0, 0, "EventScript_RockSmash", flag="FLAG_TEMP_12"),
         npc("OBJ_EVENT_GFX_BREAKABLE_ROCK", 18, 30, "MOVEMENT_TYPE_LOOK_AROUND", 0, 0, "EventScript_RockSmash", flag="FLAG_TEMP_13"),

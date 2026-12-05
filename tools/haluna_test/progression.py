@@ -344,6 +344,36 @@ def can(st, move):
     return False
 
 
+def emerald_gfx():
+    """Object graphics that exist in Emerald builds (entries outside the FRLG-only block of the
+    pointer table); an FRLG-only id has a NULL pointer there and crashes as soon as it animates."""
+    src = open(p("src/data/object_events/object_event_graphics_info_pointers.h"), encoding="utf-8").read()
+    body = src[src.index("gObjectEventGraphicsInfoPointers[NUM_OBJ_EVENT_GFX]"):]
+    body = body[:body.index("\n};")]
+    ok, frlg = set(), False
+    for line in body.split("\n"):
+        s = line.strip()
+        if s.startswith("#if IS_FRLG"):
+            frlg = True
+        elif s.startswith("#endif") and frlg:
+            frlg = False
+        else:
+            m = re.match(r"\[(OBJ_EVENT_GFX_\w+)\]", s)
+            if m and not frlg:
+                ok.add(m.group(1))
+    return ok
+
+
+def missing_gfx():
+    ok, bad = emerald_gfx(), []
+    for f in sorted(glob.glob(p("data/maps/Haluna*/map.json"))):
+        for o in json.load(open(f, encoding="utf-8"))["object_events"]:
+            g = o.get("graphics_id", "")
+            if g.startswith("OBJ_EVENT_GFX_") and g not in ok and "SPECIES" not in g and "VAR_" not in g:
+                bad.append(f"{os.path.basename(os.path.dirname(f))} {o['x']},{o['y']}: {g}")
+    return bad
+
+
 def visible(o, st):
     f = o.get("flag", "0")
     return f in ("0", "") or f not in st.flags
@@ -616,6 +646,11 @@ def report():
     for l in lonely:
         print("  out of reach:", l)
     ok &= not lonely
+    bad_gfx = missing_gfx()
+    print(f"people with graphics missing in Emerald: {len(bad_gfx)}")
+    for l in bad_gfx:
+        print("  missing graphics:", l)
+    ok &= not bad_gfx
     print("RESULT:", "the game can be finished" if ok else "PROBLEMS FOUND")
     return 0 if ok else 1
 
