@@ -46,7 +46,8 @@ ASM_SOURCES = ["data/maps/Haluna*/scripts.inc", "data/scripts/haluna*.inc", "dat
                "data/scripts/berry_tree.inc", "data/scripts/apricorn_tree.inc", "data/scripts/mart_clerk.inc"]
 C_SOURCES = ["src/haluna_*.c", "src/strings.c", "src/battle_message.c", "src/battle_z_move.c", "src/main_menu.c", "src/option_menu.c",
              "src/start_menu.c", "src/item_use.c", "src/party_menu.c", "src/data/items.h", "src/data/moves_info.h",
-             "src/data/region_map/region_map_entries.h"]
+             "src/data/region_map/region_map_entries.h", "src/data/pokemon/species_info/gen_*_families.h",
+             "src/data/pokemon/species_info/shared_dex_text.h"]
 
 PLACEHOLDER_WIDTH = {"PLAYER": 42, "RIVAL": 42, "STR_VAR_1": 54, "STR_VAR_2": 54, "STR_VAR_3": 54,
                      "KUN": 0, "PKMN": 18}
@@ -253,6 +254,7 @@ def load_de():
     return de, raw
 
 
+DEX_WIDTH = 228     # Pokedex entry window (see tools/haluna_lang/dex.py)
 PAD = set()          # Island Pad speech bubble: narrow font, PAD_WRAP pixels, at most two lines
 PAD_WRAP = 172
 _widths = {}
@@ -387,7 +389,7 @@ def build(verbose=True):
     for n, (h, l) in enumerate(sorted(by_hash.items())):
         names[h] = f"sLangDe_{n}"
         t = final[l].replace('"', '\\"') if '\\"' not in final[l] else final[l]
-        lines.append(f"static const u8 sLangDe_{n}[] = _(\"{t}\");   // {l[:60]}")
+        lines.append(f"static const u8 sLangDe_{n}[] = _(\"{t}\");   // {l[:60].rstrip(chr(92))}")
     lines += ["", "static const struct HalunaLangEntry sLangDe[] = {"]
     for h in sorted(by_hash):
         lines.append(f"    {{0x{h:08X}, {names[h]}}},")
@@ -430,11 +432,16 @@ def check(prefixes=None, slack=4):
             de["STRINGID_" + l] = de.pop(l)
             raw.add("STRINGID_" + l)
     bad = 0
+    dex_keys = set()
+    if os.path.exists(os.path.join(DE_DIR, "pokedex.tsv")):
+        dex_keys = {x.split("\t", 1)[0] for x in open(os.path.join(DE_DIR, "pokedex.tsv"), encoding="utf-8") if "\t" in x}
     for l, t in de.items():
         if l not in raw or l not in en or (prefixes and not any(l.startswith(x) for x in prefixes)):
             continue
         lines = lambda x: [y for y in re.split(r"\\[nlp]", x)]
         limit = max(width(y) for y in lines(en[l]))
+        if l in dex_keys:   # Pokedex entries use the whole 4-line window (wrapped by dex.py)
+            limit = max(limit, DEX_WIDTH - slack)
         for y in lines(t):
             if width(y) > max(limit + slack, 40):
                 bad += 1

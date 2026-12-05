@@ -3197,8 +3197,8 @@ const u8 *GetSpeciesPokedexDescription(enum Species species)
 {
     species = SanitizeSpeciesId(species);
     if (gSpeciesInfo[species].description == NULL)
-        return gSpeciesInfo[SPECIES_NONE].description;
-    return gSpeciesInfo[species].description;
+        return HalunaLang_Translate(gSpeciesInfo[SPECIES_NONE].description);
+    return HalunaLang_Translate(gSpeciesInfo[species].description);   // Haluna: German Pokedex entries
 }
 
 u32 GetSpeciesHeight(enum Species species)
