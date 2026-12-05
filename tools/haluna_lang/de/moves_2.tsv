@@ -1,0 +1,221 @@
+# Move descriptions (German), part 2.
+MOVE_CHARGE	Stärkt die nächste Elektro-\nAttacke. Erhöht Sp.-Vert.
+MOVE_HELPING_HAND	Verstärkt die Attacke\neines Partners.
+MOVE_TRICK	Bringt den Gegner dazu,\nItems zu tauschen.
+MOVE_ROLE_PLAY	Ahmt das Ziel nach und\nkopiert seine Fähigkeit.
+MOVE_WISH	Ein Wunsch, der KP auffüllt.\nWirkt erst nach einer Runde.
+MOVE_ASSIST	Setzt zufällig eine Attacke\neines Team-Pokémon ein.
+MOVE_INGRAIN	Schlägt Wurzeln und heilt\nKP. Kein Austausch möglich.
+MOVE_SUPERPOWER	Stark, senkt aber Angriff\nund Vert. des Anwenders.
+MOVE_MAGIC_COAT	Wirft Statusattacken auf\nden Angreifer zurück.
+MOVE_RECYCLE	Macht ein benutztes Item\nnoch einmal nutzbar.
+MOVE_REVENGE	Stärker, wenn der Anwender\nvorher getroffen wurde.
+MOVE_BRICK_BREAK	Zerstört Barrieren wie\nReflektor und trifft.
+MOVE_YAWN	Lässt den Gegner gähnen.\nEine Runde später schläft er.
+MOVE_ENDEAVOR	Senkt die KP des Gegners\nauf die des Anwenders.
+MOVE_ERUPTION	Je mehr KP der Anwender hat,\ndesto größer der Schaden.
+MOVE_SKILL_SWAP	Tauscht die Fähigkeit\nmit dem Ziel.
+MOVE_IMPRISON	Gegner können Attacken des\nAnwenders nicht einsetzen.
+MOVE_REFRESH	Heilt Vergiftung, Paralyse\noder Verbrennung.
+MOVE_GRUDGE	Wird der Anwender besiegt,\nverliert die Attacke alle AP.
+MOVE_SNATCH	Stiehlt die nächste Heil-\noder Statusattacke.
+MOVE_SECRET_POWER	Die Zusatzwirkung hängt\nvom Ort ab.
+MOVE_DIVE	Taucht in Runde 1 ab und\ngreift in Runde 2 an.
+MOVE_ARM_THRUST	Schläge mit gestrecktem Arm,\ndie 2- bis 5-mal treffen.
+MOVE_CAMOUFLAGE	Ändert den Typ des Pokémon\nje nach Umgebung.
+MOVE_LUSTER_PURGE	Ein Lichtstoß. Kann die\nSp.-Vert. senken.
+MOVE_MIST_BALL	Ein Daunenwirbel. Kann den\nSp.-Ang. senken.
+MOVE_FEATHER_DANCE	Hüllt den Gegner in Daunen.\nSenkt den Angriff stark.
+MOVE_TEETER_DANCE	Verwirrt alle anderen.
+MOVE_BLAZE_KICK	Tritt mit hoher Volltreffer-\nquote. Kann verbrennen.
+MOVE_ICE_BALL	5 Runden lang. Wird mit\njedem Treffer stärker.
+MOVE_NEEDLE_ARM	Schlägt mit stacheligen\nArmen. Lässt evtl. zögern.
+MOVE_SLACK_OFF	Faulenzt und füllt die\nHälfte der max. KP auf.
+MOVE_HYPER_VOICE	Ein lauter Angriff mit\nverletzenden Schallwellen.
+MOVE_POISON_FANG	Ein Biss mit Giftzähnen.\nKann schwer vergiften.
+MOVE_CRUSH_CLAW	Reißt mit scharfen Klauen.\nKann die Vert. senken.
+MOVE_METEOR_MASH	Ein Hieb wie ein Meteor.\nKann den Angriff erhöhen.
+MOVE_ASTONISH	Ein Schreckangriff.\nLässt evtl. zurückschrecken.
+MOVE_WEATHER_BALL	Typ und Stärke ändern sich\nmit dem Wetter.
+MOVE_AROMATHERAPY	Ein beruhigender Duft heilt\nalle Statusprobleme.
+MOVE_FAKE_TEARS	Täuscht Tränen vor. Senkt\ndie Sp.-Vert. stark.
+MOVE_AIR_CUTTER	Scharfer Wind schneidet.\nHohe Volltrefferquote.
+MOVE_OVERHEAT	Volle Kraft, senkt den\nSp.-Ang. aber stark.
+MOVE_ROCK_TOMB	Hält den Gegner mit Felsen\nauf und senkt die Initiative.
+MOVE_SILVER_WIND	Ein Puderangriff, der alle\nStatuswerte erhöhen kann.
+MOVE_METAL_SOUND	Ein schreckliches Kreischen.\nSenkt die Sp.-Vert. stark.
+MOVE_GRASS_WHISTLE	Eine schöne Melodie lässt\nden Gegner einschlafen.
+MOVE_TICKLE	Bringt den Gegner zum\nLachen. Senkt Angr. und Vert.
+MOVE_COSMIC_POWER	Mystische Kraft erhöht\nVert. und Sp.-Vert.
+MOVE_WATER_SPOUT	Mehr Schaden, wenn der\nAnwender viele KP hat.
+MOVE_SIGNAL_BEAM	Ein seltsamer Strahl, der\nverwirren kann.
+MOVE_SHADOW_PUNCH	Ein Hieb aus dem Schatten,\nder immer trifft.
+MOVE_EXTRASENSORY	Eine seltsame Kraft.\nLässt evtl. zurückschrecken.
+MOVE_SKY_UPPERCUT	Ein Aufwärtshaken wie ein\nSprung in den Himmel.
+MOVE_SAND_TOMB	Fängt den Gegner 4 bis 5\nRunden in Treibsand.
+MOVE_MUDDY_WATER	Ein Schlammwasserangriff.\nKann Genauigkeit senken.
+MOVE_BULLET_SEED	Schießt 2 bis 5 Samen\nhintereinander.
+MOVE_AERIAL_ACE	Ein extrem schneller\nAngriff, der immer trifft.
+MOVE_ICICLE_SPEAR	Schießt 2 bis 5 Eiszapfen\nhintereinander.
+MOVE_IRON_DEFENSE	Härtet die Oberfläche.\nErhöht die Vert. stark.
+MOVE_BLOCK	Versperrt dem Gegner den\nWeg. Er kann nicht fliehen.
+MOVE_DRAGON_CLAW	Schlitzt mit scharfen\nKlauen.
+MOVE_BULK_UP	Spannt die Muskeln an.\nErhöht Angriff und Vert.
+MOVE_BOUNCE	Springt hoch und landet in\nRunde 2. Kann paralysieren.
+MOVE_MUD_SHOT	Wirft Schlamm und senkt\ndie Initiative.
+MOVE_POISON_TAIL	Hohe Volltrefferquote.\nKann auch vergiften.
+MOVE_COVET	Bettelt niedlich um das\nItem des Gegners.
+MOVE_VOLT_TACKLE	Riskanter Rammer, verletzt\nsich. Kann paralysieren.
+MOVE_MAGICAL_LEAF	Ein seltsames Blatt, dem\nman nicht ausweichen kann.
+MOVE_CALM_MIND	Konzentration erhöht\nSp.-Ang. und Sp.-Vert.
+MOVE_LEAF_BLADE	Schlitzt mit scharfem Blatt.\nHohe Volltrefferquote.
+MOVE_DRAGON_DANCE	Ein mystischer Tanz. Erhöht\nAngriff und Initiative.
+MOVE_ROCK_BLAST	Wirft 2- bis 5-mal Felsen\nauf den Gegner.
+MOVE_SHOCK_WAVE	Ein schneller Elektro-\nangriff, der immer trifft.
+MOVE_WATER_PULSE	Ultraschallwellen.\nKann den Gegner verwirren.
+MOVE_DOOM_DESIRE	Ruft starkes Licht, das\n2 Runden später angreift.
+MOVE_ROOST	Füllt die Hälfte der\nmax. KP auf.
+MOVE_GRAVITY	Verstärkte Schwerkraft\nhebt das Schweben auf.
+MOVE_MIRACLE_EYE	Hebt Fluchtwert und die\nImmunitäten von Unlicht auf.
+MOVE_WAKE_UP_SLAP	Stark gegen Schlafende,\nweckt sie aber auf.
+MOVE_HAMMER_ARM	Schlägt mit schwerer Faust.\nSenkt die eigene Initiative.
+MOVE_GYRO_BALL	Schnelle Drehung. Stärker\ngegen schnelle Gegner.
+MOVE_HEALING_WISH	Opfert sich und heilt das\nnächste Pokémon ganz.
+MOVE_BRINE	Doppelter Schaden, wenn der\nGegner max. halbe KP hat.
+MOVE_NATURAL_GIFT	Die Wirkung hängt von der\ngetragenen Beere ab.
+MOVE_FEINT	Trifft schützende Gegner\nund hebt den Schutz auf.
+MOVE_PLUCK	Isst die Beere des Gegners\nund erhält ihre Wirkung.
+MOVE_ACUPRESSURE	Erhöht einen zufälligen\nStatuswert stark.
+MOVE_METAL_BURST	Schlägt den zurück, der\nzuletzt getroffen hat.
+MOVE_U_TURN	Greift an und wechselt\ndann mit einem Team-Pokémon.
+MOVE_CLOSE_COMBAT	Nahkampf. Senkt die eigene\nVert. und Sp.-Vert.
+MOVE_PAYBACK	Stärker, wenn der Anwender\nzuletzt angreift.
+MOVE_ASSURANCE	Stärker, wenn der Gegner\nschon getroffen wurde.
+MOVE_EMBARGO	Der Gegner kann keine\nItems mehr einsetzen.
+MOVE_FLING	Die Wirkung hängt vom\ngetragenen Item ab.
+MOVE_PSYCHO_SHIFT	Überträgt Statusprobleme\nauf den Gegner.
+MOVE_TRUMP_CARD	Je weniger AP die Attacke\nhat, desto stärker ist sie.
+MOVE_HEAL_BLOCK	Gegner können 5 Runden\nlang keine KP auffüllen.
+MOVE_WRING_OUT	Je mehr KP der Gegner hat,\ndesto stärker.
+MOVE_POWER_TRICK	Tauscht die eigenen Werte\nAngriff und Verteidigung.
+MOVE_GASTRO_ACID	Magensäure unterdrückt die\nFähigkeit des Gegners.
+MOVE_LUCKY_CHANT	Der Gegner kann keine\nVolltreffer landen.
+MOVE_ME_FIRST	Setzt die Attacke des\nGegners verstärkt ein.
+MOVE_COPYCAT	Ahmt die zuletzt eingesetzte\nAttacke nach.
+MOVE_POWER_SWAP	Tauscht Änderungen an Angr.\nund Sp.-Ang. mit dem Gegner.
+MOVE_GUARD_SWAP	Tauscht Änderungen an Vert.\nund Sp.-Vert. mit dem Gegner.
+MOVE_PUNISHMENT	Stärker, je mehr sich der\nGegner verstärkt hat.
+MOVE_LAST_RESORT	Erst einsetzbar, wenn alle\nanderen genutzt wurden.
+MOVE_WORRY_SEED	Pflanzt einen Samen, der\nSchlaflosigkeit verleiht.
+MOVE_SUCKER_PUNCH	Trifft zuerst, wenn der\nGegner angreifen will.
+MOVE_TOXIC_SPIKES	Giftstacheln vergiften\neingewechselte Gegner.
+MOVE_HEART_SWAP	Tauscht alle Werte-\nänderungen mit dem Gegner.
+MOVE_AQUA_RING	Ein Wasserschleier, der\nKP auffüllt.
+MOVE_MAGNET_RISE	Der Anwender schwebt\ndurch Elektromagnetismus.
+MOVE_FLARE_BLITZ	Ein Ansturm, der verbrennen\nkann. Verletzt sich selbst.
+MOVE_FORCE_PALM	Eine Schockwelle, die\nparalysieren kann.
+MOVE_AURA_SPHERE	Ein Aurastoß, dem man\nnicht ausweichen kann.
+MOVE_ROCK_POLISH	Poliert den Körper. Erhöht\ndie Initiative stark.
+MOVE_POISON_JAB	Ein Stich, der vergiften\nkann.
+MOVE_DARK_PULSE	Eine schreckliche Aura.\nLässt evtl. zurückschrecken.
+MOVE_NIGHT_SLASH	Trifft so früh wie möglich.\nHohe Volltrefferquote.
+MOVE_AQUA_TAIL	Schwingt den Schweif wie\neine Welle.
+MOVE_SEED_BOMB	Ein Hagel harter Samen\ntrifft den Gegner.
+MOVE_AIR_SLASH	Eine Klinge aus Luft.\nLässt evtl. zurückschrecken.
+MOVE_X_SCISSOR	Schlitzt mit gekreuzten\nKlingen, Klauen o. Ä.
+MOVE_BUG_BUZZ	Eine Schallwelle, die die\nSp.-Vert. senken kann.
+MOVE_DRAGON_PULSE	Erzeugt eine Schockwelle\ngegen den Gegner.
+MOVE_DRAGON_RUSH	Ein bedrohlicher Rammer.\nLässt evtl. zurückschrecken.
+MOVE_POWER_GEM	Lichtstrahlen, die wie\nDiamanten funkeln.
+MOVE_DRAIN_PUNCH	Ein Hieb, der die Hälfte\ndes Schadens aufsaugt.
+MOVE_VACUUM_WAVE	Wirbelt die Fäuste. Die\nWelle trifft zuerst.
+MOVE_FOCUS_BLAST	Ein Angriff mit voller Kraft.\nKann die Sp.-Vert. senken.
+MOVE_ENERGY_BALL	Kraft der Natur. Kann die\nSp.-Vert. senken.
+MOVE_BRAVE_BIRD	Ein Tiefflug-Ansturm, der\nauch den Anwender verletzt.
+MOVE_EARTH_POWER	Lässt den Boden ausbrechen.\nKann Sp.-Vert. senken.
+MOVE_SWITCHEROO	Tauscht blitzschnell Items\nmit dem Gegner.
+MOVE_NASTY_PLOT	Böse Gedanken erhöhen den\nSp.-Ang. stark.
+MOVE_BULLET_PUNCH	Ein Hieb so schnell wie eine\nKugel. Trifft immer zuerst.
+MOVE_ICE_SHARD	Wirft einen Eisbrocken,\nder immer zuerst trifft.
+MOVE_SHADOW_CLAW	Eine Schattenklaue.\nHohe Volltrefferquote.
+MOVE_THUNDER_FANG	Lässt evtl. zurückschrecken\noder paralysiert.
+MOVE_FIRE_FANG	Lässt evtl. zurückschrecken\noder verbrennt.
+MOVE_SHADOW_SNEAK	Streckt den Schatten aus\nund trifft zuerst.
+MOVE_MUD_BOMB	Wirft einen Schlammklumpen.\nKann Genauigkeit senken.
+MOVE_PSYCHO_CUT	Schneidet mit Psychoklingen.\nHohe Volltrefferquote.
+MOVE_ZEN_HEADBUTT	Ein starker Kopfstoß.\nLässt evtl. zurückschrecken.
+MOVE_MIRROR_SHOT	Ein Energieblitz. Kann\ndie Genauigkeit senken.
+MOVE_FLASH_CANNON	Ein Lichtstoß, der die\nSp.-Vert. senken kann.
+MOVE_ROCK_CLIMB	Ein Ansturm, der\nverwirren kann.
+MOVE_DEFOG	Räumt Hindernisse weg und\nsenkt den Fluchtwert.
+MOVE_TRICK_ROOM	Langsame Pokémon sind\n5 Runden lang zuerst dran.
+MOVE_DRACO_METEOR	Ruft Kometen herab, senkt\nden Sp.-Ang. aber stark.
+MOVE_DISCHARGE	Ein Stromstoß gegen alle\nanderen. Kann paralysieren.
+MOVE_LAVA_PLUME	Rote Flammen gegen alle\nanderen. Kann verbrennen.
+MOVE_LEAF_STORM	Ein Blättersturm, senkt den\nSp.-Ang. aber stark.
+MOVE_POWER_WHIP	Peitscht heftig mit Ranken\noder Tentakeln.
+MOVE_CROSS_POISON	Ein Hieb, der vergiften kann.\nHohe Volltrefferquote.
+MOVE_GUNK_SHOT	Schießt Müll auf den Gegner.\nKann auch vergiften.
+MOVE_IRON_HEAD	Ein Stoß mit hartem Kopf.\nLässt evtl. zurückschrecken.
+MOVE_MAGNET_BOMB	Ein Magnet, der immer\ntrifft.
+MOVE_STONE_EDGE	Sticht mit Steinen zu.\nHohe Volltrefferquote.
+MOVE_CAPTIVATE	Senkt den Sp.-Ang. des\nanderen Geschlechts stark.
+MOVE_STEALTH_ROCK	Schwebende Steine verletzen\neingewechselte Gegner.
+MOVE_GRASS_KNOT	Eine Schlinge. Mehr Schaden\nbei schweren Gegnern.
+MOVE_CHATTER	Eine Schallwelle, die\nverwirrt.
+MOVE_JUDGMENT	Der Typ hängt von der\ngetragenen Tafel ab.
+MOVE_CHARGE_BEAM	Ein Elektrostrahl. Kann den\nSp.-Ang. erhöhen.
+MOVE_WOOD_HAMMER	Rammt den Gegner. Der\nAnwender verletzt sich auch.
+MOVE_AQUA_JET	Trifft zuerst durch einen\nblitzschnellen Ansturm.
+MOVE_ATTACK_ORDER	Untergebene greifen an.\nHohe Volltrefferquote.
+MOVE_DEFEND_ORDER	Ein lebender Schild erhöht\nVert. und Sp.-Vert.
+MOVE_HEAL_ORDER	Untergebene heilen bis zur\nHälfte der max. KP.
+MOVE_HEAD_SMASH	Riskanter Kopfstoß, der\nsich selbst schwer verletzt.
+MOVE_DOUBLE_HIT	Schlägt mit Schweif o. Ä.\nTrifft zweimal.
+MOVE_SPACIAL_REND	Zerreißt Gegner und Raum.\nHohe Volltrefferquote.
+MOVE_LUNAR_DANCE	Opfert sich und heilt KP, AP\nund Status des nächsten.
+MOVE_MAGMA_STORM	Fängt den Gegner 4 bis 5\nRunden in einem Feuerwirbel.
+MOVE_DARK_VOID	Zieht die Gegner in tiefe\nDunkelheit. Lässt schlafen.
+MOVE_SEED_FLARE	Eine Schockwelle, die die\nSp.-Vert. stark senkt.
+MOVE_OMINOUS_WIND	Abstoßender Angriff. Kann\nalle Statuswerte erhöhen.
+MOVE_SHADOW_FORCE	Verschwindet und trifft in\nRunde 2. Durchbricht Schutz.
+MOVE_HONE_CLAWS	Schärft die Klauen. Erhöht\nAngriff und Genauigkeit.
+MOVE_WIDE_GUARD	Wehrt eine Runde lang\nFlächenangriffe ab.
+MOVE_GUARD_SPLIT	Teilt Vert. und Sp.-Vert.\nmit dem Gegner.
+MOVE_POWER_SPLIT	Teilt Angriff und Sp.-Ang.\nmit dem Gegner.
+MOVE_WONDER_ROOM	Vert. und Sp.-Vert. werden\n5 Runden lang vertauscht.
+MOVE_PSYSHOCK	Eine seltsame Psychowelle\nmit physischem Schaden.
+MOVE_VENOSHOCK	Doppelter Schaden, wenn\nder Gegner vergiftet ist.
+MOVE_AUTOTOMIZE	Wirft Gewicht ab. Erhöht\ndie Initiative stark.
+MOVE_RAGE_POWDER	Verstreut Puder. Gegner\ngreifen nur den Anwender an.
+MOVE_TELEKINESIS	Lässt den Gegner schweben.\n3 Runden leichter zu treffen.
+MOVE_MAGIC_ROOM	Items verlieren 5 Runden\nlang ihre Wirkung.
+MOVE_SMACK_DOWN	Wirft einen Stein und holt\nden Gegner auf den Boden.
+MOVE_STORM_THROW	Dieser heftige Hieb ist\nimmer ein Volltreffer.
+MOVE_FLAME_BURST	Eine berstende Flamme, die\nalle Gegner trifft.
+MOVE_SLUDGE_WAVE	Eine Schlammwelle gegen alle\nanderen. Kann vergiften.
+MOVE_QUIVER_DANCE	Ein Tanz. Erhöht Sp.-Ang.,\nSp.-Vert. und Initiative.
+MOVE_HEAVY_SLAM	Je schwerer als der Gegner,\ndesto stärker.
+MOVE_SYNCHRONOISE	Trifft alle Pokémon, die den\nTyp des Anwenders haben.
+MOVE_ELECTRO_BALL	Eine Kugel. Mehr Schaden\nbei langsamen Gegnern.
+MOVE_SOAK	Bespritzt den Gegner. Er\nwird zum Typ Wasser.
+MOVE_FLAME_CHARGE	Ein Flammenmantel-Angriff.\nErhöht die Initiative.
+MOVE_COIL	Rollt sich ein. Erhöht Angr.,\nVert. und Genauigkeit.
+MOVE_LOW_SWEEP	Trifft die Beine und senkt\ndie Initiative.
+MOVE_ACID_SPRAY	Ätzende Säure. Senkt die\nSp.-Vert. stark.
+MOVE_FOUL_PLAY	Je höher der Angriff des\nGegners, desto mehr Schaden.
+MOVE_SIMPLE_BEAM	Ändert die Fähigkeit des\nGegners zu Wankelmut.
+MOVE_ENTRAINMENT	Der Gegner erhält die\nFähigkeit des Anwenders.
+MOVE_AFTER_YOU	Lässt das Ziel als\nNächstes handeln.
+MOVE_ROUND	Ein Lied, das Schaden\nanrichtet. Andere singen mit.
+MOVE_ECHOED_VOICE	Wird mit jeder Runde, in der\nes eingesetzt wird, stärker.
+MOVE_CHIP_AWAY	Ignoriert Werteänderungen\ndes Gegners.
+MOVE_CLEAR_SMOG	Weißer Dunst, der alle\nWerteänderungen aufhebt.
+MOVE_STORED_POWER	Je mehr Werte erhöht sind,\ndesto stärker.
+MOVE_QUICK_GUARD	Wehrt eine Runde lang\nErstschlag-Attacken ab.
+MOVE_ALLY_SWITCH	Tauscht den Platz mit\ndem Partner.
+MOVE_SCALD	Kochendes Wasser.\nKann verbrennen.
+MOVE_SHELL_SMASH	Erhöht Angriffe und Init.\nstark, senkt die Abwehr.
+MOVE_HEAL_PULSE	Heilt das Ziel um bis zur\nHälfte seiner max. KP.
+MOVE_HEX	Doppelter Schaden bei\nGegnern mit Statusproblem.
+MOVE_SKY_DROP	Trägt den Gegner hoch und\nlässt ihn in Runde 2 fallen.

@@ -45,7 +45,7 @@ ASM_SOURCES = ["data/maps/Haluna*/scripts.inc", "data/scripts/haluna*.inc", "dat
                "data/scripts/field_move_scripts.inc", "data/scripts/repel.inc",
                "data/scripts/berry_tree.inc", "data/scripts/apricorn_tree.inc", "data/scripts/mart_clerk.inc"]
 C_SOURCES = ["src/haluna_*.c", "src/strings.c", "src/battle_message.c", "src/battle_z_move.c", "src/main_menu.c", "src/option_menu.c",
-             "src/start_menu.c", "src/item_use.c", "src/data/items.h",
+             "src/start_menu.c", "src/item_use.c", "src/data/items.h", "src/data/moves_info.h",
              "src/data/region_map/region_map_entries.h"]
 
 PLACEHOLDER_WIDTH = {"PLAYER": 42, "RIVAL": 42, "STR_VAR_1": 54, "STR_VAR_2": 54, "STR_VAR_3": 54,
@@ -144,6 +144,9 @@ def keyed_descriptions():
     keys, multi = {}, {}
     for path in ("src/data/items.h", "src/data/moves_info.h"):
         src = open(p(path), encoding="utf-8").read()
+        macros = {}   # string macros used inside descriptions (first definition = the #if branch)
+        for mm in re.finditer(r'^\s*#define\s+([A-Z_][A-Z0-9_]*)\s+"((?:[^"\\]|\\.)*)"\s*$', src, re.M):
+            macros.setdefault(mm.group(1), mm.group(2))
         starts = list(re.finditer(r'\[((?:ITEM|MOVE)_[A-Z0-9_]+)\]\s*=\s*\{', src))
         for i, m in enumerate(starts):
             body = src[m.end():starts[i + 1].start() if i + 1 < len(starts) else len(src)]
@@ -163,6 +166,9 @@ def keyed_descriptions():
                     if all(closed):
                         break
                 else:
+                    if macros:
+                        t = re.sub(r'\b([A-Z_][A-Z0-9_]*)\b(?=(?:[^"]*"[^"]*")*[^"]*$)',
+                                   lambda x: '"%s"' % macros[x.group(1)] if x.group(1) in macros else x.group(0), t)
                     parts = re.findall(r'"((?:[^"\\]|\\.)*)"', t)
                     rest = re.sub(r'"((?:[^"\\]|\\.)*)"', "", t)
                     for v in (0, 1):

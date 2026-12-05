@@ -162,7 +162,24 @@ u16 HalunaAutotest_Keys(u16 real)
         {
             LogText(gDisplayedStringBattle);
             if (sT.modeFrames == 520) { LOG("terrain %d (psychic %d)", gFieldTimers.terrain, B_TERRAIN_PSYCHIC); ScreenDump("wild_terrain"); }
-            keys = (sT.modeFrames > 600 && sT.modeFrames % 30 < 4) ? A_BUTTON : 0;   // Thunderbolt
+            if (sT.usedAt == 0)
+            {
+                char buf[8];
+                Decode(gDisplayedStringBattle, buf, sizeof(buf));
+                if (buf[0] == 'W' && buf[1] == 'a' && buf[2] == 's')   // "Was soll ... tun?"
+                    sT.usedAt = sT.modeFrames;
+                else
+                    keys = (sT.modeFrames > 600 && sT.modeFrames % 30 < 4) ? A_BUTTON : 0;
+            }
+            else
+            {
+                u32 t = sT.modeFrames - sT.usedAt;
+                if (t >= 20 && t < 24) keys = A_BUTTON;          // open the move menu
+                else if (t >= 70 && t < 74) keys = L_BUTTON;     // move description (German)
+                else if (t == 130) ScreenDump("move_info");
+                else if (t >= 150 && t < 154) keys = L_BUTTON;
+                else if (t > 200) keys = (sT.modeFrames % 30 < 4) ? A_BUTTON : 0;   // Thunderbolt
+            }
         }
         else if (sT.modeFrames > 1000)
         {

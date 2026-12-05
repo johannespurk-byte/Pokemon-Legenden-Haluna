@@ -267,7 +267,7 @@ static inline const u8 *GetMoveDescription(enum Move moveId)
     moveId = SanitizeMoveId(moveId);
     if (GetMoveEffect(moveId) == EFFECT_PLACEHOLDER)
         return gNotDoneYetDescription;
-    return gMovesInfo[moveId].description;
+    return HalunaLang_Translate(gMovesInfo[moveId].description);   // Haluna: German descriptions
 }
 
 static inline enum Type GetMoveType(enum Move moveId)

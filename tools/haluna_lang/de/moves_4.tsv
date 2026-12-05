@@ -1,0 +1,216 @@
+# Move descriptions (German), part 4: newer moves, Z-Moves and Max Moves.
+MOVE_SURGING_STRIKES	Meister des Wasser-Stils.\n3 Volltreffer.
+MOVE_THUNDER_CAGE	Fängt den Gegner 4 bis 5\nRunden in einem Stromkäfig.
+MOVE_FIERY_WRATH	Ein Angriff voller Zorn.\nLässt evtl. zurückschrecken.
+MOVE_THUNDEROUS_KICK	Ein Tritt wie ein Blitz.\nSenkt die Vert. des Gegners.
+MOVE_GLACIAL_LANCE	Schleudert eine Eislanze\naus Schneesturm.
+MOVE_ASTRAL_BARRAGE	Schickt unzählige kleine\nGeister auf die Gegner.
+MOVE_EERIE_SPELL	Psychokraft. Die letzte\nAttacke verliert 3 AP.
+MOVE_DIRE_CLAW	Hohe Volltrefferquote. Kann\nlähmen, vergiften, einlullen.
+MOVE_PSYSHIELD_BASH	Psychoenergie. Kann die\neigene Vert. erhöhen.
+MOVE_STONE_AXE	Hinterlässt Steine beim\nGegner.
+MOVE_SPRINGTIDE_STORM	Heftige Winde. Wirkung\nhängt von der Form ab.
+MOVE_MYSTICAL_POWER	Eine geheimnisvolle Kraft.\nErhöht den Sp.-Ang.
+MOVE_WAVE_CRASH	Ein Rammer in Wasser.\nVerletzt sich auch selbst.
+MOVE_CHLOROBLAST	Ein Chlorophyll-Strahl, der\nsich selbst verletzt.
+MOVE_MOUNTAIN_GALE	Riesige Eisbrocken.\nLässt evtl. zurückschrecken.
+MOVE_VICTORY_DANCE	Ein Tanz. Erhöht Angriff,\nVert. und Initiative.
+MOVE_HEADLONG_RUSH	Ein Bodycheck. Senkt die\neigene Abwehr.
+MOVE_BARB_BARRAGE	Kann vergiften. Stärker\ngegen vergiftete Gegner.
+MOVE_ESPER_WING	Hohe Volltrefferquote.\nErhöht die Initiative.
+MOVE_BITTER_MALICE	Eisiger Groll. Senkt den\nAngriff des Gegners.
+MOVE_SHELTER	Härtet die Haut. Erhöht\ndie Vert. stark.
+MOVE_TRIPLE_ARROWS	Hohe Volltrefferquote. Senkt\nevtl. Vert., lässt zögern.
+MOVE_INFERNAL_PARADE	Stärker gegen Gegner mit\nStatusproblem. Kann brennen.
+MOVE_CEASELESS_EDGE	Hinterlässt Stacheln beim\nGegner.
+MOVE_BLEAKWIND_STORM	Brutale kalte Winde. Kann\ndie Initiative senken.
+MOVE_WILDBOLT_STORM	Ein brutales Unwetter.\nKann paralysieren.
+MOVE_SANDSEAR_STORM	Brutal heißer Sand.\nKann verbrennen.
+MOVE_LUNAR_BLESSING	Heilt sich und den Partner\nund kuriert sie.
+MOVE_TAKE_HEART	Heilt Statusprobleme und\nerhöht die Angriffswerte.
+MOVE_TERA_BLAST	Nach Terakristallisierung\nmit dem Tera-Typ.
+MOVE_SILK_TRAP	Schützt sich. Senkt die\nInit. von Angreifern.
+MOVE_AXE_KICK	Kann danebengehen und\nverletzen. Kann verwirren.
+MOVE_LAST_RESPECTS	Mehr Schaden für jedes\nbesiegte Team-Pokémon.
+MOVE_LUMINA_CRASH	Ein verwirrendes Licht.\nSenkt die Sp.-Vert. stark.
+MOVE_ORDER_UP	Erhöht Werte je nach\nNigiragi.
+MOVE_JET_PUNCH	Ein blitzschneller Hieb,\nder zuerst trifft.
+MOVE_SPICY_EXTRACT	Erhöht den Angriff des Ziels\nstark, senkt Vert. stark.
+MOVE_SPIN_OUT	Überlastet die Beine. Senkt\ndie eigene Init. stark.
+MOVE_POPULATION_BOMB	Die Artgenossen treffen\n1- bis 10-mal hintereinander.
+MOVE_ICE_SPINNER	Eisige Füße treffen und\nzerstören das Feld.
+MOVE_GLAIVE_RUSH	Der Gegner trifft danach\nsicher und doppelt.
+MOVE_REVIVAL_BLESSING	Belebt ein Team-Pokémon\nmit halben KP wieder.
+MOVE_SALT_CURE	Schadet jede Runde. Doppelt\ngegen Stahl und Wasser.
+MOVE_TRIPLE_DIVE	Trifft mit Wasserspritzern\n3-mal hintereinander.
+MOVE_MORTAL_SPIN	Löst Fallen und Egelsamen.\nVergiftet alle Gegner.
+MOVE_DOODLE	Gibt sich und dem Partner\ndie Fähigkeit des Ziels.
+MOVE_FILLET_AWAY	Opfert KP und erhöht\nAngriffe und Init. stark.
+MOVE_KOWTOW_CLEAVE	Verbeugt sich und schlägt\ndann zu. Trifft immer.
+MOVE_FLOWER_TRICK	Ein Trickstrauß. Immer ein\nVolltreffer, trifft immer.
+MOVE_TORCH_SONG	Flammen versengen das Ziel.\nErhöht den Sp.-Ang.
+MOVE_AQUA_STEP	Leichte Tanzschritte.\nErhöht die Initiative.
+MOVE_RAGING_BULL	Durchbricht Barrieren. Der\nTyp hängt von der Form ab.
+MOVE_MAKE_IT_RAIN	Senkt den eigenen Sp.-Ang.\nDas Geld gibt es danach.
+MOVE_RUINATION	Ein unheilvolles Desaster\nhalbiert die KP des Gegners.
+MOVE_COLLISION_COURSE	Urzeit-Explosion. Stärker,\nwenn sehr effektiv.
+MOVE_ELECTRO_DRIFT	Zukunfts-Strom. Stärker,\nwenn sehr effektiv.
+MOVE_SHED_TAIL	Erzeugt einen Doppelgänger\nund wechselt dann aus.
+MOVE_TIDY_UP	Räumt Fallen weg. Erhöht\nAngriff und Initiative.
+MOVE_POUNCE	Springt den Gegner an und\nsenkt seine Initiative.
+MOVE_TRAILBLAZE	Ein plötzlicher Angriff.\nErhöht die Initiative.
+MOVE_CHILLING_WATER	Eiskaltes Wasser senkt den\nAngriff des Ziels.
+MOVE_HYPER_DRILL	Ein spitzer Drehbohrer.\nDurchbricht Schutz.
+MOVE_TWIN_BEAM	Mystische Augenstrahlen.\nTrifft zweimal.
+MOVE_RAGE_FIST	Je öfter es getroffen\nwurde, desto stärker.
+MOVE_ARMOR_CANNON	Schießt die Rüstung ab.\nSenkt die eigene Abwehr.
+MOVE_BITTER_BLADE	Ein Hieb, der die Hälfte\ndes Schadens aufsaugt.
+MOVE_DOUBLE_SHOCK	Entlädt allen Strom und\nverliert den Typ Elektro.
+MOVE_GIGATON_HAMMER	Ein riesiger Hammer. Nicht\nzweimal in Folge einsetzbar.
+MOVE_AQUA_CUTTER	Ein Wasserschnitt mit\nhoher Volltrefferquote.
+MOVE_PSYBLADE	Auf Elektrofeld\nstärker.
+MOVE_HYDRO_STEAM	Bei starkem Sonnenlicht\nstärker.
+MOVE_BLOOD_MOON	Entfesselt den Blutmond.\nNicht zweimal in Folge.
+MOVE_MATCHA_GOTCHA	Saugt die Hälfte des\nSchadens auf. Kann brennen.
+MOVE_SYRUP_BOMB	Senkt 3 Runden lang jede\nRunde die Initiative.
+MOVE_IVY_CUDGEL	Typ hängt von der Maske ab.\nHohe Volltrefferquote.
+MOVE_ELECTRO_SHOT	Sammelt Strom und feuert\neinen Hochspannungsschuss.
+MOVE_TERA_STARSTORM	In Terapagos' Stellarform\ntrifft es alle Gegner.
+MOVE_FICKLE_BEAM	Ein Lichtstrahl. Manchmal\ndoppelt so stark.
+MOVE_BURNING_BULWARK	Wehrt Angriffe ab und\nverbrennt Angreifer.
+MOVE_MIGHTY_CLEAVE	Spaltet mit Licht.\nDurchbricht Schutz.
+MOVE_TACHYON_CUTTER	Teilchenklingen.\nTrifft zweimal.
+MOVE_DRAGON_CHEER	Erhöht die Volltrefferquote\nder Partner, Drachen stark.
+MOVE_ALLURING_VOICE	Verwirrt, wenn die Werte des\nZiels diese Runde stiegen.
+MOVE_SUPERCELL_SLAM	Ein Elektro-Rammer. Geht\ner daneben, verletzt er sich.
+MOVE_PSYCHIC_NOISE	Schallwellen. 2 Runden\nkeine Heilung möglich.
+MOVE_UPPER_HAND	Lässt zurückschrecken, wenn\ndas Ziel zuerst handeln will.
+MOVE_MALIGNANT_CHAIN	Eine ätzende Kette. Kann\nschwer vergiften.
+MOVE_BREAKNECK_BLITZ	Nimmt Schwung und rammt den\nGegner. Stärke variiert.
+MOVE_ALL_OUT_PUMMELING	Rammt eine Energiekugel ins\nZiel. Stärke variiert.
+MOVE_SUPERSONIC_SKYSTRIKE	Steigt auf und stürzt herab.\nStärke variiert.
+MOVE_ACID_DOWNPOUR	Versenkt das Ziel im Gift-\nsumpf. Stärke variiert.
+MOVE_TECTONIC_RAGE	Gräbt sich ein und rammt\ndas Ziel. Stärke variiert.
+MOVE_CONTINENTAL_CRUSH	Lässt einen Felsberg fallen.\nStärke variiert.
+MOVE_SAVAGE_SPIN_OUT	Fesselt mit Seidenfäden.\nStärke variiert.
+MOVE_NEVER_ENDING_NIGHTMARE	Tiefer Groll fängt das Ziel.\nStärke variiert.
+MOVE_CORKSCREW_CRASH	Dreht sich und rammt das\nZiel. Stärke variiert.
+MOVE_INFERNO_OVERDRIVE	Speit heftiges Feuer.\nStärke variiert.
+MOVE_HYDRO_VORTEX	Ein Riesenstrudel schluckt\ndas Ziel. Stärke variiert.
+MOVE_BLOOM_DOOM	Greift mit Pflanzenenergie\nan. Stärke variiert.
+MOVE_GIGAVOLT_HAVOC	Trifft mit starkem Strom.\nStärke variiert.
+MOVE_SHATTERED_PSYCHE	Kontrolliert das Ziel und\nverletzt es. Stärke variiert.
+MOVE_SUBZERO_SLAMMER	Senkt die Temperatur mit\nZ-Kraft. Stärke variiert.
+MOVE_DEVASTATING_DRAKE	Entwickelt eine Aura und\ngreift an. Stärke variiert.
+MOVE_BLACK_HOLE_ECLIPSE	Saugt das Ziel in dunkle\nEnergie. Stärke variiert.
+MOVE_TWINKLE_TACKLE	Spielt im Zauberraum mit\ndem Ziel. Stärke variiert.
+MOVE_CATASTROPIKA	Pikachu nutzt all seinen\nStrom und springt an.
+MOVE_10000000_VOLT_THUNDERBOLT	Pikachu mit Kappe entlädt\nStrom. Oft Volltreffer.
+MOVE_STOKED_SPARKSURFER	Alola-Raichu mit voller\nKraft. Paralysiert.
+MOVE_EXTREME_EVOBOOST	Evoli erhält Energie von\nFreunden. Erhöht alle Werte.
+MOVE_PULVERIZING_PANCAKE	Relaxo greift mit voller\nKraft an.
+MOVE_GENESIS_SUPERNOVA	Mew mit voller Kraft.\nErzeugt Psychofeld.
+MOVE_SINISTER_ARROW_RAID	Silvarro schießt unzählige\nPfeile mit voller Kraft.
+MOVE_MALICIOUS_MOONSAULT	Fuegro kracht mit voller\nKraft ins Ziel.
+MOVE_OCEANIC_OPERETTA	Primarene ruft gewaltige\nWassermassen herbei.
+MOVE_SPLINTERED_STORMSHARDS	Wolwerock mit voller Kraft.\nEntfernt jedes Feld.
+MOVE_LETS_SNUGGLE_FOREVER	Mimigma schlägt mit voller\nKraft zu.
+MOVE_CLANGOROUS_SOULBLAZE	Grandiras mit voller Kraft.\nErhöht alle Werte.
+MOVE_GUARDIAN_OF_ALOLA	Das Schutzpatron-Pokémon\nsenkt die KP stark.
+MOVE_SEARING_SUNRAZE_SMASH	Solgaleo mit voller Kraft.\nIgnoriert Fähigkeiten.
+MOVE_MENACING_MOONRAZE_MAELSTROM	Lunala mit voller Kraft.\nIgnoriert Fähigkeiten.
+MOVE_LIGHT_THAT_BURNS_THE_SKY	Nutzt den höheren Angriffs-\nwert. Ignoriert Fähigkeiten.
+MOVE_SOUL_STEALING_7_STAR_STRIKE	Marshadow schlägt und tritt\nmit voller Kraft.
+MOVE_MAX_FLARE	Dynamax-Feuerangriff.\nRuft starkes Sonnenlicht.
+MOVE_MAX_FLUTTERBY	Dynamax-Käferangriff.\nSenkt Sp.-Ang. der Gegner.
+MOVE_MAX_LIGHTNING	Dynamax-Elektroangriff.\nErzeugt Elektrofeld.
+MOVE_MAX_STRIKE	Dynamax-Normalangriff.\nSenkt Init. der Gegner.
+MOVE_MAX_KNUCKLE	Dynamax-Kampfangriff.\nErhöht Angriff der Partner.
+MOVE_MAX_PHANTASM	Dynamax-Geisterangriff.\nSenkt Vert. der Gegner.
+MOVE_MAX_OOZE	Dynamax-Giftangriff.\nErhöht Sp.-Ang. der Partner.
+MOVE_MAX_GEYSER	Dynamax-Wasserangriff.\nRuft Regen.
+MOVE_MAX_AIRSTREAM	Dynamax-Flugangriff.\nErhöht Init. der Partner.
+MOVE_MAX_STARFALL	Dynamax-Feenangriff.\nErzeugt Nebelfeld.
+MOVE_MAX_WYRMWIND	Dynamax-Drachenangriff.\nSenkt Angriff der Gegner.
+MOVE_MAX_MINDSTORM	Dynamax-Psychoangriff.\nErzeugt Psychofeld.
+MOVE_MAX_ROCKFALL	Dynamax-Gesteinsangriff.\nRuft einen Sandsturm.
+MOVE_MAX_QUAKE	Dynamax-Bodenangriff.\nErhöht Sp.-Vert. der Partner.
+MOVE_MAX_DARKNESS	Dynamax-Unlichtangriff.\nSenkt Sp.-Vert. der Gegner.
+MOVE_MAX_OVERGROWTH	Dynamax-Pflanzenangriff.\nErzeugt Grasfeld.
+MOVE_MAX_STEELSPIKE	Dynamax-Stahlangriff.\nErhöht Vert. der Partner.
+MOVE_G_MAX_VINE_LASH	Gigadynamax-Bisaflor. Trifft\n4 Runden alle außer Pflanze.
+MOVE_G_MAX_WILDFIRE	Gigadynamax-Glurak. Trifft\n4 Runden alle außer Feuer.
+MOVE_G_MAX_CANNONADE	Gigadynamax-Turtok. Trifft\n4 Runden alle außer Wasser.
+MOVE_G_MAX_BEFUDDLE	Gigadynamax-Smettbo. Gift,\nParalyse oder Schlaf.
+MOVE_G_MAX_VOLT_CRASH	Gigadynamax-Pikachu.\nParalysiert die Gegner.
+MOVE_G_MAX_GOLD_RUSH	Gigadynamax-Mauzi.\nVerwirrt die Gegner.
+MOVE_G_MAX_CHI_STRIKE	Gigadynamax-Machomei.\nErhöht Volltrefferquote.
+MOVE_G_MAX_TERROR	Gigadynamax-Gengar.\nVerhindert die Flucht.
+MOVE_G_MAX_FOAM_BURST	Gigadynamax-Kingler. Senkt\ndie Init. der Gegner stark.
+MOVE_G_MAX_RESONANCE	Gigadynamax-Lapras. Weniger\nSchaden für 5 Runden.
+MOVE_G_MAX_CUDDLE	Gigadynamax-Evoli.\nMacht die Gegner verliebt.
+MOVE_G_MAX_REPLENISH	Gigadynamax-Relaxo. Kann\ngegessene Beeren erneuern.
+MOVE_G_MAX_MALODOR	Gigadynamax-Deponitox.\nVergiftet die Gegner.
+MOVE_G_MAX_MELTDOWN	Gigadynamax-Melmetal.\nQuält die Gegner.
+MOVE_G_MAX_DRUM_SOLO	Gigadynamax-Gortrom.\nIgnoriert Fähigkeiten.
+MOVE_G_MAX_FIREBALL	Gigadynamax-Liberlo.\nIgnoriert Fähigkeiten.
+MOVE_G_MAX_HYDROSNIPE	Gigadynamax-Intelleon.\nIgnoriert Fähigkeiten.
+MOVE_G_MAX_WIND_RAGE	Gigadynamax-Krarmor.\nEntfernt Lichtwände.
+MOVE_G_MAX_GRAVITAS	Gigadynamax-Maritellit.\n5 Runden Erdanziehung.
+MOVE_G_MAX_STONESURGE	Gigadynamax-Kamalm.\nVerstreut spitze Steine.
+MOVE_G_MAX_VOLCALITH	Gigadynamax-Montecarbo.\nSchadet 4 Runden lang.
+MOVE_G_MAX_TARTNESS	Gigadynamax-Drapfel. Senkt\nden Fluchtwert der Gegner.
+MOVE_G_MAX_SWEETNESS	Gigadynamax-Schlapfel.\nHeilt Partner.
+MOVE_G_MAX_SANDBLAST	Gigadynamax-Sanaconda.\nFängt im Sandsturm.
+MOVE_G_MAX_STUN_SHOCK	Gigadynamax-Riffex.\nVergiftet oder paralysiert.
+MOVE_G_MAX_CENTIFERNO	Gigadynamax-Infernopod.\nFängt in Flammen.
+MOVE_G_MAX_SMITE	Gigadynamax-Silembrim.\nVerwirrt die Gegner.
+MOVE_G_MAX_SNOOZE	Gigadynamax-Olangaar.\nLässt einschlafen.
+MOVE_G_MAX_FINALE	Gigadynamax-Pokusan.\nHeilt die Partner.
+MOVE_G_MAX_STEELSURGE	Gigadynamax-Patinaraja.\nVerstreut spitze Stacheln.
+MOVE_G_MAX_DEPLETION	Gigadynamax-Duraludon.\nSenkt die AP des Ziels.
+MOVE_G_MAX_ONE_BLOW	Gigadynamax-Wulaosu.\nIgnoriert Dyna-Wall.
+MOVE_ICE_PUNCH	Ein eisiger Hieb.\nKann erfrieren lassen.
+MOVE_RAZOR_WIND	Eine 2-Runden-Attacke, die\nin Runde 2 trifft.
+MOVE_DISABLE	Blockiert 4 Runden lang die\nletzte Attacke des Gegners.
+MOVE_ACID	Ätzende Säure. Kann die\nSp.-Vert. senken.
+MOVE_SURF	Eine Riesenwelle trifft\nalle anderen.
+MOVE_ICE_BEAM	Ein eisiger Strahl. Kann\nErfrierungen verursachen.
+MOVE_BLIZZARD	Ein Eissturm gegen alle.\nKann erfrieren lassen.
+MOVE_HYPER_BEAM	Stark, aber danach eine\nRunde lang bewegungslos.
+MOVE_LOW_KICK	Ein Tritt. Mehr Schaden\nbei schweren Gegnern.
+MOVE_GROWTH	Lässt den Körper wachsen.\nErhöht Angriff und Sp.-Ang.
+MOVE_STRING_SHOT	Fesselt mit Fäden und\nsenkt die Init. stark.
+MOVE_TELEPORT	Tauscht den Platz mit einem\nanderen Team-Pokémon.
+MOVE_MINIMIZE	Schrumpft und erhöht den\nFluchtwert stark.
+MOVE_POISON_GAS	Hüllt die Gegner in\ngiftiges Gas.
+MOVE_CONVERSION	Nimmt den Typ der ersten\neigenen Attacke an.
+MOVE_COTTON_SPORE	Sporen haften an den Gegnern\nund senken die Init. stark.
+MOVE_SPITE	Senkt die AP der letzten\ngegnerischen Attacke um 4.
+MOVE_POWDER_SNOW	Ein Schneewind. Kann\nErfrierungen verursachen.
+MOVE_ENCORE	Der Gegner wiederholt 3\nRunden lang seine Attacke.
+MOVE_SWEET_SCENT	Lockt die Gegner an. Senkt\nihren Fluchtwert stark.
+MOVE_CRUNCH	Beißt mit scharfen Zähnen.\nKann die Vert. senken.
+MOVE_UPROAR	3 Runden Aufruhr.\nVerhindert Schlaf.
+MOVE_STOCKPILE	Speichert bis zu 3 Runden\nKraft. Erhöht die Abwehr.
+MOVE_HAIL	Erhöht 5 Runden lang die\nVert. von Eis-Pokémon.
+MOVE_TAUNT	Der Gegner kann 3 Runden\nlang nur angreifen.
+MOVE_KNOCK_OFF	Mehr Schaden bei Gegnern\nmit Item. Schlägt es weg.
+MOVE_TAIL_GLOW	Ein Lichtblitz. Erhöht den\nSp.-Ang. drastisch.
+MOVE_MUD_SPORT	Schlamm schwächt 5 Runden\nlang Elektro-Attacken.
+MOVE_SHEER_COLD	K.O.-Angriff. Trifft selten,\nwenn nicht vom Typ Eis.
+MOVE_HOWL	Ein Heulen erhöht den\nAngriff der Partner.
+MOVE_WATER_SPORT	Wasser schwächt 5 Runden\nlang Feuer-Attacken.
+MOVE_TAILWIND	Rückenwind erhöht 4 Runden\nlang die Init. der Partner.
+MOVE_ICE_FANG	Lässt evtl. zurückschrecken\noder erfrieren.
+MOVE_INCINERATE	Verbrennt bestimmte Items.\nSie werden unbrauchbar.
+MOVE_FELL_STINGER	Wird der Gegner besiegt,\nsteigt der Angriff drastisch.
+MOVE_FREEZE_DRY	Sehr effektiv gegen Wasser.\nKann erfrieren lassen.
+MOVE_KINGS_SHIELD	Wehrt Schaden ab und senkt\nden Angriff von Angreifern.
+MOVE_AURORA_VEIL	Schwächt alle Angriffe,\nnur bei Schnee einsetzbar.
+MOVE_ZIPPY_ZAP	Stromstoß, der zuerst trifft.\nErhöht den Fluchtwert.
+MOVE_BOUNCY_BUBBLE	Blasen, die den gesamten\nSchaden aufsaugen.
+MOVE_FREEZING_GLARE	Psychokraft aus den Augen.\nKann erfrieren lassen.
+MOVE_CHILLY_RECEPTION	Ein schlechter Witz ruft\nHagel. Dann Wechsel.
+MOVE_SNOWSCAPE	Ruft einen Hagelsturm, der\njede Runde trifft.
+MOVE_MAX_HAILSTORM	Dynamax-Eisangriff.\nRuft einen Schneesturm.

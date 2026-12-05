@@ -1,0 +1,221 @@
+# Move descriptions (German), part 3.
+MOVE_SHIFT_GEAR	Dreht die Zahnräder. Erhöht\nAngriff und Initiative.
+MOVE_CIRCLE_THROW	Wirft den Gegner. Er wird\ngetauscht oder flieht.
+MOVE_QUASH	Drängt den Gegner zurück.\nEr handelt zuletzt.
+MOVE_ACROBATICS	Doppelter Schaden, wenn der\nAnwender kein Item trägt.
+MOVE_REFLECT_TYPE	Spiegelt den Typ des\nGegners und kopiert ihn.
+MOVE_RETALIATE	Stärker, wenn zuvor ein\nPartner besiegt wurde.
+MOVE_FINAL_GAMBIT	Opfert sich. Schaden in\nHöhe der eigenen KP.
+MOVE_BESTOW	Gibt dem Gegner das\neigene Item.
+MOVE_INFERNO	Stark und verbrennt immer,\naber sehr ungenau.
+MOVE_WATER_PLEDGE	Eine Wassersäule. Kann einen\nRegenbogen erzeugen.
+MOVE_FIRE_PLEDGE	Eine Feuersäule. Kann das\nGras in Brand setzen.
+MOVE_GRASS_PLEDGE	Eine Grassäule. Kann einen\nSumpf erzeugen.
+MOVE_STRUGGLE_BUG	Wehrt sich gegen die Gegner.\nSenkt deren Sp.-Ang.
+MOVE_BULLDOZE	Stampft auf. Trifft alle\nund senkt die Initiative.
+MOVE_FROST_BREATH	Dieser kalte Atem ist\nimmer ein Volltreffer.
+MOVE_DRAGON_TAIL	Schlägt den Gegner fort. Er\nwird getauscht oder flieht.
+MOVE_WORK_UP	Spornt sich an. Erhöht\nAngriff und Sp.-Ang.
+MOVE_ELECTROWEB	Ein Elektronetz fängt die\nGegner. Senkt die Initiative.
+MOVE_WILD_CHARGE	Ein Elektro-Rammer, der\nauch den Anwender verletzt.
+MOVE_DRILL_RUN	Dreht sich wie ein Bohrer.\nHohe Volltrefferquote.
+MOVE_DUAL_CHOP	Brutale Hiebe, die\nzweimal treffen.
+MOVE_HEART_STAMP	Ein Schlag nach süßer Geste.\nLässt evtl. zurückschrecken.
+MOVE_HORN_LEECH	Saugt mit den Hörnern die\nHälfte des Schadens auf.
+MOVE_RAZOR_SHELL	Reißt mit scharfen Muscheln.\nKann die Vert. senken.
+MOVE_LEAF_TORNADO	Umkreist mit Blättern. Kann\ndie Genauigkeit senken.
+MOVE_STEAMROLLER	Walzt den Gegner platt.\nLässt evtl. zurückschrecken.
+MOVE_COTTON_GUARD	Hüllt sich in Watte. Erhöht\ndie Vert. drastisch.
+MOVE_NIGHT_DAZE	Eine pechschwarze Welle.\nKann Genauigkeit senken.
+MOVE_TAIL_SLAP	Schlägt 2- bis 5-mal mit\ndem Schweif zu.
+MOVE_HURRICANE	Ein heftiger Sturm.\nKann verwirren.
+MOVE_HEAD_CHARGE	Ein Ansturm mit dem Fell.\nVerletzt sich etwas selbst.
+MOVE_GEAR_GRIND	Zwei Stahlzahnräder, die\nzweimal treffen.
+MOVE_TECHNO_BLAST	Der Typ hängt vom\ngetragenen Modul ab.
+MOVE_RELIC_SONG	Ein uraltes Lied. Kann\neinschlafen lassen.
+MOVE_SECRET_SWORD	Schneidet mit einem langen\nHorn. Physischer Schaden.
+MOVE_GLACIATE	Eisige Luft gegen die\nGegner. Senkt die Initiative.
+MOVE_BOLT_STRIKE	Ein gewaltiger Blitzschlag.\nKann paralysieren.
+MOVE_BLUE_FLARE	Hüllt den Gegner in blaue\nFlammen. Kann verbrennen.
+MOVE_FIERY_DANCE	Tanzt in Flammen. Kann den\nSp.-Ang. erhöhen.
+MOVE_FREEZE_SHOCK	Starke 2-Runden-Attacke.\nKann paralysieren.
+MOVE_ICE_BURN	Starke 2-Runden-Attacke.\nKann verbrennen.
+MOVE_SNARL	Brüllt den Gegner an und\nsenkt seinen Sp.-Ang.
+MOVE_ICICLE_CRASH	Große Eiszapfen fallen.\nLässt evtl. zurückschrecken.
+MOVE_V_CREATE	Sehr stark, senkt aber Vert.,\nSp.-Vert. und Initiative.
+MOVE_FUSION_FLARE	Ein Feuerball. Wirkt gut\nmit einem Blitz zusammen.
+MOVE_FUSION_BOLT	Ein Blitz. Wirkt gut mit\neinem Feuerball zusammen.
+MOVE_FLYING_PRESS	Richtet Kampf- und Flug-\nSchaden zugleich an.
+MOVE_MAT_BLOCK	Wehrt Angriffe ab. Klappt\nnur in der ersten Runde.
+MOVE_BELCH	Ein lauter Rülpser. Geht\nnur nach einer Beere.
+MOVE_ROTOTILLER	Erhöht Angriff und Sp.-Ang.\nvon Pflanzen-Pokémon.
+MOVE_STICKY_WEB	Ein klebriges Netz bremst\neingewechselte Gegner.
+MOVE_TRICK_OR_TREAT	Süßes oder Saures! Der\nGegner wird auch zum Geist.
+MOVE_NOBLE_ROAR	Ein edles Brüllen senkt\nAngriff und Sp.-Ang.
+MOVE_ION_DELUGE	Macht Normal-Attacken zu\nElektro-Attacken.
+MOVE_PARABOLIC_CHARGE	Trifft alle anderen und\nheilt die Hälfte davon.
+MOVE_FORESTS_CURSE	Ein Fluch. Der Gegner wird\nauch zur Pflanze.
+MOVE_PETAL_BLIZZARD	Ein heftiger Blütensturm\ntrifft alle.
+MOVE_DISARMING_VOICE	Ein bezaubernder Ruf, dem\nman nicht ausweichen kann.
+MOVE_PARTING_SHOT	Senkt Angriff und Sp.-Ang.\ndes Gegners, dann Wechsel.
+MOVE_TOPSY_TURVY	Kehrt alle Werteänderungen\ndes Ziels um.
+MOVE_DRAINING_KISS	Ein Kuss, der mehr als die\nHälfte des Schadens stiehlt.
+MOVE_CRAFTY_SHIELD	Wehrt eine Runde lang\nStatusattacken ab.
+MOVE_FLOWER_SHIELD	Erhöht die Vert. von\nPflanzen-Pokémon.
+MOVE_GRASSY_TERRAIN	5 Runden Grasfeld.\nFüllt KP auf.
+MOVE_MISTY_TERRAIN	5 Runden Nebelfeld.\nVerhindert Statusprobleme.
+MOVE_ELECTRIFY	Die nächste Attacke des\nGegners wird zu Elektro.
+MOVE_PLAY_ROUGH	Spielt grob mit dem Gegner.\nKann den Angriff senken.
+MOVE_FAIRY_WIND	Ein Feenwind trifft\nden Gegner.
+MOVE_MOONBLAST	Die Kraft des Mondes. Kann\nden Sp.-Ang. senken.
+MOVE_BOOMBURST	Eine zerstörerische Schall-\nwelle trifft alle.
+MOVE_FAIRY_LOCK	Sperrt das Kampffeld. In der\nnächsten Runde keine Flucht.
+MOVE_PLAY_NICE	Freundet sich an und senkt\nimmer den Angriff.
+MOVE_CONFIDE	Verrät ein Geheimnis und\nsenkt den Sp.-Ang.
+MOVE_DIAMOND_STORM	Ein Diamantensturm. Kann\ndie Vert. erhöhen.
+MOVE_STEAM_ERUPTION	Heißer Dampf.\nKann verbrennen.
+MOVE_HYPERSPACE_HOLE	Ein Hyperraumloch.\nDurchbricht jeden Schutz.
+MOVE_WATER_SHURIKEN	2 bis 5 Wurfsterne.\nTrifft immer zuerst.
+MOVE_MYSTICAL_FIRE	Spezielles heißes Feuer.\nSenkt den Sp.-Ang.
+MOVE_SPIKY_SHIELD	Wehrt Angriffe ab und\nverletzt Angreifer.
+MOVE_AROMATIC_MIST	Erhöht die Sp.-Vert.\neines Partners.
+MOVE_EERIE_IMPULSE	Ein Impuls, der den\nSp.-Ang. stark senkt.
+MOVE_VENOM_DRENCH	Senkt Angr., Sp.-Ang. und\nInit. vergifteter Gegner.
+MOVE_POWDER	Verletzt den Gegner, wenn er\neine Feuer-Attacke einsetzt.
+MOVE_GEOMANCY	Erhöht in Runde 2 Sp.-Ang.,\nSp.-Vert. und Initiative.
+MOVE_MAGNETIC_FLUX	Erhöht die Abwehr bei Plus-\nund Minus-Pokémon.
+MOVE_HAPPY_HOUR	Verdoppelt das Preisgeld.
+MOVE_ELECTRIC_TERRAIN	5 Runden Elektrofeld.\nVerhindert Schlaf.
+MOVE_DAZZLING_GLEAM	Ein greller Blitz trifft\ndie Gegner.
+MOVE_CELEBRATE	Gratuliert dir zu deinem\nbesonderen Tag.
+MOVE_HOLD_HANDS	Händchenhalten mit dem\nPartner macht beide froh.
+MOVE_BABY_DOLL_EYES	Senkt den Angriff des\nGegners, bevor er handelt.
+MOVE_NUZZLE	Reibt die Backen am Gegner\nund paralysiert ihn.
+MOVE_INFESTATION	Befällt den Gegner 4 bis 5\nRunden lang.
+MOVE_POWER_UP_PUNCH	Ein harter Hieb, der den\neigenen Angriff erhöht.
+MOVE_OBLIVION_WING	Eine Welle. Saugt über die\nHälfte des Schadens auf.
+MOVE_THOUSAND_ARROWS	Trifft auch fliegende Gegner\nund holt sie auf den Boden.
+MOVE_THOUSAND_WAVES	Getroffene können nicht\nmehr fliehen.
+MOVE_LANDS_WRATH	Die Kraft des Landes\ntrifft alle Gegner.
+MOVE_LIGHT_OF_RUIN	Ein gewaltiger Lichtstrahl,\nder sich selbst verletzt.
+MOVE_ORIGIN_PULSE	Leuchtend blaue Strahlen\ntreffen beide Gegner.
+MOVE_PRECIPICE_BLADES	Furchtbare Steinklingen\ntreffen beide Gegner.
+MOVE_DRAGON_ASCENT	Stürzt vom Himmel. Senkt\ndie eigene Abwehr.
+MOVE_HYPERSPACE_FURY	Durchbricht Schutz, senkt\naber die eigene Vert.
+MOVE_SHORE_UP	Füllt KP auf. Im Sandsturm\nmehr KP.
+MOVE_FIRST_IMPRESSION	Trifft hart und zuerst.\nNur in der ersten Runde.
+MOVE_BANEFUL_BUNKER	Schützt sich und vergiftet\nGegner bei Berührung.
+MOVE_SPIRIT_SHACKLE	Getroffene Gegner können\nnicht mehr fliehen.
+MOVE_DARKEST_LARIAT	Schwingt die Arme. Ignoriert\nWerteänderungen.
+MOVE_SPARKLING_ARIA	Singt mit Blasen. Heilt\nVerbrennungen bei Treffer.
+MOVE_FLORAL_HEALING	Füllt KP des Ziels auf.\nAuf Grasfeld mehr KP.
+MOVE_HIGH_HORSEPOWER	Rammt den Gegner mit\nvoller Körperkraft.
+MOVE_STRENGTH_SAP	Heilt KP in Höhe des gegn.\nAngriffs und senkt ihn.
+MOVE_SOLAR_BLADE	Lädt in Runde 1 auf, dann\nein Hieb mit Lichtklinge.
+MOVE_LEAFAGE	Ein Wirbel aus kleinen\nBlättern.
+MOVE_SPOTLIGHT	Der Gegner greift das\nangestrahlte Pokémon an.
+MOVE_TOXIC_THREAD	Ein Giftfaden. Vergiftet und\nsenkt die Initiative.
+MOVE_LASER_FOCUS	Die nächste Attacke wird\nein Volltreffer.
+MOVE_GEAR_UP	Erhöht die Angriffe bei\nPlus- und Minus-Pokémon.
+MOVE_THROAT_CHOP	Schlag gegen die Kehle. 2\nRunden keine Klangattacken.
+MOVE_POLLEN_PUFF	Explodiert beim Gegner,\nheilt aber Partner.
+MOVE_ANCHOR_SHOT	Umschlingt mit einer Kette.\nKeine Flucht mehr möglich.
+MOVE_PSYCHIC_TERRAIN	5 Runden Psychofeld.\nBlockiert Erstschläge.
+MOVE_LUNGE	Ein Ausfallschritt, der den\nAngriff des Gegners senkt.
+MOVE_FIRE_LASH	Peitscht mit Feuer und\nsenkt die Vert.
+MOVE_BURN_UP	Verbrennt sich ganz und\nverliert den Typ Feuer.
+MOVE_SPEED_SWAP	Tauscht die Initiative\nmit dem Ziel.
+MOVE_SMART_STRIKE	Ein präziser Hornstoß,\nder immer trifft.
+MOVE_PURIFY	Heilt den Status des\nGegners und füllt KP auf.
+MOVE_REVELATION_DANCE	Ein mystischer Tanz. Hat den\nersten Typ des Anwenders.
+MOVE_CORE_ENFORCER	Ein Strahl, der die Fähigkeit\ndes Gegners aufhebt.
+MOVE_TROP_KICK	Ein Tropentritt.\nSenkt den Angriff.
+MOVE_INSTRUCT	Das Ziel setzt seine letzte\nAttacke noch einmal ein.
+MOVE_BEAK_BLAST	Greift zuletzt an. Verbrennt,\nwer den Schnabel berührt.
+MOVE_CLANGING_SCALES	Ein lauter Schuppenklang,\nsenkt aber die eigene Vert.
+MOVE_DRAGON_HAMMER	Schwingt den Körper wie\neinen Hammer.
+MOVE_BRUTAL_SWING	Schwingt wild herum und\ntrifft alle in der Nähe.
+MOVE_SHELL_TRAP	Eine Panzerfalle, die bei\nBerührung explodiert.
+MOVE_FLEUR_CANNON	Ein starker Strahl, senkt\nden Sp.-Ang. aber stark.
+MOVE_PSYCHIC_FANGS	Psychozähne. Zerstört\njede Barriere.
+MOVE_STOMPING_TANTRUM	Doppelte Kraft, wenn die\nletzte Attacke scheiterte.
+MOVE_SHADOW_BONE	Ein verfluchter Knochen.\nKann die Vert. senken.
+MOVE_ACCELEROCK	Ein schneller Fels, der\nimmer zuerst trifft.
+MOVE_LIQUIDATION	Schmettert mit Wasser.\nKann die Vert. senken.
+MOVE_PRISMATIC_LASER	Ein starker Laser. Danach\nmuss es sich erholen.
+MOVE_SPECTRAL_THIEF	Stiehlt die Werteerhöhungen\ndes Ziels, dann Angriff.
+MOVE_SUNSTEEL_STRIKE	Ein Sonnenschlag, der\nFähigkeiten ignoriert.
+MOVE_MOONGEIST_BEAM	Ein Mondstrahl, der\nFähigkeiten ignoriert.
+MOVE_TEARFUL_LOOK	Ein Tränenblick. Senkt\nAngriff und Sp.-Ang.
+MOVE_ZING_ZAP	Ein Elektro-Aufprall.\nLässt evtl. zurückschrecken.
+MOVE_NATURES_MADNESS	Halbiert mit der Kraft der\nNatur die KP des Gegners.
+MOVE_MULTI_ATTACK	Ändert sich mit der\nDisc.
+MOVE_MIND_BLOWN	Lässt den eigenen Kopf\nexplodieren. Trifft alle.
+MOVE_PLASMA_FISTS	Elektro-Fäuste. Normal-\nAttacken werden zu Elektro.
+MOVE_PHOTON_GEYSER	Der höhere Angriffswert\nbestimmt die Kategorie.
+MOVE_SPLISHY_SPLASH	Eine riesige Elektrowelle.\nKann paralysieren.
+MOVE_FLOATY_FALL	Schwebt und stürzt herab.\nLässt evtl. zurückschrecken.
+MOVE_PIKA_PAPOW	Pikachus Zuneigung macht es\nstärker. Trifft immer.
+MOVE_BUZZY_BUZZ	Ein Stromstoß, der\nimmer paralysiert.
+MOVE_SIZZLY_SLIDE	Ein Feuer-Ansturm, der\nimmer verbrennt.
+MOVE_GLITZY_GLOW	Eine Lichtwand schwächt\nSpezialangriffe.
+MOVE_BADDY_BAD	Spielt den Bösen. Eine Wand\nschwächt physische Angriffe.
+MOVE_SAPPY_SEED	Samen, die jede Runde\nKP stehlen.
+MOVE_FREEZY_FROST	Ein Kristallangriff. Hebt\nalle Werteänderungen auf.
+MOVE_SPARKLY_SWIRL	Ein Duftwirbel. Heilt die\nStatusprobleme des Teams.
+MOVE_VEEVEE_VOLLEY	Evolis Zuneigung macht es\nstärker. Trifft immer.
+MOVE_DOUBLE_IRON_BASH	Dreht sich und schlägt mit\nden Armen. Lässt zögern.
+MOVE_DYNAMAX_CANNON	Kernenergie. Doppelt gegen\ndynamaximierte Gegner.
+MOVE_SNIPE_SHOT	Ignoriert Effekte, die\nAttacken umlenken.
+MOVE_JAW_LOCK	Anwender und Ziel können\nnicht mehr fliehen.
+MOVE_STUFF_CHEEKS	Isst die eigene Beere und\nerhöht die Vert. stark.
+MOVE_NO_RETREAT	Erhöht alle Statuswerte,\nverhindert aber die Flucht.
+MOVE_TAR_SHOT	Senkt die Initiative und\nmacht anfällig für Feuer.
+MOVE_MAGIC_POWDER	Zauberpuder macht das\nZiel zum Typ Psycho.
+MOVE_DRAGON_DARTS	Greift zweimal an. Zwei\nZiele je einmal.
+MOVE_TEATIME	Alle Pokémon trinken Tee\nund essen ihre Beeren.
+MOVE_OCTOLOCK	Verhindert die Flucht und\nsenkt jede Runde die Abwehr.
+MOVE_BOLT_BEAK	Doppelte Kraft, wenn der\nAnwender zuerst handelt.
+MOVE_COURT_CHANGE	Tauscht die Effekte der\nbeiden Feldseiten.
+MOVE_CLANGOROUS_SOUL	Opfert KP und erhöht\nalle Statuswerte.
+MOVE_BODY_PRESS	Je höher die eigene Vert.,\ndesto mehr Schaden.
+MOVE_DECORATE	Erhöht Angriff und Sp.-Ang.\ndes Ziels stark.
+MOVE_DRUM_BEATING	Trommelt zum Angriff. Senkt\ndie Initiative des Gegners.
+MOVE_SNAP_TRAP	Fängt das Ziel 4 bis 5\nRunden in einer Falle.
+MOVE_PYRO_BALL	Ein Feuerball.\nKann verbrennen.
+MOVE_BEHEMOTH_BLADE	Schlägt als Schwert. Doppelt\ngegen Dynamax-Gegner.
+MOVE_BEHEMOTH_BASH	Schlägt als Schild. Doppelt\ngegen Dynamax-Gegner.
+MOVE_AURA_WHEEL	Erhöht die Init. Der Typ\nhängt von der Form ab.
+MOVE_BREAKING_SWIPE	Schlägt mit dem Schweif.\nSenkt den Angriff.
+MOVE_BRANCH_POKE	Sticht das Ziel mit einem\nspitzen Zweig.
+MOVE_OVERDRIVE	Schlägt die Gitarre an.\nStarke Schwingungen.
+MOVE_APPLE_ACID	Saure Apfelsäure senkt die\nSp.-Vert. des Gegners.
+MOVE_GRAV_APPLE	Lässt einen Apfel fallen.\nSenkt die Vert. des Gegners.
+MOVE_SPIRIT_BREAK	Bricht den Willen. Senkt\nden Sp.-Ang.
+MOVE_STRANGE_STEAM	Seltsamer Dampf, der den\nGegner verwirren kann.
+MOVE_LIFE_DEW	Verteilt Wasser und heilt\nsich und Partner.
+MOVE_OBSTRUCT	Schützt sich. Senkt die Vert.\nvon Angreifern stark.
+MOVE_FALSE_SURRENDER	Verbeugt sich und sticht\nmit Haaren. Trifft immer.
+MOVE_METEOR_ASSAULT	Schlägt mit dicker Lauch-\nstange. Danach Pause.
+MOVE_ETERNABEAM	Endynalos stärkste Attacke.\nDanach eine Runde Pause.
+MOVE_STEEL_BEAM	Ein Stahlstrahl aus dem\nKörper. Verletzt sich selbst.
+MOVE_EXPANDING_FORCE	Auf Psychofeld stärker und\ntrifft alle Gegner.
+MOVE_STEEL_ROLLER	Zerstört das Feld. Klappt\nnur, wenn eines aktiv ist.
+MOVE_SCALE_SHOT	2- bis 5-mal Schuppen. Erhöht\nInit., senkt Vert.
+MOVE_METEOR_BEAM	Erhöht in Runde 1 den\nSp.-Ang., greift dann an.
+MOVE_SHELL_SIDE_ARM	Wählt den besseren Schaden.\nKann vergiften.
+MOVE_MISTY_EXPLOSION	Trifft alle und opfert sich.\nAuf Nebelfeld stärker.
+MOVE_GRASSY_GLIDE	Gleitet über den Boden. Auf\nGrasfeld zuerst dran.
+MOVE_RISING_VOLTAGE	Doppelte Kraft auf\nElektrofeld.
+MOVE_TERRAIN_PULSE	Typ und Stärke hängen\nvom Feld ab.
+MOVE_SKITTER_SMACK	Huscht hinter den Gegner.\nSenkt seinen Sp.-Ang.
+MOVE_BURNING_JEALOUSY	Verbrennt Gegner, deren\nWerte stiegen.
+MOVE_LASH_OUT	Doppelte Kraft, wenn eigene\nWerte gesenkt wurden.
+MOVE_POLTERGEIST	Greift mit dem Item des\nGegners an. Scheitert ohne.
+MOVE_CORROSIVE_GAS	Ätzendes Gas zerstört die\nItems der Pokémon ringsum.
+MOVE_COACHING	Trainiert die Partner. Erhöht\nihren Angriff und ihre Vert.
+MOVE_TRIPLE_AXEL	3 Tritte, die mit jedem\nTreffer stärker werden.
+MOVE_DUAL_WINGBEAT	Schlägt mit den Flügeln\nzweimal hintereinander.
+MOVE_SCORCHING_SANDS	Glühender Sand.\nKann verbrennen.
+MOVE_JUNGLE_HEALING	Heilt KP und Status von\nsich und Partnern.
+MOVE_WICKED_BLOW	Meister des Unlicht-Stils.\nImmer ein Volltreffer.
