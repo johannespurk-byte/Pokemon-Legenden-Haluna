@@ -5105,7 +5105,7 @@ static const u8 sLangDe_5101[] = _("Noch nicht umgesetzt.");   // =Unimplemented
 static const u8 sLangDe_5102[] = _("Floetteonit");   // ~Floettite
 static const u8 sLangDe_5103[] = _("Ändert sich mit dem Wetter.");   // =Changes with the weather.
 static const u8 sLangDe_5104[] = _("Maximiert den Angriff, kostet\naber die Hälfte der max. KP.");   // =Maximizes Attack while\nsacrificing half the max HP.
-static const u8 sLangDe_5105[] = _("Wie viele\n{STR_VAR_1} wegwerfen?");   // gText_TossHowManyVar1s
+static const u8 sLangDe_5105[] = _("Wie viele\n{STR_VAR_1}\nwegwerfen?");   // gText_TossHowManyVar1s
 static const u8 sLangDe_5106[] = _("Omot ist ein nachtaktives Pokémon. Kleine\nInsekten, die, vom Licht in der Dunkelheit\nangezogen, Straßenlaternen umschwärmen,\nsind seine bevorzugte Beute.");   // =Venomoth are nocturnal--they are only\nactive at night. The
 static const u8 sLangDe_5107[] = _("Verhindert die Flucht und\nsenkt jede Runde die Abwehr.");   // =Prevents the foe's escape.\nLowers defenses every turn.
 static const u8 sLangDe_5108[] = _("Scheroxnit");   // ~Scizorite
@@ -5447,7 +5447,7 @@ static const u8 sLangDe_5443[] = _("Erhöht den\nBasiswert Sp.-Ang.\neines Poké
 static const u8 sLangDe_5444[] = _("Ultraball");   // ~Beast Ball
 static const u8 sLangDe_5445[] = _("Heiß-Orb");   // ~Flame Orb
 static const u8 sLangDe_5446[] = _("Möchtest du den Kampf aufgeben? Aufgeben zählt als Niederlage.");   // STRINGID_QUESTIONFORFEITBATTLE
-static const u8 sLangDe_5447[] = _("{STR_VAR_2}× {STR_VAR_1}\nweggeworfen.");   // gText_ThrewAwayVar2Var1s
+static const u8 sLangDe_5447[] = _("{STR_VAR_1}\n{STR_VAR_2}× weggeworfen.");   // gText_ThrewAwayVar2Var1s
 static const u8 sLangDe_5448[] = _("Sandschloss-Pokémon");   // ~Sand Castle POKéMON
 static const u8 sLangDe_5449[] = _("Kein Rückstoßschaden.");   // =Prevents recoil damage.
 static const u8 sLangDe_5450[] = _("Ich sehe einen Gipfel in deiner Zukunft.\nHehehe...");   // HalunaRouteTrainer_Perry_Text_Post

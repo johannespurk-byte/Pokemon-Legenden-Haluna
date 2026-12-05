@@ -61,6 +61,13 @@ static const struct Step sBag[] = {
     {570, 0, "bag_pocket7"}, {580, DPAD_RIGHT, NULL}, {640, 0, "bag_pocket8"},
     {650, A_BUTTON, NULL}, {710, 0, "bag_item_menu"}, {720, B_BUTTON, NULL}, {760, B_BUTTON, NULL}, {900, 0, NULL},
 };
+static const struct Step sBagToss[] = {   // the bag opens on the last pocket: go back to ITEMS
+    {100, DPAD_LEFT, NULL}, {130, DPAD_LEFT, NULL}, {160, DPAD_LEFT, NULL}, {190, DPAD_LEFT, NULL},
+    {220, DPAD_LEFT, NULL}, {250, DPAD_LEFT, NULL}, {280, DPAD_LEFT, NULL}, {330, 0, "bag_items2"},
+    {340, A_BUTTON, NULL}, {390, DPAD_DOWN, NULL}, {420, 0, "bag_toss_menu"}, {430, A_BUTTON, NULL},
+    {490, 0, "bag_toss_howmany"}, {500, A_BUTTON, NULL}, {560, 0, "bag_toss_confirm"}, {570, A_BUTTON, NULL},
+    {640, 0, "bag_tossed"}, {650, A_BUTTON, NULL}, {700, B_BUTTON, NULL}, {760, B_BUTTON, NULL}, {900, 0, NULL},
+};
 static const struct Step sParty[] = {
     {150, 0, "party"}, {160, A_BUTTON, NULL}, {220, 0, "party_action"}, {230, B_BUTTON, NULL},
     {270, B_BUTTON, NULL}, {420, 0, NULL},
@@ -88,7 +95,7 @@ static const struct Step sDexNav[] = {
     {150, 0, "dexnav"}, {160, A_BUTTON, NULL}, {220, 0, "dexnav_select"}, {230, B_BUTTON, NULL}, {400, 0, NULL},
 };
 static const struct Screen sScreens[] = {
-    {"bag", OpenBag, sBag}, {"party", OpenParty, sParty}, {"summary", OpenSummary, sSummary},
+    {"bag", OpenBag, sBag}, {"bag toss", OpenBag, sBagToss}, {"party", OpenParty, sParty}, {"summary", OpenSummary, sSummary},
     {"trainer card", OpenCard, sCard}, {"pc", OpenPC, sPC}, {"pc deposit", OpenPC, sPCDeposit},
     {"dexnav", OpenDexNav, sDexNav},
 };

@@ -61,6 +61,9 @@ def p(*a):
 # --------------------------------------------------------------------------------------------
 # English sources
 # --------------------------------------------------------------------------------------------
+ASM_LABELS = set()   # labels that come from the script sources (message box texts)
+
+
 def extract():
     """label -> raw English string (as written in the source, escapes kept)."""
     texts = {}
@@ -81,6 +84,7 @@ def extract():
                     if s.endswith("$"):
                         s = s[:-1]
                     texts.setdefault(m.group(1), s)
+                    ASM_LABELS.add(m.group(1))
                     i = j
                     continue
                 i += 1
@@ -263,6 +267,27 @@ def load_de():
 
 
 DEX_WIDTH = 228     # Pokedex entry window (see tools/haluna_lang/dex.py)
+MSGBOX_WIDTH = 208  # field / bag / party message box
+
+# Windows narrower than the message box, by label (checked in the code / emulator)
+NARROW = {
+    # bag: item description window
+    "gText_TossHowManyVar1s": 108, "gText_Var1IsSelected": 108, "gText_ThrewAwayVar2Var1s": 108,
+    "gText_MoveVar1Where": 108,
+    # party menu: one-line prompt window at the bottom
+    "gText_ChoosePokemon": 168, "gText_ChoosePokemonCancel": 168, "gText_ChoosePokemonConfirm": 168,
+    "gText_MoveToWhere": 168, "gText_TeachWhichPokemon": 168, "gText_TeachWhichPokemon2": 168,
+    "gText_GiveToWhichPokemon": 168, "gText_RestoreWhichMove": 168, "gText_MoveItemWhere": 168,
+    "gText_DoWhatWithPokemon": 168, "gText_DoWhatWithItem": 168, "gText_DoWhatWithMail": 168,
+    "gText_UseOnWhichPokemon": 168, "gText_BoostPp": 168, "gText_RestoreWhichMove": 168,
+}
+# Short labels whose width was checked by hand (menus that size themselves, roomy screens, ...)
+WIDTH_OK_FILE = os.path.join(ROOT, "tools", "haluna_lang", "width_ok.txt")
+
+
+def is_sentence(en):
+    """English text printed as a message (not a menu label)."""
+    return bool(re.search(r"\\[nlp]|PAUSE|[.!?…]$|[.!?]\}?$", en)) or (" " in en and en[:1].isupper() and en[1:2].islower())
 PAD = set()          # Island Pad speech bubble: narrow font, PAD_WRAP pixels, at most two lines
 PAD_WRAP = 172
 _widths = {}
@@ -452,6 +477,13 @@ def check(prefixes=None, slack=4):
                     continue   # system.tsv: only the link battle messages
                 battle_keys |= {k, "STRINGID_" + k}
     battle_keys |= {l for l in de if l.startswith("STRINGID_")}
+    pc_keys = set()   # PC box messages: 144 px window
+    if os.path.exists(os.path.join(DE_DIR, "pc.tsv")):
+        pc_keys = {x.split("\t", 1)[0] for x in open(os.path.join(DE_DIR, "pc.tsv"), encoding="utf-8")
+                   if x.startswith("=") and "\t" in x}
+    width_ok = set()
+    if os.path.exists(WIDTH_OK_FILE):
+        width_ok = {x.split("#")[0].strip() for x in open(WIDTH_OK_FILE, encoding="utf-8")} - {""}
     for l, t in de.items():
         if l not in raw or l not in en or (prefixes and not any(l.startswith(x) for x in prefixes)):
             continue
@@ -461,6 +493,14 @@ def check(prefixes=None, slack=4):
             continue   # battle messages without manual breaks: BreakStringAutomatic wraps them in the game
         if l in dex_keys:   # Pokedex entries use the whole 4-line window (wrapped by dex.py)
             limit = max(limit, DEX_WIDTH - slack)
+        elif l in width_ok:
+            continue
+        elif l in NARROW:
+            limit = NARROW[l] - slack
+        elif l in pc_keys and is_sentence(en[l]):
+            limit = max(limit, 144 - slack)
+        elif l in ASM_LABELS or is_sentence(en[l]):
+            limit = max(limit, MSGBOX_WIDTH - slack)
         for y in lines(t):
             if width(y) > max(limit + slack, 40):
                 bad += 1

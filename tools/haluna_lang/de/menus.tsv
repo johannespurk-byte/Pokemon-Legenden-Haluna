@@ -41,8 +41,8 @@ gText_CantWriteMail	Hier kannst du\nkeinen BRIEF schreiben.
 gText_NoPokemon	Hier ist kein\nPOKéMON.
 gText_MoveVar1Where	Wohin soll\n{STR_VAR_1}?
 gText_Var1CantBeHeld	{STR_VAR_1} kann nicht getragen werden.
-gText_TossHowManyVar1s	Wie viele\n{STR_VAR_1} wegwerfen?
-gText_ThrewAwayVar2Var1s	{STR_VAR_2}× {STR_VAR_1}\nweggeworfen.
+gText_TossHowManyVar1s	Wie viele\n{STR_VAR_1}\nwegwerfen?
+gText_ThrewAwayVar2Var1s	{STR_VAR_1}\n{STR_VAR_2}× weggeworfen.
 gText_ConfirmTossItems	Wirklich {STR_VAR_2}×\n{STR_VAR_1}\nwegwerfen?
 gText_DadsAdvice	PAPAS Rat…\n{PLAYER}, alles hat seine Zeit und\lseinen Ort!{PAUSE_UNTIL_PRESS}
 gText_PlayerUsedVar2	{PLAYER} benutzt\n{STR_VAR_2}.{PAUSE_UNTIL_PRESS}

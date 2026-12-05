@@ -1,0 +1,86 @@
+# Labels that are wider than the English original but fit where the game prints them.
+# Checked in the code or the emulator; lang.py check skips them. One label per line, # = note.
+# intro / title screen: centred on the whole screen
+sText_Rival
+sText_Ebbe
+sText_Title
+# island pad (src/haluna_pad.c): titles in a 224 px status window
+=DONPHAN - Rock Smash
+=WAILORD - Surf
+=SALAMENCE - Fly
+=RELICANTH - Dive
+=MIGHTYENA - Sniff
+# place names: map popup (80 px, narrow font when needed), region map, summary memo
+=SHELLCOVE
+=PALMGROVE
+=CORAL REEF
+=ASHVALE
+=FALLTOP
+=VINEVILLE
+=JUNGLE RUINS
+=DUNE POST
+=STARHAVEN
+=SKY PATH
+=PEARLTON
+=STAR ATOLL
+=MISTWOOD
+=MACHINE
+# menus that size themselves to the widest entry (checked in the emulator)
+gText_MainMenuNewGame
+gText_MainMenuOption
+gText_MainMenuMysteryEvents
+gText_MenuSave
+gText_MenuRetire
+gText_Option
+gText_LogOff
+gText_ShopSell
+gText_ShopQuit
+=MOVE POKéMON
+=MOVE ITEMS
+=STORE
+=MOVE
+=SHIFT
+=RELEASE
+=MARK
+=JUMP
+=WALLPAPER
+=ETCETERA
+# options menu, bag, summary, trainer card, shop, move relearner (checked in the emulator)
+gText_Girl
+=BATTLE SCENE
+gText_BattleStyleShift
+gText_CloseBag
+=KEY ITEMS
+gText_Attack3
+gText_MoveRelearnerPower
+gText_Var1sTrainerCard
+gText_IdNumberSlash
+gText_SoldOut
+gText_InBagVar1
+sText_StatsPlus
+sText_StatsPlus2
+gText_ThePokemonList
+gText_TheShop
+# PC main menu descriptions: 2-line description window, wider than the English lines
+=Store POKéMON in your party in BOXES.
+=Move items held by any POKéMON\nin a BOX or your party.
+# not reachable in Haluna (no Hall of Fame PC, Oak intro, Pokédex size screen, contests,
+# Battle Frontier, game corner, link records, Team hideouts)
+gText_Controls
+gText_PickOk
+gText_NextBack
+gText_PickNextCancel
+gText_PickCancel
+gText_SizeComparedTo
+gText_Coins
+gText_BerryCrush
+gText_PokeblocksWithFriends
+gText_WonContestsWFriends
+gText_BattlePtsWon
+gText_Hideout
+gText_Jam
+gText_OpenLevel
+gText_Beauty
+gText_Smart
+# bag: second line is "<count>× weggeworfen." (the count has at most 3 digits)
+gText_ThrewAwayVar2Var1s
