@@ -3084,7 +3084,7 @@ static const u8 *BattleStringGetOpponentClassByTrainerId(u16 trainerId)
     else
         toCpy = gTrainerClasses[GetTrainerClassFromId(trainerId)].name;
 
-    return toCpy;
+    return HalunaLang_Translate(toCpy);   // Haluna: German trainer classes
 }
 
 // Ensure the defined length for an item name can contain the full defined length of a berry name.
