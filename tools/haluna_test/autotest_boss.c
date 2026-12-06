@@ -181,7 +181,7 @@ u16 HalunaAutotest_Keys(u16 real)
                 else if (t > 200) keys = (sT.modeFrames % 30 < 4) ? A_BUTTON : 0;   // Thunderbolt
             }
         }
-        else if (sT.modeFrames > 1000)
+        else if (sT.modeFrames > 1000 && gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked())
         {   // the boss battle indoors, where no wild Pokemon walk into the player while it waits
             SetWarpDestination(MAP_GROUP(MAP_HALUNA_MUSCHELBUCHT_STRANDLABOR), MAP_NUM(MAP_HALUNA_MUSCHELBUCHT_STRANDLABOR), WARP_ID_NONE, -1, -1);
             DoWarp();
@@ -190,7 +190,9 @@ u16 HalunaAutotest_Keys(u16 real)
         break;
 
     case MODE_BOSS_SETUP:
-        if (sT.modeFrames < 200 || gMain.callback2 != CB2_Overworld)
+        if (sT.modeFrames < 200 || gMain.callback2 != CB2_Overworld
+         || gSaveBlock1Ptr->location.mapNum != MAP_NUM(MAP_HALUNA_MUSCHELBUCHT_STRANDLABOR)
+         || gSaveBlock1Ptr->location.mapGroup != MAP_GROUP(MAP_HALUNA_MUSCHELBUCHT_STRANDLABOR))
             break;
         {
             SetMoves(&gParties[B_TRAINER_PLAYER][0], MOVE_SPLASH, MOVE_NONE);

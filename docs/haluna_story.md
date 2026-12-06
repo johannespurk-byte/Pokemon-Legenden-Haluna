@@ -47,6 +47,15 @@ Die Story wird Kapitel für Kapitel eingebaut. Fortschritt steht in `VAR_HALUNA_
 | 21 (Post-Game) | Perlendorf | Finale: Selene und Perla (Lv. 78–80). Wer alle sechs Könige besiegt, erhält die „Krone aller Inseln“: Schillerpin und Meisterball. Danach sieht Selene die drei Wächter in den Sternen. 2 → 3. | gebaut |
 | 22 (Post-Game) | Korallenriff / Mondgrotte / Route 7 | „Die Inselwächter“: Nach dem Turnier sieht Selene drei Lichter in den Sternen. Die drei Wächter von Haluna warten, in beliebiger Reihenfolge: Gezeitora auf der Sandbank im Korallenriff, Selenara auf der Insel im Mondsee, Solkoa im versteckten Wüstental auf Route 7 (je Lv. 75). Abschluss der Post-Game-Story. `FLAG_HALUNA_MET_GEZEITORA` / `_SELENARA` / `_SOLKOA`. | gebaut |
 
+## Folgende Pokémon
+
+Das erste Pokémon im Team läuft dir in der Overworld hinterher, wie in HeartGold/SoulSilver (`OW_FOLLOWERS_ENABLED` in `include/config/overworld.h`).
+
+- Alle 87 Haluna-Pokémon haben dafür eigene Overworld-Sprites, die übrigen Arten nutzen die der Expansion.
+- Beim Surfen, Fliegen und Tauchen geht es in seinen Ball zurück und kommt danach wieder heraus, aus dem Ball, in dem es gefangen wurde.
+- Sprich es mit A an, dann reagiert es je nach Laune und Ort.
+- Test: Alle Piloten laufen mit folgendem Pokémon. Die Wegsuche des Prüfungs-Piloten läuft durch das folgende Pokémon hindurch, wie der Spieler.
+
 ## Insel-Pad auf SELECT
 
 Ist das Insel-Pad auf SELECT registriert, öffnet SELECT ein kleines Auswahlmenü direkt auf der Karte (`HalunaPad_OpenFieldMenu` in `src/haluna_pad.c`):

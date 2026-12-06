@@ -359,6 +359,14 @@ u16 HalunaAutotest_Keys(u16 real)
             }
             Next();
         }
+        if (sT.mode == MODE_SETTLE && sT.modeFrames == 3000)
+        {   // still busy after a long time: show where it hangs
+            struct ObjectEvent *f = GetFollowerObject();
+            LOG("  still settling: locked %d script %d player %d,%d follower %d,%d (active %d invisible %d)", Locked(),
+                ScriptContext_IsEnabled(), PX(), PY(), f ? f->currentCoords.x - MAP_OFFSET : -1, f ? f->currentCoords.y - MAP_OFFSET : -1,
+                f ? f->active : 0, f ? f->invisible : 0);
+            ScreenDump(Tag("stuck"));
+        }
         if (sT.mode == MODE_SETTLE && sT.modeFrames > 60000)
         {
             LOG("  PROBLEM: settle timeout");

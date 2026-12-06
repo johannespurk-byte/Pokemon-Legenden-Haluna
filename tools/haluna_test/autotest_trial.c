@@ -139,7 +139,7 @@ static bool32 Passable(s16 x, s16 y)
     for (i = 0; i < OBJECT_EVENTS_COUNT; i++)
     {
         struct ObjectEvent *o = &gObjectEvents[i];
-        if (o->active && !o->isPlayer && o->currentCoords.x - MAP_OFFSET == x && o->currentCoords.y - MAP_OFFSET == y)
+        if (o->active && !o->isPlayer && o != GetFollowerObject() && o->currentCoords.x - MAP_OFFSET == x && o->currentCoords.y - MAP_OFFSET == y)
             return FALSE;
     }
     return TRUE;
