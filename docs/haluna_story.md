@@ -45,6 +45,18 @@ Die Story wird Kapitel für Kapitel eingebaut. Fortschritt steht in `VAR_HALUNA_
 | 20 (Post-Game) | Fallhöhe | Runde zwei: Falko und Rocco direkt hintereinander (Lv. 77–79). Belohnung: 3 Silberkronkorken. 1 → 2. | gebaut |
 | 21 (Post-Game) | Perlendorf | Finale: Selene und Perla (Lv. 78–80). Wer alle sechs Könige besiegt, erhält die „Krone aller Inseln“: Schillerpin und Meisterball. Abschluss der Post-Game-Story. 2 → 3. | gebaut |
 
+## Kampfbaum (Post-Game)
+
+Ab dem Champion-Titel bringt dich eine Empfangsdame auf dem Gipfelliga-Plateau (rechts unten, neben dem Pokémon-Center) in den **Kampfbaum** (im Spiel: Battle Tree). Erzeugt von `tools/haluna_tree/tree.py`, Skripte in `data/scripts/haluna_tree.inc`.
+
+- **Herausforderung:** Einzelkämpfe gegen zufällige Trainer, einer nach dem anderen. Nach jedem Sieg wird das Team geheilt, dann fragt das Spiel, ob du weiterkämpfst. Eine Niederlage beendet nur die Serie, ohne Ohnmacht (`B_FLAG_NO_WHITEOUT` = `FLAG_HALUNA_TREE_CHALLENGE`).
+- **Gegner:** 18 Trainer in drei Stufen. Kampf 1–10: 3 Pokémon. Kampf 11–30: 4 Pokémon mit Items. Ab 31: 6 Pokémon. Die Level folgen deinem stärksten Pokémon, Stufe 2 mit +2, Stufe 3 mit +4.
+- **Baumherrin Liana** (im Spiel: Tree Master): Bei Kampf 20 mit 4 Pokémon (+5 Level), bei Kampf 50, 100, 150 … mit 6 Pokémon (+8 Level).
+- **Kampfpunkte (BP):** 1 BP pro Sieg in Kampf 1–10, 2 BP in Kampf 11–30, danach 3 BP. Liana gibt +10 bzw. +20 BP. Höchstens 9999 BP.
+- **Tauschschalter:** Sonderbonbon 5, Silberkronkorken 20, Goldkronkorken 50, Fähigkeiten-Kapsel 20, Fähigkeiten-Pflaster 50, vier Minzen je 10, Wahlband/-brille/-schal 30, Leben-Orb 30, Fokusgurt 25, Überreste 30, Offensivweste 30.
+- **Rekordtafel:** zeigt die beste Serie und deine BP.
+- Variablen: `VAR_HALUNA_TREE_STREAK`, `VAR_HALUNA_TREE_BEST`, `VAR_HALUNA_TREE_BP`. Test: `python3 tools/haluna_test/run_trial_test.py --pilot tree`.
+
 ## Namen im Spiel (Englisch)
 
 Seit der Übersetzung ins Englische heißen Orte, Gruppen und Begriffe im Spiel so:

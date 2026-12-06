@@ -3007,6 +3007,7 @@ def gipfelliga():
         npc("OBJ_EVENT_GFX_MAN_3", 13, 12, "MOVEMENT_TYPE_FACE_RIGHT", 0, 0, "HalunaGipfelliga_EventScript_CooltrainerM"),
         npc("OBJ_EVENT_GFX_WOMAN_5", 19, 20, "MOVEMENT_TYPE_WANDER_AROUND", 1, 1, "HalunaGipfelliga_EventScript_CooltrainerF"),
         npc("OBJ_EVENT_GFX_OLD_MAN", 18, 27, "MOVEMENT_TYPE_FACE_LEFT", 0, 0, "HalunaGipfelliga_EventScript_OldMan"),
+        npc("OBJ_EVENT_GFX_TEALA", 25, 23, "MOVEMENT_TYPE_FACE_DOWN", 0, 0, "HalunaTree_EventScript_Guide"),
     ]
     bg = [
         sign(14, 25, "HalunaGipfelliga_EventScript_Sign"),
@@ -3018,7 +3019,8 @@ def gipfelliga():
         secondary="gTileset_EverGrande", canvas=c, border=border, weather="WEATHER_SUNNY_CLOUDS",
         objects=obj, bg=bg,
         warps=[door(16, 5, "MAP_HALUNA_GIPFELLIGA_HALLE"),
-               door(22, 21, "MAP_HALUNA_GIPFELLIGA_POKEMON_CENTER_1F")],
+               door(22, 21, "MAP_HALUNA_GIPFELLIGA_POKEMON_CENTER_1F"),
+               door(25, 24, "MAP_HALUNA_KAMPFBAUM")],   # only the arrival spot when leaving the Battle Tree
         connections=[{"map": "MAP_HALUNA_HIMMELSPFAD", "offset": 0, "direction": "down"}],
         scripts=GIPFELLIGA_SCRIPTS, ground_elevation=3,
     )
@@ -3117,7 +3119,29 @@ HalunaGipfelliga_Halle_EventScript_Nurse::
                      npc("OBJ_EVENT_GFX_MAN_3", 10, 2, "MOVEMENT_TYPE_FACE_DOWN", 0, 0, P + "_EventScript_Npc", flag="FLAG_TEMP_1")],
                     links={"MAP_EVER_GRANDE_CITY_HALL5": "MAP_EVER_GRANDE_CITY_HALL5"},
                     scripts=scripts)
-    return [pc, hall]
+    # Battle Tree (post-game, scripts in data/scripts/haluna_tree.inc from tools/haluna_tree/tree.py)
+    teala = "OBJ_EVENT_GFX_TEALA"
+    tree = interior("HalunaKampfbaum", "MAP_HALUNA_KAMPFBAUM", "BattleFrontier_BattleTowerLobby", town, 2, sec,
+                    "MUS_B_TOWER",
+                    [npc(teala, 6, 5, "MOVEMENT_TYPE_FACE_DOWN", 0, 0, "HalunaTree_EventScript_Receptionist"),
+                     npc(teala, 10, 5, "MOVEMENT_TYPE_FACE_DOWN", 0, 0, "HalunaTree_EventScript_Shop"),
+                     npc(teala, 14, 5, "MOVEMENT_TYPE_FACE_DOWN", 0, 0, "HalunaTree_EventScript_Record"),
+                     npc("OBJ_EVENT_GFX_WOMAN_5", 17, 8, "MOVEMENT_TYPE_WANDER_AROUND", 1, 1,
+                         "HalunaTree_EventScript_Fan")],
+                    scripts="""HalunaKampfbaum_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, HalunaKampfbaum_OnTransition
+	.byte 0
+""")
+    opp = npc("OBJ_EVENT_GFX_VAR_0", 5, 1, "MOVEMENT_TYPE_FACE_DOWN", 0, 0, "0x0", flag="FLAG_TEMP_2")
+    opp["local_id"] = "LOCALID_HALUNA_TREE_OPPONENT"
+    room = interior("HalunaKampfbaum_Raum", "MAP_HALUNA_KAMPFBAUM_RAUM", "BattleFrontier_BattleTowerBattleRoom",
+                    "MAP_HALUNA_KAMPFBAUM", 0, sec, "MUS_B_TOWER", [opp],
+                    scripts="""HalunaKampfbaum_Raum_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, HalunaKampfbaum_Raum_OnTransition
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, HalunaKampfbaum_Raum_OnFrame
+	.byte 0
+""")
+    return [pc, hall, tree, room]
 
 
 # --------------------------------------------------------------------------

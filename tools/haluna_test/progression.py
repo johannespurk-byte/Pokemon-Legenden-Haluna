@@ -187,7 +187,10 @@ class State:
 
 COND = {"eq": lambda a, b: a == b, "ne": lambda a, b: a != b, "lt": lambda a, b: a < b,
         "ge": lambda a, b: a >= b, "le": lambda a, b: a <= b, "gt": lambda a, b: a > b}
-UNKNOWN_VARS = {"VAR_RESULT", "VAR_0x8004", "VAR_0x8005", "VAR_0x8006", "VAR_FACING"}
+UNKNOWN_VARS = {"VAR_RESULT", "VAR_0x8004", "VAR_0x8005", "VAR_0x8006", "VAR_FACING",
+                # Battle Tree counters (tools/haluna_tree/tree.py): no progression, and unbounded
+                "VAR_HALUNA_TREE_STREAK", "VAR_HALUNA_TREE_BEST", "VAR_HALUNA_TREE_BP"}
+IGNORED_VARS = UNKNOWN_VARS   # every test on them follows both ways, so storing them only splits states
 
 
 def run(label, state, warps):
@@ -291,12 +294,16 @@ def run(label, state, warps):
                 st.flags.add(a[0])
             elif cmd == "clearflag":
                 st.flags.discard(a[0])
+            elif cmd in ("setvar", "addvar", "subvar") and a[0] in IGNORED_VARS:
+                pass
             elif cmd == "setvar" and num(a[1]) is not None:
                 st.vars[a[0]] = num(a[1])
             elif cmd == "addvar" and num(a[1]) is not None:
                 st.vars[a[0]] = st.var(a[0]) + num(a[1])
             elif cmd == "subvar" and num(a[1]) is not None:
                 st.vars[a[0]] = st.var(a[0]) - num(a[1])
+            elif cmd == "cleartrainerflag":
+                st.beaten.discard(a[0])
             elif cmd in ("giveitem", "additem", "finditem"):
                 st.items.add(a[0])
             elif cmd in ("givemon", "giveegg"):
@@ -596,6 +603,7 @@ def main():
                 continue
             ns = merge(res)
             ns.flags = {f for f in ns.flags if not f.startswith("FLAG_TEMP_")}   # cleared on every map change
+            ns.vars = {k: v for k, v in ns.vars.items() if not k.startswith("VAR_TEMP_")}   # likewise
             if ns.key() != st.key():
                 gained = sorted((ns.flags - st.flags)) + sorted(ns.items - st.items) + sorted(ns.beaten - st.beaten) + \
                     [f"{k}={v}" for k, v in sorted(ns.vars.items()) if st.var(k) != v]
@@ -653,6 +661,7 @@ GOALS = [
     ("Tourney 20: Falko and Rocco beaten in Falltop", lambda s, m: s.var("VAR_HALUNA_TOURNEY") >= 2),
     ("Tourney 21: Selene and Perla beaten in Pearlton", lambda s, m: s.var("VAR_HALUNA_TOURNEY") >= 3),
     ("Tourney 21: Shiny Charm", lambda s, m: "ITEM_SHINY_CHARM" in s.items),
+    ("Battle Tree: battle room (post-game)", lambda s, m: "MAP_HALUNA_KAMPFBAUM_RAUM" in m),
 ]
 
 

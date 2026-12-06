@@ -1,0 +1,248 @@
+HalunaTree_Text_GuideClosed
+Der KAMPFBAUM steht nur dem CHAMPION des HALUNA-ARCHIPELS offen.\pKomm wieder, wenn du den Titel trägst!
+
+HalunaTree_Text_GuideAsk
+Willkommen, CHAMPION!\pHinter mir wächst der KAMPFBAUM. Dort treffen sich die stärksten Trainer.\pSoll ich dich hinbringen?
+
+HalunaTree_Text_GuideGo
+Hier entlang, bitte!
+
+HalunaTree_Text_GuideNo
+Der Baum wartet auf dich.
+
+HalunaTree_Text_Welcome
+Willkommen im KAMPFBAUM!
+
+HalunaTree_Text_Rules
+Hier kämpfst du gegen einen Trainer nach dem anderen. Nach jedem Sieg wird dein Team geheilt.\pJeder Sieg bringt dir Kampfpunkte (BP). Je länger deine Serie, desto mehr BP!\pVerlierst du, endet deine Serie. Ohnmächtig wirst du aber nicht.\pDie Gegner passen sich deinem stärksten Pokémon an… und werden stärker, je höher du kletterst.\pBei Kampf 20 und 50 wartet die BAUMHERRIN persönlich!
+
+HalunaTree_Text_Ask
+Möchtest du eine Herausforderung starten?
+
+HalunaTree_Text_Start
+Dann tritt bitte in den Kampfraum. Viel Glück!
+
+HalunaTree_Text_Decline
+Wir hoffen, dich bald wiederzusehen.
+
+HalunaTree_Text_Record
+Deine beste Serie: {STR_VAR_1} Siege. Deine Kampfpunkte: {STR_VAR_2} BP.
+
+HalunaTree_Text_RecordHint
+Gewinne 20 Kämpfe in Folge, dann tritt die BAUMHERRIN gegen dich an!
+
+HalunaTree_Text_RecordSilver
+Du hast die BAUMHERRIN einmal besiegt. Bei Kampf 50 kämpft sie mit voller Kraft!
+
+HalunaTree_Text_RecordGold
+Du hast die BAUMHERRIN bei voller Kraft besiegt. Alle 50 Kämpfe wartet sie erneut!
+
+HalunaTree_Text_Fan
+LIANA, die BAUMHERRIN, soll im URZEITWALD aufgewachsen sein.\pIhre Pokémon sind so alt und stark wie die Bäume dort!
+
+HalunaTree_Text_ShopHello
+Das ist der BP-Tauschschalter. Tausche deine Kampfpunkte gegen Items!
+
+HalunaTree_Text_ShopWhich
+Du hast {STR_VAR_1} BP. Was möchtest du?
+
+HalunaTree_Text_ShopExit
+ZURÜCK
+
+HalunaTree_Text_NoBP
+Tut mir leid, du hast nicht genug BP.
+
+HalunaTree_Text_NoSpace
+Dein BEUTEL ist voll.
+
+HalunaTree_Text_ShopBye
+Komm bald wieder!
+
+HalunaTree_Text_BattleNo
+Kampf {STR_VAR_1}!
+
+HalunaTree_Text_Won
+Kampf {STR_VAR_1} gewonnen!\n{PLAYER} erhält {STR_VAR_2} BP!
+
+HalunaTree_Text_Continue
+Deine Serie: {STR_VAR_1} Siege.\pDein Team wurde geheilt. Weiterkämpfen?
+
+HalunaTree_Text_Quit
+Du hörst bei {STR_VAR_1} Siegen auf. Gut gekämpft!
+
+HalunaTree_Text_Lost
+Deine Serie endet bei {STR_VAR_1} Siegen.\pDein Team wurde geheilt. Komm jederzeit wieder!
+
+HalunaTree_Text_LianaSilverAfter
+LIANA: Du bist bis zu mir hinaufgeklettert. Beeindruckend!\pBei Kampf 50 halte ich mich nicht mehr zurück. Nimm diese BP!
+
+HalunaTree_Text_LianaGoldAfter
+LIANA: Die Wurzeln dieses Baumes haben noch nie so gebebt…\pDu bist der wahre Meister des Baumes. Nimm diese BP!
+
+HalunaTree_Text_Shop0
+Sonderbonbon - 5 BP
+
+HalunaTree_Text_Shop1
+Silberkronkorken - 20 BP
+
+HalunaTree_Text_Shop2
+Goldkronkorken - 50 BP
+
+HalunaTree_Text_Shop3
+Fähigkeiten-Kapsel - 20 BP
+
+HalunaTree_Text_Shop4
+Fähigkeiten-Pflaster - 50 BP
+
+HalunaTree_Text_Shop5
+Hart-Minze - 10 BP
+
+HalunaTree_Text_Shop6
+Mäßig-Minze - 10 BP
+
+HalunaTree_Text_Shop7
+Froh-Minze - 10 BP
+
+HalunaTree_Text_Shop8
+Scheu-Minze - 10 BP
+
+HalunaTree_Text_Shop9
+Wahlband - 30 BP
+
+HalunaTree_Text_Shop10
+Wahlbrille - 30 BP
+
+HalunaTree_Text_Shop11
+Wahlschal - 30 BP
+
+HalunaTree_Text_Shop12
+Leben-Orb - 30 BP
+
+HalunaTree_Text_Shop13
+Fokusgurt - 25 BP
+
+HalunaTree_Text_Shop14
+Überreste - 30 BP
+
+HalunaTree_Text_Shop15
+Offensivweste - 30 BP
+
+HalunaTree_Text_Intro0
+KAI: Meine Fäuste wurden in den Wellen von PALMENHAIN geschmiedet. Hyah!
+
+HalunaTree_Text_Defeat0
+Meine Deckung… war offen.
+
+HalunaTree_Text_Intro1
+LANI: Ganz oben im Baum blühen die Blumen am schönsten. Wollen wir?
+
+HalunaTree_Text_Defeat1
+Blütenblätter im Wind…
+
+HalunaTree_Text_Intro2
+MANU: Ich habe jeden Gipfel in HALUNA bestiegen. Jetzt ist dieser Baum dran!
+
+HalunaTree_Text_Defeat2
+Steinschlag! Genau auf mich!
+
+HalunaTree_Text_Intro3
+KEOLA: Ich bin von GLASSTRAND hergeschwommen. Ich tropfe noch, aber ich bin bereit!
+
+HalunaTree_Text_Defeat3
+Aufs Meer hinausgespült…
+
+HalunaTree_Text_Intro4
+MAILE: Der Dschungel hat mich Geduld gelehrt. Und wie man zuschlägt!
+
+HalunaTree_Text_Defeat4
+Der Dschungel ist jetzt still.
+
+HalunaTree_Text_Intro5
+IKAIKA: Mein Lagerfeuer brennt die ganze Nacht. Genau wie mein Kampfgeist!
+
+HalunaTree_Text_Defeat5
+Mein Feuer… ist aus.
+
+HalunaTree_Text_Intro6
+HOKU: Ich habe deine Ankunft vorhergesehen. Deine Niederlage auch.
+
+HalunaTree_Text_Defeat6
+Das stand nicht in den Sternen…
+
+HalunaTree_Text_Intro7
+MALIA: Die Geister des Baumes flüstern deinen Namen… hehehe.
+
+HalunaTree_Text_Defeat7
+Die Geister… haben mich verlassen.
+
+HalunaTree_Text_Intro8
+PUA: Ich habe jedes einzelne mit Liebe großgezogen. Und mit Training!
+
+HalunaTree_Text_Defeat8
+Deine hast du auch gut großgezogen.
+
+HalunaTree_Text_Intro9
+KONA: Vierzig Jahre Training. Zeig mir, was ein CHAMPION weiß!
+
+HalunaTree_Text_Defeat9
+Hmpf. Du lernst noch, wie ich sehe.
+
+HalunaTree_Text_Intro10
+LEILANI: Mein Wasser-Team hat im Baum noch nie verloren. Bis heute?
+
+HalunaTree_Text_Defeat10
+Die Flut hat sich gegen mich gewendet.
+
+HalunaTree_Text_Intro11
+NALU: Stahl, mein Freund, ist der edelste aller Typen. Gestatten Sie.
+
+HalunaTree_Text_Defeat11
+Ein prächtiger Kampf, wahrlich.
+
+HalunaTree_Text_Intro12
+KIANI: Drachen herrschen über die höchsten Äste dieses Baumes!
+
+HalunaTree_Text_Defeat12
+Selbst Drachen fallen…
+
+HalunaTree_Text_Intro13
+AULANI: Dunkelheit ist nicht böse, Kind. Sie ist einfach stark.
+
+HalunaTree_Text_Defeat13
+Die Nacht ist vorbei.
+
+HalunaTree_Text_Intro14
+KEANU: Ein ausgewogenes Team schlägt jeden Trick. Ich beweise es dir!
+
+HalunaTree_Text_Defeat14
+Perfektes Gleichgewicht… zerbrochen.
+
+HalunaTree_Text_Intro15
+MAHINA: Der Mond über der MONDGROTTE hat mir diesen Kampf vor langer Zeit gezeigt.
+
+HalunaTree_Text_Defeat15
+Der Mond hat mich belogen.
+
+HalunaTree_Text_Intro16
+LOKE: Du hast mich nicht kommen sehen. Das tut nie jemand!
+
+HalunaTree_Text_Defeat16
+Entdeckt… und besiegt.
+
+HalunaTree_Text_Intro17
+ALANI: Ich beschütze den URZEITWALD. Heute beschütze ich diesen Ast!
+
+HalunaTree_Text_Defeat17
+Der Wald ist in guten Händen.
+
+HalunaTree_Text_Intro18
+LIANA: Ich bin LIANA, die BAUMHERRIN.\pZwanzig Siege… Der Baum sagt mir, dass du eine echte Prüfung verdienst. Komm!
+
+HalunaTree_Text_Defeat18
+Der Baum hat gut gewählt.
+
+HalunaTree_Text_Intro19
+LIANA: Fünfzig Stufen den Baum hinauf. Jetzt halte ich mich nicht mehr zurück!\pDas sind meine wahren Partner aus dem URZEITWALD. Zeig mir alles!
+
+HalunaTree_Text_Defeat19
+Du bist sogar über mich hinausgewachsen…

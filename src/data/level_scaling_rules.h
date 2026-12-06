@@ -53,6 +53,9 @@
 // Bosses fight at the level cap that applies while their badge is still missing
 #define BOSS_SCALING { .mode = LEVEL_SCALING_TO_LEVEL_CAP }
 
+// Battle Tree: player's highest level plus a bonus that grows with the tier
+#define TREE_SCALING(n) { .mode = LEVEL_SCALING_PARTY_HIGHEST, .levelAugmentAdd = n, .maxLevel = 100, .excludeFainted = TRUE }
+
 const struct LevelScalingConfig gTrainerLevelScalingRules[TRAINERS_COUNT] =
 {
     [TRAINER_ROXANNE_1] = BOSS_SCALING,
@@ -68,4 +71,20 @@ const struct LevelScalingConfig gTrainerLevelScalingRules[TRAINERS_COUNT] =
     [TRAINER_GLACIA] = BOSS_SCALING,
     [TRAINER_DRAKE] = BOSS_SCALING,
     [TRAINER_WALLACE] = BOSS_SCALING,
+    // --- Battle Tree (tools/haluna_tree/tree.py) ---
+    [TRAINER_ALEXIS] = TREE_SCALING(2),
+    [TRAINER_ALICE] = TREE_SCALING(2),
+    [TRAINER_ALIX] = TREE_SCALING(2),
+    [TRAINER_ALLEN] = TREE_SCALING(2),
+    [TRAINER_ALLISON] = TREE_SCALING(2),
+    [TRAINER_ALVARO] = TREE_SCALING(2),
+    [TRAINER_ALYSSA] = TREE_SCALING(4),
+    [TRAINER_ANGELICA] = TREE_SCALING(4),
+    [TRAINER_ANGELINA] = TREE_SCALING(4),
+    [TRAINER_ANTHONY] = TREE_SCALING(4),
+    [TRAINER_ATHENA] = TREE_SCALING(4),
+    [TRAINER_ATSUSHI] = TREE_SCALING(4),
+    [TRAINER_AURON] = TREE_SCALING(5),
+    [TRAINER_AUTUMN] = TREE_SCALING(8),
+    // --- end Battle Tree ---
 };

@@ -1,0 +1,4 @@
+HalunaKampfbaum_Raum_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, HalunaKampfbaum_Raum_OnTransition
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, HalunaKampfbaum_Raum_OnFrame
+	.byte 0

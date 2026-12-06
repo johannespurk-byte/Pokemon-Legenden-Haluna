@@ -11,6 +11,7 @@ Run from the repository root:  python3 tools/haluna_test/run_trial_test.py
                                python3 tools/haluna_test/run_trial_test.py --pilot start
 ("--pilot start" runs autotest_start.c on an unchanged new game: bed, wake-up scene, PC-BOX.)
 ("--pilot postgame" plays the post-game story, chapters 7-21: python3 tools/haluna_test/gen_postgame.py first.)
+("--pilot tree" plays the Battle Tree: guide, 21-win streak, a lost challenge, BP shop.)
 """
 import os
 import re
@@ -92,8 +93,9 @@ def run_only():
     # streamed, so a hanging run can be watched with tail -f. A crashed ROM spams
     # "Illegal opcode" forever: stop it then, and never let the log grow past 300 MB.
     crashed = False
-    with open(LOG, "w") as f:
-        proc = subprocess.Popen(["timeout", "1500", p("tools/mgba/mgba-rom-test"), "-l15", "-Rr0", TEST_ROM],
+    with open(LOG, "w", buffering=1) as f:
+        # stdbuf: line-buffered, so a hang shows its real last lines (the emulator buffers its stdout)
+        proc = subprocess.Popen(["timeout", "1500", "stdbuf", "-oL", p("tools/mgba/mgba-rom-test"), "-l15", "-Rr0", TEST_ROM],
                                 cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
                                 errors="replace")
         size = illegal = 0
