@@ -32,6 +32,7 @@
 #include "gba/isagbprint.h"
 #include "../tools/haluna_test/screendump.h"
 
+extern u8 gHalunaVoiceLast;
 #define LOG(...) MgbaPrintf(MGBA_LOG_WARN, __VA_ARGS__)
 struct Phase { u16 map; s8 x, y; u16 faceKey; const char *name; u8 regionDowns, monDowns; u16 rivalSpecies; };
 static const struct Phase sPhases[] = {
@@ -43,7 +44,7 @@ enum { MODE_BOOT, MODE_SETUP, MODE_WARP, MODE_ARRIVE, MODE_FACE, MODE_RUN, MODE_
 static EWRAM_DATA struct {
     u32 frame, modeFrames, quiet, battleFrames, lastTextHash, lastBattleHash;
     u16 lastStreak, dumped, rivalLead, menuFrames;
-    u8 mode, phase, opened, sawBattle, battles, problems, menu, menuDowns, gotText;
+    u8 mode, phase, opened, sawBattle, battles, problems, menu, menuDowns, gotText, profVoice;
 } sT = {0};
 
 static bool32 InBattle(void) { return gMain.callback2 == BattleMainCB2; }
@@ -104,6 +105,8 @@ static void LogText(void)
     u32 h = Hash(src);
     if (InBattle() ? h == sT.lastBattleHash : h == sT.lastTextHash)
         return;
+    if (!InBattle() && sT.lastTextHash)
+        LOG("      (voice %d)", gHalunaVoiceLast);   // of the message before: 0 male, 2 neutral, 3 female, 4 kid
     if (InBattle()) sT.lastBattleHash = h; else sT.lastTextHash = h;
     Decode(src, buf, sizeof(buf));
     if (buf[0])
@@ -118,7 +121,11 @@ static void LogText(void)
         {
             sT.menu = 1; sT.menuDowns = sPhases[sT.phase].monDowns; sT.menuFrames = 0;
         }
-        else if (StrStr(buf, "JONAH erh"))
+        else if (StrStr(buf, "JONAH erh"))   // the page before: the professor's "Und jetzt du, JONAH"
+        {
+            sT.profVoice = gHalunaVoiceLast;
+        }
+        if (StrStr(buf, "JONAH erh"))
         {
             sT.gotText = TRUE;
             ScreenDump(Tag("rival_gets"));
@@ -192,7 +199,7 @@ static void Warp(void)
     ClearTrainerFlag(TRAINER_BRENDAN_ROUTE_103_TORCHIC);
     ClearTrainerFlag(TRAINER_BRENDAN_ROUTE_103_MUDKIP);
     ClearTrainerFlag(TRAINER_BRENDAN_ROUTE_103_TREECKO);
-    sT.rivalLead = 0; sT.gotText = FALSE; sT.menu = 0;
+    sT.rivalLead = 0; sT.gotText = FALSE; sT.menu = 0; sT.profVoice = 0xFF;
     HealPlayerParty();
     SetWarpDestination(ph->map >> 8, ph->map & 0xFF, WARP_ID_NONE, ph->x, ph->y);
     DoWarp();
@@ -205,6 +212,8 @@ static void Check(void)
     Expect(sT.gotText, "the professor hands Jonah a starter (text JONAH erhaelt ...)");
     Expect(sT.rivalLead == sPhases[sT.phase].rivalSpecies, "Jonah battles with the starter he received");
     Expect(VarGet(VAR_HALUNA_STORY) == 2, "story continues after the rival battle");
+    Expect(gHalunaVoiceLast == 4, "Jonah's last words with the kid voice (named speaker JONAH:)");
+    Expect(sT.profVoice == 0, "the professor speaks with the male voice of his sprite");
 }
 
 static void Next(void)

@@ -77,6 +77,14 @@ Nach der Starterwahl prüft Professor Marino im Strand-Labor bei jedem Gespräch
 
 ![Fangziele](haluna_fangziele.png)
 
+## Sprechlaute
+
+Während ein Text im Feld erscheint, plappert die sprechende Figur (`src/haluna_voice.c`, Töne von `tools/haluna_music/voice.py`). Abschaltbar in den Optionen.
+
+- **Stimme nach Figur:** männlich, weiblich, Kind, alt, tief. Gewählt nach dem Sprite der angesprochenen Person.
+- **Benannte Sprecher:** Beginnt eine Textseite mit „NAME:“ (z. B. „JONAH:“, „MARINA:“, „ROTOM:“), spricht diese Person mit ihrer eigenen Stimme, auch in Szenen, in denen du jemand anderen angesprochen hast. Die Tabelle erzeugt `voice.py` aus allen Haluna-Texten; das Geschlecht kommt aus den Trainerdaten.
+- Schilder und Pokémon plappern nicht; Erzähltexte ohne Person haben eine neutrale Stimme.
+
 ## Namen im Spiel (Englisch)
 
 Seit der Übersetzung ins Englische heißen Orte, Gruppen und Begriffe im Spiel so:

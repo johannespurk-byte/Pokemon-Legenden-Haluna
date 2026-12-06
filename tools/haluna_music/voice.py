@@ -168,10 +168,58 @@ def make_gfx_table():
         if v != "HALUNA_VOICE_MALE":
             lines.append(f"    [OBJ_EVENT_GFX_{name}] = {v},")
     lines.append("};")
+    lines += make_speaker_table()
     path = os.path.join(ROOT, "src", "data", "haluna_voice_gfx.h")
     with open(path, "w") as f:
         f.write("\n".join(lines) + "\n")
     print("voice:", os.path.relpath(path, ROOT))
+
+
+# --- named speakers: a page that starts with "NAME: " speaks with that person's voice ---
+# (cutscenes: the talked-to person is often someone else, e.g. Jonah talking in the professor's script)
+SPEAKER_VOICES = {   # people that are no trainer, or whose trainer gender is not enough
+    "JONAH": "HALUNA_VOICE_KID", "GRAYWHALE": "HALUNA_VOICE_BIG", "GRAUWAL": "HALUNA_VOICE_BIG",
+    "ROTOM": "HALUNA_VOICE_NEUTRAL", "EBB GRUNT": "HALUNA_VOICE_MALE", "EBBE-RÜPEL": "HALUNA_VOICE_MALE",
+    "MARINO": "HALUNA_VOICE_MALE", "BRACK": "HALUNA_VOICE_BIG", "ROCCO": "HALUNA_VOICE_BIG",
+}
+SPEAKER_RE = re.compile(r'(?:^\s*\.string "|^|\\p)([A-ZÄÖÜ][A-ZÄÖÜ0-9 .é-]{1,18}): ', re.M)
+
+
+def trainer_genders():
+    genders = {}
+    src = open(os.path.join(ROOT, "src", "data", "trainers.party"), encoding="utf-8").read()
+    for name, gender in re.findall(r"^Name: (.+)\n(?:.+\n)*?Gender: (\w+)", src, re.M):
+        genders.setdefault(name.strip().upper(), gender)
+    return genders
+
+
+def make_speaker_table():
+    names = set()
+    files = []
+    for d, pre, suf in (("data/maps", "Haluna", "scripts.inc"),):
+        for m in sorted(os.listdir(os.path.join(ROOT, d))):
+            if m.startswith(pre):
+                files.append(os.path.join(ROOT, d, m, suf))
+    for d, pre, suf in (("data/scripts", "haluna", ".inc"), ("tools/haluna_lang/de", "", ".txt")):
+        for f in sorted(os.listdir(os.path.join(ROOT, d))):
+            if f.startswith(pre) and f.endswith(suf):
+                files.append(os.path.join(ROOT, d, f))
+    for path in files:
+        if os.path.exists(path):
+            names.update(SPEAKER_RE.findall(open(path, encoding="utf-8").read()))
+    genders = trainer_genders()
+    lines = ["", "// Speakers named at the start of a page (\"JONAH: ...\"), English and German.",
+             "static const struct HalunaSpeaker sHalunaSpeakers[] = {"]
+    for name in sorted(names):
+        voice = SPEAKER_VOICES.get(name)
+        if voice is None:
+            g = genders.get(name)
+            if g is None:
+                continue   # not a person we know: keep the talked-to person's voice
+            voice = "HALUNA_VOICE_FEMALE" if g == "Female" else "HALUNA_VOICE_MALE"
+        lines.append(f'    {{COMPOUND_STRING("{name}"), {voice}}},')
+    lines.append("};")
+    return lines
 
 
 if __name__ == "__main__":
