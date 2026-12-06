@@ -1094,9 +1094,21 @@ HalunaMuschelbucht_Strandlabor_EventScript_Professor::
 	goto HalunaMuschelbucht_Strandlabor_EventScript_RivalBattle
 	end
 
-@ Jonah takes the Alola starter with the type advantage and battles right away.
+@ The professor hands Jonah the starter with the type advantage from the same region
+@ (src/haluna_starters.c swaps his Alola starter line for that region's line), then he battles right away.
 @ An early-rival battle: losing does not black out.
 HalunaMuschelbucht_Strandlabor_EventScript_RivalBattle::
+	special HalunaStarters_GetRivalSpecies
+	bufferspeciesname STR_VAR_1, VAR_RESULT
+	applymovement 1, Common_Movement_FaceLeft
+	waitmovement 0
+	msgbox HalunaMuschelbucht_Strandlabor_Text_RivalTurn, MSGBOX_DEFAULT
+	playfanfare MUS_OBTAIN_ITEM
+	message HalunaMuschelbucht_Strandlabor_Text_RivalReceived
+	waitmessage
+	waitfanfare
+	applymovement 1, Common_Movement_FaceDown
+	waitmovement 0
 	msgbox HalunaMuschelbucht_Strandlabor_Text_RivalChallenge, MSGBOX_DEFAULT
 	switch VAR_HALUNA_STARTER
 	case 0, HalunaMuschelbucht_Strandlabor_EventScript_RivalFire
@@ -1212,13 +1224,19 @@ HalunaMuschelbucht_Strandlabor_Text_RivalWaiting:
 	.string "first Pokémon too. You can choose\\l"
 	.string "first!$"
 
+HalunaMuschelbucht_Strandlabor_Text_RivalTurn:
+	.string "And now you, JONAH. This one is good\\n"
+	.string "against {PLAYER}'s partner.\\l"
+	.string "Take good care of it!$"
+
+HalunaMuschelbucht_Strandlabor_Text_RivalReceived:
+	.string "JONAH received {STR_VAR_1}!$"
+
 HalunaMuschelbucht_Strandlabor_Text_RivalChallenge:
-	.string "JONAH: Great choice, {PLAYER}!\\p"
-	.string "Then I'll take one of Professor\\n"
-	.string "Marino's Alola Pokémon. The one that's\\l"
-	.string "good against yours!\\p"
-	.string "Let's find out right now who's the\\n"
-	.string "better Trainer!$"
+	.string "JONAH: Thank you, Professor!\\p"
+	.string "{STR_VAR_1} and I are a team now.\\n"
+	.string "{PLAYER}, let's find out right now\\l"
+	.string "who's the better Trainer!$"
 
 HalunaMuschelbucht_Strandlabor_Text_RivalDefeat:
 	.string "Wow, you're really good!$"

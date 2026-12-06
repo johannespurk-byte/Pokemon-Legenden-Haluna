@@ -20,5 +20,6 @@ enum HalunaStarterRegion
 
 u16 HalunaStarters_GetSpecies(u32 region, u32 line, u32 stage);
 void HalunaStarters_AdaptRivalParty(struct Pokemon *party);
+void HalunaStarters_GetRivalSpecies(void);
 
 #endif // GUARD_HALUNA_STARTERS_H

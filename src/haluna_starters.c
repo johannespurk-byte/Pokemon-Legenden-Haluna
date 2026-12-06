@@ -107,3 +107,15 @@ void HalunaStarters_AdaptRivalParty(struct Pokemon *party)
         }
     }
 }
+
+// Special for the lab: VAR_RESULT = the starter the professor gives Jonah, the one from the
+// player's region that beats the player's pick (grass -> fire, fire -> water, water -> grass).
+void HalunaStarters_GetRivalSpecies(void)
+{
+    u32 region = VarGet(VAR_HALUNA_STARTER_REGION);
+    u32 line = (VarGet(VAR_HALUNA_STARTER) + 1) % 3;
+
+    if (region >= HALUNA_STARTER_REGION_COUNT)
+        region = HALUNA_STARTER_REGION_ALOLA;
+    gSpecialVar_Result = sStarterLines[region][line][0];
+}

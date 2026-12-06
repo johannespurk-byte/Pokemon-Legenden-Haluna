@@ -237,8 +237,14 @@ Wie geht es deinem Partner? Erkunde ruhig die ganze Koralleninsel!
 HalunaMuschelbucht_Strandlabor_Text_RivalWaiting
 JONAH: Hey, {PLAYER}! Ich hole mir auch mein erstes Pokémon. Du darfst zuerst wählen!
 
+HalunaMuschelbucht_Strandlabor_Text_RivalTurn
+Und jetzt du, JONAH. Dieses hier ist stark gegen den Partner von {PLAYER}. Pass gut darauf auf!
+
+HalunaMuschelbucht_Strandlabor_Text_RivalReceived
+JONAH erhält {STR_VAR_1}!
+
 HalunaMuschelbucht_Strandlabor_Text_RivalChallenge
-JONAH: Gute Wahl, {PLAYER}!\pDann nehme ich eines von Professor Marinos Alola-Pokémon. Das, das gut gegen deines ist!\pFinden wir gleich heraus, wer der bessere Trainer ist!
+JONAH: Danke, Professor!\p{STR_VAR_1} und ich sind jetzt ein Team. {PLAYER}, finden wir gleich heraus, wer der bessere Trainer ist!
 
 HalunaMuschelbucht_Strandlabor_Text_RivalDefeat
 Wow, du bist echt gut!
