@@ -12,6 +12,7 @@ Run from the repository root:  python3 tools/haluna_test/run_trial_test.py
 ("--pilot start" runs autotest_start.c on an unchanged new game: bed, wake-up scene, PC-BOX.)
 ("--pilot postgame" plays the post-game story, chapters 7-21: python3 tools/haluna_test/gen_postgame.py first.)
 ("--pilot tree" plays the Battle Tree: guide, 21-win streak, a lost challenge, BP shop.)
+("--pilot dexgoals" checks Professor Marino's catch goal rewards.)
 """
 import os
 import re

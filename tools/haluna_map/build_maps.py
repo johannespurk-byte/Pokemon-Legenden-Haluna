@@ -1136,8 +1136,7 @@ HalunaMuschelbucht_Strandlabor_EventScript_RivalLater::
 
 HalunaMuschelbucht_Strandlabor_EventScript_ProfessorAfter::
 	msgbox HalunaMuschelbucht_Strandlabor_Text_After, MSGBOX_DEFAULT
-	release
-	end
+	goto HalunaDexGoals_EventScript_Professor   @ catch goals (tools/haluna_dexgoals/dexgoals.py)
 
 HalunaMuschelbucht_Strandlabor_EventScript_Aide::
 	msgbox HalunaMuschelbucht_Strandlabor_Text_Aide, MSGBOX_NPC

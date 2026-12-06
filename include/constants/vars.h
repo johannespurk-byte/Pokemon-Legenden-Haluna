@@ -269,7 +269,7 @@
 #define VAR_HALUNA_TREE_STREAK                           0x40F7 // Haluna: Battle Tree current streak
 #define VAR_HALUNA_TREE_BEST                             0x40F8 // Haluna: Battle Tree best streak
 #define VAR_HALUNA_TREE_BP                               0x40F9 // Haluna: Battle Points
-#define VAR_UNUSED_0x40FA                                0x40FA // Unused Var
+#define VAR_HALUNA_DEX_REWARDS                           0x40FA // Haluna: catch goal rewards from Professor Marino
 #define VAR_UNUSED_0x40FB                                0x40FB // Unused Var
 #define VAR_UNUSED_0x40FC                                0x40FC // Unused Var
 #define VAR_UNUSED_0x40FD                                0x40FD // Unused Var

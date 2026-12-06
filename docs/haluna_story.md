@@ -57,6 +57,26 @@ Ab dem Champion-Titel bringt dich eine Empfangsdame auf dem Gipfelliga-Plateau (
 - **Rekordtafel:** zeigt die beste Serie und deine BP.
 - Variablen: `VAR_HALUNA_TREE_STREAK`, `VAR_HALUNA_TREE_BEST`, `VAR_HALUNA_TREE_BP`. Test: `python3 tools/haluna_test/run_trial_test.py --pilot tree`.
 
+## Fangziele (Professor Marino)
+
+Nach der Starterwahl prüft Professor Marino im Strand-Labor bei jedem Gespräch, wie viele Arten du gefangen hast, und belohnt jedes erreichte Ziel. Mehrere Ziele auf einmal werden nacheinander ausgezahlt. Erzeugt von `tools/haluna_dexgoals/dexgoals.py`, Skripte in `data/scripts/haluna_dexgoals.inc`.
+
+| Gefangene Arten | Belohnung |
+|---|---|
+| 10 | 10 Superbälle |
+| 25 | Glücks-Ei |
+| 40 | 10 Hyperbälle |
+| 60 | Münzamulett |
+| 80 | Fähigkeiten-Kapsel |
+| 100 | Goldkronkorken |
+| 130 | 3 Silberkronkorken |
+| 160 | Fähigkeiten-Pflaster |
+| 200 | Meisterball |
+
+- Variable: `VAR_HALUNA_DEX_REWARDS` (Anzahl erhaltener Belohnungen, 0–9). Test: `python3 tools/haluna_test/run_trial_test.py --pilot dexgoals`.
+
+![Fangziele](haluna_fangziele.png)
+
 ## Namen im Spiel (Englisch)
 
 Seit der Übersetzung ins Englische heißen Orte, Gruppen und Begriffe im Spiel so:

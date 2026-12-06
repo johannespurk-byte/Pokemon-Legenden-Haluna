@@ -146,6 +146,7 @@ gStdScripts_End::
 	.include "data/maps/HalunaKampfbaum_Raum/scripts.inc"
 	.include "data/maps/HalunaKampfbaum/scripts.inc"
 	.include "data/scripts/haluna_story.inc"
+	.include "data/scripts/haluna_dexgoals.inc"
 	.include "data/scripts/haluna_tree.inc"
 	.include "data/scripts/haluna_pad.inc"
 	.include "data/scripts/haluna_shops.inc"

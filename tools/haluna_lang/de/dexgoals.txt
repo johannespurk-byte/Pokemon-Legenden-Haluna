@@ -1,0 +1,38 @@
+HalunaDexGoals_Text_Count
+Zeig mal deinen POKéDEX…\pDu hast schon {STR_VAR_1} Pokémon-Arten gefangen!
+
+HalunaDexGoals_Text_NextGoal
+Fang {STR_VAR_2} Pokémon-Arten und komm dann wieder. Ich habe eine Belohnung für dich!
+
+HalunaDexGoals_Text_BagFull
+Oh, dein BEUTEL ist voll. Mach etwas Platz und hol dir dann deine Belohnung ab!
+
+HalunaDexGoals_Text_AllDone
+Du hast jedes Ziel erreicht, das ich mir für dich ausgedacht habe. Jetzt kennst du die Pokémon von HALUNA besser als ich!
+
+HalunaDexGoals_Text_Reached0
+10 Arten!\pEin guter Anfang! Hier, damit fängst du noch mehr.
+
+HalunaDexGoals_Text_Reached1
+25 Arten!\pGroßartig! Mit diesem Ei lernen deine Pokémon im Kampf schneller.
+
+HalunaDexGoals_Text_Reached2
+40 Arten!\pWunderbar! Dein POKéDEX füllt sich schnell. Nimm die hier!
+
+HalunaDexGoals_Text_Reached3
+60 Arten!\pErstaunlich! Mit dieser Münze bringen dir Kämpfe mehr Geld ein.
+
+HalunaDexGoals_Text_Reached4
+80 Arten!\pFantastisch! Mit dieser Kapsel kann ein Pokémon seine Fähigkeit wechseln.
+
+HalunaDexGoals_Text_Reached5
+100 Arten!\pEin echter Forscher! Das ist ein seltener Schatz!
+
+HalunaDexGoals_Text_Reached6
+130 Arten!\pUnglaublich! Diese Kronkorken holen das volle Potenzial aus einem Pokémon heraus.
+
+HalunaDexGoals_Text_Reached7
+160 Arten!\pPrächtig! Dieses Pflaster weckt sogar eine versteckte Fähigkeit!
+
+HalunaDexGoals_Text_Reached8
+200 Arten… Unfassbar!\pDu hast dir mein seltenstes Item verdient!
