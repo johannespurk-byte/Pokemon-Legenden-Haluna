@@ -11,10 +11,13 @@ from PIL import Image, ImageDraw
 
 
 class Region:
-    def __init__(self, base, shade=None, light=None, line=None, flat=False, tex=None):
+    def __init__(self, base, shade=None, light=None, line=None, flat=False, tex=None, detail=False):
         """tex: 'plates' (segment lines across a belly) or 'spots' (round spots in the shade color),
-        drawn in the coordinates of each part, so they move with it in the animation."""
+        drawn in the coordinates of each part, so they move with it in the animation.
+        detail: painted on top after shading, only inside the sprite and only on parts of the same
+        group (markings that never change the outline or the shading of the parts below)."""
         self.base, self.shade, self.light, self.line, self.flat, self.tex = base, shade, light, line, flat, tex
+        self.detail = detail
 
 
 # primitives: (kind, data, region, group)
@@ -51,6 +54,7 @@ def mirror(prims, axis):
     return out
 
 
+EYE_REGIONS = ('eyew', 'iris', 'pupil', 'shine', 'dark')
 VOLUME = True   # spherical shading for ellipses
 
 
@@ -76,6 +80,8 @@ def render(prims, regions, size, scale=1.0, origin=(0, 0), shift=None, flip=Fals
     shift = shift or {}
     W = H = size
     ox, oy = origin
+    details = [p for p in prims if regions[p[2]].detail]
+    prims = [p for p in prims if not regions[p[2]].detail]
     names = []
     lab = Image.new('L', (W, H), 0)     # region number + 1
     zmap = Image.new('L', (W, H), 0)    # primitive number + 1
@@ -195,6 +201,31 @@ def render(prims, regions, size, scale=1.0, origin=(0, 0), shift=None, flip=Fals
                 col = texture(reg, x, y, ext[zz[y][x]], lambda dx, dy: same_part(x, y, x + dx, y + dy), col)
             out[y][x] = col
             regs[y][x] = reg
+
+    # details: flat markings on top, clipped to the sprite and to their group, never on the eyes
+    for kind, d, reg, g in details:
+        im = Image.new('L', (W, H), 0)
+        di = ImageDraw.Draw(im)
+        if kind == 'ell':
+            cx, cy, rx, ry = d
+            x0, y0 = tr(cx - rx, cy - ry, g)
+            x1, y1 = tr(cx + rx, cy + ry, g)
+            di.ellipse([round(x0), round(y0), max(round(x0), round(x1) - 1), max(round(y0), round(y1) - 1)], fill=1)
+        elif kind == 'poly':
+            di.polygon([tuple(round(v) for v in tr(x, y, g)) for x, y in d], fill=1)
+        elif kind == 'line':
+            pts, w = d
+            di.line([tuple(round(v) for v in tr(x, y, g)) for x, y in pts], fill=1, width=max(1, round(w * scale)))
+        else:
+            x, y = tr(d[0], d[1], g)
+            di.point((int(x), int(y)), fill=1)
+        ia = im.load()
+        col = regions[reg].base
+        for y in range(H):
+            for x in range(W):
+                if ia[x, y] and lbl[y][x] and names[lbl[y][x] - 1] not in EYE_REGIONS \
+                        and (g is None or grp[zz[y][x] - 1] == g):
+                    out[y][x] = col
 
     if outline:
         res = [row[:] for row in out]

@@ -722,7 +722,7 @@
         .trainerOffset = 0,
         .frontPic = gMonFrontPic_Gewitti,
         .frontPicSize = MON_COORDS_SIZE(48, 48),
-        .frontPicYOffset = 2,
+        .frontPicYOffset = 1,
         .frontAnimFrames = ANIM_FRAMES(
             ANIMCMD_FRAME(0, 15),
             ANIMCMD_FRAME(1, 15),

@@ -19,6 +19,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from engine import render, bbox  # noqa: E402
 import mons2  # noqa: E402
 import mons3  # noqa: E402
+import details  # noqa: E402,F401  (hand-placed details change a few picture sizes)
 from species2 import SPECIES  # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))

@@ -98,6 +98,7 @@ Alle 56 Haluna-Pokémon zeichnet `tools/haluna_mons/draw.py` mit der Pixel-Engin
 - **Bauchschuppen und Flecken:** Schlangen, Drachen, Echsen, Würmer und Käfer haben gestreifte Bauchplatten; Pilzhüte, Steine und Rochen haben Flecken (`TEXTURES` in `tools/haluna_mons/mons3.py`).
 - **Glanzpunkte:** Runde Körperteile bekommen oben links einen Lichtpunkt.
 - **Starter-Details:** Die sechs Starter haben handgesetzte Details wie Zehen, Flecken, Schuppen, Barthaare, Korallenspitzen und Lavablasen.
+- **Details für alle 56:** Auch die übrigen 50 haben jetzt handgesetzte Details (`tools/haluna_mons/details.py`): Federstriche und Flügeladern, Schuppen und Fellbüschel, Zehen und Krallen, Flecken, Nieten, Holzmaserung, Pilzlamellen, Saugnäpfe und Sandkörner. Sie werden flach oben drauf gemalt, nur innerhalb des Körperteils, zu dem sie gehören. So bleiben Umriss und Schattierung gleich, und die Details bewegen sich in der Animation mit. Icons und Overworld-Sprites bleiben ohne sie, damit sie bei 32 Pixeln klar bleiben. Vergleich: [haluna_mons_details.png](haluna_mons_details.png).
 - Keine neuen Palettenfarben, Größen und Positionen unverändert. Vergleich aller 56, jeweils links alt und rechts neu:
 
 ![Gen-3-Stil](haluna_mons_gen3_stil.png)

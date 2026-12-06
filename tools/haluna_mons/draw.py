@@ -14,6 +14,7 @@ from engine import render, to_image, write_jasc, blank, paste, bbox  # noqa: E40
 import mons  # noqa: E402
 import mons2  # noqa: E402
 import mons3  # noqa: E402
+import details  # noqa: E402,F401  (hand-placed details on top of mons2/mons3)
 
 ALL = mons.MONS + mons2.MONS2 + mons3.MONS3
 
