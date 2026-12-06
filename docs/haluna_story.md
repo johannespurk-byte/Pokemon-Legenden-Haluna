@@ -10,6 +10,7 @@ Die Story wird Kapitel für Kapitel eingebaut. Fortschritt steht in `VAR_HALUNA_
   - Er kämpft fünfmal mit dir, im Post-Game ein sechstes Mal im Urzeitwald. Gespeichert wird das in `VAR_HALUNA_STARTER`: 0 = Pflanze, 1 = Feuer, 2 = Wasser.
 - **Nova**: Agentin der Risswache, die die Grenzen zwischen den Welten bewacht (Post-Game, Kapitel 10–12).
 - **Silas**: Schatzjäger, gräbt seit Jahren die Ruinen des Archipels aus (Post-Game, Kapitel 16–18).
+- **Die Inselwächter**: die drei legendären Pokémon von Haluna. Gezeitora hütet die Gezeiten, Selenara den Mond und Solkoa die Sonne. Nach dem Turnier erwachen sie, um den neuen König zu treffen (Post-Game, Kapitel 22).
 - **Team Ebbe**: will das Meer zurückdrängen.
   - Ihr Ziel: Korallen und Salz abbauen und neues Land für eine Firmen-Insel gewinnen.
   - Erkennungszeichen sind graue Seemannsjacken.
@@ -43,8 +44,8 @@ Die Story wird Kapitel für Kapitel eingebaut. Fortschritt steht in `VAR_HALUNA_
 | 18 (Post-Game) | Kristallkammer der Salzhöhle | Silas hat sich schon zur Kristallwand durchgegraben. Nach dem letzten Kampf (Lv. 76–78) schenkt er dir das Diancit, und Diancie (Lv. 70) schwebt aus dem Kristall. 3 → 4. | gebaut |
 | 19 (Post-Game) | Palmenhain | „Turnier der Inselkönige“: Nach der Schatzsuche lädt Silas dich ein. Koralia und Sandro kämpfen nacheinander gegen dich, ohne Heilpause (Lv. 76–78). Belohnung: 3 Sonderbonbons. `VAR_HALUNA_TOURNEY` 0 → 1. | gebaut |
 | 20 (Post-Game) | Fallhöhe | Runde zwei: Falko und Rocco direkt hintereinander (Lv. 77–79). Belohnung: 3 Silberkronkorken. 1 → 2. | gebaut |
-| 21 (Post-Game) | Perlendorf | Finale: Selene und Perla (Lv. 78–80). Wer alle sechs Könige besiegt, erhält die „Krone aller Inseln“: Schillerpin und Meisterball. Abschluss der Post-Game-Story. 2 → 3. | gebaut |
-| 22 (Post-Game) | Korallenriff / Mondgrotte / Route 7 | „Die Inselwächter“: Nach dem Turnier sieht Selene drei Lichter in den Sternen. Die drei Wächter von Haluna warten, in beliebiger Reihenfolge: Gezeitora auf der Sandbank im Korallenriff, Selenara auf der Insel im Mondsee, Solkoa im versteckten Wüstental auf Route 7 (je Lv. 75). `FLAG_HALUNA_MET_GEZEITORA` / `_SELENARA` / `_SOLKOA`. | gebaut |
+| 21 (Post-Game) | Perlendorf | Finale: Selene und Perla (Lv. 78–80). Wer alle sechs Könige besiegt, erhält die „Krone aller Inseln“: Schillerpin und Meisterball. Danach sieht Selene die drei Wächter in den Sternen. 2 → 3. | gebaut |
+| 22 (Post-Game) | Korallenriff / Mondgrotte / Route 7 | „Die Inselwächter“: Nach dem Turnier sieht Selene drei Lichter in den Sternen. Die drei Wächter von Haluna warten, in beliebiger Reihenfolge: Gezeitora auf der Sandbank im Korallenriff, Selenara auf der Insel im Mondsee, Solkoa im versteckten Wüstental auf Route 7 (je Lv. 75). Abschluss der Post-Game-Story. `FLAG_HALUNA_MET_GEZEITORA` / `_SELENARA` / `_SOLKOA`. | gebaut |
 
 ## Kampfbaum (Post-Game)
 
@@ -90,6 +91,19 @@ Wilde Pokémon laufen sichtbar herum (Overworld-Begegnungen der Expansion, `src/
 
 ![Wilde Pokémon auf Route 1](haluna_overworld_pokemon.png)
 
+## Die Haluna-Pokémon im Überblick
+
+Haluna hat 87 eigene Pokémon:
+
+| Gruppe | Anzahl | Datei |
+|---|---|---|
+| 3 Starter-Familien (Pflanze, Feuer, Wasser) mit je 3 Stufen | 9 | `tools/haluna_mons/mons.py` (Stufe 1 und 2), `mons4.py` (Stufe 3) |
+| 25 wilde Familien mit je 3 Stufen | 75 | `mons2.py`, `mons3.py` (Stufe 1 und 2), `mons4.py` (Stufe 3) |
+| Legendäre Inselwächter | 3 | `mons5.py` |
+
+- Werte, Typen, Fähigkeiten und Pokédex-Texte (Englisch und Deutsch) stehen in `tools/haluna_mons/species2.py`. `gen_species.py` schreibt daraus die Spieldaten.
+- Im Haluna-Dex steht jede Familie zusammen, die Inselwächter stehen am Ende.
+
 ## Grafiken der Haluna-Pokémon
 
 Alle 87 Haluna-Pokémon zeichnet `tools/haluna_mons/draw.py` mit der Pixel-Engine `tools/haluna_mons/engine.py` (Front mit 2 Bildern, Rücken, Icon, Overworld). Die Engine schattiert seit dem Update schöner:
@@ -99,8 +113,8 @@ Alle 87 Haluna-Pokémon zeichnet `tools/haluna_mons/draw.py` mit der Pixel-Engin
 - **Bauchschuppen und Flecken:** Schlangen, Drachen, Echsen, Würmer und Käfer haben gestreifte Bauchplatten; Pilzhüte, Steine und Rochen haben Flecken (`TEXTURES` in `tools/haluna_mons/mons3.py`).
 - **Glanzpunkte:** Runde Körperteile bekommen oben links einen Lichtpunkt.
 - **Starter-Details:** Die sechs Starter haben handgesetzte Details wie Zehen, Flecken, Schuppen, Barthaare, Korallenspitzen und Lavablasen.
-- **Details für alle 56:** Auch die übrigen 50 haben jetzt handgesetzte Details (`tools/haluna_mons/details.py`): Federstriche und Flügeladern, Schuppen und Fellbüschel, Zehen und Krallen, Flecken, Nieten, Holzmaserung, Pilzlamellen, Saugnäpfe und Sandkörner. Sie werden flach oben drauf gemalt, nur innerhalb des Körperteils, zu dem sie gehören. So bleiben Umriss und Schattierung gleich, und die Details bewegen sich in der Animation mit. Icons und Overworld-Sprites bleiben ohne sie, damit sie bei 32 Pixeln klar bleiben. Vergleich: [haluna_mons_details.png](haluna_mons_details.png).
-- Keine neuen Palettenfarben, Größen und Positionen unverändert. Vergleich aller 56, jeweils links alt und rechts neu:
+- **Details für die ersten 56 (Stufe 1 und 2):** Auch die übrigen 50 nach den Startern haben jetzt handgesetzte Details (`tools/haluna_mons/details.py`): Federstriche und Flügeladern, Schuppen und Fellbüschel, Zehen und Krallen, Flecken, Nieten, Holzmaserung, Pilzlamellen, Saugnäpfe und Sandkörner. Sie werden flach oben drauf gemalt, nur innerhalb des Körperteils, zu dem sie gehören. So bleiben Umriss und Schattierung gleich, und die Details bewegen sich in der Animation mit. Icons und Overworld-Sprites bleiben ohne sie, damit sie bei 32 Pixeln klar bleiben. Vergleich: [haluna_mons_details.png](haluna_mons_details.png).
+- Keine neuen Palettenfarben, Größen und Positionen unverändert. Die dritten Stufen und die Inselwächter wurden gleich in diesem Stil gezeichnet. Vergleich der ersten 56, jeweils links alt und rechts neu:
 
 ![Gen-3-Stil](haluna_mons_gen3_stil.png)
 
@@ -182,6 +196,7 @@ Seit der Übersetzung ins Englische heißen Orte, Gruppen und Begriffe im Spiel 
 | Sternenatoll / Urzeitwald / Wächterschrein | Star Atoll / Primeval Forest / Guardian Shrine |
 | Team Ebbe / Ebbe-Rüpel / Admiralin Marina / Kapitän Grauwal | Team Ebb / Ebb Grunt / Admin Marina / Captain Graywhale |
 | Gezeitenstein | Tide Stone |
+| Inselwächter (Gezeitora, Selenara, Solkoa) | Guardians of Haluna (Namen gleich) |
 | Inselkönig/-in / Inselprüfung / Herrscher-Pokémon / Top Vier | Island King/Queen / Island Trial / Totem Pokémon / Elite Four |
 | Inselkraft / Insel-Ansturm | Island Power / Island Rush |
 | Poké-Phiole / Schillerpin / Flottball | Poké Vial / Shiny Charm / Quick Ball |
