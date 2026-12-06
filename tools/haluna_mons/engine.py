@@ -11,8 +11,10 @@ from PIL import Image, ImageDraw
 
 
 class Region:
-    def __init__(self, base, shade=None, light=None, line=None, flat=False):
-        self.base, self.shade, self.light, self.line, self.flat = base, shade, light, line, flat
+    def __init__(self, base, shade=None, light=None, line=None, flat=False, tex=None):
+        """tex: 'plates' (segment lines across a belly) or 'spots' (round spots in the shade color),
+        drawn in the coordinates of each part, so they move with it in the animation."""
+        self.base, self.shade, self.light, self.line, self.flat, self.tex = base, shade, light, line, flat, tex
 
 
 # primitives: (kind, data, region, group)
@@ -47,6 +49,26 @@ def mirror(prims, axis):
         else:
             out.append((kind, (2 * axis - d[0], d[1]), reg, g))
     return out
+
+
+VOLUME = True   # spherical shading for ellipses
+
+
+def texture(reg, x, y, box, inside, col):
+    """Gen-3 style markings: clean shapes, no noise. box = bounding box of the part."""
+    w, h = box[2] - box[0] + 1, box[3] - box[1] + 1
+    lx, ly = x - box[0], y - box[1]
+    if reg.tex == 'plates':
+        if h >= 10 and w >= 8 and ly % 3 == 0 and 2 <= ly <= h - 3 and inside(-2, 0) and inside(2, 0):
+            return reg.line if reg.line is not None else reg.shade
+    elif reg.tex == 'spots':
+        if w >= 12 and h >= 10:
+            # spots on a staggered grid, 2x2 with rounded look, only well inside the part
+            cx = (lx + (3 if (ly // 6) % 2 else 0)) % 7
+            cy = ly % 6
+            if cx in (2, 3) and cy in (2, 3) and inside(-2, -2) and inside(2, 2) and inside(-2, 2) and inside(2, -2):
+                return reg.shade
+    return col
 
 
 def render(prims, regions, size, scale=1.0, origin=(0, 0), shift=None, flip=False, outline=1):
@@ -125,15 +147,32 @@ def render(prims, regions, size, scale=1.0, origin=(0, 0), shift=None, flip=Fals
                 continue
             reg = regions[names[r - 1]]
             col = reg.base
-            if not reg.flat:
+            if not reg.flat and zz[y][x] in ells and VOLUME:
+                # round parts: shading follows the form like in the GBA sprites
+                ecx, ecy, erx, ery = ells[zz[y][x]]
+                if erx >= 3 and ery >= 3:
+                    u = (x + 0.5 - ecx) / erx
+                    v = (y + 0.5 - ecy) / ery
+                    edge = min(1.0, u * u + v * v)
+                    nz = (1.0 - edge) ** 0.5           # the part as a dome: curved light and shadow
+                    lit = -0.45 * u - 0.6 * v + 0.66 * nz   # light from the upper left front
+                    if reg.shade is not None and (lit < 0.12 or (edge > 0.8 and lit < 0.35 and not same_part(x, y, x + 1, y + 1))):
+                        col = reg.shade
+                    elif reg.light is not None and lit > 0.9 and min(erx, ery) >= 4:
+                        col = reg.light
+                    else:
+                        col = reg.base
+                    VOL_DONE = True
+                else:
+                    VOL_DONE = False
+            else:
+                VOL_DONE = False
+            if not reg.flat and not VOL_DONE:
                 b = ext[zz[y][x]]
                 small = min(b[2] - b[0], b[3] - b[1]) + 1
                 d = max(1, min(4, round(small * 0.16)))
                 if reg.shade is not None and (not same_part(x, y, x + d, y + d) or not same_part(x, y, x, y + d + 1)):
                     col = reg.shade
-                elif (reg.shade is not None and small >= 12 and (x + y) % 2 == 0
-                      and (not same_part(x, y, x + d + 1, y + d + 1) or not same_part(x, y, x, y + d + 2))):
-                    col = reg.shade          # dithered edge: the shadow fades in, the part looks round
                 elif reg.light is not None and small >= 6 and not same_part(x, y, x - 2, y - 2) and same_part(x, y, x - 1, y - 1):
                     col = reg.light
                 elif reg.light is not None and zz[y][x] in ells:
@@ -152,6 +191,8 @@ def render(prims, regions, size, scale=1.0, origin=(0, 0), shift=None, flip=Fals
                     if lbl[ny][nx] == r and reg.shade is not None:
                         col = reg.line if reg.line is not None else reg.shade
                         break
+            if reg.tex and col == reg.base:
+                col = texture(reg, x, y, ext[zz[y][x]], lambda dx, dy: same_part(x, y, x + dx, y + dy), col)
             out[y][x] = col
             regs[y][x] = reg
 

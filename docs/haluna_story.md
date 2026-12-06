@@ -94,11 +94,13 @@ Wilde Pokémon laufen sichtbar herum (Overworld-Begegnungen der Expansion, `src/
 Alle 56 Haluna-Pokémon zeichnet `tools/haluna_mons/draw.py` mit der Pixel-Engine `tools/haluna_mons/engine.py` (Front mit 2 Bildern, Rücken, Icon, Overworld). Die Engine schattiert seit dem Update schöner:
 
 - **Farbige Umrisse:** Auf der Lichtseite oben links nimmt der Umriss die dunkle Farbe des Körperteils an, auf der Schattenseite bleibt er dunkel.
-- **Weiche Schatten:** Ein gerasterter Übergang zwischen Grundfarbe und Schatten lässt große Teile runder wirken.
+- **Gen-3-Stil wie in Rubin/Saphir/Smaragd:** Kein Raster-Muster mehr, sondern klare Farbflächen. Runde Körperteile werden wie Kugeln schattiert: Licht kommt von oben links, der Schatten liegt als gebogene Sichel unten rechts.
+- **Bauchschuppen und Flecken:** Schlangen, Drachen, Echsen, Würmer und Käfer haben gestreifte Bauchplatten; Pilzhüte, Steine und Rochen haben Flecken (`TEXTURES` in `tools/haluna_mons/mons3.py`).
 - **Glanzpunkte:** Runde Körperteile bekommen oben links einen Lichtpunkt.
-- Keine neuen Palettenfarben, Größen und Positionen unverändert. Oben vorher, unten nachher:
+- **Starter-Details:** Die sechs Starter haben handgesetzte Details wie Zehen, Flecken, Schuppen, Barthaare, Korallenspitzen und Lavablasen.
+- Keine neuen Palettenfarben, Größen und Positionen unverändert. Vergleich aller 56, jeweils links alt und rechts neu:
 
-![Vorher/Nachher](haluna_mons_vorher_nachher.png)
+![Gen-3-Stil](haluna_mons_gen3_stil.png)
 
 ## Kampftempo
 

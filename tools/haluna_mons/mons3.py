@@ -820,3 +820,26 @@ nachtaal = mk('Nachtaal', EEL_PAL, EEL_SHINY, EEL_REG, nachtaal_front, nachtaal_
 MONS3 = [lavadi, vulkadrak, fackli, fackelhund, tausi, tausendra, horni, hornkaefer, staubi, staubspuk,
          quallmi, eisqualle, sirupi, sirupfee, wurmi, duendrache, spukpilz, moderpilz, nauti, nautilor,
          kueki, hahnoa, banani, banaffe, aali, nachtaal]
+
+
+# ---------------------------------------------------------------------------------------------
+# markings in the style of the GBA games: belly segments and clean round spots (engine.texture)
+# ---------------------------------------------------------------------------------------------
+import copy  # noqa: E402
+import mons2 as _mons2  # noqa: E402
+
+TEXTURES = {
+    'Leili': {'belly': 'plates'}, 'Hulala': {}, 'Skraiti': {'belly': 'plates', 'body': 'spots'},
+    'Skraitor': {'belly': 'plates', 'body': 'spots'}, 'Lavadi': {'belly': 'plates'},
+    'Vulkadrak': {'belly': 'plates'}, 'Tausi': {'belly': 'plates'}, 'Tausendra': {'belly': 'plates'},
+    'Horni': {'belly': 'plates'}, 'Hornkaefer': {'belly': 'plates'}, 'Wurmi': {'belly': 'plates'},
+    'Duendrache': {'belly': 'plates'}, 'Aali': {'belly': 'plates'}, 'Nachtaal': {'belly': 'plates'},
+    'Spukpilz': {'cap': 'spots'}, 'Moderpilz': {'cap': 'spots'}, 'Duenkrab': {'stone': 'spots'},
+    'Rochvolt': {'body': 'spots'}, 'Gewitti': {'belly': 'plates'},
+}
+for _m in _mons2.MONS2 + MONS3:
+    for _key, _tex in TEXTURES.get(_m.name, {}).items():
+        if _key in _m.regions:
+            _m.regions = dict(_m.regions)
+            _m.regions[_key] = copy.copy(_m.regions[_key])
+            _m.regions[_key].tex = _tex
