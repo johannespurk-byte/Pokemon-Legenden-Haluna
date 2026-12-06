@@ -77,6 +77,18 @@ Nach der Starterwahl prüft Professor Marino im Strand-Labor bei jedem Gespräch
 
 ![Fangziele](haluna_fangziele.png)
 
+## Wilde Pokémon in der Overworld
+
+Wilde Pokémon laufen sichtbar herum (Overworld-Begegnungen der Expansion, `src/wild_encounter_ow.c`).
+
+- **Rufe:** beim Erscheinen, ab und zu als Umgebungsruf, und neu: laut, wenn ein Pokémon dich bemerkt (Ausrufezeichen) und auf dich zukommt, flieht oder verschwindet.
+- **Schillernde Pokémon:** erscheinen mit Funkeln und Glanz-Ton und verschwinden nicht mehr, solange du auf der Karte bist (`WE_OWE_SHINY_SPARKLE`, `WE_OWE_PREVENT_SHINY_DESPAWN`).
+- **Formen:** Wilde Pokémon mit mehreren Formen erscheinen in allen davon, auch im Kampf: Flabébé/Floette/Florges (5 Blütenfarben), Meteno (7 Farben), Schalellos/Gastrodon (West und Ost), Krawalloro (4 Gefieder), Nigiragi (3 Formen), Servol (männlich/weiblich), Wolwerock je nach Tageszeit. Choreogel und Barschwa haben schon je Ort ihre eigene Form. Geschlechtsunterschiede sind sichtbar.
+- **Größe:** 44 große Arten (z. B. Wailord) haben große 64×64-Sprites, alle anderen 32×32.
+- Test: `python3 tools/haluna_test/run_trial_test.py --pilot owe`.
+
+![Wilde Pokémon auf Route 1](haluna_overworld_pokemon.png)
+
 ## Sprechlaute
 
 Während ein Text im Feld erscheint, plappert die sprechende Figur (`src/haluna_voice.c`, Töne von `tools/haluna_music/voice.py`). Abschaltbar in den Optionen.

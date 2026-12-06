@@ -8,6 +8,7 @@
 #include "follower_npc.h"
 #include "item.h"
 #include "random.h"
+#include "rtc.h"
 #include "field_player_avatar.h"
 #include "link.h"
 #include "mass_outbreak.h"
@@ -511,6 +512,40 @@ static u8 PickWildMonNature(enum Species species)
     return GetSynchronizedNature(WILDMON_ORIGIN, species);
 }
 
+// Haluna: wild Pokémon with several looks appear in all of them (overworld sprite and battle)
+static enum Species HalunaWild_PickForm(enum Species species)
+{
+    static const u16 sFlabebe[] = {SPECIES_FLABEBE_RED, SPECIES_FLABEBE_YELLOW, SPECIES_FLABEBE_ORANGE, SPECIES_FLABEBE_BLUE, SPECIES_FLABEBE_WHITE};
+    static const u16 sFloette[] = {SPECIES_FLOETTE_RED, SPECIES_FLOETTE_YELLOW, SPECIES_FLOETTE_ORANGE, SPECIES_FLOETTE_BLUE, SPECIES_FLOETTE_WHITE};
+    static const u16 sFlorges[] = {SPECIES_FLORGES_RED, SPECIES_FLORGES_YELLOW, SPECIES_FLORGES_ORANGE, SPECIES_FLORGES_BLUE, SPECIES_FLORGES_WHITE};
+    static const u16 sMinior[] = {SPECIES_MINIOR_METEOR_RED, SPECIES_MINIOR_METEOR_ORANGE, SPECIES_MINIOR_METEOR_YELLOW, SPECIES_MINIOR_METEOR_GREEN,
+                                  SPECIES_MINIOR_METEOR_BLUE, SPECIES_MINIOR_METEOR_INDIGO, SPECIES_MINIOR_METEOR_VIOLET};
+    static const u16 sSquawkabilly[] = {SPECIES_SQUAWKABILLY_GREEN, SPECIES_SQUAWKABILLY_BLUE, SPECIES_SQUAWKABILLY_YELLOW, SPECIES_SQUAWKABILLY_WHITE};
+    static const u16 sTatsugiri[] = {SPECIES_TATSUGIRI_CURLY, SPECIES_TATSUGIRI_DROOPY, SPECIES_TATSUGIRI_STRETCHY};
+
+    switch (species)
+    {
+    case SPECIES_FLABEBE_RED:      return sFlabebe[Random() % ARRAY_COUNT(sFlabebe)];
+    case SPECIES_FLOETTE_RED:      return sFloette[Random() % ARRAY_COUNT(sFloette)];
+    case SPECIES_FLORGES_RED:      return sFlorges[Random() % ARRAY_COUNT(sFlorges)];
+    case SPECIES_MINIOR_METEOR_RED: return sMinior[Random() % ARRAY_COUNT(sMinior)];
+    case SPECIES_SQUAWKABILLY_GREEN: return sSquawkabilly[Random() % ARRAY_COUNT(sSquawkabilly)];
+    case SPECIES_TATSUGIRI_CURLY:  return sTatsugiri[Random() % ARRAY_COUNT(sTatsugiri)];
+    case SPECIES_SHELLOS_WEST:     return (Random() & 1) ? SPECIES_SHELLOS_EAST : SPECIES_SHELLOS_WEST;
+    case SPECIES_GASTRODON_WEST:   return (Random() & 1) ? SPECIES_GASTRODON_EAST : SPECIES_GASTRODON_WEST;
+    case SPECIES_INDEEDEE_M:       return (Random() & 1) ? SPECIES_INDEEDEE_F : SPECIES_INDEEDEE_M;
+    case SPECIES_LYCANROC_MIDDAY:  // the form of the time of day
+        switch (GetTimeOfDay())
+        {
+        case TIME_NIGHT:   return SPECIES_LYCANROC_MIDNIGHT;
+        case TIME_EVENING: return SPECIES_LYCANROC_DUSK;
+        default:           return SPECIES_LYCANROC_MIDDAY;
+        }
+    default:
+        return species;
+    }
+}
+
 void CreateWildMon(enum Species species, u8 level)
 {
 #if B_LEVEL_SCALING_ENABLED && B_WILD_SCALING_ENABLED
@@ -519,6 +554,7 @@ void CreateWildMon(enum Species species, u8 level)
     level = CalculateWildScaledLevel(species, level);
     species = CalculateWildScaledSpecies(species, level);
 #endif
+    species = HalunaWild_PickForm(species);
     ZeroEnemyPartyMons();
     u32 personality = GetMonPersonality(species, GetSynchronizedGender(WILDMON_ORIGIN, species), PickWildMonNature(species), RANDOM_UNOWN_LETTER);
     CreateMonWithIVs(&gParties[B_TRAINER_OPPONENT_A][0], species, level, personality, OTID_STRUCT_PLAYER_ID, USE_RANDOM_IVS);

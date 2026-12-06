@@ -164,6 +164,7 @@ static void DoOWESpawnAnim(struct ObjectEvent *owe);
 static void DoOWEDespawnAnim(struct ObjectEvent *owe);
 static enum SpawnDespawnTypeOWE GetOWESpawnDespawnAnimType(u32 metatileBehavior);
 static void PlayOWECry(struct ObjectEvent *owe);
+EWRAM_DATA u16 gHalunaNoticeCries = 0;   // read by the test pilot
 static struct ObjectEvent *GetRandomOWEObjectEvent(void);
 static bool32 OWE_ShouldPlayOWEFleeSound(struct ObjectEvent *owe);
 static bool32 CheckRestrictedOWEMovementAtCoords(struct ObjectEvent *owe, s32 xNew, s32 yNew, enum Direction newDirection, enum Direction collisionDirection);
@@ -1663,6 +1664,24 @@ static void Task_OWEApproachForBattle(u8 taskId)
     
 }
 #undef tObjectId
+
+// Haluna: a wild Pokémon that notices the player calls out, a bit louder than its ambient cries
+void PlayNoticeCryOWE(struct ObjectEvent *owe)
+{
+    if (!IsOverworldWildEncounter(owe, OWE_ANY))
+        return;
+    struct ObjectEvent *player = &gObjectEvents[gPlayerAvatar.objectEventId];
+    s32 distanceX = owe->currentCoords.x - player->currentCoords.x;
+    s32 pan;
+
+    if (distanceX > OWE_SPAWN_WIDTH_RADIUS)
+        distanceX = OWE_SPAWN_WIDTH_RADIUS;
+    else if (distanceX < -OWE_SPAWN_WIDTH_RADIUS)
+        distanceX = -OWE_SPAWN_WIDTH_RADIUS;
+    pan = 212 + ((distanceX + OWE_SPAWN_WIDTH_RADIUS) * (300 - 212)) / (2 * OWE_SPAWN_WIDTH_RADIUS);
+    PlayCry_NormalNoDucking(OW_SPECIES(owe), pan, 100, CRY_PRIORITY_NORMAL);
+    gHalunaNoticeCries++;
+}
 
 bool32 TryPlayAmbientCryOWE(void)
 {

@@ -11853,6 +11853,7 @@ bool8 MovementType_OverworldWildEncounter_ChasePlayer_Step8(struct ObjectEvent *
 
     ObjectEventSetSingleMovement(objectEvent, sprite, MOVEMENT_ACTION_EMOTE_EXCLAMATION_MARK);
     PlaySE(SE_PIN);
+    PlayNoticeCryOWE(objectEvent);   // Haluna: it calls out when it notices you
     sprite->sTypeFuncId = 9;
     return TRUE;
 }
@@ -11940,6 +11941,7 @@ bool8 MovementType_OverworldWildEncounter_FleePlayer_Step8(struct ObjectEvent *o
     SetObjectEventDirection(objectEvent, direction);
     ObjectEventSetSingleMovement(objectEvent, sprite, MOVEMENT_ACTION_EMOTE_EXCLAMATION_MARK);
     PlaySE(SE_PIN);
+    PlayNoticeCryOWE(objectEvent);   // Haluna: it calls out when it notices you
     sprite->sTypeFuncId = 9;
     return TRUE;
 }
@@ -12129,6 +12131,7 @@ bool8 MovementType_OverworldWildEncounter_Despawn_Step8(struct ObjectEvent *obje
     SetObjectEventDirection(objectEvent, direction);
     ObjectEventSetSingleMovement(objectEvent, sprite, MOVEMENT_ACTION_EMOTE_EXCLAMATION_MARK);
     PlaySE(SE_PIN);
+    PlayNoticeCryOWE(objectEvent);   // Haluna: it calls out when it notices you
     sDespawnTimer = 0;
     sprite->sTypeFuncId = 9;
     return TRUE;
