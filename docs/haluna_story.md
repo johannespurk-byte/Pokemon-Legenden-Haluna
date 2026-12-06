@@ -89,6 +89,17 @@ Wilde Pokémon laufen sichtbar herum (Overworld-Begegnungen der Expansion, `src/
 
 ![Wilde Pokémon auf Route 1](haluna_overworld_pokemon.png)
 
+## Umgebungsgeräusche
+
+Auf Außenkarten spielt alle 4 bis 9 Sekunden ein leises, eigenes Geräusch (`src/haluna_ambience.c`, Klänge und Kartentabelle aus `tools/haluna_music/ambience.py`):
+
+- **Meeresrauschen:** Seerouten (1, 2, 4, 6, 8–12), Strände und Hafenorte.
+- **Wind:** Route 7, Dünenposten, Himmelspfad, Gipfelliga.
+- **Vögel:** Route 5, Palmenhain, Lianendorf, Fallhöhe, Urzeitwald, Blütenhain.
+- **Lava-Blubbern:** Route 3, Aschental, Glutkrater.
+- **Tropfen mit Echo:** Salzhöhle, Mondgrotte, Dschungelruinen, Wächterschrein.
+- Regen und Gewitter des Wetters haben Vorrang. Test: `--pilot owe`.
+
 ## Sprechlaute
 
 Während ein Text im Feld erscheint, plappert die sprechende Figur (`src/haluna_voice.c`, Töne von `tools/haluna_music/voice.py`). Abschaltbar in den Optionen.

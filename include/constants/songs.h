@@ -552,6 +552,11 @@
 #define MUS_HALUNA_OPENING          613 // Pokemon Legenden ALOLA (tools/haluna_music)
 #define SE_HALUNA_VOICE_A           614 // Pokemon Legenden Haluna talk sound (tools/haluna_music/voice.py)
 #define SE_HALUNA_VOICE_B           615 // Pokemon Legenden Haluna talk sound (tools/haluna_music/voice.py)
+#define SE_HALUNA_AMB_WAVES         616 // Pokemon Legenden Haluna ambient sound (tools/haluna_music/ambience.py)
+#define SE_HALUNA_AMB_WIND          617 // Pokemon Legenden Haluna ambient sound (tools/haluna_music/ambience.py)
+#define SE_HALUNA_AMB_BIRDS         618 // Pokemon Legenden Haluna ambient sound (tools/haluna_music/ambience.py)
+#define SE_HALUNA_AMB_BUBBLES       619 // Pokemon Legenden Haluna ambient sound (tools/haluna_music/ambience.py)
+#define SE_HALUNA_AMB_DRIPS         620 // Pokemon Legenden Haluna ambient sound (tools/haluna_music/ambience.py)
 
 #define MUS_ROUTE118                0x7FFF  // Map is split into 2 music sections. controlled by GetCurrLocationDefaultMusic().
 

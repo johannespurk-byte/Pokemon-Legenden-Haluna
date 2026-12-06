@@ -1,7 +1,8 @@
 // Pokemon Legenden Haluna - headless autopilot for the wild Pokemon in the overworld.
 // Only compiled into the test ROM made by tools/haluna_test/run_trial_test.py --pilot owe:
 // wild Pokemon with several looks get a random form (Flabebe colors, Minior, Shellos, ...),
-// and on Route 1 wild Pokemon spawn, notice the player and call out (gHalunaNoticeCries).
+// and on Route 1 wild Pokemon spawn, notice the player and call out (gHalunaNoticeCries);
+// the surf ambience plays there (gHalunaAmbiencePlayed).
 #include "global.h"
 #include "main.h"
 #include "battle.h"
@@ -31,6 +32,7 @@
 #include "constants/event_objects.h"
 #include "wild_encounter.h"
 #include "wild_encounter_ow.h"
+#include "haluna_ambience.h"
 #include "gba/isagbprint.h"
 #include "../tools/haluna_test/screendump.h"
 
@@ -228,19 +230,44 @@ u16 HalunaAutotest_Keys(u16 real)
             ScreenDump(tag);
             LOG("    frame %d: notice cries %d, at %d,%d", sT.modeFrames, gHalunaNoticeCries, PX(), PY());
         }
-        // stroll up and down the grass so the wild Pokemon see the player
-        switch ((sT.modeFrames / 48) % 4)
+        if (sT.modeFrames % 700 == 350 && (PX() < 10 || PX() > 18 || PY() < 16 || PY() > 24))
+        {   // drifted out of the grass: back to the start
+            SetWarpDestination(MAP_GROUP(MAP_HALUNA_ROUTE_1), MAP_NUM(MAP_HALUNA_ROUTE_1), WARP_ID_NONE, 14, 20);
+            DoWarp();
+            break;
+        }
+        // walk towards the nearest wild Pokemon so it sees the player; stroll when none is there
         {
-        case 0: keys = DPAD_UP; break;
-        case 1: keys = DPAD_LEFT; break;
-        case 2: keys = DPAD_DOWN; break;
-        default: keys = DPAD_RIGHT; break;
+            s32 best = 1000, dx = 0, dy = 0;
+            u32 i;
+            for (i = 0; i < OBJECT_EVENTS_COUNT; i++)
+            {
+                struct ObjectEvent *o = &gObjectEvents[i];
+                if (!o->active || !IsOverworldWildEncounter(o, OWE_ANY))
+                    continue;
+                s32 ox = o->currentCoords.x - MAP_OFFSET - PX(), oy = o->currentCoords.y - MAP_OFFSET - PY();
+                if (abs(ox) + abs(oy) < best) { best = abs(ox) + abs(oy); dx = ox; dy = oy; }
+            }
+            if (best < 1000 && (sT.modeFrames / 200) % 3 != 2)   // a third of the time: stroll, not stuck at a tree
+            {
+                if (abs(dx) > abs(dy)) keys = dx > 0 ? DPAD_RIGHT : DPAD_LEFT;
+                else keys = dy > 0 ? DPAD_DOWN : DPAD_UP;
+            }
+            else switch ((sT.modeFrames / 48) % 4)
+            {
+            case 0: keys = DPAD_UP; break;
+            case 1: keys = DPAD_LEFT; break;
+            case 2: keys = DPAD_DOWN; break;
+            default: keys = DPAD_RIGHT; break;
+            }
         }
         if (sT.modeFrames > 6000 && (gHalunaNoticeCries > 0 || sT.modeFrames > 20000))
         {
             LOG("  notice cries %d, wild species seen %d, battles %d", gHalunaNoticeCries, sT.nSeen, sT.battles);
             Expect(sT.nSeen > 0, "wild Pokemon spawn on Route 1");
             Expect(gHalunaNoticeCries > 0, "a wild Pokemon that notices the player calls out");
+            LOG("  ambient sounds played on Route 1: %d", gHalunaAmbiencePlayed);
+            Expect(gHalunaAmbiencePlayed > 0, "the surf sounds on Route 1");
             sT.mode = MODE_DONE; sT.modeFrames = 0;
         }
         break;

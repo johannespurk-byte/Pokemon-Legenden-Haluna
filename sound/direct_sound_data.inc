@@ -9049,3 +9049,23 @@ DirectSoundWaveData_haluna_voice_a::
 	.align 2
 DirectSoundWaveData_haluna_voice_b::
 	.incbin "sound/direct_sound_samples/haluna_voice_b.bin"
+
+	.align 2
+DirectSoundWaveData_haluna_amb_waves::
+	.incbin "sound/direct_sound_samples/haluna_amb_waves.bin"
+
+	.align 2
+DirectSoundWaveData_haluna_amb_wind::
+	.incbin "sound/direct_sound_samples/haluna_amb_wind.bin"
+
+	.align 2
+DirectSoundWaveData_haluna_amb_birds::
+	.incbin "sound/direct_sound_samples/haluna_amb_birds.bin"
+
+	.align 2
+DirectSoundWaveData_haluna_amb_bubbles::
+	.incbin "sound/direct_sound_samples/haluna_amb_bubbles.bin"
+
+	.align 2
+DirectSoundWaveData_haluna_amb_drips::
+	.incbin "sound/direct_sound_samples/haluna_amb_drips.bin"
