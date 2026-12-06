@@ -3842,6 +3842,9 @@ def glasstrand():
         if y >= top + 3 and (x <= 10 or x >= 19) and (x, y) not in cells_rect(19, 8, 6, 5):
             c.set(x, y, ASH_GRASS)
     patch(c, 11, 13, 8, 4, POND, open_bottom=True)   # the grassy pond rim would not fit the ash
+    # Kyogre sleeps on the lagoon's edge (15,16): that tile gets the beach's elevation, so Kyogre can be
+    # talked to from the beach in front of it (an object takes the elevation of the tile it stands on)
+    c.set(15, 16, (c.g[16][15] & 0x0FFF) | (3 << 12))
     for x, y in ((9, 10), (20, 19), (13, 20)):
         c.set(x, y, BOULDER)
     border = [[WATER, WATER], [WATER, WATER]]

@@ -287,7 +287,7 @@ def objects_for(map_id):
     objs = [dict(o) for o in OBJECTS.get(map_id, [])]
     for o in objs:
         if "KYOGRE" in o["graphics_id"]:
-            o["elevation"] = 1   # sleeps in the lagoon
+            o["elevation"] = 3   # sleeps on the lagoon edge, whose tile has the beach elevation (build_maps.py)
     return objs
 
 

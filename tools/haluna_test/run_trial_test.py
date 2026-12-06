@@ -10,6 +10,7 @@ every text box, battle and flag state.
 Run from the repository root:  python3 tools/haluna_test/run_trial_test.py
                                python3 tools/haluna_test/run_trial_test.py --pilot start
 ("--pilot start" runs autotest_start.c on an unchanged new game: bed, wake-up scene, PC-BOX.)
+("--pilot postgame" plays the post-game story, chapters 7-21: python3 tools/haluna_test/gen_postgame.py first.)
 """
 import os
 import re
@@ -33,7 +34,7 @@ def p(*a):
 def patch():
     if PILOT_NAME == "trial":
         patch_trial()
-    if PILOT_NAME in ("trial", "battle", "boss", "gimmick"):
+    if PILOT_NAME in ("trial", "battle", "boss", "gimmick", "postgame"):
         no_level_scaling()
     s = open(p("src/main.c")).read()
     a = "    u16 keyInput = REG_KEYINPUT ^ KEYS_MASK;\n"
