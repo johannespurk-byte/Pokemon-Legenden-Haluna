@@ -21,10 +21,11 @@ import mons2  # noqa: E402
 import mons3  # noqa: E402
 import details  # noqa: E402,F401  (hand-placed details change a few picture sizes)
 import mons4  # noqa: E402
+import mons5  # noqa: E402
 from species2 import SPECIES, STARTER_EVOS  # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
-MONS = {m.name: m for m in mons2.MONS2 + mons3.MONS3 + mons4.MONS4}
+MONS = {m.name: m for m in mons2.MONS2 + mons3.MONS3 + mons4.MONS4 + mons5.MONS5}
 LAST_OLD = 'KORALLON'
 
 # moves by type, from the first moves to the strongest
@@ -141,7 +142,7 @@ def write_mons_h(evolved_set):
     for s in SPECIES:
         c = camel(s['name'])
         out.append(f'static const struct LevelUpMove s{c}LevelUpLearnset[] = {{')
-        for lv, mv in learnset(s, s['name'].upper() in evolved_set):
+        for lv, mv in learnset(s, s['name'].upper() in evolved_set or s['legend']):
             out.append(f'    LEVEL_UP_MOVE({lv:2d}, MOVE_{mv}),')
         out.append('    LEVEL_UP_END')
         out.append('};')
@@ -161,7 +162,7 @@ def write_families(sizes, evolved_set):
         a, b = s['types']
         types = f'MON_TYPES(TYPE_{a})' if a == b else f'MON_TYPES(TYPE_{a}, TYPE_{b})'
         total = sum(s['stats'])
-        evolved = n in evolved_set
+        evolved = n in evolved_set or s['legend']
         exp = round(total * (0.5 if s['evo'] or not evolved else 0.48)) if not evolved else round(total * 0.48)
         ev = max(range(6), key=lambda i: s['stats'][i])
         ev_name = ['HP', 'Attack', 'Defense', 'Speed', 'SpAttack', 'SpDefense'][ev]
@@ -169,7 +170,11 @@ def write_families(sizes, evolved_set):
         eggs = f'MON_EGG_GROUPS(EGG_GROUP_{eg1})' if eg1 == eg2 else f'MON_EGG_GROUPS(EGG_GROUP_{eg1}, EGG_GROUP_{eg2})'
         fw, fh, fy, bw, bh, by = sizes[s['name']]
         evo = f"        .evolutions = EVOLUTION({{EVO_LEVEL, {s['evo'][0]}, SPECIES_{s['evo'][1]}}}),\n" if s['evo'] else ''
-        gender = 'PERCENT_FEMALE(%s)' % (('%g' % s['female']))
+        gender = 'MON_GENDERLESS' if s['female'] is None else 'PERCENT_FEMALE(%s)' % ('%g' % s['female'])
+        legend = ('        .isSubLegendary = TRUE,\n        .perfectIVCount = 3,\n' if s['legend'] else '')
+        elev = ('        .enemyMonElevation = %d,\n' % s['elevation']) if s['elevation'] else ''
+        if s['legend']:
+            exp = round(total * 0.5)
         small = (fw <= 40 and fh <= 40)
         out.append(f'''    [SPECIES_{n}] =
     {{
@@ -182,10 +187,10 @@ def write_families(sizes, evolved_set):
         .types = {types},
         .catchRate = {s['catch']},
         .expYield = {exp},
-        .evYield_{ev_name} = {2 if evolved else 1},
+        .evYield_{ev_name} = {3 if s['legend'] else 2 if evolved else 1},
         .genderRatio = {gender},
-        .eggCycles = 20,
-        .friendship = STANDARD_FRIENDSHIP,
+        .eggCycles = {120 if s['legend'] else 20},
+        .friendship = {0 if s['legend'] else 'STANDARD_FRIENDSHIP'},
         .growthRate = GROWTH_{s['growth']},
         .eggGroups = {eggs},
         .abilities = {{ ABILITY_{s['abil'][0]}, ABILITY_{s['abil'][1]}, ABILITY_{s['abil'][2]} }},
@@ -234,7 +239,7 @@ def write_families(sizes, evolved_set):
         )
         .levelUpLearnset = s{c}LevelUpLearnset,
         .teachableLearnset = s{c}TeachableLearnset,
-{evo}    }},
+{evo}{legend}{elev}    }},
 ''')
     open(os.path.join(ROOT, 'src/data/pokemon/species_info/haluna_wild_families.h'), 'w').write('\n'.join(out))
 
@@ -325,7 +330,7 @@ def patch_learnables():
         moves = set()
         for m in s['models']:
             moves |= set(d[m])
-        moves |= {'MOVE_' + mv for _, mv in learnset(s, s['name'].upper() in evolved_set)}
+        moves |= {'MOVE_' + mv for _, mv in learnset(s, s['name'].upper() in evolved_set or s['legend'])}
         d[s['name'].upper()] = sorted(moves)
     with open(p, 'w') as f:
         json.dump(d, f, indent=2, ensure_ascii=False)

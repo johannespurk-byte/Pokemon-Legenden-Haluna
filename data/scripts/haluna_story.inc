@@ -737,6 +737,7 @@ HalunaStory_Sturmfels_OnTransition::
 
 HalunaStory_Mondgrotte_OnTransition::
 	call_if_ne VAR_HALUNA_FLOOD, 1, HalunaStory_HideChapter
+	call HalunaStory_Mondgrotte_Guardian
 	end
 
 HalunaStory_Glasstrand_OnTransition::
@@ -1785,6 +1786,7 @@ HalunaStory_Tourney_Round3::
 	setvar VAR_HALUNA_TOURNEY, 3
 	fadescreen FADE_FROM_BLACK
 	msgbox HalunaStory_Tourney_Text_End, MSGBOX_DEFAULT
+	msgbox HalunaStory_Guardian_Text_Vision, MSGBOX_DEFAULT
 	release
 	end
 
@@ -1892,3 +1894,109 @@ HalunaStory_Tourney_Text_End:
 	.string "the legends are at peace…\p"
 	.string "And it's all thanks to you,\n"
 	.string "{PLAYER}. Thank you!$"
+@ ---------------------------------------------------------------- Post-Game Kapitel 22: Die Inselwaechter
+@ After the tournament (VAR_HALUNA_TOURNEY 3) the three guardians of Haluna wait at their places, in any order.
+@ FLAG_TEMP_1E hides a guardian (maps' OnTransition), FLAG_HALUNA_MET_<NAME> once it was caught or beaten.
+HalunaStory_HideGuardian::
+	setflag FLAG_TEMP_1E
+	return
+
+HalunaStory_Korallenriff_Guardian::
+	call_if_lt VAR_HALUNA_TOURNEY, 3, HalunaStory_HideGuardian
+	call_if_set FLAG_HALUNA_MET_GEZEITORA, HalunaStory_HideGuardian
+	return
+
+HalunaStory_Mondgrotte_Guardian::
+	call_if_lt VAR_HALUNA_TOURNEY, 3, HalunaStory_HideGuardian
+	call_if_set FLAG_HALUNA_MET_SELENARA, HalunaStory_HideGuardian
+	return
+
+HalunaStory_Route7_Guardian::
+	call_if_lt VAR_HALUNA_TOURNEY, 3, HalunaStory_HideGuardian
+	call_if_set FLAG_HALUNA_MET_SOLKOA, HalunaStory_HideGuardian
+	return
+
+HalunaStory_Guardian_Gezeitora::
+	lock
+	msgbox HalunaStory_Guardian_Text_Tide, MSGBOX_DEFAULT
+	closemessage
+	waitse
+	playmoncry SPECIES_GEZEITORA, CRY_MODE_ENCOUNTER
+	delay 40
+	waitmoncry
+	setwildbattle SPECIES_GEZEITORA, 75
+	setflag FLAG_SYS_CTRL_OBJ_DELETE
+	dowildbattle
+	clearflag FLAG_SYS_CTRL_OBJ_DELETE
+	specialvar VAR_RESULT, GetBattleOutcome
+	goto_if_eq VAR_RESULT, B_OUTCOME_RAN, HalunaStory_Rift_BeastStay
+	goto_if_eq VAR_RESULT, B_OUTCOME_PLAYER_TELEPORTED, HalunaStory_Rift_BeastStay
+	setflag FLAG_HALUNA_MET_GEZEITORA
+	goto Common_EventScript_RemoveStaticPokemon
+	end
+
+HalunaStory_Guardian_Selenara::
+	lock
+	msgbox HalunaStory_Guardian_Text_Moon, MSGBOX_DEFAULT
+	closemessage
+	waitse
+	playmoncry SPECIES_SELENARA, CRY_MODE_ENCOUNTER
+	delay 40
+	waitmoncry
+	setwildbattle SPECIES_SELENARA, 75
+	setflag FLAG_SYS_CTRL_OBJ_DELETE
+	dowildbattle
+	clearflag FLAG_SYS_CTRL_OBJ_DELETE
+	specialvar VAR_RESULT, GetBattleOutcome
+	goto_if_eq VAR_RESULT, B_OUTCOME_RAN, HalunaStory_Rift_BeastStay
+	goto_if_eq VAR_RESULT, B_OUTCOME_PLAYER_TELEPORTED, HalunaStory_Rift_BeastStay
+	setflag FLAG_HALUNA_MET_SELENARA
+	goto Common_EventScript_RemoveStaticPokemon
+	end
+
+HalunaStory_Guardian_Solkoa::
+	lock
+	msgbox HalunaStory_Guardian_Text_Sun, MSGBOX_DEFAULT
+	closemessage
+	waitse
+	playmoncry SPECIES_SOLKOA, CRY_MODE_ENCOUNTER
+	delay 40
+	waitmoncry
+	setwildbattle SPECIES_SOLKOA, 75
+	setflag FLAG_SYS_CTRL_OBJ_DELETE
+	dowildbattle
+	clearflag FLAG_SYS_CTRL_OBJ_DELETE
+	specialvar VAR_RESULT, GetBattleOutcome
+	goto_if_eq VAR_RESULT, B_OUTCOME_RAN, HalunaStory_Rift_BeastStay
+	goto_if_eq VAR_RESULT, B_OUTCOME_PLAYER_TELEPORTED, HalunaStory_Rift_BeastStay
+	setflag FLAG_HALUNA_MET_SOLKOA
+	goto Common_EventScript_RemoveStaticPokemon
+	end
+
+HalunaStory_Guardian_Text_Vision:
+	.string "SELENE: …Wait. The stars are moving.\p"
+	.string "Three lights: the tide, the moon and\n"
+	.string "the sun. The guardians of HALUNA\l"
+	.string "have woken up to meet the new king.\p"
+	.string "The tide rests on a sandbank at the\n"
+	.string "CORAL REEF. The moon waits on the\l"
+	.string "island in MOON GROTTO's lake.\p"
+	.string "And the sun burns in a hidden valley\n"
+	.string "of the desert on ROUTE 7.\p"
+	.string "Go to them, {PLAYER}. They want to\n"
+	.string "see your strength.$"
+
+HalunaStory_Guardian_Text_Tide:
+	.string "The sea pulls back from the sandbank…\p"
+	.string "The stone on its brow glows like the\n"
+	.string "rising tide!$"
+
+HalunaStory_Guardian_Text_Moon:
+	.string "Moonlight falls on the lake, even\n"
+	.string "deep inside the cave…\p"
+	.string "Its crescent wings shine silver!$"
+
+HalunaStory_Guardian_Text_Sun:
+	.string "The desert air shimmers with heat…\p"
+	.string "The sun disc between its horns\n"
+	.string "blazes up!$"

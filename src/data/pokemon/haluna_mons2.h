@@ -1483,6 +1483,63 @@ static const struct SpriteFrameImage sPicTable_Abyssaal[] = {
 };
 #endif //OW_POKEMON_OBJECT_EVENTS
 
+const u32 gMonFrontPic_Gezeitora[] = INCGFX_U32("graphics/pokemon/gezeitora/anim_front.png", ".4bpp.smol");
+const u16 gMonPalette_Gezeitora[] = INCGFX_U16("graphics/pokemon/gezeitora/normal.pal", ".gbapal");
+const u32 gMonBackPic_Gezeitora[] = INCGFX_U32("graphics/pokemon/gezeitora/back.png", ".4bpp.smol");
+const u16 gMonShinyPalette_Gezeitora[] = INCGFX_U16("graphics/pokemon/gezeitora/shiny.pal", ".gbapal");
+const u8 gMonIcon_Gezeitora[] = INCGFX_U8("graphics/pokemon/gezeitora/icon.png", ".4bpp");
+#if P_FOOTPRINTS
+const u8 gMonFootprint_Gezeitora[] = INCGFX_U8("graphics/pokemon/gezeitora/footprint.png", ".1bpp");
+#endif //P_FOOTPRINTS
+#if OW_POKEMON_OBJECT_EVENTS
+const u32 gObjectEventPic_Gezeitora[] = INCGFX_COMP("graphics/pokemon/gezeitora/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
+#if OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
+const u16 gOverworldPalette_Gezeitora[] = INCGFX_U16("graphics/pokemon/gezeitora/overworld_normal.pal", ".gbapal");
+const u16 gShinyOverworldPalette_Gezeitora[] = INCGFX_U16("graphics/pokemon/gezeitora/overworld_shiny.pal", ".gbapal");
+#endif //OW_PKMN_OBJECTS_SHARE_PALETTES
+static const struct SpriteFrameImage sPicTable_Gezeitora[] = {
+    overworld_ascending_frames(gObjectEventPic_Gezeitora, 4, 4),
+};
+#endif //OW_POKEMON_OBJECT_EVENTS
+
+const u32 gMonFrontPic_Selenara[] = INCGFX_U32("graphics/pokemon/selenara/anim_front.png", ".4bpp.smol");
+const u16 gMonPalette_Selenara[] = INCGFX_U16("graphics/pokemon/selenara/normal.pal", ".gbapal");
+const u32 gMonBackPic_Selenara[] = INCGFX_U32("graphics/pokemon/selenara/back.png", ".4bpp.smol");
+const u16 gMonShinyPalette_Selenara[] = INCGFX_U16("graphics/pokemon/selenara/shiny.pal", ".gbapal");
+const u8 gMonIcon_Selenara[] = INCGFX_U8("graphics/pokemon/selenara/icon.png", ".4bpp");
+#if P_FOOTPRINTS
+const u8 gMonFootprint_Selenara[] = INCGFX_U8("graphics/pokemon/selenara/footprint.png", ".1bpp");
+#endif //P_FOOTPRINTS
+#if OW_POKEMON_OBJECT_EVENTS
+const u32 gObjectEventPic_Selenara[] = INCGFX_COMP("graphics/pokemon/selenara/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
+#if OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
+const u16 gOverworldPalette_Selenara[] = INCGFX_U16("graphics/pokemon/selenara/overworld_normal.pal", ".gbapal");
+const u16 gShinyOverworldPalette_Selenara[] = INCGFX_U16("graphics/pokemon/selenara/overworld_shiny.pal", ".gbapal");
+#endif //OW_PKMN_OBJECTS_SHARE_PALETTES
+static const struct SpriteFrameImage sPicTable_Selenara[] = {
+    overworld_ascending_frames(gObjectEventPic_Selenara, 4, 4),
+};
+#endif //OW_POKEMON_OBJECT_EVENTS
+
+const u32 gMonFrontPic_Solkoa[] = INCGFX_U32("graphics/pokemon/solkoa/anim_front.png", ".4bpp.smol");
+const u16 gMonPalette_Solkoa[] = INCGFX_U16("graphics/pokemon/solkoa/normal.pal", ".gbapal");
+const u32 gMonBackPic_Solkoa[] = INCGFX_U32("graphics/pokemon/solkoa/back.png", ".4bpp.smol");
+const u16 gMonShinyPalette_Solkoa[] = INCGFX_U16("graphics/pokemon/solkoa/shiny.pal", ".gbapal");
+const u8 gMonIcon_Solkoa[] = INCGFX_U8("graphics/pokemon/solkoa/icon.png", ".4bpp");
+#if P_FOOTPRINTS
+const u8 gMonFootprint_Solkoa[] = INCGFX_U8("graphics/pokemon/solkoa/footprint.png", ".1bpp");
+#endif //P_FOOTPRINTS
+#if OW_POKEMON_OBJECT_EVENTS
+const u32 gObjectEventPic_Solkoa[] = INCGFX_COMP("graphics/pokemon/solkoa/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
+#if OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
+const u16 gOverworldPalette_Solkoa[] = INCGFX_U16("graphics/pokemon/solkoa/overworld_normal.pal", ".gbapal");
+const u16 gShinyOverworldPalette_Solkoa[] = INCGFX_U16("graphics/pokemon/solkoa/overworld_shiny.pal", ".gbapal");
+#endif //OW_PKMN_OBJECTS_SHARE_PALETTES
+static const struct SpriteFrameImage sPicTable_Solkoa[] = {
+    overworld_ascending_frames(gObjectEventPic_Solkoa, 4, 4),
+};
+#endif //OW_POKEMON_OBJECT_EVENTS
+
 static const struct LevelUpMove sLeiliLevelUpLearnset[] = {
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
     LEVEL_UP_MOVE( 1, MOVE_STRING_SHOT),
@@ -2784,5 +2841,56 @@ static const struct LevelUpMove sAbyssaalLevelUpLearnset[] = {
     LEVEL_UP_MOVE(40, MOVE_DISCHARGE),
     LEVEL_UP_MOVE(45, MOVE_DARK_PULSE),
     LEVEL_UP_MOVE(50, MOVE_THUNDERBOLT),
+    LEVEL_UP_END
+};
+static const struct LevelUpMove sGezeitoraLevelUpLearnset[] = {
+    LEVEL_UP_MOVE( 0, MOVE_DRAGON_DANCE),
+    LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+    LEVEL_UP_MOVE( 1, MOVE_WITHDRAW),
+    LEVEL_UP_MOVE( 1, MOVE_WATER_GUN),
+    LEVEL_UP_MOVE( 4, MOVE_DRAGON_BREATH),
+    LEVEL_UP_MOVE( 8, MOVE_AQUA_JET),
+    LEVEL_UP_MOVE(12, MOVE_TWISTER),
+    LEVEL_UP_MOVE(16, MOVE_BUBBLE_BEAM),
+    LEVEL_UP_MOVE(20, MOVE_DRAGON_TAIL),
+    LEVEL_UP_MOVE(25, MOVE_RAIN_DANCE),
+    LEVEL_UP_MOVE(35, MOVE_WATER_PULSE),
+    LEVEL_UP_MOVE(40, MOVE_DRAGON_CLAW),
+    LEVEL_UP_MOVE(45, MOVE_HYDRO_PUMP),
+    LEVEL_UP_MOVE(50, MOVE_DRAGON_PULSE),
+    LEVEL_UP_END
+};
+static const struct LevelUpMove sSelenaraLevelUpLearnset[] = {
+    LEVEL_UP_MOVE( 0, MOVE_CONFUSE_RAY),
+    LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+    LEVEL_UP_MOVE( 1, MOVE_BABY_DOLL_EYES),
+    LEVEL_UP_MOVE( 1, MOVE_FAIRY_WIND),
+    LEVEL_UP_MOVE( 4, MOVE_ASTONISH),
+    LEVEL_UP_MOVE( 8, MOVE_DISARMING_VOICE),
+    LEVEL_UP_MOVE(12, MOVE_SHADOW_SNEAK),
+    LEVEL_UP_MOVE(16, MOVE_SWEET_KISS),
+    LEVEL_UP_MOVE(20, MOVE_HEX),
+    LEVEL_UP_MOVE(25, MOVE_DRAINING_KISS),
+    LEVEL_UP_MOVE(35, MOVE_DAZZLING_GLEAM),
+    LEVEL_UP_MOVE(40, MOVE_SHADOW_BALL),
+    LEVEL_UP_MOVE(45, MOVE_MOONBLAST),
+    LEVEL_UP_MOVE(50, MOVE_PHANTOM_FORCE),
+    LEVEL_UP_END
+};
+static const struct LevelUpMove sSolkoaLevelUpLearnset[] = {
+    LEVEL_UP_MOVE( 0, MOVE_IRON_DEFENSE),
+    LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+    LEVEL_UP_MOVE( 1, MOVE_GROWL),
+    LEVEL_UP_MOVE( 1, MOVE_EMBER),
+    LEVEL_UP_MOVE( 4, MOVE_METAL_CLAW),
+    LEVEL_UP_MOVE( 8, MOVE_FLAME_WHEEL),
+    LEVEL_UP_MOVE(12, MOVE_BULLET_PUNCH),
+    LEVEL_UP_MOVE(16, MOVE_FIRE_FANG),
+    LEVEL_UP_MOVE(20, MOVE_IRON_HEAD),
+    LEVEL_UP_MOVE(25, MOVE_WILL_O_WISP),
+    LEVEL_UP_MOVE(35, MOVE_FLAMETHROWER),
+    LEVEL_UP_MOVE(40, MOVE_FLASH_CANNON),
+    LEVEL_UP_MOVE(45, MOVE_FLARE_BLITZ),
+    LEVEL_UP_MOVE(50, MOVE_HEAVY_SLAM),
     LEVEL_UP_END
 };

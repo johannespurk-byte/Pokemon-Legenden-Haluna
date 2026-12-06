@@ -1,5 +1,10 @@
 HalunaRoute7_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, HalunaRoute7_OnTransition
 	.byte 0
+
+HalunaRoute7_OnTransition:
+	call HalunaStory_Route7_Guardian
+	end
 
 HalunaRoute7_EventScript_Sign::
 	msgbox HalunaRoute7_Text_Sign, MSGBOX_SIGN

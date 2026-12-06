@@ -661,6 +661,9 @@ GOALS = [
     ("Tourney 20: Falko and Rocco beaten in Falltop", lambda s, m: s.var("VAR_HALUNA_TOURNEY") >= 2),
     ("Tourney 21: Selene and Perla beaten in Pearlton", lambda s, m: s.var("VAR_HALUNA_TOURNEY") >= 3),
     ("Tourney 21: Shiny Charm", lambda s, m: "ITEM_SHINY_CHARM" in s.items),
+    ("Guardians 22: Gezeitora at the Coral Reef", lambda s, m: "FLAG_HALUNA_MET_GEZEITORA" in s.flags),
+    ("Guardians 22: Selenara in Moon Grotto", lambda s, m: "FLAG_HALUNA_MET_SELENARA" in s.flags),
+    ("Guardians 22: Solkoa on Route 7", lambda s, m: "FLAG_HALUNA_MET_SOLKOA" in s.flags),
     ("Battle Tree: battle room (post-game)", lambda s, m: "MAP_HALUNA_KAMPFBAUM_RAUM" in m),
 ]
 

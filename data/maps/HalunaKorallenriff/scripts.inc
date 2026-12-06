@@ -1,5 +1,10 @@
 HalunaKorallenriff_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, HalunaKorallenriff_OnTransition
 	.byte 0
+
+HalunaKorallenriff_OnTransition:
+	call HalunaStory_Korallenriff_Guardian
+	end
 
 HalunaKorallenriff_EventScript_Sign::
 	msgbox HalunaKorallenriff_Text_Sign, MSGBOX_SIGN

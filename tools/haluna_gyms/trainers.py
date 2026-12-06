@@ -12,9 +12,18 @@ Run from the repository root:  python3 tools/haluna_gyms/trainers.py
 """
 import os
 import re
+import sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 PARTY = os.path.join(ROOT, "src", "data", "trainers.party")
+sys.path.insert(0, os.path.join(ROOT, "tools", "haluna_mons"))
+from species2 import THIRD  # noqa: E402  (second stage -> (level, third stage))
+
+
+def evolved(species, level):
+    """A Haluna second stage at or above its evolution level is shown as its third stage."""
+    lv, third = THIRD.get(species, (None, None))
+    return third if lv is not None and level >= lv else species
 
 
 def trainer(name, cls, pic, gender, music, mons, items=None, ai="Basic Trainer"):
@@ -24,7 +33,7 @@ def trainer(name, cls, pic, gender, music, mons, items=None, ai="Basic Trainer")
     head += ["Double Battle: No", f"AI: {ai}", ""]
     body = []
     for species, level, *rest in mons:
-        line = species + (f" @ {rest[0]}" if rest else "")
+        line = evolved(species, level) + (f" @ {rest[0]}" if rest else "")
         body += [line, f"Level: {level}", "IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe", ""]
     return "\n".join(head + body)
 

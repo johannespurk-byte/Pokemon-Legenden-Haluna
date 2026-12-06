@@ -6,9 +6,11 @@ teachable moves, evolution (level, species) or None, dex text EN / DE (4 lines e
 """
 
 
-def S(name, types, stats, abil, cat, cat_de, h, w, color, eggs, cry, growth, catch, models, evo, en, de, female=50):
+def S(name, types, stats, abil, cat, cat_de, h, w, color, eggs, cry, growth, catch, models, evo, en, de, female=50,
+      legend=False, elevation=0):
     return dict(name=name, types=types, stats=stats, abil=abil, cat=cat, cat_de=cat_de, h=h, w=w, color=color,
-                eggs=eggs, cry=cry, growth=growth, catch=catch, models=models, evo=evo, en=en, de=de, female=female)
+                eggs=eggs, cry=cry, growth=growth, catch=catch, models=models, evo=evo, en=en, de=de, female=female,
+                legend=legend, elevation=elevation)
 
 
 SPECIES = [
@@ -237,7 +239,11 @@ def up(stats):
     return tuple(v + (12 if i in best else 5) for i, v in enumerate(stats))
 
 
+THIRD = {}   # second stage -> (level, third stage), read by tools/haluna_gyms/trainers.py
+
+
 def S3(name, base, level, cat, cat_de, h, w, color, cry, models, en, de, types=None, abil=None):
+    THIRD[base] = (level, name)
     b = STARTER_BASE.get(base) or next(s for s in SPECIES if s['name'] == base)
     if base not in STARTER_BASE:
         b['evo'] = (level, name.upper())        # the second stage now evolves too
@@ -330,4 +336,27 @@ SPECIES += [
     S3('Abyssaal', 'Nachtaal', 46, 'Abyss Eel', 'Tiefseeaal', 34, 1200, 'BLACK', 'EELEKTROSS', ['EELEKTROSS', 'LANTURN'],
        ["It lives in the deepest trench of", "the Haluna sea. Its glowing lure", "draws curious Pokemon close before", "its jaws snap shut."],
        ["Es lebt im tiefsten Graben des", "Haluna-Meers. Sein leuchtender Köder", "lockt neugierige Pokemon nah heran,", "bevor sein Maul zuschnappt."]),
+]
+
+
+# ------------------------------------------------------------------ the three legendary guardians (mons5.py)
+def LEG(name, types, stats, abil, cat, cat_de, h, w, color, cry, models, en, de, elevation=0):
+    return S(name, types, stats, abil, cat, cat_de, h, w, color, ('NO_EGGS_DISCOVERED', 'NO_EGGS_DISCOVERED'), cry,
+             'SLOW', 3, models, None, en, de, female=None, legend=True, elevation=elevation)
+
+
+LEGENDS = ['GEZEITORA', 'SELENARA', 'SOLKOA']
+SPECIES += [
+    LEG('Gezeitora', ('WATER', 'DRAGON'), (100, 90, 100, 100, 115, 95), ('DRIZZLE', 'DRIZZLE', 'SWIFT_SWIM'),
+        'Tide', 'Gezeiten', 52, 2100, 'BLUE', 'MILOTIC', ['KYOGRE', 'DRAGONITE'],
+        ["The guardian of the tides. The Tide", "Stone on its brow pulls the sea in", "and out. When it sleeps too long,", "the reefs of Haluna run dry."],
+        ["Der Wächter der Gezeiten. Der Stein", "auf seiner Stirn zieht das Meer hin", "und her. Schläft es zu lange,", "fallen Halunas Riffe trocken."]),
+    LEG('Selenara', ('FAIRY', 'GHOST'), (90, 65, 90, 110, 130, 115), ('MISTY_SURGE', 'MISTY_SURGE', 'CURSED_BODY'),
+        'Moon Moth', 'Mondmotte', 18, 120, 'PURPLE', 'CRESSELIA', ['LUNALA', 'CRESSELIA'],
+        ["It came down from the moon long", "ago. On full-moon nights it flies", "over the islands and leads the", "souls of the lost back home."],
+        ["Es kam einst vom Mond herab. In", "Vollmondnächten fliegt es über die", "Inseln und führt die Seelen der", "Verirrten heim."], elevation=6),
+    LEG('Solkoa', ('FIRE', 'STEEL'), (105, 130, 115, 85, 80, 85), ('DROUGHT', 'DROUGHT', 'FLASH_FIRE'),
+        'Sun Ram', 'Sonnenwidder', 21, 3400, 'BROWN', 'HEATRAN', ['HEATRAN', 'ARCANINE'],
+        ["The guardian of the sun. Each", "morning its sun disc lights up and", "wakes the islands. Its bronze body", "never cools, not even at night."],
+        ["Der Wächter der Sonne. Jeden Morgen", "leuchtet seine Sonnenscheibe auf und", "weckt die Inseln. Sein Bronzekörper", "kühlt nie ab, nicht mal nachts."]),
 ]

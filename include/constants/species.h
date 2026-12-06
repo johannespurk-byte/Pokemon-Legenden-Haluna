@@ -1778,6 +1778,9 @@ enum __attribute__((packed)) Species
     SPECIES_HAHNKRIEGER,
     SPECIES_GORILLANA,
     SPECIES_ABYSSAAL,
+    SPECIES_GEZEITORA,
+    SPECIES_SELENARA,
+    SPECIES_SOLKOA,
     // Haluna wild (gen_species.py) end
     SPECIES_CUSTOM_END,
 

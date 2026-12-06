@@ -44,6 +44,7 @@ Die Story wird Kapitel für Kapitel eingebaut. Fortschritt steht in `VAR_HALUNA_
 | 19 (Post-Game) | Palmenhain | „Turnier der Inselkönige“: Nach der Schatzsuche lädt Silas dich ein. Koralia und Sandro kämpfen nacheinander gegen dich, ohne Heilpause (Lv. 76–78). Belohnung: 3 Sonderbonbons. `VAR_HALUNA_TOURNEY` 0 → 1. | gebaut |
 | 20 (Post-Game) | Fallhöhe | Runde zwei: Falko und Rocco direkt hintereinander (Lv. 77–79). Belohnung: 3 Silberkronkorken. 1 → 2. | gebaut |
 | 21 (Post-Game) | Perlendorf | Finale: Selene und Perla (Lv. 78–80). Wer alle sechs Könige besiegt, erhält die „Krone aller Inseln“: Schillerpin und Meisterball. Abschluss der Post-Game-Story. 2 → 3. | gebaut |
+| 22 (Post-Game) | Korallenriff / Mondgrotte / Route 7 | „Die Inselwächter“: Nach dem Turnier sieht Selene drei Lichter in den Sternen. Die drei Wächter von Haluna warten, in beliebiger Reihenfolge: Gezeitora auf der Sandbank im Korallenriff, Selenara auf der Insel im Mondsee, Solkoa im versteckten Wüstental auf Route 7 (je Lv. 75). `FLAG_HALUNA_MET_GEZEITORA` / `_SELENARA` / `_SOLKOA`. | gebaut |
 
 ## Kampfbaum (Post-Game)
 
@@ -91,7 +92,7 @@ Wilde Pokémon laufen sichtbar herum (Overworld-Begegnungen der Expansion, `src/
 
 ## Grafiken der Haluna-Pokémon
 
-Alle 84 Haluna-Pokémon zeichnet `tools/haluna_mons/draw.py` mit der Pixel-Engine `tools/haluna_mons/engine.py` (Front mit 2 Bildern, Rücken, Icon, Overworld). Die Engine schattiert seit dem Update schöner:
+Alle 87 Haluna-Pokémon zeichnet `tools/haluna_mons/draw.py` mit der Pixel-Engine `tools/haluna_mons/engine.py` (Front mit 2 Bildern, Rücken, Icon, Overworld). Die Engine schattiert seit dem Update schöner:
 
 - **Farbige Umrisse:** Auf der Lichtseite oben links nimmt der Umriss die dunkle Farbe des Körperteils an, auf der Schattenseite bleibt er dunkel.
 - **Gen-3-Stil wie in Rubin/Saphir/Smaragd:** Kein Raster-Muster mehr, sondern klare Farbflächen. Runde Körperteile werden wie Kugeln schattiert: Licht kommt von oben links, der Schatten liegt als gebogene Sichel unten rechts.
@@ -102,6 +103,22 @@ Alle 84 Haluna-Pokémon zeichnet `tools/haluna_mons/draw.py` mit der Pixel-Engin
 - Keine neuen Palettenfarben, Größen und Positionen unverändert. Vergleich aller 56, jeweils links alt und rechts neu:
 
 ![Gen-3-Stil](haluna_mons_gen3_stil.png)
+
+## Legendäre Inselwächter
+
+Haluna hat drei eigene Legendäre (`tools/haluna_mons/mons5.py`, Daten in `species2.py`). Sie stehen am Ende des Haluna-Dex, sind geschlechtslos, haben 3 perfekte DVs und einen Basiswert von 600.
+
+| Wächter | Typ | Fähigkeiten | Fundort |
+|---|---|---|---|
+| Gezeitora – Seeschlange mit dem Gezeitenstein auf der Stirn | Wasser/Drache | Niesel, versteckt Wassertempo | Sandbank im Korallenriff |
+| Selenara – Mondmotte mit Sichelflügeln, schwebt im Kampf | Fee/Geist | Nebelfeld, versteckt Tastfluch | Insel im Mondsee der Mondgrotte |
+| Solkoa – Bronzewidder mit Sonnenscheibe | Feuer/Stahl | Dürre, versteckt Feuerfänger | Wüstental auf Route 7 |
+
+- Freigeschaltet nach dem Turnier der Inselkönige (Kapitel 22). Selene verrät dann die drei Orte.
+- Wer flieht, kann es später erneut versuchen. Erst nach Fangen oder Besiegen verschwindet der Wächter.
+- Test: Der Post-Game-Pilot kämpft gegen alle drei, und der Durchspiel-Checker prüft die drei Begegnungen.
+
+![Inselwächter](haluna_legendaere.png)
 
 ## Dritte Entwicklungsstufen
 
@@ -120,7 +137,7 @@ Alle 28 Haluna-Familien haben jetzt eine dritte Stufe (`tools/haluna_mons/mons4.
 | Staubspuk → Sandpharao, Duendrache → Wuestenwyrm | 50 |
 
 - Neue Arten und Dex-Nummern stehen hinten, damit alte Spielstände passen. Im Haluna-Dex steht jede dritte Stufe direkt hinter ihrer zweiten.
-- Trainer: 103 Pokémon in `src/data/trainers.party`, die auf ihrem Level schon entwickelt wären, sind jetzt die dritte Stufe.
+- Trainer: 103 Pokémon, die auf ihrem Level schon entwickelt wären, sind jetzt die dritte Stufe. Das macht der Trainer-Generator selbst (`evolved()` in `tools/haluna_gyms/trainers.py`), damit es beim Neuschreiben der Teams erhalten bleibt.
 - Die Rivalen-Teams nutzen die Starter-Endstufen (`src/haluna_starters.c`).
 - Vergleich: jeweils Stufe 2, dann Stufe 3 von vorne, von hinten und als Shiny.
 

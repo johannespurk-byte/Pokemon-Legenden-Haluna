@@ -1,0 +1,11 @@
+HalunaStory_Guardian_Text_Vision
+SELENE: …Warte. Die Sterne bewegen sich.\pDrei Lichter: die Gezeiten, der Mond und die Sonne. Die Wächter von HALUNA sind erwacht, um den neuen König zu treffen.\pDie Gezeiten ruhen auf einer Sandbank am KORALLENRIFF. Der Mond wartet auf der Insel im See der MONDGROTTE.\pUnd die Sonne brennt in einem versteckten Tal der Wüste auf ROUTE 7.\pGeh zu ihnen, {PLAYER}. Sie wollen deine Stärke sehen.
+
+HalunaStory_Guardian_Text_Tide
+Das Meer weicht von der Sandbank zurück…\pDer Stein auf seiner Stirn leuchtet wie die steigende Flut!
+
+HalunaStory_Guardian_Text_Moon
+Mondlicht fällt auf den See, selbst tief in der Höhle…\pSeine Sichelflügel glänzen silbern!
+
+HalunaStory_Guardian_Text_Sun
+Die Wüstenluft flimmert vor Hitze…\pDie Sonnenscheibe zwischen seinen Hörnern lodert auf!

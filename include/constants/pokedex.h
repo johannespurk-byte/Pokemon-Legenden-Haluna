@@ -1126,13 +1126,16 @@ enum NationalDexOrder
     NATIONAL_DEX_HAHNKRIEGER,
     NATIONAL_DEX_GORILLANA,
     NATIONAL_DEX_ABYSSAAL,
+    NATIONAL_DEX_GEZEITORA,
+    NATIONAL_DEX_SELENARA,
+    NATIONAL_DEX_SOLKOA,
     // Haluna wild (gen_species.py) end
 };
 
 #define JOHTO_DEX_COUNT     NATIONAL_DEX_CELEBI
 
 #if P_GEN_9_POKEMON == TRUE
-    #define NATIONAL_DEX_COUNT  NATIONAL_DEX_ABYSSAAL   // Haluna: its own Pokémon come after Pecharunt
+    #define NATIONAL_DEX_COUNT  NATIONAL_DEX_SOLKOA   // Haluna: its own Pokémon come after Pecharunt
 #elif P_GEN_9_CROSS_EVOS == TRUE
     #define NATIONAL_DEX_COUNT  NATIONAL_DEX_HYDRAPPLE
 #elif P_PALDEAN_FORMS == TRUE
@@ -1261,6 +1264,9 @@ enum NationalDexOrder
     F(AALI) \
     F(NACHTAAL) \
     F(ABYSSAAL) \
+    F(GEZEITORA) \
+    F(SELENARA) \
+    F(SOLKOA) \
     F(KORALLINA) \
     F(TREECKO) \
     F(GROVYLE) \

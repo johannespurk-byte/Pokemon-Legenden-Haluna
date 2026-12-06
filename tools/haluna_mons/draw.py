@@ -16,8 +16,9 @@ import mons2  # noqa: E402
 import mons3  # noqa: E402
 import details  # noqa: E402,F401  (hand-placed details on top of mons2/mons3)
 import mons4  # noqa: E402  (third stages)
+import mons5  # noqa: E402  (legendary guardians)
 
-ALL = mons.MONS + mons2.MONS2 + mons3.MONS3 + mons4.MONS4
+ALL = mons.MONS + mons2.MONS2 + mons3.MONS3 + mons4.MONS4 + mons5.MONS5
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 GFX = os.path.join(ROOT, 'graphics', 'pokemon')
