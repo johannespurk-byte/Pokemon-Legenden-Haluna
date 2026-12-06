@@ -14,6 +14,7 @@ HalunaSternenatoll_Mart_EventScript_Clerk::
 	.align 2
 HalunaSternenatoll_Mart_Items:
 	.2byte ITEM_ULTRA_BALL
+	.2byte ITEM_ISLAND_BALL
 	.2byte ITEM_DUSK_BALL
 	.2byte ITEM_QUICK_BALL
 	.2byte ITEM_TIMER_BALL
@@ -47,6 +48,9 @@ HalunaSternenatoll_Mart_EventScript_Stall::
 
 	.align 2
 HalunaSternenatoll_Mart_StallItems:
+	.2byte ITEM_SURF_BALL
+	.2byte ITEM_LAVA_BALL
+	.2byte ITEM_TIKI_BALL
 	.2byte ITEM_DAWN_STONE
 	.2byte ITEM_ICE_STONE
 	.2byte ITEM_DRAGON_SCALE

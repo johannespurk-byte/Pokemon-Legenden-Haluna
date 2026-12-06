@@ -606,6 +606,11 @@ enum
 #define OBJ_EVENT_PAL_TAG_BALL_BEAST              0x1169
 // Gen VIII
 #define OBJ_EVENT_PAL_TAG_BALL_STRANGE            0x116A
+// Haluna
+#define OBJ_EVENT_PAL_TAG_BALL_ISLAND               0x116B
+#define OBJ_EVENT_PAL_TAG_BALL_SURF                 0x116C
+#define OBJ_EVENT_PAL_TAG_BALL_LAVA                 0x116D
+#define OBJ_EVENT_PAL_TAG_BALL_TIKI                 0x116E
 #endif //OW_FOLLOWERS_POKEBALLS
 // Used as a placeholder follower graphic
 #define OBJ_EVENT_PAL_TAG_SUBSTITUTE              0x7611

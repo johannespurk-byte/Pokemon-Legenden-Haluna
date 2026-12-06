@@ -15,6 +15,7 @@ HalunaAschental_Mart_EventScript_Clerk::
 HalunaAschental_Mart_Items:
 	.2byte ITEM_POKE_BALL
 	.2byte ITEM_GREAT_BALL
+	.2byte ITEM_ISLAND_BALL
 	.2byte ITEM_POTION
 	.2byte ITEM_SUPER_POTION
 	.2byte ITEM_ANTIDOTE
@@ -47,6 +48,7 @@ HalunaAschental_Mart_EventScript_Stall::
 	.align 2
 HalunaAschental_Mart_StallItems:
 	.2byte ITEM_HEAL_BALL
+	.2byte ITEM_LAVA_BALL
 	.2byte ITEM_RAWST_BERRY
 	.2byte ITEM_CHESTO_BERRY
 	pokemartlistend

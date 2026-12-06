@@ -15,6 +15,7 @@ HalunaDuenenposten_Mart_EventScript_Clerk::
 HalunaDuenenposten_Mart_Items:
 	.2byte ITEM_GREAT_BALL
 	.2byte ITEM_ULTRA_BALL
+	.2byte ITEM_ISLAND_BALL
 	.2byte ITEM_SUPER_POTION
 	.2byte ITEM_HYPER_POTION
 	.2byte ITEM_FULL_HEAL
@@ -45,6 +46,7 @@ HalunaDuenenposten_Mart_EventScript_Stall::
 	.align 2
 HalunaDuenenposten_Mart_StallItems:
 	.2byte ITEM_DUSK_BALL
+	.2byte ITEM_TIKI_BALL
 	.2byte ITEM_SUN_STONE
 	.2byte ITEM_THUNDER_STONE
 	.2byte ITEM_SITRUS_BERRY

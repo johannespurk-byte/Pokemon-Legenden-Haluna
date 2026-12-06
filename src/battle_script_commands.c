@@ -7979,6 +7979,25 @@ static void ComputeBallData(u32 wildMonBattler, u32 playerBattler, struct BallDa
         ball->multiplier = 410;
         ball->divider = 4096;
         break;
+    // Haluna balls
+    case BALL_ISLAND:
+        if (gSpeciesInfo[battleMon->species].natDexNum >= NATIONAL_DEX_KOKOLU)
+            ball->multiplier = 350;
+        break;
+    case BALL_SURF:
+        if (gIsFishingEncounter || gIsSurfingEncounter
+            || gBattleEnvironment == BATTLE_ENVIRONMENT_SAND || gBattleEnvironment == BATTLE_ENVIRONMENT_WATER
+            || gBattleEnvironment == BATTLE_ENVIRONMENT_POND || gBattleEnvironment == BATTLE_ENVIRONMENT_UNDERWATER)
+            ball->multiplier = 350;
+        break;
+    case BALL_LAVA:
+        if (IS_BATTLER_ANY_TYPE(wildMonBattler, TYPE_FIRE, TYPE_ROCK, TYPE_GROUND))
+            ball->multiplier = 350;
+        break;
+    case BALL_TIKI:
+        if (IS_BATTLER_ANY_TYPE(wildMonBattler, TYPE_GHOST, TYPE_GRASS))
+            ball->multiplier = 350;
+        break;
     default:
         break;
     }

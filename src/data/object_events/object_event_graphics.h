@@ -455,6 +455,10 @@ const u32 gObjectEventPic_FriendBall[] = INCGFX_U32("graphics/object_events/pics
 const u32 gObjectEventPic_MoonBall[] = INCGFX_U32("graphics/object_events/pics/misc/ball_moon.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u32 gObjectEventPic_SportBall[] = INCGFX_U32("graphics/object_events/pics/misc/ball_sport.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u32 gObjectEventPic_DreamBall[] = INCGFX_U32("graphics/object_events/pics/misc/ball_dream.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u32 gObjectEventPic_IslandBall[] = INCGFX_U32("graphics/object_events/pics/misc/ball_island.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u32 gObjectEventPic_SurfBall[] = INCGFX_U32("graphics/object_events/pics/misc/ball_surf.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u32 gObjectEventPic_LavaBall[] = INCGFX_U32("graphics/object_events/pics/misc/ball_lava.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u32 gObjectEventPic_TikiBall[] = INCGFX_U32("graphics/object_events/pics/misc/ball_tiki.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u32 gObjectEventPic_BeastBall[] = INCGFX_U32("graphics/object_events/pics/misc/ball_beast.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u32 gObjectEventPic_StrangeBall[] = INCGFX_U32("graphics/object_events/pics/misc/ball_strange.png", ".4bpp", "-mwidth 2 -mheight 4");
 #endif //OW_FOLLOWERS_POKEBALLS
@@ -491,6 +495,10 @@ const u16 gObjectEventPal_SportBall[] = INCGFX_U16("graphics/object_events/pics/
 // Gen V
 const u16 gObjectEventPal_DreamBall[] = INCGFX_U16("graphics/object_events/pics/misc/ball_dream.png", ".gbapal");
 // Gen VII
+const u16 gObjectEventPal_IslandBall[] = INCGFX_U16("graphics/object_events/pics/misc/ball_island.png", ".gbapal");
+const u16 gObjectEventPal_SurfBall[] = INCGFX_U16("graphics/object_events/pics/misc/ball_surf.png", ".gbapal");
+const u16 gObjectEventPal_LavaBall[] = INCGFX_U16("graphics/object_events/pics/misc/ball_lava.png", ".gbapal");
+const u16 gObjectEventPal_TikiBall[] = INCGFX_U16("graphics/object_events/pics/misc/ball_tiki.png", ".gbapal");
 const u16 gObjectEventPal_BeastBall[] = INCGFX_U16("graphics/object_events/pics/misc/ball_beast.png", ".gbapal");
 // Gen VIII
 const u16 gObjectEventPal_StrangeBall[] = INCGFX_U16("graphics/object_events/pics/misc/ball_strange.png", ".gbapal");

@@ -15,6 +15,7 @@ HalunaBluetenhain_Mart_EventScript_Clerk::
 HalunaBluetenhain_Mart_Items:
 	.2byte ITEM_GREAT_BALL
 	.2byte ITEM_ULTRA_BALL
+	.2byte ITEM_ISLAND_BALL
 	.2byte ITEM_HEAL_BALL
 	.2byte ITEM_SUPER_POTION
 	.2byte ITEM_HYPER_POTION
@@ -45,6 +46,7 @@ HalunaBluetenhain_Mart_EventScript_Stall::
 	.align 2
 HalunaBluetenhain_Mart_StallItems:
 	.2byte ITEM_NEST_BALL
+	.2byte ITEM_TIKI_BALL
 	.2byte ITEM_SHINY_STONE
 	.2byte ITEM_PECHA_BERRY
 	.2byte ITEM_LUM_BERRY

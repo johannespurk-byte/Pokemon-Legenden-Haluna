@@ -15,6 +15,7 @@ Run from the repository root:  python3 tools/haluna_test/run_trial_test.py
 ("--pilot dexgoals" checks Professor Marino's catch goal rewards.)
 ("--pilot lab" plays the starter scene: Jonah gets his starter from the professor and battles.)
 ("--pilot owe" checks wild Pokemon forms and overworld notice cries on Route 1.)
+("--pilot balls" throws the four Haluna balls and checks the caught Pokemon are in them.)
 """
 import os
 import re

@@ -1214,6 +1214,18 @@ static const struct SpriteFrameImage sPicTable_Ball_BEAST[] = {
 static const struct SpriteFrameImage sPicTable_Ball_STRANGE[] = {
     POKEBALL_PIC_FRAMES(Strange),
 };
+static const struct SpriteFrameImage sPicTable_Ball_ISLAND[] = {
+    POKEBALL_PIC_FRAMES(Island),
+};
+static const struct SpriteFrameImage sPicTable_Ball_SURF[] = {
+    POKEBALL_PIC_FRAMES(Surf),
+};
+static const struct SpriteFrameImage sPicTable_Ball_LAVA[] = {
+    POKEBALL_PIC_FRAMES(Lava),
+};
+static const struct SpriteFrameImage sPicTable_Ball_TIKI[] = {
+    POKEBALL_PIC_FRAMES(Tiki),
+};
 #endif //OW_FOLLOWERS_POKEBALLS
 
 static const struct SpriteFrameImage sPicTable_DeoxysOld[] = {

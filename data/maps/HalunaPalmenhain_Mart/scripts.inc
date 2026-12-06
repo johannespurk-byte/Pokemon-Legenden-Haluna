@@ -14,6 +14,7 @@ HalunaPalmenhain_Mart_EventScript_Clerk::
 	.align 2
 HalunaPalmenhain_Mart_Items:
 	.2byte ITEM_POKE_BALL
+	.2byte ITEM_ISLAND_BALL
 	.2byte ITEM_NET_BALL
 	.2byte ITEM_POTION
 	.2byte ITEM_ANTIDOTE
@@ -43,6 +44,7 @@ HalunaPalmenhain_Mart_EventScript_Stall::
 
 	.align 2
 HalunaPalmenhain_Mart_StallItems:
+	.2byte ITEM_SURF_BALL
 	.2byte ITEM_WATER_STONE
 	.2byte ITEM_ORAN_BERRY
 	.2byte ITEM_PECHA_BERRY

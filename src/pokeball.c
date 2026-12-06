@@ -77,6 +77,10 @@ static enum PokeBall GetBattlerPokeballItemId(enum BattlerId battler);
 #define GFX_TAG_PARK_BALL    55025
 #define GFX_TAG_BEAST_BALL   55026
 #define GFX_TAG_CHERISH_BALL 55027
+#define GFX_TAG_ISLAND_BALL 55028
+#define GFX_TAG_SURF_BALL 55029
+#define GFX_TAG_LAVA_BALL 55030
+#define GFX_TAG_TIKI_BALL 55031
 
 static const struct OamData sBallOamData =
 {
@@ -378,6 +382,30 @@ const struct PokeBallSprite gPokeBalls[POKEBALL_COUNT] =
     {
         POKE_BALL_SPRITE(GFX_TAG_CHERISH_BALL, gBallGfx_Cherish, gBallPal_Cherish),
         .itemId = ITEM_CHERISH_BALL,
+    },
+
+    [BALL_ISLAND] =
+    {
+        POKE_BALL_SPRITE(GFX_TAG_ISLAND_BALL, gBallGfx_Island, gBallPal_Island),
+        .itemId = ITEM_ISLAND_BALL,
+    },
+
+    [BALL_SURF] =
+    {
+        POKE_BALL_SPRITE(GFX_TAG_SURF_BALL, gBallGfx_Surf, gBallPal_Surf),
+        .itemId = ITEM_SURF_BALL,
+    },
+
+    [BALL_LAVA] =
+    {
+        POKE_BALL_SPRITE(GFX_TAG_LAVA_BALL, gBallGfx_Lava, gBallPal_Lava),
+        .itemId = ITEM_LAVA_BALL,
+    },
+
+    [BALL_TIKI] =
+    {
+        POKE_BALL_SPRITE(GFX_TAG_TIKI_BALL, gBallGfx_Tiki, gBallPal_Tiki),
+        .itemId = ITEM_TIKI_BALL,
     },
 };
 

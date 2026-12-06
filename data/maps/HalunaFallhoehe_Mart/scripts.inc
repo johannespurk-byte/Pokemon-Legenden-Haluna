@@ -15,6 +15,7 @@ HalunaFallhoehe_Mart_EventScript_Clerk::
 HalunaFallhoehe_Mart_Items:
 	.2byte ITEM_POKE_BALL
 	.2byte ITEM_GREAT_BALL
+	.2byte ITEM_ISLAND_BALL
 	.2byte ITEM_NET_BALL
 	.2byte ITEM_SUPER_POTION
 	.2byte ITEM_ANTIDOTE
@@ -46,6 +47,7 @@ HalunaFallhoehe_Mart_EventScript_Stall::
 	.align 2
 HalunaFallhoehe_Mart_StallItems:
 	.2byte ITEM_QUICK_BALL
+	.2byte ITEM_TIKI_BALL
 	.2byte ITEM_LEAF_STONE
 	.2byte ITEM_CHERI_BERRY
 	pokemartlistend

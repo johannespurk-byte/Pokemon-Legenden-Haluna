@@ -109,3 +109,7 @@ ITEM_TM_SANDSTORM	Ein Sandsturm, der\n5 Runden lang\nSchaden anrichtet.
 ITEM_TM_DOUBLE_TEAM	Erzeugt Trugbilder\nund erhöht so den\nFluchtwert.
 ITEM_TM_FOCUS_PUNCH	Stark, scheitert\naber bei einem\nTreffer zuvor.
 ITEM_BUG_TERA_SHARD	Ändert den Tera-\nTyp eines Pokémon\nin den des Stücks.
+ITEM_ISLAND_BALL	Ein Ball aus Haluna.\nGut bei POKéMON\naus Haluna.
+ITEM_SURF_BALL	Gut auf dem Meer,\nam Strand und an\nTeichen.
+ITEM_LAVA_BALL	In Lava gehärtet.\nGut bei FEUER,\nGESTEIN und BODEN.
+ITEM_TIKI_BALL	Von Inselgeistern\ngeschnitzt. Gut bei\nGEIST und PFLANZE.

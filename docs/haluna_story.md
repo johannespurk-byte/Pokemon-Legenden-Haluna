@@ -201,6 +201,26 @@ Während ein Text im Feld erscheint, plappert die sprechende Figur (`src/haluna_
 - **Benannte Sprecher:** Beginnt eine Textseite mit „NAME:“ (z. B. „JONAH:“, „MARINA:“, „ROTOM:“), spricht diese Person mit ihrer eigenen Stimme, auch in Szenen, in denen du jemand anderen angesprochen hast. Die Tabelle erzeugt `voice.py` aus allen Haluna-Texten; das Geschlecht kommt aus den Trainerdaten.
 - Schilder und Pokémon plappern nicht; Erzähltexte ohne Person haben eine neutrale Stimme.
 
+## Haluna-Bälle
+
+Alle Bälle des Spiels sind im Haluna-Stil neu gezeichnet: Kampf-Sprite, Beutel-Icon und Folge-Ball kommen aus einem Generator (`python3 tools/haluna_balls/balls.py`). Jeder Ball hat eigene Farben und ein Insel-Motiv (Wellen, Blumenkette, Sonnenstrahlen, Lava-Adern, Tiki-Augen …). Die Wirkung der bekannten Bälle bleibt gleich.
+
+Dazu kommen vier eigene Bälle der Region (je 1.000 Pokédollar, Fangrate x3,5 unter ihrer Bedingung):
+
+| Ball | Im Spiel | Wirkt gut bei | Zu kaufen |
+|---|---|---|---|
+| Inselball | Island Ball | Pokémon aus Haluna (Kokolu bis Solkoa) | in jedem Haluna-Markt |
+| Brandungsball | Surf Ball | Begegnungen beim Surfen und Angeln, am Strand, an Teichen, unter Wasser | Inselstand Palmenhain, Sternhafen, Sternenatoll |
+| Lavaball | Lava Ball | Feuer-, Gestein- und Boden-Pokémon | Inselstand Aschental, Thermalstadt, Sternenatoll |
+| Tikiball | Tiki Ball | Geist- und Pflanzen-Pokémon | Inselstand Fallhöhe, Dünenposten, Blütenhain, Sternenatoll |
+
+- Code: `BALL_ISLAND` … `BALL_TIKI` in `include/constants/pokeball.h`, Fangrate in `ComputeBallData` (`src/battle_script_commands.c`).
+- Test: `python3 tools/haluna_test/run_trial_test.py --pilot balls` wirft jeden der vier Bälle mit R (zuletzt benutzter Ball) und prüft, dass das Pokémon im richtigen Ball landet.
+
+![Haluna-Bälle](haluna_baelle.png)
+
+![Würfe mit den neuen Bällen](haluna_baelle_wurf.png)
+
 ## Namen im Spiel (Englisch)
 
 Seit der Übersetzung ins Englische heißen Orte, Gruppen und Begriffe im Spiel so:
@@ -213,6 +233,7 @@ Seit der Übersetzung ins Englische heißen Orte, Gruppen und Begriffe im Spiel 
 | Nebelwaldinsel / Fallhöhe / Lianendorf / Dschungelruinen | Mistwood Isle / Falltop / Vineville / Jungle Ruins |
 | Sichelinsel / Dünenposten / Sternhafen / Salzhöhle | Sickle Isle / Dune Post / Starhaven / Salt Cave |
 | Himmelsinsel / Himmelspfad / Gipfelliga | Sky Isle / Sky Path / Summit League |
+| Inselball / Brandungsball / Lavaball / Tikiball | Island Ball / Surf Ball / Lava Ball / Tiki Ball |
 | Perlendorf / Mondgrotte / Blütenhain / Sturmfels / Glasstrand | Pearlton / Moon Grotto / Bloomgrove / Stormrock / Glass Beach |
 | Sternenatoll / Urzeitwald / Wächterschrein | Star Atoll / Primeval Forest / Guardian Shrine |
 | Team Ebbe / Ebbe-Rüpel / Admiralin Marina / Kapitän Grauwal | Team Ebb / Ebb Grunt / Admin Marina / Captain Graywhale |

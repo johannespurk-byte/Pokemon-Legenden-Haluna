@@ -1798,6 +1798,14 @@ const u32 gItemIcon_PokeVial[] = INCGFX_U32("graphics/items/icons/poke_vial.png"
 const u16 gItemIconPalette_PokeVial[] = INCGFX_U16("graphics/items/icon_palettes/poke_vial.pal", ".gbapal");
 const u32 gItemIcon_IslandPad[] = INCGFX_U32("graphics/items/icons/island_pad.png", ".4bpp.smol");   // Haluna
 const u16 gItemIconPalette_IslandPad[] = INCGFX_U16("graphics/items/icon_palettes/island_pad.pal", ".gbapal");
+const u32 gItemIcon_IslandBall[] = INCGFX_U32("graphics/items/icons/island_ball.png", ".4bpp.smol");   // Haluna
+const u16 gItemIconPalette_IslandBall[] = INCGFX_U16("graphics/items/icon_palettes/island_ball.pal", ".gbapal");
+const u32 gItemIcon_SurfBall[] = INCGFX_U32("graphics/items/icons/surf_ball.png", ".4bpp.smol");   // Haluna
+const u16 gItemIconPalette_SurfBall[] = INCGFX_U16("graphics/items/icon_palettes/surf_ball.pal", ".gbapal");
+const u32 gItemIcon_LavaBall[] = INCGFX_U32("graphics/items/icons/lava_ball.png", ".4bpp.smol");   // Haluna
+const u16 gItemIconPalette_LavaBall[] = INCGFX_U16("graphics/items/icon_palettes/lava_ball.pal", ".gbapal");
+const u32 gItemIcon_TikiBall[] = INCGFX_U32("graphics/items/icons/tiki_ball.png", ".4bpp.smol");   // Haluna
+const u16 gItemIconPalette_TikiBall[] = INCGFX_U16("graphics/items/icon_palettes/tiki_ball.pal", ".gbapal");
 
 const u32 gItemIcon_PrisonBottle[] = INCGFX_U32("graphics/items/icons/prison_bottle.png", ".4bpp.smol");
 const u16 gItemIconPalette_PrisonBottle[] = INCGFX_U16("graphics/items/icon_palettes/prison_bottle.pal", ".gbapal");

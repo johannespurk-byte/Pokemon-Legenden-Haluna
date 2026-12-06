@@ -609,6 +609,10 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
     {gObjectEventPal_BeastBall,             OBJ_EVENT_PAL_TAG_BALL_BEAST},
     // Gen VIII
     {gObjectEventPal_StrangeBall,           OBJ_EVENT_PAL_TAG_BALL_STRANGE},
+    {gObjectEventPal_IslandBall, OBJ_EVENT_PAL_TAG_BALL_ISLAND},
+    {gObjectEventPal_SurfBall, OBJ_EVENT_PAL_TAG_BALL_SURF},
+    {gObjectEventPal_LavaBall, OBJ_EVENT_PAL_TAG_BALL_LAVA},
+    {gObjectEventPal_TikiBall, OBJ_EVENT_PAL_TAG_BALL_TIKI},
 #endif //OW_FOLLOWERS_POKEBALLS
     {gObjectEventPal_Substitute,            OBJ_EVENT_PAL_TAG_SUBSTITUTE},
     {gObjectEventPaletteLight,              OBJ_EVENT_PAL_TAG_LIGHT},

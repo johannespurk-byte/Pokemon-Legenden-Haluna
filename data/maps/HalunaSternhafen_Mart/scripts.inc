@@ -15,6 +15,7 @@ HalunaSternhafen_Mart_EventScript_Clerk::
 HalunaSternhafen_Mart_Items:
 	.2byte ITEM_GREAT_BALL
 	.2byte ITEM_ULTRA_BALL
+	.2byte ITEM_ISLAND_BALL
 	.2byte ITEM_NET_BALL
 	.2byte ITEM_HYPER_POTION
 	.2byte ITEM_FULL_HEAL
@@ -45,6 +46,7 @@ HalunaSternhafen_Mart_EventScript_Stall::
 	.align 2
 HalunaSternhafen_Mart_StallItems:
 	.2byte ITEM_DIVE_BALL
+	.2byte ITEM_SURF_BALL
 	.2byte ITEM_LUXURY_BALL
 	.2byte ITEM_MOON_STONE
 	.2byte ITEM_LEPPA_BERRY

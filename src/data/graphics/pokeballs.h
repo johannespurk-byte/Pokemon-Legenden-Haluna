@@ -78,6 +78,14 @@ const u16 gBallPal_Park[] = INCGFX_U16("graphics/balls/park.png", ".gbapal");
 
 const u32 gBallGfx_Beast[] = INCGFX_U32("graphics/balls/beast.png", ".4bpp.smol");
 const u16 gBallPal_Beast[] = INCGFX_U16("graphics/balls/beast.png", ".gbapal");
+const u32 gBallGfx_Island[] = INCGFX_U32("graphics/balls/island.png", ".4bpp.smol");
+const u16 gBallPal_Island[] = INCGFX_U16("graphics/balls/island.png", ".gbapal");
+const u32 gBallGfx_Surf[] = INCGFX_U32("graphics/balls/surf.png", ".4bpp.smol");
+const u16 gBallPal_Surf[] = INCGFX_U16("graphics/balls/surf.png", ".gbapal");
+const u32 gBallGfx_Lava[] = INCGFX_U32("graphics/balls/lava.png", ".4bpp.smol");
+const u16 gBallPal_Lava[] = INCGFX_U16("graphics/balls/lava.png", ".gbapal");
+const u32 gBallGfx_Tiki[] = INCGFX_U32("graphics/balls/tiki.png", ".4bpp.smol");
+const u16 gBallPal_Tiki[] = INCGFX_U16("graphics/balls/tiki.png", ".gbapal");
 
 const u32 gBallGfx_Cherish[] = INCGFX_U32("graphics/balls/cherish.png", ".4bpp.smol");
 const u16 gBallPal_Cherish[] = INCGFX_U16("graphics/balls/cherish.png", ".gbapal");

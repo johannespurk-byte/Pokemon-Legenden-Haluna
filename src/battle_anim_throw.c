@@ -159,6 +159,10 @@ static const struct CaptureStar sCaptureStars[] =
 #define TAG_PARTICLES_PARK_BALL    65055
 #define TAG_PARTICLES_BEAST_BALL   65056
 #define TAG_PARTICLES_CHERISH_BALL 65057
+#define TAG_PARTICLES_ISLAND_BALL 65058
+#define TAG_PARTICLES_SURF_BALL 65059
+#define TAG_PARTICLES_LAVA_BALL 65060
+#define TAG_PARTICLES_TIKI_BALL 65061
 
 static const union AnimCmd sAnim_RegularBall[] =
 {
@@ -457,6 +461,38 @@ static const struct PokeBallParticles sBallParticles[POKEBALL_COUNT] =
         .openFadeColor = RGB(25, 4, 3),
         .animNums = 0,
         .particleAnimationFunc = MasterBallOpenParticleAnimation,
+    },
+
+    [BALL_ISLAND] =
+    {
+        POKE_BALL_ANIMATION(TAG_PARTICLES_ISLAND_BALL, gBattleAnimSpriteGfx_Particles, gBattleAnimSpritePal_CircleImpact),
+        .openFadeColor = RGB(0, 31, 28),
+        .animNums = 1,
+        .particleAnimationFunc = UltraBallOpenParticleAnimation,
+    },
+
+    [BALL_SURF] =
+    {
+        POKE_BALL_ANIMATION(TAG_PARTICLES_SURF_BALL, gBattleAnimSpriteGfx_Particles, gBattleAnimSpritePal_CircleImpact),
+        .openFadeColor = RGB(20, 28, 31),
+        .animNums = 3,
+        .particleAnimationFunc = UltraBallOpenParticleAnimation,
+    },
+
+    [BALL_LAVA] =
+    {
+        POKE_BALL_ANIMATION(TAG_PARTICLES_LAVA_BALL, gBattleAnimSpriteGfx_Particles, gBattleAnimSpritePal_CircleImpact),
+        .openFadeColor = RGB(31, 14, 4),
+        .animNums = 4,
+        .particleAnimationFunc = UltraBallOpenParticleAnimation,
+    },
+
+    [BALL_TIKI] =
+    {
+        POKE_BALL_ANIMATION(TAG_PARTICLES_TIKI_BALL, gBattleAnimSpriteGfx_Particles, gBattleAnimSpritePal_CircleImpact),
+        .openFadeColor = RGB(12, 26, 10),
+        .animNums = 5,
+        .particleAnimationFunc = UltraBallOpenParticleAnimation,
     },
 };
 

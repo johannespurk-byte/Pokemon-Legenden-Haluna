@@ -1266,25 +1266,25 @@ HalunaMuschelbucht_Strandlabor_Text_Aide:
 # Shop inventories: basic goods grow with the journey, plus a local speciality
 # (the evolution stone of the island and goods that fit the place).
 SHOP_ITEMS = {
-    "HalunaPalmenhain_Mart": ["POKE_BALL", "NET_BALL", "POTION", "ANTIDOTE", "PARALYZE_HEAL", "AWAKENING",
+    "HalunaPalmenhain_Mart": ["POKE_BALL", "ISLAND_BALL", "NET_BALL", "POTION", "ANTIDOTE", "PARALYZE_HEAL", "AWAKENING",
                               "REPEL", "ESCAPE_ROPE", "WATER_STONE"],
-    "HalunaAschental_Mart": ["POKE_BALL", "GREAT_BALL", "HEAL_BALL", "POTION", "SUPER_POTION", "ANTIDOTE",
+    "HalunaAschental_Mart": ["POKE_BALL", "GREAT_BALL", "ISLAND_BALL", "HEAL_BALL", "POTION", "SUPER_POTION", "ANTIDOTE",
                              "BURN_HEAL", "PARALYZE_HEAL", "AWAKENING", "REPEL", "X_ATTACK", "X_DEFENSE"],
-    "HalunaThermalstadt_Mart": ["POKE_BALL", "GREAT_BALL", "SUPER_POTION", "BURN_HEAL", "ICE_HEAL",
+    "HalunaThermalstadt_Mart": ["POKE_BALL", "GREAT_BALL", "ISLAND_BALL", "SUPER_POTION", "BURN_HEAL", "ICE_HEAL",
                                 "PARALYZE_HEAL", "AWAKENING", "ESCAPE_ROPE", "SUPER_REPEL", "LAVA_COOKIE",
                                 "X_SP_ATK", "FIRE_STONE"],
-    "HalunaFallhoehe_Mart": ["POKE_BALL", "GREAT_BALL", "NET_BALL", "QUICK_BALL", "SUPER_POTION", "ANTIDOTE",
+    "HalunaFallhoehe_Mart": ["POKE_BALL", "GREAT_BALL", "ISLAND_BALL", "NET_BALL", "QUICK_BALL", "SUPER_POTION", "ANTIDOTE",
                              "PARALYZE_HEAL", "AWAKENING", "ESCAPE_ROPE", "SUPER_REPEL", "X_SPEED", "LEAF_STONE"],
-    "HalunaDuenenposten_Mart": ["GREAT_BALL", "ULTRA_BALL", "DUSK_BALL", "SUPER_POTION", "HYPER_POTION",
+    "HalunaDuenenposten_Mart": ["GREAT_BALL", "ULTRA_BALL", "ISLAND_BALL", "DUSK_BALL", "SUPER_POTION", "HYPER_POTION",
                                 "FULL_HEAL", "REVIVE", "ESCAPE_ROPE", "SUPER_REPEL", "ETHER", "SUN_STONE",
                                 "THUNDER_STONE"],
-    "HalunaSternhafen_Mart": ["GREAT_BALL", "ULTRA_BALL", "NET_BALL", "DIVE_BALL", "LUXURY_BALL",
+    "HalunaSternhafen_Mart": ["GREAT_BALL", "ULTRA_BALL", "ISLAND_BALL", "NET_BALL", "DIVE_BALL", "LUXURY_BALL",
                               "HYPER_POTION", "FULL_HEAL", "REVIVE", "MAX_REPEL", "ETHER", "MOON_STONE"],
-    "HalunaBluetenhain_Mart": ["GREAT_BALL", "ULTRA_BALL", "NEST_BALL", "HEAL_BALL", "SUPER_POTION",
+    "HalunaBluetenhain_Mart": ["GREAT_BALL", "ULTRA_BALL", "ISLAND_BALL", "NEST_BALL", "HEAL_BALL", "SUPER_POTION",
                                "HYPER_POTION", "FULL_HEAL", "REVIVE", "SUPER_REPEL", "SHINY_STONE"],
     "HalunaGipfelliga_Halle": ["ULTRA_BALL", "QUICK_BALL", "HYPER_POTION", "MAX_POTION", "FULL_RESTORE",
                                "FULL_HEAL", "REVIVE", "MAX_REVIVE", "ELIXIR", "MAX_REPEL"],
-    "HalunaSternenatoll_Mart": ["ULTRA_BALL", "DUSK_BALL", "QUICK_BALL", "TIMER_BALL", "FULL_RESTORE",
+    "HalunaSternenatoll_Mart": ["ULTRA_BALL", "ISLAND_BALL", "DUSK_BALL", "QUICK_BALL", "TIMER_BALL", "FULL_RESTORE",
                                 "MAX_REVIVE", "MAX_REPEL", "RARE_CANDY", "PP_UP", "HP_UP", "PROTEIN",
                                 "CALCIUM", "DAWN_STONE", "ICE_STONE", "DRAGON_SCALE"],
 }
@@ -1292,14 +1292,14 @@ SHOP_ITEMS = {
 # Island stall in every Haluna Mart: the local specialities are sold there by a second vendor
 # (tools/haluna_ui/island_interiors.py draws the stall), the clerk keeps the everyday goods.
 SPECIALTIES = {
-    "HalunaPalmenhain_Mart": ["WATER_STONE", "ORAN_BERRY", "PECHA_BERRY"],
-    "HalunaAschental_Mart": ["HEAL_BALL", "RAWST_BERRY", "CHESTO_BERRY"],
-    "HalunaThermalstadt_Mart": ["LAVA_COOKIE", "FIRE_STONE", "ASPEAR_BERRY"],
-    "HalunaFallhoehe_Mart": ["QUICK_BALL", "LEAF_STONE", "CHERI_BERRY"],
-    "HalunaDuenenposten_Mart": ["DUSK_BALL", "SUN_STONE", "THUNDER_STONE", "SITRUS_BERRY"],
-    "HalunaSternhafen_Mart": ["DIVE_BALL", "LUXURY_BALL", "MOON_STONE", "LEPPA_BERRY"],
-    "HalunaBluetenhain_Mart": ["NEST_BALL", "SHINY_STONE", "PECHA_BERRY", "LUM_BERRY"],
-    "HalunaSternenatoll_Mart": ["DAWN_STONE", "ICE_STONE", "DRAGON_SCALE", "LUM_BERRY"],
+    "HalunaPalmenhain_Mart": ["SURF_BALL", "WATER_STONE", "ORAN_BERRY", "PECHA_BERRY"],
+    "HalunaAschental_Mart": ["HEAL_BALL", "LAVA_BALL", "RAWST_BERRY", "CHESTO_BERRY"],
+    "HalunaThermalstadt_Mart": ["LAVA_BALL", "LAVA_COOKIE", "FIRE_STONE", "ASPEAR_BERRY"],
+    "HalunaFallhoehe_Mart": ["QUICK_BALL", "TIKI_BALL", "LEAF_STONE", "CHERI_BERRY"],
+    "HalunaDuenenposten_Mart": ["DUSK_BALL", "TIKI_BALL", "SUN_STONE", "THUNDER_STONE", "SITRUS_BERRY"],
+    "HalunaSternhafen_Mart": ["DIVE_BALL", "SURF_BALL", "LUXURY_BALL", "MOON_STONE", "LEPPA_BERRY"],
+    "HalunaBluetenhain_Mart": ["NEST_BALL", "TIKI_BALL", "SHINY_STONE", "PECHA_BERRY", "LUM_BERRY"],
+    "HalunaSternenatoll_Mart": ["SURF_BALL", "LAVA_BALL", "TIKI_BALL", "DAWN_STONE", "ICE_STONE", "DRAGON_SCALE", "LUM_BERRY"],
 }
 
 
@@ -1330,6 +1330,8 @@ def patch_mart_scripts(prefix):
     text = open(f, encoding="utf-8").read()
     lines = "".join(f"\t.2byte ITEM_{i}\n" for i in clerk_items(prefix))
     text = re.sub(rf"({prefix}_Items:\n)(?:\t\.2byte ITEM_\w+\n)+", lambda mo: mo.group(1) + lines, text)
+    stall_lines = "".join(f"\t.2byte ITEM_{i}\n" for i in SPECIALTIES.get(prefix, []))
+    text = re.sub(rf"({prefix}_StallItems:\n)(?:\t\.2byte ITEM_\w+\n)+", lambda mo: mo.group(1) + stall_lines, text)
     if f"{prefix}_EventScript_Stall::" not in text:
         stall = "".join(f"\t.2byte ITEM_{i}\n" for i in SPECIALTIES[prefix])
         text = text.rstrip("\n") + f"""

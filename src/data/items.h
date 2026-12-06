@@ -13913,6 +13913,70 @@ const struct ItemInfo gItemsInfo[] =
         .iconPalette = gItemIconPalette_IslandPad,
     },
 
+    [ITEM_ISLAND_BALL] =
+    {
+        .name = ITEM_NAME("Island Ball"),
+        .price = 1000,
+        .description = COMPOUND_STRING(
+            "A Ball made in\n"
+            "Haluna. Good on\n"
+            "island POKéMON."),
+        .pocket = POCKET_POKE_BALLS,
+        .type = ITEM_USE_BAG_MENU,
+        .battleUsage = EFFECT_ITEM_THROW_BALL,
+        .secondaryId = BALL_ISLAND,
+        .iconPic = gItemIcon_IslandBall,
+        .iconPalette = gItemIconPalette_IslandBall,
+    },
+
+    [ITEM_SURF_BALL] =
+    {
+        .name = ITEM_NAME("Surf Ball"),
+        .price = 1000,
+        .description = COMPOUND_STRING(
+            "Works well at sea,\n"
+            "on the beach and\n"
+            "by ponds."),
+        .pocket = POCKET_POKE_BALLS,
+        .type = ITEM_USE_BAG_MENU,
+        .battleUsage = EFFECT_ITEM_THROW_BALL,
+        .secondaryId = BALL_SURF,
+        .iconPic = gItemIcon_SurfBall,
+        .iconPalette = gItemIconPalette_SurfBall,
+    },
+
+    [ITEM_LAVA_BALL] =
+    {
+        .name = ITEM_NAME("Lava Ball"),
+        .price = 1000,
+        .description = COMPOUND_STRING(
+            "Forged in lava.\n"
+            "Good on FIRE, ROCK\n"
+            "and GROUND types."),
+        .pocket = POCKET_POKE_BALLS,
+        .type = ITEM_USE_BAG_MENU,
+        .battleUsage = EFFECT_ITEM_THROW_BALL,
+        .secondaryId = BALL_LAVA,
+        .iconPic = gItemIcon_LavaBall,
+        .iconPalette = gItemIconPalette_LavaBall,
+    },
+
+    [ITEM_TIKI_BALL] =
+    {
+        .name = ITEM_NAME("Tiki Ball"),
+        .price = 1000,
+        .description = COMPOUND_STRING(
+            "Carved by island\n"
+            "spirits. Good on\n"
+            "GHOST and GRASS."),
+        .pocket = POCKET_POKE_BALLS,
+        .type = ITEM_USE_BAG_MENU,
+        .battleUsage = EFFECT_ITEM_THROW_BALL,
+        .secondaryId = BALL_TIKI,
+        .iconPic = gItemIcon_TikiBall,
+        .iconPalette = gItemIconPalette_TikiBall,
+    },
+
     [ITEM_PRISON_BOTTLE] =
     {
         .name = ITEM_NAME("Prison Bottle"),

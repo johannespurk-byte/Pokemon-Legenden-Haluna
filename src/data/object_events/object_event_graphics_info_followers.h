@@ -50,5 +50,10 @@ const struct ObjectEventGraphicsInfo gPokeballGraphics[POKEBALL_COUNT] = {
     POKEBALL_GFX_INFO(BEAST),
     // Gen VIII
     POKEBALL_GFX_INFO(STRANGE),
+    // Haluna
+    POKEBALL_GFX_INFO(ISLAND),
+    POKEBALL_GFX_INFO(SURF),
+    POKEBALL_GFX_INFO(LAVA),
+    POKEBALL_GFX_INFO(TIKI),
 };
 #endif //OW_FOLLOWERS_POKEBALLS

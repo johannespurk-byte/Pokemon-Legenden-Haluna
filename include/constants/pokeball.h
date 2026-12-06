@@ -31,6 +31,11 @@ enum PokeBall
     BALL_PARK = 25,
     BALL_BEAST = 26,
     BALL_CHERISH = 27,
+    // Haluna
+    BALL_ISLAND,
+    BALL_SURF,
+    BALL_LAVA,
+    BALL_TIKI,
     POKEBALL_COUNT
 };
 
