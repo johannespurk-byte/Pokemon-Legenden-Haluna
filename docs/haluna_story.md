@@ -89,6 +89,10 @@ Wilde Pokémon laufen sichtbar herum (Overworld-Begegnungen der Expansion, `src/
 
 ![Wilde Pokémon auf Route 1](haluna_overworld_pokemon.png)
 
+## Kampftempo
+
+Kämpfe laufen doppelt so schnell wie in Emerald (`HALUNA_BATTLE_SPEED` 2 in `include/config/battle.h`, `BattleMainCB2` in `src/battle_main.c`): Animationen, Texte, HP- und EP-Balken bekommen zwei Schritte pro Bild. Ein Tastendruck zählt trotzdem nur einmal. Nur Farbblenden laufen in normalem Tempo. Dazu kommen das schnelle Kampf-Intro und kurze Textpausen. Link- und aufgezeichnete Kämpfe laufen normal.
+
 ## Umgebungsgeräusche
 
 Auf Außenkarten spielt alle 4 bis 9 Sekunden ein leises, eigenes Geräusch (`src/haluna_ambience.c`, Klänge und Kartentabelle aus `tools/haluna_music/ambience.py`):

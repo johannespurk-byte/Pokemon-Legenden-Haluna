@@ -1743,6 +1743,29 @@ void BattleMainCB2(void)
     UpdatePaletteFade();
     RunTasks();
 
+    // Haluna: faster battles - extra steps of the whole battle (logic, animations, text) per frame.
+    // A button press counts only once, so menus never get a double input.
+    if (HALUNA_BATTLE_SPEED > 1 && !(gBattleTypeFlags & (BATTLE_TYPE_LINK | BATTLE_TYPE_RECORDED)))
+    {
+        u32 i;
+        u16 newKeys = gMain.newKeys, newAndRepeated = gMain.newAndRepeatedKeys;
+        gMain.newKeys = 0;
+        gMain.newAndRepeatedKeys = 0;
+        for (i = 1; i < HALUNA_BATTLE_SPEED; i++)
+        {
+            if (gMain.callback2 != BattleMainCB2 || gMain.callback1 != BattleMainCB1)
+                break;
+            gMain.callback1();
+            if (gMain.callback2 != BattleMainCB2)
+                break;
+            AnimateSprites();
+            RunTextPrinters();
+            RunTasks();   // no UpdatePaletteFade: the hardware fades work once per frame only
+        }
+        gMain.newKeys = newKeys;
+        gMain.newAndRepeatedKeys = newAndRepeated;
+    }
+
     if (JOY_HELD(B_BUTTON) && gBattleTypeFlags & BATTLE_TYPE_RECORDED && RecordedBattle_CanStopPlayback())
     {
         // Player pressed B during recorded battle playback, end battle
