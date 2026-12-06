@@ -79,6 +79,7 @@ kokolu.shiny = [
     (255, 255, 255), (200, 72, 72), (240, 120, 120),
 ]
 kokolu.regions = {
+    'mark': Region(3, flat=True), 'toe': Region(4, flat=True), 'nutline': Region(9, flat=True), 'vein': Region(12, flat=True),
     'body': Region(2, 3, 4, 5), 'belly': Region(6, 7, None, 7),
     'nut': Region(8, 9, 10, 9), 'nutin': Region(6, 7, None, 9), 'leaf': Region(11, 12, None, 12),
     'eyew': Region(13, None, None, 1, flat=True), 'iris': Region(14, flat=True),
@@ -106,6 +107,17 @@ def kokolu_front(f):
     p += eye(23, 32, 4.5, 5) + eye(37, 32, 4.5, 5)
     p += [E(18, 38, 2, 1.5, 'cheek', 'head'), E(42, 38, 2, 1.5, 'cheek', 'head')]
     p += [L([(27, 39), (30, 40), (33, 39)], 1, 'line', 'head')]
+    # details: toes, gecko spots, belly scales, coconut fibres, leaf veins, tail band
+    for x in (19, 23, 27, 34, 38, 42):
+        p += [E(x, 57, 1.2, 1, 'toe')]
+    for x, y in ((16, 29), (16, 34), (44, 29), (44, 34)):
+        p += [E(x, y, 1.3, 1.3, 'mark', 'head')]
+    for y, w in ((45, 4), (48, 5), (51, 4)):
+        p += [L([(29 - w, y), (29 + w, y)], 1, 'line', 'torso')]
+    for pts in (((21, 21), (23, 20)), ((26, 18), (28, 17)), ((33, 18), (35, 19)), ((38, 21), (40, 22)), ((30, 20), (31, 21))):
+        p += [L(pts, 1, 'nutline', 'head')]
+    p += [L([(29, 11), (23, 7)], 1, 'vein', 'head'), L([(31, 11), (37, 6)], 1, 'vein', 'head')]
+    p += [L([(51, 39), (56, 39)], 1, 'mark', 'tail'), L([(52, 44), (56, 45)], 1, 'mark', 'tail')]
     return p
 
 
@@ -120,6 +132,12 @@ def kokolu_back(f):
     p += [X(26, 22, 'dark', 'head'), X(36, 21, 'dark', 'head'), X(40, 25, 'dark', 'head')]
     p += [L([(32, 18), (32, 12)], 2, 'leaf', 'head'),
           P(leaf(32, 13, 20, 7, 3.5), 'leaf', 'head'), P(leaf(32, 13, 44, 6, 3.5), 'leaf', 'head')]
+    for x, y in ((24, 44), (40, 44), (32, 48), (27, 54), (38, 55), (20, 50), (45, 50)):
+        p += [E(x, y, 1, 1, 'mark', 'torso')]
+    for pts in (((20, 26), (22, 25)), ((28, 22), (30, 21)), ((36, 23), (38, 22)), ((44, 27), (46, 28)), ((24, 29), (26, 30))):
+        p += [L(pts, 1, 'nutline', 'head')]
+    p += [L([(31, 13), (23, 9)], 1, 'vein', 'head'), L([(33, 13), (41, 8)], 1, 'vein', 'head')]
+    p += [L([(9, 42), (13, 43)], 1, 'mark', 'tail'), L([(10, 48), (15, 48)], 1, 'mark', 'tail')]
     return p
 
 
@@ -152,6 +170,7 @@ palmagon.shiny = [
     (240, 236, 208), (208, 64, 72),
 ]
 palmagon.regions = {
+    'mark': Region(3, flat=True), 'hi': Region(4, flat=True), 'tooth': Region(14, flat=True),
     'body': Region(2, 3, 4, 5), 'bark': Region(6, 7, None, 7), 'barkline': Region(7, flat=True),
     'nut': Region(8, 9, None, 9), 'frond': Region(10, 11, None, 11), 'rib': Region(11, flat=True),
     'eyew': Region(12, None, None, 1, flat=True), 'iris': Region(13, flat=True),
@@ -192,6 +211,14 @@ def palmagon_front(f):
     p += frond(37, 14, 54, 16, 3.5) + frond(33, 13, 16, 10, 3)
     p += eye(27, 17, 3.5, 3, -1) + eye(36, 17, 3, 3, -1)
     p += [L([(24, 13), (30, 15)], 1, 'line', 'head'), L([(34, 15), (39, 13)], 1, 'line', 'head')]
+    # details: scales on neck, arms, legs and tail, bark grain, teeth, knee lines, belly shine
+    for x, y in ((28, 26), (34, 27), (31, 30), (21, 40), (23, 45), (42, 40), (41, 45), (52, 50), (56, 46), (57, 41), (22, 52), (42, 52)):
+        p += [X(x, y, 'mark', 'torso')]
+    for x, y in ((27, 39), (33, 44), (28, 49), (32, 40), (26, 45)):
+        p += [X(x, y, 'barkline', 'torso')]
+    p += [X(20, 25, 'tooth', 'head'), X(23, 25, 'tooth', 'head')]
+    p += [L([(20, 55), (24, 53), (28, 55)], 1, 'line', 'legs'), L([(36, 55), (40, 53), (44, 55)], 1, 'line', 'legs')]
+    p += [X(17, 19, 'hi', 'head'), X(26, 12, 'hi', 'head')]
     return p
 
 
@@ -207,6 +234,11 @@ def palmagon_back(f):
     p += [E(33, 26, 9, 9, 'body', 'head'), E(33, 16, 12, 10, 'body', 'head')]
     p += frond(33, 12, 14, 2, 5) + frond(33, 11, 33, -2, 5) + frond(33, 12, 52, 2, 5)
     p += frond(33, 14, 56, 20, 4) + frond(33, 14, 10, 20, 4)
+    # a ridge of small fronds down the spine, scales
+    for y in (30, 38, 46, 53):
+        p += [P(leaf(33, y + 3, 33, y - 4, 2.2), 'frond', 'torso')]
+    for x, y in ((24, 40), (42, 40), (22, 50), (44, 50), (28, 56), (38, 56), (12, 54), (8, 46)):
+        p += [X(x, y, 'mark', 'torso')]
     return p
 
 
@@ -240,6 +272,7 @@ funkini.shiny = [
     (176, 48, 72), (248, 152, 200),
 ]
 funkini.regions = {
+    'toe': Region(4, flat=True), 'band': Region(3, flat=True),
     'body': Region(2, 3, 4, 5), 'belly': Region(6, 7, None, 7), 'spot': Region(8, flat=True),
     'flame': Region(9, 10, 11, 10), 'glow': Region(11, 9, None, 9),
     'eyew': Region(12, None, None, 1, flat=True), 'iris': Region(13, flat=True),
@@ -249,7 +282,9 @@ funkini.regions = {
 
 
 def ember(x0, y0, x1, y1, w, g='head'):
-    return [P(leaf(x0, y0, x1, y1, w), 'flame', g)]
+    """A flame frill with a bright core."""
+    mx, my = x0 + (x1 - x0) * 0.15, y0 + (y1 - y0) * 0.15
+    return [P(leaf(x0, y0, x1, y1, w), 'flame', g), P(leaf(mx, my, x0 + (x1 - x0) * 0.7, y0 + (y1 - y0) * 0.7, w * 0.45), 'glow', g)]
 
 
 def funkini_front(f):
@@ -273,6 +308,14 @@ def funkini_front(f):
     p += eye(23, 34, 4, 4.5, 1) + eye(37, 34, 4, 4.5, -1)
     p += [P([(24, 40), (36, 40), (30, 44)], 'mouth', 'head'), L([(22, 40), (38, 40)], 1, 'line', 'head')]
     p += [E(18, 40, 2, 1.5, 'cheek', 'head'), E(42, 40, 2, 1.5, 'cheek', 'head')]
+    # details: toes, belly lines, more basalt spots, tail bands
+    for x in (19, 23, 27, 35, 39, 43):
+        p += [E(x, 60, 1.2, 1, 'toe')]
+    for y, w in ((50, 4), (53, 5)):
+        p += [L([(30 - w, y), (30 + w, y)], 1, 'line', 'torso')]
+    for x, y in ((22, 46), (40, 45), (33, 25), (24, 28), (39, 31)):
+        p += [X(x, y, 'spot', 'head' if y < 40 else 'torso')]
+    p += [L([(48, 50), (49, 54)], 1, 'band', 'tail'), L([(54, 44), (58, 45)], 1, 'band', 'tail')]
     return p
 
 
@@ -288,6 +331,9 @@ def funkini_back(f):
     p += [E(33, 37, 18, 13, 'body', 'head')]
     for x, y in ((27, 30), (28, 30), (38, 28), (39, 29), (33, 40), (24, 42), (43, 39), (34, 51), (25, 53), (42, 55)):
         p += [X(x, y, 'spot', 'head' if y < 48 else 'torso')]
+    for x in (18, 22, 26, 40, 44, 48):
+        p += [E(x, 62, 1.2, 1, 'toe')]
+    p += [L([(12, 55), (12, 60)], 1, 'band', 'tail'), L([(5, 46), (9, 47)], 1, 'band', 'tail')]
     return p
 
 
@@ -319,6 +365,7 @@ magmarok.shiny = [
     (120, 116, 136),
 ]
 magmarok.regions = {
+    'speck': Region(10, flat=True), 'smoke': Region(10, 8, 13, 8), 'bellyline': Region(7, flat=True),
     'body': Region(2, 3, 4, 5), 'belly': Region(6, 7, None, 7),
     'rock': Region(8, 9, 10, 15), 'rockline': Region(15, flat=True),
     'lava': Region(11, None, None, 11, flat=True), 'glow': Region(12, flat=True),
@@ -353,6 +400,15 @@ def magmarok_front(f):
     p += [P([(8, 39), (14, 34), (24, 34), (30, 38), (20, 40)], 'rock', 'head')]
     p += [L([(6, 50), (14, 52), (22, 51)], 1, 'line', 'head'), X(7, 46, 'dark', 'head'), X(10, 46, 'dark', 'head')]
     p += eye(15, 43, 3, 2.5, -1) + eye(24, 43, 3, 2.5, -1)
+    # details: rock speckles, glowing drips at the cracks, bubbling lava in the crater, belly plates, brow cracks
+    for x, y in ((26, 30), (34, 28), (42, 27), (48, 33), (24, 44), (30, 47), (40, 45), (50, 46), (55, 47), (36, 38), (44, 36), (28, 39)):
+        p += [X(x, y, 'speck', 'shell')]
+    p += [E(29, 38, 1.2, 1.5, 'lava', 'shell'), E(48, 45, 1.2, 1.5, 'lava', 'shell'), E(38, 35, 1, 1.4, 'lava', 'shell')]
+    p += [X(33, 17, 'glow', 'shell'), X(41, 18, 'glow', 'shell'), L([(31, 20), (35, 21)], 1, 'glow', 'shell')]   # bubbling lava
+    for x in (12, 17, 22):
+        p += [L([(x, 50), (x + 1, 54)], 1, 'bellyline', 'head')]
+    p += [L([(14, 36), (16, 38)], 1, 'rockline', 'head'), L([(22, 35), (21, 38)], 1, 'rockline', 'head')]
+    p += [X(12, 40, 'speck', 'head'), X(26, 37, 'speck', 'head')]
     return p
 
 
@@ -369,6 +425,10 @@ def magmarok_back(f):
         p += [L(pts, 1, 'lava', 'shell')]
     for pts in (((10, 42), (24, 44), (40, 42), (56, 46)), ((14, 30), (30, 31), (50, 29))):
         p += [L(pts, 1, 'rockline', 'shell')]
+    for x, y in ((18, 30), (28, 24), (40, 22), (50, 30), (14, 46), (24, 50), (36, 48), (48, 52), (30, 36), (42, 38), (54, 44), (20, 38)):
+        p += [X(x, y, 'speck', 'shell')]
+    p += [E(26, 48, 1.4, 1.8, 'lava', 'shell'), E(44, 50, 1.4, 1.8, 'lava', 'shell'), E(32, 40, 1.2, 1.6, 'lava', 'shell')]
+    p += [X(28, 10, 'glow', 'shell'), X(40, 11, 'glow', 'shell'), L([(26, 13), (31, 14)], 1, 'glow', 'shell')]
     return p
 
 
@@ -398,6 +458,7 @@ muschli.shiny = [
     (232, 128, 144), (96, 160, 232),
 ]
 muschli.regions = {
+    'rimhi': Region(10, flat=True), 'pad': Region(14, flat=True), 'stripe': Region(3, flat=True), 'tuft': Region(4, flat=True),
     'fur': Region(2, 3, 4, 5), 'cream': Region(6, 7, None, 7), 'shell': Region(8, 9, 10, 11),
     'ridge': Region(9, flat=True), 'eyew': Region(12, None, None, 1, flat=True),
     'iris': Region(13, flat=True), 'pupil': Region(1, flat=True), 'shine': Region(12, flat=True),
@@ -431,6 +492,16 @@ def muschli_front(f):
     p += [E(30, 35, 2, 1.5, 'nose', 'head'), L([(28, 38), (30, 39), (32, 38)], 1, 'line', 'head')]
     p += [X(23, 37, 'line', 'head'), X(21, 36, 'line', 'head'), X(37, 37, 'line', 'head'), X(39, 36, 'line', 'head')]
     p += [E(19, 35, 2, 1.5, 'cheek', 'head'), E(41, 35, 2, 1.5, 'cheek', 'head')]
+    # details: whiskers, paw pads, scalloped shell rim, tail stripes, chest fluff, ear insides
+    p += [L([(20, 37), (14, 36)], 1, 'line', 'head'), L([(20, 39), (14, 40)], 1, 'line', 'head'),
+          L([(40, 37), (46, 36)], 1, 'line', 'head'), L([(40, 39), (46, 40)], 1, 'line', 'head')]
+    for x in (20, 24, 36, 40):
+        p += [X(x, 59, 'pad')]
+    p += [L(zigzag(16, 44, 21, 1.5, 14), 1, 'rimhi', 'head')]
+    p += [L([(46, 52), (49, 55)], 1, 'stripe', 'tail'), L([(51, 47), (54, 50)], 1, 'stripe', 'tail')]
+    p += [L([(26, 43), (28, 45), (30, 43), (32, 45), (34, 43)], 1, 'cream', 'torso')]
+    p += [X(18, 26, 'pad', 'head'), X(42, 26, 'pad', 'head')]
+    p += [X(22, 50, 'tuft', 'torso'), X(39, 49, 'tuft', 'torso')]
     return p
 
 
@@ -442,6 +513,11 @@ def muschli_back(f):
     p += [E(33, 33, 17, 13, 'fur', 'head')]
     p += [E(17, 28, 4, 4, 'fur', 'head'), E(49, 28, 4, 4, 'fur', 'head')]
     p += scallop(33, 12, 19, 13, ridges=6)
+    p += [L(zigzag(15, 51, 25, 1.5, 18), 1, 'rimhi', 'head')]
+    p += [L([(12, 54), (9, 51)], 1, 'stripe', 'tail'), L([(18, 58), (14, 56)], 1, 'stripe', 'tail')]
+    p += [X(17, 28, 'pad', 'head'), X(49, 28, 'pad', 'head')]
+    for x, y in ((24, 46), (40, 46), (30, 56), (36, 50)):
+        p += [X(x, y, 'tuft', 'torso')]
     return p
 
 
@@ -473,6 +549,7 @@ korallon.shiny = [
     (240, 160, 184),
 ]
 korallon.regions = {
+    'spot': Region(3, flat=True), 'tip': Region(10, flat=True), 'flipline': Region(5, flat=True),
     'body': Region(2, 3, 4, 5), 'belly': Region(6, 7, None, 7), 'coral': Region(8, 9, 10, 11),
     'eyew': Region(6, None, None, 1, flat=True), 'iris': Region(12, flat=True),
     'pupil': Region(1, flat=True), 'shine': Region(6, flat=True), 'line': Region(5, flat=True),
@@ -507,6 +584,13 @@ def korallon_front(f):
     p += eye(24, 29, 3.5, 4, 0) + eye(36, 29, 3.5, 4, 0)
     p += [E(30, 34, 2, 1.5, 'nose', 'head'), L([(28, 37), (30, 38), (32, 37)], 1, 'line', 'head')]
     p += [E(20, 34, 2, 1.5, 'cheek', 'head'), E(40, 34, 2, 1.5, 'cheek', 'head')]
+    # details: seal spots, light coral tips, whiskers, flipper lines
+    for x, y in ((27, 23), (33, 23), (21, 37), (39, 37), (43, 45), (45, 52), (40, 58)):
+        p += [E(x, y, 1.6, 1.4, 'spot', 'torso' if y > 38 else 'head')]
+    for x, y in ((14, 11), (20, 7), (10, 12), (46, 11), (40, 7), (50, 12), (54, 32), (49, 27)):
+        p += [E(x, y, 1.5, 1.5, 'tip', 'head' if y < 20 else 'torso')]
+    p += [L([(24, 35), (18, 36)], 1, 'line', 'head'), L([(36, 35), (42, 36)], 1, 'line', 'head')]
+    p += [L([(13, 52), (17, 49)], 1, 'flipline', 'arms'), L([(49, 54), (46, 51)], 1, 'flipline', 'arms')]
     return p
 
 
@@ -520,6 +604,10 @@ def korallon_back(f):
     p += [E(34, 30, 15, 12, 'body', 'head')]
     p += coral(26, 21, [(0, 0), (-5, -8), (-11, -11)], 3.5) + coral(26, 21, [(-5, -8), (-4, -16)], 2.5)
     p += coral(42, 21, [(0, 0), (5, -8), (11, -11)], 3.5) + coral(42, 21, [(5, -8), (4, -16)], 2.5)
+    for x, y in ((22, 26), (44, 25), (30, 34), (40, 36), (22, 44), (46, 44), (34, 56), (26, 58), (42, 58), (16, 52), (52, 52)):
+        p += [E(x, y, 1.6, 1.4, 'spot', 'torso' if y > 40 else 'head')]
+    for x, y in ((15, 10), (22, 5), (53, 10), (46, 5), (19, 39), (24, 36), (50, 42), (46, 38)):
+        p += [E(x, y, 1.5, 1.5, 'tip', 'head' if y < 20 else 'torso')]
     return p
 
 
