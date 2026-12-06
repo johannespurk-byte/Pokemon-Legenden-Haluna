@@ -215,3 +215,119 @@ SPECIES = [
       ["It hunts in the dark sea between", "the islands. The lights along its", "back flash in a pattern that", "paralyses its prey with fear."],
       ["Es jagt im dunklen Meer zwischen", "den Inseln. Die Lichter auf seinem", "Rücken blinken in einem Muster,", "das seine Beute vor Angst lähmt."]),
 ]
+
+
+# ------------------------------------------------------------------ third stages (mons4.py)
+# Starters: their first two stages live in src/data/pokemon/species_info/haluna_families.h.
+STARTER_BASE = {
+    'Palmagon': dict(types=('GRASS', 'DRAGON'), stats=(85, 100, 80, 80, 90, 75), abil=('OVERGROW', 'NONE', 'HARVEST'),
+                     eggs=('MONSTER', 'GRASS'), growth='MEDIUM_SLOW', female=12.5),
+    'Magmarok': dict(types=('FIRE', 'ROCK'), stats=(95, 90, 110, 45, 85, 80), abil=('BLAZE', 'NONE', 'SOLID_ROCK'),
+                     eggs=('MONSTER', 'FIELD'), growth='MEDIUM_SLOW', female=12.5),
+    'Korallon': dict(types=('WATER', 'FAIRY'), stats=(90, 65, 85, 70, 100, 100), abil=('TORRENT', 'NONE', 'HYDRATION'),
+                     eggs=('WATER_1', 'FIELD'), growth='MEDIUM_SLOW', female=12.5),
+}
+STARTER_EVOS = {'TROPIDRAK': 'PALMAGON', 'ERUPTOR': 'MAGMAROK', 'KORALLINA': 'KORALLON'}   # third stage: second stage
+STARTER_EVO_LEVEL = 36
+
+
+def up(stats):
+    """Third stage: the three best stats grow by 12, the others by 5."""
+    best = sorted(range(6), key=lambda i: -stats[i])[:3]
+    return tuple(v + (12 if i in best else 5) for i, v in enumerate(stats))
+
+
+def S3(name, base, level, cat, cat_de, h, w, color, cry, models, en, de, types=None, abil=None):
+    b = STARTER_BASE.get(base) or next(s for s in SPECIES if s['name'] == base)
+    if base not in STARTER_BASE:
+        b['evo'] = (level, name.upper())        # the second stage now evolves too
+    return S(name, types or b['types'], up(b['stats']), abil or b['abil'], cat, cat_de, h, w, color, b['eggs'], cry,
+             b['growth'], 45, models, None, en, de, b.get('female', 50))
+
+
+SPECIES += [
+    S3('Tropidrak', 'Palmagon', 36, 'Jungle King', 'Dschungelkönig', 21, 1350, 'GREEN', 'SCEPTILE', ['SCEPTILE', 'FLYGON'],
+       ["Its crown of fronds rustles like a", "whole palm grove. With one swing of", "its tail it knocks every coconut", "off the trees of a hillside."],
+       ["Seine Wedelkrone rauscht wie ein", "ganzer Palmenhain. Ein Schlag", "seines Schwanzes holt jede Kokosnuss", "eines Hangs von den Bäumen."]),
+    S3('Eruptor', 'Magmarok', 36, 'Eruption', 'Ausbruch', 17, 2650, 'GRAY', 'CAMERUPT', ['TORKOAL', 'CAMERUPT', 'COALOSSAL'],
+       ["The volcano on its back erupts when", "it is angry. Islanders read the", "colour of its smoke to know if a", "storm or a calm day is coming."],
+       ["Ist es wütend, bricht der Vulkan auf", "seinem Rücken aus. An der Farbe", "seines Rauchs lesen die Insulaner,", "ob Sturm oder Ruhe kommt."]),
+    S3('Korallina', 'Korallon', 36, 'Reef Queen', 'Riffkönigin', 19, 1100, 'BLUE', 'PRIMARINA', ['PRIMARINA', 'DEWGONG'],
+       ["It wears a crown of living coral", "and a string of pearls. Wherever it", "sings, new coral grows and the reef", "fills with fish again."],
+       ["Es trägt eine Krone aus lebender", "Koralle und eine Perlenkette. Wo es", "singt, wachsen neue Korallen und", "das Riff füllt sich mit Fischen."]),
+    S3('Lualani', 'Hulala', 38, 'Luau Moth', 'Festmotte', 14, 180, 'PURPLE', 'VIVILLON', ['RIBOMBEE', 'VIVILLON'],
+       ["On festival nights it leads the", "dance on the beach. The flowers in", "its crown open only when the drums", "begin to play."],
+       ["In Festnächten führt es den Tanz am", "Strand an. Die Blüten seiner Krone", "öffnen sich erst, wenn die Trommeln", "zu spielen beginnen."]),
+    S3('Sturmador', 'Brandor', 40, 'Storm Bird', 'Sturmvogel', 18, 420, 'GRAY', 'KILOWATTREL', ['PELIPPER', 'KILOWATTREL'],
+       ["It flies into the eye of a storm", "and rides the lightning home. A", "storm cloud follows it wherever it", "goes, so fishermen fear it."],
+       ["Es fliegt ins Auge des Sturms und", "reitet auf Blitzen heim. Eine", "Gewitterwolke folgt ihm überall,", "darum fürchten es die Fischer."]),
+    S3('Mantodon', 'Rochvolt', 42, 'Storm Manta', 'Donnermanta', 30, 1100, 'PURPLE', 'MANTINE', ['LANTURN', 'MANTINE'],
+       ["When it leaps out of the night sea,", "its stripes light the whole bay.", "Its sting holds enough power to", "light a harbour town for a week."],
+       ["Springt es aus dem nächtlichen Meer,", "erhellen seine Streifen die ganze", "Bucht. Sein Stachel trägt Strom für", "eine Hafenstadt eine Woche lang."]),
+    S3('Burgkrab', 'Duenkrab', 44, 'Castle Crab', 'Burgkrabbe', 16, 2400, 'YELLOW', 'CRUSTLE', ['CRUSTLE', 'KLEAVOR'],
+       ["It carves its stone into a castle", "with walls and a gate. Small", "Pokemon live inside, and it guards", "them against every enemy."],
+       ["Es meißelt seinen Stein zu einer", "Burg mit Mauern und Tor. Kleine", "Pokemon wohnen darin, und es", "beschützt sie vor jedem Feind."]),
+    S3('Totemkoloss', 'Totemoa', 46, 'Totem Pole', 'Totempfahl', 26, 2900, 'RED', 'RUNERIGUS', ['RUNERIGUS', 'COFAGRIGUS'],
+       ["The spirits of three island chiefs", "live in its carved faces. When it", "spreads its wooden wings, the wind", "carries their old songs."],
+       ["In seinen geschnitzten Gesichtern", "wohnen drei alte Häuptlinge.", "Breitet es seine Holzflügel aus,", "trägt der Wind ihre alten Lieder."]),
+    S3('Blitzadler', 'Donnerfalk', 42, 'Storm Eagle', 'Donneradler', 17, 380, 'BLUE', 'STARAPTOR', ['STARAPTOR', 'KILOWATTREL'],
+       ["Its crest of lightning feathers", "crackles before it dives. It drops", "from the clouds faster than the", "thunder that follows it."],
+       ["Sein Kamm aus Blitzfedern knistert,", "bevor es herabstößt. Es fällt", "schneller aus den Wolken als der", "Donner, der ihm folgt."]),
+    S3('Salzgigant', 'Kristoll', 46, 'Salt Giant', 'Salzriese', 19, 3100, 'PINK', 'GARGANACL', ['GARGANACL', 'AVALUGG'],
+       ["Pink salt crystals grow on its", "shoulders and fists. Travellers lick", "a crystal for luck, and it lets", "them, as long as they are polite."],
+       ["Rosa Salzkristalle wachsen auf", "seinen Schultern und Fäusten.", "Reisende lecken für Glück daran, und", "es erlaubt es, wenn sie höflich sind."]),
+    S3('Mungmeister', 'Mungard', 36, 'Grandmaster', 'Großmeister', 16, 620, 'BROWN', 'CONKELDURR', ['PASSIMIAN', 'CONKELDURR'],
+       ["It won the golden belt in a hundred", "fights. It now trains young", "Mungino and never lets them give up", "before sunset."],
+       ["Es gewann den goldenen Gürtel in", "hundert Kämpfen. Nun trainiert es", "junge Mungino und lässt sie nie vor", "Sonnenuntergang aufgeben."]),
+    S3('Kobrona', 'Skraitor', 44, 'Cobra Queen', 'Kobrakönigin', 32, 780, 'BLACK', 'ARBOK', ['ARBOK', 'SEVIPER'],
+       ["It rules the reefs at night from", "under its golden hood. A single", "look from the jewels on its hood", "makes its prey stand still."],
+       ["Nachts herrscht es unter seiner", "goldenen Haube über die Riffe. Ein", "Blick der Juwelen auf der Haube", "lässt seine Beute erstarren."]),
+    S3('Sternhonu', 'Honustar', 46, 'Navigator', 'Navigator', 14, 2700, 'GREEN', 'CARRACOSTA', ['TORKOAL', 'BRONZONG', 'CARRACOSTA'],
+       ["The star on its shell always points", "to home. In the old days, canoes", "followed it across the ocean to", "find new islands."],
+       ["Der Stern auf seinem Panzer zeigt", "immer nach Hause. Früher folgten", "ihm Kanus über den Ozean, um neue", "Inseln zu finden."]),
+    S3('Mangodrak', 'Drakfru', 46, 'Mango Dragon', 'Mangodrache', 20, 820, 'PURPLE', 'NOIVERN', ['NOIVERN', 'TROPIUS'],
+       ["It guards the oldest mango trees in", "the jungle. It eats only fruit, but", "anyone who steals its mangoes meets", "its sharp horns."],
+       ["Es bewacht die ältesten Mangobäume", "im Dschungel. Es frisst nur Obst,", "doch wer seine Mangos stiehlt, lernt", "seine spitzen Hörner kennen."]),
+    S3('Kanonrimp', 'Panzrimp', 44, 'Cannon Prawn', 'Kanonenkrebs', 15, 1250, 'RED', 'CLAWITZER', ['CLAWITZER', 'KINGLER'],
+       ["Its right claw grew into a cannon.", "The bang of its shot is so loud", "that the fish in the whole bay jump", "out of the water."],
+       ["Seine rechte Schere wurde zur", "Kanone. Sein Schuss knallt so laut,", "dass die Fische der ganzen Bucht", "aus dem Wasser springen."]),
+    S3('Infernodrak', 'Vulkadrak', 48, 'Inferno', 'Inferno', 22, 1650, 'BLACK', 'CHARIZARD', ['CHARIZARD', 'SALAMENCE'],
+       ["It sleeps inside the Glutkrater.", "When it wakes, its wings blaze and", "the lava in the crater rises with", "every beat."],
+       ["Es schläft im Glutkrater. Erwacht", "es, lodern seine Flügel und die", "Lava im Krater steigt mit jedem", "Flügelschlag."]),
+    S3('Fackelwolf', 'Fackelhund', 42, 'Torch Wolf', 'Fackelwolf', 15, 520, 'GRAY', 'ARCANINE', ['ARCANINE', 'HOUNDOOM'],
+       ["It leads its pack along the ash", "fields at night. The flames on its", "back show the way home to lost", "travellers."],
+       ["Nachts führt es sein Rudel über die", "Aschefelder. Die Flammen auf seinem", "Rücken zeigen verirrten Reisenden", "den Weg nach Hause."]),
+    S3('Tausendor', 'Tausendra', 40, 'Megapede', 'Riesenläufer', 32, 1300, 'RED', 'SCOLIPEDE', ['SCOLIPEDE', 'CENTISKORCH'],
+       ["The gold spikes on its back are", "full of poison. It races along the", "jungle floor so fast that the", "leaves are still falling behind it."],
+       ["Die goldenen Stacheln auf seinem", "Rücken sind voller Gift. Es rast so", "schnell über den Dschungelboden,", "dass hinter ihm noch Blätter fallen."]),
+    S3('Hornkoloss', 'Hornkaefer', 46, 'Titan Beetle', 'Titankäfer', 18, 1900, 'BROWN', 'PINSIR', ['HERACROSS', 'PINSIR'],
+       ["With its branched golden horn it", "lifts fallen trees off the jungle", "paths. It can carry a hundred times", "its own weight."],
+       ["Mit seinem verzweigten Goldhorn hebt", "es umgestürzte Bäume von den", "Dschungelwegen. Es trägt das", "Hundertfache seines Gewichts."]),
+    S3('Sandpharao', 'Staubspuk', 50, 'Dust King', 'Staubkönig', 17, 900, 'YELLOW', 'COFAGRIGUS', ['COFAGRIGUS', 'RUNERIGUS', 'PALOSSAND'],
+       ["The ghost of an ancient ruler lives", "in its golden mask. It walks the", "dunes at night and counts the stars", "of its lost kingdom."],
+       ["In seiner goldenen Maske lebt der", "Geist eines alten Herrschers. Nachts", "wandert es über die Dünen und zählt", "die Sterne seines Reichs."]),
+    S3('Polarqualle', 'Eisqualle', 48, 'Aurora Jelly', 'Polarlicht', 21, 330, 'BLUE', 'TENTACRUEL', ['TENTACRUEL', 'CRYOGONAL'],
+       ["Its long tentacles shine like the", "northern lights. On cold nights it", "rises to the surface, and the sea", "glows green for miles."],
+       ["Seine langen Tentakel leuchten wie", "Polarlicht. In kalten Nächten steigt", "es an die Oberfläche, und das Meer", "leuchtet kilometerweit grün."]),
+    S3('Parfeia', 'Sirupfee', 46, 'Parfait', 'Eisbecher', 12, 90, 'WHITE', 'VANILLUXE', ['VANILLUXE', 'ALCREMIE'],
+       ["It carries a cherry on its head", "and smells of vanilla. It gives a", "spoonful of its ice to children", "who did well at school."],
+       ["Es trägt eine Kirsche auf dem Kopf", "und duftet nach Vanille. Kindern,", "die in der Schule fleißig waren,", "schenkt es einen Löffel Eis."]),
+    S3('Wuestenwyrm', 'Duendrache', 50, 'Desert Wyrm', 'Wüstenwurm', 45, 2500, 'RED', 'FLYGON', ['FLYGON', 'GARCHOMP'],
+       ["It swims through the red sand like", "a whale through the sea. When it", "breaks the surface, the dunes", "move to new places."],
+       ["Es schwimmt durch den roten Sand wie", "ein Wal durchs Meer. Bricht es an", "die Oberfläche, wandern die Dünen", "an neue Orte."]),
+    S3('Pilzfuerst', 'Moderpilz', 46, 'Fungus Lord', 'Pilzfürst', 13, 420, 'RED', 'AMOONGUSS', ['AMOONGUSS', 'GENGAR'],
+       ["It rules the mushrooms of the", "Urzeitwald. Its spores make anyone", "who breathes them bow to it, so its", "subjects are always polite."],
+       ["Es herrscht über die Pilze des", "Urzeitwalds. Wer seine Sporen", "einatmet, verbeugt sich vor ihm,", "darum sind seine Untertanen höflich."]),
+    S3('Ammonitor', 'Nautilor', 48, 'Ammonite', 'Ammonit', 16, 1500, 'BROWN', 'OMASTAR', ['OMASTAR', 'BRONZONG'],
+       ["It has lived in the deep sea since", "ancient times. The chambers of its", "shell glow, and each one holds the", "memory of a hundred years."],
+       ["Es lebt seit Urzeiten in der", "Tiefsee. Die Kammern seines Panzers", "leuchten, und jede bewahrt die", "Erinnerung an hundert Jahre."]),
+    S3('Hahnkrieger', 'Hahnoa', 36, 'Warrior Fowl', 'Kriegerhahn', 15, 380, 'RED', 'BRAVIARY', ['BRAVIARY', 'STARAPTOR'],
+       ["Its crow at dawn can be heard on", "three islands. It guards the", "villages and fights any Pokemon that", "threatens its flock."],
+       ["Sein Krähen am Morgen hört man auf", "drei Inseln. Es bewacht die Dörfer", "und kämpft gegen jedes Pokemon, das", "seiner Schar droht."]),
+    S3('Gorillana', 'Banaffe', 44, 'Silverback', 'Silberrücken', 20, 2100, 'GRAY', 'RILLABOOM', ['RILLABOOM', 'PASSIMIAN'],
+       ["The silver hair on its back shows", "its rank. It beats its chest like a", "drum, and every troop in the jungle", "comes to listen."],
+       ["Das Silberhaar auf seinem Rücken", "zeigt seinen Rang. Es trommelt auf", "seiner Brust, und jede Affenbande", "im Dschungel hört zu."]),
+    S3('Abyssaal', 'Nachtaal', 46, 'Abyss Eel', 'Tiefseeaal', 34, 1200, 'BLACK', 'EELEKTROSS', ['EELEKTROSS', 'LANTURN'],
+       ["It lives in the deepest trench of", "the Haluna sea. Its glowing lure", "draws curious Pokemon close before", "its jaws snap shut."],
+       ["Es lebt im tiefsten Graben des", "Haluna-Meers. Sein leuchtender Köder", "lockt neugierige Pokemon nah heran,", "bevor sein Maul zuschnappt."]),
+]

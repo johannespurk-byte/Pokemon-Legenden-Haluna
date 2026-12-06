@@ -137,6 +137,7 @@
         )
         .levelUpLearnset = sPalmagonLevelUpLearnset,
         .teachableLearnset = sPalmagonTeachableLearnset,
+        .evolutions = EVOLUTION({EVO_LEVEL, 36, SPECIES_TROPIDRAK}),
         .eggMoveLearnset = sKokoluEggMoveLearnset,
     },
 
@@ -276,6 +277,7 @@
         )
         .levelUpLearnset = sMagmarokLevelUpLearnset,
         .teachableLearnset = sMagmarokTeachableLearnset,
+        .evolutions = EVOLUTION({EVO_LEVEL, 36, SPECIES_ERUPTOR}),
         .eggMoveLearnset = sFunkiniEggMoveLearnset,
     },
 
@@ -415,5 +417,6 @@
         )
         .levelUpLearnset = sKorallonLevelUpLearnset,
         .teachableLearnset = sKorallonTeachableLearnset,
+        .evolutions = EVOLUTION({EVO_LEVEL, 36, SPECIES_KORALLINA}),
         .eggMoveLearnset = sMuschliEggMoveLearnset,
     },

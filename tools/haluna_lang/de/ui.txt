@@ -93,5 +93,3 @@ gText_BattleStyleShift [raw]
 gText_BattleStyleSet [raw]
 {COLOR GREEN}{SHADOW LIGHT_GREEN}FEST
 
-gText_FrameType [raw]
-{COLOR GREEN}{SHADOW LIGHT_GREEN}TYP

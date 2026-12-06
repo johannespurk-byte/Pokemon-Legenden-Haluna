@@ -20,10 +20,11 @@ from engine import render, bbox  # noqa: E402
 import mons2  # noqa: E402
 import mons3  # noqa: E402
 import details  # noqa: E402,F401  (hand-placed details change a few picture sizes)
-from species2 import SPECIES  # noqa: E402
+import mons4  # noqa: E402
+from species2 import SPECIES, STARTER_EVOS  # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
-MONS = {m.name: m for m in mons2.MONS2 + mons3.MONS3}
+MONS = {m.name: m for m in mons2.MONS2 + mons3.MONS3 + mons4.MONS4}
 LAST_OLD = 'KORALLON'
 
 # moves by type, from the first moves to the strongest
@@ -62,7 +63,7 @@ def camel(name):
 
 
 def family_root():
-    roots = {}
+    roots = dict(STARTER_EVOS)
     for s in SPECIES:
         if s['evo']:
             roots[s['evo'][1]] = s['name'].upper()
@@ -260,10 +261,24 @@ def patch_constants():
     t = replace_block(t, '    NATIONAL_DEX_%s,\n' % LAST_OLD, ['    NATIONAL_DEX_%s,\n' % n for n in names])
     t = re.sub(r'#define NATIONAL_DEX_COUNT  NATIONAL_DEX_\w+   // Haluna',
                '#define NATIONAL_DEX_COUNT  NATIONAL_DEX_%s   // Haluna' % names[-1], t)
-    # Haluna (regional) dex: after the first six, in family order
+    # Haluna (regional) dex in family order: every third stage right after its second stage
     t = re.sub(r'    F\((%s)\) \\\n' % '|'.join(names), '', t)
+    nxt = {pre: n for n, pre in family_root().items()}
+    for n, pre in STARTER_EVOS.items():
+        anchor = '    F(%s) \\\n' % pre
+        i = t.index(anchor) + len(anchor)
+        t = t[:i] + '    F(%s) \\\n' % n + t[i:]
+    final = []
+    for n in [n for n in names if n not in STARTER_EVOS]:
+        if n in final:
+            continue
+        final.append(n)
+        k = n
+        while k in nxt and nxt[k] in names and nxt[k] not in final:
+            final.append(nxt[k])
+            k = nxt[k]
     i = t.index('    F(%s) \\\n' % LAST_OLD) + len('    F(%s) \\\n' % LAST_OLD)
-    t = t[:i] + ''.join('    F(%s) \\\n' % n for n in names) + t[i:]
+    t = t[:i] + ''.join('    F(%s) \\\n' % n for n in final) + t[i:]
     open(p, 'w').write(t)
 
 

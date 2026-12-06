@@ -96,7 +96,7 @@ Hakamo-o
 Level: 47
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
-Donnerfalk
+Blitzadler
 Level: 48
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -177,11 +177,11 @@ Music: Aqua
 Double Battle: No
 AI: Check Bad Move
 
-Donnerfalk
+Blitzadler
 Level: 58
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
-Rochvolt
+Mantodon
 Level: 58
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -194,7 +194,7 @@ Music: Aqua
 Double Battle: No
 AI: Check Bad Move
 
-Nachtaal
+Abyssaal
 Level: 58
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -211,11 +211,11 @@ Music: Aqua
 Double Battle: No
 AI: Check Bad Move
 
-Moderpilz
+Pilzfuerst
 Level: 59
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
-Nautilor
+Ammonitor
 Level: 59
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -228,7 +228,7 @@ Music: Cool
 Double Battle: No
 AI: Check Bad Move
 
-Vulkadrak
+Infernodrak
 Level: 48
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -236,7 +236,7 @@ Mimikyu
 Level: 48
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
-Hulala
+Lualani
 Level: 49
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -270,11 +270,11 @@ Shelgon
 Level: 49
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
-Drakfru
+Mangodrak
 Level: 49
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
-Duendrache
+Wuestenwyrm
 Level: 50
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -321,11 +321,11 @@ Music: Aqua
 Double Battle: No
 AI: Check Bad Move
 
-Staubspuk
+Sandpharao
 Level: 59
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
-Skraitor
+Kobrona
 Level: 60
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -376,11 +376,11 @@ Music: Aqua
 Double Battle: No
 AI: Check Bad Move
 
-Vulkadrak
+Infernodrak
 Level: 61
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
-Panzrimp
+Kanonrimp
 Level: 61
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -393,11 +393,11 @@ Music: Aqua
 Double Battle: No
 AI: Check Bad Move
 
-Fackelhund
+Fackelwolf
 Level: 61
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
-Duendrache
+Wuestenwyrm
 Level: 62
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -594,11 +594,11 @@ Items: Full Restore / Full Restore
 Double Battle: No
 AI: Basic Trainer
 
-Donnerfalk
+Blitzadler
 Level: 61
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
-Nachtaal
+Abyssaal
 Level: 61
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -606,7 +606,7 @@ Pelipper
 Level: 62
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
-Rochvolt
+Mantodon
 Level: 62
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -899,7 +899,7 @@ Music: Cool
 Double Battle: No
 AI: Check Bad Move
 
-Hahnoa
+Hahnkrieger
 Level: 38
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -2312,7 +2312,7 @@ Whimsicott
 Level: 51
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
-Korallon
+Korallina
 Level: 51
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -3482,11 +3482,11 @@ Decidueye @ Life Orb
 Level: 50
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
-Palmagon @ Leftovers
+Tropidrak @ Leftovers
 Level: 50
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
-Banaffe @ Sitrus Berry
+Gorillana @ Sitrus Berry
 Level: 50
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
@@ -3989,7 +3989,7 @@ Metagross @ Assault Vest
 Level: 50
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
-Korallon @ Sitrus Berry
+Korallina @ Sitrus Berry
 Level: 50
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
@@ -4298,7 +4298,7 @@ Kadabra
 Level: 45
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
-Honustar
+Sternhonu
 Level: 46
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -4799,7 +4799,7 @@ Zoroark
 Level: 61
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
-Skraitor
+Kobrona
 Level: 61
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -4807,7 +4807,7 @@ Grimmsnarl
 Level: 62
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
-Nachtaal
+Abyssaal
 Level: 62
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -4829,15 +4829,15 @@ Gengar
 Level: 62
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
-Staubspuk
+Sandpharao
 Level: 62
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
-Moderpilz
+Pilzfuerst
 Level: 62
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
-Totemoa
+Totemkoloss
 Level: 63
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -4863,11 +4863,11 @@ Weavile
 Level: 62
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
-Eisqualle
+Polarqualle
 Level: 62
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
-Kristoll
+Salzgigant
 Level: 62
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -4893,15 +4893,15 @@ Items: Full Restore / Full Restore
 Double Battle: No
 AI: Smart Trainer
 
-Drakfru
+Mangodrak
 Level: 63
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
-Vulkadrak
+Infernodrak
 Level: 63
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
-Duendrache
+Wuestenwyrm
 Level: 63
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -5011,7 +5011,7 @@ Tikiwi
 Level: 36
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
-Palmagon
+Tropidrak
 Level: 37
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -5135,7 +5135,7 @@ Oranguru
 Level: 47
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
-Honustar
+Sternhonu
 Level: 47
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -5169,7 +5169,7 @@ Tinkaton
 Level: 52
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
-Hulala
+Lualani
 Level: 53
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -5177,7 +5177,7 @@ Florges
 Level: 53
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
-Sirupfee
+Parfeia
 Level: 52
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -6342,11 +6342,11 @@ Golisopod
 Level: 64
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
-Korallon
+Korallina
 Level: 64
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
-Banaffe
+Gorillana
 Level: 65
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -7227,7 +7227,7 @@ Toxapex @ Black Sludge
 Level: 50
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
-Korallon @ Sitrus Berry
+Korallina @ Sitrus Berry
 Level: 50
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
@@ -8352,11 +8352,11 @@ Gengar @ Focus Sash
 Level: 50
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
-Staubspuk @ Leftovers
+Sandpharao @ Leftovers
 Level: 50
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
-Moderpilz @ Sitrus Berry
+Pilzfuerst @ Sitrus Berry
 Level: 50
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
@@ -9376,7 +9376,7 @@ Items: Full Restore / Full Restore
 Double Battle: No
 AI: Smart Trainer
 
-Korallon @ Leftovers
+Korallina @ Leftovers
 Level: 50
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
@@ -9522,15 +9522,15 @@ Pelipper
 Level: 65
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
-Nachtaal
+Abyssaal
 Level: 65
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
-Rochvolt
+Mantodon
 Level: 66
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
-Drakfru
+Mangodrak
 Level: 66
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -9620,15 +9620,15 @@ Items: Full Restore / Full Restore
 Double Battle: No
 AI: Smart Trainer
 
-Drakfru
+Mangodrak
 Level: 72
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
-Vulkadrak
+Infernodrak
 Level: 72
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
-Duendrache
+Wuestenwyrm
 Level: 73
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -10631,7 +10631,7 @@ Music: Aqua
 Double Battle: No
 AI: Check Bad Move
 
-Eisqualle
+Polarqualle
 Level: 60
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -11006,11 +11006,11 @@ Items: Hyper Potion / Hyper Potion
 Double Battle: No
 AI: Basic Trainer
 
-Hahnoa
+Hahnkrieger
 Level: 41
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
-Mungard
+Mungmeister
 Level: 41
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -11036,11 +11036,11 @@ Items: Hyper Potion / Hyper Potion
 Double Battle: No
 AI: Basic Trainer
 
-Hahnoa
+Hahnkrieger
 Level: 41
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
-Mungard
+Mungmeister
 Level: 41
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -11156,11 +11156,11 @@ Items: Hyper Potion / Hyper Potion
 Double Battle: No
 AI: Basic Trainer
 
-Hahnoa
+Hahnkrieger
 Level: 41
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
-Mungard
+Mungmeister
 Level: 41
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -11225,15 +11225,15 @@ Items: Full Restore / Full Restore
 Double Battle: No
 AI: Smart Trainer
 
-Honustar
+Sternhonu
 Level: 66
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
-Eisqualle
+Polarqualle
 Level: 66
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
-Nautilor
+Ammonitor
 Level: 67
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -11428,7 +11428,7 @@ Aromatisse
 Level: 50
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
-Sirupfee
+Parfeia
 Level: 51
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -11445,7 +11445,7 @@ Clefable
 Level: 51
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
-Hulala
+Lualani
 Level: 50
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -12259,15 +12259,15 @@ Items: Full Restore / Full Restore
 Double Battle: No
 AI: Smart Trainer
 
-Duenkrab
+Burgkrab
 Level: 72
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
-Kristoll
+Salzgigant
 Level: 72
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
-Staubspuk
+Sandpharao
 Level: 73
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -12289,15 +12289,15 @@ Items: Full Restore / Full Restore / Full Restore
 Double Battle: No
 AI: Smart Trainer
 
-Duenkrab
+Burgkrab
 Level: 76
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
-Kristoll
+Salzgigant
 Level: 76
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
-Staubspuk
+Sandpharao
 Level: 77
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -12423,7 +12423,7 @@ Items: Hyper Potion / Hyper Potion
 Double Battle: No
 AI: Basic Trainer
 
-Hahnoa
+Hahnkrieger
 Level: 50
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -12439,7 +12439,7 @@ Kommo-o
 Level: 51
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
-Banaffe
+Gorillana
 Level: 51
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -12457,7 +12457,7 @@ Items: Hyper Potion / Hyper Potion
 Double Battle: No
 AI: Basic Trainer
 
-Hahnoa
+Hahnkrieger
 Level: 50
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -12473,7 +12473,7 @@ Kommo-o
 Level: 51
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
-Banaffe
+Gorillana
 Level: 51
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -12491,7 +12491,7 @@ Items: Hyper Potion / Hyper Potion
 Double Battle: No
 AI: Basic Trainer
 
-Hahnoa
+Hahnkrieger
 Level: 50
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -12507,7 +12507,7 @@ Kommo-o
 Level: 51
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
-Banaffe
+Gorillana
 Level: 51
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -12525,7 +12525,7 @@ Items: Hyper Potion / Hyper Potion
 Double Battle: No
 AI: Basic Trainer
 
-Hahnoa
+Hahnkrieger
 Level: 67
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -12541,7 +12541,7 @@ Kommo-o
 Level: 68
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
-Banaffe
+Gorillana
 Level: 69
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -12559,7 +12559,7 @@ Items: Hyper Potion / Hyper Potion
 Double Battle: No
 AI: Basic Trainer
 
-Hahnoa
+Hahnkrieger
 Level: 67
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -12575,7 +12575,7 @@ Kommo-o
 Level: 68
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
-Banaffe
+Gorillana
 Level: 69
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -12593,7 +12593,7 @@ Items: Hyper Potion / Hyper Potion
 Double Battle: No
 AI: Basic Trainer
 
-Hahnoa
+Hahnkrieger
 Level: 67
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -12609,7 +12609,7 @@ Kommo-o
 Level: 68
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
-Banaffe
+Gorillana
 Level: 69
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -12685,7 +12685,7 @@ Music: Male
 Double Battle: No
 AI: Check Bad Move
 
-Fackelhund
+Fackelwolf
 Level: 50
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -13299,7 +13299,7 @@ Baxcalibur @ Choice Band
 Level: 50
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
-Duendrache @ Leftovers
+Wuestenwyrm @ Leftovers
 Level: 50
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
@@ -13811,15 +13811,15 @@ Items: Full Restore / Full Restore
 Double Battle: No
 AI: Smart Trainer
 
-Honustar
+Sternhonu
 Level: 70
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
-Eisqualle
+Polarqualle
 Level: 70
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
-Nautilor
+Ammonitor
 Level: 71
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -14023,7 +14023,7 @@ Dragalge
 Level: 43
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
-Rochvolt
+Mantodon
 Level: 43
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -14479,7 +14479,7 @@ Items: Full Restore / Full Restore
 Double Battle: No
 AI: Smart Trainer
 
-Korallon
+Korallina
 Level: 76
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -14855,7 +14855,7 @@ Items: Full Restore / Full Restore
 Double Battle: No
 AI: Smart Trainer
 
-Banaffe
+Gorillana
 Level: 74
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -14863,11 +14863,11 @@ Tsareena
 Level: 74
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
-Totemoa
+Totemkoloss
 Level: 75
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
-Palmagon
+Tropidrak
 Level: 75
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -15047,11 +15047,11 @@ Items: Full Restore / Full Restore
 Double Battle: No
 AI: Smart Trainer
 
-Vulkadrak
+Infernodrak
 Level: 70
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
-Fackelhund
+Fackelwolf
 Level: 70
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -15255,11 +15255,11 @@ Glimmora
 Level: 77
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
-Kristoll
+Salzgigant
 Level: 78
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
-Duenkrab
+Burgkrab
 Level: 78
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -15443,7 +15443,7 @@ Corviknight
 Level: 77
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
-Brandor
+Sturmador
 Level: 77
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -15455,7 +15455,7 @@ Oricorio
 Level: 78
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
-Donnerfalk
+Blitzadler
 Level: 78
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -15651,11 +15651,11 @@ Oranguru
 Level: 78
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
-Honustar
+Sternhonu
 Level: 78
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
-Nautilor
+Ammonitor
 Level: 78
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -15859,7 +15859,7 @@ Tinkaton
 Level: 78
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
-Hulala
+Lualani
 Level: 78
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -15867,7 +15867,7 @@ Florges
 Level: 79
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
-Sirupfee
+Parfeia
 Level: 79
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -16095,11 +16095,11 @@ Golisopod
 Level: 75
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
-Korallon
+Korallina
 Level: 75
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
-Banaffe
+Gorillana
 Level: 76
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 

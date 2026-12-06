@@ -91,7 +91,7 @@ Wilde Pokémon laufen sichtbar herum (Overworld-Begegnungen der Expansion, `src/
 
 ## Grafiken der Haluna-Pokémon
 
-Alle 56 Haluna-Pokémon zeichnet `tools/haluna_mons/draw.py` mit der Pixel-Engine `tools/haluna_mons/engine.py` (Front mit 2 Bildern, Rücken, Icon, Overworld). Die Engine schattiert seit dem Update schöner:
+Alle 84 Haluna-Pokémon zeichnet `tools/haluna_mons/draw.py` mit der Pixel-Engine `tools/haluna_mons/engine.py` (Front mit 2 Bildern, Rücken, Icon, Overworld). Die Engine schattiert seit dem Update schöner:
 
 - **Farbige Umrisse:** Auf der Lichtseite oben links nimmt der Umriss die dunkle Farbe des Körperteils an, auf der Schattenseite bleibt er dunkel.
 - **Gen-3-Stil wie in Rubin/Saphir/Smaragd:** Kein Raster-Muster mehr, sondern klare Farbflächen. Runde Körperteile werden wie Kugeln schattiert: Licht kommt von oben links, der Schatten liegt als gebogene Sichel unten rechts.
@@ -102,6 +102,29 @@ Alle 56 Haluna-Pokémon zeichnet `tools/haluna_mons/draw.py` mit der Pixel-Engin
 - Keine neuen Palettenfarben, Größen und Positionen unverändert. Vergleich aller 56, jeweils links alt und rechts neu:
 
 ![Gen-3-Stil](haluna_mons_gen3_stil.png)
+
+## Dritte Entwicklungsstufen
+
+Alle 28 Haluna-Familien haben jetzt eine dritte Stufe (`tools/haluna_mons/mons4.py`). Jede baut auf ihrer zweiten Stufe auf: neue Farben, größere Hörner, Kronen, Panzer und Flügel. Die Werte steigen: die drei besten Werte um 12, die anderen um 5.
+
+| Stufe 2 → Stufe 3 | Level |
+|---|---|
+| Palmagon → Tropidrak, Magmarok → Eruptor, Korallon → Korallina (Starter) | 36 |
+| Mungard → Mungmeister, Hahnoa → Hahnkrieger | 36 |
+| Hulala → Lualani | 38 |
+| Brandor → Sturmador, Tausendra → Tausendor | 40 |
+| Rochvolt → Mantodon, Donnerfalk → Blitzadler, Fackelhund → Fackelwolf | 42 |
+| Duenkrab → Burgkrab, Skraitor → Kobrona, Panzrimp → Kanonrimp, Banaffe → Gorillana | 44 |
+| Totemoa → Totemkoloss, Kristoll → Salzgigant, Honustar → Sternhonu, Drakfru → Mangodrak, Hornkaefer → Hornkoloss, Sirupfee → Parfeia, Moderpilz → Pilzfuerst, Nachtaal → Abyssaal | 46 |
+| Vulkadrak → Infernodrak, Eisqualle → Polarqualle, Nautilor → Ammonitor | 48 |
+| Staubspuk → Sandpharao, Duendrache → Wuestenwyrm | 50 |
+
+- Neue Arten und Dex-Nummern stehen hinten, damit alte Spielstände passen. Im Haluna-Dex steht jede dritte Stufe direkt hinter ihrer zweiten.
+- Trainer: 103 Pokémon in `src/data/trainers.party`, die auf ihrem Level schon entwickelt wären, sind jetzt die dritte Stufe.
+- Die Rivalen-Teams nutzen die Starter-Endstufen (`src/haluna_starters.c`).
+- Vergleich: jeweils Stufe 2, dann Stufe 3 von vorne, von hinten und als Shiny.
+
+![Dritte Stufen](haluna_dritte_stufen.png)
 
 ## Kampftempo
 
