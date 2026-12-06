@@ -2954,13 +2954,20 @@ static const struct SpriteSheet sSpriteSheet_LastUsedBallWindow =
 
 #if B_MOVE_DESCRIPTION_BUTTON == R_BUTTON
 static const u8 sMoveInfoWindowGfx[] = INCGFX_U8("graphics/battle_interface/move_info_window_r.png", ".4bpp");
+static const u8 sMoveInfoWindowGfx_De[] = INCGFX_U8("graphics/haluna_de/battle_interface/move_info_window_r.png", ".4bpp");
 #else
 static const u8 sMoveInfoWindowGfx[] = INCGFX_U8("graphics/battle_interface/move_info_window_l.png", ".4bpp");
+static const u8 sMoveInfoWindowGfx_De[] = INCGFX_U8("graphics/haluna_de/battle_interface/move_info_window_l.png", ".4bpp");
 #endif
 
 static const struct SpriteSheet sSpriteSheet_MoveInfoWindow =
 {
     sMoveInfoWindowGfx, sizeof(sMoveInfoWindowGfx), MOVE_INFO_WINDOW_TAG
+};
+
+static const struct SpriteSheet sSpriteSheet_MoveInfoWindow_De =   // Haluna: "INFO" instead of "MOVE INFO"
+{
+    sMoveInfoWindowGfx_De, sizeof(sMoveInfoWindowGfx_De), MOVE_INFO_WINDOW_TAG
 };
 
 #define LAST_USED_BALL_X_F    14
@@ -3075,7 +3082,7 @@ void TryToAddMoveInfoWindow(void)
 
     LoadSpritePalette(&sSpritePalette_AbilityPopUp);
     if (GetSpriteTileStartByTag(MOVE_INFO_WINDOW_TAG) == 0xFFFF)
-        LoadSpriteSheet(&sSpriteSheet_MoveInfoWindow);
+        LoadSpriteSheet(HalunaLang_IsGerman() ? &sSpriteSheet_MoveInfoWindow_De : &sSpriteSheet_MoveInfoWindow);
 
     if (gBattleStruct->moveInfoSpriteId == MAX_SPRITES)
     {
