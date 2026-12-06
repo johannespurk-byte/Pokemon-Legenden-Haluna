@@ -89,6 +89,17 @@ Wilde Pokémon laufen sichtbar herum (Overworld-Begegnungen der Expansion, `src/
 
 ![Wilde Pokémon auf Route 1](haluna_overworld_pokemon.png)
 
+## Grafiken der Haluna-Pokémon
+
+Alle 56 Haluna-Pokémon zeichnet `tools/haluna_mons/draw.py` mit der Pixel-Engine `tools/haluna_mons/engine.py` (Front mit 2 Bildern, Rücken, Icon, Overworld). Die Engine schattiert seit dem Update schöner:
+
+- **Farbige Umrisse:** Auf der Lichtseite oben links nimmt der Umriss die dunkle Farbe des Körperteils an, auf der Schattenseite bleibt er dunkel.
+- **Weiche Schatten:** Ein gerasterter Übergang zwischen Grundfarbe und Schatten lässt große Teile runder wirken.
+- **Glanzpunkte:** Runde Körperteile bekommen oben links einen Lichtpunkt.
+- Keine neuen Palettenfarben, Größen und Positionen unverändert. Oben vorher, unten nachher:
+
+![Vorher/Nachher](haluna_mons_vorher_nachher.png)
+
 ## Kampftempo
 
 Kämpfe laufen doppelt so schnell wie in Emerald (`HALUNA_BATTLE_SPEED` 2 in `include/config/battle.h`, `BattleMainCB2` in `src/battle_main.c`): Animationen, Texte, HP- und EP-Balken bekommen zwei Schritte pro Bild. Ein Tastendruck zählt trotzdem nur einmal. Nur Farbblenden laufen in normalem Tempo. Dazu kommen das schnelle Kampf-Intro und kurze Textpausen. Link- und aufgezeichnete Kämpfe laufen normal.

@@ -63,6 +63,7 @@ def render(prims, regions, size, scale=1.0, origin=(0, 0), shift=None, flip=Fals
         dx, dy = shift.get(g, (0, 0))
         return (ox + (x + dx) * scale, oy + (y + dy) * scale)
 
+    ells = {}   # primitive number -> ellipse in pixels (for the shine spot)
     for i, (kind, d, reg, g) in enumerate(prims):
         if reg not in names:
             names.append(reg)
@@ -75,6 +76,7 @@ def render(prims, regions, size, scale=1.0, origin=(0, 0), shift=None, flip=Fals
             box = [round(x0), round(y0), max(round(x0), round(x1) - 1), max(round(y0), round(y1) - 1)]
             dl.ellipse(box, fill=rid)
             dz.ellipse(box, fill=z)
+            ells[z] = ((x0 + x1) / 2, (y0 + y1) / 2, abs(x1 - x0) / 2, abs(y1 - y0) / 2)
         elif kind == 'poly':
             pts = [tuple(round(v) for v in tr(x, y, g)) for x, y in d]
             dl.polygon(pts, fill=rid)
@@ -95,6 +97,7 @@ def render(prims, regions, size, scale=1.0, origin=(0, 0), shift=None, flip=Fals
     zz = [[za[x, y] for x in range(W)] for y in range(H)]
     grp = [p[3] for p in prims]
     out = [[0] * W for _ in range(H)]
+    regs = [[None] * W for _ in range(H)]
 
     # bounding boxes of the primitives for the size of the shading bands
     ext = {}
@@ -128,8 +131,18 @@ def render(prims, regions, size, scale=1.0, origin=(0, 0), shift=None, flip=Fals
                 d = max(1, min(4, round(small * 0.16)))
                 if reg.shade is not None and (not same_part(x, y, x + d, y + d) or not same_part(x, y, x, y + d + 1)):
                     col = reg.shade
+                elif (reg.shade is not None and small >= 12 and (x + y) % 2 == 0
+                      and (not same_part(x, y, x + d + 1, y + d + 1) or not same_part(x, y, x, y + d + 2))):
+                    col = reg.shade          # dithered edge: the shadow fades in, the part looks round
                 elif reg.light is not None and small >= 6 and not same_part(x, y, x - 2, y - 2) and same_part(x, y, x - 1, y - 1):
                     col = reg.light
+                elif reg.light is not None and zz[y][x] in ells:
+                    ecx, ecy, erx, ery = ells[zz[y][x]]
+                    if erx >= 6 and ery >= 6:   # a shine spot on the upper left of round parts
+                        u = (x + 0.5 - (ecx - 0.36 * erx)) / (0.32 * erx)
+                        v = (y + 0.5 - (ecy - 0.4 * ery)) / (0.24 * ery)
+                        if u * u + v * v <= 1.0:
+                            col = reg.light
             # line where this part lies on top of an earlier one
             for nx, ny in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
                 if 0 <= nx < W and 0 <= ny < H and lbl[ny][nx] and zz[ny][nx] < zz[y][x] and not same_part(x, y, nx, ny):
@@ -140,6 +153,7 @@ def render(prims, regions, size, scale=1.0, origin=(0, 0), shift=None, flip=Fals
                         col = reg.line if reg.line is not None else reg.shade
                         break
             out[y][x] = col
+            regs[y][x] = reg
 
     if outline:
         res = [row[:] for row in out]
@@ -147,10 +161,21 @@ def render(prims, regions, size, scale=1.0, origin=(0, 0), shift=None, flip=Fals
             for x in range(W):
                 if out[y][x]:
                     continue
+                lit = None
+                dark = False
                 for nx, ny in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
                     if 0 <= nx < W and 0 <= ny < H and out[ny][nx]:
+                        if (nx > x or ny > y) and lit is None:
+                            lit = regs[ny][nx]
+                        if nx < x or ny < y:
+                            dark = True
+                if lit is not None or dark:
+                    # selective outline: on the lit upper left side the outline takes the part's own
+                    # dark color, on the shadow side it stays the dark outline color
+                    if lit is not None and not dark and lit.line is not None:
+                        res[y][x] = lit.line
+                    else:
                         res[y][x] = outline
-                        break
         out = res
     if flip:
         out = [row[::-1] for row in out]
