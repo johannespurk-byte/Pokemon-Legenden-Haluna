@@ -388,17 +388,28 @@ u16 HalunaAutotest_Keys(u16 real)
         if (f >= 4 && f < 8) keys = A_BUTTON;         // close the item message
         if (f < 80) break;
         f -= 80;
+        // SELECT menu: Wailord, Salamence, Mightyena, Open ISLAND PAD, Cancel. First open the full pad.
+        if (f < 400)
+        {
+            if (f >= 10 && f < 13) keys = DPAD_DOWN;      // face the pond
+            if (f >= 40 && f < 44) keys = SELECT_BUTTON;
+            if (f == 70) ScreenDump("pad_menu");
+            if ((f >= 80 && f < 83) || (f >= 90 && f < 93) || (f >= 100 && f < 103)) keys = DPAD_DOWN;
+            if (f == 120) ScreenDump("pad_menu_open");
+            if (f >= 130 && f < 133) keys = A_BUTTON;     // Open ISLAND PAD
+            if (f == 250) { LOG("pad: full pad? cb2 0x%08x", (u32)gMain.callback2); ScreenDump("pad_open"); }
+            if (f >= 260 && f < 263) keys = B_BUTTON;     // close the pad
+            if (f == 390) LOG("pad: back in the field? cb2 0x%08x locked %d", (u32)gMain.callback2, ArePlayerFieldControlsLocked());
+            break;
+        }
+        f -= 400;
         if (f >= 10 && f < 13) keys = DPAD_DOWN;      // face the pond
         if (f >= 40 && f < 44) keys = SELECT_BUTTON;
-        if (f == 130) ScreenDump("pad_open");
-        if (f >= 140 && f < 143) keys = DPAD_RIGHT;
-        if (f == 170) ScreenDump("pad_wailord");
-        if (f >= 180 && f < 183) keys = DPAD_DOWN;
-        if (f == 210) ScreenDump("pad_locked");
-        if (f >= 220 && f < 223) keys = DPAD_UP;
-        if (f >= 240 && f < 243) keys = A_BUTTON;
+        if (f == 130) ScreenDump("pad_menu_2");
+        if (f >= 240 && f < 243) keys = A_BUTTON;     // Wailord (first entry)
         if (f == 360) { LogText(); ScreenDump("surf_prompt"); }
-        if (f >= 370 && f < 373) keys = A_BUTTON;     // yes
+        if (f >= 370 && f < 373) keys = A_BUTTON;     // next page
+        if (f >= 400 && f < 403) keys = A_BUTTON;     // yes
         if (f == 430) { LogText(); ScreenDump("surf_cutin"); }
         if (f >= 440 && f < 443) keys = A_BUTTON;
         if (f == 640)
@@ -415,12 +426,15 @@ u16 HalunaAutotest_Keys(u16 real)
         if (f >= 650 && f < 653) keys = DPAD_DOWN;
         if (f == 700) ScreenDump("surfing_south");
         if (f >= 720 && f < 724) keys = SELECT_BUTTON;
-        if (f >= 820 && f < 823) keys = DPAD_RIGHT;   // cursor remembers Wailord -> Salamence
+        if (f >= 745 && f < 748) keys = A_BUTTON;     // Wailord again: Rotom says we're already surfing
+        if (f == 770) { LogText(); ScreenDump("pad_menu_msg"); }
+        if (f >= 780 && f < 783) keys = A_BUTTON;     // close the message
+        if (f >= 800 && f < 804) keys = SELECT_BUTTON;
+        if (f >= 820 && f < 823) keys = DPAD_DOWN;    // cursor remembers Wailord -> Salamence
         if (f >= 840 && f < 843) keys = A_BUTTON;
         if (f == 1000) { LOG("pad: fly map? cb2 0x%08x", (u32)gMain.callback2); ScreenDump("flymap"); }
-        if (f >= 1010 && f < 1013) keys = B_BUTTON;     // cancel: back to the pad
-        if (f == 1120) { LOG("pad: after fly map B: cb2 0x%08x", (u32)gMain.callback2); ScreenDump("pad_again"); }
-        if (f >= 1130 && f < 1133) keys = B_BUTTON;     // close the pad
+        if (f >= 1010 && f < 1013) keys = B_BUTTON;     // cancel: back to the field
+        if (f == 1120) { LOG("pad: after fly map B: cb2 0x%08x", (u32)gMain.callback2); ScreenDump("field_again"); }
         if (f == 1250)
         {
             LOG("pad: back in the field? cb2 0x%08x locked %d", (u32)gMain.callback2, ArePlayerFieldControlsLocked());
@@ -442,8 +456,8 @@ u16 HalunaAutotest_Keys(u16 real)
         }
         if (f >= 2220 && f < 2223) keys = DPAD_DOWN;
         if (f >= 2250 && f < 2254) keys = SELECT_BUTTON;
-        if (f >= 2350 && f < 2353) keys = DPAD_LEFT;
-        if (f >= 2370 && f < 2373) keys = DPAD_LEFT;
+        if (f >= 2350 && f < 2353) keys = DPAD_UP;      // Donphan is the first entry now
+        if (f >= 2370 && f < 2373) keys = DPAD_UP;
         if (f == 2400) ScreenDump("pad_donphan");
         if (f >= 2410 && f < 2413) keys = A_BUTTON;
         if (f == 2530) { LogText(); ScreenDump("smash_prompt"); }

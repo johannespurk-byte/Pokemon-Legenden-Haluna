@@ -15,5 +15,9 @@ void HalunaRide_Register(void);                                 // special, VAR_
 void CB2_OpenIslandPad(void);
 const u8 *HalunaPad_FindTooWideText(void);
 void Task_OpenIslandPadFromField(u8 taskId);
+void HalunaPad_OpenFieldMenu(u8 taskId);        // SELECT with the pad registered
+void HalunaPad_ReturnToFieldFromFly(void);
+
+#define HALUNA_PAD_FLY_FIELD 2                  // gHalunaPadFly: fly map opened from the SELECT menu
 
 #endif // GUARD_HALUNA_PAD_H

@@ -33,6 +33,7 @@
 #include "rtc.h"
 #include "scanline_effect.h"
 #include "script.h"
+#include "script_menu.h"
 #include "sound.h"
 #include "sprite.h"
 #include "string_util.h"
@@ -787,7 +788,204 @@ const u8 *HalunaPad_FindTooWideText(void)
     return NULL;
 }
 
-// SELECT with the pad registered
+// ---------------------------------------------------------------- SELECT menu
+// With the pad registered, SELECT opens a small menu in the field: the ride actions that are unlocked,
+// "Open ISLAND PAD" for the full pad and "Cancel". Gyarados and Relicanth work by themselves.
+#define PADMENU_OPEN     HALUNA_RIDE_COUNT
+#define PADMENU_CANCEL   (HALUNA_RIDE_COUNT + 1)
+#define PADMENU_MAX      (HALUNA_RIDE_COUNT + 2)
+#define tMenuWindow      data[15]
+
+static const u8 sText_PadMenuOpen[] = _("Open ISLAND PAD");
+static EWRAM_DATA u8 sPadMenuItems[PADMENU_MAX] = {0};
+static EWRAM_DATA u8 sPadMenuCount = 0;
+static EWRAM_DATA u8 sPadMenuLast = 0;
+
+static bool32 RideInMenu(u32 ride)
+{
+    return ride != HALUNA_RIDE_GYARADOS && ride != HALUNA_RIDE_RELICANTH && HalunaRide_IsUnlocked(ride);
+}
+
+static const u8 *PadMenuText(u32 item)
+{
+    if (item == PADMENU_OPEN)
+        return sText_PadMenuOpen;
+    if (item == PADMENU_CANCEL)
+        return gText_Cancel;
+    return sRides[item].title;
+}
+
+static void Task_PadMenuInput(u8 taskId);
+
+void HalunaPad_OpenFieldMenu(u8 taskId)
+{
+    s16 *data = gTasks[taskId].data;
+    u32 i, w, width = 0, cursor = 0;
+    u8 windowId;
+
+    sPadMenuCount = 0;
+    for (i = 0; i < HALUNA_RIDE_COUNT; i++)
+    {
+        if (!RideInMenu(i))
+            continue;
+        if (i == sPadMenuLast)
+            cursor = sPadMenuCount;
+        sPadMenuItems[sPadMenuCount++] = i;
+    }
+    sPadMenuItems[sPadMenuCount++] = PADMENU_OPEN;
+    sPadMenuItems[sPadMenuCount++] = PADMENU_CANCEL;
+    for (i = 0; i < sPadMenuCount; i++)
+    {
+        w = GetStringWidth(FONT_NORMAL, PadMenuText(sPadMenuItems[i]), 0);
+        if (w > width)
+            width = w;
+    }
+    width = (width + 8 + 7) / 8;
+    if (width > 27)
+        width = 27;
+
+    LoadMessageBoxAndBorderGfx();
+    windowId = CreateWindowFromRect(28 - width, 0, width, sPadMenuCount * 2);
+    SetStandardWindowBorderStyle(windowId, FALSE);
+    for (i = 0; i < sPadMenuCount; i++)
+        AddTextPrinterParameterized(windowId, FONT_NORMAL, PadMenuText(sPadMenuItems[i]), 8, i * 16 + 1, TEXT_SKIP_DRAW, NULL);
+    InitMenuInUpperLeftCornerNormal(windowId, sPadMenuCount, cursor);
+    CopyWindowToVram(windowId, COPYWIN_FULL);
+    PlaySE(SE_PC_LOGIN);
+    tMenuWindow = windowId;
+    gTasks[taskId].func = Task_PadMenuInput;
+}
+
+static void Task_PadMenuEnd(u8 taskId)
+{
+    DestroyTask(taskId);
+    ScriptUnfreezeObjectEvents();
+    UnlockPlayerFieldControls();
+}
+
+// Rotom's answer in the field message box, closed with A or B
+static void Task_PadMenuWaitMessage(u8 taskId)
+{
+    if (JOY_NEW(A_BUTTON | B_BUTTON))
+    {
+        ClearDialogWindowAndFrame(0, TRUE);
+        Task_PadMenuEnd(taskId);
+    }
+}
+
+static void PadMenuSay(u8 taskId, const u8 *text)
+{
+    PlaySE(SE_SELECT);
+    DisplayItemMessageOnField(taskId, text, Task_PadMenuWaitMessage);
+}
+
+static void PadMenuScript(u8 taskId, const u8 *script)
+{
+    DestroyTask(taskId);
+    ScriptContext_SetupScript(script);
+}
+
+static void Task_PadMenuOpenFlyMap(u8 taskId)
+{
+    if (!gPaletteFade.active)
+    {
+        CleanupOverworldWindowsAndTilemaps();
+        gHalunaPadFly = HALUNA_PAD_FLY_FIELD;
+        SetMainCallback2(CB2_OpenFlyMap);
+        DestroyTask(taskId);
+    }
+}
+
+static void PadMenuDo(u8 taskId, u32 item)
+{
+    u32 i;
+
+    if (item < HALUNA_RIDE_COUNT)
+        sPadMenuLast = item;
+    switch (item)
+    {
+    case PADMENU_CANCEL:
+        Task_PadMenuEnd(taskId);
+        return;
+    case PADMENU_OPEN:
+        PlaySE(SE_PC_LOGIN);
+        FadeScreen(FADE_TO_BLACK, 0);
+        gTasks[taskId].func = Task_OpenIslandPadFromField;
+        return;
+    case HALUNA_RIDE_DONPHAN:
+        if (FacingBreakableRock())
+            PadMenuScript(taskId, EventScript_RockSmash);
+        else
+            PadMenuSay(taskId, sText_FaceRock);
+        return;
+    case HALUNA_RIDE_WAILORD:
+        if (TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_SURFING))
+            PadMenuSay(taskId, sText_AlreadySurfing);
+        else if (IsPlayerFacingSurfableFishableWater())
+            PadMenuScript(taskId, EventScript_UseSurf);
+        else
+            PadMenuSay(taskId, sText_FaceWater);
+        return;
+    case HALUNA_RIDE_SALAMENCE:
+        if (Overworld_MapTypeAllowsTeleportAndFly(gMapHeader.mapType))
+        {
+            PlaySE(SE_PC_LOGIN);
+            FadeScreen(FADE_TO_BLACK, 0);
+            gTasks[taskId].func = Task_PadMenuOpenFlyMap;
+        }
+        else
+        {
+            PadMenuSay(taskId, sText_CantFlyHere);
+        }
+        return;
+    case HALUNA_RIDE_HARIYAMA:
+        if (FlagGet(FLAG_SYS_USE_STRENGTH))
+        {
+            PadMenuSay(taskId, sText_StrengthOn);
+        }
+        else
+        {
+            gHalunaRideSpecies = SPECIES_HARIYAMA;
+            PadMenuScript(taskId, EventScript_HalunaPadStrength);
+        }
+        return;
+    case HALUNA_RIDE_MIGHTYENA:
+        if (TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_SURFING | PLAYER_AVATAR_FLAG_UNDERWATER))
+        {
+            PadMenuSay(taskId, sText_NoSniffWater);
+        }
+        else
+        {
+            for (i = 0; i < NUM_TASK_DATA; i++)
+                gTasks[taskId].data[i] = 0;
+            gTasks[taskId].func = HalunaPad_Sniff;
+        }
+        return;
+    }
+    Task_PadMenuEnd(taskId);
+}
+
+static void Task_PadMenuInput(u8 taskId)
+{
+    s16 *data = gTasks[taskId].data;
+    s8 input = Menu_ProcessInputNoWrap();
+
+    if (input == MENU_NOTHING_CHOSEN)
+        return;
+    ClearStdWindowAndFrameToTransparent(tMenuWindow, TRUE);
+    RemoveWindow(tMenuWindow);
+    PadMenuDo(taskId, input == MENU_B_PRESSED ? PADMENU_CANCEL : sPadMenuItems[input]);
+}
+
+// fly map cancelled after it was opened from the SELECT menu: back to the field
+void HalunaPad_ReturnToFieldFromFly(void)
+{
+    gSpecialVar_0x8005 = PAD_ACT_NONE;
+    gFieldCallback = FieldCB_IslandPadAction;
+    SetMainCallback2(CB2_ReturnToField);
+}
+
+// "Open ISLAND PAD" in the SELECT menu
 void Task_OpenIslandPadFromField(u8 taskId)
 {
     if (!gPaletteFade.active)

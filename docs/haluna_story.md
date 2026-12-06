@@ -47,6 +47,18 @@ Die Story wird Kapitel für Kapitel eingebaut. Fortschritt steht in `VAR_HALUNA_
 | 21 (Post-Game) | Perlendorf | Finale: Selene und Perla (Lv. 78–80). Wer alle sechs Könige besiegt, erhält die „Krone aller Inseln“: Schillerpin und Meisterball. Danach sieht Selene die drei Wächter in den Sternen. 2 → 3. | gebaut |
 | 22 (Post-Game) | Korallenriff / Mondgrotte / Route 7 | „Die Inselwächter“: Nach dem Turnier sieht Selene drei Lichter in den Sternen. Die drei Wächter von Haluna warten, in beliebiger Reihenfolge: Gezeitora auf der Sandbank im Korallenriff, Selenara auf der Insel im Mondsee, Solkoa im versteckten Wüstental auf Route 7 (je Lv. 75). Abschluss der Post-Game-Story. `FLAG_HALUNA_MET_GEZEITORA` / `_SELENARA` / `_SOLKOA`. | gebaut |
 
+## Insel-Pad auf SELECT
+
+Ist das Insel-Pad auf SELECT registriert, öffnet SELECT ein kleines Auswahlmenü direkt auf der Karte (`HalunaPad_OpenFieldMenu` in `src/haluna_pad.c`):
+
+- Darin stehen nur die freigeschalteten Reit-Pokémon mit Aktion: Donphan (Zertrümmerer), Wailord (Surfer), Brutalanda (Fliegen), Hariyama (Stärke) und Magnayen (Schnüffeln). Garados und Relicanth arbeiten von selbst und fehlen deshalb.
+- Mit „INSEL-PAD öffnen“ kommt der ganze Pad-Bildschirm mit Rotom, mit „Zurück“ oder B schließt sich das Menü.
+- Passt die Aktion gerade nicht, sagt Rotom im Textfeld, was zu tun ist (z. B. „Schau erst aufs offene Meer“).
+- Bricht man die Flugkarte mit B ab, geht es zurück auf die Karte. Der Cursor merkt sich die zuletzt gewählte Aktion.
+- Test: `python3 tools/haluna_test/run_trial_test.py --pilot start` öffnet das Menü und probiert Pad, Surfer, Rotoms Hinweis, Fliegen und Zertrümmerer durch.
+
+![Insel-Pad-Menü](haluna_pad_menu.png)
+
 ## Kampfbaum (Post-Game)
 
 Ab dem Champion-Titel bringt dich eine Empfangsdame auf dem Gipfelliga-Plateau (rechts unten, neben dem Pokémon-Center) in den **Kampfbaum** (im Spiel: Battle Tree). Erzeugt von `tools/haluna_tree/tree.py`, Skripte in `data/scripts/haluna_tree.inc`.

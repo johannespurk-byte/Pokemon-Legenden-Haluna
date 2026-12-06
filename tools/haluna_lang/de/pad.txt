@@ -152,3 +152,6 @@ gText_PlayerUsedSurf
 
 Text_CurrentTooFast
 Die Strömung ist viel zu stark!\nSURFER kann hier nicht eingesetzt werden...
+
+sText_PadMenuOpen [raw]
+INSEL-PAD öffnen

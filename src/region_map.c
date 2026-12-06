@@ -2586,6 +2586,11 @@ static void CB_ExitFlyMap(void)
                 SetFlyDestination(tempRegionMap);
                 ReturnToFieldFromFlyMapSelect();
             }
+            else if (gHalunaPadFly == HALUNA_PAD_FLY_FIELD)   // Haluna: back to the field (SELECT menu)
+            {
+                gHalunaPadFly = FALSE;
+                HalunaPad_ReturnToFieldFromFly();
+            }
             else if (gHalunaPadFly)   // Haluna: back to the ISLAND PAD
             {
                 gHalunaPadFly = FALSE;

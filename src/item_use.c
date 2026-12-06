@@ -315,9 +315,7 @@ void ItemUseOutOfBattle_IslandPad(u8 taskId)
     }
     else
     {
-        PlaySE(SE_PC_LOGIN);
-        FadeScreen(FADE_TO_BLACK, 0);
-        gTasks[taskId].func = Task_OpenIslandPadFromField;
+        HalunaPad_OpenFieldMenu(taskId);   // SELECT: menu with the pad's actions
     }
 }
 

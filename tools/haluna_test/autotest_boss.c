@@ -182,7 +182,9 @@ u16 HalunaAutotest_Keys(u16 real)
             }
         }
         else if (sT.modeFrames > 1000)
-        {
+        {   // the boss battle indoors, where no wild Pokemon walk into the player while it waits
+            SetWarpDestination(MAP_GROUP(MAP_HALUNA_MUSCHELBUCHT_STRANDLABOR), MAP_NUM(MAP_HALUNA_MUSCHELBUCHT_STRANDLABOR), WARP_ID_NONE, -1, -1);
+            DoWarp();
             sT.mode = MODE_BOSS_SETUP; sT.modeFrames = 0;
         }
         break;
