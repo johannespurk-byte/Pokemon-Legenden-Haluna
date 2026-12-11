@@ -1,0 +1,31 @@
+# ISLAND ROTOM in the field (src/haluna_rotom.c): speech bubble, narrow font, two lines.
+
+sText_RotomPoint [raw]
+Bzzt! {STR_VAR_1}!\n{STR_VAR_3} Schritte Richtung {STR_VAR_2}!
+
+sText_RotomHere [raw]
+Bzzt! {STR_VAR_1}!\nEs ist ganz nah, im {STR_VAR_2}!
+
+=north [raw]
+Norden
+
+=north-east [raw]
+Nordosten
+
+=east [raw]
+Osten
+
+=south-east [raw]
+Südosten
+
+=south [raw]
+Süden
+
+=south-west [raw]
+Südwesten
+
+=west [raw]
+Westen
+
+=north-west [raw]
+Nordwesten

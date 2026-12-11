@@ -28,6 +28,7 @@
 #include "text.h"
 #include "field_player_avatar.h"
 #include "haluna_pad.h"
+#include "haluna_quests.h"
 #include "haluna_lang.h"
 #include "strings.h"
 #include "field_effect.h"
@@ -365,21 +366,30 @@ u16 HalunaAutotest_Keys(u16 real)
         if (f >= 4 && f < 8) keys = A_BUTTON;         // close the item message
         if (f < 80) break;
         f -= 80;
-        // SELECT menu: Wailord, Salamence, Mightyena, Open ISLAND PAD, Cancel. First open the full pad.
-        if (f < 400)
+        // SELECT menu: Wailord, Salamence, Mightyena, Quest log, Open ISLAND PAD, Cancel. First open the full pad,
+        // then its quest log (START): main quests, one down, side quests, back to the apps.
+        if (f < 520)
         {
             if (f >= 10 && f < 13) keys = DPAD_DOWN;      // face the pond
             if (f >= 40 && f < 44) keys = SELECT_BUTTON;
             if (f == 70) ScreenDump("pad_menu");
-            if ((f >= 80 && f < 83) || (f >= 90 && f < 93) || (f >= 100 && f < 103)) keys = DPAD_DOWN;
+            if ((f >= 80 && f < 83) || (f >= 90 && f < 93) || (f >= 100 && f < 103) || (f >= 110 && f < 113)) keys = DPAD_DOWN;
             if (f == 120) ScreenDump("pad_menu_open");
             if (f >= 130 && f < 133) keys = A_BUTTON;     // Open ISLAND PAD
             if (f == 250) { LOG("pad: full pad? cb2 0x%08x", (u32)gMain.callback2); ScreenDump("pad_open"); }
-            if (f >= 260 && f < 263) keys = B_BUTTON;     // close the pad
-            if (f == 390) LOG("pad: back in the field? cb2 0x%08x locked %d", (u32)gMain.callback2, ArePlayerFieldControlsLocked());
+            if (f >= 260 && f < 263) keys = START_BUTTON; // quest log
+            if (f == 300) { LOG("quests: main %d open, side %d open", HalunaQuests_OpenCount(QUEST_MAIN), HalunaQuests_OpenCount(QUEST_SIDE)); ScreenDump("pad_quests"); }
+            if (f >= 310 && f < 313) keys = DPAD_DOWN;
+            if (f == 340) ScreenDump("pad_quests_down");
+            if (f >= 350 && f < 353) keys = DPAD_RIGHT;   // side quests
+            if (f == 380) ScreenDump("pad_quests_side");
+            if (f >= 390 && f < 393) keys = B_BUTTON;     // back to the apps
+            if (f == 420) ScreenDump("pad_after_quests");
+            if (f >= 430 && f < 433) keys = B_BUTTON;     // close the pad
+            if (f == 510) LOG("pad: back in the field? cb2 0x%08x locked %d", (u32)gMain.callback2, ArePlayerFieldControlsLocked());
             break;
         }
-        f -= 400;
+        f -= 520;
         if (f >= 10 && f < 13) keys = DPAD_DOWN;      // face the pond
         if (f >= 40 && f < 44) keys = SELECT_BUTTON;
         if (f == 130) ScreenDump("pad_menu_2");
@@ -513,7 +523,24 @@ u16 HalunaAutotest_Keys(u16 real)
         if (f >= 6090 && f < 6093) keys = A_BUTTON;   // yes, heal
         if (f > 6100 && f < 6400 && f % 40 == 0) keys = B_BUTTON;
         if (f == 6200) { LogText(); ScreenDump("nurse_4"); }
-        if (f > 6400) { sT.mode = MODE_DONE; sT.modeFrames = 0; }
+        // ISLAND ROTOM in the field: the reef holds the next main quest
+        if (f == 6410)
+        {
+            LOG("rotom: shown %d before the reef", gHalunaRotomShown);
+            SetWarpDestination(MAP_GROUP(MAP_HALUNA_KORALLENRIFF), MAP_NUM(MAP_HALUNA_KORALLENRIFF), WARP_ID_NONE, 16, 6);
+            DoWarp();
+        }
+        if (f == 6800) { LOG("rotom: shown %d on the reef (far)", gHalunaRotomShown); ScreenDump("rotom_far"); }
+        if (f == 7050) { LOG("rotom: shown %d, bubble gone?", gHalunaRotomShown); ScreenDump("rotom_gone"); }
+        if (f == 7060)
+        {   // three steps north of the reef boss (same map: the entry hint was given already)
+            SetWarpDestination(MAP_GROUP(MAP_HALUNA_KORALLENRIFF), MAP_NUM(MAP_HALUNA_KORALLENRIFF), WARP_ID_NONE, 20, 12);
+            DoWarp();
+        }
+        if (f == 7400) { LOG("rotom: shown %d at %d,%d (close)", gHalunaRotomShown, PX(), PY()); ScreenDump("rotom_close"); }
+        if (f >= 7420 && f < 7423) keys = B_BUTTON;     // a button takes the bubble down
+        if (f == 7440) { LOG("rotom: after B, shown %d", gHalunaRotomShown); ScreenDump("rotom_b"); }
+        if (f > 7500) { sT.mode = MODE_DONE; sT.modeFrames = 0; }
         break;
     }
 

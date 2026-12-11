@@ -15,6 +15,7 @@ void HalunaRide_Register(void);                                 // special, VAR_
 void CB2_OpenIslandPad(void);
 const u8 *HalunaPad_FindTooWideText(void);
 void Task_OpenIslandPadFromField(u8 taskId);
+void Task_OpenIslandPadQuests(u8 taskId);       // "Quest log" in the SELECT menu
 void HalunaPad_OpenFieldMenu(u8 taskId);        // SELECT with the pad registered
 void HalunaPad_ReturnToFieldFromFly(void);
 

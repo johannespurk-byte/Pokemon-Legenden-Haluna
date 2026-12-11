@@ -63,6 +63,15 @@ SURF = {MB[n] for n in ("MB_POND_WATER", "MB_INTERIOR_DEEP_WATER", "MB_DEEP_WATE
 WATERFALL = MB["MB_WATERFALL"]
 JUMP = {MB["MB_JUMP_EAST"]: (1, 0), MB["MB_JUMP_WEST"]: (-1, 0), MB["MB_JUMP_NORTH"]: (0, -1),
         MB["MB_JUMP_SOUTH"]: (0, 1)}
+# forced movement (src/field_player_avatar.c): walk/slide push in their own direction, ice keeps the
+# direction of the move, spin keeps going over any tile until a stop tile; a collision ends all of them
+_D = {"EAST": (1, 0), "WEST": (-1, 0), "NORTH": (0, -1), "SOUTH": (0, 1),
+      "RIGHT": (1, 0), "LEFT": (-1, 0), "UP": (0, -1), "DOWN": (0, 1)}
+PUSH = {MB[f"MB_{k}_{d}"]: _D[d] for k in ("WALK", "SLIDE") for d in ("EAST", "WEST", "NORTH", "SOUTH")
+        if f"MB_{k}_{d}" in MB}
+SPIN = {MB[f"MB_SPIN_{d}"]: _D[d] for d in ("RIGHT", "LEFT", "UP", "DOWN") if f"MB_SPIN_{d}" in MB}
+ICE = MB.get("MB_ICE")
+STOP_SPIN = MB.get("MB_STOP_SPINNING")
 
 TILESET_ATTR = {}
 for m in re.finditer(r"const u16 (gMetatileAttributes_\w+)\[\] = INCBIN_U16\(\"([^\"]+)\"\)",
@@ -396,7 +405,19 @@ def temp_flags(map_id, st):
         for r in run(lab, st, set()) or []:
             t = {f for f in r.flags if f.startswith("FLAG_TEMP_")}
             out = t if out is None else out & t   # only what every branch sets
-    return frozenset(out or ())
+    out = set(out or ())
+    torches = [b["script"] for b in MAPS[map_id].get("bg_events", [])
+               if b.get("type") == "sign" and ("_EventScript_Torch" in b.get("script", "")
+                                                or "_Call" in b.get("script", ""))]
+    if torches:      # arena tiki torches (build_maps.trial_scripts), guardian call stones (story.py)
+        cur = st.copy()
+        cur.flags |= out
+        for lab in torches:
+            res = run(lab, cur, set()) if lab in SCRIPTS else None
+            if res:   # the player can bring the right Pokemon / come at the right time
+                cur = min(res, key=lambda r: len({f for f in r.flags if f.startswith("FLAG_TEMP_")}))
+        out = {f for f in cur.flags if f.startswith("FLAG_TEMP_")}
+    return frozenset(out)
 
 
 def heal_spots():
@@ -509,6 +530,44 @@ def explore(st, extra_starts):
     return reached_maps, talk, trig, seen
 
 
+def forced(mid, x, y, d, el, objs_at):
+    """where the player comes to rest after stepping onto (x, y) moving in direction d"""
+    g = grid(mid)
+    spin, seen = None, set()
+    while True:
+        if (x, y, d, spin) in seen:
+            return None                      # endless loop: the engine would spin forever
+        seen.add((x, y, d, spin))
+        beh = g.at(x, y)[2]
+        if beh == STOP_SPIN:
+            return x, y, el
+        if beh in SPIN:
+            spin = SPIN[beh]
+        if spin:
+            nd = spin
+        elif beh in PUSH:
+            nd = PUSH[beh]
+        elif beh == ICE:
+            nd = d
+        else:
+            return x, y, el
+        nx, ny = x + nd[0], y + nd[1]
+        if not (0 <= nx < g.w and 0 <= ny < g.h):
+            return x, y, el
+        col, tel, nbeh = g.at(nx, ny)
+        if nbeh in JUMP and JUMP[nbeh] == nd and not spin:
+            lx, ly = nx + nd[0], ny + nd[1]
+            if not (0 <= lx < g.w and 0 <= ly < g.h) or g.at(lx, ly)[0] != 0 or (lx, ly) in objs_at(mid):
+                return x, y, el
+            x, y, d, el = lx, ly, nd, newel(g.at(lx, ly)[1], el)
+            continue
+        if col != 0 or (nx, ny) in objs_at(mid):
+            return x, y, el
+        if el not in (0,) and tel not in (0, 15) and tel != el:
+            return x, y, el
+        x, y, d, el = nx, ny, nd, newel(tel, el)
+
+
 def newel(tel, el):
     """ObjectEventUpdateElevation: the object takes the tile's elevation, except on 15 (bridges);
     on 0 it becomes 0 and may then step onto any height."""
@@ -537,7 +596,9 @@ def step(q, st, mid, nx, ny, el, surfing, objs_at, trig_at, talk, trig, blocked,
         if (jx, jy) == DIRS[dname]:
             lx, ly = nx + jx, ny + jy
             if 0 <= lx < g.w and 0 <= ly < g.h and g.at(lx, ly)[0] == 0:
-                q.append((mid, lx, ly, newel(g.at(lx, ly)[1], el), False))
+                r = forced(mid, lx, ly, (jx, jy), newel(g.at(lx, ly)[1], el), objs_at)
+                if r:
+                    q.append((mid, r[0], r[1], r[2], False))
         return
     water = beh in SURF
     if beh == WATERFALL:
@@ -557,7 +618,9 @@ def step(q, st, mid, nx, ny, el, surfing, objs_at, trig_at, talk, trig, blocked,
         return
     if el not in (0,) and tel not in (0, 15) and tel != el and not is_warp:
         return
-    q.append((mid, nx, ny, newel(tel, el), False))
+    r = forced(mid, nx, ny, DIRS[dname], newel(tel, el), objs_at)
+    if r:
+        q.append((mid, r[0], r[1], r[2], False))
 
 
 # ------------------------------------------------------------------ main loop

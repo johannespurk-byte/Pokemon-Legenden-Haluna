@@ -640,4 +640,5 @@ gSpecials::
 	def_special HalunaRide_Register
 	def_special HalunaStarters_GetRivalSpecies
 	def_special HalunaBed_IsNight
+	def_special HalunaParty_HasType
 	def_special HalunaBed_Sleep

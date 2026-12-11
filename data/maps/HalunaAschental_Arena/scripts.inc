@@ -1,5 +1,28 @@
 HalunaAschental_Arena_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, HalunaAschental_Arena_OnTransition
+	map_script MAP_SCRIPT_ON_LOAD, HalunaAschental_Arena_OnLoad
 	.byte 0
+
+HalunaAschental_Arena_OnTransition:
+	setflag FLAG_TEMP_13
+	end
+
+HalunaAschental_Arena_OnLoad:
+	call_if_set FLAG_HALUNA_TRIAL_2, HalunaAschental_Arena_EventScript_LightLeft
+	call_if_set FLAG_HALUNA_TRIAL_2, HalunaAschental_Arena_EventScript_LightRight
+	call_if_set FLAG_TEMP_11, HalunaAschental_Arena_EventScript_LightLeft
+	call_if_set FLAG_TEMP_12, HalunaAschental_Arena_EventScript_LightRight
+	end
+
+HalunaAschental_Arena_EventScript_LightLeft::
+	setmetatile 1, 2, 574, TRUE
+	setmetatile 1, 3, 575, TRUE
+	return
+
+HalunaAschental_Arena_EventScript_LightRight::
+	setmetatile 11, 2, 576, TRUE
+	setmetatile 11, 3, 577, TRUE
+	return
 
 HalunaAschental_Arena_EventScript_Leader::
 	goto_if_not_defeated TRAINER_TAKAO, HalunaAschental_Arena_EventScript_LeaderWait
@@ -127,6 +150,7 @@ HalunaAschental_Arena_EventScript_LeaderWait::
 
 HalunaAschental_Arena_EventScript_LeaderBeaten::
 	msgbox HalunaAschental_Arena_Text_LeaderBeaten, MSGBOX_DEFAULT
+	msgbox HalunaAschental_Arena_Text_LeaderTorches, MSGBOX_DEFAULT
 	release
 	end
 
@@ -139,12 +163,14 @@ HalunaAschental_Arena_EventScript_Captain::
 	goto_if_not_defeated TRAINER_JOCELYN, HalunaAschental_Arena_EventScript_CaptainStart
 	goto_if_not_defeated TRAINER_LAURA, HalunaAschental_Arena_EventScript_CaptainStart
 	goto_if_not_defeated TRAINER_BRAWLY_1, HalunaAschental_Arena_EventScript_CaptainKing
+	msgbox HalunaAschental_Arena_Text_CaptainTorches, MSGBOX_DEFAULT
 	msgbox HalunaAschental_Arena_Text_CaptainAltar, MSGBOX_DEFAULT
 	release
 	end
 
 HalunaAschental_Arena_EventScript_CaptainStart::
 	msgbox HalunaAschental_Arena_Text_Captain, MSGBOX_DEFAULT
+	msgbox HalunaAschental_Arena_Text_CaptainObstacle, MSGBOX_DEFAULT
 	release
 	end
 
@@ -267,3 +293,81 @@ HalunaAschental_Arena_Text_GiftZ:
 	.string "It turns a Ground-type move into\n"
 	.string "a mighty Z-MOVE!$"
 
+@ ---- the tiki torches at the dais: both lit -> the totem Pokemon appears ----
+HalunaAschental_Arena_EventScript_TorchLeft::
+	lockall
+	goto_if_set FLAG_TEMP_11, HalunaAschental_Arena_EventScript_TorchBurning
+	goto_if_set FLAG_HALUNA_TRIAL_2, HalunaAschental_Arena_EventScript_TorchBurning
+	goto_if_not_defeated TRAINER_BRAWLY_1, HalunaAschental_Arena_EventScript_TorchCold
+	setflag FLAG_TEMP_11
+	playse SE_M_FLAME_WHEEL
+	call HalunaAschental_Arena_EventScript_LightLeft
+	special DrawWholeMapView
+	waitse
+	msgbox HalunaAschental_Arena_Text_TorchLit, MSGBOX_DEFAULT
+	goto HalunaAschental_Arena_EventScript_TorchCheck
+	end
+
+HalunaAschental_Arena_EventScript_TorchRight::
+	lockall
+	goto_if_set FLAG_TEMP_12, HalunaAschental_Arena_EventScript_TorchBurning
+	goto_if_set FLAG_HALUNA_TRIAL_2, HalunaAschental_Arena_EventScript_TorchBurning
+	goto_if_not_defeated TRAINER_BRAWLY_1, HalunaAschental_Arena_EventScript_TorchCold
+	setflag FLAG_TEMP_12
+	playse SE_M_FLAME_WHEEL
+	call HalunaAschental_Arena_EventScript_LightRight
+	special DrawWholeMapView
+	waitse
+	msgbox HalunaAschental_Arena_Text_TorchLit, MSGBOX_DEFAULT
+	goto HalunaAschental_Arena_EventScript_TorchCheck
+	end
+
+HalunaAschental_Arena_EventScript_TorchCheck::
+	goto_if_unset FLAG_TEMP_11, HalunaAschental_Arena_EventScript_TorchDone
+	goto_if_unset FLAG_TEMP_12, HalunaAschental_Arena_EventScript_TorchDone
+	msgbox HalunaAschental_Arena_Text_TotemAwakens, MSGBOX_DEFAULT
+	clearflag FLAG_TEMP_13
+	addobject LOCALID_HALUNAASCHENTAL_ARENA_TOTEM
+	playse SE_M_DETECT
+	waitse
+HalunaAschental_Arena_EventScript_TorchDone::
+	releaseall
+	end
+
+HalunaAschental_Arena_EventScript_TorchBurning::
+	msgbox HalunaAschental_Arena_Text_TorchBurning, MSGBOX_DEFAULT
+	releaseall
+	end
+
+HalunaAschental_Arena_EventScript_TorchCold::
+	msgbox HalunaAschental_Arena_Text_TorchCold, MSGBOX_DEFAULT
+	releaseall
+	end
+
+HalunaAschental_Arena_Text_CaptainObstacle:
+	.string "This hall is a test of its own:\p"
+	.string "You can only jump down the ASH LEDGES.\n"
+	.string "Look for the steps that lead up!$"
+
+HalunaAschental_Arena_Text_CaptainTorches:
+	.string "Light both tiki torches beside the\n"
+	.string "dais. Their fire wakes the TOTEM!$"
+
+HalunaAschental_Arena_Text_LeaderTorches:
+	.string "Light the two tiki torches beside me.\n"
+	.string "Their fire calls the TOTEM POKéMON!$"
+
+HalunaAschental_Arena_Text_TorchCold:
+	.string "A cold tiki torch.\p"
+	.string "It will only burn for someone who\n"
+	.string "has defeated SANDRO.$"
+
+HalunaAschental_Arena_Text_TorchLit:
+	.string "{PLAYER} lit the tiki torch!$"
+
+HalunaAschental_Arena_Text_TorchBurning:
+	.string "The tiki torch burns brightly.$"
+
+HalunaAschental_Arena_Text_TotemAwakens:
+	.string "Both torches are burning…\p"
+	.string "Something stirs at the altar!$"

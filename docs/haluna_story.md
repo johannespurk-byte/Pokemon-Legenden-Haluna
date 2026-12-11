@@ -68,6 +68,33 @@ Ist das Insel-Pad auf SELECT registriert, öffnet SELECT ein kleines Auswahlmen�
 
 ![Insel-Pad-Menü](haluna_pad_menu.png)
 
+## Questlog im Insel-Pad
+
+START im Insel-Pad, ein Tipp auf Rotom oder „Questlog“ im SELECT-Menü öffnet das Questlog (`src/haluna_quests.c`, Tabelle aus `tools/haluna_quests/quests.py`).
+
+- **Hauptquests (34):** die Story von Kapitel 1 bis zu den Inselwächtern, in Story-Reihenfolge: erledigte Quests und die nächste offene. Wer zu früh in eine spätere Quest gerät, sieht sie trotzdem als erledigt.
+- **Nebenquests (14):** Fangziele von Professor Marino (mit Zähler, z. B. 3/9), die vier Kapu, die Legendären der Post-Game-Kapitel (Kyogre, Anego, Masskito, Kopplosio, Groudon, Rayquaza, Diancie) und Baumherrin Liana im Kampfbaum (Serie 20 und 50, mit Zähler). Sie erscheinen, sobald sie freigeschaltet sind.
+- Offene Quests stehen oben (oranges Kästchen), erledigte darunter (grünes Kästchen, „ERLEDIGT“). Rechts steht der Ort oder der Zähler.
+- Rotom liest im Textfeld das Ziel der gewählten Quest vor. Links/Rechts oder L/R wechselt zwischen Haupt- und Nebenquests, B oder START geht zurück zu den Apps.
+- Rotoms Tipp beim Öffnen des Pads nennt jetzt die nächste Hauptquest; nach der Story die Zahl der offenen Nebenquests.
+- Eine Quest gilt als erledigt, wenn alle ihre Flags gesetzt sind und ihre Variable den Wert erreicht hat. Neue Quests kommen in `quests.py`. Das Skript schreibt `src/data/haluna_quests.h` und die deutschen Texte in `tools/haluna_lang/de/quests.txt`.
+- Test: `--pilot start` öffnet das Questlog, blättert und wechselt zu den Nebenquests.
+
+![Questlog](haluna_questlog.png)
+
+### Rotom-Hinweise im Feld
+
+Mit dem Insel-Pad in der Tasche meldet sich Rotom auch außerhalb des Pads (`src/haluna_rotom.c`). Liegt auf der aktuellen Karte etwas, das eine offene Quest braucht, erscheint Rotom oben links mit einer Sprechblase:
+
+- Kurz nach dem Betreten der Karte: „Bzzt! Ärger am Riff! 14 Schritte Richtung Südosten!“
+- Ein zweites Mal, wenn man höchstens 4 Schritte entfernt ist: „Es ist ganz nah, im Süden!“
+- Nebenquests melden sich nur, wenn man höchstens 10 Schritte entfernt ist; bei zwei Zielen gewinnt die Hauptquest.
+- Die Blase hält den Spieler nicht an. Sie verschwindet nach gut drei Sekunden, bei einem Tastendruck (A, B, START, SELECT) oder sobald ein Skript, ein Menü oder ein Kampf beginnt.
+- Ziele sind Personen (über ihr Skript), Schilder und Eingänge (Warp zur Zielkarte). Sie stehen in `TARGETS` in `tools/haluna_quests/quests.py`; das Skript sucht die Koordinaten in den `map.json` und bricht ab, wenn eine Quest kein Ziel hat. Ziele, deren Person schon verschwunden ist (Objekt-Flag gesetzt), oder ein schon erledigter Teil (z. B. ein Inselwächter) zählen nicht.
+- Test: `--pilot start` geht zum Korallenriff und prüft den fernen Hinweis, den nahen Hinweis und das Wegdrücken mit B.
+
+![Rotom-Hinweise](haluna_rotom_hints.png)
+
 ## Kampfbaum (Post-Game)
 
 Ab dem Champion-Titel bringt dich eine Empfangsdame auf dem Gipfelliga-Plateau (rechts unten, neben dem Pokémon-Center) in den **Kampfbaum** (im Spiel: Battle Tree). Erzeugt von `tools/haluna_tree/tree.py`, Skripte in `data/scripts/haluna_tree.inc`.
@@ -151,6 +178,8 @@ Haluna hat drei eigene Legendäre (`tools/haluna_mons/mons5.py`, Daten in `speci
 
 - Freigeschaltet nach dem Turnier der Inselkönige (Kapitel 22). Selene verrät dann die drei Orte.
 - Wer flieht, kann es später erneut versuchen. Erst nach Fangen oder Besiegen verschwindet der Wächter.
+- **Rufsteine:** Jeder Wächter ist beim Betreten der Karte unsichtbar. Erst am Rufstein auf seinem Platz erscheint er, wenn ein Pokémon seines Typs im Team ist (`HalunaParty_HasType` in `src/haluna_guardians.c`): Gezeitora braucht ein Wasser-, Selenara ein Fee- und Solkoa ein Feuer-Pokémon. Selenara kommt nur nachts, Solkoa nur am Tag (Tag und Nacht lassen sich im Bett des Pokémon-Centers wechseln).
+- Die vier Kapu im Wächterschrein haben ebenfalls Rufsteine: Kapu-Riki braucht ein Elektro-, Kapu-Fala ein Psycho-, Kapu-Toro ein Pflanzen- und Kapu-Kime ein Wasser-Pokémon (`shrine_calls` in `build_maps.py`).
 - Test: Der Post-Game-Pilot kämpft gegen alle drei, und der Durchspiel-Checker prüft die drei Begegnungen.
 
 ![Inselwächter](haluna_legendaere.png)
@@ -217,6 +246,28 @@ Die Farben sind auf tropisch abgestimmt (`THEMES` in `island_arenas.py`): Der Bo
 - Insel-Deko (Palette 10 der Arena-Tilesets, `DECOR` in `island_arenas.py`): geschnitzte Tiki-Statuen statt der Hoenn-Statuen (mit dem Arena-Motiv auf der Brust), zwei Tiki-Fackeln neben dem Podest, die in den Arena-Farben brennen, ein gewebter Teppich vom Eingang in den Blockfarben und das Motiv als Einlage auf der obersten Reihe der Blöcke.
 - In Palmenhain, Lianendorf und Sternhafen sind die oberste und unterste Blockreihe jetzt zwei Felder hoch. Die Trainerplätze sind gleich geblieben.
 
+### Hindernisse in den Arenen
+
+Vor dem Podest liegt in jeder Arena ein Hindernis (`PLANS` in `island_arenas.py`, Bodenfelder mit Emerald-Verhalten). Der Captain erklärt es zu Beginn.
+
+| Arena | Hindernis | So geht es |
+|---|---|---|
+| Palmenhain | Strömungen | Die breite Strömung trägt zu den Wänden, erst von dort geht es nach oben. |
+| Aschental | Aschestufen | Die Stufen kann man nur hinunterspringen. Je Reihe führt eine Stufe nach oben. |
+| Thermalstadt | Lavarutschen | Rutschen tragen bis zur nächsten Wand. Nur zwei führen nach oben. |
+| Fallhöhe | Windböen | Wirbelfelder drehen den Spieler weiter, bis er gegen eine Wand oder auf einen goldenen Ring stößt. |
+| Lianendorf | Lianen und Wurzelstufen | Lianen ziehen mit, Wurzelstufen gehen nur in eine Richtung. |
+| Dünenposten | Geröllhang | Man rutscht, bis ein Fels bremst. |
+| Sternhafen | Psycho-Wirbel | Wirbel bis zur Wand oder zum goldenen Ring. |
+| Perlendorf | Perlmutt-Eis und Feenwirbel | Über das Eis zum Ring, dann trägt ein Wirbel nach oben. |
+
+- Beim Erzeugen prüft ein Löser in `island_arenas.py`, der die Engine nachspielt: Jede Figur und jede Fackel ist erreichbar, von überall kommt man zum Eingang zurück (keine Sackgasse), und ohne das Hindernis käme man nicht zum Podest.
+- Der Durchspiel-Checker (`tools/haluna_test/progression.py`) kennt jetzt Strömungen, Rutschen, Eis, Wirbel und Stufen.
+
+### Totem-Ritual
+
+Das Herrscher-Pokémon ist beim Betreten der Arena unsichtbar (`FLAG_TEMP_13`). Nach dem Sieg über König oder Königin entzündet man die beiden Tiki-Fackeln neben dem Podest (A vor der Fackel). Brennen beide, erscheint das Totem am Altar. Vorher ist die Fackel kalt. Nach bestandener Prüfung brennen die Fackeln für immer (`torch_ritual` in `build_maps.py`, wird auch in bestehende Arena-Skripte eingefügt).
+
 ### Teams der Prüfungen
 
 `tools/haluna_gyms/trainers.py` schreibt die Teams in `src/data/trainers.party`.
@@ -228,7 +279,7 @@ Die Farben sind auf tropisch abgestimmt (`THEMES` in `island_arenas.py`): Der Bo
 - Feste Plätze: König/Königin (6,2), Herrscher-Pokémon (6,4), Captain (4,18), Eingang (6,19)/(7,19). Die Prüfungs-Trainer stehen je Arena an eigenen Plätzen (`PLANS`).
 - `build_maps.py` ruft `island_arenas.apply()` für jede Arena auf. Beim Erzeugen prüft das Skript, dass alle Figuren vom Eingang aus erreichbar sind.
 - Die neuen Layouts stehen am Ende von `data/layouts/layouts.json`, weil die Layout-Nummern im Spielstand stehen. `build_maps.py` sortiert die Datei um: danach `git checkout data/layouts/layouts.json` und `island_arenas.py` erneut laufen lassen.
-- Test: `python3 tools/haluna_test/run_trial_test.py` spielt die Prüfung von Palmenhain im neuen Raum durch.
+- Test: `python3 tools/haluna_test/run_trial_test.py` spielt die Prüfung von Palmenhain durch: über die Strömungen, Fackel zu früh (kalt), König, beide Fackeln, Totem, Siegel.
 
 ![Arenen](haluna_arenen.png)
 

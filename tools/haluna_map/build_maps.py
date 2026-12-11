@@ -4104,37 +4104,14 @@ TRIAL_OBSTACLES = {
 }
 
 
-def trial_scripts(P, scripts):
-    """turns gym scripts into an island trial:
-    captain's three trial trainers -> king / queen (six Pokemon, smart AI) -> totem Pokemon -> seal"""
-    n, town, king, title, defeated, trainers, captain, _, group, species, level, aura, omen = ISLAND_TRIALS[P]
-    scripts = gimmicks.inject(P, scripts)   # Z-Crystals, Mega Ring, Tera Orb after the TM
+def torch_ritual(P, text):
+    """the tiki torches at the arena dais: both lit after the king / queen -> the totem appears.
+    Works on freshly built and on existing (hand-edited) arena scripts; adds itself only once."""
+    if f"{P}_EventScript_TorchLeft::" in text:
+        return text
+    n, king = ISLAND_TRIALS[P][0], ISLAND_TRIALS[P][2]
     trial = f"FLAG_HALUNA_TRIAL_{n}"
-    king_id = re.search(rf"^{P}_EventScript_Leader::\n(?:.*\n)*?\ttrainerbattle_single (\w+),", scripts, re.M).group(1)
-    checks = "".join(f"\tgoto_if_not_defeated {tr}, {P}_EventScript_{{dest}}\n" for tr in trainers)
-    # king / queen: only after the three trial trainers; beating them opens the altar, the seal
-    # comes with the totem (the old badge script LeaderDefeated runs after the totem battle)
-    lead = P + "_EventScript_Leader::\n"
-    assert lead in scripts
-    scripts = scripts.replace(lead, lead + checks.format(dest="LeaderWait"), 1)
-    old = f"{P}_EventScript_LeaderDefeated, NO_MUSIC\n"
-    assert old in scripts
-    scripts = scripts.replace(old, f"{P}_EventScript_LeaderBeaten, NO_MUSIC\n"
-                                   f"\tgoto_if_unset {defeated}, {P}_EventScript_LeaderBeaten\n", 1)
-    # the guide's type hint (without the greeting) and the after-text go to the captain
-    m = re.search(rf"^{P}_Text_Guide:\n((?:\t\.string .*\n?)+)", scripts, re.M)
-    hint = [l for l in m.group(1).splitlines() if l.strip()]
-    hint = "\n".join(hint[1:] if "future Champ" in hint[0] else hint)
-    m2 = re.search(rf"^{P}_Text_GuideAfter:\n((?:\t\.string .*\n?)+)", scripts, re.M)
-    after = m2.group(1).rstrip("\n")
-    for lab in ("EventScript_GuideAfter", "EventScript_Guide", "Text_GuideAfter", "Text_Guide"):
-        scripts = re.sub(rf"^{P}_{lab}:+\n(?:.+\n?)*?(?=\n|\Z)", "", scripts, flags=re.M)
-    scripts = re.sub(r"\n{3,}", "\n\n", scripts).rstrip("\n") + "\n"
-    boost = ", ".join(str(v) for v in aura)
-    stats = [STAT_NAMES[i] for i, v in enumerate(aura) if v]
-    aura_txt = stats[0] if len(stats) == 1 else ", ".join(stats[:-1]) + " and " + stats[-1]
-    queen = title.endswith("Queen")
-    pron = "She" if queen else "He"
+    king_id = re.search(rf"^{P}_EventScript_Leader::\n(?:.*\n)*?\ttrainerbattle_single (\w+),", text, re.M).group(1)
     # map scripts: the totem hides on every entry (FLAG_TEMP_13), the tiki torches burn again
     # after a battle (FLAG_TEMP_11 / 12) and for good once the trial is passed
     torch = island_arenas.torch_metatiles(P)
@@ -4145,8 +4122,8 @@ def trial_scripts(P, scripts):
         return f"\tsetmetatile {x}, {y}, {top}, TRUE\n\tsetmetatile {x}, {y + 1}, {bottom}, TRUE\n"
 
     old_ms = f"{P}_MapScripts::\n\t.byte 0\n"
-    assert old_ms in scripts
-    scripts = scripts.replace(old_ms, f"""{P}_MapScripts::
+    assert old_ms in text, P
+    text = text.replace(old_ms, f"""{P}_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, {P}_OnTransition
 	map_script MAP_SCRIPT_ON_LOAD, {P}_OnLoad
 	.byte 0
@@ -4168,19 +4145,19 @@ def trial_scripts(P, scripts):
 {P}_EventScript_LightRight::
 {light("right", rx, ry)}	return
 """, 1)
+
+    def add(after, line):
+        nonlocal text
+        assert text.count(after) == 1, (P, after)
+        text = text.replace(after, after + line, 1)
+
+    add(f"\tmsgbox {P}_Text_LeaderBeaten, MSGBOX_DEFAULT\n", f"\tmsgbox {P}_Text_LeaderTorches, MSGBOX_DEFAULT\n")
+    add(f"\tmsgbox {P}_Text_Captain, MSGBOX_DEFAULT\n", f"\tmsgbox {P}_Text_CaptainObstacle, MSGBOX_DEFAULT\n")
+    altar = f"\tmsgbox {P}_Text_CaptainAltar, MSGBOX_DEFAULT\n"
+    assert text.count(altar) == 1, P
+    text = text.replace(altar, f"\tmsgbox {P}_Text_CaptainTorches, MSGBOX_DEFAULT\n" + altar, 1)
     obstacle = TRIAL_OBSTACLES[P]
-    return scripts + f"""
-{P}_EventScript_LeaderWait::
-	msgbox {P}_Text_LeaderWait, MSGBOX_NPC
-	end
-
-{P}_EventScript_LeaderBeaten::
-	msgbox {P}_Text_LeaderBeaten, MSGBOX_DEFAULT
-	msgbox {P}_Text_LeaderTorches, MSGBOX_DEFAULT
-	release
-	end
-
-@ ---- the tiki torches at the dais: both lit -> the totem Pokemon appears ----
+    return text.rstrip("\n") + "\n\n" + f"""@ ---- the tiki torches at the dais: both lit -> the totem Pokemon appears ----
 {P}_EventScript_TorchLeft::
 	lockall
 	goto_if_set FLAG_TEMP_11, {P}_EventScript_TorchBurning
@@ -4258,6 +4235,49 @@ def trial_scripts(P, scripts):
 {P}_Text_TotemAwakens:
 	.string "Both torches are burning…\\p"
 	.string "Something stirs at the altar!$"
+"""
+
+
+def trial_scripts(P, scripts):
+    """turns gym scripts into an island trial:
+    captain's three trial trainers -> king / queen (six Pokemon, smart AI) -> totem Pokemon -> seal"""
+    n, town, king, title, defeated, trainers, captain, _, group, species, level, aura, omen = ISLAND_TRIALS[P]
+    scripts = gimmicks.inject(P, scripts)   # Z-Crystals, Mega Ring, Tera Orb after the TM
+    trial = f"FLAG_HALUNA_TRIAL_{n}"
+    king_id = re.search(rf"^{P}_EventScript_Leader::\n(?:.*\n)*?\ttrainerbattle_single (\w+),", scripts, re.M).group(1)
+    checks = "".join(f"\tgoto_if_not_defeated {tr}, {P}_EventScript_{{dest}}\n" for tr in trainers)
+    # king / queen: only after the three trial trainers; beating them opens the altar, the seal
+    # comes with the totem (the old badge script LeaderDefeated runs after the totem battle)
+    lead = P + "_EventScript_Leader::\n"
+    assert lead in scripts
+    scripts = scripts.replace(lead, lead + checks.format(dest="LeaderWait"), 1)
+    old = f"{P}_EventScript_LeaderDefeated, NO_MUSIC\n"
+    assert old in scripts
+    scripts = scripts.replace(old, f"{P}_EventScript_LeaderBeaten, NO_MUSIC\n"
+                                   f"\tgoto_if_unset {defeated}, {P}_EventScript_LeaderBeaten\n", 1)
+    # the guide's type hint (without the greeting) and the after-text go to the captain
+    m = re.search(rf"^{P}_Text_Guide:\n((?:\t\.string .*\n?)+)", scripts, re.M)
+    hint = [l for l in m.group(1).splitlines() if l.strip()]
+    hint = "\n".join(hint[1:] if "future Champ" in hint[0] else hint)
+    m2 = re.search(rf"^{P}_Text_GuideAfter:\n((?:\t\.string .*\n?)+)", scripts, re.M)
+    after = m2.group(1).rstrip("\n")
+    for lab in ("EventScript_GuideAfter", "EventScript_Guide", "Text_GuideAfter", "Text_Guide"):
+        scripts = re.sub(rf"^{P}_{lab}:+\n(?:.+\n?)*?(?=\n|\Z)", "", scripts, flags=re.M)
+    scripts = re.sub(r"\n{3,}", "\n\n", scripts).rstrip("\n") + "\n"
+    boost = ", ".join(str(v) for v in aura)
+    stats = [STAT_NAMES[i] for i, v in enumerate(aura) if v]
+    aura_txt = stats[0] if len(stats) == 1 else ", ".join(stats[:-1]) + " and " + stats[-1]
+    queen = title.endswith("Queen")
+    pron = "She" if queen else "He"
+    return torch_ritual(P, scripts + f"""
+{P}_EventScript_LeaderWait::
+	msgbox {P}_Text_LeaderWait, MSGBOX_NPC
+	end
+
+{P}_EventScript_LeaderBeaten::
+	msgbox {P}_Text_LeaderBeaten, MSGBOX_DEFAULT
+	release
+	end
 
 @ ---- island trial: Captain {captain} ----
 {P}_EventScript_Captain::
@@ -4265,14 +4285,12 @@ def trial_scripts(P, scripts):
 	faceplayer
 	goto_if_set {defeated}, {P}_EventScript_CaptainAfter
 {checks.format(dest="CaptainStart")}	goto_if_not_defeated {king_id}, {P}_EventScript_CaptainKing
-	msgbox {P}_Text_CaptainTorches, MSGBOX_DEFAULT
 	msgbox {P}_Text_CaptainAltar, MSGBOX_DEFAULT
 	release
 	end
 
 {P}_EventScript_CaptainStart::
 	msgbox {P}_Text_Captain, MSGBOX_DEFAULT
-	msgbox {P}_Text_CaptainObstacle, MSGBOX_DEFAULT
 	release
 	end
 
@@ -4389,7 +4407,7 @@ def trial_scripts(P, scripts):
 	.string "Strong! But your trial isn't over yet.\\p"
 	.string "The TOTEM POKéMON awaits at the altar.\\p"
 	.string "Defeat it, and my seal is yours!$"
-"""
+""")
 
 
 def palmenhain_arena():
@@ -5847,22 +5865,87 @@ def waechterschrein():
     border = [[ROCK, ROCK], [ROCK, ROCK]]
 
     obj = []
-    for up, cap, x, y in TAPUS:
+    bg = []
+    for i, (up, cap, x, y) in enumerate(TAPUS):
         o = npc(f"OBJ_EVENT_GFX_SPECIES(TAPU_{up})", x, y, "MOVEMENT_TYPE_FACE_DOWN", 0, 0,
-                f"HalunaWaechterschrein_EventScript_Tapu{cap}", flag=f"FLAG_HALUNA_MET_TAPU_{up}")
+                f"HalunaWaechterschrein_EventScript_Tapu{cap}", flag=f"FLAG_TEMP_{0x14 + i:X}")
+        o["local_id"] = f"LOCALID_HALUNA_TAPU_{up}"
         obj.append(o)
+        bg.append(sign(x, y, f"HalunaWaechterschrein_EventScript_Call{cap}"))
     obj.append(npc("OBJ_EVENT_GFX_OLD_WOMAN", 14, 20, "MOVEMENT_TYPE_FACE_UP", 0, 0, "HalunaWaechterschrein_EventScript_Priestess"))
     return dict(
         name="HalunaWaechterschrein", id="MAP_HALUNA_WAECHTERSCHREIN",
         mapsec="MAPSEC_HALUNA_WAECHTERSCHREIN", music="MUS_SEALED_CHAMBER", map_type="MAP_TYPE_UNDERGROUND",
         secondary="gTileset_Cave", canvas=c, border=border, weather="WEATHER_NONE",
-        objects=obj, bg=[], connections=[],
+        objects=obj, bg=bg, connections=[],
         warps=[door(13, 24, "MAP_HALUNA_URZEITWALD")],
-        scripts=WAECHTERSCHREIN_SCRIPTS,
+        scripts=shrine_calls(WAECHTERSCHREIN_SCRIPTS),
     )
 
 
 TAPUS = [('KOKO', 'Koko', 13, 3), ('LELE', 'Lele', 2, 12), ('BULU', 'Bulu', 24, 12), ('FINI', 'Fini', 5, 20)]
+TAPU_TYPES = {"KOKO": "ELECTRIC", "LELE": "PSYCHIC", "BULU": "GRASS", "FINI": "WATER"}
+
+
+def shrine_calls(text):
+    """the call stones of the four Tapus: a Tapu stays hidden (FLAG_TEMP_14..17, set on every entry)
+    until a party Pokemon of its type answers the call (src/haluna_guardians.c). Adds itself once,
+    also to an existing scripts.inc."""
+    P = "HalunaWaechterschrein"
+    if f"{P}_EventScript_CallKoko::" in text:
+        return text
+    old = f"{P}_MapScripts::\n\t.byte 0\n"
+    assert old in text
+    hide = "".join(f"\tsetflag FLAG_TEMP_{0x14 + i:X}\n" for i in range(len(TAPUS)))
+    text = text.replace(old, f"""{P}_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, {P}_OnTransition
+	.byte 0
+
+{P}_OnTransition:
+{hide}	end
+""", 1)
+    out = []
+    for i, (up, cap, x, y) in enumerate(TAPUS):
+        typ = TAPU_TYPES[up]
+        out.append(f"""{P}_EventScript_Call{cap}::
+	lockall
+	goto_if_set FLAG_HALUNA_MET_TAPU_{up}, {P}_EventScript_CallQuiet
+	setvar VAR_0x8004, TYPE_{typ}
+	specialvar VAR_RESULT, HalunaParty_HasType
+	goto_if_eq VAR_RESULT, FALSE, {P}_EventScript_Call{cap}Need
+	msgbox {P}_Text_Call{cap}, MSGBOX_DEFAULT
+	closemessage
+	clearflag FLAG_TEMP_{0x14 + i:X}
+	addobject LOCALID_HALUNA_TAPU_{up}
+	playse SE_M_DETECT
+	waitse
+	releaseall
+	end
+
+{P}_EventScript_Call{cap}Need::
+	msgbox {P}_Text_Call{cap}Need, MSGBOX_DEFAULT
+	releaseall
+	end
+
+{P}_Text_Call{cap}Need:
+	.string "A call stone with the sign of\\n"
+	.string "TAPU {up}.\\p"
+	.string "Only a {typ} POKéMON can call it.$"
+
+{P}_Text_Call{cap}:
+	.string "Your {typ} POKéMON answers the\\n"
+	.string "old call…\\p"
+	.string "TAPU {up} appears!$"
+""")
+    out.append(f"""{P}_EventScript_CallQuiet::
+	msgbox {P}_Text_CallQuiet, MSGBOX_DEFAULT
+	releaseall
+	end
+
+{P}_Text_CallQuiet:
+	.string "The call stone is quiet.$"
+""")
+    return text.rstrip("\n") + "\n\n@ ---- call stones of the Tapus ----\n" + "\n".join(out)
 
 WAECHTERSCHREIN_SCRIPTS = """HalunaWaechterschrein_MapScripts::
 	.byte 0
@@ -6195,9 +6278,10 @@ def write_map_json(m, layout_id):
     sys.path.insert(0, path("tools", "haluna_trainers"))
     from route_trainers import objects_for
     sys.path.insert(0, path("tools", "haluna_story"))
-    from story import objects_for as story_objects_for, coords_for as story_coords_for
+    from story import objects_for as story_objects_for, coords_for as story_coords_for, signs_for
     m["objects"] = list(m["objects"]) + objects_for(m["id"]) + story_objects_for(m["id"])
     m["coords"] = list(m.get("coords", [])) + story_coords_for(m["id"])
+    m["bg"] = list(m.get("bg", [])) + signs_for(m["id"])
     map_dir = path("data", "maps", m["name"])
     os.makedirs(map_dir, exist_ok=True)
     indoor = m.get("map_type") == "MAP_TYPE_INDOOR"
@@ -6219,6 +6303,20 @@ def write_map_json(m, layout_id):
             f.write(m["scripts"])
     elif m["name"] in gimmicks.ARENA_GIFTS:
         gimmicks.patch_file(scripts, m["name"])   # trial scripts there were hand-edited
+    if os.path.exists(scripts) and m["name"] == "HalunaWaechterschrein":
+        with open(scripts, encoding="utf-8") as f:
+            text = f.read()
+        new = shrine_calls(text)
+        if new != text:
+            with open(scripts, "w", encoding="utf-8") as f:
+                f.write(new)
+    if os.path.exists(scripts) and m["name"] in TRIAL_OBSTACLES:
+        with open(scripts, encoding="utf-8") as f:
+            text = f.read()
+        new = torch_ritual(m["name"], text)
+        if new != text:
+            with open(scripts, "w", encoding="utf-8") as f:
+                f.write(new)
 
     gj = path("data", "maps", "map_groups.json")
     with open(gj, encoding="utf-8") as f:

@@ -220,6 +220,14 @@
       "script": "HalunaKorallenriff_EventScript_Sign"
     },
     {
+      "type": "sign",
+      "x": 28,
+      "y": 20,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "HalunaStory_Call_Gezeitora"
+    },
+    {
       "type": "hidden_item",
       "x": 12,
       "y": 12,

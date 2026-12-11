@@ -7,7 +7,28 @@ INSEL-PAD
 Orden
 
 sText_RotomApp [pad]
-Bzzt! Das bin ich, INSEL-ROTOM! Tipp mich an für einen Tipp!
+Bzzt! Das bin ich, INSEL-ROTOM! Tipp mich an für dein QUESTLOG!
+
+sText_TipQuest [pad]
+Bzzt! Als Nächstes: {STR_VAR_1}! START zeigt dein QUESTLOG.
+
+sText_TipSideQuests [pad]
+Bzzt! Story geschafft! {STR_VAR_1} Nebenquests offen. Drück START!
+
+sText_QuestMain [raw]
+HAUPTQUESTS
+
+sText_QuestSide [raw]
+NEBENQUESTS
+
+sText_QuestNone [pad]
+Bzzt! Hier gibt es noch keine Quests. Auf ins Abenteuer!
+
+sText_QuestDone [raw]
+ERLEDIGT
+
+sText_PadMenuQuests [raw]
+Questlog
 
 sText_AlreadySurfing [pad]
 Bzzt! Du reitest doch schon auf WAILORD! Genieß die Wellen!

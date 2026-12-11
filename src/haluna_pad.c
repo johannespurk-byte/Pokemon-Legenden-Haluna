@@ -18,7 +18,9 @@
 #include "field_weather.h"
 #include "fieldmap.h"
 #include "gpu_regs.h"
+#include "haluna_lang.h"
 #include "haluna_pad.h"
+#include "haluna_quests.h"
 #include "item.h"
 #include "item_menu.h"
 #include "item_use.h"
@@ -217,7 +219,10 @@ enum
 {
     WIN_STATUS,
     WIN_SPEECH,
+    WIN_QUESTS,
 };
+
+#define QUEST_ROWS  4
 
 enum
 {
@@ -280,6 +285,7 @@ static const struct WindowTemplate sWindowTemplates[] =
 {
     [WIN_STATUS] = {.bg = 0, .tilemapLeft = 1, .tilemapTop = 1, .width = 28, .height = 2, .paletteNum = 0, .baseBlock = 1},
     [WIN_SPEECH] = {.bg = 0, .tilemapLeft = 6, .tilemapTop = 15, .width = 22, .height = 4, .paletteNum = 0, .baseBlock = 57},
+    [WIN_QUESTS] = {.bg = 0, .tilemapLeft = 1, .tilemapTop = 3, .width = 28, .height = 12, .paletteNum = 0, .baseBlock = 145},
     DUMMY_WIN_TEMPLATE,
 };
 
@@ -294,12 +300,20 @@ struct IslandPad
     u8 cursorSpriteId;
     u8 iconSpriteIds[APP_COUNT];
     u8 rotomSpriteId;
+    u8 lockSpriteIds[APP_COUNT];
+    bool8 questMode;
+    u8 questTab;
+    u8 questCursor;
+    u8 questScroll;
+    u8 questCount;
+    u8 questList[HALUNA_QUESTS_MAX];
     u16 lastMinute;
     u16 bgMap[0x400];
 };
 
 static EWRAM_DATA struct IslandPad *sPad = NULL;
 static EWRAM_DATA u8 sPadCursorMemory = 0;
+static EWRAM_DATA bool8 sPadOpenQuests = FALSE;   // the SELECT menu opens the pad on the quest log
 
 static void CB2_IslandPad(void);
 static void VBlankCB_IslandPad(void);
@@ -309,11 +323,14 @@ static void DrawStatus(void);
 static void Say(const u8 *text);
 static void SayAppInfo(void);
 static void SayProgressTip(void);
+static void OpenQuests(void);
+static void CloseQuests(void);
+static void Task_QuestInput(u8 taskId);
 
 static const u8 sText_PadTitle[] = _("ISLAND PAD");
 static const u8 sText_Badges[] = _("{STR_VAR_1}/8");
 static const u8 sText_RotomName[] = _("ROTOM");
-static const u8 sText_RotomApp[] = _("Bzzt! That's me, ISLAND ROTOM!\nTap me for a tip!");
+static const u8 sText_RotomApp[] = _("Bzzt! That's me, ISLAND ROTOM!\nTap me for your QUEST LOG!");
 static const u8 sText_AlreadySurfing[] = _("Bzzt! You're already riding\nWAILORD! Enjoy the waves!");
 static const u8 sText_FaceWater[] = _("Bzzt! Face the open sea first,\nthen WAILORD can carry you!");
 static const u8 sText_FaceRock[] = _("Bzzt! Stand in front of a cracked\nrock, then call DONPHAN!");
@@ -324,6 +341,12 @@ static const u8 sText_NoSniffWater[] = _("Bzzt! MIGHTYENA can't sniff\nanything 
 static const u8 sText_TipNextTrial[] = _("Bzzt! You have {STR_VAR_2} badges. Your next\ntrial awaits in {STR_VAR_1}!");
 static const u8 sText_TipLeague[] = _("Bzzt! All 8 badges! The SUMMIT\nLEAGUE is waiting for you!");
 static const u8 sText_TipChampion[] = _("Bzzt! Champion! Let's find every\nPOKéMON on HALUNA together!");
+static const u8 sText_TipQuest[] = _("Bzzt! Next: {STR_VAR_1}!\nSTART shows your QUEST LOG.");
+static const u8 sText_TipSideQuests[] = _("Bzzt! The story is done! {STR_VAR_1} side\nquests are open. Press START!");
+static const u8 sText_QuestMain[] = _("MAIN QUESTS");
+static const u8 sText_QuestSide[] = _("SIDE QUESTS");
+static const u8 sText_QuestNone[] = _("Bzzt! No quests here yet.\nLet's go on an adventure!");
+static const u8 sText_QuestDone[] = _("DONE");
 
 static const u8 *const sChatter[] =
 {
@@ -415,6 +438,8 @@ void CB2_OpenIslandPad(void)
         LoadMonIconPalettes();
         sPad->cursor = sPadCursorMemory < APP_COUNT ? sPadCursorMemory : 0;
         for (i = 0; i < APP_COUNT; i++)
+            sPad->lockSpriteIds[i] = MAX_SPRITES;
+        for (i = 0; i < APP_COUNT; i++)
         {
             s16 x, y;
             u8 id;
@@ -444,7 +469,7 @@ void CB2_OpenIslandPad(void)
                 if (slot != 0xFF)
                     gSprites[id].oam.paletteNum = slot;
                 gSprites[id].callback = SpriteCallbackDummy;   // locked apps don't wiggle
-                CreateSprite(&sTemplate_Lock, x + 13, y + 13, 0);
+                sPad->lockSpriteIds[i] = CreateSprite(&sTemplate_Lock, x + 13, y + 13, 0);
             }
         }
         sPad->rotomSpriteId = CreateMonIcon(SPECIES_ROTOM, SpriteCB_MonIcon, 24, 134, 2, 0);
@@ -456,6 +481,11 @@ void CB2_OpenIslandPad(void)
     case 3:
         DrawStatus();
         SayProgressTip();
+        if (sPadOpenQuests)
+        {
+            sPadOpenQuests = FALSE;
+            OpenQuests();
+        }
         BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, RGB_BLACK);
         SetGpuReg(REG_OFFSET_DISPCNT, DISPCNT_OBJ_ON | DISPCNT_OBJ_1D_MAP | DISPCNT_BG0_ON | DISPCNT_BG1_ON);
         ShowBg(0);
@@ -536,7 +566,20 @@ static void SayAppInfo(void)
 static void SayProgressTip(void)
 {
     u32 badges = CountBadges();
-    if (FlagGet(FLAG_SYS_GAME_CLEAR))
+    s32 quest = HalunaQuests_CurrentMain();
+    if (quest >= 0)
+    {
+        StringCopy(gStringVar1, HalunaLang_Translate(HalunaQuest_Title(quest)));
+        StringExpandPlaceholders(gStringVar4, sText_TipQuest);
+        Say(gStringVar4);
+    }
+    else if (HalunaQuests_OpenCount(QUEST_SIDE) > 0)
+    {
+        ConvertIntToDecimalStringN(gStringVar1, HalunaQuests_OpenCount(QUEST_SIDE), STR_CONV_MODE_LEFT_ALIGN, 2);
+        StringExpandPlaceholders(gStringVar4, sText_TipSideQuests);
+        Say(gStringVar4);
+    }
+    else if (FlagGet(FLAG_SYS_GAME_CLEAR))
     {
         Say(sText_TipChampion);
     }
@@ -583,10 +626,8 @@ static void TryUseApp(u8 taskId)
     if (app == APP_ROTOM)
     {
         PlaySE(SE_BALL_TRAY_ENTER);
-        if (Random() % 2)
-            SayProgressTip();
-        else
-            Say(sChatter[Random() % ARRAY_COUNT(sChatter)]);
+        OpenQuests();
+        gTasks[taskId].func = Task_QuestInput;
         return;
     }
     if (!AppUnlocked(app))
@@ -650,6 +691,18 @@ static void Task_PadInput(u8 taskId)
         Close(taskId, PAD_ACT_NONE);
         return;
     }
+    if (sPad->questMode)
+    {
+        gTasks[taskId].func = Task_QuestInput;
+        return;
+    }
+    if (JOY_NEW(START_BUTTON))
+    {
+        PlaySE(SE_BALL_TRAY_ENTER);
+        OpenQuests();
+        gTasks[taskId].func = Task_QuestInput;
+        return;
+    }
     if (JOY_NEW(A_BUTTON))
     {
         TryUseApp(taskId);
@@ -667,6 +720,162 @@ static void Task_PadInput(u8 taskId)
         PlaySE(SE_SELECT);
         SayAppInfo();
     }
+}
+
+// ---------------------------------------------------------------- quest log
+// START (or ROTOM's app) turns the app grid into the quest log: main and side quests, open ones
+// first. ROTOM reads the goal of the chosen quest in the speech bubble.
+static const u8 sColors_QuestOpen[] = {15, 14, 13};
+static const u8 sColors_QuestDone[] = {15, 13, 15};
+static const u8 sColors_QuestCursor[] = {5, 14, 15};
+static const u8 sColors_TabOn[] = {9, 15, 14};
+static const u8 sColors_TabOff[] = {15, 13, 15};
+static const u8 sColors_Place[] = {15, 13, 15};
+static const u8 sColors_PlaceCursor[] = {5, 7, 5};
+
+static void ShowAppSprites(bool32 show)
+{
+    u32 i;
+    for (i = 0; i < APP_COUNT; i++)
+    {
+        gSprites[sPad->iconSpriteIds[i]].invisible = !show;
+        if (sPad->lockSpriteIds[i] != MAX_SPRITES)
+            gSprites[sPad->lockSpriteIds[i]].invisible = !show;
+    }
+    gSprites[sPad->cursorSpriteId].invisible = !show;
+}
+
+static void SayQuestGoal(void)
+{
+    if (sPad->questCount == 0)
+        Say(sText_QuestNone);
+    else
+        Say(HalunaQuest_Goal(sPad->questList[sPad->questCursor]));
+}
+
+static void DrawQuests(void)
+{
+    u32 i, row;
+    u8 *buf = gStringVar4;
+    FillWindowPixelBuffer(WIN_QUESTS, PIXEL_FILL(15));
+    // tabs
+    FillWindowPixelRect(WIN_QUESTS, PIXEL_FILL(sPad->questTab == QUEST_MAIN ? 9 : 15), 0, 0, 108, 15);
+    FillWindowPixelRect(WIN_QUESTS, PIXEL_FILL(sPad->questTab == QUEST_SIDE ? 9 : 15), 112, 0, 108, 15);
+    AddTextPrinterParameterized3(WIN_QUESTS, FONT_NORMAL, 6, 0, sPad->questTab == QUEST_MAIN ? sColors_TabOn : sColors_TabOff,
+                                 TEXT_SKIP_DRAW, sText_QuestMain);
+    AddTextPrinterParameterized3(WIN_QUESTS, FONT_NORMAL, 118, 0, sPad->questTab == QUEST_SIDE ? sColors_TabOn : sColors_TabOff,
+                                 TEXT_SKIP_DRAW, sText_QuestSide);
+    FillWindowPixelRect(WIN_QUESTS, PIXEL_FILL(13), 0, 16, 224, 1);
+    for (row = 0; row < QUEST_ROWS; row++)
+    {
+        u32 n = sPad->questScroll + row, quest;
+        u32 y = 20 + row * 19;
+        bool32 cursor, done;
+        if (n >= sPad->questCount)
+            break;
+        quest = sPad->questList[n];
+        cursor = (n == sPad->questCursor);
+        done = HalunaQuest_IsDone(quest);
+        if (cursor)
+            FillWindowPixelRect(WIN_QUESTS, PIXEL_FILL(5), 0, y - 1, 224, 16);
+        // status: orange diamond = open, green box = done
+        FillWindowPixelRect(WIN_QUESTS, PIXEL_FILL(done ? 11 : 8), 4, y + 4, 6, 6);
+        AddTextPrinterParameterized3(WIN_QUESTS, FONT_NORMAL, 14, y, cursor ? sColors_QuestCursor : (done ? sColors_QuestDone : sColors_QuestOpen),
+                                     TEXT_SKIP_DRAW, HalunaQuest_Title(quest));
+        if (done)
+            StringCopy(buf, HalunaLang_Translate(sText_QuestDone));
+        else if (!HalunaQuest_Progress(quest, buf))
+            HalunaQuest_Place(quest, buf);
+        i = GetStringWidth(FONT_SMALL, buf, 0);
+        AddTextPrinterParameterized3(WIN_QUESTS, FONT_SMALL, 220 - i, y + 1, cursor ? sColors_PlaceCursor : sColors_Place,
+                                     TEXT_SKIP_DRAW, buf);
+    }
+    // more above / below
+    if (sPad->questScroll > 0)
+        FillWindowPixelRect(WIN_QUESTS, PIXEL_FILL(13), 108, 17, 8, 1);
+    if (sPad->questScroll + QUEST_ROWS < sPad->questCount)
+        FillWindowPixelRect(WIN_QUESTS, PIXEL_FILL(13), 108, 93, 8, 1);
+    CopyWindowToVram(WIN_QUESTS, COPYWIN_FULL);
+}
+
+static void LoadQuestTab(u32 tab)
+{
+    sPad->questTab = tab;
+    sPad->questCount = HalunaQuests_List(tab, sPad->questList);
+    sPad->questCursor = 0;
+    sPad->questScroll = 0;
+    DrawQuests();
+    SayQuestGoal();
+}
+
+static void OpenQuests(void)
+{
+    sPad->questMode = TRUE;
+    ShowAppSprites(FALSE);
+    PutWindowTilemap(WIN_QUESTS);
+    // start on the side quests once the story is done
+    LoadQuestTab(HalunaQuests_CurrentMain() < 0 && HalunaQuests_OpenCount(QUEST_SIDE) > 0 ? QUEST_SIDE : QUEST_MAIN);
+    CopyBgTilemapBufferToVram(0);
+}
+
+static void CloseQuests(void)
+{
+    sPad->questMode = FALSE;
+    ClearWindowTilemap(WIN_QUESTS);
+    CopyBgTilemapBufferToVram(0);
+    ShowAppSprites(TRUE);
+    SayAppInfo();
+}
+
+static void Task_QuestInput(u8 taskId)
+{
+    u32 old = sPad->questCursor;
+
+    if (gPaletteFade.active)
+        return;
+    RtcCalcLocalTime();
+    if (gLocalTime.minutes != sPad->lastMinute)
+        DrawStatus();
+
+    if (JOY_NEW(B_BUTTON | START_BUTTON))
+    {
+        PlaySE(SE_SELECT);
+        CloseQuests();
+        gTasks[taskId].func = Task_PadInput;
+        return;
+    }
+    if (JOY_NEW(DPAD_LEFT | DPAD_RIGHT | L_BUTTON | R_BUTTON))
+    {
+        PlaySE(SE_SELECT);
+        LoadQuestTab(sPad->questTab ^ 1);
+        return;
+    }
+    if (JOY_NEW(A_BUTTON))
+    {
+        PlaySE(SE_BALL_TRAY_ENTER);
+        SayQuestGoal();
+        return;
+    }
+    if (JOY_REPEAT(DPAD_UP) && sPad->questCursor > 0)
+        sPad->questCursor--;
+    else if (JOY_REPEAT(DPAD_DOWN) && sPad->questCursor + 1 < sPad->questCount)
+        sPad->questCursor++;
+    if (sPad->questCursor == old)
+        return;
+    if (sPad->questCursor < sPad->questScroll)
+        sPad->questScroll = sPad->questCursor;
+    else if (sPad->questCursor >= sPad->questScroll + QUEST_ROWS)
+        sPad->questScroll = sPad->questCursor - QUEST_ROWS + 1;
+    PlaySE(SE_SELECT);
+    DrawQuests();
+    SayQuestGoal();
+}
+
+// "Quest log" in the SELECT menu: open the pad right on the quest log
+void Task_OpenIslandPadQuests(u8 taskId)
+{
+    sPadOpenQuests = TRUE;
+    Task_OpenIslandPadFromField(taskId);
 }
 
 static void FieldCB_IslandPadAction(void);
@@ -777,6 +986,9 @@ const u8 *HalunaPad_FindTooWideText(void)
         if (TooWide(sRides[i].locked))
             return sRides[i].locked;
     }
+    for (i = 0; i < HalunaQuests_Total(); i++)
+        if (TooWide(HalunaQuest_Goal(i)))
+            return HalunaQuest_Goal(i);
     for (i = 0; i < ARRAY_COUNT(sTrialTowns); i++)
     {
         GetMapName(gStringVar1, sTrialTowns[i], 0);
@@ -793,10 +1005,12 @@ const u8 *HalunaPad_FindTooWideText(void)
 // "Open ISLAND PAD" for the full pad and "Cancel". Gyarados and Relicanth work by themselves.
 #define PADMENU_OPEN     HALUNA_RIDE_COUNT
 #define PADMENU_CANCEL   (HALUNA_RIDE_COUNT + 1)
-#define PADMENU_MAX      (HALUNA_RIDE_COUNT + 2)
+#define PADMENU_QUESTS   (HALUNA_RIDE_COUNT + 2)
+#define PADMENU_MAX      (HALUNA_RIDE_COUNT + 3)
 #define tMenuWindow      data[15]
 
 static const u8 sText_PadMenuOpen[] = _("Open ISLAND PAD");
+static const u8 sText_PadMenuQuests[] = _("Quest log");
 static EWRAM_DATA u8 sPadMenuItems[PADMENU_MAX] = {0};
 static EWRAM_DATA u8 sPadMenuCount = 0;
 static EWRAM_DATA u8 sPadMenuLast = 0;
@@ -810,6 +1024,8 @@ static const u8 *PadMenuText(u32 item)
 {
     if (item == PADMENU_OPEN)
         return sText_PadMenuOpen;
+    if (item == PADMENU_QUESTS)
+        return sText_PadMenuQuests;
     if (item == PADMENU_CANCEL)
         return gText_Cancel;
     return sRides[item].title;
@@ -832,6 +1048,7 @@ void HalunaPad_OpenFieldMenu(u8 taskId)
             cursor = sPadMenuCount;
         sPadMenuItems[sPadMenuCount++] = i;
     }
+    sPadMenuItems[sPadMenuCount++] = PADMENU_QUESTS;
     sPadMenuItems[sPadMenuCount++] = PADMENU_OPEN;
     sPadMenuItems[sPadMenuCount++] = PADMENU_CANCEL;
     for (i = 0; i < sPadMenuCount; i++)
@@ -911,6 +1128,11 @@ static void PadMenuDo(u8 taskId, u32 item)
         PlaySE(SE_PC_LOGIN);
         FadeScreen(FADE_TO_BLACK, 0);
         gTasks[taskId].func = Task_OpenIslandPadFromField;
+        return;
+    case PADMENU_QUESTS:
+        PlaySE(SE_PC_LOGIN);
+        FadeScreen(FADE_TO_BLACK, 0);
+        gTasks[taskId].func = Task_OpenIslandPadQuests;
         return;
     case HALUNA_RIDE_DONPHAN:
         if (FacingBreakableRock())

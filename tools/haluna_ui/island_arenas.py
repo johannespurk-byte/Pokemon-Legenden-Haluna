@@ -74,9 +74,19 @@ SPIN_WORD = {"^": "UP", "v": "DOWN", "<": "LEFT", ">": "RIGHT"}
 def behaviours():
     """MB_* name -> number, read from include/constants/metatile_behaviors.h"""
     text = open(os.path.join(ROOT, "include", "constants", "metatile_behaviors.h")).read()
-    body = text[text.index("enum {") + 6:text.index("}")]
-    names = [n.split("=")[0].strip() for n in re.findall(r"\b(MB_\w+)", body)]
-    return {n: i for i, n in enumerate(names)}
+    body = text[text.index("enum {") + 6:text.index("};", text.index("enum {"))]
+    ids, i = {}, 0
+    for line in body.split("\n"):
+        line = line.split("//")[0].strip().rstrip(",")   # comments may name other MB_* too
+        if not line:
+            continue
+        m = re.match(r"(\w+)\s*=\s*(\w+)", line)
+        if m:
+            i = int(m.group(2), 0)
+            line = m.group(1)
+        ids[line] = i
+        i += 1
+    return ids
 
 
 def field_behaviour(ch, arrows):

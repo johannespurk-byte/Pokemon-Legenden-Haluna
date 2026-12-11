@@ -24,22 +24,30 @@
 #include "constants/flags.h"
 #include "constants/map_groups.h"
 #include "constants/opponents.h"
+#include "constants/metatile_behaviors.h"
 
 #define LOG(...) MgbaPrintf(MGBA_LOG_WARN, __VA_ARGS__)
 
 
-enum { KIND_FIXED, KIND_TRAINER };
+// the arena (tools/haluna_ui/island_arenas.py): 13 x 20, currents in the middle, tiki torches
+// (signs, read from below) at 1,3 and 11,3; the totem shows up once both burn
+#define ARENA_W 13
+#define ARENA_H 20
+enum { KIND_FIXED, KIND_TRAINER, KIND_SIGN };
 struct Step { s8 x, y; u8 kind; u16 trainer; const char *tag; };
 static const struct Step sSteps[] = {
     {4, 18, KIND_FIXED, 0, "captain_start"},
     {6, 2, KIND_FIXED, 0, "king_too_early"},
     {2, 7, KIND_TRAINER, TRAINER_JOSH, "trainer_jannik"},
-    {10, 9, KIND_TRAINER, TRAINER_TOMMY, "trainer_lotta"},
-    {6, 11, KIND_TRAINER, TRAINER_MARC, "trainer_bernd"},
+    {10, 10, KIND_TRAINER, TRAINER_TOMMY, "trainer_lotta"},
+    {8, 11, KIND_TRAINER, TRAINER_MARC, "trainer_bernd"},
     {4, 18, KIND_FIXED, 0, "captain_after_trainers"},
-    {6, 4, KIND_FIXED, 0, "totem_too_early"},
+    {1, 3, KIND_SIGN, 0, "torch_too_early"},
     {6, 2, KIND_FIXED, 0, "king_battle"},
     {4, 18, KIND_FIXED, 0, "captain_after_king"},
+    {6, 4, KIND_FIXED, 0, "totem_before_torches"},
+    {1, 3, KIND_SIGN, 0, "torch_left"},
+    {11, 3, KIND_SIGN, 0, "torch_right"},
     {6, 4, KIND_FIXED, 0, "totem_battle"},
     {6, 2, KIND_FIXED, 0, "king_after_seal"},
     {4, 18, KIND_FIXED, 0, "captain_after_seal"},
@@ -51,7 +59,7 @@ static EWRAM_DATA struct {
     u8 mode, returnMode, step, opened, sawBattle, faceDir;
     u16 faceKey;
     s16 tx, ty, lastX, lastY;
-    u32 lastTextHash, lastBattleHash, stuck;
+    u32 lastTextHash, lastBattleHash, stuck, idle;
 } sT = {0};
 
 static bool32 InBattle(void) { return gMain.callback2 == BattleMainCB2; }
@@ -100,7 +108,8 @@ static void LogFlags(const char *tag)
         tag, FlagGet(FLAG_HALUNA_TRIAL_1), FlagGet(FLAG_BADGE01_GET), FlagGet(FLAG_DEFEATED_RUSTBORO_GYM),
         FlagGet(FLAG_RECEIVED_TM_ROCK_TOMB), TFlag(TRAINER_JOSH), TFlag(TRAINER_TOMMY), TFlag(TRAINER_MARC),
         TFlag(TRAINER_ROXANNE_1));
-    LOG("  [%s] z-ring=%d waterium=%d", tag, CheckBagHasItem(ITEM_Z_POWER_RING, 1), CheckBagHasItem(ITEM_WATERIUM_Z, 1));
+    LOG("  [%s] z-ring=%d waterium=%d torches=%d/%d totem_hidden=%d", tag, CheckBagHasItem(ITEM_Z_POWER_RING, 1),
+        CheckBagHasItem(ITEM_WATERIUM_Z, 1), FlagGet(FLAG_TEMP_11), FlagGet(FLAG_TEMP_12), FlagGet(FLAG_TEMP_13));
 }
 
 static void LogText(void)
@@ -132,14 +141,15 @@ static void LogBattle(void)
 static bool32 Passable(s16 x, s16 y)
 {
     u32 i;
-    if (x < 0 || y < 0 || x > 10 || y > 19 || MapGridGetCollisionAt(x + MAP_OFFSET, y + MAP_OFFSET))
+    if (x < 0 || y < 0 || x >= ARENA_W || y >= ARENA_H || MapGridGetCollisionAt(x + MAP_OFFSET, y + MAP_OFFSET))
         return FALSE;
-    if (y == 19 && (x == 5 || x == 6))
+    if (y == ARENA_H - 1 && (x == 6 || x == 7))
         return FALSE;   // door warps
     for (i = 0; i < OBJECT_EVENTS_COUNT; i++)
     {
         struct ObjectEvent *o = &gObjectEvents[i];
-        if (o->active && !o->isPlayer && o != GetFollowerObject() && o->currentCoords.x - MAP_OFFSET == x && o->currentCoords.y - MAP_OFFSET == y)
+        if (o->active && !o->isPlayer && !o->invisible && o != GetFollowerObject()
+         && o->currentCoords.x - MAP_OFFSET == x && o->currentCoords.y - MAP_OFFSET == y)
             return FALSE;
     }
     return TRUE;
@@ -149,15 +159,105 @@ static const s8 sDX[4] = {0, 0, -1, 1}, sDY[4] = {-1, 1, 0, 0};
 static const u16 sDKey[4] = {DPAD_UP, DPAD_DOWN, DPAD_LEFT, DPAD_RIGHT};
 static const u8 sDDir[4] = {DIR_NORTH, DIR_SOUTH, DIR_WEST, DIR_EAST};
 
-// BFS to any tile next to (tx, ty); returns the key of the first step, 0 if none
-static u16 NextKey(s16 tx, s16 ty)
+static u32 Beh(s16 x, s16 y) { return MapGridGetMetatileBehaviorAt(x + MAP_OFFSET, y + MAP_OFFSET); }
+
+// direction index (0 up, 1 down, 2 left, 3 right) a tile pushes to, or -1
+static s32 PushDir(u32 b)
 {
-    static EWRAM_DATA u8 prev[20][11];
-    static EWRAM_DATA u8 queue[220][2];
+    switch (b)
+    {
+    case MB_WALK_NORTH: case MB_SLIDE_NORTH: return 0;
+    case MB_WALK_SOUTH: case MB_SLIDE_SOUTH: return 1;
+    case MB_WALK_WEST: case MB_SLIDE_WEST: return 2;
+    case MB_WALK_EAST: case MB_SLIDE_EAST: return 3;
+    }
+    return -1;
+}
+
+static s32 SpinDir(u32 b)
+{
+    switch (b)
+    {
+    case MB_SPIN_UP: return 0;
+    case MB_SPIN_DOWN: return 1;
+    case MB_SPIN_LEFT: return 2;
+    case MB_SPIN_RIGHT: return 3;
+    }
+    return -1;
+}
+
+static s32 JumpDir(u32 b)
+{
+    switch (b)
+    {
+    case MB_JUMP_NORTH: return 0;
+    case MB_JUMP_SOUTH: return 1;
+    case MB_JUMP_WEST: return 2;
+    case MB_JUMP_EAST: return 3;
+    }
+    return -1;
+}
+
+// the engine's forced movement (src/field_player_avatar.c) from tile x,y entered in direction d
+static void Slide(s16 *px, s16 *py, s32 d)
+{
+    s16 x = *px, y = *py;
+    s32 spin = -1, n;
+    for (n = 0; n < 80; n++)
+    {
+        u32 b = Beh(x, y);
+        s32 nd;
+        if (b == MB_STOP_SPINNING)
+            break;
+        if (SpinDir(b) >= 0)
+            spin = SpinDir(b);
+        if (spin >= 0) nd = spin;
+        else if (PushDir(b) >= 0) nd = PushDir(b);
+        else if (b == MB_ICE) nd = d;
+        else break;
+        if (spin < 0 && JumpDir(Beh(x + sDX[nd], y + sDY[nd])) == nd
+         && Passable(x + 2 * sDX[nd], y + 2 * sDY[nd]))
+        {
+            x += 2 * sDX[nd]; y += 2 * sDY[nd]; d = nd;
+            continue;
+        }
+        if (!Passable(x + sDX[nd], y + sDY[nd]))
+            break;
+        x += sDX[nd]; y += sDY[nd]; d = nd;
+    }
+    *px = x; *py = y;
+}
+
+// where pressing direction d from the idle spot x,y ends; FALSE if the player does not move
+static bool32 Press(s16 x, s16 y, s32 d, s16 *ox, s16 *oy)
+{
+    s16 tx = x + sDX[d], ty = y + sDY[d];
+    if (JumpDir(Beh(tx, ty)) == d)
+    {
+        tx += sDX[d]; ty += sDY[d];
+        if (!Passable(tx, ty))
+            return FALSE;
+    }
+    else if (!Passable(tx, ty))
+        return FALSE;
+    Slide(&tx, &ty, d);
+    *ox = tx; *oy = ty;
+    return tx != x || ty != y;
+}
+
+// BFS over idle spots to one next to (tx, ty) (only the one below it for signs);
+// returns the key of the first press, 0 if none
+static u16 NextKey(s16 tx, s16 ty, bool32 below)
+{
+    static EWRAM_DATA u8 prevDir[ARENA_H][ARENA_W];
+    static EWRAM_DATA u8 prevX[ARENA_H][ARENA_W], prevY[ARENA_H][ARENA_W];
+    static EWRAM_DATA u8 queue[ARENA_W * ARENA_H][2];
     u32 head = 0, tail = 0, i;
     s16 sx = PX(), sy = PY();
-    memset(prev, 0xFF, sizeof(prev));
-    prev[sy][sx] = 4;
+    if (sx < 0 || sy < 0 || sx >= ARENA_W || sy >= ARENA_H)
+        return 0;
+    memset(prevDir, 0xFF, sizeof(prevDir));
+    prevDir[sy][sx] = 4;
     queue[tail][0] = sx; queue[tail][1] = sy; tail++;
     while (head < tail)
     {
@@ -165,23 +265,26 @@ static u16 NextKey(s16 tx, s16 ty)
         head++;
         for (i = 0; i < 4; i++)
         {
+            if (below && i != 0)
+                continue;   // stand below, face up
             if (x + sDX[i] == tx && y + sDY[i] == ty)
             {
-                // walk back to the first step
-                while (prev[y][x] != 4 && !(x - sDX[prev[y][x]] == sx && y - sDY[prev[y][x]] == sy))
+                while (prevDir[y][x] != 4)
                 {
-                    u8 d = prev[y][x];
-                    x -= sDX[d]; y -= sDY[d];
+                    s16 px = prevX[y][x], py = prevY[y][x];
+                    if (px == sx && py == sy)
+                        return sDKey[prevDir[y][x]];
+                    x = px; y = py;
                 }
-                return prev[y][x] == 4 ? 0 : sDKey[prev[y][x]];
+                return 0;   // already there: MODE_MOVE turns to face it
             }
         }
         for (i = 0; i < 4; i++)
         {
-            s16 nx = x + sDX[i], ny = y + sDY[i];
-            if (nx >= 0 && ny >= 0 && nx <= 10 && ny <= 19 && prev[ny][nx] == 0xFF && Passable(nx, ny))
+            s16 nx, ny;
+            if (Press(x, y, i, &nx, &ny) && prevDir[ny][nx] == 0xFF)
             {
-                prev[ny][nx] = i;
+                prevDir[ny][nx] = i; prevX[ny][nx] = x; prevY[ny][nx] = y;
                 queue[tail][0] = nx; queue[tail][1] = ny; tail++;
             }
         }
@@ -219,7 +322,7 @@ static void StartStep(void)
         }
         sT.tx = s->x; sT.ty = s->y;
         LOG("STEP %d %s -> object at %d,%d (player %d,%d)", sT.step, s->tag, sT.tx, sT.ty, PX(), PY());
-        sT.mode = MODE_MOVE; sT.modeFrames = 0; sT.stuck = 0;
+        sT.mode = MODE_MOVE; sT.modeFrames = 0; sT.stuck = 0; sT.idle = 0; sT.lastX = -1;
         return;
     }
     LOG("FINAL");
@@ -293,8 +396,17 @@ u16 HalunaAutotest_Keys(u16 real)
             Settle(MODE_MOVE);
             break;
         }
+        if (PX() != sT.lastX || PY() != sT.lastY || gPlayerAvatar.tileTransitionState != T_NOT_MOVING)
+        {
+            sT.lastX = PX(); sT.lastY = PY(); sT.idle = 0;
+            break;   // still walking / sliding: decide once the player stands
+        }
+        if (++sT.idle < 6)
+            break;
         for (i = 0; i < 4; i++)
         {
+            if (sSteps[sT.step].kind == KIND_SIGN && i != 0)
+                continue;
             if (PX() + sDX[i] == sT.tx && PY() + sDY[i] == sT.ty)
             {
                 sT.faceKey = sDKey[i]; sT.faceDir = sDDir[i]; sT.mode = MODE_FACE; sT.modeFrames = 0;
@@ -303,9 +415,9 @@ u16 HalunaAutotest_Keys(u16 real)
         }
         if (sT.mode == MODE_FACE)
             break;
-        if (PX() == sT.lastX && PY() == sT.lastY) sT.stuck++; else sT.stuck = 0;
-        sT.lastX = PX(); sT.lastY = PY();
-        keys = NextKey(sT.tx, sT.ty);
+        sT.stuck++;
+        keys = NextKey(sT.tx, sT.ty, sSteps[sT.step].kind == KIND_SIGN);
+        sT.idle = 0;
         if (keys == 0 || sT.stuck > 400)
         {
             LOG("  no way to %d,%d from %d,%d", sT.tx, sT.ty, PX(), PY());

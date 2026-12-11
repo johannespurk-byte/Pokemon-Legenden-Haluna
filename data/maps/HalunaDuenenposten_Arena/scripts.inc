@@ -1,5 +1,28 @@
 HalunaDuenenposten_Arena_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, HalunaDuenenposten_Arena_OnTransition
+	map_script MAP_SCRIPT_ON_LOAD, HalunaDuenenposten_Arena_OnLoad
 	.byte 0
+
+HalunaDuenenposten_Arena_OnTransition:
+	setflag FLAG_TEMP_13
+	end
+
+HalunaDuenenposten_Arena_OnLoad:
+	call_if_set FLAG_HALUNA_TRIAL_6, HalunaDuenenposten_Arena_EventScript_LightLeft
+	call_if_set FLAG_HALUNA_TRIAL_6, HalunaDuenenposten_Arena_EventScript_LightRight
+	call_if_set FLAG_TEMP_11, HalunaDuenenposten_Arena_EventScript_LightLeft
+	call_if_set FLAG_TEMP_12, HalunaDuenenposten_Arena_EventScript_LightRight
+	end
+
+HalunaDuenenposten_Arena_EventScript_LightLeft::
+	setmetatile 1, 2, 574, TRUE
+	setmetatile 1, 3, 575, TRUE
+	return
+
+HalunaDuenenposten_Arena_EventScript_LightRight::
+	setmetatile 11, 2, 576, TRUE
+	setmetatile 11, 3, 577, TRUE
+	return
 
 HalunaDuenenposten_Arena_EventScript_Leader::
 	goto_if_not_defeated TRAINER_RANDALL, HalunaDuenenposten_Arena_EventScript_LeaderWait
@@ -116,6 +139,7 @@ HalunaDuenenposten_Arena_EventScript_LeaderWait::
 
 HalunaDuenenposten_Arena_EventScript_LeaderBeaten::
 	msgbox HalunaDuenenposten_Arena_Text_LeaderBeaten, MSGBOX_DEFAULT
+	msgbox HalunaDuenenposten_Arena_Text_LeaderTorches, MSGBOX_DEFAULT
 	release
 	end
 
@@ -128,12 +152,14 @@ HalunaDuenenposten_Arena_EventScript_Captain::
 	goto_if_not_defeated TRAINER_MARY, HalunaDuenenposten_Arena_EventScript_CaptainStart
 	goto_if_not_defeated TRAINER_PARKER, HalunaDuenenposten_Arena_EventScript_CaptainStart
 	goto_if_not_defeated TRAINER_NORMAN_1, HalunaDuenenposten_Arena_EventScript_CaptainKing
+	msgbox HalunaDuenenposten_Arena_Text_CaptainTorches, MSGBOX_DEFAULT
 	msgbox HalunaDuenenposten_Arena_Text_CaptainAltar, MSGBOX_DEFAULT
 	release
 	end
 
 HalunaDuenenposten_Arena_EventScript_CaptainStart::
 	msgbox HalunaDuenenposten_Arena_Text_Captain, MSGBOX_DEFAULT
+	msgbox HalunaDuenenposten_Arena_Text_CaptainObstacle, MSGBOX_DEFAULT
 	release
 	end
 
@@ -255,3 +281,81 @@ HalunaDuenenposten_Arena_Text_GiftZ:
 	.string "This ROCKIUM Z is hard as stone.\n"
 	.string "It powers up a Rock-type move!$"
 
+@ ---- the tiki torches at the dais: both lit -> the totem Pokemon appears ----
+HalunaDuenenposten_Arena_EventScript_TorchLeft::
+	lockall
+	goto_if_set FLAG_TEMP_11, HalunaDuenenposten_Arena_EventScript_TorchBurning
+	goto_if_set FLAG_HALUNA_TRIAL_6, HalunaDuenenposten_Arena_EventScript_TorchBurning
+	goto_if_not_defeated TRAINER_NORMAN_1, HalunaDuenenposten_Arena_EventScript_TorchCold
+	setflag FLAG_TEMP_11
+	playse SE_M_FLAME_WHEEL
+	call HalunaDuenenposten_Arena_EventScript_LightLeft
+	special DrawWholeMapView
+	waitse
+	msgbox HalunaDuenenposten_Arena_Text_TorchLit, MSGBOX_DEFAULT
+	goto HalunaDuenenposten_Arena_EventScript_TorchCheck
+	end
+
+HalunaDuenenposten_Arena_EventScript_TorchRight::
+	lockall
+	goto_if_set FLAG_TEMP_12, HalunaDuenenposten_Arena_EventScript_TorchBurning
+	goto_if_set FLAG_HALUNA_TRIAL_6, HalunaDuenenposten_Arena_EventScript_TorchBurning
+	goto_if_not_defeated TRAINER_NORMAN_1, HalunaDuenenposten_Arena_EventScript_TorchCold
+	setflag FLAG_TEMP_12
+	playse SE_M_FLAME_WHEEL
+	call HalunaDuenenposten_Arena_EventScript_LightRight
+	special DrawWholeMapView
+	waitse
+	msgbox HalunaDuenenposten_Arena_Text_TorchLit, MSGBOX_DEFAULT
+	goto HalunaDuenenposten_Arena_EventScript_TorchCheck
+	end
+
+HalunaDuenenposten_Arena_EventScript_TorchCheck::
+	goto_if_unset FLAG_TEMP_11, HalunaDuenenposten_Arena_EventScript_TorchDone
+	goto_if_unset FLAG_TEMP_12, HalunaDuenenposten_Arena_EventScript_TorchDone
+	msgbox HalunaDuenenposten_Arena_Text_TotemAwakens, MSGBOX_DEFAULT
+	clearflag FLAG_TEMP_13
+	addobject LOCALID_HALUNADUENENPOSTEN_ARENA_TOTEM
+	playse SE_M_DETECT
+	waitse
+HalunaDuenenposten_Arena_EventScript_TorchDone::
+	releaseall
+	end
+
+HalunaDuenenposten_Arena_EventScript_TorchBurning::
+	msgbox HalunaDuenenposten_Arena_Text_TorchBurning, MSGBOX_DEFAULT
+	releaseall
+	end
+
+HalunaDuenenposten_Arena_EventScript_TorchCold::
+	msgbox HalunaDuenenposten_Arena_Text_TorchCold, MSGBOX_DEFAULT
+	releaseall
+	end
+
+HalunaDuenenposten_Arena_Text_CaptainObstacle:
+	.string "This hall is a test of its own:\p"
+	.string "On the SCREE SLOPE you slide until a\n"
+	.string "rock stops you. Plan every step!$"
+
+HalunaDuenenposten_Arena_Text_CaptainTorches:
+	.string "Light both tiki torches beside the\n"
+	.string "dais. Their fire wakes the TOTEM!$"
+
+HalunaDuenenposten_Arena_Text_LeaderTorches:
+	.string "Light the two tiki torches beside me.\n"
+	.string "Their fire calls the TOTEM POKéMON!$"
+
+HalunaDuenenposten_Arena_Text_TorchCold:
+	.string "A cold tiki torch.\p"
+	.string "It will only burn for someone who\n"
+	.string "has defeated ROCCO.$"
+
+HalunaDuenenposten_Arena_Text_TorchLit:
+	.string "{PLAYER} lit the tiki torch!$"
+
+HalunaDuenenposten_Arena_Text_TorchBurning:
+	.string "The tiki torch burns brightly.$"
+
+HalunaDuenenposten_Arena_Text_TotemAwakens:
+	.string "Both torches are burning…\p"
+	.string "Something stirs at the altar!$"

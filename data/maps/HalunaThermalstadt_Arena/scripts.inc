@@ -1,5 +1,28 @@
 HalunaThermalstadt_Arena_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, HalunaThermalstadt_Arena_OnTransition
+	map_script MAP_SCRIPT_ON_LOAD, HalunaThermalstadt_Arena_OnLoad
 	.byte 0
+
+HalunaThermalstadt_Arena_OnTransition:
+	setflag FLAG_TEMP_13
+	end
+
+HalunaThermalstadt_Arena_OnLoad:
+	call_if_set FLAG_HALUNA_TRIAL_3, HalunaThermalstadt_Arena_EventScript_LightLeft
+	call_if_set FLAG_HALUNA_TRIAL_3, HalunaThermalstadt_Arena_EventScript_LightRight
+	call_if_set FLAG_TEMP_11, HalunaThermalstadt_Arena_EventScript_LightLeft
+	call_if_set FLAG_TEMP_12, HalunaThermalstadt_Arena_EventScript_LightRight
+	end
+
+HalunaThermalstadt_Arena_EventScript_LightLeft::
+	setmetatile 1, 2, 574, TRUE
+	setmetatile 1, 3, 575, TRUE
+	return
+
+HalunaThermalstadt_Arena_EventScript_LightRight::
+	setmetatile 11, 2, 576, TRUE
+	setmetatile 11, 3, 577, TRUE
+	return
 
 HalunaThermalstadt_Arena_EventScript_Leader::
 	goto_if_not_defeated TRAINER_COLE, HalunaThermalstadt_Arena_EventScript_LeaderWait
@@ -127,6 +150,7 @@ HalunaThermalstadt_Arena_EventScript_LeaderWait::
 
 HalunaThermalstadt_Arena_EventScript_LeaderBeaten::
 	msgbox HalunaThermalstadt_Arena_Text_LeaderBeaten, MSGBOX_DEFAULT
+	msgbox HalunaThermalstadt_Arena_Text_LeaderTorches, MSGBOX_DEFAULT
 	release
 	end
 
@@ -139,12 +163,14 @@ HalunaThermalstadt_Arena_EventScript_Captain::
 	goto_if_not_defeated TRAINER_GERALD, HalunaThermalstadt_Arena_EventScript_CaptainStart
 	goto_if_not_defeated TRAINER_AXLE, HalunaThermalstadt_Arena_EventScript_CaptainStart
 	goto_if_not_defeated TRAINER_FLANNERY_1, HalunaThermalstadt_Arena_EventScript_CaptainKing
+	msgbox HalunaThermalstadt_Arena_Text_CaptainTorches, MSGBOX_DEFAULT
 	msgbox HalunaThermalstadt_Arena_Text_CaptainAltar, MSGBOX_DEFAULT
 	release
 	end
 
 HalunaThermalstadt_Arena_EventScript_CaptainStart::
 	msgbox HalunaThermalstadt_Arena_Text_Captain, MSGBOX_DEFAULT
+	msgbox HalunaThermalstadt_Arena_Text_CaptainObstacle, MSGBOX_DEFAULT
 	release
 	end
 
@@ -266,3 +292,81 @@ HalunaThermalstadt_Arena_Text_GiftZ:
 	.string "Here, the FIRIUM Z! Let the flames\n"
 	.string "of a Fire-type move blaze as a Z-MOVE!$"
 
+@ ---- the tiki torches at the dais: both lit -> the totem Pokemon appears ----
+HalunaThermalstadt_Arena_EventScript_TorchLeft::
+	lockall
+	goto_if_set FLAG_TEMP_11, HalunaThermalstadt_Arena_EventScript_TorchBurning
+	goto_if_set FLAG_HALUNA_TRIAL_3, HalunaThermalstadt_Arena_EventScript_TorchBurning
+	goto_if_not_defeated TRAINER_FLANNERY_1, HalunaThermalstadt_Arena_EventScript_TorchCold
+	setflag FLAG_TEMP_11
+	playse SE_M_FLAME_WHEEL
+	call HalunaThermalstadt_Arena_EventScript_LightLeft
+	special DrawWholeMapView
+	waitse
+	msgbox HalunaThermalstadt_Arena_Text_TorchLit, MSGBOX_DEFAULT
+	goto HalunaThermalstadt_Arena_EventScript_TorchCheck
+	end
+
+HalunaThermalstadt_Arena_EventScript_TorchRight::
+	lockall
+	goto_if_set FLAG_TEMP_12, HalunaThermalstadt_Arena_EventScript_TorchBurning
+	goto_if_set FLAG_HALUNA_TRIAL_3, HalunaThermalstadt_Arena_EventScript_TorchBurning
+	goto_if_not_defeated TRAINER_FLANNERY_1, HalunaThermalstadt_Arena_EventScript_TorchCold
+	setflag FLAG_TEMP_12
+	playse SE_M_FLAME_WHEEL
+	call HalunaThermalstadt_Arena_EventScript_LightRight
+	special DrawWholeMapView
+	waitse
+	msgbox HalunaThermalstadt_Arena_Text_TorchLit, MSGBOX_DEFAULT
+	goto HalunaThermalstadt_Arena_EventScript_TorchCheck
+	end
+
+HalunaThermalstadt_Arena_EventScript_TorchCheck::
+	goto_if_unset FLAG_TEMP_11, HalunaThermalstadt_Arena_EventScript_TorchDone
+	goto_if_unset FLAG_TEMP_12, HalunaThermalstadt_Arena_EventScript_TorchDone
+	msgbox HalunaThermalstadt_Arena_Text_TotemAwakens, MSGBOX_DEFAULT
+	clearflag FLAG_TEMP_13
+	addobject LOCALID_HALUNATHERMALSTADT_ARENA_TOTEM
+	playse SE_M_DETECT
+	waitse
+HalunaThermalstadt_Arena_EventScript_TorchDone::
+	releaseall
+	end
+
+HalunaThermalstadt_Arena_EventScript_TorchBurning::
+	msgbox HalunaThermalstadt_Arena_Text_TorchBurning, MSGBOX_DEFAULT
+	releaseall
+	end
+
+HalunaThermalstadt_Arena_EventScript_TorchCold::
+	msgbox HalunaThermalstadt_Arena_Text_TorchCold, MSGBOX_DEFAULT
+	releaseall
+	end
+
+HalunaThermalstadt_Arena_Text_CaptainObstacle:
+	.string "This hall is a test of its own:\p"
+	.string "The LAVA CHUTES carry you fast.\n"
+	.string "Only two of them lead upward!$"
+
+HalunaThermalstadt_Arena_Text_CaptainTorches:
+	.string "Light both tiki torches beside the\n"
+	.string "dais. Their fire wakes the TOTEM!$"
+
+HalunaThermalstadt_Arena_Text_LeaderTorches:
+	.string "Light the two tiki torches beside me.\n"
+	.string "Their fire calls the TOTEM POKéMON!$"
+
+HalunaThermalstadt_Arena_Text_TorchCold:
+	.string "A cold tiki torch.\p"
+	.string "It will only burn for someone who\n"
+	.string "has defeated HELIOS.$"
+
+HalunaThermalstadt_Arena_Text_TorchLit:
+	.string "{PLAYER} lit the tiki torch!$"
+
+HalunaThermalstadt_Arena_Text_TorchBurning:
+	.string "The tiki torch burns brightly.$"
+
+HalunaThermalstadt_Arena_Text_TotemAwakens:
+	.string "Both torches are burning…\p"
+	.string "Something stirs at the altar!$"

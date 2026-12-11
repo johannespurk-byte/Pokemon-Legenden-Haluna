@@ -1,0 +1,58 @@
+# Rufsteine der Inselwächter (tools/haluna_story/story.py, build_maps.shrine_calls)
+
+HalunaStory_Call_Text_Asleep
+Ein alter Stein mit den Zeichen der Wächter. Er schweigt.
+
+HalunaStory_Call_Text_Quiet
+Der Rufstein ist still. Der Wächter hat seinen König gefunden.
+
+HalunaStory_Call_Text_GezeitoraNeed
+Ein Rufstein mit dem Zeichen der Gezeiten.\pNur ein WASSER-POKéMON kann den Wächter des Meeres rufen.
+
+HalunaStory_Call_Text_Gezeitora
+Dein WASSER-POKéMON ruft über das Riff...\pDie Flut antwortet!
+
+HalunaStory_Call_Text_SelenaraDay
+Ein Rufstein mit dem Zeichen des Mondes.\pEr leuchtet nur unter dem Nachthimmel.
+
+HalunaStory_Call_Text_SelenaraNeed
+Der Mondstein leuchtet sanft.\pNur ein FEE-POKéMON kann die Wächterin des Mondes rufen.
+
+HalunaStory_Call_Text_Selenara
+Dein FEE-POKéMON singt ins Mondlicht...\pAus der Dunkelheit antwortet etwas!
+
+HalunaStory_Call_Text_SolkoaNight
+Ein Rufstein mit dem Zeichen der Sonne.\pEr ist kalt. Er erwacht nur bei Tageslicht.
+
+HalunaStory_Call_Text_SolkoaNeed
+Der Sonnenstein ist warm.\pNur ein FEUER-POKéMON kann den Wächter der Sonne rufen.
+
+HalunaStory_Call_Text_Solkoa
+Dein FEUER-POKéMON bringt den Stein zum Glühen...\pDie Sonne antwortet!
+
+HalunaWaechterschrein_Text_CallKokoNeed
+Ein Rufstein mit dem Zeichen von KAPU-RIKI.\pNur ein ELEKTRO-POKéMON kann ihn rufen.
+
+HalunaWaechterschrein_Text_CallKoko
+Dein ELEKTRO-POKéMON antwortet auf den alten Ruf...\pKAPU-RIKI erscheint!
+
+HalunaWaechterschrein_Text_CallLeleNeed
+Ein Rufstein mit dem Zeichen von KAPU-FALA.\pNur ein PSYCHO-POKéMON kann es rufen.
+
+HalunaWaechterschrein_Text_CallLele
+Dein PSYCHO-POKéMON antwortet auf den alten Ruf...\pKAPU-FALA erscheint!
+
+HalunaWaechterschrein_Text_CallBuluNeed
+Ein Rufstein mit dem Zeichen von KAPU-TORO.\pNur ein PFLANZEN-POKéMON kann ihn rufen.
+
+HalunaWaechterschrein_Text_CallBulu
+Dein PFLANZEN-POKéMON antwortet auf den alten Ruf...\pKAPU-TORO erscheint!
+
+HalunaWaechterschrein_Text_CallFiniNeed
+Ein Rufstein mit dem Zeichen von KAPU-KIME.\pNur ein WASSER-POKéMON kann es rufen.
+
+HalunaWaechterschrein_Text_CallFini
+Dein WASSER-POKéMON antwortet auf den alten Ruf...\pKAPU-KIME erscheint!
+
+HalunaWaechterschrein_Text_CallQuiet
+Der Rufstein ist still.

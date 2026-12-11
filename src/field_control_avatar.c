@@ -1,4 +1,5 @@
 #include "global.h"
+#include "haluna_quests.h"
 #include "battle_setup.h"
 #include "bike.h"
 #include "coord_event_weather.h"
@@ -168,6 +169,8 @@ int ProcessPlayerFieldInput(struct FieldInput *input)
     gSelectedObjectEvent = 0;
 
     gMsgIsSignPost = FALSE;
+    if (input->pressedAButton || input->pressedBButton || input->pressedStartButton || input->pressedSelectButton)
+        HalunaRotom_Hide();
     playerDirection = GetPlayerFacingDirection();
     GetPlayerPosition(&position);
     metatileBehavior = MapGridGetMetatileBehaviorAt(position.x, position.y);

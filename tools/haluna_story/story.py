@@ -313,6 +313,19 @@ COORDS = {
 }
 
 
+# call stones of the island guardians (signs on the guardian's tile, read while it is hidden)
+SIGNS = {
+    "MAP_HALUNA_KORALLENRIFF": [(28, 20, "HalunaStory_Call_Gezeitora")],
+    "MAP_HALUNA_MONDGROTTE": [(14, 10, "HalunaStory_Call_Selenara")],
+    "MAP_HALUNA_ROUTE_7": [(32, 6, "HalunaStory_Call_Solkoa")],
+}
+
+
+def signs_for(map_id):
+    return [{"type": "sign", "x": x, "y": y, "elevation": 0, "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+             "script": s} for x, y, s in SIGNS.get(map_id, [])]
+
+
 def coords_for(map_id):
     return [{"type": "trigger", "x": x, "y": y, "elevation": 3, "var": var, "var_value": str(val), "script": s}
             for x, y, s, var, val in COORDS.get(map_id, [])]
@@ -2221,20 +2234,152 @@ HalunaStory_HideGuardian::
 	setflag FLAG_TEMP_1E
 	return
 
+@ The guardians stay hidden on every entry: they only appear when a party Pokemon of their type answers
+@ the call at their stone (Selenara only at night, Solkoa only by day; src/haluna_guardians.c).
 HalunaStory_Korallenriff_Guardian::
-	call_if_lt VAR_HALUNA_TOURNEY, 3, HalunaStory_HideGuardian
-	call_if_set FLAG_HALUNA_MET_GEZEITORA, HalunaStory_HideGuardian
+	call HalunaStory_HideGuardian
 	return
 
 HalunaStory_Mondgrotte_Guardian::
-	call_if_lt VAR_HALUNA_TOURNEY, 3, HalunaStory_HideGuardian
-	call_if_set FLAG_HALUNA_MET_SELENARA, HalunaStory_HideGuardian
+	call HalunaStory_HideGuardian
 	return
 
 HalunaStory_Route7_Guardian::
-	call_if_lt VAR_HALUNA_TOURNEY, 3, HalunaStory_HideGuardian
-	call_if_set FLAG_HALUNA_MET_SOLKOA, HalunaStory_HideGuardian
+	call HalunaStory_HideGuardian
 	return
+
+HalunaStory_Call_Gezeitora::
+	lockall
+	goto_if_lt VAR_HALUNA_TOURNEY, 3, HalunaStory_Call_Asleep
+	goto_if_set FLAG_HALUNA_MET_GEZEITORA, HalunaStory_Call_Quiet
+	setvar VAR_0x8004, TYPE_WATER
+	specialvar VAR_RESULT, HalunaParty_HasType
+	goto_if_eq VAR_RESULT, FALSE, HalunaStory_Call_GezeitoraNeed
+	msgbox HalunaStory_Call_Text_Gezeitora, MSGBOX_DEFAULT
+	closemessage
+	clearflag FLAG_TEMP_1E
+	addobject LOCALID_HALUNA_GUARDIAN_GEZEITORA
+	playse SE_M_DETECT
+	waitse
+	releaseall
+	end
+
+HalunaStory_Call_Selenara::
+	lockall
+	goto_if_lt VAR_HALUNA_TOURNEY, 3, HalunaStory_Call_Asleep
+	goto_if_set FLAG_HALUNA_MET_SELENARA, HalunaStory_Call_Quiet
+	specialvar VAR_RESULT, HalunaBed_IsNight
+	goto_if_eq VAR_RESULT, FALSE, HalunaStory_Call_SelenaraDay
+	setvar VAR_0x8004, TYPE_FAIRY
+	specialvar VAR_RESULT, HalunaParty_HasType
+	goto_if_eq VAR_RESULT, FALSE, HalunaStory_Call_SelenaraNeed
+	msgbox HalunaStory_Call_Text_Selenara, MSGBOX_DEFAULT
+	closemessage
+	clearflag FLAG_TEMP_1E
+	addobject LOCALID_HALUNA_GUARDIAN_SELENARA
+	playse SE_M_DETECT
+	waitse
+	releaseall
+	end
+
+HalunaStory_Call_Solkoa::
+	lockall
+	goto_if_lt VAR_HALUNA_TOURNEY, 3, HalunaStory_Call_Asleep
+	goto_if_set FLAG_HALUNA_MET_SOLKOA, HalunaStory_Call_Quiet
+	specialvar VAR_RESULT, HalunaBed_IsNight
+	goto_if_eq VAR_RESULT, TRUE, HalunaStory_Call_SolkoaNight
+	setvar VAR_0x8004, TYPE_FIRE
+	specialvar VAR_RESULT, HalunaParty_HasType
+	goto_if_eq VAR_RESULT, FALSE, HalunaStory_Call_SolkoaNeed
+	msgbox HalunaStory_Call_Text_Solkoa, MSGBOX_DEFAULT
+	closemessage
+	clearflag FLAG_TEMP_1E
+	addobject LOCALID_HALUNA_GUARDIAN_SOLKOA
+	playse SE_M_DETECT
+	waitse
+	releaseall
+	end
+
+HalunaStory_Call_Asleep::
+	msgbox HalunaStory_Call_Text_Asleep, MSGBOX_DEFAULT
+	releaseall
+	end
+
+HalunaStory_Call_Quiet::
+	msgbox HalunaStory_Call_Text_Quiet, MSGBOX_DEFAULT
+	releaseall
+	end
+
+HalunaStory_Call_GezeitoraNeed::
+	msgbox HalunaStory_Call_Text_GezeitoraNeed, MSGBOX_DEFAULT
+	releaseall
+	end
+
+HalunaStory_Call_SelenaraDay::
+	msgbox HalunaStory_Call_Text_SelenaraDay, MSGBOX_DEFAULT
+	releaseall
+	end
+
+HalunaStory_Call_SelenaraNeed::
+	msgbox HalunaStory_Call_Text_SelenaraNeed, MSGBOX_DEFAULT
+	releaseall
+	end
+
+HalunaStory_Call_SolkoaNight::
+	msgbox HalunaStory_Call_Text_SolkoaNight, MSGBOX_DEFAULT
+	releaseall
+	end
+
+HalunaStory_Call_SolkoaNeed::
+	msgbox HalunaStory_Call_Text_SolkoaNeed, MSGBOX_DEFAULT
+	releaseall
+	end
+
+HalunaStory_Call_Text_Asleep:
+	.string "An old stone, covered in the signs\n"
+	.string "of the guardians. It is silent.$"
+
+HalunaStory_Call_Text_Quiet:
+	.string "The call stone is quiet. The guardian\n"
+	.string "has found its king.$"
+
+HalunaStory_Call_Text_GezeitoraNeed:
+	.string "A call stone with the sign of the tide.\p"
+	.string "Only a WATER POKéMON can call\n"
+	.string "the guardian of the sea.$"
+
+HalunaStory_Call_Text_Gezeitora:
+	.string "Your WATER POKéMON calls out over\n"
+	.string "the reef…\p"
+	.string "The tide answers!$"
+
+HalunaStory_Call_Text_SelenaraDay:
+	.string "A call stone with the sign of the moon.\p"
+	.string "It only glows under the night sky.$"
+
+HalunaStory_Call_Text_SelenaraNeed:
+	.string "The moon stone glows softly.\p"
+	.string "Only a FAIRY POKéMON can call\n"
+	.string "the guardian of the moon.$"
+
+HalunaStory_Call_Text_Selenara:
+	.string "Your FAIRY POKéMON sings to the\n"
+	.string "moonlight…\p"
+	.string "Something answers from the dark!$"
+
+HalunaStory_Call_Text_SolkoaNight:
+	.string "A call stone with the sign of the sun.\p"
+	.string "It is cold. It only wakes in daylight.$"
+
+HalunaStory_Call_Text_SolkoaNeed:
+	.string "The sun stone is warm.\p"
+	.string "Only a FIRE POKéMON can call\n"
+	.string "the guardian of the sun.$"
+
+HalunaStory_Call_Text_Solkoa:
+	.string "Your FIRE POKéMON lights up the\n"
+	.string "stone…\p"
+	.string "The sun answers!$"
 
 HalunaStory_Guardian_Gezeitora::
 	lock
