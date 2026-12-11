@@ -1267,28 +1267,42 @@ HalunaMuschelbucht_Strandlabor_Text_Aide:
 
 # Shop inventories: basic goods grow with the journey, plus a local speciality
 # (the evolution stone of the island and goods that fit the place).
+#
+# Story order of the shops (docs/haluna_story.md): Palmenhain (seal 0-1), Aschental (1-2),
+# Thermalstadt (2-3), Fallhoehe (3-4), Duenenposten (5-6), Sternhafen (6-7), Gipfelliga (league),
+# then post-game Bluetenhain and Sternenatoll. Every shop has the full basics of its stage:
+#   balls        Poke -> Great (seal 1) -> Ultra (seal 5)
+#   healing      Potion -> Super (seal 1) -> Hyper (seal 4) -> Max / Full Restore (league)
+#   status       every single cure from the start, Full Heal from seal 3
+#   revive       Revive from seal 2, Max Revive at the league
+#   repel        Repel -> Super (seal 2) -> Max (seal 5); Escape Rope everywhere
+#   battle       X items from seal 1, Ether from seal 4, Elixir from seal 6
 SHOP_ITEMS = {
     "HalunaPalmenhain_Mart": ["POKE_BALL", "ISLAND_BALL", "NET_BALL", "POTION", "ANTIDOTE", "PARALYZE_HEAL", "AWAKENING",
-                              "REPEL", "ESCAPE_ROPE", "WATER_STONE"],
-    "HalunaAschental_Mart": ["POKE_BALL", "GREAT_BALL", "ISLAND_BALL", "HEAL_BALL", "POTION", "SUPER_POTION", "ANTIDOTE",
-                             "BURN_HEAL", "PARALYZE_HEAL", "AWAKENING", "REPEL", "X_ATTACK", "X_DEFENSE"],
-    "HalunaThermalstadt_Mart": ["POKE_BALL", "GREAT_BALL", "ISLAND_BALL", "SUPER_POTION", "BURN_HEAL", "ICE_HEAL",
-                                "PARALYZE_HEAL", "AWAKENING", "ESCAPE_ROPE", "SUPER_REPEL", "LAVA_COOKIE",
-                                "X_SP_ATK", "FIRE_STONE"],
-    "HalunaFallhoehe_Mart": ["POKE_BALL", "GREAT_BALL", "ISLAND_BALL", "NET_BALL", "QUICK_BALL", "SUPER_POTION", "ANTIDOTE",
-                             "PARALYZE_HEAL", "AWAKENING", "ESCAPE_ROPE", "SUPER_REPEL", "X_SPEED", "LEAF_STONE"],
-    "HalunaDuenenposten_Mart": ["GREAT_BALL", "ULTRA_BALL", "ISLAND_BALL", "DUSK_BALL", "SUPER_POTION", "HYPER_POTION",
-                                "FULL_HEAL", "REVIVE", "ESCAPE_ROPE", "SUPER_REPEL", "ETHER", "SUN_STONE",
-                                "THUNDER_STONE"],
-    "HalunaSternhafen_Mart": ["GREAT_BALL", "ULTRA_BALL", "ISLAND_BALL", "NET_BALL", "DIVE_BALL", "LUXURY_BALL",
-                              "HYPER_POTION", "FULL_HEAL", "REVIVE", "MAX_REPEL", "ETHER", "MOON_STONE"],
-    "HalunaBluetenhain_Mart": ["GREAT_BALL", "ULTRA_BALL", "ISLAND_BALL", "NEST_BALL", "HEAL_BALL", "SUPER_POTION",
-                               "HYPER_POTION", "FULL_HEAL", "REVIVE", "SUPER_REPEL", "SHINY_STONE"],
-    "HalunaGipfelliga_Halle": ["ULTRA_BALL", "QUICK_BALL", "HYPER_POTION", "MAX_POTION", "FULL_RESTORE",
-                               "FULL_HEAL", "REVIVE", "MAX_REVIVE", "ELIXIR", "MAX_REPEL"],
-    "HalunaSternenatoll_Mart": ["ULTRA_BALL", "ISLAND_BALL", "DUSK_BALL", "QUICK_BALL", "TIMER_BALL", "FULL_RESTORE",
-                                "MAX_REVIVE", "MAX_REPEL", "RARE_CANDY", "PP_UP", "HP_UP", "PROTEIN",
-                                "CALCIUM", "DAWN_STONE", "ICE_STONE", "DRAGON_SCALE"],
+                              "BURN_HEAL", "ICE_HEAL", "REPEL", "ESCAPE_ROPE"],
+    "HalunaAschental_Mart": ["POKE_BALL", "GREAT_BALL", "ISLAND_BALL", "POTION", "SUPER_POTION",
+                             "ANTIDOTE", "PARALYZE_HEAL", "AWAKENING", "BURN_HEAL", "ICE_HEAL",
+                             "REPEL", "ESCAPE_ROPE", "X_ATTACK", "X_DEFENSE", "GUARD_SPEC"],
+    "HalunaThermalstadt_Mart": ["POKE_BALL", "GREAT_BALL", "ISLAND_BALL", "SUPER_POTION", "REVIVE",
+                                "ANTIDOTE", "PARALYZE_HEAL", "AWAKENING", "BURN_HEAL", "ICE_HEAL",
+                                "SUPER_REPEL", "ESCAPE_ROPE", "X_ATTACK", "X_SP_ATK", "X_DEFENSE", "X_SP_DEF"],
+    "HalunaFallhoehe_Mart": ["GREAT_BALL", "ISLAND_BALL", "NET_BALL", "SUPER_POTION", "REVIVE", "FULL_HEAL",
+                             "ANTIDOTE", "PARALYZE_HEAL", "AWAKENING", "BURN_HEAL", "ICE_HEAL",
+                             "SUPER_REPEL", "ESCAPE_ROPE", "X_SPEED", "X_ACCURACY", "DIRE_HIT"],
+    "HalunaDuenenposten_Mart": ["GREAT_BALL", "ULTRA_BALL", "ISLAND_BALL", "SUPER_POTION", "HYPER_POTION",
+                                "REVIVE", "FULL_HEAL", "BURN_HEAL", "PARALYZE_HEAL",
+                                "MAX_REPEL", "ESCAPE_ROPE", "ETHER", "X_ATTACK", "X_SP_ATK"],
+    "HalunaSternhafen_Mart": ["GREAT_BALL", "ULTRA_BALL", "ISLAND_BALL", "NET_BALL", "HYPER_POTION",
+                              "REVIVE", "FULL_HEAL", "MAX_REPEL", "ESCAPE_ROPE", "ETHER", "ELIXIR",
+                              "X_DEFENSE", "X_SP_DEF", "X_SPEED"],
+    "HalunaGipfelliga_Halle": ["ULTRA_BALL", "QUICK_BALL", "TIMER_BALL", "HYPER_POTION", "MAX_POTION", "FULL_RESTORE",
+                               "FULL_HEAL", "REVIVE", "MAX_REVIVE", "ETHER", "ELIXIR", "MAX_REPEL", "ESCAPE_ROPE"],
+    "HalunaBluetenhain_Mart": ["ULTRA_BALL", "ISLAND_BALL", "QUICK_BALL", "TIMER_BALL", "REPEAT_BALL", "HYPER_POTION",
+                               "MAX_POTION", "FULL_RESTORE", "FULL_HEAL", "REVIVE", "MAX_REVIVE", "MAX_ETHER",
+                               "MAX_REPEL", "ESCAPE_ROPE"],
+    "HalunaSternenatoll_Mart": ["ULTRA_BALL", "ISLAND_BALL", "QUICK_BALL", "TIMER_BALL", "MAX_POTION", "FULL_RESTORE",
+                                "FULL_HEAL", "MAX_REVIVE", "MAX_ETHER", "MAX_ELIXIR", "MAX_REPEL", "RARE_CANDY",
+                                "PP_UP", "HP_UP", "PROTEIN", "IRON", "CALCIUM", "ZINC", "CARBOS"],
 }
 
 # Island stall in every Haluna Mart: the local specialities are sold there by a second vendor
@@ -1337,7 +1351,7 @@ def patch_mart_scripts(prefix):
     text = re.sub(rf"({prefix}_Items:\n)(?:\t\.2byte ITEM_\w+\n)+", lambda mo: mo.group(1) + lines, text)
     stall_lines = "".join(f"\t.2byte ITEM_{i}\n" for i in SPECIALTIES.get(prefix, []))
     text = re.sub(rf"({prefix}_StallItems:\n)(?:\t\.2byte ITEM_\w+\n)+", lambda mo: mo.group(1) + stall_lines, text)
-    if f"{prefix}_EventScript_Stall::" not in text:
+    if prefix in SPECIALTIES and f"{prefix}_EventScript_Stall::" not in text:
         stall = "".join(f"\t.2byte ITEM_{i}\n" for i in SPECIALTIES[prefix])
         text = text.rstrip("\n") + f"""
 
@@ -3102,8 +3116,7 @@ def gipfelliga_interiors():
     P = "HalunaGipfelliga_Halle"
     nurse = npc("OBJ_EVENT_GFX_NURSE", 3, 2, "MOVEMENT_TYPE_FACE_DOWN", 0, 0, P + "_EventScript_Nurse")
     nurse["local_id"] = "LOCALID_HALUNA_GIPFELLIGA_HALLE_NURSE"
-    scripts = mart_scripts(P, ["ULTRA_BALL", "HYPER_POTION", "MAX_POTION", "FULL_RESTORE", "FULL_HEAL",
-                               "REVIVE", "MAX_REPEL"],
+    scripts = mart_scripts(P, SHOP_ITEMS[P],
                            s("Only those who hold all eight island", "seals of the archipelago may face the", "ELITE FOUR."))
     # the guards step away (hidden by FLAG_TEMP_1) once the player has all eight badges
     scripts = scripts.replace(f"{P}_MapScripts::\n\t.byte 0\n", f"""{P}_MapScripts::
@@ -4067,9 +4080,28 @@ def trial_objects(P, objs, leader, guide):
         if o["script"] == P + "_EventScript_Guide":
             o["graphics_id"] = t[7]
             o["script"] = P + "_EventScript_Captain"
+    # hidden (FLAG_TEMP_13, set on every entry) until both tiki torches at the dais burn
     totem = npc(f"OBJ_EVENT_GFX_SPECIES({t[9]})", leader["x"], leader["y"] + 2, "MOVEMENT_TYPE_FACE_DOWN",
-                0, 0, P + "_EventScript_Totem", elevation=leader["elevation"], flag=f"FLAG_HALUNA_TRIAL_{t[0]}")
+                0, 0, P + "_EventScript_Totem", elevation=leader["elevation"], flag="FLAG_TEMP_13")
+    totem["local_id"] = totem_local_id(P)
     return objs + [totem]
+
+
+def totem_local_id(P):
+    return f"LOCALID_{P.upper()}_TOTEM"
+
+
+# the obstacle of every arena (tools/haluna_ui/island_arenas.py), as Captain explains it
+TRIAL_OBSTACLES = {
+    "HalunaPalmenhain_Arena": ("The CURRENTS in this hall push you", "along. Let them carry you to the walls!"),
+    "HalunaAschental_Arena": ("You can only jump down the ASH LEDGES.", "Look for the steps that lead up!"),
+    "HalunaThermalstadt_Arena": ("The LAVA CHUTES carry you fast.", "Only two of them lead upward!"),
+    "HalunaFallhoehe_Arena": ("The GUSTS blow you on until you hit", "a wall. Find the one that lifts you!"),
+    "HalunaLianendorf_Arena": ("The VINES pull you along, and ROOT", "STEPS can only be jumped one way!"),
+    "HalunaDuenenposten_Arena": ("On the SCREE SLOPE you slide until a", "rock stops you. Plan every step!"),
+    "HalunaSternhafen_Arena": ("PSYCHIC WHIRLS spin you on until a", "wall or a golden ring stops you!"),
+    "HalunaPerlendorf_Arena": ("Slide over the PEARL ICE to the golden", "ring. The FAIRY WHIRL does the rest!"),
+}
 
 
 def trial_scripts(P, scripts):
@@ -4103,6 +4135,40 @@ def trial_scripts(P, scripts):
     aura_txt = stats[0] if len(stats) == 1 else ", ".join(stats[:-1]) + " and " + stats[-1]
     queen = title.endswith("Queen")
     pron = "She" if queen else "He"
+    # map scripts: the totem hides on every entry (FLAG_TEMP_13), the tiki torches burn again
+    # after a battle (FLAG_TEMP_11 / 12) and for good once the trial is passed
+    torch = island_arenas.torch_metatiles(P)
+    (lx, ly), (rx, ry) = island_arenas.TORCHES
+
+    def light(side, x, y):
+        top, bottom = torch["lit_" + side]
+        return f"\tsetmetatile {x}, {y}, {top}, TRUE\n\tsetmetatile {x}, {y + 1}, {bottom}, TRUE\n"
+
+    old_ms = f"{P}_MapScripts::\n\t.byte 0\n"
+    assert old_ms in scripts
+    scripts = scripts.replace(old_ms, f"""{P}_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, {P}_OnTransition
+	map_script MAP_SCRIPT_ON_LOAD, {P}_OnLoad
+	.byte 0
+
+{P}_OnTransition:
+	setflag FLAG_TEMP_13
+	end
+
+{P}_OnLoad:
+	call_if_set {trial}, {P}_EventScript_LightLeft
+	call_if_set {trial}, {P}_EventScript_LightRight
+	call_if_set FLAG_TEMP_11, {P}_EventScript_LightLeft
+	call_if_set FLAG_TEMP_12, {P}_EventScript_LightRight
+	end
+
+{P}_EventScript_LightLeft::
+{light("left", lx, ly)}	return
+
+{P}_EventScript_LightRight::
+{light("right", rx, ry)}	return
+""", 1)
+    obstacle = TRIAL_OBSTACLES[P]
     return scripts + f"""
 {P}_EventScript_LeaderWait::
 	msgbox {P}_Text_LeaderWait, MSGBOX_NPC
@@ -4110,8 +4176,88 @@ def trial_scripts(P, scripts):
 
 {P}_EventScript_LeaderBeaten::
 	msgbox {P}_Text_LeaderBeaten, MSGBOX_DEFAULT
+	msgbox {P}_Text_LeaderTorches, MSGBOX_DEFAULT
 	release
 	end
+
+@ ---- the tiki torches at the dais: both lit -> the totem Pokemon appears ----
+{P}_EventScript_TorchLeft::
+	lockall
+	goto_if_set FLAG_TEMP_11, {P}_EventScript_TorchBurning
+	goto_if_set {trial}, {P}_EventScript_TorchBurning
+	goto_if_not_defeated {king_id}, {P}_EventScript_TorchCold
+	setflag FLAG_TEMP_11
+	playse SE_M_FLAME_WHEEL
+	call {P}_EventScript_LightLeft
+	special DrawWholeMapView
+	waitse
+	msgbox {P}_Text_TorchLit, MSGBOX_DEFAULT
+	goto {P}_EventScript_TorchCheck
+	end
+
+{P}_EventScript_TorchRight::
+	lockall
+	goto_if_set FLAG_TEMP_12, {P}_EventScript_TorchBurning
+	goto_if_set {trial}, {P}_EventScript_TorchBurning
+	goto_if_not_defeated {king_id}, {P}_EventScript_TorchCold
+	setflag FLAG_TEMP_12
+	playse SE_M_FLAME_WHEEL
+	call {P}_EventScript_LightRight
+	special DrawWholeMapView
+	waitse
+	msgbox {P}_Text_TorchLit, MSGBOX_DEFAULT
+	goto {P}_EventScript_TorchCheck
+	end
+
+{P}_EventScript_TorchCheck::
+	goto_if_unset FLAG_TEMP_11, {P}_EventScript_TorchDone
+	goto_if_unset FLAG_TEMP_12, {P}_EventScript_TorchDone
+	msgbox {P}_Text_TotemAwakens, MSGBOX_DEFAULT
+	clearflag FLAG_TEMP_13
+	addobject {totem_local_id(P)}
+	playse SE_M_DETECT
+	waitse
+{P}_EventScript_TorchDone::
+	releaseall
+	end
+
+{P}_EventScript_TorchBurning::
+	msgbox {P}_Text_TorchBurning, MSGBOX_DEFAULT
+	releaseall
+	end
+
+{P}_EventScript_TorchCold::
+	msgbox {P}_Text_TorchCold, MSGBOX_DEFAULT
+	releaseall
+	end
+
+{P}_Text_CaptainObstacle:
+	.string "This hall is a test of its own:\\p"
+	.string "{obstacle[0]}\\n"
+	.string "{obstacle[1]}$"
+
+{P}_Text_CaptainTorches:
+	.string "Light both tiki torches beside the\\n"
+	.string "dais. Their fire wakes the TOTEM!$"
+
+{P}_Text_LeaderTorches:
+	.string "Light the two tiki torches beside me.\\n"
+	.string "Their fire calls the TOTEM POKéMON!$"
+
+{P}_Text_TorchCold:
+	.string "A cold tiki torch.\\p"
+	.string "It will only burn for someone who\\n"
+	.string "has defeated {king}.$"
+
+{P}_Text_TorchLit:
+	.string "{{PLAYER}} lit the tiki torch!$"
+
+{P}_Text_TorchBurning:
+	.string "The tiki torch burns brightly.$"
+
+{P}_Text_TotemAwakens:
+	.string "Both torches are burning…\\p"
+	.string "Something stirs at the altar!$"
 
 @ ---- island trial: Captain {captain} ----
 {P}_EventScript_Captain::
@@ -4119,12 +4265,14 @@ def trial_scripts(P, scripts):
 	faceplayer
 	goto_if_set {defeated}, {P}_EventScript_CaptainAfter
 {checks.format(dest="CaptainStart")}	goto_if_not_defeated {king_id}, {P}_EventScript_CaptainKing
+	msgbox {P}_Text_CaptainTorches, MSGBOX_DEFAULT
 	msgbox {P}_Text_CaptainAltar, MSGBOX_DEFAULT
 	release
 	end
 
 {P}_EventScript_CaptainStart::
 	msgbox {P}_Text_Captain, MSGBOX_DEFAULT
+	msgbox {P}_Text_CaptainObstacle, MSGBOX_DEFAULT
 	release
 	end
 
@@ -6163,7 +6311,7 @@ if __name__ == "__main__":
     for fn in INTERIORS:
         for m in fn():
             write_map(island_upgrade(m))
-            if m["name"] in SPECIALTIES:
+            if m["name"] in SHOP_ITEMS:
                 patch_mart_scripts(m["name"])
     write_heal_locations()
     import items   # item balls and hidden items on the routes (needs the written maps)

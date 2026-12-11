@@ -91,7 +91,8 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "HalunaLianendorf_Arena_EventScript_Totem",
-      "flag": "FLAG_HALUNA_TRIAL_5"
+      "flag": "FLAG_TEMP_13",
+      "local_id": "LOCALID_HALUNALIANENDORF_ARENA_TOTEM"
     }
   ],
   "warp_events": [
@@ -111,5 +112,22 @@
     }
   ],
   "coord_events": [],
-  "bg_events": []
+  "bg_events": [
+    {
+      "type": "sign",
+      "x": 1,
+      "y": 3,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "HalunaLianendorf_Arena_EventScript_TorchLeft"
+    },
+    {
+      "type": "sign",
+      "x": 11,
+      "y": 3,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "HalunaLianendorf_Arena_EventScript_TorchRight"
+    }
+  ]
 }

@@ -18,10 +18,15 @@ HalunaSternhafen_Mart_Items:
 	.2byte ITEM_ISLAND_BALL
 	.2byte ITEM_NET_BALL
 	.2byte ITEM_HYPER_POTION
-	.2byte ITEM_FULL_HEAL
 	.2byte ITEM_REVIVE
+	.2byte ITEM_FULL_HEAL
 	.2byte ITEM_MAX_REPEL
+	.2byte ITEM_ESCAPE_ROPE
 	.2byte ITEM_ETHER
+	.2byte ITEM_ELIXIR
+	.2byte ITEM_X_DEFENSE
+	.2byte ITEM_X_SP_DEF
+	.2byte ITEM_X_SPEED
 	pokemartlistend
 
 HalunaSternhafen_Mart_EventScript_Npc::

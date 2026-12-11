@@ -127,7 +127,9 @@ FIELD = {
     "MAP_HALUNA_GLASSTRAND": ["STEELIUM_Z", "PYROARITE", "GOLISOPITE"],
     "MAP_HALUNA_HIMMELSPFAD": ["KOMMONIUM_Z", "GYARADOSITE", "TYRANITARITE", "SALAMENCITE", "METAGROSSITE", "BAXCALIBRITE"],
     "MAP_HALUNA_URZEITWALD": ["DRAGONIUM_Z", "DRAGONINITE", "GARCHOMPITE"],
-    "MAP_HALUNA_WAECHTERSCHREIN": ["TAPUNIUM_Z", "DRAMPANITE"],
+    # new items only at the end of the last map: item flags are handed out in order, so an item
+    # added anywhere else would move the flags (and the picked-up state in saves) of later items
+    "MAP_HALUNA_WAECHTERSCHREIN": ["TAPUNIUM_Z", "DRAMPANITE", "GARCHOMPITE_Z"],
 }
 
 # map -> hidden Tera Shards (one per type, Stellar in the shrine)

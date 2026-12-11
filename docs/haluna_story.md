@@ -201,16 +201,29 @@ Die früheren Sprechlaute (Plappern beim Text) und die Option „STIMMEN“ sind
 
 Jede der 8 Inselprüfungen hat einen eigenen Raum (`tools/haluna_ui/island_arenas.py`): eigenes Tileset `haluna_arena_<insel>` (eingefärbte Kopie der Metarost-Arena) und eigenes Layout `LAYOUT_HALUNA_ARENA_<INSEL>` (13×20).
 
-| Arena | Thema | Grundriss |
-|---|---|---|
-| Palmenhain | Türkis und Sand | Wellenbänder |
-| Aschental | graue Asche | 2×2-Felsen |
-| Thermalstadt | Lavaboden | Säulenreihen |
-| Fallhöhe | Himmelblau | Wolkenblöcke |
-| Lianendorf | Dschungelgrün | Heckengänge |
-| Dünenposten | Sandstein | Felsen in der Mitte |
-| Sternhafen | Nachtblau mit Goldsternen | verstreute Blöcke |
-| Perlendorf | Lavendel | Kammern |
+| Arena | Thema | Grundriss | Motiv |
+|---|---|---|---|
+| Palmenhain | weißer Strandsand, türkise Lagunenbecken | Wellenbänder | Muschel |
+| Aschental | schwarzer Vulkanstrand, Terrakotta | 2×2-Felsen | Aschesteine |
+| Thermalstadt | Sonnenuntergang: Mango, Hibiskusrot, Basalt | Säulenreihen | Flamme |
+| Fallhöhe | Tropenhimmel über weißem Sand | Wolkenblöcke | Feder |
+| Lianendorf | Bambusboden, Palmengrün, Hibiskuspink | Heckengänge | Hibiskusblüte |
+| Dünenposten | goldene Dünen, Terrakotta, Oasen-Türkis | Felsen in der Mitte | Kristall |
+| Sternhafen | Tropennacht: Lagunen-Petrol, Gold, Violett | verstreute Blöcke | Stern |
+| Perlendorf | rosa Muschelsand, Koralle, Perlmutt | Kammern | Perle |
+
+Die Farben sind auf tropisch abgestimmt (`THEMES` in `island_arenas.py`): Der Boden ist überall Sand, Holz oder Bambus. Die Fugen im Boden haben eigene, sanfte Farben (Plätze 3 und 5 der Palette 6), damit die kräftigen Lagunen-, Korallen- und Palmenfarben nur auf Blöcken, Wänden und Deko liegen.
+
+- Insel-Deko (Palette 10 der Arena-Tilesets, `DECOR` in `island_arenas.py`): geschnitzte Tiki-Statuen statt der Hoenn-Statuen (mit dem Arena-Motiv auf der Brust), zwei Tiki-Fackeln neben dem Podest, die in den Arena-Farben brennen, ein gewebter Teppich vom Eingang in den Blockfarben und das Motiv als Einlage auf der obersten Reihe der Blöcke.
+- In Palmenhain, Lianendorf und Sternhafen sind die oberste und unterste Blockreihe jetzt zwei Felder hoch. Die Trainerplätze sind gleich geblieben.
+
+### Teams der Prüfungen
+
+`tools/haluna_gyms/trainers.py` schreibt die Teams in `src/data/trainers.party`.
+
+- Jeder Prüfungs-Trainer hat jetzt drei Pokémon, alle vom Typ seiner Insel. Fehlgriffe sind ersetzt: Cutiefly in der Flug-Arena wurde Maskeregen, Comfey bei Flora wurde Tropius, die reinen Gesteins-Pokémon Klonkett in der Feuer-Arena wurden Fukano, Wagong und Thermopod.
+- Die DVs steigen mit der Insel: Prüfungs-Trainer 13 (1. Insel) bis 20 (8. Insel), Könige und Königinnen 20 bis 31.
+- Die Könige und Königinnen tragen ein zweites Item: Sinelbeere, Holzkohle, Hackattack, Wundersaat, Überreste oder Krummlöffel, je nach Typ.
 
 - Feste Plätze: König/Königin (6,2), Herrscher-Pokémon (6,4), Captain (4,18), Eingang (6,19)/(7,19). Die Prüfungs-Trainer stehen je Arena an eigenen Plätzen (`PLANS`).
 - `build_maps.py` ruft `island_arenas.apply()` für jede Arena auf. Beim Erzeugen prüft das Skript, dass alle Figuren vom Eingang aus erreichbar sind.
@@ -218,6 +231,28 @@ Jede der 8 Inselprüfungen hat einen eigenen Raum (`tools/haluna_ui/island_arena
 - Test: `python3 tools/haluna_test/run_trial_test.py` spielt die Prüfung von Palmenhain im neuen Raum durch.
 
 ![Arenen](haluna_arenen.png)
+
+## Sortimente der Märkte
+
+Die Märkte bieten nach Story-Fortschritt mehr an (`SHOP_ITEMS` in `tools/haluna_map/build_maps.py`, gilt auch für die Gipfelliga-Halle):
+
+| Markt | Neu im Sortiment |
+|---|---|
+| Palmenhain | Poké-, Insel- und Netzball, Trank, Gegengift, Para-Heiler, Aufwecker, Feuerheiler, Eisheiler, Schutz, Fluchtseil |
+| Aschental | Superball, Supertrank, X-Angriff, X-Abwehr, Megablock |
+| Thermalstadt | Beleber, Superschutz, X-Spezialangriff, X-Spezialabwehr |
+| Fallhöhe | Hyperheiler, X-Tempo, X-Treffer, Angriffplus |
+| Dünenposten | Hyperball, Hypertrank, Top-Schutz, Äther |
+| Sternhafen | Elixier |
+| Gipfelliga-Halle | Flott- und Timerball, Top-Trank, Top-Genesung, Top-Beleber |
+| Blütenhain (Post-Game) | zusätzlich Wiederball und Top-Äther |
+| Sternenatoll (Post-Game) | zusätzlich Top-Elixier, Sonderbonbon, AP-Plus und die Vitamine (KP-Plus, Protein, Eisen, Kalzium, Zink, Carbon) |
+
+Die Spezialitäten der Inselstände (Bälle, Steine, Beeren) bleiben wie bisher.
+
+## Mega-Entwicklung
+
+Den Mega-Ring gibt es nach dem 4. Siegel (Fallhöhe). Alle 37 Mega-fähigen Arten, die man in Haluna bekommen kann, haben ihren Mega-Stein (`tools/haluna_map/gimmicks.py`). Neu ist Garchompit Z im Wächterschrein. Er liegt auf der letzten Karte, damit sich die Item-Flags der anderen Karten nicht verschieben. Guardevoir ist nur Herrscher-Pokémon in Sternhafen und nicht fangbar, deshalb gibt es kein Guardevoirnit.
 
 ## Bett im Pokémon-Center (Tag und Nacht)
 
