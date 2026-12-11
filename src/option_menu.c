@@ -25,9 +25,8 @@
 #define tButtonMode data[5]
 #define tWindowFrameType data[6]
 #define tLanguage data[7]
-#define tTalkSoundOff data[8]
 
-// Haluna: 8 items (no frame choice), 14 pixels apart, so language and talk sounds fit into the window
+// Haluna: 7 items (no frame choice), 14 pixels apart, so the language fits into the window
 #define OPTION_ROW_HEIGHT 14
 
 enum
@@ -38,7 +37,6 @@ enum
     MENUITEM_SOUND,
     MENUITEM_BUTTONMODE,
     MENUITEM_LANGUAGE,   // Haluna
-    MENUITEM_TALKSOUND,  // Haluna
     MENUITEM_CANCEL,
     MENUITEM_COUNT,
 };
@@ -55,7 +53,6 @@ enum
 #define YPOS_SOUND        (MENUITEM_SOUND * OPTION_ROW_HEIGHT)
 #define YPOS_BUTTONMODE   (MENUITEM_BUTTONMODE * OPTION_ROW_HEIGHT)
 #define YPOS_LANGUAGE     (MENUITEM_LANGUAGE * OPTION_ROW_HEIGHT)
-#define YPOS_TALKSOUND    (MENUITEM_TALKSOUND * OPTION_ROW_HEIGHT)
 
 static void Task_OptionMenuFadeIn(u8 taskId);
 static void Task_OptionMenuProcessInput(u8 taskId);
@@ -74,7 +71,6 @@ static u8 ButtonMode_ProcessInput(u8 selection);
 static void ButtonMode_DrawChoices(u8 selection);
 static u8 Language_ProcessInput(u8 selection);
 static void Language_DrawChoices(u8 selection);
-static void TalkSound_DrawChoices(u8 selection);
 static void DrawHeaderText(void);
 static void DrawOptionMenuTexts(void);
 static void DrawBgWindowFrames(void);
@@ -110,7 +106,6 @@ static const u8 *const sOptionMenuItemsNames[MENUITEM_COUNT] =
     [MENUITEM_SOUND]       = COMPOUND_STRING("SOUND"),
     [MENUITEM_BUTTONMODE]  = COMPOUND_STRING("BUTTON MODE"),
     [MENUITEM_LANGUAGE]    = COMPOUND_STRING("LANGUAGE"),
-    [MENUITEM_TALKSOUND]   = COMPOUND_STRING("TALK SOUNDS"),
     [MENUITEM_CANCEL]      = COMPOUND_STRING("CANCEL"),
 };
 
@@ -262,7 +257,6 @@ void CB2_InitOptionMenu(void)
         gTasks[taskId].tButtonMode = gSaveBlock2Ptr->optionsButtonMode;
         gTasks[taskId].tWindowFrameType = gSaveBlock2Ptr->optionsWindowFrameType;
         gTasks[taskId].tLanguage = gSaveBlock2Ptr->optionsLanguage;
-        gTasks[taskId].tTalkSoundOff = gSaveBlock2Ptr->optionsTalkSoundOff;
 
         TextSpeed_DrawChoices(gTasks[taskId].tTextSpeed);
         BattleScene_DrawChoices(gTasks[taskId].tBattleSceneOff);
@@ -270,7 +264,6 @@ void CB2_InitOptionMenu(void)
         Sound_DrawChoices(gTasks[taskId].tSound);
         ButtonMode_DrawChoices(gTasks[taskId].tButtonMode);
         Language_DrawChoices(gTasks[taskId].tLanguage);
-        TalkSound_DrawChoices(gTasks[taskId].tTalkSoundOff);
         HighlightOptionMenuItem(gTasks[taskId].tMenuSelection);
 
         CopyWindowToVram(WIN_OPTIONS, COPYWIN_FULL);
@@ -373,15 +366,8 @@ static void Task_OptionMenuProcessInput(u8 taskId)
                 BattleStyle_DrawChoices(gTasks[taskId].tBattleStyle);
                 Sound_DrawChoices(gTasks[taskId].tSound);
                 ButtonMode_DrawChoices(gTasks[taskId].tButtonMode);
-                        Language_DrawChoices(gTasks[taskId].tLanguage);
-                TalkSound_DrawChoices(gTasks[taskId].tTalkSoundOff);
+                Language_DrawChoices(gTasks[taskId].tLanguage);
             }
-            break;
-        case MENUITEM_TALKSOUND:
-            previousOption = gTasks[taskId].tTalkSoundOff;
-            gTasks[taskId].tTalkSoundOff = BattleScene_ProcessInput(gTasks[taskId].tTalkSoundOff);
-            if (previousOption != gTasks[taskId].tTalkSoundOff)
-                TalkSound_DrawChoices(gTasks[taskId].tTalkSoundOff);
             break;
         default:
             return;
@@ -404,7 +390,6 @@ static void Task_OptionMenuSave(u8 taskId)
     gSaveBlock2Ptr->optionsButtonMode = gTasks[taskId].tButtonMode;
     gSaveBlock2Ptr->optionsWindowFrameType = gTasks[taskId].tWindowFrameType;
     gSaveBlock2Ptr->optionsLanguage = gTasks[taskId].tLanguage;
-    gSaveBlock2Ptr->optionsTalkSoundOff = gTasks[taskId].tTalkSoundOff;
 
     BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
     gTasks[taskId].func = Task_OptionMenuFadeOut;
@@ -621,15 +606,6 @@ static void Language_DrawChoices(u8 selection)
     styles[selection] = 1;
     DrawOptionMenuChoice(gText_LanguageEnglish, 104, YPOS_LANGUAGE, styles[0]);
     DrawOptionMenuChoice(gText_LanguageGerman, GetStringRightAlignXOffset(FONT_NORMAL, gText_LanguageGerman, 198), YPOS_LANGUAGE, styles[1]);
-}
-
-static void TalkSound_DrawChoices(u8 selection)
-{
-    u8 styles[2] = {0, 0};
-
-    styles[selection] = 1;
-    DrawOptionMenuChoice(gText_BattleSceneOn, 104, YPOS_TALKSOUND, styles[0]);
-    DrawOptionMenuChoice(gText_BattleSceneOff, GetStringRightAlignXOffset(FONT_NORMAL, gText_BattleSceneOff, 198), YPOS_TALKSOUND, styles[1]);
 }
 
 static void DrawHeaderText(void)

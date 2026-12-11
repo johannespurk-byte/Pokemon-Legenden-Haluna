@@ -9730,6 +9730,94 @@
       "border_filepath": "data/layouts/HalunaMart/border.bin",
       "blockdata_filepath": "data/layouts/HalunaMart/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_HALUNA_ARENA_PALMENHAIN",
+      "name": "HalunaArenaPalmenhain_Layout",
+      "width": 13,
+      "height": 20,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_HalunaArenaPalmenhain",
+      "border_filepath": "data/layouts/HalunaArenaPalmenhain/border.bin",
+      "blockdata_filepath": "data/layouts/HalunaArenaPalmenhain/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_HALUNA_ARENA_ASCHENTAL",
+      "name": "HalunaArenaAschental_Layout",
+      "width": 13,
+      "height": 20,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_HalunaArenaAschental",
+      "border_filepath": "data/layouts/HalunaArenaAschental/border.bin",
+      "blockdata_filepath": "data/layouts/HalunaArenaAschental/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_HALUNA_ARENA_THERMALSTADT",
+      "name": "HalunaArenaThermalstadt_Layout",
+      "width": 13,
+      "height": 20,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_HalunaArenaThermalstadt",
+      "border_filepath": "data/layouts/HalunaArenaThermalstadt/border.bin",
+      "blockdata_filepath": "data/layouts/HalunaArenaThermalstadt/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_HALUNA_ARENA_FALLHOEHE",
+      "name": "HalunaArenaFallhoehe_Layout",
+      "width": 13,
+      "height": 20,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_HalunaArenaFallhoehe",
+      "border_filepath": "data/layouts/HalunaArenaFallhoehe/border.bin",
+      "blockdata_filepath": "data/layouts/HalunaArenaFallhoehe/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_HALUNA_ARENA_LIANENDORF",
+      "name": "HalunaArenaLianendorf_Layout",
+      "width": 13,
+      "height": 20,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_HalunaArenaLianendorf",
+      "border_filepath": "data/layouts/HalunaArenaLianendorf/border.bin",
+      "blockdata_filepath": "data/layouts/HalunaArenaLianendorf/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_HALUNA_ARENA_DUENENPOSTEN",
+      "name": "HalunaArenaDuenenposten_Layout",
+      "width": 13,
+      "height": 20,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_HalunaArenaDuenenposten",
+      "border_filepath": "data/layouts/HalunaArenaDuenenposten/border.bin",
+      "blockdata_filepath": "data/layouts/HalunaArenaDuenenposten/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_HALUNA_ARENA_STERNHAFEN",
+      "name": "HalunaArenaSternhafen_Layout",
+      "width": 13,
+      "height": 20,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_HalunaArenaSternhafen",
+      "border_filepath": "data/layouts/HalunaArenaSternhafen/border.bin",
+      "blockdata_filepath": "data/layouts/HalunaArenaSternhafen/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_HALUNA_ARENA_PERLENDORF",
+      "name": "HalunaArenaPerlendorf_Layout",
+      "width": 13,
+      "height": 20,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_HalunaArenaPerlendorf",
+      "border_filepath": "data/layouts/HalunaArenaPerlendorf/border.bin",
+      "blockdata_filepath": "data/layouts/HalunaArenaPerlendorf/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

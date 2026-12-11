@@ -23,6 +23,21 @@ ALL = mons.MONS + mons2.MONS2 + mons3.MONS3 + mons4.MONS4 + mons5.MONS5
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 GFX = os.path.join(ROOT, 'graphics', 'pokemon')
 
+# Overworld size as a share of the full 32x32 frame. The whole frame made every Haluna
+# Pokemon look too big next to the player, so it now grows with the evolution stage.
+OW_FIRST, OW_SECOND, OW_THIRD, OW_LEGEND = 0.65, 0.78, 0.9, 0.95
+
+
+def ow_factor(m):
+    if m in mons5.MONS5:
+        return OW_LEGEND
+    if m in mons4.MONS4:
+        return OW_THIRD
+    if getattr(m, 'battle_scale', 1.0) < 1.0:
+        return OW_FIRST
+    return OW_SECOND
+
+
 ICON_PAL = {'Kokolu': 5, 'Palmagon': 5, 'Funkini': 0, 'Magmarok': 0, 'Muschli': 2, 'Korallon': 3}
 
 
@@ -111,12 +126,14 @@ def main():
         write_jasc(os.path.join(out, 'shiny.pal'), m.shiny)
 
         mons.SMALL = True
-        # overworld: down, down, up, up, left, left (32x32 each, feet at the bottom)
+        # overworld: down, down, up, up, left, left (32x32 each, feet at the bottom, centred)
         ow = blank(192, 32)
+        f = ow_factor(m)
         frames = [('front', 0, m.shift), ('front', 1, m.shift), ('back', 0, m.shift), ('back', 1, m.shift),
                   ('side', 0, mons.WALK), ('side', 1, mons.WALK)]
         for i, (view, fr, sh) in enumerate(frames):
-            px = render(m.views[view](fr), m.regions, 32, scale=0.5, origin=(0, 0), shift=sh.get(fr))
+            px = render(m.views[view](fr), m.regions, 32, scale=0.5 * f, origin=(16 * (1 - f), 32 * (1 - f)),
+                        shift=sh.get(fr))
             paste(ow, px, i * 32, 0)
         to_image(ow, m.palette).save(os.path.join(out, 'overworld.png'))
         write_jasc(os.path.join(out, 'overworld_normal.pal'), m.palette)

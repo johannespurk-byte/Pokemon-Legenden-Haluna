@@ -31,18 +31,18 @@
 enum { KIND_FIXED, KIND_TRAINER };
 struct Step { s8 x, y; u8 kind; u16 trainer; const char *tag; };
 static const struct Step sSteps[] = {
-    {3, 18, KIND_FIXED, 0, "captain_start"},
-    {5, 2, KIND_FIXED, 0, "king_too_early"},
-    {5, 13, KIND_TRAINER, TRAINER_JOSH, "trainer_jannik"},
-    {3, 9, KIND_TRAINER, TRAINER_TOMMY, "trainer_lotta"},
-    {1, 6, KIND_TRAINER, TRAINER_MARC, "trainer_bernd"},
-    {3, 18, KIND_FIXED, 0, "captain_after_trainers"},
-    {5, 4, KIND_FIXED, 0, "totem_too_early"},
-    {5, 2, KIND_FIXED, 0, "king_battle"},
-    {3, 18, KIND_FIXED, 0, "captain_after_king"},
-    {5, 4, KIND_FIXED, 0, "totem_battle"},
-    {5, 2, KIND_FIXED, 0, "king_after_seal"},
-    {3, 18, KIND_FIXED, 0, "captain_after_seal"},
+    {4, 18, KIND_FIXED, 0, "captain_start"},
+    {6, 2, KIND_FIXED, 0, "king_too_early"},
+    {2, 7, KIND_TRAINER, TRAINER_JOSH, "trainer_jannik"},
+    {10, 9, KIND_TRAINER, TRAINER_TOMMY, "trainer_lotta"},
+    {6, 11, KIND_TRAINER, TRAINER_MARC, "trainer_bernd"},
+    {4, 18, KIND_FIXED, 0, "captain_after_trainers"},
+    {6, 4, KIND_FIXED, 0, "totem_too_early"},
+    {6, 2, KIND_FIXED, 0, "king_battle"},
+    {4, 18, KIND_FIXED, 0, "captain_after_king"},
+    {6, 4, KIND_FIXED, 0, "totem_battle"},
+    {6, 2, KIND_FIXED, 0, "king_after_seal"},
+    {4, 18, KIND_FIXED, 0, "captain_after_seal"},
 };
 
 enum { MODE_BOOT, MODE_NEXT, MODE_MOVE, MODE_FACE, MODE_SETTLE, MODE_DONE };

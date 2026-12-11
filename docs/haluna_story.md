@@ -193,13 +193,59 @@ Auf Außenkarten spielt alle 4 bis 9 Sekunden ein leises, eigenes Geräusch (`sr
 - **Tropfen mit Echo:** Salzhöhle, Mondgrotte, Dschungelruinen, Wächterschrein.
 - Regen und Gewitter des Wetters haben Vorrang. Test: `--pilot owe`.
 
-## Sprechlaute
+## Texte ohne Sprechlaute
 
-Während ein Text im Feld erscheint, plappert die sprechende Figur (`src/haluna_voice.c`, Töne von `tools/haluna_music/voice.py`). Abschaltbar in den Optionen.
+Die früheren Sprechlaute (Plappern beim Text) und die Option „STIMMEN“ sind entfernt. Texte erscheinen still. Das alte Options-Bit `optionsTalkSoundOff` bleibt ungenutzt im Spielstand stehen, damit alte Spielstände passen.
 
-- **Stimme nach Figur:** männlich, weiblich, Kind, alt, tief. Gewählt nach dem Sprite der angesprochenen Person.
-- **Benannte Sprecher:** Beginnt eine Textseite mit „NAME:“ (z. B. „JONAH:“, „MARINA:“, „ROTOM:“), spricht diese Person mit ihrer eigenen Stimme, auch in Szenen, in denen du jemand anderen angesprochen hast. Die Tabelle erzeugt `voice.py` aus allen Haluna-Texten; das Geschlecht kommt aus den Trainerdaten.
-- Schilder und Pokémon plappern nicht; Erzähltexte ohne Person haben eine neutrale Stimme.
+## Arenen der Inselprüfungen
+
+Jede der 8 Inselprüfungen hat einen eigenen Raum (`tools/haluna_ui/island_arenas.py`): eigenes Tileset `haluna_arena_<insel>` (eingefärbte Kopie der Metarost-Arena) und eigenes Layout `LAYOUT_HALUNA_ARENA_<INSEL>` (13×20).
+
+| Arena | Thema | Grundriss |
+|---|---|---|
+| Palmenhain | Türkis und Sand | Wellenbänder |
+| Aschental | graue Asche | 2×2-Felsen |
+| Thermalstadt | Lavaboden | Säulenreihen |
+| Fallhöhe | Himmelblau | Wolkenblöcke |
+| Lianendorf | Dschungelgrün | Heckengänge |
+| Dünenposten | Sandstein | Felsen in der Mitte |
+| Sternhafen | Nachtblau mit Goldsternen | verstreute Blöcke |
+| Perlendorf | Lavendel | Kammern |
+
+- Feste Plätze: König/Königin (6,2), Herrscher-Pokémon (6,4), Captain (4,18), Eingang (6,19)/(7,19). Die Prüfungs-Trainer stehen je Arena an eigenen Plätzen (`PLANS`).
+- `build_maps.py` ruft `island_arenas.apply()` für jede Arena auf. Beim Erzeugen prüft das Skript, dass alle Figuren vom Eingang aus erreichbar sind.
+- Die neuen Layouts stehen am Ende von `data/layouts/layouts.json`, weil die Layout-Nummern im Spielstand stehen. `build_maps.py` sortiert die Datei um: danach `git checkout data/layouts/layouts.json` und `island_arenas.py` erneut laufen lassen.
+- Test: `python3 tools/haluna_test/run_trial_test.py` spielt die Prüfung von Palmenhain im neuen Raum durch.
+
+![Arenen](haluna_arenen.png)
+
+## Bett im Pokémon-Center (Tag und Nacht)
+
+In allen 12 Insel-Pokémon-Centern steht rechts ein Inselbett (`bed()` in `tools/haluna_ui/island_interiors.py`, Skript `data/scripts/haluna_bed.inc`, Code `src/haluna_bed.c`).
+
+- Morgens und tagsüber: „Bis zur Nacht schlafen?“ stellt die Spieluhr auf 21 Uhr.
+- Abends und nachts: „Bis zum Morgen schlafen?“ stellt sie auf 9 Uhr (vor Mitternacht: 9 Uhr am nächsten Tag).
+- Damit wechseln wilde Pokémon (Tag/Nacht-Tabellen) und das Licht draußen sofort. Die Uhr wird über den Zeit-Versatz im Spielstand verstellt, wie bei der Wanduhr.
+
+![Pokémon-Center mit Bett](haluna_center_mart.png)
+
+## Musik: Professor und Labor
+
+- **„Willkommen in Haluna“** (`mus_haluna_professor`): läuft bei der Begrüßung durch Professor Marino und der Charaktererstellung (`src/main_menu.c`). 88 BPM, G-Dur, Flöte, Harfe, Streicher.
+- **„Strandlabor“** (`mus_haluna_lab`): Musik im Strand-Labor. 112 BPM, C-Dur, Xylophon, Flöte, Walking Bass.
+- Beide erzeugt `tools/haluna_music/professor.py`.
+
+## Startmenü
+
+Das Startmenü hat keinen Eintrag „BOX“ mehr. Die Boxen erreichst du über den PC im Pokémon-Center und über „PC-BOX“ im Pokémon-Menü.
+
+## Leere Textboxen nach dem Heilen (behoben)
+
+Nach dem ersten Heilen in einem Insel-Pokémon-Center waren alle Texte und Menüs leer, bis zum Neustart. Ursache: Die Union-Room-Prüfung der Schwester kopierte einen zu langen Namen in `gStringVar1` und überschrieb dabei die Schrift-Tabelle `gFonts`. Behoben mit `OW_UNION_DISABLE_CHECK TRUE` und einer begrenzten Kopie in `BufferUnionRoomPlayerName` (`src/union_room.c`).
+
+## Overworld-Größe der Haluna-Pokémon
+
+Folgende und wilde Haluna-Pokémon sind auf der Karte kleiner gezeichnet, je nach Stufe: erste Stufe 65 %, zweite 78 %, dritte 90 %, Inselwächter 95 % (`ow_factor()` in `tools/haluna_mons/draw.py`).
 
 ## Haluna-Bälle
 

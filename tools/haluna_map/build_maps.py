@@ -22,6 +22,8 @@ import struct
 import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import gimmicks   # noqa: E402
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "haluna_ui"))
+import island_arenas   # noqa: E402  (own layouts and places for the arenas)
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 MAP_GROUP = "gMapGroup_Haluna"
@@ -913,7 +915,7 @@ def muschelbucht_interiors():
          s("I want a Pokémon too! Preferably a", "Pikipek!")),
     ])
     lab = interior("HalunaMuschelbucht_Strandlabor", "MAP_HALUNA_MUSCHELBUCHT_STRANDLABOR",
-                   "LittlerootTown_ProfessorBirchsLab", town, 2, sec, "MUS_BIRCH_LAB",
+                   "LittlerootTown_ProfessorBirchsLab", town, 2, sec, "MUS_HALUNA_LAB",
                    [npc("OBJ_EVENT_GFX_PROF_BIRCH", 6, 4, "MOVEMENT_TYPE_FACE_DOWN", 0, 0, "HalunaMuschelbucht_Strandlabor_EventScript_Professor"),
                     npc("OBJ_EVENT_GFX_SCIENTIST_2", 9, 8, "MOVEMENT_TYPE_WANDER_AROUND", 1, 1, "HalunaMuschelbucht_Strandlabor_EventScript_Aide"),
                     npc("OBJ_EVENT_GFX_WALLY", 4, 5, "MOVEMENT_TYPE_FACE_RIGHT", 0, 0, "HalunaMuschelbucht_Strandlabor_EventScript_Rival")],
@@ -1314,6 +1316,9 @@ def island_upgrade(m):
         m["layout_id"] = "LAYOUT_HALUNA_POKEMON_CENTER"
         m["objects"].append(npc("OBJ_EVENT_GFX_HALUNA_BARISTA", 1, 5, "MOVEMENT_TYPE_FACE_DOWN", 0, 0,
                                 "HalunaCafe_EventScript_Barista"))
+        # the bed of tools/haluna_ui/island_interiors.py (12, 4 and 12, 5): sleep to day or night
+        m["bg"] = [b for b in m["bg"] if b.get("script") != "HalunaBed_EventScript_Bed"]
+        m["bg"] += [sign(12, 4, "HalunaBed_EventScript_Bed"), sign(12, 5, "HalunaBed_EventScript_Bed")]
     elif n in SPECIALTIES and m.get("layout_id") == "LAYOUT_MART":
         m["layout_id"] = "LAYOUT_HALUNA_MART"
         for o in m["objects"]:
@@ -4250,9 +4255,9 @@ def palmenhain_arena():
             gym_trainer("OBJ_EVENT_GFX_TUBER_F", tommy, P + "_EventScript_Lotta"),
             gym_trainer("OBJ_EVENT_GFX_MAN_2", guide, P + "_EventScript_Guide"),
             gym_trainer("OBJ_EVENT_GFX_FISHERMAN", marc, P + "_EventScript_Bernd")]
-    return interior(P, "MAP_HALUNA_PALMENHAIN_ARENA", "RustboroCity_Gym", "MAP_HALUNA_PALMENHAIN", 3,
+    return island_arenas.apply(P, interior(P, "MAP_HALUNA_PALMENHAIN_ARENA", "RustboroCity_Gym", "MAP_HALUNA_PALMENHAIN", 3,
                     "MAPSEC_HALUNA_PALMENHAIN", "MUS_GYM", trial_objects(P, objs, leader, guide),
-                    scripts=trial_scripts(P, PALMENHAIN_ARENA_SCRIPTS))
+                    scripts=trial_scripts(P, PALMENHAIN_ARENA_SCRIPTS)), door)
 
 
 PALMENHAIN_ARENA_SCRIPTS = """HalunaPalmenhain_Arena_MapScripts::
@@ -4387,9 +4392,9 @@ def aschental_arena():
             gym_trainer("OBJ_EVENT_GFX_PICNICKER", jocelyn, P + "_EventScript_Ella"),
             gym_trainer("OBJ_EVENT_GFX_CAMPER", laura, P + "_EventScript_Tim"),
             gym_trainer("OBJ_EVENT_GFX_MAN_2", guide, P + "_EventScript_Guide")]
-    return interior(P, "MAP_HALUNA_ASCHENTAL_ARENA", "DewfordTown_Gym", "MAP_HALUNA_ASCHENTAL", 4,
+    return island_arenas.apply(P, interior(P, "MAP_HALUNA_ASCHENTAL_ARENA", "DewfordTown_Gym", "MAP_HALUNA_ASCHENTAL", 4,
                     "MAPSEC_HALUNA_ASCHENTAL", "MUS_GYM", trial_objects(P, objs, leader, guide),
-                    scripts=trial_scripts(P, ASCHENTAL_ARENA_SCRIPTS))
+                    scripts=trial_scripts(P, ASCHENTAL_ARENA_SCRIPTS)), door)
 
 
 ASCHENTAL_ARENA_SCRIPTS = """HalunaAschental_Arena_MapScripts::
@@ -4548,9 +4553,9 @@ def thermalstadt_arena():
             gym_trainer("OBJ_EVENT_GFX_BEAUTY", tommy, P + "_EventScript_Lena"),
             gym_trainer("OBJ_EVENT_GFX_MAN_2", guide, P + "_EventScript_Guide"),
             gym_trainer("OBJ_EVENT_GFX_HIKER", marc, P + "_EventScript_Karl")]
-    return interior(P, "MAP_HALUNA_THERMALSTADT_ARENA", "RustboroCity_Gym", "MAP_HALUNA_THERMALSTADT", 4,
+    return island_arenas.apply(P, interior(P, "MAP_HALUNA_THERMALSTADT_ARENA", "RustboroCity_Gym", "MAP_HALUNA_THERMALSTADT", 4,
                     "MAPSEC_HALUNA_THERMALSTADT", "MUS_GYM", trial_objects(P, objs, leader, guide),
-                    scripts=trial_scripts(P, THERMALSTADT_ARENA_SCRIPTS))
+                    scripts=trial_scripts(P, THERMALSTADT_ARENA_SCRIPTS)), door)
 
 
 THERMALSTADT_ARENA_SCRIPTS = """HalunaThermalstadt_Arena_MapScripts::
@@ -4708,9 +4713,9 @@ def fallhoehe_arena():
             gym_trainer("OBJ_EVENT_GFX_CAMPER", flint, P + "_EventScript_Tobi"),
             gym_trainer("OBJ_EVENT_GFX_WOMAN_5", ashley, P + "_EventScript_Mira"),
             gym_trainer("OBJ_EVENT_GFX_MAN_2", guide, P + "_EventScript_Guide")]
-    return interior(P, "MAP_HALUNA_FALLHOEHE_ARENA", "FortreeCity_Gym", "MAP_HALUNA_FALLHOEHE", 4,
+    return island_arenas.apply(P, interior(P, "MAP_HALUNA_FALLHOEHE_ARENA", "FortreeCity_Gym", "MAP_HALUNA_FALLHOEHE", 4,
                     "MAPSEC_HALUNA_FALLHOEHE", "MUS_GYM", trial_objects(P, objs, leader, guide),
-                    scripts=trial_scripts(P, FALLHOEHE_ARENA_SCRIPTS))
+                    scripts=trial_scripts(P, FALLHOEHE_ARENA_SCRIPTS)), door)
 
 
 FALLHOEHE_ARENA_SCRIPTS = """HalunaFallhoehe_Arena_MapScripts::
@@ -4856,9 +4861,9 @@ def lianendorf_arena():
             gym_trainer("OBJ_EVENT_GFX_WOMAN_2", jocelyn, P + "_EventScript_Rosa"),
             gym_trainer("OBJ_EVENT_GFX_CAMPER", laura, P + "_EventScript_Lukas"),
             gym_trainer("OBJ_EVENT_GFX_MAN_2", guide, P + "_EventScript_Guide")]
-    return interior(P, "MAP_HALUNA_LIANENDORF_ARENA", "DewfordTown_Gym", "MAP_HALUNA_LIANENDORF", 4,
+    return island_arenas.apply(P, interior(P, "MAP_HALUNA_LIANENDORF_ARENA", "DewfordTown_Gym", "MAP_HALUNA_LIANENDORF", 4,
                     "MAPSEC_HALUNA_LIANENDORF", "MUS_GYM", trial_objects(P, objs, leader, guide),
-                    scripts=trial_scripts(P, LIANENDORF_ARENA_SCRIPTS))
+                    scripts=trial_scripts(P, LIANENDORF_ARENA_SCRIPTS)), door)
 
 
 LIANENDORF_ARENA_SCRIPTS = """HalunaLianendorf_Arena_MapScripts::
@@ -5007,9 +5012,9 @@ def duenenposten_arena():
             gym_trainer("OBJ_EVENT_GFX_PICNICKER", tommy, P + "_EventScript_Greta"),
             gym_trainer("OBJ_EVENT_GFX_MAN_2", guide, P + "_EventScript_Guide"),
             gym_trainer("OBJ_EVENT_GFX_HIKER", marc, P + "_EventScript_Emil")]
-    return interior(P, "MAP_HALUNA_DUENENPOSTEN_ARENA", "RustboroCity_Gym", "MAP_HALUNA_DUENENPOSTEN", 4,
+    return island_arenas.apply(P, interior(P, "MAP_HALUNA_DUENENPOSTEN_ARENA", "RustboroCity_Gym", "MAP_HALUNA_DUENENPOSTEN", 4,
                     "MAPSEC_HALUNA_DUENENPOSTEN", "MUS_GYM", trial_objects(P, objs, leader, guide),
-                    scripts=trial_scripts(P, DUENENPOSTEN_ARENA_SCRIPTS))
+                    scripts=trial_scripts(P, DUENENPOSTEN_ARENA_SCRIPTS)), door)
 
 
 DUENENPOSTEN_ARENA_SCRIPTS = """HalunaDuenenposten_Arena_MapScripts::
@@ -5156,9 +5161,9 @@ def sternhafen_arena():
             gym_trainer("OBJ_EVENT_GFX_LASS", jocelyn, P + "_EventScript_Luna"),
             gym_trainer("OBJ_EVENT_GFX_HEX_MANIAC", laura, P + "_EventScript_Iris"),
             gym_trainer("OBJ_EVENT_GFX_MAN_2", guide, P + "_EventScript_Guide")]
-    return interior(P, "MAP_HALUNA_STERNHAFEN_ARENA", "DewfordTown_Gym", "MAP_HALUNA_STERNHAFEN", 5,
+    return island_arenas.apply(P, interior(P, "MAP_HALUNA_STERNHAFEN_ARENA", "DewfordTown_Gym", "MAP_HALUNA_STERNHAFEN", 5,
                     "MAPSEC_HALUNA_STERNHAFEN", "MUS_GYM", trial_objects(P, objs, leader, guide),
-                    scripts=trial_scripts(P, STERNHAFEN_ARENA_SCRIPTS))
+                    scripts=trial_scripts(P, STERNHAFEN_ARENA_SCRIPTS)), door)
 
 
 STERNHAFEN_ARENA_SCRIPTS = """HalunaSternhafen_Arena_MapScripts::
@@ -5306,9 +5311,9 @@ def perlendorf_arena():
             gym_trainer("OBJ_EVENT_GFX_LASS", tommy, P + "_EventScript_Bella"),
             gym_trainer("OBJ_EVENT_GFX_MAN_2", guide, P + "_EventScript_Guide"),
             gym_trainer("OBJ_EVENT_GFX_WOMAN_2", marc, P + "_EventScript_Clara")]
-    return interior(P, "MAP_HALUNA_PERLENDORF_ARENA", "RustboroCity_Gym", "MAP_HALUNA_PERLENDORF", 5,
+    return island_arenas.apply(P, interior(P, "MAP_HALUNA_PERLENDORF_ARENA", "RustboroCity_Gym", "MAP_HALUNA_PERLENDORF", 5,
                     "MAPSEC_HALUNA_PERLENDORF", "MUS_GYM", trial_objects(P, objs, leader, guide),
-                    scripts=trial_scripts(P, PERLENDORF_ARENA_SCRIPTS))
+                    scripts=trial_scripts(P, PERLENDORF_ARENA_SCRIPTS)), door)
 
 
 PERLENDORF_ARENA_SCRIPTS = """HalunaPerlendorf_Arena_MapScripts::

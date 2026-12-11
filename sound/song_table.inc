@@ -620,13 +620,13 @@ gSongTable::
 	song mus_haluna_route, MUSIC_PLAYER_BGM, 0
 	song mus_haluna_vs_wild, MUSIC_PLAYER_BGM, 0
 	song mus_haluna_opening, MUSIC_PLAYER_BGM, 0
-	song se_haluna_voice_a, MUSIC_PLAYER_SE1, 1
-	song se_haluna_voice_b, MUSIC_PLAYER_SE1, 1
 	song se_haluna_amb_waves, MUSIC_PLAYER_SE3, 1
 	song se_haluna_amb_wind, MUSIC_PLAYER_SE3, 1
 	song se_haluna_amb_birds, MUSIC_PLAYER_SE3, 1
 	song se_haluna_amb_bubbles, MUSIC_PLAYER_SE3, 1
 	song se_haluna_amb_drips, MUSIC_PLAYER_SE3, 1
+	song mus_haluna_professor, MUSIC_PLAYER_BGM, 0
+	song mus_haluna_lab, MUSIC_PLAYER_BGM, 0
 
 	.align 2
 dummy_song_header:

@@ -86,26 +86,6 @@ static void LogText(void)
         LOG("    text: \"%s\"", buf);
 }
 
-extern u16 gHalunaVoiceBlips;   // src/haluna_voice.c
-#include "m4a.h"
-extern const struct WaveData DirectSoundWaveData_haluna_voice_a, DirectSoundWaveData_haluna_voice_b;
-static u32 sVoiceFrames;   // frames in which a sound channel really plays a talk sound sample
-
-static void CountVoiceFrames(void)
-{
-    u32 i;
-    for (i = 0; i < MAX_DIRECTSOUND_CHANNELS; i++)
-    {
-        const struct SoundChannel *c = &gSoundInfo.chans[i];
-        if ((c->statusFlags & SOUND_CHANNEL_SF_ON)
-         && (c->wav == &DirectSoundWaveData_haluna_voice_a || c->wav == &DirectSoundWaveData_haluna_voice_b))
-        {
-            sVoiceFrames++;
-            return;
-        }
-    }
-}
-
 static void Exit(u32 code)
 {
     register u32 r0 asm("r0") = code;
@@ -167,7 +147,6 @@ u16 HalunaAutotest_Keys(u16 real)
         break;
 
     case MODE_SCENE:
-        CountVoiceFrames();
         if (sT.modeFrames == 30) ScreenDump("bedroom_start");
         if (ArePlayerFieldControlsLocked())
         {
@@ -200,8 +179,6 @@ u16 HalunaAutotest_Keys(u16 real)
                 VarSet(VAR_HALUNA_STARTER_REGION, 0);
                 ZeroEnemyPartyMons();
             }
-            LOG("talk sounds during the scene: %d started, %d frames audible on a sound channel", gHalunaVoiceBlips, sVoiceFrames);
-            if (gHalunaVoiceBlips == 0 || sVoiceFrames < 3u * gHalunaVoiceBlips) { LOG("FAIL: talk sounds missing or cut off"); Exit(1); }
             ScriptGiveMon(SPECIES_PIKACHU, 5, ITEM_NONE);
             FlagSet(FLAG_SYS_POKEMON_GET);
             sT.mode = MODE_MENU; sT.modeFrames = 0; sT.op = 0;

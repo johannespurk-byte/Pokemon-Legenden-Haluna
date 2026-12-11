@@ -9042,13 +9042,7 @@ DirectSoundWaveData_sd90_classical_whistle::
 DirectSoundWaveData_sd90_enhanced_delay_shaku::
 	.incbin "sound/direct_sound_samples/sd90_enhanced_delay_shaku.bin"
 
-	.align 2
-DirectSoundWaveData_haluna_voice_a::
-	.incbin "sound/direct_sound_samples/haluna_voice_a.bin"
 
-	.align 2
-DirectSoundWaveData_haluna_voice_b::
-	.incbin "sound/direct_sound_samples/haluna_voice_b.bin"
 
 	.align 2
 DirectSoundWaveData_haluna_amb_waves::
@@ -9069,3 +9063,23 @@ DirectSoundWaveData_haluna_amb_bubbles::
 	.align 2
 DirectSoundWaveData_haluna_amb_drips::
 	.incbin "sound/direct_sound_samples/haluna_amb_drips.bin"
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

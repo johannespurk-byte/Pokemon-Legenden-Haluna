@@ -1563,3 +1563,91 @@ const struct Tileset gTileset_HalunaMart =
     .metatileAttributes = gMetatileAttributes_HalunaMart,
     .callback = NULL,
 };
+
+const struct Tileset gTileset_HalunaArenaPalmenhain =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_HalunaArenaPalmenhain,
+    .palettes = gTilesetPalettes_HalunaArenaPalmenhain,
+    .metatiles = gMetatiles_HalunaArenaPalmenhain,
+    .metatileAttributes = gMetatileAttributes_HalunaArenaPalmenhain,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_HalunaArenaAschental =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_HalunaArenaAschental,
+    .palettes = gTilesetPalettes_HalunaArenaAschental,
+    .metatiles = gMetatiles_HalunaArenaAschental,
+    .metatileAttributes = gMetatileAttributes_HalunaArenaAschental,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_HalunaArenaThermalstadt =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_HalunaArenaThermalstadt,
+    .palettes = gTilesetPalettes_HalunaArenaThermalstadt,
+    .metatiles = gMetatiles_HalunaArenaThermalstadt,
+    .metatileAttributes = gMetatileAttributes_HalunaArenaThermalstadt,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_HalunaArenaFallhoehe =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_HalunaArenaFallhoehe,
+    .palettes = gTilesetPalettes_HalunaArenaFallhoehe,
+    .metatiles = gMetatiles_HalunaArenaFallhoehe,
+    .metatileAttributes = gMetatileAttributes_HalunaArenaFallhoehe,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_HalunaArenaLianendorf =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_HalunaArenaLianendorf,
+    .palettes = gTilesetPalettes_HalunaArenaLianendorf,
+    .metatiles = gMetatiles_HalunaArenaLianendorf,
+    .metatileAttributes = gMetatileAttributes_HalunaArenaLianendorf,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_HalunaArenaDuenenposten =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_HalunaArenaDuenenposten,
+    .palettes = gTilesetPalettes_HalunaArenaDuenenposten,
+    .metatiles = gMetatiles_HalunaArenaDuenenposten,
+    .metatileAttributes = gMetatileAttributes_HalunaArenaDuenenposten,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_HalunaArenaSternhafen =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_HalunaArenaSternhafen,
+    .palettes = gTilesetPalettes_HalunaArenaSternhafen,
+    .metatiles = gMetatiles_HalunaArenaSternhafen,
+    .metatileAttributes = gMetatileAttributes_HalunaArenaSternhafen,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_HalunaArenaPerlendorf =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_HalunaArenaPerlendorf,
+    .palettes = gTilesetPalettes_HalunaArenaPerlendorf,
+    .metatiles = gMetatiles_HalunaArenaPerlendorf,
+    .metatileAttributes = gMetatileAttributes_HalunaArenaPerlendorf,
+    .callback = NULL,
+};

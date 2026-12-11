@@ -3082,3 +3082,179 @@ const u16 gTilesetPalettes_HalunaMart[][16] =
     INCGFX_U16("data/tilesets/secondary/haluna_mart/palettes/14.pal", ".gbapal"),
     INCGFX_U16("data/tilesets/secondary/haluna_mart/palettes/15.pal", ".gbapal"),
 };
+
+const u32 gTilesetTiles_HalunaArenaPalmenhain[] = INCGFX_U32("data/tilesets/secondary/haluna_arena_palmenhain/tiles.png", ".4bpp.fastSmol");
+
+const u16 gTilesetPalettes_HalunaArenaPalmenhain[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/haluna_arena_palmenhain/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/haluna_arena_palmenhain/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/haluna_arena_palmenhain/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/haluna_arena_palmenhain/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/haluna_arena_palmenhain/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/haluna_arena_palmenhain/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/haluna_arena_palmenhain/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/haluna_arena_palmenhain/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/haluna_arena_palmenhain/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/haluna_arena_palmenhain/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/haluna_arena_palmenhain/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/haluna_arena_palmenhain/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/haluna_arena_palmenhain/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/haluna_arena_palmenhain/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/haluna_arena_palmenhain/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/haluna_arena_palmenhain/palettes/15.pal", ".gbapal"),
+};
+
+const u32 gTilesetTiles_HalunaArenaAschental[] = INCGFX_U32("data/tilesets/secondary/haluna_arena_aschental/tiles.png", ".4bpp.fastSmol");
+
+const u16 gTilesetPalettes_HalunaArenaAschental[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/haluna_arena_aschental/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/haluna_arena_aschental/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/haluna_arena_aschental/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/haluna_arena_aschental/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/haluna_arena_aschental/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/haluna_arena_aschental/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/haluna_arena_aschental/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/haluna_arena_aschental/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/haluna_arena_aschental/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/haluna_arena_aschental/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/haluna_arena_aschental/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/haluna_arena_aschental/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/haluna_arena_aschental/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/haluna_arena_aschental/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/haluna_arena_aschental/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/haluna_arena_aschental/palettes/15.pal", ".gbapal"),
+};
+
+const u32 gTilesetTiles_HalunaArenaThermalstadt[] = INCGFX_U32("data/tilesets/secondary/haluna_arena_thermalstadt/tiles.png", ".4bpp.fastSmol");
+
+const u16 gTilesetPalettes_HalunaArenaThermalstadt[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/haluna_arena_thermalstadt/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/haluna_arena_thermalstadt/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/haluna_arena_thermalstadt/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/haluna_arena_thermalstadt/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/haluna_arena_thermalstadt/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/haluna_arena_thermalstadt/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/haluna_arena_thermalstadt/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/haluna_arena_thermalstadt/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/haluna_arena_thermalstadt/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/haluna_arena_thermalstadt/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/haluna_arena_thermalstadt/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/haluna_arena_thermalstadt/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/haluna_arena_thermalstadt/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/haluna_arena_thermalstadt/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/haluna_arena_thermalstadt/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/haluna_arena_thermalstadt/palettes/15.pal", ".gbapal"),
+};
+
+const u32 gTilesetTiles_HalunaArenaFallhoehe[] = INCGFX_U32("data/tilesets/secondary/haluna_arena_fallhoehe/tiles.png", ".4bpp.fastSmol");
+
+const u16 gTilesetPalettes_HalunaArenaFallhoehe[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/haluna_arena_fallhoehe/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/haluna_arena_fallhoehe/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/haluna_arena_fallhoehe/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/haluna_arena_fallhoehe/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/haluna_arena_fallhoehe/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/haluna_arena_fallhoehe/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/haluna_arena_fallhoehe/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/haluna_arena_fallhoehe/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/haluna_arena_fallhoehe/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/haluna_arena_fallhoehe/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/haluna_arena_fallhoehe/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/haluna_arena_fallhoehe/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/haluna_arena_fallhoehe/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/haluna_arena_fallhoehe/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/haluna_arena_fallhoehe/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/haluna_arena_fallhoehe/palettes/15.pal", ".gbapal"),
+};
+
+const u32 gTilesetTiles_HalunaArenaLianendorf[] = INCGFX_U32("data/tilesets/secondary/haluna_arena_lianendorf/tiles.png", ".4bpp.fastSmol");
+
+const u16 gTilesetPalettes_HalunaArenaLianendorf[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/haluna_arena_lianendorf/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/haluna_arena_lianendorf/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/haluna_arena_lianendorf/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/haluna_arena_lianendorf/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/haluna_arena_lianendorf/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/haluna_arena_lianendorf/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/haluna_arena_lianendorf/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/haluna_arena_lianendorf/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/haluna_arena_lianendorf/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/haluna_arena_lianendorf/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/haluna_arena_lianendorf/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/haluna_arena_lianendorf/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/haluna_arena_lianendorf/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/haluna_arena_lianendorf/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/haluna_arena_lianendorf/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/haluna_arena_lianendorf/palettes/15.pal", ".gbapal"),
+};
+
+const u32 gTilesetTiles_HalunaArenaDuenenposten[] = INCGFX_U32("data/tilesets/secondary/haluna_arena_duenenposten/tiles.png", ".4bpp.fastSmol");
+
+const u16 gTilesetPalettes_HalunaArenaDuenenposten[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/haluna_arena_duenenposten/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/haluna_arena_duenenposten/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/haluna_arena_duenenposten/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/haluna_arena_duenenposten/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/haluna_arena_duenenposten/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/haluna_arena_duenenposten/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/haluna_arena_duenenposten/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/haluna_arena_duenenposten/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/haluna_arena_duenenposten/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/haluna_arena_duenenposten/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/haluna_arena_duenenposten/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/haluna_arena_duenenposten/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/haluna_arena_duenenposten/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/haluna_arena_duenenposten/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/haluna_arena_duenenposten/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/haluna_arena_duenenposten/palettes/15.pal", ".gbapal"),
+};
+
+const u32 gTilesetTiles_HalunaArenaSternhafen[] = INCGFX_U32("data/tilesets/secondary/haluna_arena_sternhafen/tiles.png", ".4bpp.fastSmol");
+
+const u16 gTilesetPalettes_HalunaArenaSternhafen[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/haluna_arena_sternhafen/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/haluna_arena_sternhafen/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/haluna_arena_sternhafen/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/haluna_arena_sternhafen/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/haluna_arena_sternhafen/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/haluna_arena_sternhafen/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/haluna_arena_sternhafen/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/haluna_arena_sternhafen/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/haluna_arena_sternhafen/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/haluna_arena_sternhafen/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/haluna_arena_sternhafen/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/haluna_arena_sternhafen/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/haluna_arena_sternhafen/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/haluna_arena_sternhafen/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/haluna_arena_sternhafen/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/haluna_arena_sternhafen/palettes/15.pal", ".gbapal"),
+};
+
+const u32 gTilesetTiles_HalunaArenaPerlendorf[] = INCGFX_U32("data/tilesets/secondary/haluna_arena_perlendorf/tiles.png", ".4bpp.fastSmol");
+
+const u16 gTilesetPalettes_HalunaArenaPerlendorf[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/haluna_arena_perlendorf/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/haluna_arena_perlendorf/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/haluna_arena_perlendorf/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/haluna_arena_perlendorf/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/haluna_arena_perlendorf/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/haluna_arena_perlendorf/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/haluna_arena_perlendorf/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/haluna_arena_perlendorf/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/haluna_arena_perlendorf/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/haluna_arena_perlendorf/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/haluna_arena_perlendorf/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/haluna_arena_perlendorf/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/haluna_arena_perlendorf/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/haluna_arena_perlendorf/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/haluna_arena_perlendorf/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/haluna_arena_perlendorf/palettes/15.pal", ".gbapal"),
+};

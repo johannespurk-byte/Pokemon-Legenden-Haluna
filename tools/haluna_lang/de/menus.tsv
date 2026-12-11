@@ -209,7 +209,6 @@ gText_No	NEIN
 gText_Day	TAG
 gText_Days	Tage
 gText_GameTime	Spielzeit
-gText_MenuBox	BOX
 gText_MaxHP	MAX. KP
 gText_Summary	BERICHT
 gText_TeachWhichMoveToPkmn	Welche {STR_VAR_3} soll\n{STR_VAR_1} lernen?

@@ -603,7 +603,7 @@ struct SaveBlock2
              u16 optionsBattleSceneOff:1; // whether battle animations are disabled
              u16 regionMapZoom:1; // whether the map is zoomed in
              u16 optionsLanguage:1; // Haluna: HALUNA_LANG_[EN/DE]
-             u16 optionsTalkSoundOff:1; // Haluna: talk sounds while text prints (0 = on)
+             u16 optionsTalkSoundOff:1; // Haluna: unused (talk sounds were removed), kept for the save layout
              //u16 padding1:2;
              //u16 padding2;
     /*0x18*/ struct Pokedex pokedex;

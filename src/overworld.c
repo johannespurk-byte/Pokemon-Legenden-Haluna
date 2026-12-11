@@ -1,5 +1,4 @@
 #include "global.h"
-#include "haluna_voice.h"
 #include "haluna_ambience.h"
 #include "overworld.h"
 #include "battle_pyramid.h"
@@ -1855,7 +1854,6 @@ static void OverworldBasic(void)
 {
     ScriptContext_RunScript();
     RunTasks();
-    HalunaVoice_Update();
     HalunaAmbience_Update();
     AnimateSprites();
     CameraUpdate();

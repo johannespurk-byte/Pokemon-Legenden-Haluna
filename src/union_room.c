@@ -3380,7 +3380,9 @@ bool16 BufferUnionRoomPlayerName(void)
 
     if (sUnionRoomPlayerName[0] != EOS)
     {
-        StringCopy(gStringVar1, sUnionRoomPlayerName);
+        // Haluna: bounded, the name buffer is not EOS-terminated when InitUnionRoom never ran
+        StringCopyN(gStringVar1, sUnionRoomPlayerName, sizeof(sUnionRoomPlayerName) - 1);
+        gStringVar1[sizeof(sUnionRoomPlayerName) - 1] = EOS;
         sUnionRoomPlayerName[0] = EOS;
         return TRUE;
     }

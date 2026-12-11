@@ -1,0 +1,9 @@
+# Bed in the island Pokemon Centers (data/scripts/haluna_bed.inc)
+HalunaBed_Text_AskNight
+Ein weiches Inselbett für Reisende.\pBis zur Nacht schlafen?
+
+HalunaBed_Text_AskMorning
+Ein weiches Inselbett für Reisende.\pBis zum Morgen schlafen?
+
+HalunaBed_Text_Rested
+{PLAYER} hat sich gut ausgeruht!

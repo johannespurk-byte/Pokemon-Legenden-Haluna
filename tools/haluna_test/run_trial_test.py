@@ -39,7 +39,7 @@ def p(*a):
 def patch():
     if PILOT_NAME == "trial":
         patch_trial()
-    if PILOT_NAME in ("trial", "battle", "boss", "gimmick", "postgame"):
+    if PILOT_NAME in ("trial", "battle", "boss", "gimmick", "postgame", "pgquick"):
         no_level_scaling()
     s = open(p("src/main.c")).read()
     a = "    u16 keyInput = REG_KEYINPUT ^ KEYS_MASK;\n"
@@ -99,7 +99,7 @@ def run_only():
     crashed = False
     with open(LOG, "w", buffering=1) as f:
         # stdbuf: line-buffered, so a hang shows its real last lines (the emulator buffers its stdout)
-        proc = subprocess.Popen(["timeout", "1500", "stdbuf", "-oL", p("tools/mgba/mgba-rom-test"), "-l15", "-Rr0", TEST_ROM],
+        proc = subprocess.Popen(["timeout", "1500", "stdbuf", "-oL", p("tools/mgba/mgba-rom-test"), "-l79", "-Rr0", TEST_ROM],
                                 cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
                                 errors="replace")
         size = illegal = 0

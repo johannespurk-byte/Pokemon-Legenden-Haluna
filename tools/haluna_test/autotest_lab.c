@@ -32,7 +32,6 @@
 #include "gba/isagbprint.h"
 #include "../tools/haluna_test/screendump.h"
 
-extern u8 gHalunaVoiceLast;
 #define LOG(...) MgbaPrintf(MGBA_LOG_WARN, __VA_ARGS__)
 struct Phase { u16 map; s8 x, y; u16 faceKey; const char *name; u8 regionDowns, monDowns; u16 rivalSpecies; };
 static const struct Phase sPhases[] = {
@@ -105,8 +104,6 @@ static void LogText(void)
     u32 h = Hash(src);
     if (InBattle() ? h == sT.lastBattleHash : h == sT.lastTextHash)
         return;
-    if (!InBattle() && sT.lastTextHash)
-        LOG("      (voice %d)", gHalunaVoiceLast);   // of the message before: 0 male, 2 neutral, 3 female, 4 kid
     if (InBattle()) sT.lastBattleHash = h; else sT.lastTextHash = h;
     Decode(src, buf, sizeof(buf));
     if (buf[0])
@@ -120,10 +117,6 @@ static void LogText(void)
         else if (StrStr(buf, "hlst du"))
         {
             sT.menu = 1; sT.menuDowns = sPhases[sT.phase].monDowns; sT.menuFrames = 0;
-        }
-        else if (StrStr(buf, "JONAH erh"))   // the page before: the professor's "Und jetzt du, JONAH"
-        {
-            sT.profVoice = gHalunaVoiceLast;
         }
         if (StrStr(buf, "JONAH erh"))
         {
@@ -212,8 +205,6 @@ static void Check(void)
     Expect(sT.gotText, "the professor hands Jonah a starter (text JONAH erhaelt ...)");
     Expect(sT.rivalLead == sPhases[sT.phase].rivalSpecies, "Jonah battles with the starter he received");
     Expect(VarGet(VAR_HALUNA_STORY) == 2, "story continues after the rival battle");
-    Expect(gHalunaVoiceLast == 4, "Jonah's last words with the kid voice (named speaker JONAH:)");
-    Expect(sT.profVoice == 0, "the professor speaks with the male voice of his sprite");
 }
 
 static void Next(void)

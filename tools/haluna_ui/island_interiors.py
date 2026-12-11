@@ -35,6 +35,8 @@ LAYOUTS = os.path.join(ROOT, "data", "layouts")
 NUM_TILES_IN_PRIMARY = 512
 ART_PAL = 10
 
+BED_X, BED_Y = 12, 4                 # the bed in the Pokemon Center (two metatiles high)
+
 MB_NORMAL, MB_COUNTER = 0x00, 0x80
 LAYER_NORMAL, LAYER_COVERED = 0, 1
 
@@ -238,6 +240,28 @@ def flower_pot():
     return p
 
 
+def bed():
+    """16x32 island bed seen from above: bamboo frame, white pillow, turquoise blanket with a
+    hibiscus. Sleeping in it switches between day and night (data/scripts/haluna_bed.inc)."""
+    p = Pic(16, 32)
+    p.rect(1, 1, 14, 30, BB)                 # bamboo frame
+    for y in (1, 30):
+        for x in range(1, 15, 3):
+            p.set(x, y, W)
+    p.rect(2, 3, 13, 28, WH)                 # sheet
+    p.rect(3, 4, 12, 9, WH)                  # pillow with a soft shadow line
+    p.rect(3, 9, 12, 9, ST)
+    p.rect(2, 12, 13, 28, TQ)                # blanket
+    p.rect(2, 12, 13, 13, TL)                # folded edge
+    for x in range(2, 14):
+        if x % 4 == 0:
+            p.set(x, 20, TL)
+            p.set(x + 1, 21, TL)
+    hibiscus_c(p, 8, 24)
+    p.outline(O)
+    return p
+
+
 def market_counter():
     """48x16 wooden stall table with baskets of stones, berries and shells"""
     p = Pic(48, 16)
@@ -431,6 +455,7 @@ def build_center():
     shelf_ids = ts.add_art(drinks_shelf(), [[lwall, floor, floor]], grid(3, 1, MB_NORMAL), grid(3, 1, LAYER_COVERED))
     deco_ids = ts.add_art(wall_decor(), [[wall0, wall0], [wall1, wall1]], grid(2, 2, MB_NORMAL), grid(2, 2, LAYER_COVERED))
     pot_ids = ts.add_art(flower_pot(), [[floor]], [[MB_NORMAL]], [[LAYER_COVERED]])
+    bed_ids = ts.add_art(bed(), [[floor], [floor]], [[MB_NORMAL], [MB_NORMAL]], [[LAYER_COVERED], [LAYER_COVERED]])
 
     # cafe where the escalator was: shelf (row 4), barista stands at (1, 5), bar (row 6), stools (row 7)
     for y in (5, 7):
@@ -454,6 +479,9 @@ def build_center():
     put(m, 11, 6, palm_ids)
     put(m, 10, 8, pot_ids)
     put(m, 12, 3, pot_ids)
+    # bed for travellers along the right wall (BED_X, BED_Y and the row below; a sign event in
+    # tools/haluna_map/build_maps.py starts the sleep script)
+    put(m, BED_X, BED_Y, bed_ids)
     write_layout("HalunaPokemonCenter", m, "PokemonCenter_1F")
     register_layout("LAYOUT_HALUNA_POKEMON_CENTER", "HalunaPokemonCenter", W_, H_, "gTileset_HalunaCenter", "PokemonCenter_1F")
     ts.save({ART_PAL: PAL})

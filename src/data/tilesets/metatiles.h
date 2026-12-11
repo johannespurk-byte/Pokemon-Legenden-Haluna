@@ -414,3 +414,27 @@ const u16 gMetatileAttributes_HalunaCenter[] = INCBIN_U16("data/tilesets/seconda
 
 const u16 gMetatiles_HalunaMart[] = INCBIN_U16("data/tilesets/secondary/haluna_mart/metatiles.bin");
 const u16 gMetatileAttributes_HalunaMart[] = INCBIN_U16("data/tilesets/secondary/haluna_mart/metatile_attributes.bin");
+
+const u16 gMetatiles_HalunaArenaPalmenhain[] = INCBIN_U16("data/tilesets/secondary/haluna_arena_palmenhain/metatiles.bin");
+const u16 gMetatileAttributes_HalunaArenaPalmenhain[] = INCBIN_U16("data/tilesets/secondary/haluna_arena_palmenhain/metatile_attributes.bin");
+
+const u16 gMetatiles_HalunaArenaAschental[] = INCBIN_U16("data/tilesets/secondary/haluna_arena_aschental/metatiles.bin");
+const u16 gMetatileAttributes_HalunaArenaAschental[] = INCBIN_U16("data/tilesets/secondary/haluna_arena_aschental/metatile_attributes.bin");
+
+const u16 gMetatiles_HalunaArenaThermalstadt[] = INCBIN_U16("data/tilesets/secondary/haluna_arena_thermalstadt/metatiles.bin");
+const u16 gMetatileAttributes_HalunaArenaThermalstadt[] = INCBIN_U16("data/tilesets/secondary/haluna_arena_thermalstadt/metatile_attributes.bin");
+
+const u16 gMetatiles_HalunaArenaFallhoehe[] = INCBIN_U16("data/tilesets/secondary/haluna_arena_fallhoehe/metatiles.bin");
+const u16 gMetatileAttributes_HalunaArenaFallhoehe[] = INCBIN_U16("data/tilesets/secondary/haluna_arena_fallhoehe/metatile_attributes.bin");
+
+const u16 gMetatiles_HalunaArenaLianendorf[] = INCBIN_U16("data/tilesets/secondary/haluna_arena_lianendorf/metatiles.bin");
+const u16 gMetatileAttributes_HalunaArenaLianendorf[] = INCBIN_U16("data/tilesets/secondary/haluna_arena_lianendorf/metatile_attributes.bin");
+
+const u16 gMetatiles_HalunaArenaDuenenposten[] = INCBIN_U16("data/tilesets/secondary/haluna_arena_duenenposten/metatiles.bin");
+const u16 gMetatileAttributes_HalunaArenaDuenenposten[] = INCBIN_U16("data/tilesets/secondary/haluna_arena_duenenposten/metatile_attributes.bin");
+
+const u16 gMetatiles_HalunaArenaSternhafen[] = INCBIN_U16("data/tilesets/secondary/haluna_arena_sternhafen/metatiles.bin");
+const u16 gMetatileAttributes_HalunaArenaSternhafen[] = INCBIN_U16("data/tilesets/secondary/haluna_arena_sternhafen/metatile_attributes.bin");
+
+const u16 gMetatiles_HalunaArenaPerlendorf[] = INCBIN_U16("data/tilesets/secondary/haluna_arena_perlendorf/metatiles.bin");
+const u16 gMetatileAttributes_HalunaArenaPerlendorf[] = INCBIN_U16("data/tilesets/secondary/haluna_arena_perlendorf/metatile_attributes.bin");
