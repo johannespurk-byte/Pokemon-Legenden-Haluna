@@ -540,7 +540,20 @@ u16 HalunaAutotest_Keys(u16 real)
         if (f == 7400) { LOG("rotom: shown %d at %d,%d (close)", gHalunaRotomShown, PX(), PY()); ScreenDump("rotom_close"); }
         if (f >= 7420 && f < 7423) keys = B_BUTTON;     // a button takes the bubble down
         if (f == 7440) { LOG("rotom: after B, shown %d", gHalunaRotomShown); ScreenDump("rotom_b"); }
-        if (f > 7500) { sT.mode = MODE_DONE; sT.modeFrames = 0; }
+        // island people: builder townsfolk and island details (Sternhafen, Gipfelliga)
+        if (f == 7510)
+        {
+            SetWarpDestination(MAP_GROUP(MAP_HALUNA_STERNHAFEN), MAP_NUM(MAP_HALUNA_STERNHAFEN), WARP_ID_NONE, 12, 10);
+            DoWarp();
+        }
+        if (f == 7800) ScreenDump("people_sternhafen");
+        if (f == 7810)
+        {
+            SetWarpDestination(MAP_GROUP(MAP_HALUNA_GIPFELLIGA), MAP_NUM(MAP_HALUNA_GIPFELLIGA), WARP_ID_NONE, 16, 16);
+            DoWarp();
+        }
+        if (f == 8100) ScreenDump("people_gipfelliga");
+        if (f > 8110) { sT.mode = MODE_DONE; sT.modeFrames = 0; }
         break;
     }
 

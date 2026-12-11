@@ -1326,6 +1326,8 @@ def clerk_items(prefix, items=()):
 def island_upgrade(m):
     """Haluna Pokemon Centers get the island cafe layout with a barista, Marts the island stall."""
     n = m["name"]
+    if n == "HalunaMuschelbucht_Strandlabor":       # island lab of tools/haluna_ui/island_lab.py
+        m["layout_id"] = "LAYOUT_HALUNA_LAB"
     if n.endswith("_PokemonCenter_1F") and m.get("layout_id") == "LAYOUT_POKEMON_CENTER_1F":
         m["layout_id"] = "LAYOUT_HALUNA_POKEMON_CENTER"
         m["objects"].append(npc("OBJ_EVENT_GFX_HALUNA_BARISTA", 1, 5, "MOVEMENT_TYPE_FACE_DOWN", 0, 0,

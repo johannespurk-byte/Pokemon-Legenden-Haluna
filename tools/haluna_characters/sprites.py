@@ -368,7 +368,7 @@ def main():
                 pal = img.getpalette()[:48]
                 write_jasc(os.path.join(ROOT, PAL_FILES[front]), [tuple(pal[i:i + 3]) for i in range(0, 48, 3)])
         ow_path = os.path.join(ROOT, "graphics", "object_events", "pics", "people", ow + ".png")
-        if key in PAPERDOLL_NPCS:   # built with the character builder (paperdoll.py)
+        if key in PAPERDOLL_NPCS or key == "professor":   # builder (paperdoll.py) / marino.py
             continue
         frames = Image.open(ow_path).width // 16
         overworld_sheet(ch, frames).save(ow_path)

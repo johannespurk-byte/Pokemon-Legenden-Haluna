@@ -409,6 +409,8 @@ const u16 gMetatileAttributes_HallOfFame[] = INCBIN_U16("data/tilesets/secondary
 
 #endif // IS_FRLG
 
+const u16 gMetatiles_HalunaLab[] = INCBIN_U16("data/tilesets/secondary/haluna_lab/metatiles.bin");
+const u16 gMetatileAttributes_HalunaLab[] = INCBIN_U16("data/tilesets/secondary/haluna_lab/metatile_attributes.bin");
 const u16 gMetatiles_HalunaCenter[] = INCBIN_U16("data/tilesets/secondary/haluna_center/metatiles.bin");
 const u16 gMetatileAttributes_HalunaCenter[] = INCBIN_U16("data/tilesets/secondary/haluna_center/metatile_attributes.bin");
 

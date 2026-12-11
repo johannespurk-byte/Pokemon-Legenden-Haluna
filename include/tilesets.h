@@ -25,6 +25,7 @@ extern const struct Tileset gTileset_EverGrande;
 extern const struct Tileset gTileset_Pacifidlog;
 extern const struct Tileset gTileset_PetalburgGym;
 extern const struct Tileset gTileset_PokemonCenter;
+extern const struct Tileset gTileset_HalunaLab;
 extern const struct Tileset gTileset_HalunaCenter;
 extern const struct Tileset gTileset_HalunaArenaPerlendorf;
 extern const struct Tileset gTileset_HalunaArenaSternhafen;

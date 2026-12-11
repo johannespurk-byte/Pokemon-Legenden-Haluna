@@ -1542,6 +1542,17 @@ const struct Tileset gTileset_HallOfFame =
 
 #endif // IS_FRLG
 
+const struct Tileset gTileset_HalunaLab =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_HalunaLab,
+    .palettes = gTilesetPalettes_HalunaLab,
+    .metatiles = gMetatiles_HalunaLab,
+    .metatileAttributes = gMetatileAttributes_HalunaLab,
+    .callback = NULL,
+};
+
 const struct Tileset gTileset_HalunaCenter =
 {
     .isCompressed = TRUE,

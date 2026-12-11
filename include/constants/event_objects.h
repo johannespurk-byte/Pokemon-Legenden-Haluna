@@ -652,6 +652,13 @@ enum
 #define OBJ_EVENT_PAL_TAG_HALUNA_CLERK            0x11A2
 #define OBJ_EVENT_PAL_TAG_HALUNA_BARISTA          0x11A3
 #define OBJ_EVENT_PAL_TAG_HALUNA_VENDOR           0x11A4
+#define OBJ_EVENT_PAL_TAG_HALUNA_NPC_1            0x11B0
+#define OBJ_EVENT_PAL_TAG_HALUNA_NPC_2            0x11B1
+#define OBJ_EVENT_PAL_TAG_HALUNA_NPC_3            0x11B2
+#define OBJ_EVENT_PAL_TAG_HALUNA_NPC_4            0x11B3
+#define OBJ_EVENT_PAL_TAG_HALUNA_YOUTH_A          0x11B8
+#define OBJ_EVENT_PAL_TAG_HALUNA_YOUTH_B          0x11B9
+#define OBJ_EVENT_PAL_TAG_HALUNA_YOUTH_C          0x11BA
 #define OBJ_EVENT_PAL_TAG_NONE                    0x11FF
 
 // This + localId is used as the tileTag

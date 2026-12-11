@@ -36,7 +36,6 @@ FRONT = {
     "ebbe_f": ("rocket_f", "rocket_grunt_f_frlg.png", "rocket_grunt_f_frlg.pal"),
     "marina": ("aqua_f", "aqua_grunt_f.png", None),
     "grauwal": ("giovanni", "leader_giovanni_frlg.png", "leader_giovanni_frlg.pal"),
-    "professor": ("giovanni", "leader_giovanni_frlg.png", "leader_giovanni_frlg.pal"),
     "koralia": ("serena", "serena.png", None),
     "sandro": ("lucas", "lucas.png", None),
     "helios": ("magma_oras", "magma_grunt_m.png", None),
@@ -64,7 +63,6 @@ TARGET_FRONT = {
     "ebbe_f": ("aqua_grunt_f", None),
     "marina": ("aqua_admin_f", None),
     "grauwal": ("aqua_leader_archie", None),
-    "professor": ("graphics/birch_speech/birch.png", None),   # the new-game speech picture
     "koralia": ("leader_roxanne", None),
     "sandro": ("leader_brawly", None),
     "helios": ("leader_flannery", None),

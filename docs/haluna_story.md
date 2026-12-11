@@ -4,7 +4,18 @@ Die Story wird Kapitel für Kapitel eingebaut. Fortschritt steht in `VAR_HALUNA_
 
 ## Figuren
 
-- **Professor Marino**: Pokémon-Forscher in Muschelbucht. Er gibt den Starter.
+- **Professor Marino**: Pokémon-Forscher in Muschelbucht. Er gibt den Starter. Ein braungebrannter Meeresbiologe mit Sonnenbrille im welligen Haar und kurzem Bart. Er trägt einen offenen, kurzärmeligen Laborkittel über einem Hibiskushemd, Khaki-Shorts und Sandalen.
+  - Im schattierten Gen-3-Stil (`tools/haluna_characters/marino.py`). Grundlage ist der Feldforscher-Professor des Grundspiels (`marino_base/`). Darauf kommen gebräunte Haut, dunkles Haar, Hibiskushemd mit Blüten, Sand-Shorts und eine türkise Sonnenbrille im Haar. Das gilt für das Overworld-Sprite und das Begrüßungsbild; Baukasten und `sprites.py` lassen ihn aus.
+
+  ![Professor Marino](haluna_marino.png)
+  - Sein Strandlabor ist ein Insellabor (`tools/haluna_ui/island_lab.py`, eigenes Tileset `haluna_lab`, Layout `LAYOUT_HALUNA_LAB`):
+    - Holzdielen und ein Flechtteppich
+    - ein Korallenriff-Aquarium statt der Bücherregale
+    - Kisten mit Muscheln, Korallenglas und Kokosnüssen
+    - ein Surfbrett in der Ecke, Tiki-Maske und Surfbrett an der Wand
+    - Hibiskus-Töpfe
+
+  ![Insellabor](haluna_lab.png)
 - **Jonah**: freundlicher Rivale, Nachbarskind aus Muschelbucht.
   - Er nimmt das Alola-Pokémon mit Typvorteil gegen deinen Starter. Hast du Pflanze gewählt, nimmt er Flamiau, bei Feuer Robball, bei Wasser Bauz.
   - Er kämpft fünfmal mit dir, im Post-Game ein sechstes Mal im Urzeitwald. Gespeichert wird das in `VAR_HALUNA_STARTER`: 0 = Pflanze, 1 = Feuer, 2 = Wasser.
@@ -13,11 +24,49 @@ Die Story wird Kapitel für Kapitel eingebaut. Fortschritt steht in `VAR_HALUNA_
 - **Die Inselwächter**: die drei legendären Pokémon von Haluna. Gezeitora hütet die Gezeiten, Selenara den Mond und Solkoa die Sonne. Nach dem Turnier erwachen sie, um den neuen König zu treffen (Post-Game, Kapitel 22).
 - **Team Ebbe**: will das Meer zurückdrängen.
   - Ihr Ziel: Korallen und Salz abbauen und neues Land für eine Firmen-Insel gewinnen.
-  - Erkennungszeichen sind graue Seemannsjacken.
+  - Erkennungszeichen: dunkles Petrol wie nasses Watt mit Bernstein-Akzenten wie trockener Sand bei Ebbe. Die Rüpel tragen Kopftücher mit einem bernsteinfarbenen Ebbe-Zeichen, Marina hat türkises Haar unter der Kapuze, Kapitän Grauwal trägt einen dunklen Mantel. Laufbilder im schattierten Gen-3-Stil auf Basis der Schurken-Sprites des Grundspiels (`tools/haluna_characters/ebbe.py`, Vorlagen in `ebbe_base/`); die Kampfbilder färbt `battle_pics.py` um.
+
+  ![Team Ebbe](haluna_ebbe.png)
   - Rüpel: „Ebbe-Rüpel“.
   - Admiralin: **Marina**.
   - Anführer: **Kapitän Grauwal**.
   - Abtrünniger: **Captain Brack**. Er will nach Grauwals Aufgabe nicht aufhören und ruft mit Splittern des Gezeitensteins Stürme herbei (Post-Game).
+
+### Inselfarben der Leute
+
+Die normalen Leute in der Overworld (Wanderer, Schwimmer, Fischer, Camper, Lass usw.) tragen Inselfarben (`tools/haluna_characters/npc_colors.py`):
+
+- Lagunen-Türkis statt Hellblau, Hibiskus-Koralle statt Rosa, Stroh und Sand statt Khaki.
+- Mango statt Gelb, Hibiskusrot statt Rot, Palmengrün statt Grasgrün, Muschelweiß statt Lavendel, Plumeria-Pink statt Magenta.
+- Die Haut ist leicht sonnengebräunt. Haare in Braun, Schwarz und Grau bleiben.
+- Die Leute bekommen dafür vier eigene Paletten (`haluna_npc_1.pal` bis `haluna_npc_4.pal`). Steine, Felsbrocken, schneidbare Bäume, Puppen und alte Pokémon-Sprites teilen sich die Hoenn-Paletten und behalten ihre Farben.
+- Das Skript baut die Paletten immer aus den unveränderten `npc_N.pal` und kann gefahrlos erneut laufen.
+
+![Inselfarben der Leute: oben Hoenn, unten Haluna](haluna_npc_farben.png)
+
+Die Kampfbilder der 39 normalen Trainer-Klassen passen dazu (`tools/haluna_characters/trainer_colors.py`):
+
+- Jede Kleidungsfarbe wird über ihren Farbton verschoben: Blau wird Türkis, Rosa wird Koralle, Khaki wird Sand, Gelb wird Mango, Rot wird Hibiskusrot, Grün wird Palmengrün, Lila wird Plumeria oder Orchidee.
+- Die Helligkeit bleibt, damit die Schattierung stimmt. Die Haut wird leicht gebräunt. Grau, Schwarz, Weiß und dunkle Brauntöne bleiben.
+- Die Originale liegen in `tools/haluna_characters/original_front_pics/`. Das Skript startet immer von dort und kann gefahrlos erneut laufen.
+- Die Story-Figuren haben eigene Bilder und werden nicht verändert.
+
+![Kampfbilder in Inselfarben](haluna_trainer_farben.png)
+
+### Neue Formen der Leute
+
+`tools/haluna_characters/island_people.py` (nach `npc_colors.py` ausführen):
+
+- **Aus dem Figuren-Baukasten neu gebaut:** Knirps, Göre, Mädchen, Camper, Picknickerin, Schönheit, Frau 2 und Mann 3. Sie haben neue Kopf-und-Outfit-Kombinationen im Stil der Story-Figuren und teilen sich drei Inselpaletten:
+  - Lagune: türkis, Ozeanblau, Korallenkappe.
+  - Dschungel: Mango, Palmengrün, Strohhut.
+  - Hibiskus: Korallenrosa, Sand, Hibiskushut.
+- **Mit Insel-Details:** Alle anderen behalten ihre Form, damit man sie erkennt (Rucksack, Angel, alte Leute). Sie bekommen eine Blumenkette (Lei), Hawaiihemd-Blüten auf dem Oberteil oder eine Blüte im Haar.
+- **Kampfbilder:** Die 35 Trainer-Klassen mit Hals tragen eine Blumenkette in Weiß und einer Blütenfarbe des Bildes. Die Position steht von Hand in `LEIS` in `trainer_colors.py`. Die Baukasten-Kampfbilder gehören alle schon Story-Figuren, deshalb bekommen auch die jungen Trainer im Kampf Details statt neuer Bilder.
+- Die Originale liegen in `original_people/` und `original_front_pics/`. Beide Skripte können gefahrlos erneut laufen.
+- Test: `--pilot start` zeigt am Ende Leute in Sternhafen und an der Gipfelliga.
+
+![Neue Formen der Leute: links vorher, rechts Haluna](haluna_island_people.png)
 
 ## Kapitel
 

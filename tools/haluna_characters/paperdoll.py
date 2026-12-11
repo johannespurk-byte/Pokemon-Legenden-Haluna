@@ -45,16 +45,19 @@ CHARACTERS = {
                                     "top": H("ffd23f"), "bottom": H("2fb5b0"), "accent": H("ffffff")}),
     "rival": ("hilbert", "nate", {"hat": H("f08a24"), "hair": H("e8c060"), "skin": H("f0b888"),
                                   "top": H("1c8a8a"), "bottom": H("c8b48a"), "accent": H("ffffff")}),
-    "professor": ("giovanni", "giovanni", {"hair": H("7a8088"), "skin": H("eab08a"),
-                                           "top": H("f4f4f0"), "bottom": H("6a4a34"), "accent": H("2fb5b0")}),
-    "ebbe_m": ("aqua_m", "rocket_m", {"hat": H("8a94a0"), "hair": H("3a3030"), "skin": H("e8a880"),
-                                      "top": H("5a6878"), "bottom": H("2a3040"), "accent": H("2fb5b0")}),
-    "ebbe_f": ("aqua_f", "rocket_f", {"hat": H("8a94a0"), "hair": H("6a3a2a"), "skin": H("f0b890"),
-                                      "top": H("5a6878"), "bottom": H("2a3040"), "accent": H("2fb5b0")}),
+    # island professor: straw hat, lab coat over a hibiscus shirt, sand trousers
+    "professor": ("calem", "giovanni", {"hat": H("e8c878"), "hair": H("8a7a6a"), "skin": H("e0a07a"),
+                                        "top": H("f4f4ee"), "bottom": H("c8a878"), "accent": H("ff6a5a")}),
+    # Team Ebbe: low-tide colours, dark petrol like wet mud flats with amber like the dry sand;
+    # the grunts wear beanies
+    "ebbe_m": ("skull", "rocket_m", {"hat": H("2e3a46"), "hair": H("3a3030"), "skin": H("d89a70"),
+                                     "top": H("2c4a56"), "bottom": H("1c2630"), "accent": H("e8a838")}),
+    "ebbe_f": ("skull", "rocket_f", {"hat": H("2e3a46"), "hair": H("3a3a44"), "skin": H("f0b890"),
+                                     "top": H("2c4a56"), "bottom": H("1c2630"), "accent": H("e8a838")}),
     "marina": ("galactic_b", "archer", {"hair": H("3cb4a0"), "skin": H("f0c0a0"),
-                                        "top": H("8a96a4"), "bottom": H("3a4250"), "accent": H("2fb5b0")}),
-    "grauwal": ("archie", "giovanni", {"hat": H("40444c"), "hair": H("b0b4b8"), "skin": H("d89a70"),
-                                       "top": H("3a3e48"), "bottom": H("20263a"), "accent": H("e8c040")}),
+                                        "top": H("2c4a56"), "bottom": H("1c2630"), "accent": H("e8a838")}),
+    "grauwal": ("archie", "archer", {"hat": H("1e2a34"), "hair": H("b0b4b8"), "skin": H("c88a60"),
+                                     "top": H("2a3e4c"), "bottom": H("182028"), "accent": H("e8b040")}),
     # island queens and kings (grand trials)
     "koralia": ("dawn", "serena", {"hat": H("f4f0e4"), "hair": H("e8645a"), "skin": H("d89a70"),
                                    "top": H("2aa8c8"), "bottom": H("1a4f8a"), "accent": H("ff8a7a")}),
@@ -94,11 +97,6 @@ CHARACTERS = {
 # target sheets of the NPCs (9 frames, 16x32)
 NPC_SHEETS = {
     "rival": "wally",
-    "professor": "prof_birch",
-    "ebbe_m": "team_aqua/aqua_member_m",
-    "ebbe_f": "team_aqua/aqua_member_f",
-    "marina": "team_magma/magma_member_f",
-    "grauwal": "team_aqua/archie",
     "koralia": "gym_leaders/roxanne",
     "sandro": "gym_leaders/brawly",
     "helios": "gym_leaders/flannery",
