@@ -1,7 +1,8 @@
 // Pokemon Legenden Haluna - headless autopilot for the catch goals (tools/haluna_dexgoals/dexgoals.py).
 // Only compiled into the test ROM made by tools/haluna_test/run_trial_test.py --pilot dexgoals:
 // the player has the starter; with 45 species caught Professor Marino hands out the first three
-// rewards and names the next goal, with 200 species all the others (the last is a Master Ball).
+// rewards and names the next goal, with 200 species the next six (up to the Master Ball), with 330
+// species the three charms (Catching, Oval, Exp.) and the all-done message.
 #include "global.h"
 #include "main.h"
 #include "battle.h"
@@ -36,6 +37,7 @@ struct Phase { u16 map; s8 x, y; u16 faceKey; const char *name; u16 caught; };
 static const struct Phase sPhases[] = {
     {MAP_HALUNA_MUSCHELBUCHT_STRANDLABOR, 6, 5, DPAD_UP, "45 caught", 45},
     {MAP_HALUNA_MUSCHELBUCHT_STRANDLABOR, 6, 5, DPAD_UP, "200 caught", 200},
+    {MAP_HALUNA_MUSCHELBUCHT_STRANDLABOR, 6, 5, DPAD_UP, "330 caught", 330},
 };
 
 enum { MODE_BOOT, MODE_SETUP, MODE_WARP, MODE_ARRIVE, MODE_FACE, MODE_RUN, MODE_DONE };
@@ -193,11 +195,18 @@ static void Check(void)
         Expect(!CheckBagHasItem(ITEM_AMULET_COIN, 1), "no reward for the 60 goal yet");
         break;
     case 1:
-        Expect(VarGet(VAR_HALUNA_DEX_REWARDS) == 9, "all nine rewards with 200 species");
+        Expect(VarGet(VAR_HALUNA_DEX_REWARDS) == 9, "nine rewards with 200 species");
         Expect(CheckBagHasItem(ITEM_AMULET_COIN, 1) && CheckBagHasItem(ITEM_ABILITY_CAPSULE, 1)
             && CheckBagHasItem(ITEM_GOLD_BOTTLE_CAP, 1) && CountTotalItemQuantityInBag(ITEM_BOTTLE_CAP) == 3
             && CheckBagHasItem(ITEM_ABILITY_PATCH, 1), "Amulet Coin, Ability Capsule, Gold Bottle Cap, 3 Bottle Caps, Ability Patch");
         Expect(CountTotalItemQuantityInBag(ITEM_MASTER_BALL) == 1, "Master Ball for 200 species");
+        Expect(!CheckBagHasItem(ITEM_CATCHING_CHARM, 1), "no reward for the 240 goal yet");
+        break;
+    case 2:
+        Expect(VarGet(VAR_HALUNA_DEX_REWARDS) == 12, "all twelve rewards with 330 species");
+        Expect(CheckBagHasItem(ITEM_CATCHING_CHARM, 1) && CheckBagHasItem(ITEM_OVAL_CHARM, 1)
+            && CheckBagHasItem(ITEM_EXP_CHARM, 1), "Catching Charm, Oval Charm, Exp. Charm");
+        Expect(CountTotalItemQuantityInBag(ITEM_MASTER_BALL) == 1, "still one Master Ball");
         break;
     }
 }

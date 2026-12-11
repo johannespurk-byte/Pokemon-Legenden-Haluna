@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """
 Catch goals of Pokemon Legenden Haluna: Professor Marino in the Beach Lab (Shellcove) rewards the
-number of Pokemon species caught (national Pokedex). Talking to him hands out every reward that is
+number of Pokemon species caught (national Pokedex), from 10 up to 320 (about 540
+species can be caught in Haluna, evolutions included). Talking to him hands out every reward that is
 due and then names the next goal. VAR_HALUNA_DEX_REWARDS counts the rewards already given.
 
 Writes data/scripts/haluna_dexgoals.inc (included once from event_scripts.s); the professor's
@@ -28,6 +29,9 @@ GOALS = [
     (130, "ITEM_BOTTLE_CAP", 3),
     (160, "ITEM_ABILITY_PATCH", 1),
     (200, "ITEM_MASTER_BALL", 1),
+    (240, "ITEM_CATCHING_CHARM", 1),
+    (280, "ITEM_OVAL_CHARM", 1),
+    (320, "ITEM_EXP_CHARM", 1),
 ]
 
 
@@ -129,6 +133,9 @@ HalunaDexGoals_Text_AllDone:
         "Incredible! These caps can bring out\\na Pokémon's full potential.",
         "Marvelous! This patch can even unlock\\na hidden ability!",
         "Two hundred kinds… Astonishing!\\nYou've earned my rarest item!",
+        "With this charm, your POKé BALLS\\nwill catch even better!",
+        "With this charm, POKéMON at the\\nDAY CARE find eggs more often!",
+        "Three hundred twenty kinds! With this\\ncharm, your POKéMON gain more EXP.!",
     ]
     for i, (goal, _item, _qty) in enumerate(GOALS):
         out.append(text(f"HalunaDexGoals_Text_Reached{i}", f"{goal} kinds!\\p" + praise[i]))

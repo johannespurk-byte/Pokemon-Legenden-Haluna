@@ -36,3 +36,12 @@ HalunaDexGoals_Text_Reached7
 
 HalunaDexGoals_Text_Reached8
 200 Arten… Unfassbar!\pDu hast dir mein seltenstes Item verdient!
+
+HalunaDexGoals_Text_Reached9
+240 Arten!\pMit diesem Pin fangen deine POKéBÄLLE noch besser!
+
+HalunaDexGoals_Text_Reached10
+280 Arten!\pMit diesem Pin finden POKéMON in der PENSION öfter Eier!
+
+HalunaDexGoals_Text_Reached11
+320 Arten!\pDreihundertzwanzig Arten! Mit diesem Pin bekommen deine POKéMON mehr EP!

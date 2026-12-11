@@ -173,8 +173,8 @@ SIDE = [
     q("Catch goals", "Fangziele",
       "PROF. MARINO rewards every catch goal. Talk to him in the beach lab!",
       "PROF. MARINO belohnt jedes Fangziel. Sprich im Strand-Labor mit ihm!",
-      "MUSCHELBUCHT", cond(var="VAR_HALUNA_DEX_REWARDS", val=9), cond(["FLAG_SYS_POKEMON_GET"]),
-      progress=("VAR_HALUNA_DEX_REWARDS", 9)),
+      "MUSCHELBUCHT", cond(var="VAR_HALUNA_DEX_REWARDS", val=12), cond(["FLAG_SYS_POKEMON_GET"]),
+      progress=("VAR_HALUNA_DEX_REWARDS", 12)),
 ] + [
     q(en, de, f"Bring {a} POKéMON to the call stone in the GUARDIAN SHRINE.",
       f"Bring {b}-POKéMON zum Rufstein im WÄCHTERSCHREIN.",

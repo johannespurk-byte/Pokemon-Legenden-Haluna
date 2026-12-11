@@ -122,7 +122,7 @@ Ist das Insel-Pad auf SELECT registriert, öffnet SELECT ein kleines Auswahlmen�
 START im Insel-Pad, ein Tipp auf Rotom oder „Questlog“ im SELECT-Menü öffnet das Questlog (`src/haluna_quests.c`, Tabelle aus `tools/haluna_quests/quests.py`).
 
 - **Hauptquests (34):** die Story von Kapitel 1 bis zu den Inselwächtern, in Story-Reihenfolge: erledigte Quests und die nächste offene. Wer zu früh in eine spätere Quest gerät, sieht sie trotzdem als erledigt.
-- **Nebenquests (14):** Fangziele von Professor Marino (mit Zähler, z. B. 3/9), die vier Kapu, die Legendären der Post-Game-Kapitel (Kyogre, Anego, Masskito, Kopplosio, Groudon, Rayquaza, Diancie) und Baumherrin Liana im Kampfbaum (Serie 20 und 50, mit Zähler). Sie erscheinen, sobald sie freigeschaltet sind.
+- **Nebenquests (14):** Fangziele von Professor Marino (mit Zähler, z. B. 3/12), die vier Kapu, die Legendären der Post-Game-Kapitel (Kyogre, Anego, Masskito, Kopplosio, Groudon, Rayquaza, Diancie) und Baumherrin Liana im Kampfbaum (Serie 20 und 50, mit Zähler). Sie erscheinen, sobald sie freigeschaltet sind.
 - Offene Quests stehen oben (oranges Kästchen), erledigte darunter (grünes Kästchen, „ERLEDIGT“). Rechts steht der Ort oder der Zähler.
 - Rotom liest im Textfeld das Ziel der gewählten Quest vor. Links/Rechts oder L/R wechselt zwischen Haupt- und Nebenquests, B oder START geht zurück zu den Apps.
 - Rotoms Tipp beim Öffnen des Pads nennt jetzt die nächste Hauptquest; nach der Story die Zahl der offenen Nebenquests.
@@ -171,8 +171,12 @@ Nach der Starterwahl prüft Professor Marino im Strand-Labor bei jedem Gespräch
 | 130 | 3 Silberkronkorken |
 | 160 | Fähigkeiten-Pflaster |
 | 200 | Meisterball |
+| 240 | Superfangpin (bessere Fangchance) |
+| 280 | Ovalpin (öfter Eier in der Pension) |
+| 320 | EP-Pin (mehr Erfahrungspunkte) |
 
-- Variable: `VAR_HALUNA_DEX_REWARDS` (Anzahl erhaltener Belohnungen, 0–9). Test: `python3 tools/haluna_test/run_trial_test.py --pilot dexgoals`.
+- Mit Entwicklungen lassen sich in Haluna etwa 540 Arten fangen, das letzte Ziel (320) ist also gut erreichbar.
+- Variable: `VAR_HALUNA_DEX_REWARDS` (Anzahl erhaltener Belohnungen, 0–12). Test: `python3 tools/haluna_test/run_trial_test.py --pilot dexgoals`.
 
 ![Fangziele](haluna_fangziele.png)
 

@@ -9,7 +9,7 @@ HalunaDexGoals_EventScript_Check:
 	@ count again: giveitem overwrites VAR_0x8006
 	setvar VAR_0x8004, 1
 	special ScriptGetPokedexInfo
-	goto_if_ge VAR_HALUNA_DEX_REWARDS, 9, HalunaDexGoals_EventScript_AllDone
+	goto_if_ge VAR_HALUNA_DEX_REWARDS, 12, HalunaDexGoals_EventScript_AllDone
 	switch VAR_HALUNA_DEX_REWARDS
 	case 0, HalunaDexGoals_EventScript_Goal0
 	case 1, HalunaDexGoals_EventScript_Goal1
@@ -20,6 +20,9 @@ HalunaDexGoals_EventScript_Check:
 	case 6, HalunaDexGoals_EventScript_Goal6
 	case 7, HalunaDexGoals_EventScript_Goal7
 	case 8, HalunaDexGoals_EventScript_Goal8
+	case 9, HalunaDexGoals_EventScript_Goal9
+	case 10, HalunaDexGoals_EventScript_Goal10
+	case 11, HalunaDexGoals_EventScript_Goal11
 	goto HalunaDexGoals_EventScript_AllDone
 
 HalunaDexGoals_EventScript_Goal0:
@@ -103,6 +106,33 @@ HalunaDexGoals_EventScript_Goal8:
 	addvar VAR_HALUNA_DEX_REWARDS, 1
 	goto HalunaDexGoals_EventScript_Check
 
+HalunaDexGoals_EventScript_Goal9:
+	setvar VAR_0x8005, 240
+	goto_if_lt VAR_0x8006, 240, HalunaDexGoals_EventScript_NotYet
+	msgbox HalunaDexGoals_Text_Reached9, MSGBOX_DEFAULT
+	giveitem ITEM_CATCHING_CHARM, 1
+	goto_if_eq VAR_RESULT, FALSE, HalunaDexGoals_EventScript_BagFull
+	addvar VAR_HALUNA_DEX_REWARDS, 1
+	goto HalunaDexGoals_EventScript_Check
+
+HalunaDexGoals_EventScript_Goal10:
+	setvar VAR_0x8005, 280
+	goto_if_lt VAR_0x8006, 280, HalunaDexGoals_EventScript_NotYet
+	msgbox HalunaDexGoals_Text_Reached10, MSGBOX_DEFAULT
+	giveitem ITEM_OVAL_CHARM, 1
+	goto_if_eq VAR_RESULT, FALSE, HalunaDexGoals_EventScript_BagFull
+	addvar VAR_HALUNA_DEX_REWARDS, 1
+	goto HalunaDexGoals_EventScript_Check
+
+HalunaDexGoals_EventScript_Goal11:
+	setvar VAR_0x8005, 320
+	goto_if_lt VAR_0x8006, 320, HalunaDexGoals_EventScript_NotYet
+	msgbox HalunaDexGoals_Text_Reached11, MSGBOX_DEFAULT
+	giveitem ITEM_EXP_CHARM, 1
+	goto_if_eq VAR_RESULT, FALSE, HalunaDexGoals_EventScript_BagFull
+	addvar VAR_HALUNA_DEX_REWARDS, 1
+	goto HalunaDexGoals_EventScript_Check
+
 HalunaDexGoals_EventScript_NotYet:
 	buffernumberstring STR_VAR_2, VAR_0x8005
 	msgbox HalunaDexGoals_Text_NextGoal, MSGBOX_DEFAULT
@@ -182,4 +212,20 @@ HalunaDexGoals_Text_Reached8:
 	.string "200 kinds!\p"
 	.string "Two hundred kinds… Astonishing!\n"
 	.string "You've earned my rarest item!$"
+
+HalunaDexGoals_Text_Reached9:
+	.string "240 kinds!\p"
+	.string "With this charm, your POKé BALLS\n"
+	.string "will catch even better!$"
+
+HalunaDexGoals_Text_Reached10:
+	.string "280 kinds!\p"
+	.string "With this charm, POKéMON at the\n"
+	.string "DAY CARE find eggs more often!$"
+
+HalunaDexGoals_Text_Reached11:
+	.string "320 kinds!\p"
+	.string "Three hundred twenty kinds! With\n"
+	.string "this charm, your POKéMON gain more\l"
+	.string "EXP.!$"
 
