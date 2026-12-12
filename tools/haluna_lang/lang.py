@@ -225,6 +225,20 @@ def keyed_descriptions():
     return keys
 
 
+# English text<TAB>German text, without labels. names_messages.tsv holds whole message box texts and is
+# wrapped like the *.txt files, the others are used exactly as written.
+NAME_FILES = ("names.tsv", "names_extra.tsv", "names_categories.tsv", "names_mons.tsv", "names_game.tsv",
+              "names_messages.tsv")
+
+
+def name_pairs():
+    for tsv in NAME_FILES:
+        for line in open(os.path.join(DE_DIR, tsv), encoding="utf-8"):
+            if not line.startswith("#") and "\t" in line:
+                e, g = line.rstrip("\n").split("\t")
+                yield tsv, e, g
+
+
 def load_de():
     de = {}
     raw = set()
@@ -384,16 +398,10 @@ def build(verbose=True):
     if missing:
         raise SystemExit("lang: translations for unknown labels: " + ", ".join(missing[:20]))
     # names (Pokemon, moves, items, ...): plain English -> German pairs from names*.tsv
-    for tsv in ("names.tsv", "names_extra.tsv", "names_categories.tsv"):
-        path = os.path.join(DE_DIR, tsv)
-        if not os.path.exists(path):
-            continue
-        for line in open(path, encoding="utf-8"):
-            if line.startswith("#") or "\t" not in line:
-                continue
-            e, g = line.rstrip("\n").split("\t")
-            en["~" + e] = e
-            de["~" + e] = g
+    for tsv, e, g in name_pairs():
+        en["~" + e] = e
+        de["~" + e] = g
+        if tsv != "names_messages.tsv":
             raw.add("~" + e)
     labels = sorted(de)
     final = {}
@@ -448,7 +456,7 @@ def todo(path, prefixes=None):
     for l in list(de):
         if l not in en and "STRINGID_" + l in en:
             de["STRINGID_" + l] = de.pop(l)
-    done = {en[l] for l in de if l in en}   # the same English text under another label is covered too
+    done = {en[l] for l in de if l in en} | {e for _, e, _ in name_pairs()}   # the same English text under another label is covered too
     seen = set()
     with open(path, "w", encoding="utf-8") as f:
         for l, s in en.items():

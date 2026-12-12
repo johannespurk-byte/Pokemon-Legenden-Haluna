@@ -46,6 +46,7 @@
 #include "menu_helpers.h"
 #include "window.h"
 #include "apprentice.h"
+#include "haluna_lang.h"
 #include "battle_pike.h"
 #include "constants/items.h"
 #include "constants/rgb.h"
@@ -2830,28 +2831,28 @@ static void Task_LoadBagSortOptions(u8 taskId)
 static void ItemMenu_SortByName(u8 taskId)
 {
     gTasks[taskId].tSortType = SORT_ALPHABETICALLY;
-    StringCopy(gStringVar1, sSortTypeStrings[SORT_ALPHABETICALLY]);
+    StringCopy(gStringVar1, HalunaLang_Translate(sSortTypeStrings[SORT_ALPHABETICALLY]));
     gTasks[taskId].func = SortBagItems;
 }
 
 static void ItemMenu_SortByType(u8 taskId)
 {
     gTasks[taskId].tSortType = SORT_BY_TYPE;
-    StringCopy(gStringVar1, sSortTypeStrings[SORT_BY_TYPE]);
+    StringCopy(gStringVar1, HalunaLang_Translate(sSortTypeStrings[SORT_BY_TYPE]));
     gTasks[taskId].func = SortBagItems;
 }
 
 static void ItemMenu_SortByAmount(u8 taskId)
 {
     gTasks[taskId].tSortType = SORT_BY_AMOUNT; //greatest->least
-    StringCopy(gStringVar1, sSortTypeStrings[SORT_BY_AMOUNT]);
+    StringCopy(gStringVar1, HalunaLang_Translate(sSortTypeStrings[SORT_BY_AMOUNT]));
     gTasks[taskId].func = SortBagItems;
 }
 
 static void ItemMenu_SortByIndex(u8 taskId)
 {
     gTasks[taskId].tSortType = SORT_BY_INDEX;
-    StringCopy(gStringVar1, sSortTypeStrings[SORT_BY_INDEX]);
+    StringCopy(gStringVar1, HalunaLang_Translate(sSortTypeStrings[SORT_BY_INDEX]));
     gTasks[taskId].func = SortBagItems;
 }
 
@@ -2870,7 +2871,7 @@ static void SortBagItems(u8 taskId)
     data[0] = ListMenuInit(&gMultiuseListMenuTemplate, *scrollPos, *cursorPos);
     ScheduleBgCopyTilemapToVram(0);
 
-    StringCopy(gStringVar1, sSortTypeStrings[tSortType]);
+    StringCopy(gStringVar1, HalunaLang_Translate(sSortTypeStrings[tSortType]));
     StringExpandPlaceholders(gStringVar4, sText_ItemsSorted);
     DisplayItemMessage(taskId, 1, gStringVar4, Task_SortFinish);
 }

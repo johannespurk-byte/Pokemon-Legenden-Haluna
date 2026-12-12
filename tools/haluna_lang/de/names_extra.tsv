@@ -25,89 +25,140 @@ Palm Dragon POKéMON	Palmdrachen-Pokémon
 Ember Newt POKéMON	Glutmolch-Pokémon
 Shell Otter POKéMON	Muschelotter-Pokémon
 Coral Seal POKéMON	Korallenrobben-Pokémon
-# wild Haluna Pokémon (gen_species.py)
-Garland POKéMON	Blütenkranz-Pokémon
-Hula Moth POKéMON	Hulamotte-Pokémon
-Tern POKéMON	Seeschwalbe-Pokémon
-Albatross POKéMON	Albatros-Pokémon
-Flying Fish POKéMON	Flugfisch-Pokémon
-Manta POKéMON	Manta-Pokémon
-Sand Dollar POKéMON	Sanddollar-Pokémon
-Ruin Crab POKéMON	Ruinenkrebs-Pokémon
-Tiki Mask POKéMON	Tikimaske-Pokémon
-Totem POKéMON	Totem-Pokémon
-Storm Bird POKéMON	Sturmvogel-Pokémon
-Thunderbird POKéMON	Fregattvogel-Pokémon
-Salt Shrew POKéMON	Salzspitzmaus-Pokémon
-Salt Golem POKéMON	Salzkoloss-Pokémon
-Mongoose POKéMON	Mungo-Pokémon
-Brawler POKéMON	Raufbold-Pokémon
-Sea Krait POKéMON	Seeschlange-Pokémon
-Hood Serpent POKéMON	Haubenotter-Pokémon
-Star Turtle POKéMON	Sternkröte-Pokémon
-Star Compass POKéMON	Sternkompass-Pokémon
-Fruit Bat POKéMON	Flughund-Pokémon
-Flying Fox POKéMON	Flugdrache-Pokémon
-Box Shrimp POKéMON	Boxgarnele-Pokémon
-Armor Shrimp POKéMON	Panzergarnele-Pokémon
-Lava Lizard POKéMON	Lavaechse-Pokémon
-Lava Drake POKéMON	Vulkandrache-Pokémon
-Torch Pup POKéMON	Fackelwelpe-Pokémon
-Torch Hound POKéMON	Fackelhund-Pokémon
-Palm Pede POKéMON	Palmfüßer-Pokémon
-Giant Pede POKéMON	Riesenfüßer-Pokémon
-Horn Beetle POKéMON	Hornkäfer-Pokémon
-Rhino Beetle POKéMON	Nashornkäfer-Pokémon
-Dust Spirit POKéMON	Staubgeist-Pokémon
-Dune Spirit POKéMON	Dünengeist-Pokémon
-Frost Jelly POKéMON	Frostqualle-Pokémon
-Crown Jelly POKéMON	Kronenqualle-Pokémon
-Shave Ice POKéMON	Schabeeis-Pokémon
-Ice Fairy POKéMON	Eisfee-Pokémon
-Sandworm POKéMON	Sandwurm-Pokémon
-Dune Dragon POKéMON	Dünendrache-Pokémon
-Spook Shroom POKéMON	Spukpilz-Pokémon
-Gloom Shroom POKéMON	Moderpilz-Pokémon
-Nautilus POKéMON	Nautilus-Pokémon
-Deep Shell POKéMON	Tiefmuschel-Pokémon
-Jungle Hen POKéMON	Dschungelhuhn-Pokémon
-Rooster POKéMON	Inselhahn-Pokémon
-Banana Ape POKéMON	Bananenaffe-Pokémon
-Jungle Boxer POKéMON	Dschungelboxer-Pokémon
-Night Eel POKéMON	Nachtaal-Pokémon
-Shock Eel POKéMON	Blitzaal-Pokémon
-Jungle King POKéMON	Dschungelkönig-Pokémon
-Eruption POKéMON	Ausbruch-Pokémon
-Reef Queen POKéMON	Riffkönigin-Pokémon
-Luau Moth POKéMON	Festmotte-Pokémon
-Storm Bird POKéMON	Sturmvogel-Pokémon
-Storm Manta POKéMON	Donnermanta-Pokémon
-Castle Crab POKéMON	Burgkrabbe-Pokémon
-Totem Pole POKéMON	Totempfahl-Pokémon
-Storm Eagle POKéMON	Donneradler-Pokémon
-Salt Giant POKéMON	Salzriese-Pokémon
-Grandmaster POKéMON	Großmeister-Pokémon
-Cobra Queen POKéMON	Kobrakönigin-Pokémon
-Navigator POKéMON	Navigator-Pokémon
-Mango Dragon POKéMON	Mangodrache-Pokémon
-Cannon Prawn POKéMON	Kanonenkrebs-Pokémon
-Inferno POKéMON	Inferno-Pokémon
-Torch Wolf POKéMON	Fackelwolf-Pokémon
-Megapede POKéMON	Riesenläufer-Pokémon
-Titan Beetle POKéMON	Titankäfer-Pokémon
-Dust King POKéMON	Staubkönig-Pokémon
-Aurora Jelly POKéMON	Polarlicht-Pokémon
-Parfait POKéMON	Eisbecher-Pokémon
-Desert Wyrm POKéMON	Wüstenwurm-Pokémon
-Fungus Lord POKéMON	Pilzfürst-Pokémon
-Ammonite POKéMON	Ammonit-Pokémon
-Warrior Fowl POKéMON	Kriegerhahn-Pokémon
-Silverback POKéMON	Silberrücken-Pokémon
-Abyss Eel POKéMON	Tiefseeaal-Pokémon
-Tide POKéMON	Gezeiten-Pokémon
-Moon Moth POKéMON	Mondmotte-Pokémon
-Sun Ram POKéMON	Sonnenwidder-Pokémon
 Island Ball	Inselball
 Surf Ball	Brandungsball
 Lava Ball	Lavaball
 Tiki Ball	Tikiball
+Catastropika	Pika-Projektil
+10,000,000 Volt Thunderbolt	Tausend-Donner
+Pulverizing Pancake	Schluss mit Spaß
+Genesis Supernova	Ur-Supernova
+Sinister Arrow Raid	Schattenpfeile
+Malicious Moonsault	Hyper-Crusher
+Oceanic Operetta	Meeressymphonie
+Splintered Stormshards	Fataler Steinhag
+Let's Snuggle Forever	Knuddelkloppe
+Clangorous Soulblaze	Seelentanz
+Searing Sunraze Smash	Sonnenwalze
+Menacing Moonraze Maelstrom	Mondlaser
+Light That Burns the Sky	Erlöschenslicht
+Soul-Stealing 7-Star Strike	Seelenraub-Stern
+G-Max Vine Lash	Giga-Peitsche
+G-Max Wildfire	Giga-Feuerflug
+G-Max Cannonade	Giga-Kanone
+G-Max Befuddle	Giga-Verwirrung
+G-Max Volt Crash	Giga-Voltschlag
+G-Max Gold Rush	Giga-Goldregen
+G-Max Chi Strike	Giga-Chi-Schlag
+G-Max Terror	Giga-Spuk
+G-Max Foam Burst	Giga-Schaumbad
+G-Max Resonance	Giga-Resonanz
+G-Max Cuddle	Giga-Knuddler
+G-Max Replenish	Giga-Recycling
+G-Max Malodor	Giga-Gestank
+G-Max Meltdown	Giga-Schmelze
+G-Max Drum Solo	Giga-Trommel
+G-Max Fireball	Giga-Feuerball
+G-Max Hydrosnipe	Giga-Schuss
+G-Max Wind Rage	Giga-Sturmwind
+G-Max Gravitas	Giga-Gravitas
+G-Max Stonesurge	Giga-Felsflut
+G-Max Volcalith	Giga-Geröll
+G-Max Tartness	Giga-Säure
+G-Max Sweetness	Giga-Nektar
+G-Max Sandblast	Giga-Sandstoß
+G-Max Stun Shock	Giga-Stromstoß
+G-Max Centiferno	Giga-Feuerkette
+G-Max Smite	Giga-Strafe
+G-Max Snooze	Giga-Gähner
+G-Max Finale	Giga-Finale
+G-Max Steelsurge	Giga-Stahlflut
+G-Max Depletion	Giga-Zerfall
+G-Max One Blow	Giga-Einzelhieb
+G-Max Rapid Flow	Giga-Multihieb
+{PKMN} Box Link	{PKMN}-Box-Link
+Berserk Gene	Wutgen
+Stellar Tera Shard	Stellar-Terasplitter
+Jubilife Muffin	Jubeldorf-Muffin
+Remedy	Heilkraut
+Fine Remedy	Gutes Heilkraut
+Superb Remedy	Bestes Heilkraut
+Aux Evasion	Ausweich-Elixier
+Aux Guard	Schutz-Elixier
+Aux Power	Kraft-Elixier
+Aux Powerguard	Kraftschutz-Elixier
+Choice Dumpling	Wahlknödel
+Swap Snack	Tausch-Snack
+Twice-Spiced Radish	Würzrettich
+Pokéshi Doll	Pokéshi-Puppe
+# trainer classes (battle intro "ARENALEITER SANDRO")
+ARENA TYCOON	ARENA-MOGUL
+AROMA LADY	AROMALADY
+BATTLE GIRL	KÄMPFERIN
+BEAUTY	SCHÖNHEIT
+BIKER	ROWDY
+BIRD KEEPER	ORNITHOLOGE
+BLACK BELT	SCHWARZGURT
+BUG CATCHER	KÄFERSAMMLER
+BUG MANIAC	KÄFERFREAK
+BURGLAR	EINBRECHER
+CAPTAIN	KAPITÄN
+CHANNELER	MEDIUM
+COLLECTOR	SAMMLER
+COOL COUPLE	COOLES PAAR
+COOLTRAINER	ASS-TRAINER
+CRUSH GIRL	KAMPFGIRL
+CRUSH KIN	KAMPFFAMILIE
+CUE BALL	GLATZKOPF
+DOME ACE	DOME-ASS
+DRAGON TAMER	DRACHENBÄNDIGER
+EBB ADMIN	EBBE-VORSTAND
+ELITE FOUR	TOP VIER
+ENGINEER	TECHNIKER
+EXPERT	EXPERTE
+FACTORY HEAD	FABRIKLEITER
+FISHERMAN	ANGLER
+GAMER	SPIELER
+GUITARIST	GITARRIST
+HEX MANIAC	HEXE
+HIKER	WANDERER
+INTERVIEWER	REPORTER
+ISLAND KING	INSELKÖNIG
+ISLAND QUEEN	INSELKÖNIGIN
+JUGGLER	JONGLEUR
+KINDLER	FEUERSPUCKER
+LASS	GÖRE
+LEADER	ARENALEITER
+MAGMA ADMIN	MAGMA-VORSTAND
+MAGMA LEADER	MAGMA-BOSS
+NINJA BOY	NINJAJUNGE
+OLD COUPLE	ALTES PAAR
+PAINTER	MALERIN
+PALACE MAVEN	PALASTMEISTER
+PARASOL LADY	SCHIRMDAME
+PICNICKER	PICKNICKER
+PIKE QUEEN	PIKE-KÖNIGIN
+PSYCHIC	PSYCHO
+PYRAMID KING	PYRAMIDENKÖNIG
+RICH BOY	SNOB
+RIVAL	RIVALE
+RUIN MANIAC	RUINENFREAK
+SAILOR	MATROSE
+SALON MAIDEN	SALONDAME
+SCHOOL KID	SCHÜLER
+SCIENTIST	FORSCHER
+SIS AND BRO	GESCHWISTER
+SR. AND JR.	ALT UND JUNG
+SUPER NERD	STREBER
+SWIMMER♀	SCHWIMMERIN
+SWIMMER♂	SCHWIMMER
+TAMER	DOMPTEUR
+TEAM EBB	TEAM EBBE
+TRIATHLETE	TRIATHLET
+TUBER	PLANSCHER
+TWINS	ZWILLINGE
+YOUNG COUPLE	JUNGES PAAR
+YOUNGSTER	KNIRPS
+{PKMN} BREEDER	{PKMN}-ZÜCHTER
+{PKMN} PROF.	{PKMN}-PROF.
+{PKMN} RANGER	{PKMN}-RANGER

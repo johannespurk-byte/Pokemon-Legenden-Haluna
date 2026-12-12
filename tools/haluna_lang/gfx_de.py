@@ -457,8 +457,37 @@ def redraw(im, x, y, w, h, text, small=False):
     return bold
 
 
+def berry_flavors():
+    """Berry tag: the five flavor words. Their tiles 0x27-0x3F stand side by side on the screen (from x = 32)."""
+    path = "graphics/bag/check_berry.png"
+    im = Image.open(os.path.join(ROOT, path))
+    per_row = im.width // 8
+    place = lambda n: (n % per_row * 8, n // per_row * 8)
+    strip = Image.new("P", (25 * 8, 8))
+    strip.putpalette(im.getpalette())
+    for n in range(25):
+        x, y = place(0x27 + n)
+        strip.paste(im.crop((x, y, x + 8, y + 8)), (n * 8, 0))
+    fg, sh = label_colours(strip, 2, 0, 36, 8, dark_text=True)
+    bg = Counter(strip.getdata()).most_common(1)[0][0]
+    strip.paste(bg, (0, 0, 200, 8))
+    for centre, text in ((52, "SCHARF"), (92, "TROCKEN"), (132, "SÜSS"), (172, "BITTER"), (212, "SAUER")):
+        tw, mask, shadow = render(text, bold=False)
+        if tw > 36:
+            tw, mask, shadow = render(text, bold=False, gap=0)
+        ox = centre - 32 - tw // 2
+        for pixels, c in ((shadow, sh), (mask, fg)):
+            for px, py in pixels:
+                if 0 <= py < 8:
+                    strip.putpixel((ox + px, py), c)
+    for n in range(25):
+        im.paste(strip.crop((n * 8, 0, n * 8 + 8, 8)), place(0x27 + n))
+    save(im, path)
+
+
 def main():
     import shutil
+    berry_flavors()
     for t in TYPES:   # untranslated type icons too, the German icon sheet needs all of them
         if t not in TYPE_DE:
             os.makedirs(os.path.join(OUT, "types"), exist_ok=True)

@@ -459,6 +459,20 @@ Dazu kommen vier eigene Bälle der Region (je 1.000 Pokédollar, Fangrate x3,5 u
 
 ![Würfe mit den neuen Bällen](haluna_baelle_wurf.png)
 
+## Deutsche Texte des Grundspiels
+
+Texte ohne eigenes Label stehen als Paar „Englisch, Tabulator, Deutsch“ in `tools/haluna_lang/de/`:
+
+- `names_extra.tsv`: von Hand gepflegte Namen, darunter alle Trainer-Klassen, Z-Attacken und G-Max-Attacken.
+- `names_mons.tsv`: Kategorien der Haluna-Pokémon. Diese Datei schreibt `gen_species.py`, nicht von Hand ändern.
+- `names_game.tsv`: Beutel, Item-PC, Angeln und die Beereninfo aller Beeren.
+- `names_messages.tsv`: Reaktionen des Begleiter-Pokémon und die Texte nach einer Niederlage. Sie werden automatisch umbrochen.
+
+Nicht übersetzt sind Teile des Grundspiels, die in Haluna nicht vorkommen: Wettbewerbe, Geheimbasen, Kampfzone, Link-Funktionen und der Original-Abspann.
+
+![Trainer-Klassen auf Deutsch](haluna_german_classes.png)
+![Begleiter, Angeln, Item-PC und Beereninfo auf Deutsch](haluna_german_texts_4.png)
+
 ## Namen im Spiel (Englisch)
 
 Seit der Übersetzung ins Englische heißen Orte, Gruppen und Begriffe im Spiel so:

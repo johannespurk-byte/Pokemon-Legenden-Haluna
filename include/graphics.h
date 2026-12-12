@@ -315,6 +315,7 @@ extern const u16 gPokedexSearchMenu_Pal[];
 
 // berry tag screen
 extern const u32 gBerryCheck_Gfx[];
+extern const u32 gBerryCheck_Gfx_De[];
 extern const u16 gBerryCheck_Pal[];
 extern const u32 gBerryTag_Gfx[];
 extern const u32 gBerryTag_Tilemap[];

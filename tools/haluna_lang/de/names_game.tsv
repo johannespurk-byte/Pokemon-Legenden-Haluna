@@ -1,0 +1,251 @@
+# Short texts of the base game (English<TAB>German, used exactly as written): bag, PC, fishing, berry tag
+TREE MASTER	BAUMHERRIN
+Very soft	Sehr weich
+Soft	Weich
+Hard	Hart
+Very hard	Sehr hart
+Super hard	Steinhart
+SIZE /	GRÖSSE
+FIRM /	HÄRTE
+BERRY TAG	BEERENINFO
+The {STR_VAR_1} can't be held\nhere.	{STR_VAR_1}: Das kann\nhier niemand tragen.
+Deposit how many\n{STR_VAR_1}?	Wie viele ablegen?\n{STR_VAR_1}
+Deposited {STR_VAR_2}\n{STR_VAR_1}.	{STR_VAR_2}x abgelegt:\n{STR_VAR_1}
+There's no room to\nstore items.	Kein Platz für\nweitere Items.
+Important items\ncan't be stored in\nthe PC!	Wichtige Items\nkönnen nicht in\nden PC!
+There's nothing to sort!	Es gibt nichts zu sortieren!
+CHECK	PRÜFEN
+WALK	LAUFEN
+DESELECT	LÖSEN
+CHECK TAG	ETIKETT
+SHOW	ZEIGEN
+Type	Typ
+Amount	Anzahl
+Index	Nummer
+Sort items how?	Wie sortieren?
+Items sorted by {STR_VAR_1}!	Sortiert nach {STR_VAR_1}!
+name	Name
+type	Typ
+amount	Anzahl
+index	Nummer
+WITHDRAW ITEM	ITEM NEHMEN
+DEPOSIT ITEM	ITEM ABLEGEN
+TOSS ITEM	WEGWERFEN
+MAILBOX	BRIEFE
+Withdraw how many\n{STR_VAR_1}?	Wie viele nehmen?\n{STR_VAR_1}
+Withdrew {STR_VAR_2}\n{STR_VAR_1}.	{STR_VAR_2}x genommen:\n{STR_VAR_1}
+There is no more\nroom in the BAG.	Kein Platz mehr\nim BEUTEL.
+That's much too\nimportant to toss\nout!	Das ist viel zu\nwichtig zum\nWegwerfen!
+Take out items from the PC.	Items aus dem PC nehmen.
+Store items in the PC.	Items im PC ablegen.
+Throw away items stored in the PC.	Items aus dem PC wegwerfen.
+ITEM STORAGE	ITEM-LAGER
+DECORATION	DEKO
+TURN OFF	AUS
+READ	LESEN
+MOVE TO BAG	IN BEUTEL
+Oh! A bite!	Oh! Es beißt an!
+A POKéMON's on the hook!{PAUSE_UNTIL_PRESS}	Ein POKéMON hängt am Haken!{PAUSE_UNTIL_PRESS}
+Not even a nibble…{PAUSE_UNTIL_PRESS}	Nicht mal ein Knabbern…{PAUSE_UNTIL_PRESS}
+It got away…{PAUSE_UNTIL_PRESS}	Es ist entkommen…{PAUSE_UNTIL_PRESS}
+From 	Von 
+You have no POKéMON.	Du hast keine POKéMON.
+MAIL	BRIEF
+SEND OUT	EINSETZEN
+ENTER	TEILNEHMEN
+NO ENTRY	ABMELDEN
+Light bulb	Glühbirne
+Microwave oven	Mikrowelle
+Washing machine	Waschmaschine
+Refrigerator	Kühlschrank
+Electric fan	Ventilator
+Lawn mower	Rasenmäher
+Change form	Form ändern
+Change Ability	Fähigkeit ändern
+# berry tag
+Cheri	Amrena
+Blooms with delicate pretty flowers.	Blüht mit zarten, hübschen Blüten.
+The bright red Berry is very spicy.	Die leuchtend rote Beere ist scharf.
+Chesto	Maron
+The Berry's thick skin and fruit are	Schale und Fruchtfleisch sind sehr
+very tough. It is dry-tasting all over.	fest. Sie schmeckt durchweg trocken.
+Pecha	Pirsif
+Very sweet and delicious.	Sehr süß und köstlich.
+Also very tender - handle with care.	Auch sehr weich, also Vorsicht!
+Rawst	Fragia
+If the leaves grow long and curly,	Werden die Blätter lang und kraus,
+the Berry seems to grow very bitter.	scheint die Beere sehr bitter zu sein.
+Aspear	Wilbir
+The hard Berry is dense with a rich	Die harte Beere ist voller Saft.
+juice. It is quite sour.	Sie ist ziemlich sauer.
+Leppa	Jonago
+Grows slower than Cheri and others.	Wächst langsamer als Amrena und Co.
+The smaller the Berry, the tastier.	Je kleiner die Beere, desto leckerer.
+Oran	Sinel
+A peculiar Berry with a mix of flavors.	Seltsame Beere mit Mischgeschmack.
+Berries grow in half a day.	Wächst in einem halben Tag.
+Loves sunlight. The Berry's color	Liebt Sonnenlicht. In der Sonne
+grows vivid when exposed to the sun.	wird ihre Farbe immer kräftiger.
+Lum	Prunus
+Slow to grow. If raised with loving	Wächst langsam. Mit viel Liebe
+care, it may grow two Berries.	trägt sie vielleicht zwei Beeren.
+Sitrus	Tsitru
+Closely related to Oran. The large	Eng verwandt mit Sinel. Die große
+Berry has a well-rounded flavor.	Beere schmeckt rundum ausgewogen.
+Figy	Giefe
+The Berry, which looks chewed up,	Die Beere sieht angeknabbert aus
+brims with spicy substances.	und steckt voller Schärfe.
+The Berry is said to have grown lumpy	Sie soll Beulen bekommen haben,
+to help Pokémon grip it.	damit Pokémon sie besser greifen.
+The Berry turns curvy as it grows.	Die Beere krümmt sich beim Wachsen.
+The curvier, the sweeter and tastier.	Je krummer, desto süßer.
+Aguav	Gauve
+The flower is dainty. It is rare in its	Ihre Blüte ist zierlich. Sie wächst
+ability to grow without light.	als eine der wenigen im Dunkeln.
+Iapapa	Yapa
+The Berry is very big and sour.	Die Beere ist sehr groß und sauer.
+It takes at least a day to grow.	Sie braucht mindestens einen Tag.
+Razz	Himmih
+The red Berry tastes slightly spicy.	Die rote Beere ist leicht scharf.
+It grows quickly in just four hours.	Sie wächst in nur vier Stunden.
+Bluk	Morb
+The Berry is blue on the outside, but	Die Beere ist außen blau, färbt
+it blackens the mouth when eaten.	beim Essen aber den Mund schwarz.
+This Berry was the seventh	Diese Beere wurde weltweit als
+discovered in the world. It is sweet.	siebte entdeckt. Sie ist süß.
+Wepear	Nirbe
+The flower is small and white. It has a	Die Blüte ist klein und weiß. Feine
+delicate balance of bitter and sour.	Mischung aus bitter und sauer.
+Pinap	Sanana
+Weak against wind and cold.	Verträgt weder Wind noch Kälte.
+The fruit is spicy and the skin, sour.	Frucht scharf, Schale sauer.
+Pomeg	Grana
+However much it is watered,	Egal, wie viel man gießt,
+it only grows up to six Berries.	es wachsen höchstens sechs Beeren.
+Kelpsy	Setang
+A rare variety shaped like a root.	Seltene Sorte in Wurzelform.
+Grows a very large flower.	Trägt eine sehr große Blüte.
+Loves water. Grows strong even in	Liebt Wasser. Gedeiht selbst dort,
+locations with constant rainfall.	wo es ständig regnet.
+Hondew	Honmel
+A Berry that is very valuable and	Eine sehr wertvolle und seltene
+rarely seen. It is very delicious.	Beere. Sie schmeckt köstlich.
+Grepa	Labrus
+Despite its tenderness and round	Sie ist zwar weich und rund,
+shape, the Berry is unimaginably sour.	aber unvorstellbar sauer.
+Tamato	Tamot
+The Berry is lip-bendingly spicy.	Die Beere ist höllisch scharf.
+It takes time to grow.	Sie braucht lange zum Wachsen.
+Cornn	Saim
+A Berry from an ancient era. May not	Eine Beere aus uralter Zeit. Wächst
+grow unless planted in quantity.	oft nur, wenn man viele pflanzt.
+A Berry that is widely said to have	Dieser Beere sagt man einen
+a finely balanced flavor.	fein ausgewogenen Geschmack nach.
+A rare variety that is overgrown with	Seltene Sorte, ganz mit Haaren
+hair. It is quite bitter.	bewachsen. Sie ist ziemlich bitter.
+Nomel	Tronzi
+Quite sour. Just one bite makes it	Ziemlich sauer. Nach einem Bissen
+impossible to taste for three days.	schmeckt man drei Tage nichts mehr.
+Spelon	Kiwan
+The vividly red Berry is very spicy.	Die knallrote Beere ist sehr scharf.
+Its warts secrete a spicy substance.	Auch ihre Warzen sondern Schärfe ab.
+Pamtre	Pallm
+Drifts on the sea from somewhere.	Treibt von irgendwoher übers Meer.
+It is thought to grow elsewhere.	Sie wächst wohl anderswo.
+Watmel	Wasmel
+A huge Berry, with some over 20	Eine riesige Beere, manche über
+inches discovered. Exceedingly sweet.	50 cm groß. Überaus süß.
+Bitter to even look at. It is so	Schon ihr Anblick ist bitter. Niemand
+bitter, no one has ever eaten it as is.	hat sie je pur gegessen.
+Belue	Myrtil
+It is glossy and looks delicious, but	Sie glänzt lecker, ist aber furchtbar
+it is awfully sour. Takes time to grow.	sauer. Wächst langsam.
+Occa	Koako
+Said to grow in the tropics once,	Wuchs einst wohl in den Tropen.
+it boasts an intensely hot spiciness.	Sie ist feurig scharf.
+Passho	Foepas
+Its flesh is dotted with many tiny	Winzige Bläschen im Fruchtfleisch
+bubbles that keep it afloat in water.	lassen sie auf Wasser treiben.
+Wacan	Kerzal
+Energy drawn from lightning strikes	Die Energie von Blitzen macht
+makes this Berry grow big and rich.	diese Beere groß und saftig.
+Rindo	Grindo
+This berry has a vegetable-like flavor,	Schmeckt ein wenig nach Gemüse,
+but is rich in health-promoting fiber.	steckt aber voller Ballaststoffe.
+Yache	Kiroya
+This Berry has a refreshing dry and	Schmeckt erfrischend trocken und
+sour flavor. Tastes better chilled.	sauer. Gekühlt noch besser.
+Chople	Rospel
+Contains a substance that generates	Enthält einen Stoff, der wärmt.
+heat. Can even fire up a chilly heart.	Er heizt selbst kalten Herzen ein.
+Kebia	Grarz
+Brilliant green on the outside, inside	Außen leuchtend grün, innen
+it is packed with black-colored flesh.	voller schwarzem Fruchtfleisch.
+Shuca	Schuke
+The sweet pulp has just the hint of a	Das süße Fruchtfleisch hat einen
+a hard-edged and fragrant bite to it.	Hauch von Biss und feinem Duft.
+Coba	Koba
+This Berry is said to be a cross of	Soll eine Kreuzung zweier Beeren
+two Berries blown in from far away.	sein, die der Wind herbeitrug.
+Payapa	Pyapa
+Said to sense human emotions, it swells	Soll Gefühle spüren. Sie schwillt
+roundly when a person approaches.	an, wenn sich jemand nähert.
+Tanga	Taniga
+It grows a flower at the tip that lures	Mit fransigen Blütenblättern lockt
+Bug Pokémon with its stringy petals.	sie Käfer-Pokémon an.
+Charti	Chiari
+Often used for pickles because of its	Trocken im Geschmack, daher oft
+dry flavor. Sometimes eaten raw.	eingelegt. Manche essen sie roh.
+Kasib	Zitarz
+Old superstitions say it has an odd	Dem Aberglauben nach hat sie eine
+power. A popular good-luck charm.	Kraft. Ein beliebter Glücksbringer.
+Haban	Teriro
+Less bitter if enough of this Berry	Lange eingekocht ist sie weniger
+is boiled down. Makes a good jam.	bitter und gibt gute Marmelade.
+Colbur	Burleo
+Tiny hooks on the surface latch onto	Mit winzigen Haken reist sie an
+Pokémon to reach far-off places.	Pokémon zu fernen Orten.
+Very tough with a strong flavor. It	Sehr zäh und kräftig im Geschmack.
+was used to make medicine in the past.	Früher machte man daraus Medizin.
+Chilan	Latchi
+It can be made into a whistle that	Aus ihr kann man eine Pfeife bauen,
+produces an indescribable sound.	die unbeschreiblich klingt.
+Liechi	Lydzi
+A mysterious Berry. It is rumored to	Geheimnisvoll. In ihr steckt angeblich
+contain the power of the sea.	die Macht des Meeres.
+Ganlon	Lingan
+contain the power of the land.	die Macht des Landes.
+Salac	Salka
+contain the power of the sky.	die Macht des Himmels.
+Petaya	Tahay
+contain the power of all living things.	die Macht allen Lebens.
+Apicot	Apiko
+A very mystifying Berry. No telling	Eine rätselhafte Beere. Niemand weiß,
+what may happen or how it can be used.	was sie bewirkt oder wozu sie taugt.
+Said to be a legendary Berry.	Soll eine legendäre Beere sein.
+Holding it supposedly brings joy.	Wer sie trägt, wird angeblich froh.
+Starf	Krambo
+So strong, it was abandoned at the	So stark, dass man sie am Ende der
+world's edge. Considered a mirage.	Welt zurückließ. Gilt als Trugbild.
+A completely enigmatic Berry.	Eine völlig rätselhafte Beere.
+Appears to have the power of stars.	Sie hat wohl die Macht der Sterne.
+Micle	Wunfru
+It makes other food eaten at the	Andere Speisen schmecken süß,
+same time taste sweet.	wenn man sie zusammen isst.
+Custap	Eipfel
+The flesh underneath the Custap	Unter der Schale ist das
+Berry's skin is sweet and creamy soft.	Fruchtfleisch süß und cremig weich.
+The drupelets that make up this berry	Ihre kleinen Teilfrüchte platzen im
+pop rythmically if handled roughly.	Takt, wenn man sie grob anfasst.
+Rowap	Rosel
+People once worked top-shaped pieces	Aus kreiselförmigen Stücken dieser
+of this berry free to use as toys.	Beere machte man einst Spielzeug.
+Roseli	Hibis
+In nature, they grow in wide rings	In der Natur wachsen sie in großen
+for reasons that are still unknown.	Ringen. Niemand weiß, warum.
+Kee	Aki
+A berry that is incredibly spicy at	Eine Beere, die erst höllisch scharf
+first, then extremely bitter.	und dann äußerst bitter schmeckt.
+Marnga	Tara
+Its outside is very bitter, but its	Außen ist sie sehr bitter, innen
+inside tastes like a sweet drink.	schmeckt sie wie Limonade.

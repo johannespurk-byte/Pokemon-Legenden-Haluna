@@ -1,3 +1,4 @@
+const u32 gBerryCheck_Gfx_De[] = INCGFX_U32("graphics/haluna_de/bag/check_berry.png", ".4bpp.smol");   // Haluna
 const u32 gBerryCheck_Gfx[] = INCGFX_U32("graphics/bag/check_berry.png", ".4bpp.smol");
 const u16 gBerryCheck_Pal[] = INCGFX_U16("graphics/bag/check_berry.pal", ".gbapal");
 

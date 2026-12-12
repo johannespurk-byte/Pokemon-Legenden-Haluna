@@ -1,4 +1,5 @@
 #include "global.h"
+#include "haluna_lang.h"
 #include "berry_tag_screen.h"
 #include "berry.h"
 #include "decompress.h"
@@ -177,6 +178,7 @@ static void HandleBagCursorPositionChange(s8 toMove);
 static const u8 sText_SizeSlash[] = _("SIZE /");
 static const u8 sText_FirmSlash[] = _("FIRM /");
 static const u8 sText_Var1DotVar2[] = _("{STR_VAR_1}.{STR_VAR_2}”");
+static const u8 sText_HalunaCm[] = _("{STR_VAR_1},{STR_VAR_2} cm");
 static const u8 sText_NumberVar1Var2[] = _("{NO}{STR_VAR_1} {STR_VAR_2}");
 static const u8 sText_BerryTag[] = _("BERRY TAG");
 static const u8 sText_ThreeMarks[] = _("???");
@@ -329,7 +331,7 @@ static bool8 LoadBerryTagGfx(void)
     {
     case 0:
         ResetTempTileDataBuffers();
-        DecompressAndCopyTileDataToVram(2, gBerryCheck_Gfx, 0, 0, 0);
+        DecompressAndCopyTileDataToVram(2, HALUNA_GFX(gBerryCheck_Gfx), 0, 0, 0);
         sBerryTag->gfxState++;
         break;
     case 1:
@@ -413,7 +415,7 @@ static void PrintBerryNumberAndName(void)
 {
     const struct BerryInfo *berryInfo = GetBerryInfo(sBerryTag->berryId);
     ConvertIntToDecimalStringN(gStringVar1, sBerryTag->berryId, STR_CONV_MODE_LEADING_ZEROS, 2);
-    StringCopy(gStringVar2, berryInfo->name);
+    StringCopy(gStringVar2, HalunaLang_Translate(berryInfo->name));
     StringExpandPlaceholders(gStringVar4, sText_NumberVar1Var2);
     PrintTextInBerryTagScreen(WIN_BERRY_NAME, gStringVar4, 0, 1, 0, 0);
 }
@@ -434,7 +436,16 @@ static void PrintBerrySize(void)
 
         ConvertIntToDecimalStringN(gStringVar1, inches, STR_CONV_MODE_LEFT_ALIGN, 2);
         ConvertIntToDecimalStringN(gStringVar2, fraction, STR_CONV_MODE_LEFT_ALIGN, 2);
-        StringExpandPlaceholders(gStringVar4, sText_Var1DotVar2);
+        if (HalunaLang_IsGerman())   // Haluna: centimeters, the size is stored in millimeters
+        {
+            ConvertIntToDecimalStringN(gStringVar1, berryInfo->size / 10, STR_CONV_MODE_LEFT_ALIGN, 3);
+            ConvertIntToDecimalStringN(gStringVar2, berryInfo->size % 10, STR_CONV_MODE_LEFT_ALIGN, 1);
+            StringExpandPlaceholders(gStringVar4, sText_HalunaCm);
+        }
+        else
+        {
+            StringExpandPlaceholders(gStringVar4, sText_Var1DotVar2);
+        }
         AddTextPrinterParameterized(WIN_SIZE_FIRM, FONT_NORMAL, gStringVar4, 0x28, 1, 0, NULL);
     }
     else
