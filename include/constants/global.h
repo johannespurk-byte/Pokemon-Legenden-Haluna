@@ -115,6 +115,10 @@ enum Language
 #define BAG_POKEBALLS_COUNT 16
 #define BAG_TMHM_COUNT 64
 #define BAG_BERRIES_COUNT 46
+// Haluna: kept in SaveBlock3; a slot for every item of the kind
+#define BAG_EVOLUTION_COUNT 56
+#define BAG_MEGA_STONES_COUNT 96
+#define BAG_Z_CRYSTALS_COUNT 36
 
 // Number of facilities for Ranking Hall.
 // 7 facilities for single mode + tower double mode + tower multi mode.

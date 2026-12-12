@@ -550,3 +550,22 @@ Gemalt werden die Szenen in `tools/haluna_battle/backgrounds.py`. `DEPTH_SCENES`
 das Skript schreibt daraus auch `src/data/haluna_battle_depth.h`. Regeln: Boden ab Zeile `GROUND`, alles Aufrechte
 darüber, nichts über die Grenze der obersten Ebene (`top`), höchstens 512 Kacheln.
 Prüfung: `python3 tools/haluna_test/run_trial_test.py --pilot scene`.
+
+## Beutel
+
+Jede Spielfigur hat ihre eigene Tasche: der Junge einen dunkelblauen Rucksack mit korallfarbener Klappe, das Mädchen eine
+braune Umhängetasche mit heller Klappe und Hibiskusblüte. Aus der geöffneten Tasche schaut etwas Passendes heraus
+(Trank, Ball, TM, Beere). Der Bildschirm ist lagunenblau (Junge) oder korallfarben (Mädchen).
+Taschen und Farben zeichnet `python3 tools/haluna_ui/bag.py`.
+
+Es gibt acht Fächer: Items, Pokébälle, TM & VM, Beeren, EVO-ITEMS (Steine und andere Entwicklungsitems), MEGA-STEINE
+(dazu Roter und Blauer Edelstein), Z-KRISTALLE und Basisitems. Die drei neuen liegen am Ende von `SaveBlock3`
+(`struct BagExtra`) und haben für jedes Item ihrer Art einen Platz. Beim Fortsetzen eines älteren Spielstands sortiert
+`MoveItemsToTheirPockets` (`src/item.c`) die Items aus dem ersten Fach um.
+
+## Magnayens Schnüffeln
+
+`src/haluna_sniff.c`: Über jedem versteckten Item, das auf dem Bildschirm liegt, erscheint zwölf Sekunden lang ein gelber
+Pfeil, darunter funkelt genau das richtige Feld. Wer das Item aufhebt, sieht den Pfeil verschwinden. Das Textfeld nennt die Schritte zum nächsten
+Item („2 nach rechts, 4 nach oben“), auch wenn es weiter weg auf derselben Karte liegt. Steht man davor oder darauf, sagt
+Magnayen das; sonst meldet es, dass hier nichts mehr versteckt ist. Den Pfeil zeichnet `tools/haluna_ui/sniff_mark.py`.

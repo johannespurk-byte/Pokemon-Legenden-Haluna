@@ -27,6 +27,7 @@ static void ApplyNewEncryptionKeyToAllEncryptedData(u32 encryptionKey);
 struct LoadedSaveData
 {
  /*0x0000*/ struct Bag bag;
+            struct BagExtra bagExtra;
  /*0x02E8*/ struct Mail mail[MAIL_COUNT];
 };
 
@@ -259,6 +260,7 @@ void LoadPlayerBag(void)
 
     // load player bag.
     memcpy(&gLoadedSaveData.bag, &gSaveBlock1Ptr->bag, sizeof(struct Bag));
+    gLoadedSaveData.bagExtra = gSaveBlock3Ptr->bagExtra;
 
     // load mail.
     for (i = 0; i < MAIL_COUNT; i++)
@@ -274,6 +276,7 @@ void SavePlayerBag(void)
 
     // save player bag.
     memcpy(&gSaveBlock1Ptr->bag, &gLoadedSaveData.bag, sizeof(struct Bag));
+    gSaveBlock3Ptr->bagExtra = gLoadedSaveData.bagExtra;
 
     // save mail.
     for (i = 0; i < MAIL_COUNT; i++)

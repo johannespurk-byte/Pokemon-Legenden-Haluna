@@ -7,6 +7,9 @@ enum Pocket
     POCKET_POKE_BALLS,
     POCKET_TM_HM,
     POCKET_BERRIES,
+    POCKET_EVOLUTION,    // Haluna: evolution items, Mega Stones and Z-Crystals have their own pockets
+    POCKET_MEGA_STONES,
+    POCKET_Z_CRYSTALS,
     POCKET_KEY_ITEMS,
     POCKETS_COUNT,
     POCKET_DUMMY = POCKETS_COUNT,

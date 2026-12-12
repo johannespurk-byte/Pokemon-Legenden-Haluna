@@ -254,6 +254,20 @@ struct NPCFollower
 #include "constants/items.h"
 #define ITEM_FLAGS_COUNT ((ITEMS_COUNT / 8) + ((ITEMS_COUNT % 8) ? 1 : 0))
 
+struct ItemSlot
+{
+    enum Item itemId;
+    u16 quantity;
+};
+
+// Haluna: pockets that came later. They are in SaveBlock3 because SaveBlock1 is full; older saves have zeros there.
+struct BagExtra
+{
+    struct ItemSlot evolution[BAG_EVOLUTION_COUNT];
+    struct ItemSlot megaStones[BAG_MEGA_STONES_COUNT];
+    struct ItemSlot zCrystals[BAG_Z_CRYSTALS_COUNT];
+};
+
 struct SaveBlock3
 {
 #if OW_USE_FAKE_RTC
@@ -272,6 +286,7 @@ struct SaveBlock3
 #if APRICORN_TREE_COUNT > 0
     u8 apricornTrees[NUM_APRICORN_TREE_BYTES];
 #endif
+    struct BagExtra bagExtra;   // Haluna: new fields only behind this one
 }; /* max size 1624 bytes */
 
 extern struct SaveBlock3 *gSaveBlock3Ptr;
@@ -673,12 +688,6 @@ struct WarpData
     s8 warpId;
     //u8 padding;
     s16 x, y;
-};
-
-struct ItemSlot
-{
-    enum Item itemId;
-    u16 quantity;
 };
 
 struct Pokeblock

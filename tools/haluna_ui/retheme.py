@@ -35,9 +35,7 @@ THEME = {
     "graphics/pokedex/search_menu.pal": ([(120, 45, OCEAN)], None),
     # Party menu: open sea background, coral buttons (only the rows used by bg.bin)
     "graphics/party_menu/bg.png": ([(60, 30, OCEAN - 10), (260, 35, CORAL)], [0, 1, 2]),
-    # Bag: coral stripes, sandy item panel
-    "graphics/bag/menu_male.pal": ([(265, 45, CORAL), (40, 20, SAND)], None),
-    "graphics/bag/menu_female.pal": ([(330, 40, CORAL - 15), (265, 45, CORAL - 15), (40, 20, SAND)], None),
+    # Bag: see bag.py
     # PC boxes: beach sand background, turquoise interface
     "graphics/pokemon_storage/scrolling_bg.pal": ([(0, 30, SAND)], None),
     "graphics/pokemon_storage/scrolling_bg_move_items.pal": ([(0, 30, SAND), (120, 60, TURQUOISE)], None),

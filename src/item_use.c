@@ -319,12 +319,6 @@ void ItemUseOutOfBattle_IslandPad(u8 taskId)
     }
 }
 
-// Mightyena's sniff from the ISLAND PAD: the item finder search
-void HalunaPad_Sniff(u8 taskId)
-{
-    ItemUseOnFieldCB_Itemfinder(taskId);
-}
-
 void ItemUseOutOfBattle_Bike(u8 taskId)
 {
     s16 *data = gTasks[taskId].data;

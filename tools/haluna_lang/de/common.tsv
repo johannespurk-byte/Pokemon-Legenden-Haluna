@@ -134,3 +134,12 @@ sText_OverwriteFileA	In STAND A ist schon ein anderes\nSpiel. Soll es überschri
 sText_OverwriteFileB	In STAND B ist schon ein anderes\nSpiel. Soll es überschrieben werden?
 gText_MainMenuSaveA	{LEFT_ARROW}STAND A{RIGHT_ARROW}
 gText_MainMenuSaveB	{LEFT_ARROW}STAND B{RIGHT_ARROW}
+sText_SniffNear	MAGNAYEN wittert etwas!\nSchritte: {STR_VAR_1}.{PAUSE_UNTIL_PRESS}
+sText_SniffFar	MAGNAYEN hat eine Spur, weit weg!\nSchritte: {STR_VAR_1}.{PAUSE_UNTIL_PRESS}
+sText_SniffFront	MAGNAYEN scharrt genau hier!\nDrücke A, um das Item zu nehmen.{PAUSE_UNTIL_PRESS}
+sText_SniffOnTop	Das Item liegt genau unter dir!\nGeh 1 Schritt, dreh um, drücke A.{PAUSE_UNTIL_PRESS}
+sText_SniffNothing	MAGNAYEN schnüffelt überall …\nHier ist nichts mehr versteckt.{PAUSE_UNTIL_PRESS}
+sText_SniffLeft	{STR_VAR_2} nach links
+sText_SniffRight	{STR_VAR_2} nach rechts
+sText_SniffUp	{STR_VAR_2} nach oben
+sText_SniffDown	{STR_VAR_2} nach unten

@@ -101,6 +101,9 @@ struct ItemSlot NONNULL BagPocket_GetSlotData(struct BagPocket *pocket, u32 pock
     case POCKET_POKE_BALLS:
     case POCKET_TM_HM:
     case POCKET_BERRIES:
+    case POCKET_EVOLUTION:
+    case POCKET_MEGA_STONES:
+    case POCKET_Z_CRYSTALS:
         return BagPocket_GetSlotDataGeneric(pocket, pocketPos);
     case POCKET_DUMMY:
         return BagPocket_GetSlotDataPC(pocket, pocketPos);
@@ -124,6 +127,9 @@ void NONNULL BagPocket_SetSlotData(struct BagPocket *pocket, u32 pocketPos, stru
     case POCKET_POKE_BALLS:
     case POCKET_TM_HM:
     case POCKET_BERRIES:
+    case POCKET_EVOLUTION:
+    case POCKET_MEGA_STONES:
+    case POCKET_Z_CRYSTALS:
         BagPocket_SetSlotDataGeneric(pocket, pocketPos, newSlot);
         break;
     case POCKET_DUMMY:
@@ -164,6 +170,18 @@ void SetBagItemsPointers(void)
     gBagPockets[POCKET_BERRIES].itemSlots = gSaveBlock1Ptr->bag.berries;
     gBagPockets[POCKET_BERRIES].capacity = BAG_BERRIES_COUNT;
     gBagPockets[POCKET_BERRIES].id = POCKET_BERRIES;
+
+    gBagPockets[POCKET_EVOLUTION].itemSlots = gSaveBlock3Ptr->bagExtra.evolution;
+    gBagPockets[POCKET_EVOLUTION].capacity = BAG_EVOLUTION_COUNT;
+    gBagPockets[POCKET_EVOLUTION].id = POCKET_EVOLUTION;
+
+    gBagPockets[POCKET_MEGA_STONES].itemSlots = gSaveBlock3Ptr->bagExtra.megaStones;
+    gBagPockets[POCKET_MEGA_STONES].capacity = BAG_MEGA_STONES_COUNT;
+    gBagPockets[POCKET_MEGA_STONES].id = POCKET_MEGA_STONES;
+
+    gBagPockets[POCKET_Z_CRYSTALS].itemSlots = gSaveBlock3Ptr->bagExtra.zCrystals;
+    gBagPockets[POCKET_Z_CRYSTALS].capacity = BAG_Z_CRYSTALS_COUNT;
+    gBagPockets[POCKET_Z_CRYSTALS].id = POCKET_Z_CRYSTALS;
 }
 
 u8 *CopyItemName(enum Item itemId, u8 *dst)
@@ -558,9 +576,28 @@ void MoveItemSlotInPC(struct ItemSlot *itemSlots, u32 from, u32 to)
     return BagPocket_MoveItemSlot(&dummyPocket, from, to);
 }
 
+// Haluna: saves from before the pockets were split have evolution items, Mega Stones and Z-Crystals
+// among the normal items. Called when a save is continued.
+void MoveItemsToTheirPockets(void)
+{
+    struct BagPocket *items = &gBagPockets[POCKET_ITEMS];
+
+    for (u32 i = 0; i < items->capacity; i++)
+    {
+        struct ItemSlot slot = BagPocket_GetSlotData(items, i);
+        enum Pocket pocketId = GetItemPocket(slot.itemId);
+
+        if (slot.itemId != ITEM_NONE && pocketId != POCKET_ITEMS && pocketId < POCKETS_COUNT
+         && BagPocket_AddItem(&gBagPockets[pocketId], slot.itemId, slot.quantity))
+            BagPocket_SetSlotItemIdAndCount(items, i, ITEM_NONE, 0);
+    }
+    BagPocket_CompactItems(items);
+}
+
 void ClearBag(void)
 {
     CpuFastFill(0, &gSaveBlock1Ptr->bag, sizeof(struct Bag));
+    CpuFill16(0, &gSaveBlock3Ptr->bagExtra, sizeof(struct BagExtra));
 }
 
 static inline u16 NONNULL BagPocket_CountTotalItemQuantity(struct BagPocket *pocket, enum Item itemId)
