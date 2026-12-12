@@ -1,9 +1,12 @@
 // Pokemon Legenden Haluna: island power gauge.
 //
 // Every side has a gauge (0..100) that fills during battle: dealing damage fills the attacker's
-// side, taking damage fills the target's side. When it is full, one Pokemon of that side can
+// side, taking damage fills the target's side. Super effective hits and knock-outs fill it faster, and a
+// side that loses a Pokemon gets some consolation. When it is full, one Pokemon of that side can
 // unleash its ISLAND POWER once per battle: any damaging move becomes the island power move of
-// its type. This reuses the engine's Z-Move gimmick (trigger button, power, animation), but
+// its type. After the hit every type leaves the blessing of its island behind (a stat boost, a status
+// condition, weather or terrain). The user itself pays the price: its defenses fall, it loses a
+// quarter of its HP and has to rest for a turn. Both lists are the additionalEffects in moves_info.h. This reuses the engine's Z-Move gimmick (trigger button, power, animation), but
 // needs neither a Z-Crystal nor the Z-Power Ring - the gauge is the requirement.
 // The opponent side only gets a gauge in trainer battles and totem battles.
 // The gauge is drawn as a small bar next to each side's first healthbox.
@@ -12,6 +15,7 @@
 #include "battle_gimmick.h"
 #include "battle_island_power.h"
 #include "decompress.h"
+#include "dma3.h"
 #include "event_data.h"
 #include "sprite.h"
 #include "constants/battle.h"
@@ -19,14 +23,18 @@
 
 #define GAUGE_MAX       100
 #define TAG_GAUGE       0x5280
-#define GAUGE_FRAMES    11
-#define FRAME_READY     9
-#define FRAME_USED      10
+#define GAUGE_STEPS     22          // frames 0..22: the bar is filled pixel by pixel
+#define FRAME_READY     23          // and the next three: a shine runs through the full bar
+#define READY_FRAMES    4
+#define FRAME_USED      27
+#define GAUGE_FRAMES    28
+#define FRAME_SIZE      (32 * 8 / 2)
 
 static const u32 sGaugeGfx[] = INCGFX_U32("graphics/battle_interface/island_gauge.png", ".4bpp");
 static const u16 sGaugePal[] = INCGFX_U16("graphics/battle_interface/island_gauge.png", ".gbapal");
 
-static const struct SpriteSheet sGaugeSheet = {sGaugeGfx, 32 * 8 * GAUGE_FRAMES / 2, TAG_GAUGE};
+// only one frame per side is in VRAM
+static const struct SpriteSheet sGaugeSheet = {sGaugeGfx, FRAME_SIZE * NUM_BATTLE_SIDES, TAG_GAUGE};
 static const struct SpritePalette sGaugePalette = {sGaugePal, TAG_GAUGE};
 
 static const struct OamData sOam_Gauge =
@@ -79,17 +87,25 @@ static void AddGauge(enum BattlerId battler, u32 amount)
 void IslandPower_OnDamage(enum BattlerId attacker, enum BattlerId target, u32 hpLost)
 {
     u32 maxHP = gBattleMons[target].maxHP;
+    u32 bonus = 0;
+
     if (hpLost == 0 || maxHP == 0)
         return;
+    if (gBattleStruct->moveResultFlags[target] & MOVE_RESULT_SUPER_EFFECTIVE)
+        bonus += 10;
+    if (gBattleMons[target].hp == 0)
+        bonus += 10;
     if (!IsBattlerAlly(attacker, target))
-        AddGauge(attacker, min(10 + 30 * hpLost / maxHP, 40));   // about 3-4 good hits
-    AddGauge(target, min(5 + 20 * hpLost / maxHP, 25));
+        AddGauge(attacker, min(10 + 30 * hpLost / maxHP, 40) + bonus);   // about 3-4 good hits
+    AddGauge(target, min(5 + 20 * hpLost / maxHP, 25) + (gBattleMons[target].hp == 0 ? 15 : 0));
 }
 
 // ------------------------------------------------------------------ display
 
 #define sSide     data[0]
 #define sAnimTime data[1]
+#define sShown    data[2]   // what the bar shows; it glides to the real value
+#define sFrame    data[3]
 
 static u8 FirstBattlerOfSide(enum BattleSide side)
 {
@@ -122,13 +138,21 @@ static void SpriteCB_Gauge(struct Sprite *sprite)
     sprite->x2 = box->x2;
     sprite->y2 = box->y2;
 
+    sprite->sAnimTime++;
+    if (sprite->sShown < gBattleStruct->halunaIslandGauge[side])
+        sprite->sShown++;
+
     if (HasTrainerUsedGimmick(battler, GIMMICK_Z_MOVE))
         frame = FRAME_USED;
-    else if (gBattleStruct->halunaIslandGauge[side] >= GAUGE_MAX)
-        frame = ((++sprite->sAnimTime / 12) & 1) ? FRAME_READY : 8;
+    else if (sprite->sShown >= GAUGE_MAX)
+        frame = FRAME_READY + (sprite->sAnimTime / 8) % READY_FRAMES;
     else
-        frame = gBattleStruct->halunaIslandGauge[side] * 8 / GAUGE_MAX;
-    sprite->oam.tileNum = GetSpriteTileStartByTag(TAG_GAUGE) + frame * 4;
+        frame = sprite->sShown * GAUGE_STEPS / GAUGE_MAX;
+    if (sprite->sFrame != frame)
+    {
+        sprite->sFrame = frame;
+        RequestDma3Copy((const u8 *)sGaugeGfx + frame * FRAME_SIZE, (void *)(OBJ_VRAM0 + sprite->oam.tileNum * TILE_SIZE_4BPP), FRAME_SIZE, 0);
+    }
 }
 
 void IslandPower_CreateGauges(void)
@@ -147,6 +171,9 @@ void IslandPower_CreateGauges(void)
         if (id == MAX_SPRITES)
             continue;
         gSprites[id].sSide = side;
+        gSprites[id].sShown = gBattleStruct->halunaIslandGauge[side];
+        gSprites[id].sFrame = -1;
+        gSprites[id].oam.tileNum += side * 4;
         gSprites[id].invisible = TRUE;
     }
 }

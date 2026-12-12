@@ -466,6 +466,7 @@ HalunaMuschelbucht_Strandlabor_EventScript_ReceivedStarter::
 	call Common_EventScript_HalunaGetIslandPad
 	msgbox HalunaMuschelbucht_Strandlabor_Text_ShinyCharm, MSGBOX_DEFAULT
 	giveitem ITEM_SHINY_CHARM
+	call HalunaMuschelbucht_Strandlabor_EventScript_GiveExpShare
 	msgbox HalunaMuschelbucht_Strandlabor_Text_GoodLuck, MSGBOX_DEFAULT
 	goto HalunaMuschelbucht_Strandlabor_EventScript_RivalBattle
 	end
@@ -522,7 +523,18 @@ HalunaMuschelbucht_Strandlabor_EventScript_RivalLater::
 	release
 	end
 
+@ also for saves from before the Exp. Share was a present
+HalunaMuschelbucht_Strandlabor_EventScript_GiveExpShare::
+	checkitem ITEM_EXP_SHARE
+	goto_if_eq VAR_RESULT, TRUE, HalunaMuschelbucht_Strandlabor_EventScript_GiveExpShareEnd
+	msgbox HalunaMuschelbucht_Strandlabor_Text_ExpShare, MSGBOX_DEFAULT
+	giveitem ITEM_EXP_SHARE
+	setflag FLAG_HALUNA_EXP_SHARE
+HalunaMuschelbucht_Strandlabor_EventScript_GiveExpShareEnd::
+	return
+
 HalunaMuschelbucht_Strandlabor_EventScript_ProfessorAfter::
+	call HalunaMuschelbucht_Strandlabor_EventScript_GiveExpShare
 	msgbox HalunaMuschelbucht_Strandlabor_Text_After, MSGBOX_DEFAULT
 	goto HalunaDexGoals_EventScript_Professor   @ catch goals (tools/haluna_dexgoals/dexgoals.py)
 
@@ -584,6 +596,13 @@ HalunaMuschelbucht_Strandlabor_Text_ShinyCharm:
 	.string "And this is the SHINY CHARM.\p"
 	.string "With it, you'll meet shiny Pokémon more\n"
 	.string "often. Take good care of it!$"
+
+HalunaMuschelbucht_Strandlabor_Text_ExpShare:
+	.string "Here, take the EXP. SHARE, too.\p"
+	.string "It is switched on: your whole team\n"
+	.string "gains Exp. Points in every battle.\p"
+	.string "Use it in the BAG to switch it off\n"
+	.string "or on again.$"
 
 HalunaMuschelbucht_Strandlabor_Text_GoodLuck:
 	.string "Pokémon roam freely here. Some flee,\n"

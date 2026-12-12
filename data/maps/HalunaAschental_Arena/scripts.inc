@@ -141,8 +141,8 @@ HalunaAschental_Arena_Text_TimDefeat:
 	.string "Lost in the sand…$"
 
 HalunaAschental_Arena_Text_TimPost:
-	.string "Trapinch dig pitfalls. Watch where you\n"
-	.string "step!$"
+	.string "Wurmi digs tunnels under the sand.\n"
+	.string "Watch where you step!$"
 
 HalunaAschental_Arena_EventScript_LeaderWait::
 	msgbox HalunaAschental_Arena_Text_LeaderWait, MSGBOX_NPC

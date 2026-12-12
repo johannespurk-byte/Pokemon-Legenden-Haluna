@@ -350,7 +350,8 @@ static const u8 sText_QuestDone[] = _("DONE");
 
 static const u8 *const sChatter[] =
 {
-    COMPOUND_STRING("Bzzt! You run by default. Hold B\nif you want to walk slowly."),
+    COMPOUND_STRING("Bzzt! Hold B to sneak! Then wild\nPOKéMON hardly notice you."),
+    COMPOUND_STRING("Bzzt! ISLAND POWER is strong! But it\ncosts HP and a turn of rest."),
     COMPOUND_STRING("Bzzt! Rustling grass? Your DEXNAV\nshows what is hiding there!"),
     COMPOUND_STRING("Bzzt! The POKé VIAL refills at\nevery POKéMON CENTER."),
     COMPOUND_STRING("Bzzt! Register me with SELECT in\nthe BAG. Then I'm one tap away!"),

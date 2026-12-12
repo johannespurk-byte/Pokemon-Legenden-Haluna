@@ -119,8 +119,8 @@ HalunaDuenenposten_Arena_Text_GretaDefeat:
 	.string "Sand in the gears!$"
 
 HalunaDuenenposten_Arena_Text_GretaPost:
-	.string "Minior fell from the sky. Did you know\n"
-	.string "that?$"
+	.string "Totemoa never moves when I look. But\n"
+	.string "it's always somewhere else!$"
 
 HalunaDuenenposten_Arena_Text_EmilIntro:
 	.string "I found fossils in the desert. And\n"

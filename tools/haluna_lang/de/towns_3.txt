@@ -124,7 +124,7 @@ HalunaPerlendorf_Arena_Text_BellaDefeat
 Das Ende war gar nicht süß!
 
 HalunaPerlendorf_Arena_Text_BellaPost
-Hefel riecht nach frischem Brot. Da kriege ich immer Hunger.
+Meine Lualani tanzt sofort los, wenn Curelei Blumen verteilt!
 
 HalunaPerlendorf_Arena_Text_ClaraIntro
 Unterschätze nie ein kleines Pokémon mit einem großen Hammer!
@@ -376,7 +376,7 @@ HalunaSternhafen_Arena_Text_ViktorDefeat
 Nicht dieser Zug...
 
 HalunaSternhafen_Arena_Text_ViktorPost
-Psiopatra kann Gedanken lesen. Meines liest gerade deine!
+Kadabra kann Gedanken lesen. Meines liest gerade deine!
 
 HalunaSternhafen_Arena_Text_LunaIntro
 Die Sterne sagen, dass du verlierst! Glaube ich zumindest.

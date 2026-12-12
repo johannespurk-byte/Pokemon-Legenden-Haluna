@@ -10,7 +10,7 @@ HalunaRouteTrainer_Calvin1_Text_Intro:
 	.string "too, didn't you?$"
 
 HalunaRouteTrainer_Calvin1_Text_Defeat:
-	.string "My Yungoos was too sleepy…$"
+	.string "My Mungino was too sleepy…$"
 
 HalunaRouteTrainer_Calvin1_Text_Post:
 	.string "I'm training every day now. Next time\n"
@@ -22,15 +22,15 @@ HalunaRouteTrainer_Tiana_EventScript::
 	end
 
 HalunaRouteTrainer_Tiana_Text_Intro:
-	.string "My Bounsweet smells so sweet! Want to\n"
-	.string "battle?$"
+	.string "My Leili wove me a flower lei! Want\n"
+	.string "to battle?$"
 
 HalunaRouteTrainer_Tiana_Text_Defeat:
-	.string "Oh no, it's all squished!$"
+	.string "Oh no, my lei is all squished!$"
 
 HalunaRouteTrainer_Tiana_Text_Post:
-	.string "Bounsweet smell like fruit. Wild\n"
-	.string "Pokémon love that.$"
+	.string "If a Leili sits on your doorstep,\n"
+	.string "guests will come soon!$"
 
 HalunaRouteTrainer_Pete_EventScript::
 	trainerbattle_single TRAINER_PETE, HalunaRouteTrainer_Pete_Text_Intro, HalunaRouteTrainer_Pete_Text_Defeat
@@ -124,8 +124,8 @@ HalunaRouteTrainer_Haley1_Text_Defeat:
 	.string "My sandwich is full of ash…$"
 
 HalunaRouteTrainer_Haley1_Text_Post:
-	.string "Litleo loves warm stones. It lies down\n"
-	.string "on every one.$"
+	.string "Fackli loves warm stones. It lies\n"
+	.string "down on every one.$"
 
 HalunaRouteTrainer_Marcos_EventScript::
 	trainerbattle_single TRAINER_MARCOS, HalunaRouteTrainer_Marcos_Text_Intro, HalunaRouteTrainer_Marcos_Text_Defeat
@@ -220,8 +220,8 @@ HalunaRouteTrainer_Cindy1_Text_Defeat:
 	.string "Washed away!$"
 
 HalunaRouteTrainer_Cindy1_Text_Post:
-	.string "Pyukumuku spit out their insides when\n"
-	.string "you step on them. Yuck!$"
+	.string "Wiglett vanish into the sand when you\n"
+	.string "get close. So shy!$"
 
 HalunaRouteTrainer_Jose_EventScript::
 	trainerbattle_single TRAINER_JOSE, HalunaRouteTrainer_Jose_Text_Intro, HalunaRouteTrainer_Jose_Text_Defeat
@@ -236,8 +236,8 @@ HalunaRouteTrainer_Jose_Text_Defeat:
 	.string "Squashed…$"
 
 HalunaRouteTrainer_Jose_Text_Post:
-	.string "Lurantis look like leaves. They're easy\n"
-	.string "to overlook.$"
+	.string "Fomantis look like leaves. They're\n"
+	.string "easy to overlook.$"
 
 HalunaRouteTrainer_Karen1_EventScript::
 	trainerbattle_single TRAINER_KAREN_1, HalunaRouteTrainer_Karen1_Text_Intro, HalunaRouteTrainer_Karen1_Text_Defeat
@@ -348,8 +348,8 @@ HalunaRouteTrainer_Dylan1_Text_Defeat:
 	.string "My line snapped!$"
 
 HalunaRouteTrainer_Dylan1_Text_Post:
-	.string "With a Super Rod you can even catch\n"
-	.string "Barraskewda here. Good luck!$"
+	.string "Skrelp look just like seaweed. I've\n"
+	.string "thrown back more than one!$"
 
 HalunaRouteTrainer_Maria1_EventScript::
 	trainerbattle_single TRAINER_MARIA_1, HalunaRouteTrainer_Maria1_Text_Intro, HalunaRouteTrainer_Maria1_Text_Defeat
@@ -396,8 +396,8 @@ HalunaRouteTrainer_Brandi_Text_Defeat:
 	.string "I need to train even more.$"
 
 HalunaRouteTrainer_Brandi_Text_Post:
-	.string "Krookodile is the ruler of the desert.\n"
-	.string "Respect!$"
+	.string "Duendrache is the ruler of the\n"
+	.string "desert. Respect!$"
 
 HalunaRouteTrainer_Elliot1_EventScript::
 	trainerbattle_single TRAINER_ELLIOT_1, HalunaRouteTrainer_Elliot1_Text_Intro, HalunaRouteTrainer_Elliot1_Text_Defeat
@@ -412,8 +412,8 @@ HalunaRouteTrainer_Elliot1_Text_Defeat:
 	.string "Washed away like salt in water!$"
 
 HalunaRouteTrainer_Elliot1_Text_Post:
-	.string "Garganacl is a walking mountain of salt.\n"
-	.string "Impressive!$"
+	.string "Kristoll is a walking mountain of\n"
+	.string "salt. Impressive!$"
 
 HalunaRouteTrainer_Caroline_EventScript::
 	trainerbattle_single TRAINER_CAROLINE, HalunaRouteTrainer_Caroline_Text_Intro, HalunaRouteTrainer_Caroline_Text_Defeat
@@ -444,7 +444,7 @@ HalunaRouteTrainer_Aaron_Text_Defeat:
 	.string "Shattered…$"
 
 HalunaRouteTrainer_Aaron_Text_Post:
-	.string "Cryogonal looks like a snowflake.\n"
+	.string "Frosmoth looks like a snowflake.\n"
 	.string "Dangerously beautiful.$"
 
 HalunaRouteTrainer_Perry_EventScript::
@@ -506,8 +506,8 @@ HalunaRouteTrainer_Branden_Text_Defeat:
 	.string "Shot down!$"
 
 HalunaRouteTrainer_Branden_Text_Post:
-	.string "With luck a Dratini bites here. I'm still\n"
-	.string "waiting.$"
+	.string "Mantodon is the biggest thing I ever\n"
+	.string "had on my line!$"
 
 HalunaRouteTrainer_Sawyer1_EventScript::
 	trainerbattle_single TRAINER_SAWYER_1, HalunaRouteTrainer_Sawyer1_Text_Intro, HalunaRouteTrainer_Sawyer1_Text_Defeat
@@ -579,15 +579,15 @@ HalunaRouteTrainer_Ed_EventScript::
 	end
 
 HalunaRouteTrainer_Ed_Text_Intro:
-	.string "Alomomola bring good luck! Let's see if\n"
+	.string "Honumi bring good luck! Let's see if\n"
 	.string "it's enough!$"
 
 HalunaRouteTrainer_Ed_Text_Defeat:
 	.string "My luck is gone…$"
 
 HalunaRouteTrainer_Ed_Text_Post:
-	.string "Lanturn glow in the water at night.\n"
-	.string "Beautiful!$"
+	.string "Honumi steer by the stars. I just\n"
+	.string "swim after mine!$"
 
 HalunaRouteTrainer_Declan_EventScript::
 	trainerbattle_single TRAINER_DECLAN, HalunaRouteTrainer_Declan_Text_Intro, HalunaRouteTrainer_Declan_Text_Defeat
@@ -602,8 +602,8 @@ HalunaRouteTrainer_Declan_Text_Defeat:
 	.string "The moon has hidden itself…$"
 
 HalunaRouteTrainer_Declan_Text_Post:
-	.string "Lunatone and Solrock have been\n"
-	.string "arguing for centuries. Hehehe…$"
+	.string "Sableye only wants to eat the\n"
+	.string "crystals by the lake. Hehehe…$"
 
 HalunaRouteTrainer_Zander_EventScript::
 	trainerbattle_single TRAINER_ZANDER, HalunaRouteTrainer_Zander_Text_Intro, HalunaRouteTrainer_Zander_Text_Defeat
@@ -618,8 +618,8 @@ HalunaRouteTrainer_Zander_Text_Defeat:
 	.string "My concentration is gone.$"
 
 HalunaRouteTrainer_Zander_Text_Post:
-	.string "At full moon, Clefairy dance here. I've\n"
-	.string "seen it!$"
+	.string "When the moon is full, my Lunatone\n"
+	.string "glows. I've seen it!$"
 
 HalunaRouteTrainer_Leah_EventScript::
 	trainerbattle_single TRAINER_LEAH, HalunaRouteTrainer_Leah_Text_Intro, HalunaRouteTrainer_Leah_Text_Defeat
@@ -634,8 +634,8 @@ HalunaRouteTrainer_Leah_Text_Defeat:
 	.string "I'd rather go pick flowers.$"
 
 HalunaRouteTrainer_Leah_Text_Post:
-	.string "In Bloomgrove there are Flabébé in\n"
-	.string "every color.$"
+	.string "My Lotad carries flowers on its leaf.\n"
+	.string "Right across the lake!$"
 
 HalunaRouteTrainer_Rose1_EventScript::
 	trainerbattle_single TRAINER_ROSE_1, HalunaRouteTrainer_Rose1_Text_Intro, HalunaRouteTrainer_Rose1_Text_Defeat
@@ -713,8 +713,8 @@ HalunaRouteTrainer_Foster_Text_Defeat:
 	.string "My fire has gone out.$"
 
 HalunaRouteTrainer_Foster_Text_Post:
-	.string "Heatmor look like anteaters. They love\n"
-	.string "heat!$"
+	.string "Fackelhund never gets cold. I use\n"
+	.string "mine as a campfire!$"
 
 HalunaRouteTrainer_Lola1_EventScript::
 	trainerbattle_single TRAINER_LOLA_1, HalunaRouteTrainer_Lola1_Text_Intro, HalunaRouteTrainer_Lola1_Text_Defeat
@@ -729,8 +729,8 @@ HalunaRouteTrainer_Lola1_Text_Defeat:
 	.string "Cooled off…$"
 
 HalunaRouteTrainer_Lola1_Text_Post:
-	.string "Centiskorch is as long as a train. And\n"
-	.string "as hot as an oven.$"
+	.string "Vulkadrak breathes fire as hot as an\n"
+	.string "oven. Don't stand too close!$"
 
 HalunaRouteTrainer_Austina_EventScript::
 	trainerbattle_single TRAINER_AUSTINA, HalunaRouteTrainer_Austina_Text_Intro, HalunaRouteTrainer_Austina_Text_Defeat

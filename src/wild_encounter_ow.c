@@ -1374,6 +1374,12 @@ bool32 CanAwareOWESeePlayer(struct ObjectEvent *owe)
     enum Species speciesId = OW_SPECIES(owe);
     u32 viewDistance = OWE_GetViewDistanceFromSpecies(speciesId);
     u32 viewWidth = OWE_GetViewWidthFromSpecies(speciesId);
+
+    if (gPlayerAvatar.creeping)   // Haluna: a sneaking player is only seen from right in front
+    {
+        viewDistance = 1;
+        viewWidth = 1;
+    }
     s32 halfWidth = (viewWidth - 1) / 2;
     enum Direction direction = owe->facingDirection;
 

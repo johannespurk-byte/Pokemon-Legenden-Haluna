@@ -94,7 +94,7 @@ HalunaLianendorf_Arena_Text_JonasDefeat
 Zertrampelt...
 
 HalunaLianendorf_Arena_Text_JonasPost
-Mantidea tarnen sich als Blumen. Hast du eines entdeckt?
+Imantis tarnen sich als Blätter. Hast du meines entdeckt?
 
 HalunaLianendorf_Arena_Text_RosaIntro
 Riechst du die Blumen? Die machen so schläfrig...
@@ -227,6 +227,9 @@ Und das hier ist das INSEL-PAD. Ein ROTOM ist eingezogen und will nicht mehr rau
 
 HalunaMuschelbucht_Strandlabor_Text_ShinyCharm
 Und das hier ist der SCHILLERPIN.\pMit ihm triffst du öfter schillernde Pokémon. Pass gut darauf auf!
+
+HalunaMuschelbucht_Strandlabor_Text_ExpShare
+Und hier ist noch der EP-TEILER.\pEr ist schon eingeschaltet: Dein ganzes Team bekommt in jedem Kampf Erfahrungspunkte.\pIm BEUTEL kannst du ihn aus- und wieder einschalten.
 
 HalunaMuschelbucht_Strandlabor_Text_GoodLuck
 Hier laufen die Pokémon frei herum. Manche fliehen, andere greifen an.\pNimm Route 1 nach Palmenhain. Viel Glück, {PLAYER}!

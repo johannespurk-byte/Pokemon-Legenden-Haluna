@@ -1092,6 +1092,7 @@ HalunaMuschelbucht_Strandlabor_EventScript_Professor::
 	call Common_EventScript_HalunaGetIslandPad
 	msgbox HalunaMuschelbucht_Strandlabor_Text_ShinyCharm, MSGBOX_DEFAULT
 	giveitem ITEM_SHINY_CHARM
+	call HalunaMuschelbucht_Strandlabor_EventScript_GiveExpShare
 	msgbox HalunaMuschelbucht_Strandlabor_Text_GoodLuck, MSGBOX_DEFAULT
 	goto HalunaMuschelbucht_Strandlabor_EventScript_RivalBattle
 	end
@@ -1148,7 +1149,18 @@ HalunaMuschelbucht_Strandlabor_EventScript_RivalLater::
 	release
 	end
 
+@ also for saves from before the Exp. Share was a present
+HalunaMuschelbucht_Strandlabor_EventScript_GiveExpShare::
+	checkitem ITEM_EXP_SHARE
+	goto_if_eq VAR_RESULT, TRUE, HalunaMuschelbucht_Strandlabor_EventScript_GiveExpShareEnd
+	msgbox HalunaMuschelbucht_Strandlabor_Text_ExpShare, MSGBOX_DEFAULT
+	giveitem ITEM_EXP_SHARE
+	setflag FLAG_HALUNA_EXP_SHARE
+HalunaMuschelbucht_Strandlabor_EventScript_GiveExpShareEnd::
+	return
+
 HalunaMuschelbucht_Strandlabor_EventScript_ProfessorAfter::
+	call HalunaMuschelbucht_Strandlabor_EventScript_GiveExpShare
 	msgbox HalunaMuschelbucht_Strandlabor_Text_After, MSGBOX_DEFAULT
 	goto HalunaDexGoals_EventScript_Professor   @ catch goals (tools/haluna_dexgoals/dexgoals.py)
 
@@ -1210,6 +1222,13 @@ HalunaMuschelbucht_Strandlabor_Text_ShinyCharm:
 	.string "And this is the SHINY CHARM.\\p"
 	.string "With it, you'll meet shiny Pokémon more\\n"
 	.string "often. Take good care of it!$"
+
+HalunaMuschelbucht_Strandlabor_Text_ExpShare:
+	.string "Here, take the EXP. SHARE, too.\\p"
+	.string "It is switched on: your whole team\\n"
+	.string "gains Exp. Points in every battle.\\p"
+	.string "Use it in the BAG to switch it off\\n"
+	.string "or on again.$"
 
 HalunaMuschelbucht_Strandlabor_Text_GoodLuck:
 	.string "Pokémon roam freely here. Some flee,\\n"
@@ -4703,8 +4722,8 @@ HalunaAschental_Arena_Text_TimDefeat:
 	.string "Lost in the sand…$"
 
 HalunaAschental_Arena_Text_TimPost:
-	.string "Trapinch dig pitfalls. Watch where you\\n"
-	.string "step!$"
+	.string "Wurmi digs tunnels under the sand.\\n"
+	.string "Watch where you step!$"
 """
 
 
@@ -4852,7 +4871,7 @@ HalunaThermalstadt_Arena_Text_LenaDefeat:
 	.string "Now I need another bath!$"
 
 HalunaThermalstadt_Arena_Text_LenaPost:
-	.string "Fennekin is so cute, right? And it\\n"
+	.string "Fackli is so cute, right? And it\\n"
 	.string "doesn't bite. Usually.$"
 
 HalunaThermalstadt_Arena_Text_KarlIntro:
@@ -5004,8 +5023,8 @@ HalunaFallhoehe_Arena_Text_TobiDefeat:
 	.string "Tent packed up…$"
 
 HalunaFallhoehe_Arena_Text_TobiPost:
-	.string "Fletchling will become a really strong\\n"
-	.string "Pokémon one day!$"
+	.string "At night my Fletchinder warms the\\n"
+	.string "whole tent. So cozy!$"
 
 HalunaFallhoehe_Arena_Text_MiraIntro:
 	.string "My umbrella protects me from the spray.\\n"
@@ -5015,7 +5034,8 @@ HalunaFallhoehe_Arena_Text_MiraDefeat:
 	.string "My umbrella flipped inside out!$"
 
 HalunaFallhoehe_Arena_Text_MiraPost:
-	.string "Swablu are as soft as clouds.$"
+	.string "Masquerain can't fly with wet wings.\\n"
+	.string "So I share my umbrella!$"
 """
 
 
@@ -5140,8 +5160,8 @@ HalunaLianendorf_Arena_Text_JonasDefeat:
 	.string "Trampled…$"
 
 HalunaLianendorf_Arena_Text_JonasPost:
-	.string "Lurantis disguise themselves as\\n"
-	.string "flowers. Did you spot one?$"
+	.string "Fomantis disguise themselves as\\n"
+	.string "leaves. Did you spot mine?$"
 
 HalunaLianendorf_Arena_Text_RosaIntro:
 	.string "Can you smell the flowers? They make\\n"
@@ -5300,8 +5320,8 @@ HalunaDuenenposten_Arena_Text_GretaDefeat:
 	.string "Sand in the gears!$"
 
 HalunaDuenenposten_Arena_Text_GretaPost:
-	.string "Minior fell from the sky. Did you know\\n"
-	.string "that?$"
+	.string "Totemoa never moves when I look. But\\n"
+	.string "it's always somewhere else!$"
 
 HalunaDuenenposten_Arena_Text_EmilIntro:
 	.string "I found fossils in the desert. And\\n"
@@ -5442,7 +5462,7 @@ HalunaSternhafen_Arena_Text_ViktorDefeat:
 	.string "Not that move…$"
 
 HalunaSternhafen_Arena_Text_ViktorPost:
-	.string "Espathra can read minds. Mine is\\n"
+	.string "Kadabra can read minds. Mine is\\n"
 	.string "reading yours right now!$"
 
 HalunaSternhafen_Arena_Text_LunaIntro:
@@ -5608,8 +5628,8 @@ HalunaPerlendorf_Arena_Text_BellaDefeat:
 	.string "That ending wasn't cute at all!$"
 
 HalunaPerlendorf_Arena_Text_BellaPost:
-	.string "Fidough smells like fresh bread. It\\n"
-	.string "always makes me hungry.$"
+	.string "My Lualani starts dancing as soon as\\n"
+	.string "Comfey hands out flowers!$"
 
 HalunaPerlendorf_Arena_Text_ClaraIntro:
 	.string "Never underestimate a small Pokémon\\n"

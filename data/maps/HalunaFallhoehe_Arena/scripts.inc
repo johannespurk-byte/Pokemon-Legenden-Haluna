@@ -139,8 +139,8 @@ HalunaFallhoehe_Arena_Text_TobiDefeat:
 	.string "Tent packed up…$"
 
 HalunaFallhoehe_Arena_Text_TobiPost:
-	.string "Fletchling will become a really strong\n"
-	.string "Pokémon one day!$"
+	.string "At night my Fletchinder warms the\n"
+	.string "whole tent. So cozy!$"
 
 HalunaFallhoehe_Arena_Text_MiraIntro:
 	.string "My umbrella protects me from the spray.\n"
@@ -150,7 +150,8 @@ HalunaFallhoehe_Arena_Text_MiraDefeat:
 	.string "My umbrella flipped inside out!$"
 
 HalunaFallhoehe_Arena_Text_MiraPost:
-	.string "Swablu are as soft as clouds.$"
+	.string "Masquerain can't fly with wet wings.\n"
+	.string "So I share my umbrella!$"
 
 HalunaFallhoehe_Arena_EventScript_LeaderWait::
 	msgbox HalunaFallhoehe_Arena_Text_LeaderWait, MSGBOX_NPC

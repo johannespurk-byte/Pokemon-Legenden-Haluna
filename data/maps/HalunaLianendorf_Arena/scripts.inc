@@ -109,8 +109,8 @@ HalunaLianendorf_Arena_Text_JonasDefeat:
 	.string "Trampled…$"
 
 HalunaLianendorf_Arena_Text_JonasPost:
-	.string "Lurantis disguise themselves as\n"
-	.string "flowers. Did you spot one?$"
+	.string "Fomantis disguise themselves as\n"
+	.string "leaves. Did you spot mine?$"
 
 HalunaLianendorf_Arena_Text_RosaIntro:
 	.string "Can you smell the flowers? They make\n"

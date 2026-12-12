@@ -125,7 +125,7 @@ static bool8 PlayerIsAnimActive(void);
 static bool8 PlayerCheckIfAnimFinishedOrInactive(void);
 
 static void PlayerWalkSlowStairs(enum Direction direction);
-static void UNUSED PlayerWalkSlow(enum Direction direction);
+static void PlayerWalkSlow(enum Direction direction);
 static void PlayerRunSlow(enum Direction direction);
 static void PlayerRun(enum Direction);
 static void PlayerNotOnBikeCollide(enum Direction);
@@ -896,7 +896,7 @@ static void PlayerNotOnBikeMoving(enum Direction direction, u16 heldKeys)
     gPlayerAvatar.creeping = FALSE;
     if (gPlayerAvatar.flags & PLAYER_AVATAR_FLAG_SURFING)
     {
-        if (FlagGet(DN_FLAG_SEARCHING) && (heldKeys & A_BUTTON))
+        if ((heldKeys & B_BUTTON) || (FlagGet(DN_FLAG_SEARCHING) && (heldKeys & A_BUTTON)))   // Haluna: B sneaks
         {
             gPlayerAvatar.creeping = TRUE;
             PlayerWalkSlow(direction);
@@ -910,7 +910,7 @@ static void PlayerNotOnBikeMoving(enum Direction direction, u16 heldKeys)
     }
 
     if (!(gPlayerAvatar.flags & PLAYER_AVATAR_FLAG_UNDERWATER)
-     && !(heldKeys & B_BUTTON)   // Haluna: auto-run, holding B walks
+     && !(heldKeys & B_BUTTON)   // Haluna: auto-run, holding B sneaks
      && FlagGet(FLAG_SYS_B_DASH)
      && IsRunningDisallowed(gObjectEvents[gPlayerAvatar.objectEventId].currentMetatileBehavior) == 0
      && !FollowerNPCComingThroughDoor()
@@ -924,7 +924,8 @@ static void PlayerNotOnBikeMoving(enum Direction direction, u16 heldKeys)
         gPlayerAvatar.flags |= PLAYER_AVATAR_FLAG_DASH;
         return;
     }
-    else if (FlagGet(DN_FLAG_SEARCHING) && (heldKeys & A_BUTTON))
+    else if (((heldKeys & B_BUTTON) && !(gPlayerAvatar.flags & PLAYER_AVATAR_FLAG_UNDERWATER))
+          || (FlagGet(DN_FLAG_SEARCHING) && (heldKeys & A_BUTTON)))
     {
         gPlayerAvatar.creeping = TRUE;
         PlayerWalkSlow(direction);
@@ -1262,7 +1263,7 @@ static void PlayerWalkSlowStairs(enum Direction direction)
 }
 
 // slow
-static void UNUSED PlayerWalkSlow(enum Direction direction)
+static void PlayerWalkSlow(enum Direction direction)
 {
     PlayerSetAnimId(GetWalkSlowMovementAction(direction), COPY_MOVE_WALK);
 }

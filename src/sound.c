@@ -181,9 +181,33 @@ bool8 IsNotWaitingForBGMStop(void)
     return TRUE;
 }
 
+// Haluna: receiving a Pokemon or an item makes no sound; the map music plays on.
+// The short wait stays, so that the text can be read.
+#define SILENT_FANFARE_FRAMES 90
+
+static bool32 IsSilentFanfare(u16 songNum)
+{
+    switch (songNum)
+    {
+    case MUS_OBTAIN_ITEM:
+    case MUS_OBTAIN_TMHM:
+    case MUS_OBTAIN_BERRY:
+    case MUS_RG_OBTAIN_KEY_ITEM:
+        return TRUE;
+    default:
+        return FALSE;
+    }
+}
+
 void PlayFanfareByFanfareNum(u8 fanfareNum)
 {
     u16 songNum;
+
+    if (IsSilentFanfare(sFanfares[fanfareNum].songNum))
+    {
+        sFanfareCounter = SILENT_FANFARE_FRAMES;
+        return;
+    }
     m4aMPlayStop(&gMPlayInfo_BGM);
     songNum = sFanfares[fanfareNum].songNum;
     sFanfareCounter = sFanfares[fanfareNum].duration;

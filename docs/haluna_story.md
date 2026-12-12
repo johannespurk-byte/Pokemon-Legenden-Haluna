@@ -1,6 +1,14 @@
 # Pokémon Legenden Haluna – Story
 
+![Titelbildschirm](haluna_titel.png)
+
 Die Story wird Kapitel für Kapitel eingebaut. Fortschritt steht in `VAR_HALUNA_STORY`.
+
+## Vorspann
+
+Vor dem Titelbild stellt der Vorspann die Inseln, die Starter, Jonah, die Inselkönige, die Totem-Pokémon, Team Ebbe und die Wächter vor (`src/haluna_intro.c`).
+
+![Der Vorspann](haluna_vorspann.png)
 
 ## Figuren
 
@@ -140,6 +148,18 @@ Die Kampfbilder der 39 normalen Trainer-Klassen passen dazu (`tools/haluna_chara
 | 21 (Post-Game) | Perlendorf | Finale: Selene und Perla (Lv. 78–80). Wer alle sechs Könige besiegt, erhält die „Krone aller Inseln“: Schillerpin und Meisterball. Danach sieht Selene die drei Wächter in den Sternen. 2 → 3. | gebaut |
 | 22 (Post-Game) | Korallenriff / Mondgrotte / Route 7 | „Die Inselwächter“: Nach dem Turnier sieht Selene drei Lichter in den Sternen. Die drei Wächter von Haluna warten, in beliebiger Reihenfolge: Gezeitora auf der Sandbank im Korallenriff, Selenara auf der Insel im Mondsee, Solkoa im versteckten Wüstental auf Route 7 (je Lv. 75). Abschluss der Post-Game-Story. `FLAG_HALUNA_MET_GEZEITORA` / `_SELENARA` / `_SOLKOA`. | gebaut |
 
+### Schauplätze nach dem Champion-Titel
+
+![Die Sturmflut (Kapitel 7–9)](haluna_story_flood.png)
+
+![Risse im Himmel (Kapitel 10–12)](haluna_story_rifts.png)
+
+![Himmel, Meer und Erde (Kapitel 13–15)](haluna_story_legend.png)
+
+![Die Schatzkarte (Kapitel 16–18)](haluna_story_treasure.png)
+
+![Turnier der Inselkönige (Kapitel 19–21)](haluna_story_tourney.png)
+
 ## Folgende Pokémon
 
 Das erste Pokémon im Team läuft dir in der Overworld hinterher, wie in HeartGold/SoulSilver (`OW_FOLLOWERS_ENABLED` in `include/config/overworld.h`).
@@ -200,6 +220,8 @@ Ab dem Champion-Titel bringt dich eine Empfangsdame auf dem Gipfelliga-Plateau (
 - **Rekordtafel:** zeigt die beste Serie und deine BP.
 - Variablen: `VAR_HALUNA_TREE_STREAK`, `VAR_HALUNA_TREE_BEST`, `VAR_HALUNA_TREE_BP`. Test: `python3 tools/haluna_test/run_trial_test.py --pilot tree`.
 
+![Kampfbaum: Empfang, Kampf, Tauschschalter](haluna_kampfbaum.png)
+
 ## Fangziele (Professor Marino)
 
 Nach der Starterwahl prüft Professor Marino im Strand-Labor bei jedem Gespräch, wie viele Arten du gefangen hast, und belohnt jedes erreichte Ziel. Mehrere Ziele auf einmal werden nacheinander ausgezahlt. Erzeugt von `tools/haluna_dexgoals/dexgoals.py`, Skripte in `data/scripts/haluna_dexgoals.inc`.
@@ -248,6 +270,8 @@ Haluna hat 87 eigene Pokémon:
 
 - Werte, Typen, Fähigkeiten und Pokédex-Texte (Englisch und Deutsch) stehen in `tools/haluna_mons/species2.py`. `gen_species.py` schreibt daraus die Spieldaten.
 - Im Haluna-Dex steht jede Familie zusammen, die Inselwächter stehen am Ende.
+
+![Die 50 wilden Haluna-Pokémon](haluna_wild_pokemon.png)
 
 ## Grafiken der Haluna-Pokémon
 
@@ -551,6 +575,8 @@ das Skript schreibt daraus auch `src/data/haluna_battle_depth.h`. Regeln: Boden 
 darüber, nichts über die Grenze der obersten Ebene (`top`), höchstens 512 Kacheln.
 Prüfung: `python3 tools/haluna_test/run_trial_test.py --pilot scene`.
 
+![Die acht Kampfszenen](haluna_kampfszenen.png)
+
 ## Beutel
 
 Jede Spielfigur hat ihre eigene Tasche: der Junge einen dunkelblauen Rucksack mit korallfarbener Klappe, das Mädchen eine
@@ -563,9 +589,78 @@ Es gibt acht Fächer: Items, Pokébälle, TM & VM, Beeren, EVO-ITEMS (Steine und
 (`struct BagExtra`) und haben für jedes Item ihrer Art einen Platz. Beim Fortsetzen eines älteren Spielstands sortiert
 `MoveItemsToTheirPockets` (`src/item.c`) die Items aus dem ersten Fach um.
 
+![Die acht Fächer beider Taschen](haluna_beutel.png)
+
 ## Magnayens Schnüffeln
 
 `src/haluna_sniff.c`: Über jedem versteckten Item, das auf dem Bildschirm liegt, erscheint zwölf Sekunden lang ein gelber
 Pfeil, darunter funkelt genau das richtige Feld. Wer das Item aufhebt, sieht den Pfeil verschwinden. Das Textfeld nennt die Schritte zum nächsten
 Item („2 nach rechts, 4 nach oben“), auch wenn es weiter weg auf derselben Karte liegt. Steht man davor oder darauf, sagt
 Magnayen das; sonst meldet es, dass hier nichts mehr versteckt ist. Den Pfeil zeichnet `tools/haluna_ui/sniff_mark.py`.
+
+![Magnayen zeigt das versteckte Item](haluna_schnueffeln.png)
+
+## Inselkraft
+
+Die Leiste neben dem Pokémon füllt sich im Kampf (`src/battle_island_power.c`): durch Treffer, stärker durch sehr effektive
+Attacken und Siege; auch die Seite, die ein Pokémon verliert, bekommt etwas dazu. Ist sie golden, schaltet START im
+Attackenmenü die Hibiskusblüte ein, und die nächste Attacke wird zur Inselattacke. Leiste und Blüte zeichnet
+`tools/haluna_ui/island_gauge.py`.
+
+![Leiste, Hibiskusknopf und Inselattacke](haluna_inselkraft.png)
+
+Jeder Typ bringt einen eigenen Segen mit:
+
+| Typ | Segen |
+|---|---|
+| Normal | Angriff und Sp. Angriff steigen |
+| Kampf | Angriff steigt stark |
+| Flug | Initiative steigt |
+| Gift | schwere Vergiftung |
+| Boden | Initiative des Gegners sinkt |
+| Gestein | Sandsturm |
+| Käfer | Angriff und Sp. Angriff des Gegners sinken |
+| Geist | Verteidigung des Gegners sinkt |
+| Stahl | Reflektor |
+| Feuer | Verbrennung |
+| Wasser | Regen |
+| Pflanze | Grasfeld |
+| Elektro | Paralyse |
+| Psycho | Psychofeld |
+| Eis | Hagel |
+| Drache | Angriff und Initiative steigen |
+| Unlicht | Sp. Verteidigung des Gegners sinkt |
+| Fee | Nebelfeld |
+
+Dafür zahlt immer das Pokémon, das die Inselkraft einsetzt:
+
+- Verteidigung und Sp. Verteidigung sinken um je eine Stufe.
+- Es verliert ein Viertel seiner maximalen KP durch Rückstoß und kann dabei besiegt werden.
+- Es muss in der nächsten Runde aussetzen.
+
+Trifft die Attacke nicht (zum Beispiel Geist gegen Normal), gibt es weder Segen noch Nachteile; die Leiste ist trotzdem leer.
+Segen und Preis stehen als `additionalEffects` bei den Z-Attacken in `src/data/moves_info.h`.
+
+## EP-Teiler zum Start
+
+Professor Marino gibt nach der Starterwahl auch den EP-Teiler, schon eingeschaltet: Das ganze Team bekommt in jedem Kampf
+Erfahrung. Im Beutel (Basisitems) lässt er sich aus- und wieder einschalten. Wer schon weiter ist, bekommt ihn beim nächsten
+Gespräch mit Marino (`FLAG_HALUNA_EXP_SHARE`).
+
+## Schleichen
+
+Wer B gedrückt hält, schleicht; ohne B läuft die Figur wie bisher. Wilde Pokémon auf der Karte bemerken eine schleichende
+Figur nur direkt vor sich (`CanAwareOWESeePlayer` in `src/wild_encounter_ow.c`). Das klappt auch beim Surfen.
+
+## Stille Geschenke
+
+Beim Finden oder Bekommen von Items, TMs, Beeren und Pokémon spielt keine Melodie mehr; die Musik der Karte läuft weiter
+(`IsSilentFanfare` in `src/sound.c`). Orden und Heilung klingen wie bisher.
+
+## Trainertexte und Teams
+
+Nennt ein Trainer ein Pokémon, gehört es auch zu seinem Team. Das prüft `python3 tools/haluna_trainers/check_texts.py`.
+
+## Doku als PDF
+
+`python3 tools/haluna_docs/pdf.py` macht aus dieser Datei `docs/haluna_story.pdf`, mit allen Bildern.

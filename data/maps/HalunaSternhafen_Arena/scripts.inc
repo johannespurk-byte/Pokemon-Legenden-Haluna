@@ -114,7 +114,7 @@ HalunaSternhafen_Arena_Text_ViktorDefeat:
 	.string "Not that move…$"
 
 HalunaSternhafen_Arena_Text_ViktorPost:
-	.string "Espathra can read minds. Mine is\n"
+	.string "Kadabra can read minds. Mine is\n"
 	.string "reading yours right now!$"
 
 HalunaSternhafen_Arena_Text_LunaIntro:

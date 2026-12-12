@@ -16,7 +16,7 @@ HalunaRouteTrainer_Aaron_Text_Defeat
 Zersplittert...
 
 HalunaRouteTrainer_Aaron_Text_Post
-Frigometri sieht aus wie eine Schneeflocke. Gefährlich schön.
+Mottineva sieht aus wie eine Schneeflocke. Gefährlich schön.
 
 HalunaRouteTrainer_Perry_Text_Intro
 Hehehe... Ich sehe deine Zukunft in den Kristallen...
@@ -52,7 +52,7 @@ HalunaRouteTrainer_Branden_Text_Defeat
 Abgeschossen!
 
 HalunaRouteTrainer_Branden_Text_Post
-Mit Glück beißt hier ein Dratini an. Ich warte immer noch.
+Mantodon ist das Größte, was ich je an der Angel hatte!
 
 HalunaRouteTrainer_Sawyer1_Text_Intro
 Wer zur Gipfelliga will, muss erst an mir vorbei!
@@ -91,13 +91,13 @@ HalunaRouteTrainer_Alberto_Text_Post
 In Perlendorf taucht man nach Perlen. Schau es dir an!
 
 HalunaRouteTrainer_Ed_Text_Intro
-Mamolida bringen Glück! Mal sehen, ob es reicht!
+Honumi bringen Glück! Mal sehen, ob es reicht!
 
 HalunaRouteTrainer_Ed_Text_Defeat
 Mein Glück ist weg...
 
 HalunaRouteTrainer_Ed_Text_Post
-Nachts leuchten Lanturn im Wasser. Wunderschön!
+Honumi richten sich nach den Sternen. Ich schwimme meinem einfach hinterher!
 
 HalunaRouteTrainer_Declan_Text_Intro
 Hehehe... Der Mondsee zeigt mir deine Zukunft...
@@ -106,7 +106,7 @@ HalunaRouteTrainer_Declan_Text_Defeat
 Der Mond hat sich versteckt...
 
 HalunaRouteTrainer_Declan_Text_Post
-Lunastein und Sonnfel streiten sich seit Jahrhunderten. Hehehe...
+Zobiris will nur die Kristalle am See fressen. Hehehe...
 
 HalunaRouteTrainer_Zander_Text_Intro
 Ich meditiere am Mondsee. Stör mich nicht... zu spät!
@@ -115,7 +115,7 @@ HalunaRouteTrainer_Zander_Text_Defeat
 Meine Konzentration ist weg.
 
 HalunaRouteTrainer_Zander_Text_Post
-Bei Vollmond tanzen hier Piepi. Ich habe es gesehen!
+Bei Vollmond leuchtet mein Lunastein. Ich habe es gesehen!
 
 HalunaRouteTrainer_Leah_Text_Intro
 Von hier aus riecht man schon die Blumen von Blütenhain!
@@ -124,7 +124,7 @@ HalunaRouteTrainer_Leah_Text_Defeat
 Ich gehe lieber Blumen pflücken.
 
 HalunaRouteTrainer_Leah_Text_Post
-In Blütenhain gibt es Flabébé in jeder Farbe.
+Mein Loturzel trägt Blumen auf seinem Blatt. Einmal quer über den See!
 
 HalunaRouteTrainer_Rose1_Text_Intro
 Ich schwimme jeden Morgen eine Runde um die Blüteninsel!
@@ -151,7 +151,7 @@ HalunaRouteTrainer_Dusty1_Text_Defeat
 Vom Blitz getroffen...
 
 HalunaRouteTrainer_Dusty1_Text_Post
-Voltrel lieben Gewitter. Sie fliegen mitten hinein!
+Voltrean lieben Gewitter. Sie fliegen mitten hinein!
 
 HalunaRouteTrainer_Chip_Text_Intro
 Regen beim Schwimmen? Nass werde ich sowieso!
@@ -169,7 +169,7 @@ HalunaRouteTrainer_Foster_Text_Defeat
 Mein Feuer ist erloschen.
 
 HalunaRouteTrainer_Foster_Text_Post
-Furnifraß sehen aus wie Ameisenbären. Sie lieben Hitze!
+Fackelhund wird nie kalt. Meiner ist mein Lagerfeuer!
 
 HalunaRouteTrainer_Lola1_Text_Intro
 Die Lagune ist warm, und ich bin heiß. Los geht's!
@@ -178,7 +178,7 @@ HalunaRouteTrainer_Lola1_Text_Defeat
 Abgekühlt...
 
 HalunaRouteTrainer_Lola1_Text_Post
-Infernopod ist so lang wie ein Zug. Und so heiß wie ein Ofen.
+Vulkadrak speit Feuer, heiß wie ein Ofen. Geh nicht zu nah ran!
 
 HalunaRouteTrainer_Austina_Text_Intro
 Das Wasser wird hier immer wärmer. Perfekt zum Kämpfen!

@@ -141,8 +141,11 @@ Bzzt! Gesperrt.
 =ROTOM: Bzzt! MIGHTYENA sniffs out\nhidden items for you!
 ROTOM: Bzzt! MAGNAYEN erschnüffelt versteckte Items für dich!
 
-=Bzzt! You run by default. Hold B\nif you want to walk slowly. [pad]
-Bzzt! Du rennst automatisch. Halte B gedrückt, um langsam zu gehen.
+=Bzzt! Hold B to sneak! Then wild\nPOKéMON hardly notice you. [pad]
+Bzzt! Halte B, um zu schleichen! Dann bemerken dich wilde POKéMON kaum.
+
+=Bzzt! ISLAND POWER is strong! But it\ncosts HP and a turn of rest. [pad]
+Bzzt! INSELKRAFT ist stark! Aber sie kostet KP und eine Runde Pause.
 
 =Bzzt! Rustling grass? Your DEXNAV\nshows what is hiding there! [pad]
 Bzzt! Raschelndes Gras? Dein DEXNAV zeigt, was sich dort versteckt!

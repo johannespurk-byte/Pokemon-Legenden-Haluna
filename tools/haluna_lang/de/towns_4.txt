@@ -88,7 +88,7 @@ HalunaThermalstadt_Arena_Text_LenaDefeat
 Jetzt brauche ich noch ein Bad!
 
 HalunaThermalstadt_Arena_Text_LenaPost
-Fynx ist so süß, oder? Und es beißt nicht. Meistens.
+Fackli ist so süß, oder? Und es beißt nicht. Meistens.
 
 HalunaThermalstadt_Arena_Text_KarlIntro
 Ich habe Kohle im Rucksack. Für meine Pokémon!
@@ -163,19 +163,19 @@ HalunaRouteTrainer_Calvin1_Text_Intro
 Hey! Du hast doch auch gerade dein erstes Pokémon bekommen, oder?
 
 HalunaRouteTrainer_Calvin1_Text_Defeat
-Mein Manguspektor war zu müde...
+Mein Mungino war zu müde...
 
 HalunaRouteTrainer_Calvin1_Text_Post
 Ich trainiere jetzt jeden Tag. Nächstes Mal gewinne ich!
 
 HalunaRouteTrainer_Tiana_Text_Intro
-Mein Frubberl riecht so süß! Willst du kämpfen?
+Mein Leili hat mir eine Blumenkette geflochten! Willst du kämpfen?
 
 HalunaRouteTrainer_Tiana_Text_Defeat
-Oh nein, es ist ganz zerdrückt!
+Oh nein, meine Kette ist ganz zerdrückt!
 
 HalunaRouteTrainer_Tiana_Text_Post
-Frubberl riechen nach Obst. Das lieben wilde Pokémon.
+Sitzt ein Leili vor deiner Tür, kommt bald Besuch!
 
 HalunaRouteTrainer_Pete_Text_Intro
 Schwimmen ist das beste Training! Los geht's!
@@ -223,7 +223,7 @@ HalunaRouteTrainer_Haley1_Text_Defeat
 Mein Sandwich ist voller Asche...
 
 HalunaRouteTrainer_Haley1_Text_Post
-Leufeo liebt warme Steine. Es legt sich auf jeden einzelnen.
+Fackli liebt warme Steine. Es legt sich auf jeden einzelnen.
 
 HalunaRouteTrainer_Marcos_Text_Intro
 Dieser Lavasee ist mein Zuhause! Spür die Hitze!
@@ -277,7 +277,7 @@ HalunaRouteTrainer_Cindy1_Text_Defeat
 Weggespült!
 
 HalunaRouteTrainer_Cindy1_Text_Post
-Pygraulon spucken ihr Inneres aus, wenn man auf sie tritt. Igitt!
+Schligda verschwinden im Sand, wenn man näher kommt. So schüchtern!
 
 HalunaRouteTrainer_Jose_Text_Intro
 Im Nebelwald krabbelt es überall! Meine Käfer sind die besten!
@@ -286,7 +286,7 @@ HalunaRouteTrainer_Jose_Text_Defeat
 Zerquetscht...
 
 HalunaRouteTrainer_Jose_Text_Post
-Mantidea sehen aus wie Blätter. Man übersieht sie leicht.
+Imantis sehen aus wie Blätter. Man übersieht sie leicht.
 
 HalunaRouteTrainer_Karen1_Text_Intro
 Am Teich ist es so schön. Lass uns hier kämpfen!
@@ -349,7 +349,7 @@ HalunaRouteTrainer_Dylan1_Text_Defeat
 Meine Schnur ist gerissen!
 
 HalunaRouteTrainer_Dylan1_Text_Post
-Mit einer Superangel kannst du hier sogar Barrakiefa fangen. Viel Glück!
+Algitt sehen aus wie Seetang. Ich habe schon mehr als eines zurückgeworfen!
 
 HalunaRouteTrainer_Maria1_Text_Intro
 Im Sandsturm sieht man nichts! Aber dich habe ich gesehen!
@@ -376,7 +376,7 @@ HalunaRouteTrainer_Brandi_Text_Defeat
 Ich muss noch mehr trainieren.
 
 HalunaRouteTrainer_Brandi_Text_Post
-Rabigator ist der Herrscher der Wüste. Respekt!
+Duendrache ist der Herrscher der Wüste. Respekt!
 
 HalunaRouteTrainer_Elliot1_Text_Intro
 Diese Höhle ist aus reinem Salz. Meine Pokémon auch!
@@ -385,4 +385,4 @@ HalunaRouteTrainer_Elliot1_Text_Defeat
 Aufgelöst wie Salz im Wasser!
 
 HalunaRouteTrainer_Elliot1_Text_Post
-Garganacl ist ein wandelnder Salzberg. Beeindruckend!
+Kristoll ist ein wandelnder Salzberg. Beeindruckend!

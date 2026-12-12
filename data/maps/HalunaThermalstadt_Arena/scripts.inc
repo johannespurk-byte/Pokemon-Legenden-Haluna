@@ -130,7 +130,7 @@ HalunaThermalstadt_Arena_Text_LenaDefeat:
 	.string "Now I need another bath!$"
 
 HalunaThermalstadt_Arena_Text_LenaPost:
-	.string "Fennekin is so cute, right? And it\n"
+	.string "Fackli is so cute, right? And it\n"
 	.string "doesn't bite. Usually.$"
 
 HalunaThermalstadt_Arena_Text_KarlIntro:

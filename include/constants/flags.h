@@ -472,7 +472,7 @@
 #define FLAG_REGISTERED_WALLACE              (TRAINER_REGISTERED_FLAGS_START + REMATCH_WALLACE)
 
 #define FLAG_HALUNA_MET_SELENARA             0x1AA // Haluna post-game story 6: Selenara in the Mondgrotte caught or beaten
-#define FLAG_UNUSED_0x1AB                    0x1AB // Unused Flag
+#define FLAG_HALUNA_EXP_SHARE                0x1AB // Haluna: the Exp. Share is switched on (whole team gains Exp.)
 
 #define FLAG_DEFEATED_DEOXYS                 0x1AC
 #define FLAG_BATTLED_DEOXYS                  0x1AD

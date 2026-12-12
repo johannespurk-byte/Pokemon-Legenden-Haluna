@@ -126,8 +126,8 @@ HalunaPerlendorf_Arena_Text_BellaDefeat:
 	.string "That ending wasn't cute at all!$"
 
 HalunaPerlendorf_Arena_Text_BellaPost:
-	.string "Fidough smells like fresh bread. It\n"
-	.string "always makes me hungry.$"
+	.string "My Lualani starts dancing as soon as\n"
+	.string "Comfey hands out flowers!$"
 
 HalunaPerlendorf_Arena_Text_ClaraIntro:
 	.string "Never underestimate a small Pokémon\n"

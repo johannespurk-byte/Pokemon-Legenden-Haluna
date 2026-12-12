@@ -59,7 +59,7 @@ HalunaAschental_Arena_Text_TimDefeat
 Im Sand verlaufen...
 
 HalunaAschental_Arena_Text_TimPost
-Knacklion graben Fallgruben. Pass auf, wo du hintrittst!
+Wurmi gräbt Tunnel unter dem Sand. Pass auf, wo du hintrittst!
 
 HalunaAschental_Arena_Text_Captain
 Willkommen! Ich bin Captain BALDUR.\pHier beginnt die INSELPRÜFUNG von Aschental!\pBesiege zuerst die drei Aschewanderer in dieser Halle.\pDann fordere Inselkönig SANDRO heraus.\pZum Schluss wartet das TOTEM-POKéMON am Altar!\pInselkönig SANDRO kämpft mit Boden-Pokémon.\pWasser-, Pflanzen- und Eis-Attacken helfen dir hier am meisten!
@@ -185,7 +185,7 @@ HalunaDuenenposten_Arena_Text_GretaDefeat
 Sand im Getriebe!
 
 HalunaDuenenposten_Arena_Text_GretaPost
-Meteno sind vom Himmel gefallen. Wusstest du das?
+Totemoa bewegt sich nie, wenn ich hinsehe. Aber es steht immer woanders!
 
 HalunaDuenenposten_Arena_Text_EmilIntro
 Ich habe in der Wüste Fossilien gefunden. Und sie wieder zum Leben erweckt!
@@ -281,7 +281,7 @@ HalunaFallhoehe_Arena_Text_TobiDefeat
 Zelt abgebaut...
 
 HalunaFallhoehe_Arena_Text_TobiPost
-Aus Dartiri wird eines Tages ein richtig starkes Pokémon!
+Nachts wärmt mein Dartignis das ganze Zelt. So gemütlich!
 
 HalunaFallhoehe_Arena_Text_MiraIntro
 Mein Schirm schützt mich vor der Gischt. Und vor dir!
@@ -290,7 +290,7 @@ HalunaFallhoehe_Arena_Text_MiraDefeat
 Mein Schirm hat sich umgestülpt!
 
 HalunaFallhoehe_Arena_Text_MiraPost
-Wablu sind so weich wie Wolken.
+Maskeregen kann mit nassen Flügeln nicht fliegen. Darum teile ich meinen Schirm!
 
 HalunaFallhoehe_Arena_Text_Captain
 Willkommen! Ich bin Captain AURO.\pHier beginnt die INSELPRÜFUNG von Fallhöhe!\pBesiege zuerst die drei Windreiter in dieser Halle.\pDann fordere Inselkönig FALKO heraus.\pZum Schluss wartet das TOTEM-POKéMON am Altar!\pInselkönig FALKO trainiert seine Flug-Pokémon am Wasserfall.\pElektro-, Eis- und Gesteins-Attacken holen sie vom Himmel!
