@@ -4,8 +4,8 @@ Die Story wird Kapitel für Kapitel eingebaut. Fortschritt steht in `VAR_HALUNA_
 
 ## Figuren
 
-- **Professor Marino**: Pokémon-Forscher in Muschelbucht. Er gibt den Starter. Ein braungebrannter Meeresbiologe mit Sonnenbrille im welligen Haar und kurzem Bart. Er trägt einen offenen, kurzärmeligen Laborkittel über einem Hibiskushemd, Khaki-Shorts und Sandalen.
-  - Im schattierten Gen-3-Stil (`tools/haluna_characters/marino.py`). Grundlage ist der Feldforscher-Professor des Grundspiels (`marino_base/`). Darauf kommen gebräunte Haut, dunkles Haar, Hibiskushemd mit Blüten, Sand-Shorts und eine türkise Sonnenbrille im Haar. Das gilt für das Overworld-Sprite und das Begrüßungsbild; Baukasten und `sprites.py` lassen ihn aus.
+- **Professor Marino**: Pokémon-Forscher in Muschelbucht. Er gibt den Starter. Ein schlaksiger, entspannter Inseltyp mit länglichem Gesicht, Sonnenbrille auf der Nase, kurzen Dreads und Ziegenbärtchen. Unter dem offenen, kurzärmeligen Laborkittel trägt er ein Hemd in Rot, Gelb und Grün.
+  - Im schattierten Gen-3-Stil (`tools/haluna_characters/marino.py`). Grundlage sind zwei schmale Figuren des Grundspiels (`marino_base/`), die Köpfe sind neu gezeichnet. Das gilt für das Overworld-Sprite und das Begrüßungsbild; Baukasten und `sprites.py` lassen ihn aus.
 
   ![Professor Marino](haluna_marino.png)
   - Sein Strandlabor ist ein Insellabor (`tools/haluna_ui/island_lab.py`, eigenes Tileset `haluna_lab`, Layout `LAYOUT_HALUNA_LAB`):
@@ -24,13 +24,48 @@ Die Story wird Kapitel für Kapitel eingebaut. Fortschritt steht in `VAR_HALUNA_
 - **Die Inselwächter**: die drei legendären Pokémon von Haluna. Gezeitora hütet die Gezeiten, Selenara den Mond und Solkoa die Sonne. Nach dem Turnier erwachen sie, um den neuen König zu treffen (Post-Game, Kapitel 22).
 - **Team Ebbe**: will das Meer zurückdrängen.
   - Ihr Ziel: Korallen und Salz abbauen und neues Land für eine Firmen-Insel gewinnen.
-  - Erkennungszeichen: dunkles Petrol wie nasses Watt mit Bernstein-Akzenten wie trockener Sand bei Ebbe. Die Rüpel tragen Kopftücher mit einem bernsteinfarbenen Ebbe-Zeichen, Marina hat türkises Haar unter der Kapuze, Kapitän Grauwal trägt einen dunklen Mantel. Laufbilder im schattierten Gen-3-Stil auf Basis der Schurken-Sprites des Grundspiels (`tools/haluna_characters/ebbe.py`, Vorlagen in `ebbe_base/`); die Kampfbilder färbt `battle_pics.py` um.
+  - Erkennungszeichen: dunkles Petrol wie nasses Watt mit Bernstein wie trockener Sand bei Ebbe. Die Crew ist für die Arbeit im Watt angezogen:
+    - **Rüpel:** bernsteinfarbener Südwester mit Wellenzeichen, petrolfarbene Wathose mit Hosenträgern, Gummistiefel. Er trägt eine Salzkiste, sie hat braunes Haar.
+    - **Marina:** Taucherin mit langem türkisem Haar, Taucherbrille, Neoprenanzug und bernsteinfarbener Schwimmweste.
+    - **Kapitän Grauwal:** alter Seebär mit Kapitänsmütze, grauem Vollbart, Ringelhemd und langem Mantel.
+    - **Captain Brack:** sturmgrauer Anzug mit Blitz, bernsteinfarbenes Kopftuch, Augenklappe.
+  - Kampfbilder und Laufbilder zeichnet `tools/haluna_characters/ebbe.py` im schattierten Gen-3-Stil. Die Körperhaltungen kommen von Figuren des Grundspiels (`ebbe_base/`), Köpfe, Hüte und Kleidung sind neu.
 
   ![Team Ebbe](haluna_ebbe.png)
   - Rüpel: „Ebbe-Rüpel“.
   - Admiralin: **Marina**.
   - Anführer: **Kapitän Grauwal**.
   - Abtrünniger: **Captain Brack**. Er will nach Grauwals Aufgabe nicht aufhören und ruft mit Splittern des Gezeitensteins Stürme herbei (Post-Game).
+
+### Könige, Königinnen, Top Vier und Champion
+
+Alle 13 sind im schattierten Gen-3-Stil neu gezeichnet (`tools/haluna_characters/royals.py`). Die Posen stammen aus dem Grundspiel (`royals_base/`); Haare, Kronen und Kostüme sind eigene. Kampfbild und Overworld-Figur passen zusammen. Baukasten, `battle_pics.py` und `sprites.py` lassen sie aus.
+
+| Figur | Typ | Aussehen |
+|---|---|---|
+| Koralia | Wasser | Lagunen-Pareo mit Seestern, lange korallenrote Haare, Muschelkrone |
+| Sandro | Boden | Wüstenkönig mit Turban, Bart und sandfarbenem Hemd |
+| Helios | Feuer | Flammenhaar, Jacke mit Feuersaum |
+| Falko | Flug | Flügelumhang, weiße Haare im Wind, Stirnreif mit Feder |
+| Flora | Pflanze | Blättergewand, Blütenkrone |
+| Rocco | Gestein | Steinponcho mit Webband, großer Bart, rotes Kopftuch |
+| Selene | Psycho | nachtblaue Haare voller Sterne, Monddiadem |
+| Perla | Fee | Perlenkleid, Dutt, Muscheldiadem |
+| Nox | Unlicht | Nachtmantel, schwarze Mähne mit weißer Strähne |
+| Mara | Geist | blasses langes Haar, Geisterorchidee, Irrlichter |
+| Borea | Eis | Pelzkapuze, Eisanzug, weißer Schal |
+| Draco | Drache | Hörner am Stirnband, Goldtunika, Umhang |
+| Aurelia | Champion | Sonnenkrone, Weiß und Gold, türkiser Umhang |
+
+![Könige, Königinnen, Top Vier und Champion](haluna_royals.png)
+
+### Arenatrainer
+
+Die 24 Trainer der Inselprüfungen haben eigene Bilder (`tools/haluna_characters/gym_crew.py`): Arenafarben, Arena-Motiv, Blumenkette und eine passende Overworld-Figur. Je Arena gibt es eine Palette. Dieselben Trainerklassen auf den Routen bleiben unverändert.
+
+- Das Skript trägt auch die C-Tabellen und die Arenakarten ein. Nach `build_maps.py` muss es erneut laufen, weil `build_maps.py` die normalen Figuren einsetzt.
+
+![Arenatrainer](haluna_gym_crew.png)
 
 ### Inselfarben der Leute
 

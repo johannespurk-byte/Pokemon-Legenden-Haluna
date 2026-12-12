@@ -97,19 +97,6 @@ CHARACTERS = {
 # target sheets of the NPCs (9 frames, 16x32)
 NPC_SHEETS = {
     "rival": "wally",
-    "koralia": "gym_leaders/roxanne",
-    "sandro": "gym_leaders/brawly",
-    "helios": "gym_leaders/flannery",
-    "falko": "gym_leaders/winona",
-    "flora": "gym_leaders/wattson",
-    "rocco": "gym_leaders/norman",
-    "selene": "gym_leaders/tate",
-    "perla": "gym_leaders/juan",
-    "nox": "elite_four/sidney",
-    "mara": "elite_four/phoebe",
-    "borea": "elite_four/glacia",
-    "draco": "elite_four/drake",
-    "aurelia": "wallace",
     "marlin": "frontier_brains/tucker",
     "baldur": "frontier_brains/brandon",
     "kiana": "frontier_brains/anabel",
@@ -122,6 +109,7 @@ NPC_SHEETS = {
     "clerk": "mart_employee",
     "barista": "haluna_barista",
     "vendor": "haluna_vendor",
+    # kings, queens, Elite Four and champion are drawn by royals.py
 }
 # sheets whose graphics info only uses the three standing frames (all others: 9 frames)
 NPC_FRAMES = {"gym_leaders/" + n: 3 for n in ("roxanne", "brawly", "flannery", "winona", "wattson", "tate")}

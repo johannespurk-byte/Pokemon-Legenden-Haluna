@@ -9,7 +9,7 @@ colours as its overworld sprite. The colour role of every palette entry
 builder exactly: role = value >> 2 (1 skin, 2 hair, 3 hat, 4 top, 5 bottom), shade = value & 3.
 
 Writes the front pics (and the player's back pics, 5 frames) into the Hoenn slots that the
-Haluna characters use, and docs/haluna_battle_pics.png.
+Haluna characters use, and docs/haluna_battle_pics.png. Team Ebbe has its own pictures (ebbe.py).
 
 Run from the repository root:  python3 tools/haluna_characters/battle_pics.py
 """
@@ -32,23 +32,7 @@ FRONT = {
     "player_m": ("elio", "elio.png", None),
     "player_f": ("selene", "selene.png", None),
     "rival": ("nate", "nate.png", None),
-    "ebbe_m": ("rocket_m", "rocket_grunt_m_frlg.png", "rocket_grunt_m_frlg.pal"),
-    "ebbe_f": ("rocket_f", "rocket_grunt_f_frlg.png", "rocket_grunt_f_frlg.pal"),
-    "marina": ("aqua_f", "aqua_grunt_f.png", None),
-    "grauwal": ("giovanni", "leader_giovanni_frlg.png", "leader_giovanni_frlg.pal"),
-    "koralia": ("serena", "serena.png", None),
-    "sandro": ("lucas", "lucas.png", None),
-    "helios": ("magma_oras", "magma_grunt_m.png", None),
-    "falko": ("hilbert", "hilbert.png", None),
-    "flora": ("leaf", "leaf.png", None),
-    "rocco": ("cyrus", "cyrus.png", None),
-    "selene": ("hilda", "hilda.png", None),
-    "perla": ("dawn", "dawn.png", None),
-    "nox": ("piers", "piers.png", None),
-    "mara": ("magma_f", "magma_grunt_f.png", None),
-    "borea": ("rosa", "rosa.png", None),
-    "draco": ("maxie", "magma_leader_maxie.png", None),
-    "aurelia": ("gloria", "gloria.png", None),
+    # kings, queens, Elite Four and champion are drawn by royals.py
 }
 BACK = {
     "player_m": ("elio", "elio_back.png"),
@@ -59,10 +43,6 @@ TARGET_FRONT = {
     "player_m": ("brendan", "graphics/trainers/palettes/brendan.pal"),
     "player_f": ("may", "graphics/trainers/palettes/may.pal"),
     "rival": ("brendan_rs", "graphics/trainers/palettes/brendan_rs.pal"),
-    "ebbe_m": ("aqua_grunt_m", None),
-    "ebbe_f": ("aqua_grunt_f", None),
-    "marina": ("aqua_admin_f", None),
-    "grauwal": ("aqua_leader_archie", None),
     "koralia": ("leader_roxanne", None),
     "sandro": ("leader_brawly", None),
     "helios": ("leader_flannery", None),

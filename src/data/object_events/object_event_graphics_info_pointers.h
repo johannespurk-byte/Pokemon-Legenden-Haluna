@@ -403,6 +403,30 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_ApricornTre
 
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_HalunaItem;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_HalunaBarista;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_GymJannik;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_GymLotta;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_GymBernd;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_GymHugo;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_GymElla;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_GymTim;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_GymFinn;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_GymLena;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_GymKarl;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_GymPaul;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_GymTobi;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_GymMira;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_GymJonas;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_GymRosa;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_GymLukas;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_GymOda;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_GymGreta;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_GymEmil;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_GymViktor;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_GymLuna;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_GymIris;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_GymAmelie;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_GymBella;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_GymClara;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_HalunaVendor;
 const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM_OBJ_EVENT_GFX] = {
     [OBJ_EVENT_GFX_BRENDAN_NORMAL] =           &gObjectEventGraphicsInfo_BrendanNormal,
@@ -796,6 +820,30 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
 #endif // IS_FRLG
     [OBJ_EVENT_GFX_HALUNA_ITEM]              = &gObjectEventGraphicsInfo_HalunaItem,
     [OBJ_EVENT_GFX_HALUNA_BARISTA]           = &gObjectEventGraphicsInfo_HalunaBarista,
+    [OBJ_EVENT_GFX_GYM_JANNIK] = &gObjectEventGraphicsInfo_GymJannik,
+    [OBJ_EVENT_GFX_GYM_LOTTA] = &gObjectEventGraphicsInfo_GymLotta,
+    [OBJ_EVENT_GFX_GYM_BERND] = &gObjectEventGraphicsInfo_GymBernd,
+    [OBJ_EVENT_GFX_GYM_HUGO] = &gObjectEventGraphicsInfo_GymHugo,
+    [OBJ_EVENT_GFX_GYM_ELLA] = &gObjectEventGraphicsInfo_GymElla,
+    [OBJ_EVENT_GFX_GYM_TIM] = &gObjectEventGraphicsInfo_GymTim,
+    [OBJ_EVENT_GFX_GYM_FINN] = &gObjectEventGraphicsInfo_GymFinn,
+    [OBJ_EVENT_GFX_GYM_LENA] = &gObjectEventGraphicsInfo_GymLena,
+    [OBJ_EVENT_GFX_GYM_KARL] = &gObjectEventGraphicsInfo_GymKarl,
+    [OBJ_EVENT_GFX_GYM_PAUL] = &gObjectEventGraphicsInfo_GymPaul,
+    [OBJ_EVENT_GFX_GYM_TOBI] = &gObjectEventGraphicsInfo_GymTobi,
+    [OBJ_EVENT_GFX_GYM_MIRA] = &gObjectEventGraphicsInfo_GymMira,
+    [OBJ_EVENT_GFX_GYM_JONAS] = &gObjectEventGraphicsInfo_GymJonas,
+    [OBJ_EVENT_GFX_GYM_ROSA] = &gObjectEventGraphicsInfo_GymRosa,
+    [OBJ_EVENT_GFX_GYM_LUKAS] = &gObjectEventGraphicsInfo_GymLukas,
+    [OBJ_EVENT_GFX_GYM_ODA] = &gObjectEventGraphicsInfo_GymOda,
+    [OBJ_EVENT_GFX_GYM_GRETA] = &gObjectEventGraphicsInfo_GymGreta,
+    [OBJ_EVENT_GFX_GYM_EMIL] = &gObjectEventGraphicsInfo_GymEmil,
+    [OBJ_EVENT_GFX_GYM_VIKTOR] = &gObjectEventGraphicsInfo_GymViktor,
+    [OBJ_EVENT_GFX_GYM_LUNA] = &gObjectEventGraphicsInfo_GymLuna,
+    [OBJ_EVENT_GFX_GYM_IRIS] = &gObjectEventGraphicsInfo_GymIris,
+    [OBJ_EVENT_GFX_GYM_AMELIE] = &gObjectEventGraphicsInfo_GymAmelie,
+    [OBJ_EVENT_GFX_GYM_BELLA] = &gObjectEventGraphicsInfo_GymBella,
+    [OBJ_EVENT_GFX_GYM_CLARA] = &gObjectEventGraphicsInfo_GymClara,
     [OBJ_EVENT_GFX_HALUNA_VENDOR]            = &gObjectEventGraphicsInfo_HalunaVendor,
 };
 

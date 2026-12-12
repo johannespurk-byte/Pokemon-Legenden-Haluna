@@ -1356,7 +1356,7 @@ IVs: 4 HP / 4 Atk / 4 Def / 4 SpA / 4 SpD / 4 Spe
 === TRAINER_RANDALL ===
 Name: ODA
 Class: Hiker
-Pic: Hiker
+Pic: Gym Oda
 Gender: Male
 Music: Hiker
 Double Battle: No
@@ -1377,7 +1377,7 @@ IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 === TRAINER_PARKER ===
 Name: EMIL
 Class: Ruin Maniac
-Pic: Ruin Maniac
+Pic: Gym Emil
 Gender: Male
 Music: Hiker
 Double Battle: No
@@ -1758,7 +1758,7 @@ IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 === TRAINER_MARY ===
 Name: GRETA
 Class: Picnicker
-Pic: Picnicker
+Pic: Gym Greta
 Gender: Female
 Music: Girl
 Double Battle: No
@@ -2310,7 +2310,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 === TRAINER_BRIANNA ===
 Name: CLARA
 Class: Parasol Lady
-Pic: Parasol Lady
+Pic: Gym Clara
 Gender: Female
 Music: Female
 Double Battle: No
@@ -3296,7 +3296,7 @@ IVs: 4 HP / 4 Atk / 4 Def / 4 SpA / 4 SpD / 4 Spe
 === TRAINER_TAKAO ===
 Name: HUGO
 Class: Hiker
-Pic: Hiker
+Pic: Gym Hugo
 Gender: Male
 Music: Hiker
 Double Battle: No
@@ -3571,7 +3571,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 === TRAINER_SHAWN ===
 Name: JONAS
 Class: Bug Maniac
-Pic: Bug Maniac
+Pic: Gym Jonas
 Gender: Male
 Music: Suspicious
 Double Battle: No
@@ -3710,7 +3710,7 @@ IVs: 4 HP / 4 Atk / 4 Def / 4 SpA / 4 SpD / 4 Spe
 === TRAINER_COLE ===
 Name: FINN
 Class: Kindler
-Pic: Kindler
+Pic: Gym Finn
 Gender: Male
 Music: Hiker
 Double Battle: No
@@ -3748,7 +3748,7 @@ IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 === TRAINER_AXLE ===
 Name: KARL
 Class: Hiker
-Pic: Hiker
+Pic: Gym Karl
 Gender: Male
 Music: Hiker
 Double Battle: No
@@ -4316,7 +4316,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 === TRAINER_PRESTON ===
 Name: VIKTOR
 Class: Psychic
-Pic: Psychic M
+Pic: Gym Viktor
 Gender: Male
 Music: Intense
 Double Battle: No
@@ -4509,7 +4509,7 @@ IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 === TRAINER_SAMANTHA ===
 Name: IRIS
 Class: Hex Maniac
-Pic: Hex Maniac
+Pic: Gym Iris
 Gender: Female
 Music: Suspicious
 Double Battle: No
@@ -4530,7 +4530,7 @@ IVs: 19 HP / 19 Atk / 19 Def / 19 SpA / 19 SpD / 19 Spe
 === TRAINER_MAURA ===
 Name: LUNA
 Class: Psychic
-Pic: Psychic F
+Pic: Gym Luna
 Gender: Female
 Music: Intense
 Double Battle: No
@@ -6090,7 +6090,7 @@ IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 === TRAINER_JOSH ===
 Name: JANNIK
 Class: Sailor
-Pic: Sailor
+Pic: Gym Jannik
 Gender: Male
 Music: Male
 Double Battle: No
@@ -6111,7 +6111,7 @@ IVs: 13 HP / 13 Atk / 13 Def / 13 SpA / 13 SpD / 13 Spe
 === TRAINER_TOMMY ===
 Name: LOTTA
 Class: Tuber F
-Pic: Tuber F
+Pic: Gym Lotta
 Gender: Female
 Music: Girl
 Double Battle: No
@@ -6149,7 +6149,7 @@ IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 === TRAINER_BEN ===
 Name: LUKAS
 Class: Pkmn Ranger
-Pic: Pokemon Ranger M
+Pic: Gym Lukas
 Gender: Male
 Music: Cool
 Double Battle: No
@@ -7499,7 +7499,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 === TRAINER_JARED ===
 Name: PAUL
 Class: Bird Keeper
-Pic: Bird Keeper
+Pic: Gym Paul
 Gender: Male
 Music: Cool
 Double Battle: No
@@ -7994,7 +7994,7 @@ IVs: 4 HP / 4 Atk / 4 Def / 4 SpA / 4 SpD / 4 Spe
 === TRAINER_JOCELYN ===
 Name: ELLA
 Class: Picnicker
-Pic: Picnicker
+Pic: Gym Ella
 Gender: Female
 Music: Girl
 Double Battle: No
@@ -8015,7 +8015,7 @@ IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
 === TRAINER_LAURA ===
 Name: TIM
 Class: Camper
-Pic: Camper
+Pic: Gym Tim
 Gender: Male
 Music: Male
 Double Battle: No
@@ -10753,7 +10753,7 @@ IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 === TRAINER_MARC ===
 Name: BERND
 Class: Fisherman
-Pic: Fisherman
+Pic: Gym Bernd
 Gender: Male
 Music: Hiker
 Double Battle: No
@@ -11478,7 +11478,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 === TRAINER_ANDREA ===
 Name: AMELIE
 Class: Beauty
-Pic: Beauty
+Pic: Gym Amelie
 Gender: Female
 Music: Female
 Double Battle: No
@@ -11499,7 +11499,7 @@ IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 === TRAINER_CRISSY ===
 Name: BELLA
 Class: Lass
-Pic: Lass
+Pic: Gym Bella
 Gender: Female
 Music: Female
 Double Battle: No
@@ -12139,7 +12139,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 === TRAINER_GERALD ===
 Name: LENA
 Class: Beauty
-Pic: Beauty
+Pic: Gym Lena
 Gender: Female
 Music: Female
 Double Battle: No
@@ -12160,7 +12160,7 @@ IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
 === TRAINER_VIVIAN ===
 Name: ROSA
 Class: Aroma Lady
-Pic: Aroma Lady
+Pic: Gym Rosa
 Gender: Female
 Music: Female
 Double Battle: No
@@ -12273,7 +12273,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 === TRAINER_FLINT ===
 Name: TOBI
 Class: Camper
-Pic: Camper
+Pic: Gym Tobi
 Gender: Male
 Music: Male
 Double Battle: No
@@ -12294,7 +12294,7 @@ IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
 === TRAINER_ASHLEY ===
 Name: MIRA
 Class: Parasol Lady
-Pic: Parasol Lady
+Pic: Gym Mira
 Gender: Female
 Music: Female
 Double Battle: No

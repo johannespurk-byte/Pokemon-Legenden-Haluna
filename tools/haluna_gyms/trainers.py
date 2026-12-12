@@ -44,7 +44,9 @@ def king(n, *args, **kw):
 
 
 def trial(n, *args):
-    """trial trainer of the n-th island: always three Pokemon of the island's type, IVs 12 + n"""
+    """trial trainer of the n-th island: always three Pokemon of the island's type, IVs 12 + n;
+    the battle picture is the trainer's own one (tools/haluna_characters/gym_crew.py)"""
+    args = (*args[:2], "Gym " + args[0].title(), *args[3:])
     return trainer(*args, ai="Check Bad Move", iv=12 + n)
 
 
