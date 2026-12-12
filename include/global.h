@@ -260,6 +260,8 @@ struct ItemSlot
     u16 quantity;
 };
 
+#define MORE_REGISTERED_ITEMS 7   // Haluna: 8 items on SELECT with registeredItem
+
 // Haluna: pockets that came later. They are in SaveBlock3 because SaveBlock1 is full; older saves have zeros there.
 struct BagExtra
 {
@@ -1129,7 +1131,8 @@ struct SaveBlock1
     /*0x560*/ struct Bag bag;
     /*0x848*/ struct Pokeblock pokeblocks[POKEBLOCKS_COUNT];
 #if FREE_EXTRA_SEEN_FLAGS_SAVEBLOCK1 == FALSE
-    /*0x988*/ u8 filler1[0x34]; // Previously Dex Flags, feel free to remove.
+    /*0x988*/ u16 moreRegisteredItems[MORE_REGISTERED_ITEMS]; // Haluna: further items on SELECT, behind registeredItem (src/haluna_select.c)
+    /*0x996*/ u8 filler1[0x34 - 2 * MORE_REGISTERED_ITEMS]; // Previously Dex Flags, feel free to remove.
 #endif //FREE_EXTRA_SEEN_FLAGS_SAVEBLOCK1
     /*0x9BC*/ u16 berryBlenderRecords[3];
     /*0x9C2*/ u8 unused_9C2[2];

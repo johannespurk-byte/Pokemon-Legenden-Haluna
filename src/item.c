@@ -1,6 +1,7 @@
 #include "global.h"
 #include "haluna_lang.h"
 #include "item.h"
+#include "haluna_select.h"
 #include "berry.h"
 #include "pokeball.h"
 #include "string_util.h"
@@ -529,15 +530,7 @@ void CompactPCItems(void)
 
 void SwapRegisteredBike(void)
 {
-    switch (gSaveBlock1Ptr->registeredItem)
-    {
-    case ITEM_MACH_BIKE:
-        gSaveBlock1Ptr->registeredItem = ITEM_ACRO_BIKE;
-        break;
-    case ITEM_ACRO_BIKE:
-        gSaveBlock1Ptr->registeredItem = ITEM_MACH_BIKE;
-        break;
-    }
+    HalunaSelect_SwapBike();
 }
 
 void CompactItemsInBagPocket(enum Pocket pocketId)

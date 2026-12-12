@@ -695,7 +695,7 @@
 #define FLAG_HALUNA_SIDE_ROPE_PARCEL             0x27D // Haluna: side quest (tools/haluna_quests/sidequests.py)
 #define FLAG_HALUNA_SIDE_MUDBRAY_FOUND           0x27E // Haluna: side quest (tools/haluna_quests/sidequests.py)
 #define FLAG_HALUNA_SIDE_CORSOLA_FOUND           0x27F // Haluna: side quest (tools/haluna_quests/sidequests.py)
-#define FLAG_UNUSED_0x280  0x280 // Unused Flag
+#define FLAG_HALUNA_BOX_SET_UP                   0x280 // Haluna: the PC has the HALUNA box and the Pokémon were sorted into it
 #define FLAG_UNUSED_0x281  0x281 // Unused Flag
 #define FLAG_UNUSED_0x282  0x282 // Unused Flag
 #define FLAG_UNUSED_0x283  0x283 // Unused Flag

@@ -67,10 +67,10 @@ URZEITWALD
 WÄCHTERSCHREIN
 
 sText_PokeVialUsed [raw]
-Dein Team wurde vollständig geheilt!\nLadungen übrig: {STR_VAR_1}/{STR_VAR_2}
+Dein Team wurde vollständig geheilt!\nLadungen übrig: {STR_VAR_1}/{STR_VAR_2}{PAUSE_UNTIL_PRESS}
 
 sText_PokeVialEmpty [raw]
-Die POKé-PHIOLE ist leer.\nSie füllt sich im POKéMON-CENTER auf.
+Die POKé-PHIOLE ist leer.\nSie füllt sich im POKéMON-CENTER auf.{PAUSE_UNTIL_PRESS}
 
 sText_ItemFinderNearby [raw]
 Hm?\nDer DETEKTOR schlägt an!\pHier ist irgendwo ein Item vergraben!{PAUSE_UNTIL_PRESS}

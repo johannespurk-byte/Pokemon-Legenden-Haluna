@@ -6,7 +6,9 @@
 // Haluna: one box per region (new Pokémon are sorted in, see CopyMonToPC), the rest are EXTRA
 enum {
     HALUNA_BOX_KANTO, HALUNA_BOX_JOHTO, HALUNA_BOX_HOENN, HALUNA_BOX_SINNOH, HALUNA_BOX_UNOVA,
-    HALUNA_BOX_KALOS, HALUNA_BOX_ALOLA, HALUNA_BOX_GALAR, HALUNA_BOX_PALDEA, HALUNA_BOX_EXTRA,
+    HALUNA_BOX_KALOS, HALUNA_BOX_ALOLA, HALUNA_BOX_GALAR, HALUNA_BOX_PALDEA,
+    HALUNA_BOX_HALUNA,   // Haluna's own Pokémon (was EXTRA 1 in older saves, see HalunaBoxes_SortOldSave)
+    HALUNA_BOX_EXTRA,
 };
 #define IN_BOX_ROWS             5 // Number of rows, 6 Pokémon per row
 #define IN_BOX_COLUMNS          6 // Number of columns, 5 Pokémon per column
@@ -43,6 +45,7 @@ u8 CountPartyMons(void);
 u8 *StringCopyAndFillWithSpaces(u8 *dst, const u8 *src, u16 n);
 void ShowPokemonStorageSystemPC(void);
 void ResetPokemonStorageSystem(void);
+void HalunaBoxes_SortOldSave(void);
 s16 CompactPartySlots(void);
 u8 StorageGetCurrentBox(void);
 u32 GetBoxMonDataAt(u8 boxId, u8 boxPosition, s32 request);

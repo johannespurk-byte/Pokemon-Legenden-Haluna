@@ -179,3 +179,6 @@ Die Strömung ist viel zu stark!\nSURFER kann hier nicht eingesetzt werden...
 
 sText_PadMenuOpen [raw]
 INSEL-PAD öffnen
+
+gText_HalunaSelectFull [raw]
+SELECT ist voll. Nimm zuerst ein\nanderes Item davon weg.

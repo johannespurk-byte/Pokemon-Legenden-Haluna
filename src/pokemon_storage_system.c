@@ -1735,6 +1735,7 @@ void ResetPokemonStorageSystem(void)
             [HALUNA_BOX_ALOLA]  = COMPOUND_STRING("ALOLA"),
             [HALUNA_BOX_GALAR]  = COMPOUND_STRING("GALAR"),
             [HALUNA_BOX_PALDEA] = COMPOUND_STRING("PALDEA"),
+            [HALUNA_BOX_HALUNA] = COMPOUND_STRING("HALUNA"),
         };
         if (boxId < HALUNA_BOX_EXTRA)
         {
@@ -1749,8 +1750,107 @@ void ResetPokemonStorageSystem(void)
 
     for (boxId = 0; boxId < TOTAL_BOXES_COUNT; boxId++)
         SetBoxWallpaper(boxId, boxId % (MAX_DEFAULT_WALLPAPER + 1));
+    SetBoxWallpaper(HALUNA_BOX_HALUNA, WALLPAPER_BEACH);
 
     ResetWaldaWallpaper();
+}
+
+static void SwapBoxMons(u32 boxA, u32 posA, u32 boxB, u32 posB)
+{
+    struct BoxPokemon mon = *GetBoxedMonPtr(boxA, posA);
+
+    SetBoxMonAt(boxA, posA, GetBoxedMonPtr(boxB, posB));
+    SetBoxMonAt(boxB, posB, &mon);
+}
+
+// sort key in the HALUNA box: dex number, empty places and other Pokémon behind
+static u32 HalunaBoxKey(u32 pos)
+{
+    struct BoxPokemon *mon = GetBoxedMonPtr(HALUNA_BOX_HALUNA, pos);
+    enum Species species = GetBoxMonData(mon, MON_DATA_SPECIES);
+
+    if (species == SPECIES_NONE)
+        return 0xFFFF;
+    if (HalunaRegionBoxOf(mon) != HALUNA_BOX_HALUNA)
+        return 0xFFFE;
+    return SpeciesToNationalPokedexNum(species);
+}
+
+// Haluna: saves from before the HALUNA box have EXTRA 1 in its place and Haluna's Pokémon in other
+// boxes. Runs once when such a save is continued. Pokémon only ever swap places with another
+// Pokémon or an empty place, so none can get lost, also when all boxes are full.
+void HalunaBoxes_SortOldSave(void)
+{
+    u32 boxId, pos, i, n;
+    u8 name[BOX_NAME_LENGTH + 1];
+
+    if (FlagGet(FLAG_HALUNA_BOX_SET_UP))
+        return;
+    FlagSet(FLAG_HALUNA_BOX_SET_UP);
+
+    StringCopy(GetBoxNamePtr(HALUNA_BOX_HALUNA), COMPOUND_STRING("HALUNA"));
+    SetBoxWallpaper(HALUNA_BOX_HALUNA, WALLPAPER_BEACH);
+    for (boxId = HALUNA_BOX_EXTRA; boxId < TOTAL_BOXES_COUNT; boxId++)
+    {   // EXTRA 2 is EXTRA 1 now, names given by the player stay
+        n = boxId - HALUNA_BOX_EXTRA + 1;
+        ConvertIntToDecimalStringN(StringCopy(name, COMPOUND_STRING("EXTRA ")), n + 1, STR_CONV_MODE_LEFT_ALIGN, 1);
+        if (StringCompare(GetBoxNamePtr(boxId), name) == 0)
+            ConvertIntToDecimalStringN(StringCopy(GetBoxNamePtr(boxId), COMPOUND_STRING("EXTRA ")), n, STR_CONV_MODE_LEFT_ALIGN, 1);
+    }
+
+    // the Pokémon of the old EXTRA 1 box move to their region's box or an EXTRA box
+    for (pos = 0; pos < IN_BOX_COUNT; pos++)
+    {
+        struct BoxPokemon *mon = GetBoxedMonPtr(HALUNA_BOX_HALUNA, pos);
+        u32 target;
+        s32 spot;
+
+        if (GetBoxMonData(mon, MON_DATA_SPECIES) == SPECIES_NONE)
+            continue;
+        target = HalunaRegionBoxOf(mon);
+        if (target == HALUNA_BOX_HALUNA)
+            continue;
+        spot = GetFirstFreeBoxSpot(target);
+        for (i = HALUNA_BOX_EXTRA; spot == -1 && i < TOTAL_BOXES_COUNT; i++)
+        {
+            target = i;
+            spot = GetFirstFreeBoxSpot(i);
+        }
+        if (spot != -1)
+            SwapBoxMons(HALUNA_BOX_HALUNA, pos, target, spot);
+    }
+
+    // Haluna's Pokémon of all other boxes move in, as long as there is room
+    for (boxId = 0; boxId < TOTAL_BOXES_COUNT; boxId++)
+    {
+        if (boxId == HALUNA_BOX_HALUNA)
+            continue;
+        for (pos = 0; pos < IN_BOX_COUNT; pos++)
+        {
+            struct BoxPokemon *mon = GetBoxedMonPtr(boxId, pos);
+
+            if (GetBoxMonData(mon, MON_DATA_SPECIES) == SPECIES_NONE || HalunaRegionBoxOf(mon) != HALUNA_BOX_HALUNA)
+                continue;
+            for (n = 0, i = 1; i < IN_BOX_COUNT; i++)   // an empty place first, else one with another Pokémon
+            {
+                if (HalunaBoxKey(i) > HalunaBoxKey(n))
+                    n = i;
+            }
+            if (HalunaBoxKey(n) >= 0xFFFE)
+                SwapBoxMons(boxId, pos, HALUNA_BOX_HALUNA, n);
+        }
+    }
+
+    for (pos = 0; pos + 1 < IN_BOX_COUNT; pos++)
+    {
+        for (n = pos, i = pos + 1; i < IN_BOX_COUNT; i++)
+        {
+            if (HalunaBoxKey(i) < HalunaBoxKey(n))
+                n = i;
+        }
+        if (n != pos)
+            SwapBoxMons(HALUNA_BOX_HALUNA, pos, HALUNA_BOX_HALUNA, n);
+    }
 }
 
 

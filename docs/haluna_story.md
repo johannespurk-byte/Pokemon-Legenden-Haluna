@@ -169,6 +169,17 @@ Das erste Pokémon im Team läuft dir in der Overworld hinterher, wie in HeartGo
 - Sprich es mit A an, dann reagiert es je nach Laune und Ort.
 - Test: Alle Piloten laufen mit folgendem Pokémon. Die Wegsuche des Prüfungs-Piloten läuft durch das folgende Pokémon hindurch, wie der Spieler.
 
+## Mehrere Items auf SELECT
+
+Im Beutel lassen sich bis zu acht Basis-Items auf SELECT legen (Item wählen, „REG.“). Alle registrierten Items tragen das SELECT-Zeichen (`src/haluna_select.c`):
+
+- Liegt nur ein Item auf SELECT, wird es wie bisher sofort benutzt.
+- Liegen mehrere darauf, öffnet SELECT eine kleine Auswahl auf der Karte. A benutzt das Item, B schließt sie. Der Cursor merkt sich das zuletzt benutzte Item.
+- Sind alle acht Plätze belegt, sagt der Beutel Bescheid. Das Item aus einem alten Spielstand bleibt registriert.
+- Test: `python3 tools/haluna_test/run_trial_test.py --pilot select`.
+
+![Auswahl auf SELECT](haluna_select_menu.png)
+
 ## Insel-Pad auf SELECT
 
 Ist das Insel-Pad auf SELECT registriert, öffnet SELECT ein kleines Auswahlmenü direkt auf der Karte (`HalunaPad_OpenFieldMenu` in `src/haluna_pad.c`):
@@ -548,6 +559,15 @@ Dazu kommen elf Stücke für Trainerbegegnungen, fünf Siegesthemen, Fang, Entwi
 ## Startmenü
 
 Das Startmenü hat keinen Eintrag „BOX“ mehr. Die Boxen erreichst du über den PC im Pokémon-Center und über „PC-BOX“ im Pokémon-Menü.
+
+## HALUNA-Box im PC
+
+- Jede Region hat ihre eigene Box. Halunas eigene Pokémon (Kokolu bis Solkoa) haben die Box „HALUNA“ mit Strand-Hintergrund, zwischen PALDEA und EXTRA 1. Gefangene und abgelegte Haluna-Pokémon kommen von selbst hinein.
+- In die Box passen 30 Pokémon. Ist sie voll, gehen weitere wie bei den anderen Regionen in die EXTRA-Boxen.
+- Ältere Spielstände werden beim ersten Laden einmal umgeräumt (`HalunaBoxes_SortOldSave`): Aus EXTRA 1 wird die HALUNA-Box, deren bisherige Bewohner ziehen in ihre Regions- oder eine EXTRA-Box, und alle Haluna-Pokémon werden nach Pokédex-Nummer einsortiert. Selbst vergebene Namen der übrigen Boxen bleiben.
+- Test: `python3 tools/haluna_test/run_trial_test.py --pilot boxes`.
+
+![HALUNA-Box](haluna_box.png)
 
 ## Zwei Spielstände (STAND A und STAND B)
 

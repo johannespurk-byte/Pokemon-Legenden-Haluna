@@ -1,6 +1,7 @@
 #include "global.h"
 #include "clock.h"
 #include "new_game.h"
+#include "haluna_select.h"
 #include "random.h"
 #include "clock.h"
 #include "pokemon.h"
@@ -206,8 +207,9 @@ void NewGameInitData(void)
     gPartiesCount[B_TRAINER_PLAYER] = 0;
     ZeroPlayerPartyMons();
     ResetPokemonStorageSystem();
+    FlagSet(FLAG_HALUNA_BOX_SET_UP);
     DeactivateAllRoamers();
-    gSaveBlock1Ptr->registeredItem = ITEM_NONE;
+    HalunaSelect_Clear();
     ClearBag();
     NewGameInitPCItems();
     ClearPokeblocks();

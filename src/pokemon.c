@@ -2997,7 +2997,7 @@ u32 HalunaRegionBoxOf(struct BoxPokemon *boxMon)
     if (dexNum <= NATIONAL_DEX_ENAMORUS)
         return HALUNA_BOX_SINNOH;   // the new Hisui Pokémon (Wyrdeer ... Enamorus)
     if (dexNum >= NATIONAL_DEX_KOKOLU)
-        return HALUNA_BOX_ALOLA;    // Haluna's own Pokémon (Kokolu ... Korallon) live with the Alola ones
+        return HALUNA_BOX_HALUNA;   // Haluna's own Pokémon (Kokolu ... Solkoa)
     return HALUNA_BOX_PALDEA;
 }
 

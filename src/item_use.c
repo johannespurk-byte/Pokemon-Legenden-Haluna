@@ -274,8 +274,8 @@ void ItemUseOutOfBattle_ExpShare(u8 taskId)
 }
 
 // Pokemon Legenden Haluna: Poke Vial
-static const u8 sText_PokeVialUsed[] = _("Your team was fully healed!\nCharges left: {STR_VAR_1}/{STR_VAR_2}");
-static const u8 sText_PokeVialEmpty[] = _("The POKé VIAL is empty.\nIt refills at a POKéMON CENTER.");
+static const u8 sText_PokeVialUsed[] = _("Your team was fully healed!\nCharges left: {STR_VAR_1}/{STR_VAR_2}{PAUSE_UNTIL_PRESS}");
+static const u8 sText_PokeVialEmpty[] = _("The POKé VIAL is empty.\nIt refills at a POKéMON CENTER.{PAUSE_UNTIL_PRESS}");
 
 void ItemUseOutOfBattle_PokeVial(u8 taskId)
 {

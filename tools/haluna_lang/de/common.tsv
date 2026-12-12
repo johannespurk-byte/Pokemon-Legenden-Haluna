@@ -115,7 +115,7 @@ gText_PlayerWhatCanIDoForYou	Willkommen, {PLAYER}!\pWas kann ich für dich tun?
 gText_PokemartSign	“Ausgewählte Waren für dich!”\nPOKéMON-SUPERMARKT
 gText_PokemonCenterSign	“Neue Kraft für deine Partner!”\nPOKéMON-CENTER
 gText_SandstormIsVicious	Der Sandsturm ist zu heftig.\nWeitergehen ist unmöglich.
-gText_SelectWithoutRegisteredItem	Ein Item im BEUTEL kann auf\nSELECT gelegt werden.
+gText_SelectWithoutRegisteredItem	Items im BEUTEL können auf\nSELECT gelegt werden.
 gText_PlayerHouseBootPC	{PLAYER} schaltet den PC ein.
 gText_UnusedNicknameReceivedPokemon	Möchtest du dem erhaltenen\n{STR_VAR_2} einen Spitznamen geben?
 gText_PlayerWhitedOut	{PLAYER} hat keine kampffähigen\nPOKéMON mehr!\p{PLAYER} wird ohnmächtig!
