@@ -1,17 +1,10 @@
 HalunaLianendorf_Arena_MapScripts::
-	map_script MAP_SCRIPT_ON_TRANSITION, HalunaLianendorf_Arena_OnTransition
 	map_script MAP_SCRIPT_ON_LOAD, HalunaLianendorf_Arena_OnLoad
 	.byte 0
-
-HalunaLianendorf_Arena_OnTransition:
-	setflag FLAG_TEMP_13
-	end
 
 HalunaLianendorf_Arena_OnLoad:
 	call_if_set FLAG_HALUNA_TRIAL_5, HalunaLianendorf_Arena_EventScript_LightLeft
 	call_if_set FLAG_HALUNA_TRIAL_5, HalunaLianendorf_Arena_EventScript_LightRight
-	call_if_set FLAG_TEMP_11, HalunaLianendorf_Arena_EventScript_LightLeft
-	call_if_set FLAG_TEMP_12, HalunaLianendorf_Arena_EventScript_LightRight
 	end
 
 HalunaLianendorf_Arena_EventScript_LightLeft::
@@ -25,11 +18,9 @@ HalunaLianendorf_Arena_EventScript_LightRight::
 	return
 
 HalunaLianendorf_Arena_EventScript_Leader::
-	goto_if_not_defeated TRAINER_SHAWN, HalunaLianendorf_Arena_EventScript_LeaderWait
-	goto_if_not_defeated TRAINER_VIVIAN, HalunaLianendorf_Arena_EventScript_LeaderWait
-	goto_if_not_defeated TRAINER_BEN, HalunaLianendorf_Arena_EventScript_LeaderWait
-	trainerbattle_single TRAINER_WATTSON_1, HalunaLianendorf_Arena_Text_LeaderIntro, HalunaLianendorf_Arena_Text_LeaderDefeat, HalunaLianendorf_Arena_EventScript_LeaderBeaten, NO_MUSIC
-	goto_if_unset FLAG_DEFEATED_MAUVILLE_GYM, HalunaLianendorf_Arena_EventScript_LeaderBeaten
+	goto_if_unset FLAG_HALUNA_TRIAL_5, HalunaLianendorf_Arena_EventScript_LeaderWait
+	trainerbattle_single TRAINER_WATTSON_1, HalunaLianendorf_Arena_Text_LeaderIntro, HalunaLianendorf_Arena_Text_LeaderDefeat, HalunaLianendorf_Arena_EventScript_LeaderDefeated, NO_MUSIC
+	goto_if_unset FLAG_DEFEATED_MAUVILLE_GYM, HalunaLianendorf_Arena_EventScript_LeaderDefeated
 	goto_if_unset FLAG_RECEIVED_TM_SHOCK_WAVE, HalunaLianendorf_Arena_EventScript_GiveTM
 	msgbox HalunaLianendorf_Arena_Text_LeaderPostBattle, MSGBOX_DEFAULT
 	release
@@ -55,21 +46,6 @@ HalunaLianendorf_Arena_EventScript_GiveTM::
 	msgbox HalunaLianendorf_Arena_Text_GiftZ, MSGBOX_DEFAULT
 	giveitem ITEM_GRASSIUM_Z
 	release
-	end
-
-HalunaLianendorf_Arena_EventScript_Jonas::
-	trainerbattle_single TRAINER_SHAWN, HalunaLianendorf_Arena_Text_JonasIntro, HalunaLianendorf_Arena_Text_JonasDefeat
-	msgbox HalunaLianendorf_Arena_Text_JonasPost, MSGBOX_AUTOCLOSE
-	end
-
-HalunaLianendorf_Arena_EventScript_Rosa::
-	trainerbattle_single TRAINER_VIVIAN, HalunaLianendorf_Arena_Text_RosaIntro, HalunaLianendorf_Arena_Text_RosaDefeat
-	msgbox HalunaLianendorf_Arena_Text_RosaPost, MSGBOX_AUTOCLOSE
-	end
-
-HalunaLianendorf_Arena_EventScript_Lukas::
-	trainerbattle_single TRAINER_BEN, HalunaLianendorf_Arena_Text_LukasIntro, HalunaLianendorf_Arena_Text_LukasDefeat
-	msgbox HalunaLianendorf_Arena_Text_LukasPost, MSGBOX_AUTOCLOSE
 	end
 
 HalunaLianendorf_Arena_Text_LeaderIntro:
@@ -101,227 +77,41 @@ HalunaLianendorf_Arena_Text_LeaderPostBattle:
 	.string "Hardly any plants grow in the desert.\n"
 	.string "Take plenty of water!$"
 
-HalunaLianendorf_Arena_Text_JonasIntro:
-	.string "Everything crawls and grows here.\n"
-	.string "Wonderful!$"
-
-HalunaLianendorf_Arena_Text_JonasDefeat:
-	.string "Trampled…$"
-
-HalunaLianendorf_Arena_Text_JonasPost:
-	.string "Fomantis disguise themselves as\n"
-	.string "leaves. Did you spot mine?$"
-
-HalunaLianendorf_Arena_Text_RosaIntro:
-	.string "Can you smell the flowers? They make\n"
-	.string "you so sleepy…$"
-
-HalunaLianendorf_Arena_Text_RosaDefeat:
-	.string "Oh! You're wide awake!$"
-
-HalunaLianendorf_Arena_Text_RosaPost:
-	.string "FLORA showed me how to make herbal\n"
-	.string "tea.$"
-
-HalunaLianendorf_Arena_Text_LukasIntro:
-	.string "I protect the Mistwood! Prove that you\n"
-	.string "deserve it!$"
-
-HalunaLianendorf_Arena_Text_LukasDefeat:
-	.string "You may pass.$"
-
-HalunaLianendorf_Arena_Text_LukasPost:
-	.string "Respect nature, and nature will\n"
-	.string "respect you.$"
-
-HalunaLianendorf_Arena_EventScript_LeaderWait::
-	msgbox HalunaLianendorf_Arena_Text_LeaderWait, MSGBOX_NPC
-	end
-
-HalunaLianendorf_Arena_EventScript_LeaderBeaten::
-	msgbox HalunaLianendorf_Arena_Text_LeaderBeaten, MSGBOX_DEFAULT
-	msgbox HalunaLianendorf_Arena_Text_LeaderTorches, MSGBOX_DEFAULT
-	release
-	end
-
-@ ---- island trial: Captain MAILE ----
-HalunaLianendorf_Arena_EventScript_Captain::
-	lock
-	faceplayer
-	goto_if_set FLAG_DEFEATED_MAUVILLE_GYM, HalunaLianendorf_Arena_EventScript_CaptainAfter
-	goto_if_not_defeated TRAINER_SHAWN, HalunaLianendorf_Arena_EventScript_CaptainStart
-	goto_if_not_defeated TRAINER_VIVIAN, HalunaLianendorf_Arena_EventScript_CaptainStart
-	goto_if_not_defeated TRAINER_BEN, HalunaLianendorf_Arena_EventScript_CaptainStart
-	goto_if_not_defeated TRAINER_WATTSON_1, HalunaLianendorf_Arena_EventScript_CaptainKing
-	msgbox HalunaLianendorf_Arena_Text_CaptainTorches, MSGBOX_DEFAULT
-	msgbox HalunaLianendorf_Arena_Text_CaptainAltar, MSGBOX_DEFAULT
-	release
-	end
-
-HalunaLianendorf_Arena_EventScript_CaptainStart::
-	msgbox HalunaLianendorf_Arena_Text_Captain, MSGBOX_DEFAULT
-	msgbox HalunaLianendorf_Arena_Text_CaptainObstacle, MSGBOX_DEFAULT
-	release
-	end
-
-HalunaLianendorf_Arena_EventScript_CaptainKing::
-	msgbox HalunaLianendorf_Arena_Text_CaptainKing, MSGBOX_DEFAULT
-	release
-	end
-
-HalunaLianendorf_Arena_EventScript_CaptainAfter::
-	msgbox HalunaLianendorf_Arena_Text_CaptainAfter, MSGBOX_DEFAULT
-	release
-	end
-
-@ ---- the totem Pokemon at the altar ----
-HalunaLianendorf_Arena_EventScript_Totem::
-	lock
-	goto_if_not_defeated TRAINER_SHAWN, HalunaLianendorf_Arena_EventScript_TotemWait
-	goto_if_not_defeated TRAINER_VIVIAN, HalunaLianendorf_Arena_EventScript_TotemWait
-	goto_if_not_defeated TRAINER_BEN, HalunaLianendorf_Arena_EventScript_TotemWait
-	goto_if_not_defeated TRAINER_WATTSON_1, HalunaLianendorf_Arena_EventScript_TotemWaitKing
-	msgbox HalunaLianendorf_Arena_Text_TotemAppears, MSGBOX_DEFAULT
-	waitse
-	playmoncry SPECIES_LURANTIS, CRY_MODE_ENCOUNTER
-	delay 40
-	waitmoncry
-	setflag FLAG_HALUNA_TOTEM_BATTLE
-	settotemboost B_POSITION_OPPONENT_LEFT, 1, 1, 0, 0, 0
-	setwildbattle SPECIES_LURANTIS, 39
-	setflag FLAG_SYS_CTRL_OBJ_DELETE
-	dowildbattle
-	clearflag FLAG_SYS_CTRL_OBJ_DELETE
-	clearflag FLAG_HALUNA_TOTEM_BATTLE
-	specialvar VAR_RESULT, GetBattleOutcome
-	goto_if_eq VAR_RESULT, B_OUTCOME_PLAYER_TELEPORTED, HalunaLianendorf_Arena_EventScript_TotemStay
-	setflag FLAG_HALUNA_TRIAL_5
-	fadescreen FADE_TO_BLACK
-	removeobject VAR_LAST_TALKED
-	fadescreen FADE_FROM_BLACK
-	msgbox HalunaLianendorf_Arena_Text_TrialCleared, MSGBOX_DEFAULT
-	goto HalunaLianendorf_Arena_EventScript_LeaderDefeated
-	end
-
-HalunaLianendorf_Arena_EventScript_TotemWait::
-	msgbox HalunaLianendorf_Arena_Text_TotemWait, MSGBOX_DEFAULT
-	release
-	end
-
-HalunaLianendorf_Arena_EventScript_TotemWaitKing::
-	msgbox HalunaLianendorf_Arena_Text_TotemWaitKing, MSGBOX_DEFAULT
-	release
-	end
-
-HalunaLianendorf_Arena_EventScript_TotemStay::
-	release
-	end
-
-HalunaLianendorf_Arena_Text_Captain:
-	.string "Welcome! I'm Captain MAILE.\p"
-	.string "This is where the ISLAND TRIAL of\n"
-	.string "Vineville begins!\p"
-	.string "First, defeat the three Vine Gardeners\n"
-	.string "in this hall.\p"
-	.string "Then challenge Island Queen FLORA.\p"
-	.string "Finally, the TOTEM POKéMON awaits at\n"
-	.string "the altar!\p"
-	.string "Island Queen FLORA is the gardener of\n"
-	.string "the Mistwood.\p"
-	.string "Fire, Flying, Ice and Bug moves will make\n"
-	.string "her plants wilt!$"
-
-HalunaLianendorf_Arena_Text_CaptainKing:
-	.string "The three Vine Gardeners have been\n"
-	.string "beaten!\p"
-	.string "Now Island Queen FLORA awaits. She\n"
-	.string "battles with six Pokémon and sees\l"
-	.string "through every trick!$"
-
-HalunaLianendorf_Arena_Text_CaptainAltar:
-	.string "You defeated FLORA!\p"
-	.string "Now only the TOTEM POKéMON at the\n"
-	.string "altar is left.\p"
-	.string "Careful: an aura boosts its ATK and\n"
-	.string "DEF!\p"
-	.string "You can't run away!$"
-
-HalunaLianendorf_Arena_Text_CaptainAfter:
-	.string "You defeated FLORA! The jungle bows to\n"
-	.string "you!$"
-
-HalunaLianendorf_Arena_Text_TotemWait:
-	.string "A mighty aura hangs over the altar…\p"
-	.string "First, defeat Captain MAILE's three\n"
-	.string "Vine Gardeners!$"
-
-HalunaLianendorf_Arena_Text_TotemWaitKing:
-	.string "A mighty aura hangs over the altar…\p"
-	.string "The TOTEM POKéMON only appears once\n"
-	.string "FLORA is defeated!$"
-
-HalunaLianendorf_Arena_Text_TotemAppears:
-	.string "Petals whirl through the air…\p"
-	.string "The TOTEM POKéMON appears!$"
-
-HalunaLianendorf_Arena_Text_TrialCleared:
-	.string "The TOTEM POKéMON withdraws.\p"
-	.string "You have passed the ISLAND TRIAL of\n"
-	.string "Vineville!$"
-
-HalunaLianendorf_Arena_Text_LeaderWait:
-	.string "I'm FLORA, the Island Queen of\n"
-	.string "Vineville.\p"
-	.string "First, defeat Captain MAILE's three\n"
-	.string "Vine Gardeners. Then we'll battle!$"
-
-HalunaLianendorf_Arena_Text_LeaderBeaten:
-	.string "Strong! But your trial isn't over yet.\p"
-	.string "The TOTEM POKéMON awaits at the altar.\p"
-	.string "Defeat it, and my seal is yours!$"
-
 HalunaLianendorf_Arena_Text_GiftZ:
 	.string "Take the GRASSIUM Z too. Grass-type\n"
 	.string "moves will bloom into Z-MOVES!$"
 
-@ ---- the tiki torches at the dais: both lit -> the totem Pokemon appears ----
-HalunaLianendorf_Arena_EventScript_TorchLeft::
-	lockall
-	goto_if_set FLAG_TEMP_11, HalunaLianendorf_Arena_EventScript_TorchBurning
-	goto_if_set FLAG_HALUNA_TRIAL_5, HalunaLianendorf_Arena_EventScript_TorchBurning
-	goto_if_not_defeated TRAINER_WATTSON_1, HalunaLianendorf_Arena_EventScript_TorchCold
-	setflag FLAG_TEMP_11
-	playse SE_M_FLAME_WHEEL
-	call HalunaLianendorf_Arena_EventScript_LightLeft
-	special DrawWholeMapView
-	waitse
-	msgbox HalunaLianendorf_Arena_Text_TorchLit, MSGBOX_DEFAULT
-	goto HalunaLianendorf_Arena_EventScript_TorchCheck
+@ ---- the island trial itself is at BLOSSOM GLADE (HalunaLianendorf_Ritual) ----
+HalunaLianendorf_Arena_EventScript_LeaderWait::
+	msgbox HalunaLianendorf_Arena_Text_LeaderWait, MSGBOX_NPC
 	end
 
+HalunaLianendorf_Arena_EventScript_Guide::
+	lock
+	faceplayer
+	goto_if_set FLAG_DEFEATED_MAUVILLE_GYM, HalunaLianendorf_Arena_EventScript_GuideAfter
+	msgbox HalunaLianendorf_Arena_Text_Guide, MSGBOX_DEFAULT
+	goto_if_set FLAG_HALUNA_TRIAL_5, HalunaLianendorf_Arena_EventScript_GuideKing
+	msgbox HalunaLianendorf_Arena_Text_GuideTrial, MSGBOX_DEFAULT
+	release
+	end
+
+HalunaLianendorf_Arena_EventScript_GuideKing::
+	msgbox HalunaLianendorf_Arena_Text_GuideKing, MSGBOX_DEFAULT
+	msgbox HalunaLianendorf_Arena_Text_GuideHint, MSGBOX_DEFAULT
+	release
+	end
+
+HalunaLianendorf_Arena_EventScript_GuideAfter::
+	msgbox HalunaLianendorf_Arena_Text_GuideAfter, MSGBOX_DEFAULT
+	release
+	end
+
+HalunaLianendorf_Arena_EventScript_TorchLeft::
 HalunaLianendorf_Arena_EventScript_TorchRight::
 	lockall
-	goto_if_set FLAG_TEMP_12, HalunaLianendorf_Arena_EventScript_TorchBurning
 	goto_if_set FLAG_HALUNA_TRIAL_5, HalunaLianendorf_Arena_EventScript_TorchBurning
-	goto_if_not_defeated TRAINER_WATTSON_1, HalunaLianendorf_Arena_EventScript_TorchCold
-	setflag FLAG_TEMP_12
-	playse SE_M_FLAME_WHEEL
-	call HalunaLianendorf_Arena_EventScript_LightRight
-	special DrawWholeMapView
-	waitse
-	msgbox HalunaLianendorf_Arena_Text_TorchLit, MSGBOX_DEFAULT
-	goto HalunaLianendorf_Arena_EventScript_TorchCheck
-	end
-
-HalunaLianendorf_Arena_EventScript_TorchCheck::
-	goto_if_unset FLAG_TEMP_11, HalunaLianendorf_Arena_EventScript_TorchDone
-	goto_if_unset FLAG_TEMP_12, HalunaLianendorf_Arena_EventScript_TorchDone
-	msgbox HalunaLianendorf_Arena_Text_TotemAwakens, MSGBOX_DEFAULT
-	clearflag FLAG_TEMP_13
-	addobject LOCALID_HALUNALIANENDORF_ARENA_TOTEM
-	playse SE_M_DETECT
-	waitse
-HalunaLianendorf_Arena_EventScript_TorchDone::
+	msgbox HalunaLianendorf_Arena_Text_TorchCold, MSGBOX_DEFAULT
 	releaseall
 	end
 
@@ -330,35 +120,51 @@ HalunaLianendorf_Arena_EventScript_TorchBurning::
 	releaseall
 	end
 
-HalunaLianendorf_Arena_EventScript_TorchCold::
-	msgbox HalunaLianendorf_Arena_Text_TorchCold, MSGBOX_DEFAULT
-	releaseall
-	end
+HalunaLianendorf_Arena_Text_LeaderWait:
+	.string "I'm FLORA, the Island Queen\n"
+	.string "of Vineville.\p"
+	.string "First, pass Captain MAILE's\n"
+	.string "ISLAND TRIAL!\p"
+	.string "It is held at the BLOSSOM GLADE,\n"
+	.string "in the jungle of ROUTE 5.$"
 
-HalunaLianendorf_Arena_Text_CaptainObstacle:
-	.string "This hall is a test of its own:\p"
+HalunaLianendorf_Arena_Text_Guide:
+	.string "Welcome to the arena of\n"
+	.string "Vineville!\p"
 	.string "The VINES pull you along, and ROOT\n"
 	.string "STEPS can only be jumped one way!$"
 
-HalunaLianendorf_Arena_Text_CaptainTorches:
-	.string "Light both tiki torches beside the\n"
-	.string "dais. Their fire wakes the TOTEM!$"
+HalunaLianendorf_Arena_Text_GuideTrial:
+	.string "But Island Queen FLORA\n"
+	.string "only battles those who have passed\l"
+	.string "the ISLAND TRIAL.\p"
+	.string "Captain MAILE is waiting for you at the\n"
+	.string "BLOSSOM GLADE.\p"
+	.string "You'll find it\n"
+	.string "in the jungle of ROUTE 5.$"
 
-HalunaLianendorf_Arena_Text_LeaderTorches:
-	.string "Light the two tiki torches beside me.\n"
-	.string "Their fire calls the TOTEM POKéMON!$"
+HalunaLianendorf_Arena_Text_GuideKing:
+	.string "You passed the trial! I can tell by\n"
+	.string "the burning torches.\p"
+	.string "Island Queen FLORA battles with\n"
+	.string "six Pokémon and sees through\l"
+	.string "every trick!$"
+
+HalunaLianendorf_Arena_Text_GuideHint:
+	.string "Island Queen FLORA is the gardener of\n"
+	.string "the Mistwood.\p"
+	.string "Fire, Flying, Ice and Bug moves will make\n"
+	.string "her plants wilt!$"
+
+HalunaLianendorf_Arena_Text_GuideAfter:
+	.string "You defeated FLORA! The jungle bows to\n"
+	.string "you!$"
 
 HalunaLianendorf_Arena_Text_TorchCold:
 	.string "A cold tiki torch.\p"
-	.string "It will only burn for someone who\n"
-	.string "has defeated FLORA.$"
-
-HalunaLianendorf_Arena_Text_TorchLit:
-	.string "{PLAYER} lit the tiki torch!$"
+	.string "It lights up by itself when someone\n"
+	.string "passes the ISLAND TRIAL.$"
 
 HalunaLianendorf_Arena_Text_TorchBurning:
-	.string "The tiki torch burns brightly.$"
-
-HalunaLianendorf_Arena_Text_TotemAwakens:
-	.string "Both torches are burning…\p"
-	.string "Something stirs at the altar!$"
+	.string "The tiki torch burns with the fire of\n"
+	.string "the BLOSSOM GLADE.$"

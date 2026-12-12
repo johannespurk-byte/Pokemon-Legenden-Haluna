@@ -1,0 +1,700 @@
+# The island trials at their own sites (tools/haluna_map/ritual_sites.py) and the helpers in the arenas.
+
+HalunaPalmenhain_Ritual_Text_JannikIntro
+Ahoi! Ich bin einer der Wellenreiter von Captain MARLIN. Los geht's!
+
+HalunaPalmenhain_Ritual_Text_JannikDefeat
+Mann über Bord!
+
+HalunaPalmenhain_Ritual_Text_JannikPost
+Das TOTEM-POKéMON ist viel stärker als ich. Sei vorsichtig!
+
+HalunaPalmenhain_Ritual_Text_LottaIntro
+Mein Schwimmring und ich sind unschlagbar!
+
+HalunaPalmenhain_Ritual_Text_LottaDefeat
+Blubb... Mir geht die Luft aus.
+
+HalunaPalmenhain_Ritual_Text_LottaPost
+Wenn ich groß bin, werde ich Inselkönigin!
+
+HalunaPalmenhain_Ritual_Text_BerndIntro
+Heute beißt nichts an. Vielleicht beißt du ja an?
+
+HalunaPalmenhain_Ritual_Text_BerndDefeat
+Mein Fang ist entwischt!
+
+HalunaPalmenhain_Ritual_Text_BerndPost
+Geduld ist alles. Beim Angeln und bei der Inselprüfung.
+
+HalunaPalmenhain_Ritual_Text_Sign
+LAGUNE DER WELLEN\nPrüfungsort von Palmenhain
+
+HalunaPalmenhain_Ritual_Text_Pole
+Ein riesiger geschnitzter Totempfahl.\pDie Insulaner haben Blumenkränze und Muscheln davor niedergelegt.
+
+HalunaPalmenhain_Ritual_Text_Captain
+Willkommen! Ich bin Captain MARLIN.\pHier in der LAGUNE DER WELLEN beginnt die INSELPRÜFUNG von Palmenhain!\pBesiege zuerst meine drei Wellenreiter.\pEntzünde dann die beiden Tiki-Fackeln auf dem Platz. Ihr Feuer ruft das TOTEM!
+
+HalunaPalmenhain_Ritual_Text_CaptainTorches
+Du hast alle drei Wellenreiter besiegt!\pEntzünde jetzt die beiden Tiki-Fackeln. Das TOTEM-POKéMON erscheint dann auf dem Mosaik.\pVorsicht: Eine Aura stärkt seine VERT und SP. VERT!\pUnd fliehen kannst du nicht!
+
+HalunaPalmenhain_Ritual_Text_CaptainKing
+Die LAGUNE DER WELLEN hat dich angenommen!\pGeh jetzt in die Arena von Palmenhain.\pDort wartet Inselkönigin KORALIA auf dich. Zeit für die GROSSE PRÜFUNG!
+
+HalunaPalmenhain_Ritual_Text_CaptainAfter
+Du hast auch KORALIA besiegt! Die Fackeln werden immer für dich brennen.
+
+HalunaPalmenhain_Ritual_Text_TorchCold
+Eine kalte Tiki-Fackel.\pSie brennt nur für jemanden, der alle drei Wellenreiter besiegt hat.
+
+HalunaPalmenhain_Ritual_Text_TorchLit
+{PLAYER} entzündet die Tiki-Fackel!
+
+HalunaPalmenhain_Ritual_Text_TorchBurning
+Die Tiki-Fackel brennt hell.
+
+HalunaPalmenhain_Ritual_Text_TotemAwakens
+Beide Fackeln brennen...\pAuf dem Mosaik regt sich etwas!
+
+HalunaPalmenhain_Ritual_Text_TotemAppears
+Das Wasser am Altar schäumt auf...\pDas TOTEM-POKéMON erscheint!
+
+HalunaPalmenhain_Ritual_Text_TrialCleared
+Das TOTEM-POKéMON zieht sich zurück.\pDu hast die INSELPRÜFUNG von Palmenhain bestanden!
+
+HalunaPalmenhain_Arena_Text_LeaderIntro
+Die LAGUNE DER WELLEN hat dich also angenommen!\pIch bin KORALIA, die Inselkönigin von Palmenhain.\pMeine Pokémon sind mit den Wellen des Korallenriffs aufgewachsen.\pDie GROSSE PRÜFUNG beginnt!
+
+HalunaPalmenhain_Arena_Text_LeaderWait
+Ich bin KORALIA, die Inselkönigin von Palmenhain.\pBesteh zuerst die INSELPRÜFUNG von Captain MARLIN!\pSie findet in der LAGUNE DER WELLEN statt, westlich von ROUTE 1.
+
+HalunaPalmenhain_Arena_Text_Guide
+Willkommen in der Arena von Palmenhain!\pDie STRÖMUNGEN in dieser Halle schieben dich mit. Lass dich von ihnen an die Wände tragen!
+
+HalunaPalmenhain_Arena_Text_GuideTrial
+Aber Inselkönigin KORALIA kämpft nur gegen Trainer, die die INSELPRÜFUNG bestanden haben.\pCaptain MARLIN wartet in der LAGUNE DER WELLEN auf dich.\pDu findest den Ort westlich von ROUTE 1.
+
+HalunaPalmenhain_Arena_Text_GuideKing
+Du hast die Prüfung bestanden! Das sehe ich an den brennenden Fackeln.\pInselkönigin KORALIA kämpft mit sechs Pokémon und durchschaut jeden Trick!
+
+HalunaPalmenhain_Arena_Text_GuideHint
+Inselkönigin KORALIA setzt auf Wasser-Pokémon.\pPflanzen- und Elektro-Attacken sind hier Gold wert!
+
+HalunaPalmenhain_Arena_Text_GuideAfter
+Das KORALLEN-SIEGEL! Du bist bereit für die nächste Insel!
+
+HalunaPalmenhain_Arena_Text_TorchCold
+Eine kalte Tiki-Fackel.\pSie entzündet sich von selbst, wenn jemand die INSELPRÜFUNG besteht.
+
+HalunaPalmenhain_Arena_Text_TorchBurning
+In der Tiki-Fackel brennt das Feuer der LAGUNE DER WELLEN.
+
+HalunaAschental_Ritual_Text_HugoIntro
+Ich grabe mich durch jeden Berg! Auch durch dich!
+
+HalunaAschental_Ritual_Text_HugoDefeat
+Verschüttet...
+
+HalunaAschental_Ritual_Text_HugoPost
+SANDRO hat mir beigebracht, nie aufzugeben.
+
+HalunaAschental_Ritual_Text_EllaIntro
+Asche im Haar ist hier ganz normal. Los geht's!
+
+HalunaAschental_Ritual_Text_EllaDefeat
+Puh, jetzt brauche ich eine Dusche!
+
+HalunaAschental_Ritual_Text_EllaPost
+Die heißen Quellen in Thermalstadt sind super, um Asche abzuwaschen.
+
+HalunaAschental_Ritual_Text_TimIntro
+Meine Pokémon lieben den weichen Sand!
+
+HalunaAschental_Ritual_Text_TimDefeat
+Im Sand verlaufen...
+
+HalunaAschental_Ritual_Text_TimPost
+Wurmi gräbt Tunnel unter dem Sand. Pass auf, wo du hintrittst!
+
+HalunaAschental_Ritual_Text_Sign
+ASCHENLICHTUNG\nPrüfungsort von Aschental
+
+HalunaAschental_Ritual_Text_Pole
+Ein riesiger geschnitzter Totempfahl.\pDie Insulaner haben Blumenkränze und Muscheln davor niedergelegt.
+
+HalunaAschental_Ritual_Text_Captain
+Willkommen! Ich bin Captain BALDUR.\pHier auf der ASCHENLICHTUNG beginnt die INSELPRÜFUNG von Aschental!\pBesiege zuerst meine drei Aschewanderer.\pEntzünde dann die beiden Tiki-Fackeln auf dem Platz. Ihr Feuer ruft das TOTEM!
+
+HalunaAschental_Ritual_Text_CaptainTorches
+Du hast alle drei Aschewanderer besiegt!\pEntzünde jetzt die beiden Tiki-Fackeln. Das TOTEM-POKéMON erscheint dann auf dem Mosaik.\pVorsicht: Eine Aura stärkt seine VERT!\pUnd fliehen kannst du nicht!
+
+HalunaAschental_Ritual_Text_CaptainKing
+Die ASCHENLICHTUNG hat dich angenommen!\pGeh jetzt in die Arena von Aschental.\pDort wartet Inselkönig SANDRO auf dich. Zeit für die GROSSE PRÜFUNG!
+
+HalunaAschental_Ritual_Text_CaptainAfter
+Du hast auch SANDRO besiegt! Die Fackeln werden immer für dich brennen.
+
+HalunaAschental_Ritual_Text_TorchCold
+Eine kalte Tiki-Fackel.\pSie brennt nur für jemanden, der alle drei Aschewanderer besiegt hat.
+
+HalunaAschental_Ritual_Text_TorchLit
+{PLAYER} entzündet die Tiki-Fackel!
+
+HalunaAschental_Ritual_Text_TorchBurning
+Die Tiki-Fackel brennt hell.
+
+HalunaAschental_Ritual_Text_TotemAwakens
+Beide Fackeln brennen...\pAuf dem Mosaik regt sich etwas!
+
+HalunaAschental_Ritual_Text_TotemAppears
+Aschiger Sand wirbelt am Altar auf...\pDas TOTEM-POKéMON erscheint!
+
+HalunaAschental_Ritual_Text_TrialCleared
+Das TOTEM-POKéMON zieht sich zurück.\pDu hast die INSELPRÜFUNG von Aschental bestanden!
+
+HalunaAschental_Arena_Text_LeaderWait
+Ich bin SANDRO, der Inselkönig von Aschental.\pBesteh zuerst die INSELPRÜFUNG von Captain BALDUR!\pSie findet auf der ASCHENLICHTUNG statt, südlich von ROUTE 3.
+
+HalunaAschental_Arena_Text_Guide
+Willkommen in der Arena von Aschental!\pDie ASCHESTUFEN kannst du nur hinunterspringen. Such die Stufen, die nach oben führen!
+
+HalunaAschental_Arena_Text_GuideTrial
+Aber Inselkönig SANDRO kämpft nur gegen Trainer, die die INSELPRÜFUNG bestanden haben.\pCaptain BALDUR wartet auf der ASCHENLICHTUNG auf dich.\pDu findest den Ort südlich von ROUTE 3.
+
+HalunaAschental_Arena_Text_GuideKing
+Du hast die Prüfung bestanden! Das sehe ich an den brennenden Fackeln.\pInselkönig SANDRO kämpft mit sechs Pokémon und durchschaut jeden Trick!
+
+HalunaAschental_Arena_Text_GuideHint
+Inselkönig SANDRO kämpft mit Boden-Pokémon.\pWasser-, Pflanzen- und Eis-Attacken helfen dir hier am meisten!
+
+HalunaAschental_Arena_Text_GuideAfter
+Du hast SANDRO besiegt! Nicht einmal die Asche konnte dich aufhalten!
+
+HalunaAschental_Arena_Text_TorchCold
+Eine kalte Tiki-Fackel.\pSie entzündet sich von selbst, wenn jemand die INSELPRÜFUNG besteht.
+
+HalunaAschental_Arena_Text_TorchBurning
+In der Tiki-Fackel brennt das Feuer der ASCHENLICHTUNG.
+
+HalunaThermalstadt_Ritual_Text_FinnIntro
+Ich jongliere mit Feuer! Und gleich auch mit dir!
+
+HalunaThermalstadt_Ritual_Text_FinnDefeat
+Autsch, verbrannt!
+
+HalunaThermalstadt_Ritual_Text_FinnPost
+HELIOS ist viel heißer als ich!
+
+HalunaThermalstadt_Ritual_Text_LenaIntro
+Nach einem Bad in der Quelle bin ich so richtig aufgewärmt!
+
+HalunaThermalstadt_Ritual_Text_LenaDefeat
+Jetzt brauche ich noch ein Bad!
+
+HalunaThermalstadt_Ritual_Text_LenaPost
+Fackli ist so süß, oder? Und es beißt nicht. Meistens.
+
+HalunaThermalstadt_Ritual_Text_KarlIntro
+Ich habe Kohle im Rucksack. Für meine Pokémon!
+
+HalunaThermalstadt_Ritual_Text_KarlDefeat
+Asche zu Asche...
+
+HalunaThermalstadt_Ritual_Text_KarlPost
+Qurtel qualmt mehr als jeder Schornstein hier.
+
+HalunaThermalstadt_Ritual_Text_Sign
+LAVA-ALTAR\nPrüfungsort von Thermalstadt
+
+HalunaThermalstadt_Ritual_Text_Pole
+Ein riesiger geschnitzter Totempfahl.\pDie Insulaner haben Blumenkränze und Muscheln davor niedergelegt.
+
+HalunaThermalstadt_Ritual_Text_Captain
+Willkommen! Ich bin Captain KIANA.\pHier am LAVA-ALTAR beginnt die INSELPRÜFUNG von Thermalstadt!\pBesiege zuerst meine drei Glutwächter.\pEntzünde dann die beiden Tiki-Fackeln auf dem Platz. Ihr Feuer ruft das TOTEM!
+
+HalunaThermalstadt_Ritual_Text_CaptainTorches
+Du hast alle drei Glutwächter besiegt!\pEntzünde jetzt die beiden Tiki-Fackeln. Das TOTEM-POKéMON erscheint dann auf dem Mosaik.\pVorsicht: Eine Aura stärkt seine SP. VERT!\pUnd fliehen kannst du nicht!
+
+HalunaThermalstadt_Ritual_Text_CaptainKing
+Der LAVA-ALTAR hat dich angenommen!\pGeh jetzt in die Arena von Thermalstadt.\pDort wartet Inselkönig HELIOS auf dich. Zeit für die GROSSE PRÜFUNG!
+
+HalunaThermalstadt_Ritual_Text_CaptainAfter
+Du hast auch HELIOS besiegt! Die Fackeln werden immer für dich brennen.
+
+HalunaThermalstadt_Ritual_Text_TorchCold
+Eine kalte Tiki-Fackel.\pSie brennt nur für jemanden, der alle drei Glutwächter besiegt hat.
+
+HalunaThermalstadt_Ritual_Text_TorchLit
+{PLAYER} entzündet die Tiki-Fackel!
+
+HalunaThermalstadt_Ritual_Text_TorchBurning
+Die Tiki-Fackel brennt hell.
+
+HalunaThermalstadt_Ritual_Text_TotemAwakens
+Beide Fackeln brennen...\pAuf dem Mosaik regt sich etwas!
+
+HalunaThermalstadt_Ritual_Text_TotemAppears
+Giftiger Dampf steigt auf...\pDas TOTEM-POKéMON erscheint!
+
+HalunaThermalstadt_Ritual_Text_TrialCleared
+Das TOTEM-POKéMON zieht sich zurück.\pDu hast die INSELPRÜFUNG von Thermalstadt bestanden!
+
+HalunaThermalstadt_Arena_Text_LeaderWait
+Ich bin HELIOS, der Inselkönig von Thermalstadt.\pBesteh zuerst die INSELPRÜFUNG von Captain KIANA!\pSie findet am LAVA-ALTAR statt, im Osten des GLUTKRATERS.
+
+HalunaThermalstadt_Arena_Text_Guide
+Willkommen in der Arena von Thermalstadt!\pDie LAVARUTSCHEN tragen dich schnell davon. Nur zwei von ihnen führen nach oben!
+
+HalunaThermalstadt_Arena_Text_GuideTrial
+Aber Inselkönig HELIOS kämpft nur gegen Trainer, die die INSELPRÜFUNG bestanden haben.\pCaptain KIANA wartet am LAVA-ALTAR auf dich.\pDu findest den Ort im Osten des GLUTKRATERS.
+
+HalunaThermalstadt_Arena_Text_GuideKing
+Du hast die Prüfung bestanden! Das sehe ich an den brennenden Fackeln.\pInselkönig HELIOS kämpft mit sechs Pokémon und durchschaut jeden Trick!
+
+HalunaThermalstadt_Arena_Text_GuideHint
+Inselkönig HELIOS ist heißer als jede Quelle der Stadt.\pWasser-, Boden- und Gesteins-Attacken kühlen ihn ab!
+
+HalunaThermalstadt_Arena_Text_GuideAfter
+Unglaublich! Du hast HELIOS gelöscht!
+
+HalunaThermalstadt_Arena_Text_TorchCold
+Eine kalte Tiki-Fackel.\pSie entzündet sich von selbst, wenn jemand die INSELPRÜFUNG besteht.
+
+HalunaThermalstadt_Arena_Text_TorchBurning
+In der Tiki-Fackel brennt das Feuer des LAVA-ALTARS.
+
+HalunaFallhoehe_Ritual_Text_PaulIntro
+Meine Vögel sehen dich schon von Weitem!
+
+HalunaFallhoehe_Ritual_Text_PaulDefeat
+Bruchlandung!
+
+HalunaFallhoehe_Ritual_Text_PaulPost
+Je höher du steigst, desto stärker wird der Wind. Halt deinen Hut fest!
+
+HalunaFallhoehe_Ritual_Text_TobiIntro
+Ich zelte jede Nacht am Wasserfall. Ich bin topfit!
+
+HalunaFallhoehe_Ritual_Text_TobiDefeat
+Zelt abgebaut...
+
+HalunaFallhoehe_Ritual_Text_TobiPost
+Nachts wärmt mein Dartignis das ganze Zelt. So gemütlich!
+
+HalunaFallhoehe_Ritual_Text_MiraIntro
+Mein Schirm schützt mich vor der Gischt. Und vor dir!
+
+HalunaFallhoehe_Ritual_Text_MiraDefeat
+Mein Schirm hat sich umgestülpt!
+
+HalunaFallhoehe_Ritual_Text_MiraPost
+Maskeregen kann mit nassen Flügeln nicht fliegen. Darum teile ich meinen Schirm!
+
+HalunaFallhoehe_Ritual_Text_Sign
+WINDTERRASSEN\nPrüfungsort von Fallhöhe
+
+HalunaFallhoehe_Ritual_Text_Pole
+Ein riesiger geschnitzter Totempfahl.\pDie Insulaner haben Blumenkränze und Muscheln davor niedergelegt.
+
+HalunaFallhoehe_Ritual_Text_Captain
+Willkommen! Ich bin Captain AURO.\pHier auf den WINDTERRASSEN beginnt die INSELPRÜFUNG von Fallhöhe!\pBesiege zuerst meine drei Windreiter.\pEntzünde dann die beiden Tiki-Fackeln auf dem Platz. Ihr Feuer ruft das TOTEM!
+
+HalunaFallhoehe_Ritual_Text_CaptainTorches
+Du hast alle drei Windreiter besiegt!\pEntzünde jetzt die beiden Tiki-Fackeln. Das TOTEM-POKéMON erscheint dann auf dem Mosaik.\pVorsicht: Eine Aura stärkt seinen ANGR!\pUnd fliehen kannst du nicht!
+
+HalunaFallhoehe_Ritual_Text_CaptainKing
+Die WINDTERRASSEN haben dich angenommen!\pGeh jetzt in die Arena von Fallhöhe.\pDort wartet Inselkönig FALKO auf dich. Zeit für die GROSSE PRÜFUNG!
+
+HalunaFallhoehe_Ritual_Text_CaptainAfter
+Du hast auch FALKO besiegt! Die Fackeln werden immer für dich brennen.
+
+HalunaFallhoehe_Ritual_Text_TorchCold
+Eine kalte Tiki-Fackel.\pSie brennt nur für jemanden, der alle drei Windreiter besiegt hat.
+
+HalunaFallhoehe_Ritual_Text_TorchLit
+{PLAYER} entzündet die Tiki-Fackel!
+
+HalunaFallhoehe_Ritual_Text_TorchBurning
+Die Tiki-Fackel brennt hell.
+
+HalunaFallhoehe_Ritual_Text_TotemAwakens
+Beide Fackeln brennen...\pAuf dem Mosaik regt sich etwas!
+
+HalunaFallhoehe_Ritual_Text_TotemAppears
+Ein Sturm fegt über den Altar...\pDas TOTEM-POKéMON erscheint!
+
+HalunaFallhoehe_Ritual_Text_TrialCleared
+Das TOTEM-POKéMON zieht sich zurück.\pDu hast die INSELPRÜFUNG von Fallhöhe bestanden!
+
+HalunaFallhoehe_Arena_Text_LeaderWait
+Ich bin FALKO, der Inselkönig von Fallhöhe.\pBesteh zuerst die INSELPRÜFUNG von Captain AURO!\pSie findet auf den WINDTERRASSEN statt, südlich von FALLHÖHE.
+
+HalunaFallhoehe_Arena_Text_Guide
+Willkommen in der Arena von Fallhöhe!\pDie WINDBÖEN wirbeln dich weiter, bis du an eine Wand stößt. Finde die eine, die dich hochträgt!
+
+HalunaFallhoehe_Arena_Text_GuideTrial
+Aber Inselkönig FALKO kämpft nur gegen Trainer, die die INSELPRÜFUNG bestanden haben.\pCaptain AURO wartet auf den WINDTERRASSEN auf dich.\pDu findest den Ort südlich von FALLHÖHE.
+
+HalunaFallhoehe_Arena_Text_GuideKing
+Du hast die Prüfung bestanden! Das sehe ich an den brennenden Fackeln.\pInselkönig FALKO kämpft mit sechs Pokémon und durchschaut jeden Trick!
+
+HalunaFallhoehe_Arena_Text_GuideHint
+Inselkönig FALKO trainiert seine Flug-Pokémon am Wasserfall.\pElektro-, Eis- und Gesteins-Attacken holen sie vom Himmel!
+
+HalunaFallhoehe_Arena_Text_GuideAfter
+Du hast FALKO besiegt! Jetzt hebst du richtig ab!
+
+HalunaFallhoehe_Arena_Text_TorchCold
+Eine kalte Tiki-Fackel.\pSie entzündet sich von selbst, wenn jemand die INSELPRÜFUNG besteht.
+
+HalunaFallhoehe_Arena_Text_TorchBurning
+In der Tiki-Fackel brennt das Feuer der WINDTERRASSEN.
+
+HalunaLianendorf_Ritual_Text_JonasIntro
+Hier krabbelt und wächst alles. Wunderbar!
+
+HalunaLianendorf_Ritual_Text_JonasDefeat
+Zertrampelt...
+
+HalunaLianendorf_Ritual_Text_JonasPost
+Imantis tarnen sich als Blätter. Hast du meines entdeckt?
+
+HalunaLianendorf_Ritual_Text_RosaIntro
+Riechst du die Blumen? Die machen so schläfrig...
+
+HalunaLianendorf_Ritual_Text_RosaDefeat
+Oh! Du bist ja hellwach!
+
+HalunaLianendorf_Ritual_Text_RosaPost
+FLORA hat mir gezeigt, wie man Kräutertee macht.
+
+HalunaLianendorf_Ritual_Text_LukasIntro
+Ich beschütze den Nebelwald! Beweise, dass du ihn verdienst!
+
+HalunaLianendorf_Ritual_Text_LukasDefeat
+Du darfst passieren.
+
+HalunaLianendorf_Ritual_Text_LukasPost
+Respektiere die Natur, dann respektiert die Natur auch dich.
+
+HalunaLianendorf_Ritual_Text_Sign
+BLÜTENLICHTUNG\nPrüfungsort von Lianendorf
+
+HalunaLianendorf_Ritual_Text_Pole
+Ein riesiger geschnitzter Totempfahl.\pDie Insulaner haben Blumenkränze und Muscheln davor niedergelegt.
+
+HalunaLianendorf_Ritual_Text_Captain
+Willkommen! Ich bin Captain MAILE.\pHier auf der BLÜTENLICHTUNG beginnt die INSELPRÜFUNG von Lianendorf!\pBesiege zuerst meine drei Lianengärtner.\pEntzünde dann die beiden Tiki-Fackeln auf dem Platz. Ihr Feuer ruft das TOTEM!
+
+HalunaLianendorf_Ritual_Text_CaptainTorches
+Du hast alle drei Lianengärtner besiegt!\pEntzünde jetzt die beiden Tiki-Fackeln. Das TOTEM-POKéMON erscheint dann auf dem Mosaik.\pVorsicht: Eine Aura stärkt seinen ANGR und seine VERT!\pUnd fliehen kannst du nicht!
+
+HalunaLianendorf_Ritual_Text_CaptainKing
+Die BLÜTENLICHTUNG hat dich angenommen!\pGeh jetzt in die Arena von Lianendorf.\pDort wartet Inselkönigin FLORA auf dich. Zeit für die GROSSE PRÜFUNG!
+
+HalunaLianendorf_Ritual_Text_CaptainAfter
+Du hast auch FLORA besiegt! Die Fackeln werden immer für dich brennen.
+
+HalunaLianendorf_Ritual_Text_TorchCold
+Eine kalte Tiki-Fackel.\pSie brennt nur für jemanden, der alle drei Lianengärtner besiegt hat.
+
+HalunaLianendorf_Ritual_Text_TorchLit
+{PLAYER} entzündet die Tiki-Fackel!
+
+HalunaLianendorf_Ritual_Text_TorchBurning
+Die Tiki-Fackel brennt hell.
+
+HalunaLianendorf_Ritual_Text_TotemAwakens
+Beide Fackeln brennen...\pAuf dem Mosaik regt sich etwas!
+
+HalunaLianendorf_Ritual_Text_TotemAppears
+Blütenblätter wirbeln durch die Luft...\pDas TOTEM-POKéMON erscheint!
+
+HalunaLianendorf_Ritual_Text_TrialCleared
+Das TOTEM-POKéMON zieht sich zurück.\pDu hast die INSELPRÜFUNG von Lianendorf bestanden!
+
+HalunaLianendorf_Arena_Text_LeaderWait
+Ich bin FLORA, die Inselkönigin von Lianendorf.\pBesteh zuerst die INSELPRÜFUNG von Captain MAILE!\pSie findet auf der BLÜTENLICHTUNG statt, im Dschungel von ROUTE 5.
+
+HalunaLianendorf_Arena_Text_Guide
+Willkommen in der Arena von Lianendorf!\pDie LIANEN ziehen dich mit, und über die WURZELSTUFEN springst du nur in eine Richtung!
+
+HalunaLianendorf_Arena_Text_GuideTrial
+Aber Inselkönigin FLORA kämpft nur gegen Trainer, die die INSELPRÜFUNG bestanden haben.\pCaptain MAILE wartet auf der BLÜTENLICHTUNG auf dich.\pDu findest den Ort im Dschungel von ROUTE 5.
+
+HalunaLianendorf_Arena_Text_GuideKing
+Du hast die Prüfung bestanden! Das sehe ich an den brennenden Fackeln.\pInselkönigin FLORA kämpft mit sechs Pokémon und durchschaut jeden Trick!
+
+HalunaLianendorf_Arena_Text_GuideHint
+Inselkönigin FLORA ist die Gärtnerin des Nebelwalds.\pFeuer-, Flug-, Eis- und Käfer-Attacken lassen ihre Pflanzen welken!
+
+HalunaLianendorf_Arena_Text_GuideAfter
+Du hast FLORA besiegt! Der Dschungel verneigt sich vor dir!
+
+HalunaLianendorf_Arena_Text_TorchCold
+Eine kalte Tiki-Fackel.\pSie entzündet sich von selbst, wenn jemand die INSELPRÜFUNG besteht.
+
+HalunaLianendorf_Arena_Text_TorchBurning
+In der Tiki-Fackel brennt das Feuer der BLÜTENLICHTUNG.
+
+HalunaDuenenposten_Ritual_Text_OdaIntro
+Ich klopfe jeden Stein ab. Mal sehen, wie hart du bist!
+
+HalunaDuenenposten_Ritual_Text_OdaDefeat
+Weicher als gedacht... ich!
+
+HalunaDuenenposten_Ritual_Text_OdaPost
+Sedimantur haben Salz in ihrer Rüstung. Das macht sie so zäh.
+
+HalunaDuenenposten_Ritual_Text_GretaIntro
+Mein Wuffels buddelt so gern im Sand!
+
+HalunaDuenenposten_Ritual_Text_GretaDefeat
+Sand im Getriebe!
+
+HalunaDuenenposten_Ritual_Text_GretaPost
+Totemoa bewegt sich nie, wenn ich hinsehe. Aber es steht immer woanders!
+
+HalunaDuenenposten_Ritual_Text_EmilIntro
+Ich habe in der Wüste Fossilien gefunden. Und sie wieder zum Leben erweckt!
+
+HalunaDuenenposten_Ritual_Text_EmilDefeat
+Wieder ausgestorben...
+
+HalunaDuenenposten_Ritual_Text_EmilPost
+Vielleicht gibt es in der Salzhöhle noch mehr Fossilien.
+
+HalunaDuenenposten_Ritual_Text_Sign
+STEINKREIS\nPrüfungsort von Dünenposten
+
+HalunaDuenenposten_Ritual_Text_Pole
+Ein riesiger geschnitzter Totempfahl.\pDie Insulaner haben Blumenkränze und Muscheln davor niedergelegt.
+
+HalunaDuenenposten_Ritual_Text_Captain
+Willkommen! Ich bin Captain KOA.\pHier im STEINKREIS beginnt die INSELPRÜFUNG von Dünenposten!\pBesiege zuerst meine drei Felshüter.\pEntzünde dann die beiden Tiki-Fackeln auf dem Platz. Ihr Feuer ruft das TOTEM!
+
+HalunaDuenenposten_Ritual_Text_CaptainTorches
+Du hast alle drei Felshüter besiegt!\pEntzünde jetzt die beiden Tiki-Fackeln. Das TOTEM-POKéMON erscheint dann auf dem Mosaik.\pVorsicht: Eine Aura stärkt seine VERT!\pUnd fliehen kannst du nicht!
+
+HalunaDuenenposten_Ritual_Text_CaptainKing
+Der STEINKREIS hat dich angenommen!\pGeh jetzt in die Arena von Dünenposten.\pDort wartet Inselkönig ROCCO auf dich. Zeit für die GROSSE PRÜFUNG!
+
+HalunaDuenenposten_Ritual_Text_CaptainAfter
+Du hast auch ROCCO besiegt! Die Fackeln werden immer für dich brennen.
+
+HalunaDuenenposten_Ritual_Text_TorchCold
+Eine kalte Tiki-Fackel.\pSie brennt nur für jemanden, der alle drei Felshüter besiegt hat.
+
+HalunaDuenenposten_Ritual_Text_TorchLit
+{PLAYER} entzündet die Tiki-Fackel!
+
+HalunaDuenenposten_Ritual_Text_TorchBurning
+Die Tiki-Fackel brennt hell.
+
+HalunaDuenenposten_Ritual_Text_TotemAwakens
+Beide Fackeln brennen...\pAuf dem Mosaik regt sich etwas!
+
+HalunaDuenenposten_Ritual_Text_TotemAppears
+Der Boden am Altar zittert...\pDas TOTEM-POKéMON erscheint!
+
+HalunaDuenenposten_Ritual_Text_TrialCleared
+Das TOTEM-POKéMON zieht sich zurück.\pDu hast die INSELPRÜFUNG von Dünenposten bestanden!
+
+HalunaDuenenposten_Arena_Text_LeaderWait
+Ich bin ROCCO, der Inselkönig von Dünenposten.\pBesteh zuerst die INSELPRÜFUNG von Captain KOA!\pSie findet im STEINKREIS statt, südlich von ROUTE 7.
+
+HalunaDuenenposten_Arena_Text_Guide
+Willkommen in der Arena von Dünenposten!\pAuf dem GERÖLLHANG rutschst du, bis dich ein Fels stoppt. Plane jeden Schritt!
+
+HalunaDuenenposten_Arena_Text_GuideTrial
+Aber Inselkönig ROCCO kämpft nur gegen Trainer, die die INSELPRÜFUNG bestanden haben.\pCaptain KOA wartet im STEINKREIS auf dich.\pDu findest den Ort südlich von ROUTE 7.
+
+HalunaDuenenposten_Arena_Text_GuideKing
+Du hast die Prüfung bestanden! Das sehe ich an den brennenden Fackeln.\pInselkönig ROCCO kämpft mit sechs Pokémon und durchschaut jeden Trick!
+
+HalunaDuenenposten_Arena_Text_GuideHint
+Inselkönig ROCCO ist so hart wie der Fels der Wüste.\pWasser-, Pflanzen-, Kampf-, Boden- und Stahl-Attacken bringen ihn zum Bröckeln!
+
+HalunaDuenenposten_Arena_Text_GuideAfter
+Du hast ROCCO zerbröselt! Unglaublich!
+
+HalunaDuenenposten_Arena_Text_TorchCold
+Eine kalte Tiki-Fackel.\pSie entzündet sich von selbst, wenn jemand die INSELPRÜFUNG besteht.
+
+HalunaDuenenposten_Arena_Text_TorchBurning
+In der Tiki-Fackel brennt das Feuer des STEINKREISES.
+
+HalunaSternhafen_Ritual_Text_ViktorIntro
+Deinen Zug habe ich längst vorhergesehen!
+
+HalunaSternhafen_Ritual_Text_ViktorDefeat
+Nicht dieser Zug...
+
+HalunaSternhafen_Ritual_Text_ViktorPost
+Kadabra kann Gedanken lesen. Meines liest gerade deine!
+
+HalunaSternhafen_Ritual_Text_LunaIntro
+Die Sterne sagen, dass du verlierst! Glaube ich zumindest.
+
+HalunaSternhafen_Ritual_Text_LunaDefeat
+Die Sterne haben gelogen!
+
+HalunaSternhafen_Ritual_Text_LunaPost
+SELENE sieht wirklich alles. Fast alles.
+
+HalunaSternhafen_Ritual_Text_IrisIntro
+Hehehe... Ich spüre eine starke Aura um dich herum...
+
+HalunaSternhafen_Ritual_Text_IrisDefeat
+Die Aura war zu stark...
+
+HalunaSternhafen_Ritual_Text_IrisPost
+Nachts glitzern die Sterne im Hafenbecken. Hehehe...
+
+HalunaSternhafen_Ritual_Text_Sign
+STERNENHÜGEL\nPrüfungsort von Sternhafen
+
+HalunaSternhafen_Ritual_Text_Pole
+Ein riesiger geschnitzter Totempfahl.\pDie Insulaner haben Blumenkränze und Muscheln davor niedergelegt.
+
+HalunaSternhafen_Ritual_Text_Captain
+Willkommen! Ich bin Captain NOA.\pHier auf dem STERNENHÜGEL beginnt die INSELPRÜFUNG von Sternhafen!\pBesiege zuerst meine drei Sternengucker.\pEntzünde dann die beiden Tiki-Fackeln auf dem Platz. Ihr Feuer ruft das TOTEM!
+
+HalunaSternhafen_Ritual_Text_CaptainTorches
+Du hast alle drei Sternengucker besiegt!\pEntzünde jetzt die beiden Tiki-Fackeln. Das TOTEM-POKéMON erscheint dann auf dem Mosaik.\pVorsicht: Eine Aura stärkt seinen SP. ANGR und seine SP. VERT!\pUnd fliehen kannst du nicht!
+
+HalunaSternhafen_Ritual_Text_CaptainKing
+Der STERNENHÜGEL hat dich angenommen!\pGeh jetzt in die Arena von Sternhafen.\pDort wartet Inselkönigin SELENE auf dich. Zeit für die GROSSE PRÜFUNG!
+
+HalunaSternhafen_Ritual_Text_CaptainAfter
+Du hast auch SELENE besiegt! Die Fackeln werden immer für dich brennen.
+
+HalunaSternhafen_Ritual_Text_TorchCold
+Eine kalte Tiki-Fackel.\pSie brennt nur für jemanden, der alle drei Sternengucker besiegt hat.
+
+HalunaSternhafen_Ritual_Text_TorchLit
+{PLAYER} entzündet die Tiki-Fackel!
+
+HalunaSternhafen_Ritual_Text_TorchBurning
+Die Tiki-Fackel brennt hell.
+
+HalunaSternhafen_Ritual_Text_TotemAwakens
+Beide Fackeln brennen...\pAuf dem Mosaik regt sich etwas!
+
+HalunaSternhafen_Ritual_Text_TotemAppears
+Die Sterne über dem Altar leuchten...\pDas TOTEM-POKéMON erscheint!
+
+HalunaSternhafen_Ritual_Text_TrialCleared
+Das TOTEM-POKéMON zieht sich zurück.\pDu hast die INSELPRÜFUNG von Sternhafen bestanden!
+
+HalunaSternhafen_Arena_Text_LeaderWait
+Ich bin SELENE, die Inselkönigin von Sternhafen.\pBesteh zuerst die INSELPRÜFUNG von Captain NOA!\pSie findet auf dem STERNENHÜGEL statt, westlich von STERNHAFEN.
+
+HalunaSternhafen_Arena_Text_Guide
+Willkommen in der Arena von Sternhafen!\pDie PSYCHO-WIRBEL drehen dich weiter, bis dich eine Wand oder ein goldener Ring stoppt!
+
+HalunaSternhafen_Arena_Text_GuideTrial
+Aber Inselkönigin SELENE kämpft nur gegen Trainer, die die INSELPRÜFUNG bestanden haben.\pCaptain NOA wartet auf dem STERNENHÜGEL auf dich.\pDu findest den Ort westlich von STERNHAFEN.
+
+HalunaSternhafen_Arena_Text_GuideKing
+Du hast die Prüfung bestanden! Das sehe ich an den brennenden Fackeln.\pInselkönigin SELENE kämpft mit sechs Pokémon und durchschaut jeden Trick!
+
+HalunaSternhafen_Arena_Text_GuideHint
+Inselkönigin SELENE liest die Zukunft in den Sternen.\pKäfer-, Geist- und Unlicht-Attacken überraschen sie!
+
+HalunaSternhafen_Arena_Text_GuideAfter
+Du hast SELENE besiegt! Das hat sie wohl nicht kommen sehen!
+
+HalunaSternhafen_Arena_Text_TorchCold
+Eine kalte Tiki-Fackel.\pSie entzündet sich von selbst, wenn jemand die INSELPRÜFUNG besteht.
+
+HalunaSternhafen_Arena_Text_TorchBurning
+In der Tiki-Fackel brennt das Feuer des STERNENHÜGELS.
+
+HalunaPerlendorf_Ritual_Text_AmelieIntro
+Riechst du das? Mein Parfüm macht meine Pokémon unwiderstehlich!
+
+HalunaPerlendorf_Ritual_Text_AmelieDefeat
+Verflogen...
+
+HalunaPerlendorf_Ritual_Text_AmeliePost
+PERLA taucht jeden Morgen nach Perlen. Ganz ohne Sauerstoffflasche!
+
+HalunaPerlendorf_Ritual_Text_BellaIntro
+Feen-Pokémon sind süß UND stark. Pass auf!
+
+HalunaPerlendorf_Ritual_Text_BellaDefeat
+Das Ende war gar nicht süß!
+
+HalunaPerlendorf_Ritual_Text_BellaPost
+Meine Lualani tanzt sofort los, wenn Curelei Blumen verteilt!
+
+HalunaPerlendorf_Ritual_Text_ClaraIntro
+Unterschätze nie ein kleines Pokémon mit einem großen Hammer!
+
+HalunaPerlendorf_Ritual_Text_ClaraDefeat
+Mit dem Hammer daneben!
+
+HalunaPerlendorf_Ritual_Text_ClaraPost
+PERLAs Granforgita hat den größten Hammer von allen.
+
+HalunaPerlendorf_Ritual_Text_Sign
+PERLENGROTTE\nPrüfungsort von Perlendorf
+
+HalunaPerlendorf_Ritual_Text_Pole
+Ein riesiger geschnitzter Totempfahl.\pDie Insulaner haben Blumenkränze und Muscheln davor niedergelegt.
+
+HalunaPerlendorf_Ritual_Text_Captain
+Willkommen! Ich bin Captain LANI.\pHier in der PERLENGROTTE beginnt die INSELPRÜFUNG von Perlendorf!\pBesiege zuerst meine drei Perlentaucher.\pEntzünde dann die beiden Tiki-Fackeln auf dem Platz. Ihr Feuer ruft das TOTEM!
+
+HalunaPerlendorf_Ritual_Text_CaptainTorches
+Du hast alle drei Perlentaucher besiegt!\pEntzünde jetzt die beiden Tiki-Fackeln. Das TOTEM-POKéMON erscheint dann auf dem Mosaik.\pVorsicht: Eine Aura stärkt seinen ANGR, seine VERT und seine INIT!\pUnd fliehen kannst du nicht!
+
+HalunaPerlendorf_Ritual_Text_CaptainKing
+Die PERLENGROTTE hat dich angenommen!\pGeh jetzt in die Arena von Perlendorf.\pDort wartet Inselkönigin PERLA auf dich. Zeit für die GROSSE PRÜFUNG!
+
+HalunaPerlendorf_Ritual_Text_CaptainAfter
+Du hast auch PERLA besiegt! Die Fackeln werden immer für dich brennen.
+
+HalunaPerlendorf_Ritual_Text_TorchCold
+Eine kalte Tiki-Fackel.\pSie brennt nur für jemanden, der alle drei Perlentaucher besiegt hat.
+
+HalunaPerlendorf_Ritual_Text_TorchLit
+{PLAYER} entzündet die Tiki-Fackel!
+
+HalunaPerlendorf_Ritual_Text_TorchBurning
+Die Tiki-Fackel brennt hell.
+
+HalunaPerlendorf_Ritual_Text_TotemAwakens
+Beide Fackeln brennen...\pAuf dem Mosaik regt sich etwas!
+
+HalunaPerlendorf_Ritual_Text_TotemAppears
+Ein Schatten huscht vorbei...\pDas TOTEM-POKéMON erscheint!
+
+HalunaPerlendorf_Ritual_Text_TrialCleared
+Das TOTEM-POKéMON zieht sich zurück.\pDu hast die INSELPRÜFUNG von Perlendorf bestanden!
+
+HalunaPerlendorf_Arena_Text_LeaderWait
+Ich bin PERLA, die Inselkönigin von Perlendorf.\pBesteh zuerst die INSELPRÜFUNG von Captain LANI!\pSie findet in der PERLENGROTTE statt, im Westen der MONDGROTTE.
+
+HalunaPerlendorf_Arena_Text_Guide
+Willkommen in der Arena von Perlendorf!\pRutsche über das PERLMUTT-EIS bis zum goldenen Ring. Den Rest erledigt der FEENWIRBEL!
+
+HalunaPerlendorf_Arena_Text_GuideTrial
+Aber Inselkönigin PERLA kämpft nur gegen Trainer, die die INSELPRÜFUNG bestanden haben.\pCaptain LANI wartet in der PERLENGROTTE auf dich.\pDu findest den Ort im Westen der MONDGROTTE.
+
+HalunaPerlendorf_Arena_Text_GuideKing
+Du hast die Prüfung bestanden! Das sehe ich an den brennenden Fackeln.\pInselkönigin PERLA kämpft mit sechs Pokémon und durchschaut jeden Trick!
+
+HalunaPerlendorf_Arena_Text_GuideHint
+PERLA ist die stärkste Königin des Archipels. Ihre Feen-Pokémon sind zäher, als sie aussehen.\pGift- und Stahl-Attacken helfen dir hier am meisten!
+
+HalunaPerlendorf_Arena_Text_GuideAfter
+Alle acht Siegel! Jetzt wartet nur noch die Gipfelliga!
+
+HalunaPerlendorf_Arena_Text_TorchCold
+Eine kalte Tiki-Fackel.\pSie entzündet sich von selbst, wenn jemand die INSELPRÜFUNG besteht.
+
+HalunaPerlendorf_Arena_Text_TorchBurning
+In der Tiki-Fackel brennt das Feuer der PERLENGROTTE.

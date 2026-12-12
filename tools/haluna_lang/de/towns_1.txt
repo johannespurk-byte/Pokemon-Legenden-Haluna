@@ -34,63 +34,6 @@ Und nimm meinen Partner DONPHAN mit. Er rollt durch rissige Felsen. Darin verste
 HalunaAschental_Arena_Text_LeaderPostBattle
 In Thermalstadt brennt es noch heißer. Bleib standhaft!
 
-HalunaAschental_Arena_Text_HugoIntro
-Ich grabe mich durch jeden Berg! Auch durch dich!
-
-HalunaAschental_Arena_Text_HugoDefeat
-Verschüttet...
-
-HalunaAschental_Arena_Text_HugoPost
-SANDRO hat mir beigebracht, nie aufzugeben.
-
-HalunaAschental_Arena_Text_EllaIntro
-Asche im Haar ist hier ganz normal. Los geht's!
-
-HalunaAschental_Arena_Text_EllaDefeat
-Puh, jetzt brauche ich eine Dusche!
-
-HalunaAschental_Arena_Text_EllaPost
-Die heißen Quellen in Thermalstadt sind super, um Asche abzuwaschen.
-
-HalunaAschental_Arena_Text_TimIntro
-Meine Pokémon lieben den weichen Sand!
-
-HalunaAschental_Arena_Text_TimDefeat
-Im Sand verlaufen...
-
-HalunaAschental_Arena_Text_TimPost
-Wurmi gräbt Tunnel unter dem Sand. Pass auf, wo du hintrittst!
-
-HalunaAschental_Arena_Text_Captain
-Willkommen! Ich bin Captain BALDUR.\pHier beginnt die INSELPRÜFUNG von Aschental!\pBesiege zuerst die drei Aschewanderer in dieser Halle.\pDann fordere Inselkönig SANDRO heraus.\pZum Schluss wartet das TOTEM-POKéMON am Altar!\pInselkönig SANDRO kämpft mit Boden-Pokémon.\pWasser-, Pflanzen- und Eis-Attacken helfen dir hier am meisten!
-
-HalunaAschental_Arena_Text_CaptainKing
-Die drei Aschewanderer sind besiegt!\pJetzt wartet Inselkönig SANDRO. Er kämpft mit sechs Pokémon und durchschaut jeden Trick!
-
-HalunaAschental_Arena_Text_CaptainAltar
-Du hast SANDRO besiegt!\pJetzt fehlt nur noch das TOTEM-POKéMON am Altar.\pVorsicht: Eine Aura stärkt seine VERT!\pFliehen kannst du nicht!
-
-HalunaAschental_Arena_Text_CaptainAfter
-Du hast SANDRO besiegt! Nicht einmal die Asche konnte dich aufhalten!
-
-HalunaAschental_Arena_Text_TotemWait
-Eine mächtige Aura liegt über dem Altar...\pBesiege zuerst die drei Aschewanderer von Captain BALDUR!
-
-HalunaAschental_Arena_Text_TotemWaitKing
-Eine mächtige Aura liegt über dem Altar...\pDas TOTEM-POKéMON erscheint erst, wenn SANDRO besiegt ist!
-
-HalunaAschental_Arena_Text_TotemAppears
-Aschiger Sand wirbelt am Altar auf...\pDas TOTEM-POKéMON erscheint!
-
-HalunaAschental_Arena_Text_TrialCleared
-Das TOTEM-POKéMON zieht sich zurück.\pDu hast die INSELPRÜFUNG von Aschental bestanden!
-
-HalunaAschental_Arena_Text_LeaderWait
-Ich bin SANDRO, der Inselkönig von Aschental.\pBesiege zuerst die drei Aschewanderer von Captain BALDUR. Dann kämpfen wir!
-
-HalunaAschental_Arena_Text_LeaderBeaten
-Stark! Aber deine Prüfung ist noch nicht vorbei.\pAm Altar wartet das TOTEM-POKéMON.\pBesiege es, dann gehört mein Siegel dir!
-
 HalunaAschental_House1_Text_Npc1
 Jeden Morgen fege ich die Asche vom Fensterbrett. Jeden Abend ist sie wieder da.
 
@@ -169,60 +112,6 @@ Das ist FELSGRAB. Es trifft den Gegner und macht ihn langsamer!\pDurch die Wüst
 HalunaDuenenposten_Arena_Text_LeaderPostBattle
 Unter dem Sand von Route 7 liegen noch viele Geheimnisse.
 
-HalunaDuenenposten_Arena_Text_OdaIntro
-Ich klopfe jeden Stein ab. Mal sehen, wie hart du bist!
-
-HalunaDuenenposten_Arena_Text_OdaDefeat
-Weicher als gedacht... ich!
-
-HalunaDuenenposten_Arena_Text_OdaPost
-Sedimantur haben Salz in ihrer Rüstung. Das macht sie so zäh.
-
-HalunaDuenenposten_Arena_Text_GretaIntro
-Mein Wuffels buddelt so gern im Sand!
-
-HalunaDuenenposten_Arena_Text_GretaDefeat
-Sand im Getriebe!
-
-HalunaDuenenposten_Arena_Text_GretaPost
-Totemoa bewegt sich nie, wenn ich hinsehe. Aber es steht immer woanders!
-
-HalunaDuenenposten_Arena_Text_EmilIntro
-Ich habe in der Wüste Fossilien gefunden. Und sie wieder zum Leben erweckt!
-
-HalunaDuenenposten_Arena_Text_EmilDefeat
-Wieder ausgestorben...
-
-HalunaDuenenposten_Arena_Text_EmilPost
-Vielleicht gibt es in der Salzhöhle noch mehr Fossilien.
-
-HalunaDuenenposten_Arena_Text_Captain
-Willkommen! Ich bin Captain KOA.\pHier beginnt die INSELPRÜFUNG von Dünenposten!\pBesiege zuerst die drei Felshüter in dieser Halle.\pDann fordere Inselkönig ROCCO heraus.\pZum Schluss wartet das TOTEM-POKéMON am Altar!\pInselkönig ROCCO ist so hart wie der Fels der Wüste.\pWasser-, Pflanzen-, Kampf-, Boden- und Stahl-Attacken bringen ihn zum Bröckeln!
-
-HalunaDuenenposten_Arena_Text_CaptainKing
-Die drei Felshüter sind besiegt!\pJetzt wartet Inselkönig ROCCO. Er kämpft mit sechs Pokémon und durchschaut jeden Trick!
-
-HalunaDuenenposten_Arena_Text_CaptainAltar
-Du hast ROCCO besiegt!\pJetzt fehlt nur noch das TOTEM-POKéMON am Altar.\pVorsicht: Eine Aura stärkt seine VERT!\pFliehen kannst du nicht!
-
-HalunaDuenenposten_Arena_Text_CaptainAfter
-Du hast ROCCO zerbröselt! Unglaublich!
-
-HalunaDuenenposten_Arena_Text_TotemWait
-Eine mächtige Aura liegt über dem Altar...\pBesiege zuerst die drei Felshüter von Captain KOA!
-
-HalunaDuenenposten_Arena_Text_TotemWaitKing
-Eine mächtige Aura liegt über dem Altar...\pDas TOTEM-POKéMON erscheint erst, wenn ROCCO besiegt ist!
-
-HalunaDuenenposten_Arena_Text_TotemAppears
-Der Boden am Altar zittert...\pDas TOTEM-POKéMON erscheint!
-
-HalunaDuenenposten_Arena_Text_TrialCleared
-Das TOTEM-POKéMON zieht sich zurück.\pDu hast die INSELPRÜFUNG von Dünenposten bestanden!
-
-HalunaDuenenposten_Arena_Text_LeaderWait
-Ich bin ROCCO, der Inselkönig von Dünenposten.\pBesiege zuerst die drei Felshüter von Captain KOA. Dann kämpfen wir!
-
 HalunaDuenenposten_House1_Text_Npc1
 Früher zog eine Karawane durch die Wüste bis nach Sternhafen. Heute nehmen die Leute das Rad.
 
@@ -264,60 +153,6 @@ Das ist AERO-ASS. Diese Attacke trifft immer, schnell wie der Wind!\pIm Westen, 
 
 HalunaFallhoehe_Arena_Text_LeaderPostBattle
 Wenn sich der Nebel lichtet, sieht man die Himmelsinsel. Das ist dein Ziel!
-
-HalunaFallhoehe_Arena_Text_PaulIntro
-Meine Vögel sehen dich schon von Weitem!
-
-HalunaFallhoehe_Arena_Text_PaulDefeat
-Bruchlandung!
-
-HalunaFallhoehe_Arena_Text_PaulPost
-Die Hecken hier sind wie ein Labyrinth. Verlauf dich nicht!
-
-HalunaFallhoehe_Arena_Text_TobiIntro
-Ich zelte jede Nacht am Wasserfall. Ich bin topfit!
-
-HalunaFallhoehe_Arena_Text_TobiDefeat
-Zelt abgebaut...
-
-HalunaFallhoehe_Arena_Text_TobiPost
-Nachts wärmt mein Dartignis das ganze Zelt. So gemütlich!
-
-HalunaFallhoehe_Arena_Text_MiraIntro
-Mein Schirm schützt mich vor der Gischt. Und vor dir!
-
-HalunaFallhoehe_Arena_Text_MiraDefeat
-Mein Schirm hat sich umgestülpt!
-
-HalunaFallhoehe_Arena_Text_MiraPost
-Maskeregen kann mit nassen Flügeln nicht fliegen. Darum teile ich meinen Schirm!
-
-HalunaFallhoehe_Arena_Text_Captain
-Willkommen! Ich bin Captain AURO.\pHier beginnt die INSELPRÜFUNG von Fallhöhe!\pBesiege zuerst die drei Windreiter in dieser Halle.\pDann fordere Inselkönig FALKO heraus.\pZum Schluss wartet das TOTEM-POKéMON am Altar!\pInselkönig FALKO trainiert seine Flug-Pokémon am Wasserfall.\pElektro-, Eis- und Gesteins-Attacken holen sie vom Himmel!
-
-HalunaFallhoehe_Arena_Text_CaptainKing
-Die drei Windreiter sind besiegt!\pJetzt wartet Inselkönig FALKO. Er kämpft mit sechs Pokémon und durchschaut jeden Trick!
-
-HalunaFallhoehe_Arena_Text_CaptainAltar
-Du hast FALKO besiegt!\pJetzt fehlt nur noch das TOTEM-POKéMON am Altar.\pVorsicht: Eine Aura stärkt seinen ANGR!\pFliehen kannst du nicht!
-
-HalunaFallhoehe_Arena_Text_CaptainAfter
-Du hast FALKO besiegt! Jetzt hebst du richtig ab!
-
-HalunaFallhoehe_Arena_Text_TotemWait
-Eine mächtige Aura liegt über dem Altar...\pBesiege zuerst die drei Windreiter von Captain AURO!
-
-HalunaFallhoehe_Arena_Text_TotemWaitKing
-Eine mächtige Aura liegt über dem Altar...\pDas TOTEM-POKéMON erscheint erst, wenn FALKO besiegt ist!
-
-HalunaFallhoehe_Arena_Text_TotemAppears
-Ein Sturm fegt über den Altar...\pDas TOTEM-POKéMON erscheint!
-
-HalunaFallhoehe_Arena_Text_TrialCleared
-Das TOTEM-POKéMON zieht sich zurück.\pDu hast die INSELPRÜFUNG von Fallhöhe bestanden!
-
-HalunaFallhoehe_Arena_Text_LeaderWait
-Ich bin FALKO, der Inselkönig von Fallhöhe.\pBesiege zuerst die drei Windreiter von Captain AURO. Dann kämpfen wir!
 
 HalunaFallhoehe_House1_Text_Npc1
 Hier oben höre ich die ganze Nacht den Wasserfall. Das schönste Schlaflied der Welt!

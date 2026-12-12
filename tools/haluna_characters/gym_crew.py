@@ -272,10 +272,10 @@ def hook_tables():
 
 
 def hook_maps():
-    """the arena maps use the new sheets (build_maps.py writes the ordinary class sheets)"""
+    """the ritual sites use the new sheets (ritual_sites.py writes them, too)"""
     done = 0
     for n, _, arena, *_ in CREW:
-        path = os.path.join(ROOT, "data", "maps", f"Haluna{ARENAS[arena][0]}_Arena", "map.json")
+        path = os.path.join(ROOT, "data", "maps", f"Haluna{ARENAS[arena][0]}_Ritual", "map.json")
         with open(path, encoding="utf-8", newline="") as f:
             text = f.read()
         pat = re.compile(r'"graphics_id": "\w+"(?=[^{}]*"script": "\w+_EventScript_%s")' % n)

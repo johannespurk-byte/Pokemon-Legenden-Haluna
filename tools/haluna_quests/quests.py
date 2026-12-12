@@ -12,10 +12,13 @@ sidequests.py.
 Run from the repository root:  python3 tools/haluna_quests/quests.py
 """
 import os
+import sys
 
 import sidequests
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+sys.path.insert(0, os.path.join(ROOT, "tools", "haluna_map"))
+import ritual_sites   # noqa: E402  (the places of the island trials)
 
 
 def cond(flags=(), var=None, val=0):
@@ -27,6 +30,16 @@ def q(title, de_title, goal, de_goal, place, done, unlock=None, progress=None):
                 done=done, unlock=unlock or cond(), progress=progress)
 
 
+CAPTAINS = [
+    ("MARLIN", "in der LAGUNE DER WELLEN"),
+    ("BALDUR", "auf der ASCHENLICHTUNG"),
+    ("KIANA", "am LAVA-ALTAR"),
+    ("AURO", "auf den WINDTERRASSEN"),
+    ("MAILE", "auf der BLÜTENLICHTUNG"),
+    ("KOA", "im STEINKREIS"),
+    ("NOA", "auf dem STERNENHÜGEL"),
+    ("LANI", "in der PERLENGROTTE"),
+]
 TRIALS = [
     # town, place, king, queen?
     ("PALMGROVE", "Palmenhain", "PALMENHAIN", "KORALIA", True),
@@ -41,12 +54,21 @@ TRIALS = [
 
 
 def trial(i):
+    """two quests: the captain's trial with the totem Pokemon (ritual_sites.py), then the king / queen"""
     en, de, sec, king, queen = TRIALS[i]
     title_en, title_de = ("Queen" if queen else "King"), ("Königin" if queen else "König")
-    return q(f"Trial of {en.title()}", f"Prüfung: {de}",
-             f"Beat the trainers and {title_en} {king}, then light both torches.",
-             f"Besiege die Trainer und {title_de} {king}, dann entzünde beide Fackeln.",
-             sec, cond([f"FLAG_BADGE0{i + 1}_GET"]))
+    site = ritual_sites.SITES["Haluna" + "".join(w.capitalize() for w in sec.split("_"))]
+    captain, at_de = CAPTAINS[i]
+    return [
+        q(f"Trial of {en.title()}", f"Prüfung: {de}",
+          f"Captain {captain} and the TOTEM are waiting at the {site['en']}!",
+          f"Captain {captain} und das TOTEM warten {at_de}!",
+          site["mapsec"].replace("MAPSEC_HALUNA_", ""), cond([f"FLAG_HALUNA_TRIAL_{i + 1}"])),
+        q(f"Arena of {en.title()}", f"Arena: {de}",
+          f"Win the GRAND TRIAL against Island {title_en} {king}!",
+          f"Gewinne die GROSSE PRÜFUNG gegen Insel{title_de.lower()} {king}!",
+          sec, cond([f"FLAG_BADGE0{i + 1}_GET"])),
+    ]
 
 
 MAIN = [
@@ -58,22 +80,22 @@ MAIN = [
       "TEAM EBB is drilling at the CORAL REEF. Drive the grunts away!",
       "TEAM EBBE bohrt am KORALLENRIFF. Vertreibe die Rüpel!",
       "KORALLENRIFF", cond(["FLAG_HALUNA_REEF_CLEARED"])),
-    trial(0), trial(1), trial(2),
+    *trial(0), *trial(1), *trial(2),
     q("The Ember Crater", "Der Glutkrater",
       "Beat Admiral MARINA in the EMBER CRATER to free the harbour!",
       "Besiege Admiralin MARINA im GLUTKRATER. Dann ist der Hafen frei!",
       "GLUTKRATER", cond(["FLAG_HALUNA_CRATER_CLEARED"])),
-    trial(3),
+    *trial(3),
     q("The Jungle Ruins", "Die Dschungelruinen",
       "TEAM EBB digs for the TIDE STONE in the JUNGLE RUINS!",
       "TEAM EBBE gräbt in den RUINEN nach dem GEZEITENSTEIN!",
       "DSCHUNGELRUINEN", cond(["FLAG_HALUNA_RUINS_DONE"])),
-    trial(4), trial(5),
+    *trial(4), *trial(5),
     q("The hideout", "Das Versteck",
       "Storm the hideout in the SALT CAVE and beat Captain GRAUWAL!",
       "Stürme das Versteck in der SALZHÖHLE und besiege Kapitän GRAUWAL!",
       "SALZHOEHLE", cond(["FLAG_HALUNA_HIDEOUT_DONE"])),
-    trial(6), trial(7),
+    *trial(6), *trial(7),
     q("The summit path", "Der Gipfelweg",
       "Climb the SKY PATH. JONAH is waiting for one last battle.",
       "Steig den HIMMELSPFAD hinauf. JONAH wartet auf einen letzten Kampf.",
@@ -223,9 +245,15 @@ def Wp(m, dest, done=None):
 
 
 def trial_targets(town):
+    """(the trial at its site, the king / queen in the arena)"""
     t = town.upper()
-    cap = "".join(p.capitalize() for p in town.split("_"))
-    return [Wp(t, t + "_ARENA"), S(t + "_ARENA", f"Haluna{cap}_Arena_EventScript_Leader")]
+    cap = "Haluna" + "".join(p.capitalize() for p in town.split("_"))
+    host = ritual_sites.SITES[cap]["host"].replace("MAP_HALUNA_", "")
+    way = [Wp("PERLENDORF", "MONDGROTTE")] if host == "MONDGROTTE" else []
+    return (way + [S(host, f"{cap}_Ritual_EventScript_Enter"),
+                   S(t + "_RITUAL", f"{cap}_Ritual_EventScript_Totem"),
+                   S(t + "_RITUAL", f"{cap}_Ritual_EventScript_Captain")],
+            [Wp(t, t + "_ARENA"), S(t + "_ARENA", f"{cap}_Arena_EventScript_Leader")])
 
 
 TARGETS = {
@@ -278,7 +306,7 @@ TARGETS = {
     "LIANA at full power": [Wp("GIPFELLIGA", "KAMPFBAUM"), S("KAMPFBAUM", "HalunaTree_EventScript_Receptionist")],
 }
 for _i, (_en, _de, _town, _king, _queen) in enumerate(TRIALS):
-    TARGETS[f"Trial of {_en.title()}"] = trial_targets(_town)
+    TARGETS[f"Trial of {_en.title()}"], TARGETS[f"Arena of {_en.title()}"] = trial_targets(_town)
 for _up, _en, *_ in TAPUS:
     TARGETS[_en] = [Wp("URZEITWALD", "WAECHTERSCHREIN"),
                     S("WAECHTERSCHREIN", f"HalunaWaechterschrein_EventScript_Call{_up.capitalize()}")]
@@ -329,7 +357,7 @@ def resolve(spec):
         if o.get("script") == what:
             flag = o.get("flag", "0") or "0"
             return mid, o["x"], o["y"], flag
-    for b in path.get("bg_events", []):
+    for b in path.get("coord_events", []) + path.get("bg_events", []):
         if b.get("script") == what:
             return mid, b["x"], b["y"], "0"
     raise SystemExit(f"quests: no {what} on {mid}")

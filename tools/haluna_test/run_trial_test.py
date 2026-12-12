@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """
-Headless emulator test of the Palmenhain island trial.
+Headless emulator test of the eight island trials (ritual sites and arenas).
 
 Builds a temporary test ROM (new game starts in HalunaPalmenhain_Arena and
- the pilot gives a level 100 Mewtwo with Psystrike; tools/haluna_test/autotest_trial.c presses the buttons), restores the sources,
+ the pilot gives a level 100 Mewtwo with Flash Cannon; tools/haluna_test/autotest_trial.c presses the buttons), restores the sources,
 rebuilds the normal ROM and runs the test ROM in tools/mgba/mgba-rom-test. The pilot logs
 every text box, battle and flag state.
 

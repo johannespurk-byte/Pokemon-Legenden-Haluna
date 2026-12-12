@@ -1,14 +1,5 @@
 # Towns, Island Pad and route trainers (German), part 4.
 
-HalunaSternhafen_Arena_Text_TotemAppears
-Die Sterne über dem Altar leuchten...\pDas TOTEM-POKéMON erscheint!
-
-HalunaSternhafen_Arena_Text_TrialCleared
-Das TOTEM-POKéMON zieht sich zurück.\pDu hast die INSELPRÜFUNG von Sternhafen bestanden!
-
-HalunaSternhafen_Arena_Text_LeaderWait
-Ich bin SELENE, die Inselkönigin von Sternhafen.\pBesiege zuerst die drei Sternengucker von Captain NOA. Dann kämpfen wir!
-
 HalunaSternhafen_Hafenhalle_Text_Npc1
 Wir bauen hier ein Schiff, das eines Tages zur Himmelsinsel segeln soll. Es fehlt noch ein Mast.
 
@@ -71,60 +62,6 @@ Mein BRUTALANDA fliegt auch dich. Es bringt dich in jede Stadt, die du schon bes
 
 HalunaThermalstadt_Arena_Text_LeaderPostBattle
 Entspann dich in den heißen Quellen, bevor du weiterziehst!
-
-HalunaThermalstadt_Arena_Text_FinnIntro
-Ich jongliere mit Feuer! Und gleich auch mit dir!
-
-HalunaThermalstadt_Arena_Text_FinnDefeat
-Autsch, verbrannt!
-
-HalunaThermalstadt_Arena_Text_FinnPost
-HELIOS ist viel heißer als ich!
-
-HalunaThermalstadt_Arena_Text_LenaIntro
-Nach einem Bad in der Quelle bin ich so richtig aufgewärmt!
-
-HalunaThermalstadt_Arena_Text_LenaDefeat
-Jetzt brauche ich noch ein Bad!
-
-HalunaThermalstadt_Arena_Text_LenaPost
-Fackli ist so süß, oder? Und es beißt nicht. Meistens.
-
-HalunaThermalstadt_Arena_Text_KarlIntro
-Ich habe Kohle im Rucksack. Für meine Pokémon!
-
-HalunaThermalstadt_Arena_Text_KarlDefeat
-Asche zu Asche...
-
-HalunaThermalstadt_Arena_Text_KarlPost
-Qurtel qualmt mehr als jeder Schornstein hier.
-
-HalunaThermalstadt_Arena_Text_Captain
-Willkommen! Ich bin Captain KIANA.\pHier beginnt die INSELPRÜFUNG von Thermalstadt!\pBesiege zuerst die drei Glutwächter in dieser Halle.\pDann fordere Inselkönig HELIOS heraus.\pZum Schluss wartet das TOTEM-POKéMON am Altar!\pInselkönig HELIOS ist heißer als jede Quelle der Stadt.\pWasser-, Boden- und Gesteins-Attacken kühlen ihn ab!
-
-HalunaThermalstadt_Arena_Text_CaptainKing
-Die drei Glutwächter sind besiegt!\pJetzt wartet Inselkönig HELIOS. Er kämpft mit sechs Pokémon und durchschaut jeden Trick!
-
-HalunaThermalstadt_Arena_Text_CaptainAltar
-Du hast HELIOS besiegt!\pJetzt fehlt nur noch das TOTEM-POKéMON am Altar.\pVorsicht: Eine Aura stärkt seine SP. VERT!\pFliehen kannst du nicht!
-
-HalunaThermalstadt_Arena_Text_CaptainAfter
-Unglaublich! Du hast HELIOS gelöscht!
-
-HalunaThermalstadt_Arena_Text_TotemWait
-Eine mächtige Aura liegt über dem Altar...\pBesiege zuerst die drei Glutwächter von Captain KIANA!
-
-HalunaThermalstadt_Arena_Text_TotemWaitKing
-Eine mächtige Aura liegt über dem Altar...\pDas TOTEM-POKéMON erscheint erst, wenn HELIOS besiegt ist!
-
-HalunaThermalstadt_Arena_Text_TotemAppears
-Giftiger Dampf steigt auf...\pDas TOTEM-POKéMON erscheint!
-
-HalunaThermalstadt_Arena_Text_TrialCleared
-Das TOTEM-POKéMON zieht sich zurück.\pDu hast die INSELPRÜFUNG von Thermalstadt bestanden!
-
-HalunaThermalstadt_Arena_Text_LeaderWait
-Ich bin HELIOS, der Inselkönig von Thermalstadt.\pBesiege zuerst die drei Glutwächter von Captain KIANA. Dann kämpfen wir!
 
 HalunaThermalstadt_House1_Text_Npc1
 Bald verkaufe ich hier Kräuter aus dem Nebelwald. Sie sind bitter, aber sie helfen!

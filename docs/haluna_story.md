@@ -383,9 +383,45 @@ Auf Außenkarten spielt alle 4 bis 9 Sekunden ein leises, eigenes Geräusch (`sr
 
 Die früheren Sprechlaute (Plappern beim Text) und die Option „STIMMEN“ sind entfernt. Texte erscheinen still. Das alte Options-Bit `optionsTalkSoundOff` bleibt ungenutzt im Spielstand stehen, damit alte Spielstände passen.
 
+## Prüfungsorte der Inseln
+
+Die Inselprüfungen mit Captain, drei Prüfungs-Trainern, Tiki-Fackeln und Totem-Pokémon finden nicht mehr in den Arenen statt. Jede hat einen eigenen Ort auf der Insel (`tools/haluna_map/ritual_sites.py`, Karten `Haluna<Ort>_Ritual`). Zwei Tiki-Statuen markieren den Eingang.
+
+| Prüfung | Ort | Eingang | Totem (Level) |
+|---|---|---|---|
+| Palmenhain | Lagune der Wellen | Route 1, Westen | Aranestro (13) |
+| Aschental | Aschenlichtung | Route 3, Süden | Colossand (19) |
+| Thermalstadt | Lava-Altar | Glutkrater, Osten | Amfira (25) |
+| Fallhöhe | Windterrassen | Fallhöhe, Süden | Washakwil (31) |
+| Lianendorf | Blütenlichtung | Route 5, Dschungel | Mantidea (37) |
+| Dünenposten | Steinkreis | Route 7, Süden | Humanolith (43) |
+| Sternhafen | Sternenhügel | Sternhafen, Westen | Guardevoir (49) |
+| Perlendorf | Perlengrotte | Mondgrotte, Westen | Mimigma (54) |
+
+So läuft eine Prüfung ab:
+
+1. Am Prüfungsort mit dem Captain sprechen und seine drei Trainer besiegen.
+2. Beide Tiki-Fackeln auf dem Platz entzünden (A vor der Fackel). Vorher bleiben sie kalt.
+3. Das Totem-Pokémon erscheint auf dem Mosaik. Nach dem Sieg ist die Inselprüfung bestanden.
+4. In der Arena der Stadt wartet jetzt König oder Königin zur Großen Prüfung. Dafür gibt es das Siegel.
+
+- Vor der bestandenen Inselprüfung kämpfen König und Königin nicht. Sie und eine Helferfigur am Arena-Eingang sagen, wo der Prüfungsort liegt.
+- Die Totems sind etwas schwächer als früher (Level 13 bis 54 statt 15 bis 56), weil sie jetzt vor König oder Königin kommen.
+- Das Questlog hat je Insel zwei Aufgaben: „Prüfung“ und „Arena“. Rotoms Pfeil zeigt zum Eingang des Prüfungsorts.
+- Die Bauteile (Platz, Mosaik, Totempfahl, Tor, Statuen, Fackeln, Trittsteine) zeichnet `tools/haluna_map/ritual_art.py` in acht Themen. Nach `tools/haluna_ui/island_huts.py` muss dieses Skript erneut laufen.
+- Alte Spielstände: Eine bestandene Prüfung bleibt bestanden. Wer nur König oder Königin besiegt hatte, holt das Totem am Prüfungsort nach und bekommt das Siegel dann in der Arena.
+
+![Die acht Prüfungsorte](haluna_pruefungsorte.png)
+
+![Prüfungsorte im Spiel: Eingangstor und Totem](haluna_pruefungsorte_spiel.png)
+
+### Sternhafen aufgeräumt
+
+Am Ostrand von Sternhafen waren Gebäude und Boote zerstückelt, weil dort schon das Tileset von Route 8 gilt. Hafenhalle, Arena, Marktzelte und Segelboote stehen jetzt weiter westlich. Im Osten liegt ein kleiner Strand, von dem man nach Route 8 surft.
+
 ## Arenen der Inselprüfungen
 
-Jede der 8 Inselprüfungen hat einen eigenen Raum (`tools/haluna_ui/island_arenas.py`): eigenes Tileset `haluna_arena_<insel>` (eingefärbte Kopie der Metarost-Arena) und eigenes Layout `LAYOUT_HALUNA_ARENA_<INSEL>` (13×20).
+In den Arenen warten König oder Königin und eine Helferfigur. Jede der 8 Arenen hat einen eigenen Raum (`tools/haluna_ui/island_arenas.py`): eigenes Tileset `haluna_arena_<insel>` (eingefärbte Kopie der Metarost-Arena) und eigenes Layout `LAYOUT_HALUNA_ARENA_<INSEL>` (13×20).
 
 | Arena | Thema | Grundriss | Motiv |
 |---|---|---|---|
@@ -401,11 +437,11 @@ Jede der 8 Inselprüfungen hat einen eigenen Raum (`tools/haluna_ui/island_arena
 Die Farben sind auf tropisch abgestimmt (`THEMES` in `island_arenas.py`): Der Boden ist überall Sand, Holz oder Bambus. Die Fugen im Boden haben eigene, sanfte Farben (Plätze 3 und 5 der Palette 6), damit die kräftigen Lagunen-, Korallen- und Palmenfarben nur auf Blöcken, Wänden und Deko liegen.
 
 - Insel-Deko (Palette 10 der Arena-Tilesets, `DECOR` in `island_arenas.py`): geschnitzte Tiki-Statuen statt der Hoenn-Statuen (mit dem Arena-Motiv auf der Brust), zwei Tiki-Fackeln neben dem Podest, die in den Arena-Farben brennen, ein gewebter Teppich vom Eingang in den Blockfarben und das Motiv als Einlage auf der obersten Reihe der Blöcke.
-- In Palmenhain, Lianendorf und Sternhafen sind die oberste und unterste Blockreihe jetzt zwei Felder hoch. Die Trainerplätze sind gleich geblieben.
+- In Palmenhain, Lianendorf und Sternhafen sind die oberste und unterste Blockreihe jetzt zwei Felder hoch. 
 
 ### Hindernisse in den Arenen
 
-Vor dem Podest liegt in jeder Arena ein Hindernis (`PLANS` in `island_arenas.py`, Bodenfelder mit Emerald-Verhalten). Der Captain erklärt es zu Beginn.
+Vor dem Podest liegt in jeder Arena ein Hindernis (`PLANS` in `island_arenas.py`, Bodenfelder mit Emerald-Verhalten). Die Helferfigur am Eingang erklärt es.
 
 | Arena | Hindernis | So geht es |
 |---|---|---|
@@ -421,9 +457,9 @@ Vor dem Podest liegt in jeder Arena ein Hindernis (`PLANS` in `island_arenas.py`
 - Beim Erzeugen prüft ein Löser in `island_arenas.py`, der die Engine nachspielt: Jede Figur und jede Fackel ist erreichbar, von überall kommt man zum Eingang zurück (keine Sackgasse), und ohne das Hindernis käme man nicht zum Podest.
 - Der Durchspiel-Checker (`tools/haluna_test/progression.py`) kennt jetzt Strömungen, Rutschen, Eis, Wirbel und Stufen.
 
-### Totem-Ritual
+### Fackeln in den Arenen
 
-Das Herrscher-Pokémon ist beim Betreten der Arena unsichtbar (`FLAG_TEMP_13`). Nach dem Sieg über König oder Königin entzündet man die beiden Tiki-Fackeln neben dem Podest (A vor der Fackel). Brennen beide, erscheint das Totem am Altar. Vorher ist die Fackel kalt. Nach bestandener Prüfung brennen die Fackeln für immer (`torch_ritual` in `build_maps.py`, wird auch in bestehende Arena-Skripte eingefügt).
+Die beiden Tiki-Fackeln neben dem Podest sind Deko: Sie brennen, sobald die Inselprüfung am Prüfungsort bestanden ist.
 
 ### Teams der Prüfungen
 
@@ -433,10 +469,10 @@ Das Herrscher-Pokémon ist beim Betreten der Arena unsichtbar (`FLAG_TEMP_13`). 
 - Die DVs steigen mit der Insel: Prüfungs-Trainer 13 (1. Insel) bis 20 (8. Insel), Könige und Königinnen 20 bis 31.
 - Die Könige und Königinnen tragen ein zweites Item: Sinelbeere, Holzkohle, Hackattack, Wundersaat, Überreste oder Krummlöffel, je nach Typ.
 
-- Feste Plätze: König/Königin (6,2), Herrscher-Pokémon (6,4), Captain (4,18), Eingang (6,19)/(7,19). Die Prüfungs-Trainer stehen je Arena an eigenen Plätzen (`PLANS`).
+- Feste Plätze: König/Königin (6,2), Helferfigur (4,18), Eingang (6,19)/(7,19).
 - `build_maps.py` ruft `island_arenas.apply()` für jede Arena auf. Beim Erzeugen prüft das Skript, dass alle Figuren vom Eingang aus erreichbar sind.
-- Die neuen Layouts stehen am Ende von `data/layouts/layouts.json`, weil die Layout-Nummern im Spielstand stehen. `build_maps.py` sortiert die Datei um: danach `git checkout data/layouts/layouts.json` und `island_arenas.py` erneut laufen lassen.
-- Test: `python3 tools/haluna_test/run_trial_test.py` spielt die Prüfung von Palmenhain durch: über die Strömungen, Fackel zu früh (kalt), König, beide Fackeln, Totem, Siegel.
+- Die Layout-Nummern stehen im Spielstand. `build_maps.py` behält deshalb die Reihenfolge in `data/layouts/layouts.json` bei und hängt neue Layouts hinten an.
+- Test: `python3 tools/haluna_test/run_trial_test.py` spielt alle acht Prüfungen durch: Arena zu früh, Weg zum Prüfungsort, Captain, Fackel zu früh, drei Trainer, Fackeln, Totem, Rückweg, König oder Königin, Siegel.
 
 ![Arenen](haluna_arenen.png)
 
@@ -503,7 +539,7 @@ In allen 12 Insel-Pokémon-Centern steht rechts ein Inselbett (`bed()` in `tools
 | Team Ebbe / Anführer | Kampf gegen die Ebbe / Sturmflut |
 | Top 4 / Champion | Die vier vom Gipfel / Champion der Inseln |
 
-Dazu kommen elf Stücke für Trainerbegegnungen, fünf Siegesthemen, Fang, Entwicklung und zehn Fanfaren.
+Dazu kommen elf Stücke für Trainerbegegnungen, fünf Siegesthemen, Fang, Entwicklung und zwölf Fanfaren.
 
 - Melodien stehen dort als Tonstufen (1 bis 7), Akkorde ebenfalls. `--check` prüft Harmonien, Tonumfang und Fanfarenlängen.
 - `run_trial_test.py --pilot music` spielt nach dem Komponieren jedes Stück im Spiel ab und misst Lautstärke, Übersteuerung, Schleife und Ende.
@@ -688,10 +724,11 @@ Gespräch mit Marino (`FLAG_HALUNA_EXP_SHARE`).
 Wer B gedrückt hält, schleicht; ohne B läuft die Figur wie bisher. Wilde Pokémon auf der Karte bemerken eine schleichende
 Figur nur direkt vor sich (`CanAwareOWESeePlayer` in `src/wild_encounter_ow.c`). Das klappt auch beim Surfen.
 
-## Stille Geschenke
+## Sanfte Fund-Melodien
 
-Beim Finden oder Bekommen von Items, TMs, Beeren und Pokémon spielt keine Melodie mehr; die Musik der Karte läuft weiter
-(`IsSilentFanfare` in `src/sound.c`). Orden und Heilung klingen wie bisher.
+Beim Finden oder Bekommen von Items, TMs, Beeren, Basisitems und Pokémon erklingt eine kurze, tiefe Harfe mit Gitarre.
+Der höchste Ton liegt bei etwa 466 Hz (B4); die alten Fanfaren reichten bis über 1000 Hz. Die vier Stücke stehen im Stil `warm` in
+`tools/haluna_music/island_score.py`, die Wartezeiten in `sFanfares` in `src/sound.c`.
 
 ## Trainertexte und Teams
 

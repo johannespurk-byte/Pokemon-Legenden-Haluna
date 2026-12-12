@@ -9829,6 +9829,94 @@
       "border_filepath": "data/layouts/HalunaLab/border.bin",
       "blockdata_filepath": "data/layouts/HalunaLab/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_HALUNA_PALMENHAIN_RITUAL",
+      "name": "HalunaPalmenhain_Ritual_Layout",
+      "width": 21,
+      "height": 31,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Dewford",
+      "border_filepath": "data/layouts/HalunaPalmenhain_Ritual/border.bin",
+      "blockdata_filepath": "data/layouts/HalunaPalmenhain_Ritual/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_HALUNA_ASCHENTAL_RITUAL",
+      "name": "HalunaAschental_Ritual_Layout",
+      "width": 21,
+      "height": 31,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Fallarbor",
+      "border_filepath": "data/layouts/HalunaAschental_Ritual/border.bin",
+      "blockdata_filepath": "data/layouts/HalunaAschental_Ritual/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_HALUNA_THERMALSTADT_RITUAL",
+      "name": "HalunaThermalstadt_Ritual_Layout",
+      "width": 21,
+      "height": 31,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Lavaridge",
+      "border_filepath": "data/layouts/HalunaThermalstadt_Ritual/border.bin",
+      "blockdata_filepath": "data/layouts/HalunaThermalstadt_Ritual/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_HALUNA_FALLHOEHE_RITUAL",
+      "name": "HalunaFallhoehe_Ritual_Layout",
+      "width": 21,
+      "height": 31,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_EverGrande",
+      "border_filepath": "data/layouts/HalunaFallhoehe_Ritual/border.bin",
+      "blockdata_filepath": "data/layouts/HalunaFallhoehe_Ritual/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_HALUNA_LIANENDORF_RITUAL",
+      "name": "HalunaLianendorf_Ritual_Layout",
+      "width": 21,
+      "height": 31,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Fortree",
+      "border_filepath": "data/layouts/HalunaLianendorf_Ritual/border.bin",
+      "blockdata_filepath": "data/layouts/HalunaLianendorf_Ritual/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_HALUNA_DUENENPOSTEN_RITUAL",
+      "name": "HalunaDuenenposten_Ritual_Layout",
+      "width": 21,
+      "height": 31,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_EverGrande",
+      "border_filepath": "data/layouts/HalunaDuenenposten_Ritual/border.bin",
+      "blockdata_filepath": "data/layouts/HalunaDuenenposten_Ritual/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_HALUNA_STERNHAFEN_RITUAL",
+      "name": "HalunaSternhafen_Ritual_Layout",
+      "width": 21,
+      "height": 31,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Mossdeep",
+      "border_filepath": "data/layouts/HalunaSternhafen_Ritual/border.bin",
+      "blockdata_filepath": "data/layouts/HalunaSternhafen_Ritual/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_HALUNA_PERLENDORF_RITUAL",
+      "name": "HalunaPerlendorf_Ritual_Layout",
+      "width": 21,
+      "height": 31,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Cave",
+      "border_filepath": "data/layouts/HalunaPerlendorf_Ritual/border.bin",
+      "blockdata_filepath": "data/layouts/HalunaPerlendorf_Ritual/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

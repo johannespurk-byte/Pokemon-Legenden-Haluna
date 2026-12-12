@@ -87,60 +87,6 @@ Das ist GIGASAUGER. Dein Pokémon saugt dem Gegner Kraft ab und heilt sich selbs
 HalunaLianendorf_Arena_Text_LeaderPostBattle
 In der Wüste wachsen kaum Pflanzen. Nimm genug Wasser mit!
 
-HalunaLianendorf_Arena_Text_JonasIntro
-Hier krabbelt und wächst alles. Wunderbar!
-
-HalunaLianendorf_Arena_Text_JonasDefeat
-Zertrampelt...
-
-HalunaLianendorf_Arena_Text_JonasPost
-Imantis tarnen sich als Blätter. Hast du meines entdeckt?
-
-HalunaLianendorf_Arena_Text_RosaIntro
-Riechst du die Blumen? Die machen so schläfrig...
-
-HalunaLianendorf_Arena_Text_RosaDefeat
-Oh! Du bist ja hellwach!
-
-HalunaLianendorf_Arena_Text_RosaPost
-FLORA hat mir gezeigt, wie man Kräutertee macht.
-
-HalunaLianendorf_Arena_Text_LukasIntro
-Ich beschütze den Nebelwald! Beweise, dass du ihn verdienst!
-
-HalunaLianendorf_Arena_Text_LukasDefeat
-Du darfst passieren.
-
-HalunaLianendorf_Arena_Text_LukasPost
-Respektiere die Natur, dann respektiert die Natur auch dich.
-
-HalunaLianendorf_Arena_Text_Captain
-Willkommen! Ich bin Captain MAILE.\pHier beginnt die INSELPRÜFUNG von Lianendorf!\pBesiege zuerst die drei Lianengärtner in dieser Halle.\pDann fordere Inselkönigin FLORA heraus.\pZum Schluss wartet das TOTEM-POKéMON am Altar!\pInselkönigin FLORA ist die Gärtnerin des Nebelwalds.\pFeuer-, Flug-, Eis- und Käfer-Attacken lassen ihre Pflanzen welken!
-
-HalunaLianendorf_Arena_Text_CaptainKing
-Die drei Lianengärtner sind besiegt!\pJetzt wartet Inselkönigin FLORA. Sie kämpft mit sechs Pokémon und durchschaut jeden Trick!
-
-HalunaLianendorf_Arena_Text_CaptainAltar
-Du hast FLORA besiegt!\pJetzt fehlt nur noch das TOTEM-POKéMON am Altar.\pVorsicht: Eine Aura stärkt seinen ANGR und seine VERT!\pFliehen kannst du nicht!
-
-HalunaLianendorf_Arena_Text_CaptainAfter
-Du hast FLORA besiegt! Der Dschungel verneigt sich vor dir!
-
-HalunaLianendorf_Arena_Text_TotemWait
-Eine mächtige Aura liegt über dem Altar...\pBesiege zuerst die drei Lianengärtner von Captain MAILE!
-
-HalunaLianendorf_Arena_Text_TotemWaitKing
-Eine mächtige Aura liegt über dem Altar...\pDas TOTEM-POKéMON erscheint erst, wenn FLORA besiegt ist!
-
-HalunaLianendorf_Arena_Text_TotemAppears
-Blütenblätter wirbeln durch die Luft...\pDas TOTEM-POKéMON erscheint!
-
-HalunaLianendorf_Arena_Text_TrialCleared
-Das TOTEM-POKéMON zieht sich zurück.\pDu hast die INSELPRÜFUNG von Lianendorf bestanden!
-
-HalunaLianendorf_Arena_Text_LeaderWait
-Ich bin FLORA, die Inselkönigin von Lianendorf.\pBesiege zuerst die drei Lianengärtner von Captain MAILE. Dann kämpfen wir!
-
 HalunaLianendorf_House1_Text_Npc1
 Ein Curelei bringt mir jeden Morgen frische Blumen. Wie süß!
 
@@ -275,9 +221,6 @@ Route 2 liegt östlich von hier. Aber ohne Surfer kommst du nicht zur Glutinsel.
 
 HalunaPalmenhain_Text_Girl
 Die Palmen hier sind älter als das ganze Dorf!
-
-HalunaPalmenhain_Arena_Text_LeaderIntro
-Du hast die Wellenreiter von Captain MARLIN geschlagen!\pIch bin KORALIA, die Inselkönigin von Palmenhain.\pMeine Pokémon sind mit den Wellen des Korallenriffs aufgewachsen.\pDie GROSSE PRÜFUNG beginnt!
 
 HalunaPalmenhain_Arena_Text_LeaderDefeat
 Die Flut ist zurückgegangen... Du gewinnst!

@@ -15,20 +15,38 @@ TEAM EBBE bohrt am KORALLENRIFF. Vertreibe die Rüpel!
 =Trial of Palmgrove [raw]
 Prüfung: Palmenhain
 
-=Beat the trainers and Queen KORALIA,\nthen light both torches. [pad]
-Besiege die Trainer und Königin KORALIA, dann entzünde beide Fackeln.
+=Captain MARLIN and the TOTEM are\nwaiting at the WAVE LAGOON! [pad]
+Captain MARLIN und das TOTEM warten in der LAGUNE DER WELLEN!
+
+=Arena of Palmgrove [raw]
+Arena: Palmenhain
+
+=Win the GRAND TRIAL against Island\nQueen KORALIA! [pad]
+Gewinne die GROSSE PRÜFUNG gegen Inselkönigin KORALIA!
 
 =Trial of Ashvale [raw]
 Prüfung: Aschental
 
-=Beat the trainers and King SANDRO,\nthen light both torches. [pad]
-Besiege die Trainer und König SANDRO, dann entzünde beide Fackeln.
+=Captain BALDUR and the TOTEM are\nwaiting at the ASHEN GLADE! [pad]
+Captain BALDUR und das TOTEM warten auf der ASCHENLICHTUNG!
+
+=Arena of Ashvale [raw]
+Arena: Aschental
+
+=Win the GRAND TRIAL against Island\nKing SANDRO! [pad]
+Gewinne die GROSSE PRÜFUNG gegen Inselkönig SANDRO!
 
 =Trial of Thermal City [raw]
 Prüfung: Thermalstadt
 
-=Beat the trainers and King HELIOS,\nthen light both torches. [pad]
-Besiege die Trainer und König HELIOS, dann entzünde beide Fackeln.
+=Captain KIANA and the TOTEM are\nwaiting at the LAVA ALTAR! [pad]
+Captain KIANA und das TOTEM warten am LAVA-ALTAR!
+
+=Arena of Thermal City [raw]
+Arena: Thermalstadt
+
+=Win the GRAND TRIAL against Island\nKing HELIOS! [pad]
+Gewinne die GROSSE PRÜFUNG gegen Inselkönig HELIOS!
 
 =The Ember Crater [raw]
 Der Glutkrater
@@ -39,8 +57,14 @@ Besiege Admiralin MARINA im GLUTKRATER. Dann ist der Hafen frei!
 =Trial of Falltop [raw]
 Prüfung: Fallhöhe
 
-=Beat the trainers and King FALKO,\nthen light both torches. [pad]
-Besiege die Trainer und König FALKO, dann entzünde beide Fackeln.
+=Captain AURO and the TOTEM are\nwaiting at the WIND TERRACES! [pad]
+Captain AURO und das TOTEM warten auf den WINDTERRASSEN!
+
+=Arena of Falltop [raw]
+Arena: Fallhöhe
+
+=Win the GRAND TRIAL against Island\nKing FALKO! [pad]
+Gewinne die GROSSE PRÜFUNG gegen Inselkönig FALKO!
 
 =The Jungle Ruins [raw]
 Die Dschungelruinen
@@ -51,14 +75,26 @@ TEAM EBBE gräbt in den RUINEN nach dem GEZEITENSTEIN!
 =Trial of Vineville [raw]
 Prüfung: Lianendorf
 
-=Beat the trainers and Queen FLORA,\nthen light both torches. [pad]
-Besiege die Trainer und Königin FLORA, dann entzünde beide Fackeln.
+=Captain MAILE and the TOTEM are\nwaiting at the BLOSSOM GLADE! [pad]
+Captain MAILE und das TOTEM warten auf der BLÜTENLICHTUNG!
+
+=Arena of Vineville [raw]
+Arena: Lianendorf
+
+=Win the GRAND TRIAL against Island\nQueen FLORA! [pad]
+Gewinne die GROSSE PRÜFUNG gegen Inselkönigin FLORA!
 
 =Trial of Dune Post [raw]
 Prüfung: Dünenposten
 
-=Beat the trainers and King ROCCO,\nthen light both torches. [pad]
-Besiege die Trainer und König ROCCO, dann entzünde beide Fackeln.
+=Captain KOA and the TOTEM are\nwaiting at the STONE CIRCLE! [pad]
+Captain KOA und das TOTEM warten im STEINKREIS!
+
+=Arena of Dune Post [raw]
+Arena: Dünenposten
+
+=Win the GRAND TRIAL against Island\nKing ROCCO! [pad]
+Gewinne die GROSSE PRÜFUNG gegen Inselkönig ROCCO!
 
 =The hideout [raw]
 Das Versteck
@@ -69,14 +105,26 @@ Stürme das Versteck in der SALZHÖHLE und besiege Kapitän GRAUWAL!
 =Trial of Starhaven [raw]
 Prüfung: Sternhafen
 
-=Beat the trainers and Queen SELENE,\nthen light both torches. [pad]
-Besiege die Trainer und Königin SELENE, dann entzünde beide Fackeln.
+=Captain NOA and the TOTEM are\nwaiting at the STAR HILL! [pad]
+Captain NOA und das TOTEM warten auf dem STERNENHÜGEL!
+
+=Arena of Starhaven [raw]
+Arena: Sternhafen
+
+=Win the GRAND TRIAL against Island\nQueen SELENE! [pad]
+Gewinne die GROSSE PRÜFUNG gegen Inselkönigin SELENE!
 
 =Trial of Pearlton [raw]
 Prüfung: Perlendorf
 
-=Beat the trainers and Queen PERLA,\nthen light both torches. [pad]
-Besiege die Trainer und Königin PERLA, dann entzünde beide Fackeln.
+=Captain LANI and the TOTEM are\nwaiting at the PEARL GROTTO! [pad]
+Captain LANI und das TOTEM warten in der PERLENGROTTE!
+
+=Arena of Pearlton [raw]
+Arena: Perlendorf
+
+=Win the GRAND TRIAL against Island\nQueen PERLA! [pad]
+Gewinne die GROSSE PRÜFUNG gegen Inselkönigin PERLA!
 
 =The summit path [raw]
 Der Gipfelweg

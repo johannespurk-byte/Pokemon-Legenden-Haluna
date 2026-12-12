@@ -9,60 +9,6 @@ Das ist AQUAWELLE. Die Welle kann den Gegner sogar verwirren!\pDie nächste Inse
 HalunaPalmenhain_Arena_Text_LeaderPostBattle
 Folge den Wellen nach Osten, bis zur Glutinsel!
 
-HalunaPalmenhain_Arena_Text_JannikIntro
-Ahoi! Ich bin einer der Wellenreiter von Captain MARLIN. Los geht's!
-
-HalunaPalmenhain_Arena_Text_JannikDefeat
-Mann über Bord!
-
-HalunaPalmenhain_Arena_Text_JannikPost
-Das TOTEM-POKéMON ist viel stärker als ich. Sei vorsichtig!
-
-HalunaPalmenhain_Arena_Text_LottaIntro
-Mein Schwimmring und ich sind unschlagbar!
-
-HalunaPalmenhain_Arena_Text_LottaDefeat
-Blubb... Mir geht die Luft aus.
-
-HalunaPalmenhain_Arena_Text_LottaPost
-Wenn ich groß bin, werde ich Inselkönigin!
-
-HalunaPalmenhain_Arena_Text_BerndIntro
-Heute beißt nichts an. Vielleicht beißt du ja an?
-
-HalunaPalmenhain_Arena_Text_BerndDefeat
-Mein Fang ist entwischt!
-
-HalunaPalmenhain_Arena_Text_BerndPost
-Geduld ist alles. Beim Angeln und bei der Inselprüfung.
-
-HalunaPalmenhain_Arena_Text_Captain
-Willkommen! Ich bin Captain MARLIN.\pHier beginnt die INSELPRÜFUNG von Palmenhain!\pBesiege zuerst die drei Wellenreiter in dieser Halle.\pDann fordere Inselkönigin KORALIA heraus.\pZum Schluss wartet das TOTEM-POKéMON am Altar!\pInselkönigin KORALIA setzt auf Wasser-Pokémon.\pPflanzen- und Elektro-Attacken sind hier Gold wert!
-
-HalunaPalmenhain_Arena_Text_CaptainKing
-Die drei Wellenreiter sind besiegt!\pJetzt wartet Inselkönigin KORALIA. Sie kämpft mit sechs Pokémon und durchschaut jeden Trick!
-
-HalunaPalmenhain_Arena_Text_CaptainAltar
-Du hast KORALIA besiegt!\pJetzt fehlt nur noch das TOTEM-POKéMON am Altar.\pVorsicht: Eine Aura stärkt seine VERT und SP. VERT!\pFliehen kannst du nicht!
-
-HalunaPalmenhain_Arena_Text_CaptainAfter
-Das KORALLEN-SIEGEL! Du bist bereit für die nächste Insel!
-
-HalunaPalmenhain_Arena_Text_TotemWait
-Eine mächtige Aura liegt über dem Altar...\pBesiege zuerst die drei Wellenreiter von Captain MARLIN!
-
-HalunaPalmenhain_Arena_Text_TotemWaitKing
-Eine mächtige Aura liegt über dem Altar...\pDas TOTEM-POKéMON erscheint erst, wenn KORALIA besiegt ist!
-
-HalunaPalmenhain_Arena_Text_TotemAppears
-Das Wasser am Altar schäumt auf...\pDas TOTEM-POKéMON erscheint!
-
-HalunaPalmenhain_Arena_Text_TrialCleared
-Das TOTEM-POKéMON zieht sich zurück.\pDu hast die INSELPRÜFUNG von Palmenhain bestanden!
-
-HalunaPalmenhain_Arena_Text_LeaderWait
-Ich bin KORALIA, die Inselkönigin von Palmenhain.\pBesiege zuerst die drei Wellenreiter von Captain MARLIN. Dann kämpfen wir!
-
 HalunaPalmenhain_House1_Text_Npc1
 Früher gab es auf der Koralleninsel nur Palmen und Muscheln. Jetzt gibt es sogar einen Markt!
 
@@ -107,60 +53,6 @@ Das ist GEDANKENGUT. Es erhöht Spezial-Angriff und Spezial-Verteidigung.\pMit a
 
 HalunaPerlendorf_Arena_Text_LeaderPostBattle
 Die Gipfelliga wartet. Ich glaube an dich!
-
-HalunaPerlendorf_Arena_Text_AmelieIntro
-Riechst du das? Mein Parfüm macht meine Pokémon unwiderstehlich!
-
-HalunaPerlendorf_Arena_Text_AmelieDefeat
-Verflogen...
-
-HalunaPerlendorf_Arena_Text_AmeliePost
-PERLA taucht jeden Morgen nach Perlen. Ganz ohne Sauerstoffflasche!
-
-HalunaPerlendorf_Arena_Text_BellaIntro
-Feen-Pokémon sind süß UND stark. Pass auf!
-
-HalunaPerlendorf_Arena_Text_BellaDefeat
-Das Ende war gar nicht süß!
-
-HalunaPerlendorf_Arena_Text_BellaPost
-Meine Lualani tanzt sofort los, wenn Curelei Blumen verteilt!
-
-HalunaPerlendorf_Arena_Text_ClaraIntro
-Unterschätze nie ein kleines Pokémon mit einem großen Hammer!
-
-HalunaPerlendorf_Arena_Text_ClaraDefeat
-Mit dem Hammer daneben!
-
-HalunaPerlendorf_Arena_Text_ClaraPost
-PERLAs Granforgita hat den größten Hammer von allen.
-
-HalunaPerlendorf_Arena_Text_Captain
-Willkommen! Ich bin Captain LANI.\pHier beginnt die INSELPRÜFUNG von Perlendorf!\pBesiege zuerst die drei Perlentaucher in dieser Halle.\pDann fordere Inselkönigin PERLA heraus.\pZum Schluss wartet das TOTEM-POKéMON am Altar!\pPERLA ist die stärkste Königin des Archipels. Ihre Feen-Pokémon sind zäher, als sie aussehen.\pGift- und Stahl-Attacken helfen dir hier am meisten!
-
-HalunaPerlendorf_Arena_Text_CaptainKing
-Die drei Perlentaucher sind besiegt!\pJetzt wartet Inselkönigin PERLA. Sie kämpft mit sechs Pokémon und durchschaut jeden Trick!
-
-HalunaPerlendorf_Arena_Text_CaptainAltar
-Du hast PERLA besiegt!\pJetzt fehlt nur noch das TOTEM-POKéMON am Altar.\pVorsicht: Eine Aura stärkt seinen ANGR, seine VERT und seine INIT!\pFliehen kannst du nicht!
-
-HalunaPerlendorf_Arena_Text_CaptainAfter
-Alle acht Siegel! Jetzt wartet nur noch die Gipfelliga!
-
-HalunaPerlendorf_Arena_Text_TotemWait
-Eine mächtige Aura liegt über dem Altar...\pBesiege zuerst die drei Perlentaucher von Captain LANI!
-
-HalunaPerlendorf_Arena_Text_TotemWaitKing
-Eine mächtige Aura liegt über dem Altar...\pDas TOTEM-POKéMON erscheint erst, wenn PERLA besiegt ist!
-
-HalunaPerlendorf_Arena_Text_TotemAppears
-Ein Schatten huscht vorbei...\pDas TOTEM-POKéMON erscheint!
-
-HalunaPerlendorf_Arena_Text_TrialCleared
-Das TOTEM-POKéMON zieht sich zurück.\pDu hast die INSELPRÜFUNG von Perlendorf bestanden!
-
-HalunaPerlendorf_Arena_Text_LeaderWait
-Ich bin PERLA, die Inselkönigin von Perlendorf.\pBesiege zuerst die drei Perlentaucher von Captain LANI. Dann kämpfen wir!
 
 HalunaPerlendorf_House1_Text_Npc1
 Mamolida schwimmen immer zu zweit. Wenn du eines siehst, ist das andere nicht weit!
@@ -368,48 +260,3 @@ Das ist PSYCHOKINESE. Eine mächtige Attacke aus reiner Geisteskraft!\pDas letzt
 
 HalunaSternhafen_Arena_Text_LeaderPostBattle
 Ich sehe einen Champion in deiner Zukunft. Vielleicht.
-
-HalunaSternhafen_Arena_Text_ViktorIntro
-Deinen Zug habe ich längst vorhergesehen!
-
-HalunaSternhafen_Arena_Text_ViktorDefeat
-Nicht dieser Zug...
-
-HalunaSternhafen_Arena_Text_ViktorPost
-Kadabra kann Gedanken lesen. Meines liest gerade deine!
-
-HalunaSternhafen_Arena_Text_LunaIntro
-Die Sterne sagen, dass du verlierst! Glaube ich zumindest.
-
-HalunaSternhafen_Arena_Text_LunaDefeat
-Die Sterne haben gelogen!
-
-HalunaSternhafen_Arena_Text_LunaPost
-SELENE sieht wirklich alles. Fast alles.
-
-HalunaSternhafen_Arena_Text_IrisIntro
-Hehehe... Ich spüre eine starke Aura um dich herum...
-
-HalunaSternhafen_Arena_Text_IrisDefeat
-Die Aura war zu stark...
-
-HalunaSternhafen_Arena_Text_IrisPost
-Nachts glitzern die Sterne im Hafenbecken. Hehehe...
-
-HalunaSternhafen_Arena_Text_Captain
-Willkommen! Ich bin Captain NOA.\pHier beginnt die INSELPRÜFUNG von Sternhafen!\pBesiege zuerst die drei Sternengucker in dieser Halle.\pDann fordere Inselkönigin SELENE heraus.\pZum Schluss wartet das TOTEM-POKéMON am Altar!\pInselkönigin SELENE liest die Zukunft in den Sternen.\pKäfer-, Geist- und Unlicht-Attacken überraschen sie!
-
-HalunaSternhafen_Arena_Text_CaptainKing
-Die drei Sternengucker sind besiegt!\pJetzt wartet Inselkönigin SELENE. Sie kämpft mit sechs Pokémon und durchschaut jeden Trick!
-
-HalunaSternhafen_Arena_Text_CaptainAltar
-Du hast SELENE besiegt!\pJetzt fehlt nur noch das TOTEM-POKéMON am Altar.\pVorsicht: Eine Aura stärkt seinen SP. ANGR und seine SP. VERT!\pFliehen kannst du nicht!
-
-HalunaSternhafen_Arena_Text_CaptainAfter
-Du hast SELENE besiegt! Das hat sie wohl nicht kommen sehen!
-
-HalunaSternhafen_Arena_Text_TotemWait
-Eine mächtige Aura liegt über dem Altar...\pBesiege zuerst die drei Sternengucker von Captain NOA!
-
-HalunaSternhafen_Arena_Text_TotemWaitKing
-Eine mächtige Aura liegt über dem Altar...\pDas TOTEM-POKéMON erscheint erst, wenn SELENE besiegt ist!

@@ -29,33 +29,7 @@
       "flag": "0"
     },
     {
-      "graphics_id": "OBJ_EVENT_GFX_GYM_ODA",
-      "x": 6,
-      "y": 8,
-      "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
-      "movement_range_x": 0,
-      "movement_range_y": 0,
-      "trainer_type": "TRAINER_TYPE_SEE_ALL_DIRECTIONS",
-      "trainer_sight_or_berry_tree_id": "2",
-      "script": "HalunaDuenenposten_Arena_EventScript_Oda",
-      "flag": "0"
-    },
-    {
-      "graphics_id": "OBJ_EVENT_GFX_GYM_GRETA",
-      "x": 1,
-      "y": 15,
-      "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
-      "movement_range_x": 0,
-      "movement_range_y": 0,
-      "trainer_type": "TRAINER_TYPE_SEE_ALL_DIRECTIONS",
-      "trainer_sight_or_berry_tree_id": "3",
-      "script": "HalunaDuenenposten_Arena_EventScript_Greta",
-      "flag": "0"
-    },
-    {
-      "graphics_id": "OBJ_EVENT_GFX_NOLAND",
+      "graphics_id": "OBJ_EVENT_GFX_EXPERT_M",
       "x": 4,
       "y": 18,
       "elevation": 3,
@@ -64,35 +38,8 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "HalunaDuenenposten_Arena_EventScript_Captain",
+      "script": "HalunaDuenenposten_Arena_EventScript_Guide",
       "flag": "0"
-    },
-    {
-      "graphics_id": "OBJ_EVENT_GFX_GYM_EMIL",
-      "x": 11,
-      "y": 15,
-      "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
-      "movement_range_x": 1,
-      "movement_range_y": 1,
-      "trainer_type": "TRAINER_TYPE_SEE_ALL_DIRECTIONS",
-      "trainer_sight_or_berry_tree_id": "3",
-      "script": "HalunaDuenenposten_Arena_EventScript_Emil",
-      "flag": "0"
-    },
-    {
-      "graphics_id": "OBJ_EVENT_GFX_SPECIES(STONJOURNER)",
-      "x": 6,
-      "y": 4,
-      "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
-      "movement_range_x": 0,
-      "movement_range_y": 0,
-      "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "0",
-      "script": "HalunaDuenenposten_Arena_EventScript_Totem",
-      "flag": "FLAG_TEMP_13",
-      "local_id": "LOCALID_HALUNADUENENPOSTEN_ARENA_TOTEM"
     }
   ],
   "warp_events": [

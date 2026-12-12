@@ -7,8 +7,8 @@ Every arena gets
     Rustboro gym kit (floor, raised blocks, the king's dais, statues) in the island's colours,
   - its own floor plan (LAYOUT_HALUNA_ARENA_<KEY>, 13x20): walls and dais on top, a different
     arrangement of raised blocks in the middle, statues and the door at the bottom,
-  - fixed places for the island king / queen, the totem (two steps in front), the three trial
-    trainers and the captain at the door (PLANS, used by tools/haluna_map/build_maps.py),
+  - fixed places for the island king / queen and the helper at the door (the trial with the captain,
+    his trainers and the totem Pokemon is on a ritual site, tools/haluna_map/ritual_sites.py),
   - island decoration in palette 10 (DECOR): carved tiki statues instead of the Hoenn statues,
     tiki torches beside the dais, a woven carpet from the door and the arena's motif (shell,
     stones, flame, feather, flower, crystal, star, pearl) inlaid on the top row of the blocks.
@@ -118,7 +118,7 @@ PLANS = {
         .>>>>>.<<<<<.
         ..###...###..
         .............
-        .............""", trainers=[(2, 7), (10, 10), (8, 11)]),
+        ............."""),
     # Aschental - ash ledges: two rows of ledges that can only be jumped down; each has one
     # step that can be jumped up
     "HalunaAschental_Arena": dict(key="aschental", theme="ash", obstacle="Aschestufen", plan="""
@@ -132,7 +132,7 @@ PLANS = {
         ...##..##..##
         ssssssssssnss
         .............
-        .............""", trainers=[(4, 8), (9, 11), (4, 14)]),
+        ............."""),
     # Thermalstadt - lava chutes: up only through the two chutes that carry the player to the
     # middle, down through the chutes at the walls
     "HalunaThermalstadt_Arena": dict(key="thermalstadt", theme="lava", arrows="slide",
@@ -147,7 +147,7 @@ PLANS = {
         #v#^#####^#v#
         .............
         .............
-        .............""", trainers=[(4, 7), (8, 9), (6, 13)]),
+        ............."""),
     # Fallhoehe - gusts: a wall of clouds, only the gust at the east wall blows the player up;
     # the gusts in the middle blow them back to the west
     "HalunaFallhoehe_Arena": dict(key="fallhoehe", theme="sky", arrows="spin",
@@ -162,7 +162,7 @@ PLANS = {
         .###.^...###.
         .###.....###.
         .............
-        .............""", trainers=[(6, 7), (1, 10), (8, 14)]),
+        ............."""),
     # Lianendorf - vines and roots: a vine pulls the player up through the lowest hedge, a root
     # step leads through the next one; the way back is a vine down and a root ledge
     "HalunaLianendorf_Arena": dict(key="lianendorf", theme="jungle", arrows="slide",
@@ -177,7 +177,7 @@ PLANS = {
         v###^#######s
         v###^#######.
         .............
-        .............""", trainers=[(6, 7), (2, 9), (10, 11)]),
+        ............."""),
     # Duenenposten - scree slope: loose scree, the player slides until a rock stops them; only
     # one gap in the rock wall leads up
     "HalunaDuenenposten_Arena": dict(key="duenenposten", theme="rock", obstacle="Geröllhang", plan="""
@@ -191,7 +191,7 @@ PLANS = {
         ii#iiiiiiiiii
         iiiiiiiiiiiii
         ...#.........
-        .............""", trainers=[(6, 8), (1, 15), (11, 15)]),
+        ............."""),
     # Sternhafen - psychic whirls: the whirl in the wall throws the player up and then across
     # the hall to the east wall
     "HalunaSternhafen_Arena": dict(key="sternhafen", theme="stars", arrows="spin",
@@ -206,7 +206,7 @@ PLANS = {
         .............
         ..###...###..
         ..###...###..
-        .............""", trainers=[(4, 7), (9, 9), (6, 13)]),
+        ............."""),
     # Perlendorf - mother-of-pearl ice and fairy whirls: slide over the ice to the pearl (stop
     # field) under the whirl that lifts the player through the wall
     "HalunaPerlendorf_Arena": dict(key="perlendorf", theme="pearl", arrows="spin",
@@ -221,11 +221,10 @@ PLANS = {
         ####^###v####
         iiiioiiiiiiii
         ii#i#iiiiii#i
-        iiiiiiiiiiiii""", trainers=[(4, 8), (6, 10), (2, 16)]),
+        iiiiiiiiiiiii"""),
 }
 LEADER = (CX, 2)
-TOTEM = (CX, 4)
-CAPTAIN = (CX - 2, 18)
+CAPTAIN = (CX - 2, 18)               # the helper at the door
 STATUES = [(2, 17), (W - 3, 17)]     # island tiki statues (two metatiles high)
 TORCHES = [(1, 2), (W - 2, 2)]       # tiki torches beside the king's dais (two metatiles high)
 CARPET = [(CX, y) for y in (16, 17, 18)]   # woven carpet from the door (two columns: CX, CX+1)
@@ -705,7 +704,7 @@ def decorate(m, g, ids, floor_bits, solid_bits, plan):
         m[sy][sx] = ids["statue"][0] | solid_bits
         m[sy + 1][sx] = ids["statue"][1] | solid_bits
     for tx, ty in TORCHES:
-        top, bottom = ids[("torch", tx, False)]      # cold until the king / queen is beaten
+        top, bottom = ids[("torch", tx, False)]      # cold until the trial is passed
         m[ty][tx] = top | solid_bits
         m[ty + 1][tx] = bottom | solid_bits
     for cx, cy in CARPET:
@@ -735,7 +734,7 @@ class Floor:
         if fields_solid:                       # the plan without its obstacle: is it needed?
             self.solid |= {p for p, ch in self.field.items() if ch != "o"}
             self.field = {}
-        self.people = {LEADER, TOTEM, CAPTAIN} | set(cfg["trainers"])
+        self.people = {LEADER, CAPTAIN}        # the trial itself is on the ritual site (ritual_sites.py)
         self.doors = {(CX, H - 1), (CX + 1, H - 1)}
 
     def blocked(self, p):
@@ -836,7 +835,7 @@ def check_paths(P, m, cfg):
         raise SystemExit(f"{P}: the player gets stuck at {sorted(stuck)}\n" + show(fl, edges))
     if fl.field:
         plain = Floor(m, cfg, fields_solid=True).graph([start])
-        if any(n in plain for n in near(LEADER) + near(TOTEM)):
+        if any(n in plain for n in near(LEADER)):
             raise SystemExit(f"{P}: the obstacle can be walked around\n" + show(fl, plain))
 
 
@@ -1010,20 +1009,15 @@ def apply(P, room, door_fn):
     room["layout_id"] = layout_id(P)
     dest, warp = room["warps"][0]["dest_map"], room["warps"][0]["dest_warp_id"]
     room["warps"] = [door_fn(CX, H - 1, dest, warp), door_fn(CX + 1, H - 1, dest, warp)]
-    trainers = iter(cfg["trainers"])
     for o in room["objects"]:
         s = o["script"]
         if s.endswith("_EventScript_Leader"):
             o["x"], o["y"] = LEADER
-        elif s.endswith("_EventScript_Totem"):
-            o["x"], o["y"] = TOTEM
-        elif s.endswith("_EventScript_Captain"):
+        else:                                        # the helper at the door
             o["x"], o["y"] = CAPTAIN
             o["movement_type"] = "MOVEMENT_TYPE_FACE_DOWN"
-        else:
-            o["x"], o["y"] = next(trainers)
         o["elevation"] = 3
-    # the tiki torches at the dais (lower half) light up with A once the king / queen is beaten
+    # the tiki torches at the dais (lower half) burn once the island trial is passed
     room["bg"] = [b for b in room.get("bg", []) if "_EventScript_Torch" not in b.get("script", "")]
     for (tx, ty), side in zip(TORCHES, ("Left", "Right")):
         room["bg"].append({"type": "sign", "x": tx, "y": ty + 1, "elevation": 0,
@@ -1042,12 +1036,11 @@ def preview(out):
         render(layout_name(cfg), tmp, 2)
         im = Image.open(tmp).convert("RGB")
         os.remove(tmp)
-        # people as markers: king/queen gold, totem red, trainers white, captain blue
+        # people as markers: king/queen gold, helper blue
         from PIL import ImageDraw
         dr = ImageDraw.Draw(im)
         z = im.width // W
-        marks = [(LEADER, (240, 200, 40)), (TOTEM, (220, 50, 50)), (CAPTAIN, (60, 110, 230))]
-        marks += [(t, (255, 255, 255)) for t in cfg["trainers"]]
+        marks = [(LEADER, (240, 200, 40)), (CAPTAIN, (60, 110, 230))]
         for (x, y), col in marks:
             dr.ellipse((x * z + z // 4, y * z + z // 4, x * z + 3 * z // 4, y * z + 3 * z // 4),
                        fill=col, outline=(0, 0, 0))

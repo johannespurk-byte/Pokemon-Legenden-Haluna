@@ -29,33 +29,7 @@
       "flag": "0"
     },
     {
-      "graphics_id": "OBJ_EVENT_GFX_GYM_JANNIK",
-      "x": 2,
-      "y": 7,
-      "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
-      "movement_range_x": 0,
-      "movement_range_y": 0,
-      "trainer_type": "TRAINER_TYPE_SEE_ALL_DIRECTIONS",
-      "trainer_sight_or_berry_tree_id": "2",
-      "script": "HalunaPalmenhain_Arena_EventScript_Jannik",
-      "flag": "0"
-    },
-    {
-      "graphics_id": "OBJ_EVENT_GFX_GYM_LOTTA",
-      "x": 10,
-      "y": 10,
-      "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
-      "movement_range_x": 0,
-      "movement_range_y": 0,
-      "trainer_type": "TRAINER_TYPE_SEE_ALL_DIRECTIONS",
-      "trainer_sight_or_berry_tree_id": "3",
-      "script": "HalunaPalmenhain_Arena_EventScript_Lotta",
-      "flag": "0"
-    },
-    {
-      "graphics_id": "OBJ_EVENT_GFX_TUCKER",
+      "graphics_id": "OBJ_EVENT_GFX_WOMAN_2",
       "x": 4,
       "y": 18,
       "elevation": 3,
@@ -64,35 +38,8 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "HalunaPalmenhain_Arena_EventScript_Captain",
+      "script": "HalunaPalmenhain_Arena_EventScript_Guide",
       "flag": "0"
-    },
-    {
-      "graphics_id": "OBJ_EVENT_GFX_GYM_BERND",
-      "x": 8,
-      "y": 11,
-      "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
-      "movement_range_x": 1,
-      "movement_range_y": 1,
-      "trainer_type": "TRAINER_TYPE_SEE_ALL_DIRECTIONS",
-      "trainer_sight_or_berry_tree_id": "3",
-      "script": "HalunaPalmenhain_Arena_EventScript_Bernd",
-      "flag": "0"
-    },
-    {
-      "graphics_id": "OBJ_EVENT_GFX_SPECIES(ARAQUANID)",
-      "x": 6,
-      "y": 4,
-      "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
-      "movement_range_x": 0,
-      "movement_range_y": 0,
-      "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "0",
-      "script": "HalunaPalmenhain_Arena_EventScript_Totem",
-      "flag": "FLAG_TEMP_13",
-      "local_id": "LOCALID_HALUNAPALMENHAIN_ARENA_TOTEM"
     }
   ],
   "warp_events": [

@@ -65,6 +65,7 @@ STYLE = {
                  drums=["k...k...", "h.h.h.h."]),
     "fan": dict(bass="", comp=[(HORN, 4, 72, 84, "chord"), (GLOCK, 5, 46, 60, "a.c.A...")], drums=[]),
     "soft": dict(bass="", comp=[(HARP, 4, 84, 72, "a.b.c.A.")], drums=[]),
+    "warm": dict(bass="", comp=[(GUITAR, 3, 62, 60, "chord")], drums=[]),
 }
 
 P = []
@@ -277,10 +278,11 @@ piece("mus_evolved", "Herzlichen Glueckwunsch", 146, "C", "major", "fan", "1 1",
     (TRUMPET, 4, 100, SQ1, "5 . 5 1' . 1' 3' . | 5' - - - - - . . |")], loop=False, vol=90, max_frames=220)
 piece("mus_level_up", "Level geschafft", 200, "G", "major", "fan", "1", [
     (TRUMPET, 4, 100, SQ1, "3 5 1' 5 3' - - - |")], loop=False, vol=90, max_frames=80)
-piece("mus_obtain_item", "Fund am Strand", 190, "F", "major", "fan", "1/4 1", [
-    (TRUMPET, 4, 100, SQ1, "3 5 1' . 6 1' 4' . | 5' - - - - . . . |")], loop=False, vol=90, max_frames=160)
-piece("mus_obtain_tmhm", "Neue Technik", 142, "D", "major", "fan", "1/4 1", [
-    (TRUMPET, 4, 100, SQ1, "1 . 3 5 1' . 6 4 | 5 1' 3' - - - - . |")], loop=False, vol=90, max_frames=220)
+# Found and received things: low plucked harp over a guitar chord, nothing above Bb4 (466 Hz), no square waves.
+piece("mus_obtain_item", "Fund am Strand", 150, "F", "major", "warm", "1", [
+    (HARP, 3, 100, None, "1 5 1' 3' - - - . |")], loop=False, vol=112, max_frames=110)
+piece("mus_obtain_tmhm", "Neue Technik", 150, "D", "major", "warm", "1", [
+    (HARP, 3, 100, None, "1 3 5 6 1' - - . |")], loop=False, vol=112, max_frames=110)
 piece("mus_heal", "Wieder munter", 190, "F", "major", "soft", "1 1", [
     (GLOCK, 5, 96, None, "1 - 5 - 3 - 1' - | 5' - - - - - . . |")], loop=False, vol=90, max_frames=160)
 piece("mus_obtain_badge", "Inselorden", 133, "Bb", "major", "fan", "1 4/5 1", [
@@ -288,8 +290,10 @@ piece("mus_obtain_badge", "Inselorden", 133, "Bb", "major", "fan", "1 4/5 1", [
       loop=False, vol=90, max_frames=340)
 piece("mus_move_deleted", "Vergessen", 166, "C", "major", "soft", "1 5", [
     (XYLO, 4, 104, None, "5 . 3 . 1' . 3 . | 2 - 7 - 5 - - . |")], loop=False, vol=90, max_frames=180)
-piece("mus_obtain_berry", "Frisch gepflueckt", 132, "G", "major", "soft", "1", [
-    (XYLO, 4, 106, SQ1, "3 5 3' 1' 5' - - - |")], loop=False, vol=90, max_frames=120)
+piece("mus_obtain_berry", "Frisch gepflueckt", 160, "G", "major", "warm", "1", [
+    (HARP, 3, 100, None, "3 5 1' - - - . . |")], loop=False, vol=112, max_frames=100)
+piece("mus_rg_obtain_key_item", "Besonderer Fund", 170, "Bb", "major", "warm", "1/4 1", [
+    (HARP, 3, 100, None, "5, 1 3 . 4 6 1' . | 5 - - - - . . . |")], loop=False, vol=112, max_frames=170)
 piece("mus_too_bad", "Schade", 186, "A", "minor", "soft", "1 1", [
     (HORN, 4, 104, None, "5 - 4 - 3 - 2 - | 1 - - - - - . . |")], loop=False, vol=90, max_frames=160)
 piece("mus_obtain_b_points", "Baumpunkte", 142, "C", "major", "fan", "1 4 5/1", [

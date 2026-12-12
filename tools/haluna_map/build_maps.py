@@ -24,6 +24,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import gimmicks   # noqa: E402
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "haluna_ui"))
 import island_arenas   # noqa: E402  (own layouts and places for the arenas)
+import ritual_sites   # noqa: E402  (the trials with the totem Pokemon, out on the islands)
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 MAP_GROUP = "gMapGroup_Haluna"
@@ -523,6 +524,7 @@ def route1():
     # sandy entrance coming up from the beach
     patch(c, 9, 30, 8, 6, SAND_PATCH, open_bottom=True)
     c.set(16, 29, SIGN)
+    c.rect(0, 22, 3, 2, GRASS)        # gap in the forest: the way to the ritual site (ritual_sites.py)
     border = [[forest(0, 0), forest(1, 0)], [forest(0, 1), forest(1, 1)]]
 
     obj = [
@@ -1598,6 +1600,7 @@ def route3():
     road = cells_rect(0, 8, 23, 3) | cells_rect(20, 8, 3, 7) | cells_rect(20, 12, W - 20, 3) | cells_rect(20, 3, 3, 5)
     autotile(c, road, ASH_PATH)
     c.rect(20, 0, 3, 3, ASH)
+    c.rect(14, 18, 2, 2, ASH)                    # gap in the forest: the way to the ritual site
     c.set(23, 8, SIGN)
     for x, y in ((14, 9), (36, 9), (28, 10)):
         c.set(x, y, BOULDER)
@@ -1668,7 +1671,8 @@ def glutkrater():
             elif outer < 1 and ring >= 1:
                 floor.add((x, y))
     floor |= cells_rect(20, 20, 3, H - 20)       # path down to Route 3
-    floor |= cells_rect(3, 4, 4, 4) | cells_rect(26, 16, 4, 4)
+    floor |= cells_rect(3, 4, 4, 4) | cells_rect(26, 15, 4, 6)
+    floor |= cells_rect(30, 17, 2, 2)            # cleft in the east wall: the way to the ritual site
     c = Canvas(W, H, ROCK)
     wall_autotile(c, floor | lava, walls, ROCK)
     for (x, y) in floor:
@@ -1902,6 +1906,7 @@ def fallhoehe():
     c.rect(0, 9, 1, 9, forest)
     c.rect(0, 22, 1, 2, forest)
     c.rect(W - 2, 13, 2, 11, forest)
+    c.rect(14, 24, 2, 2, GRASS)                # gap in the forest: the way to the ritual site
     roads = cells_rect(0, 18, 26, 3) | cells_rect(9, 9, 3, 9)
     autotile(c, roads, SAND_PATCH)
     # buildings
@@ -2007,6 +2012,7 @@ def route5():
     autotile(c, path, JUNGLE_DIRT)
     c.set(10, 5, SIGN)
     c.stamp(31, 28, RUIN_MOUND)                # entrance to the Dschungelruinen, door (33, 31)
+    c.rect(22, 28, 2, 2, GRASS)                # gap in the jungle: the way to the ritual site
     border = [[jungle(0, 0), jungle(1, 0)], [jungle(0, 1), jungle(1, 1)]]
 
     obj = [
@@ -2341,7 +2347,8 @@ def route7():
             | cells_rect(30, 28, 10, 4)       # east exit to Duenenposten (y 28-31)
             | cells_rect(16, 14, 12, 8)       # central basin
             | cells_rect(9, 17, 7, 3) | cells_rect(20, 22, 4, 3)
-            | cells_rect(28, 5, 9, 9) | cells_rect(26, 13, 4, 3) | cells_rect(16, 8, 12, 3))
+            | cells_rect(28, 5, 9, 9) | cells_rect(26, 13, 4, 3) | cells_rect(16, 8, 12, 3)
+            | cells_rect(12, 35, 2, 2))       # cleft in the rock: the way to the ritual site
     c = Canvas(W, H, DESERT_ROCK)
     wall_autotile(c, sand, walls, DESERT_ROCK)
     for (x, y) in sand:
@@ -2482,49 +2489,60 @@ def sternhafen():
     c = Canvas(W, H, GRASS)
     # the harbour basin in the north (Route 8 leaves to the east over rows 0-11)
     sea = cells_rect(0, 0, W, 12)
-    quay = cells_rect(0, 12, W, 3) | cells_rect(6, 5, 4, 7) | cells_rect(24, 3, 5, 9)
+    # the last eight columns are also drawn with Route 8's tileset (seams.py), so everything from
+    # Slateport's tileset stays west of x 32; a little beach is the slipway in the east
+    quay = cells_rect(0, 12, 31, 3) | cells_rect(6, 5, 4, 7) | cells_rect(24, 3, 5, 9)
+    beach = cells_rect(31, 12, W - 31, 3)
     sea -= quay
     for (x, y) in sea:
         c.set(x, y, WATER)
 
     def inside(x, y):
-        return (x, y) in quay or y >= 15 or not (0 <= x < W)
+        return (x, y) in quay or (x, y) in beach or y >= 15 or not (0 <= x < W)
     for (x, y) in quay:
         n, s_, w, e = inside(x, y - 1) or y == 0, inside(x, y + 1), inside(x - 1, y), inside(x + 1, y)
         r = 1 if (n and s_) else (0 if not n else 2)
         k = 1 if (w and e) else (0 if not w else 2)
         c.set(x, y, QUAY[r][k])
-    # slipway: open quay floor down to the water, the place to start surfing towards Route 8
-    for x in range(33, 38):
-        c.set(x, 12, QUAY_FLOOR)
     water_autotile(c, sea, learn_water([SLA, read_layout("LilycoveCity", 80, 40)]))
-    for x, y in ((2, 7), (12, 6), (19, 2), (31, 5), (35, 1)):
+    # the beach: the place to start surfing towards Route 8
+    for (x, y) in beach:
+        c.set(x, y, SAND)
+    for x in range(31, W):
+        c.set(x, 11, WATER)
+        c.set(x, 12, SANDBANK_TOP[1])
+        c.set(x, 15, typ(0x129))
+    for x, y in ((2, 7), (12, 6), (19, 2), (18, 8), (13, 1)):
         c.stamp(x, y, SAILBOAT)
     c.stamp(36, 8, SEA_ROCK)
+    c.stamp(32, 3, SEA_ROCK)
+    c.stamp(37, 1, SEA_ROCK)
     for x in (5, 10, 23, 29):
         c.set(x, 12, SLA_T[0x32D])          # bollards on the quay edge
     # trees around the town
     c.rect(0, 15, 2, H - 15, forest)
-    c.rect(W - 2, 15, 2, H - 15, forest)
+    c.rect(W - 2, 16, 2, H - 16, forest)
     c.rect(0, H - 2, W, 2, forest)
+    c.rect(0, 28, 2, 2, GRASS)          # gap in the forest: the way to the ritual site
     # cobblestone streets: avenue to the south exit (Route 7, x 4-7), two cross streets, market square
-    streets = (cells_rect(4, 15, 4, H - 15) | cells_rect(4, 22, 34, 3) | cells_rect(8, 31, 14, 3)
-               | cells_rect(19, 15, 10, 7) | cells_rect(12, 15, 7, 2))
+    streets = (cells_rect(4, 15, 4, 19) | cells_rect(4, 22, 28, 3) | cells_rect(8, 31, 14, 3)
+               | cells_rect(18, 15, 6, 7) | cells_rect(12, 15, 7, 2))
     autotile(c, streets, COBBLE)
-    c.stamp(20, 16, MARKET_TENT)
-    c.stamp(24, 16, MARKET_TENT)
+    patch(c, 4, 34, 4, H - 34, SAND_PATCH, open_bottom=True)   # the sand of Route 7 begins
+    c.stamp(19, 15, MARKET_TENT)
+    c.stamp(19, 18, MARKET_TENT)
     # buildings
     c.stamp(8, 18, HARBOR_PC)                # door (9, 21)
     c.stamp(13, 18, HARBOR_MART)             # door (14, 21)
-    c.stamp(30, 15, HARBOR_HALL)             # door (32, 21)
+    c.stamp(24, 15, HARBOR_HALL)             # door (26, 21)
     c.stamp(9, 26, HARBOR_BIG_HOUSE)         # door (11, 30)
     c.stamp(15, 27, HARBOR_HOUSE)            # door (16, 30)
     # the park with tall grass in the south-east
     c.rect(23, 26, 14, 11, TALL_GRASS)
-    for x, y in ((26, 25), (37, 25), (22, 30), (9, 35), (14, 36), (18, 35), (2, 18), (3, 27)):
+    for x, y in ((24, 25), (36, 25), (22, 30), (9, 35), (14, 36), (18, 35), (2, 18), (3, 26), (33, 20), (36, 18), (34, 24)):
         c.set(x, y, FLOWERS)
-    c.stamp(31, 25, STAR_DOME)               # Arena in the park, door (33, 29)
-    c.set(33, 30, GRASS)
+    c.stamp(26, 25, STAR_DOME)               # Arena in the park, door (28, 29)
+    c.set(28, 30, GRASS)
     c.rect(9, 34, 13, 1, GRASS)
     c.set(3, 21, SIGN)
     c.set(22, 25, SIGN)
@@ -2533,9 +2551,9 @@ def sternhafen():
     obj = [
         npc("OBJ_EVENT_GFX_SAILOR", 26, 4, "MOVEMENT_TYPE_FACE_UP", 0, 0, "HalunaSternhafen_EventScript_FerrySailor"),
         npc("OBJ_EVENT_GFX_FISHERMAN", 7, 6, "MOVEMENT_TYPE_FACE_UP", 0, 0, "HalunaSternhafen_EventScript_Fisherman"),
-        npc("OBJ_EVENT_GFX_MART_EMPLOYEE", 22, 19, "MOVEMENT_TYPE_FACE_DOWN", 0, 0, "HalunaSternhafen_EventScript_Merchant"),
+        npc("OBJ_EVENT_GFX_MART_EMPLOYEE", 23, 18, "MOVEMENT_TYPE_FACE_DOWN", 0, 0, "HalunaSternhafen_EventScript_Merchant"),
         npc("OBJ_EVENT_GFX_WOMAN_2", 16, 13, "MOVEMENT_TYPE_WANDER_AROUND", 2, 1, "HalunaSternhafen_EventScript_Woman"),
-        npc("OBJ_EVENT_GFX_BUG_CATCHER", 30, 29, "MOVEMENT_TYPE_WANDER_AROUND", 2, 2, "HalunaSternhafen_EventScript_Kid"),
+        npc("OBJ_EVENT_GFX_BUG_CATCHER", 32, 31, "MOVEMENT_TYPE_WANDER_AROUND", 2, 2, "HalunaSternhafen_EventScript_Kid"),
         npc("OBJ_EVENT_GFX_OLD_MAN", 6, 35, "MOVEMENT_TYPE_FACE_RIGHT", 0, 0, "HalunaSternhafen_EventScript_OldMan"),
     ]
     bg = [
@@ -2551,10 +2569,10 @@ def sternhafen():
         objects=obj, bg=bg,
         warps=[door(9, 21, "MAP_HALUNA_STERNHAFEN_POKEMON_CENTER_1F"),
                door(14, 21, "MAP_HALUNA_STERNHAFEN_MART"),
-               door(32, 21, "MAP_HALUNA_STERNHAFEN_HAFENHALLE"),
+               door(26, 21, "MAP_HALUNA_STERNHAFEN_HAFENHALLE"),
                door(11, 30, "MAP_HALUNA_STERNHAFEN_HOUSE1"),
                door(16, 30, "MAP_HALUNA_STERNHAFEN_HOUSE2"),
-               door(33, 29, "MAP_HALUNA_STERNHAFEN_ARENA")],
+               door(28, 29, "MAP_HALUNA_STERNHAFEN_ARENA")],
         connections=[{"map": "MAP_HALUNA_ROUTE_7", "offset": 0, "direction": "down"},
                      {"map": "MAP_HALUNA_ROUTE_8", "offset": 0, "direction": "right"}],
         scripts=STERNHAFEN_SCRIPTS,
@@ -3440,6 +3458,7 @@ def mondgrotte():
                 if moon < 1 and isle >= 1:
                     lake.add((x, y))
     floor |= cells_rect(14, 21, 3, 6)         # passage to the exit
+    floor |= cells_rect(0, 12, 4, 2)          # side passage: the way to the ritual site
     c = Canvas(W, H, ROCK)
     wall_autotile(c, floor, walls, ROCK)
     for (x, y) in floor:
@@ -4053,59 +4072,57 @@ def gym_trainer(gfx, src, script):
 
 
 # Island trials: the gym guide becomes the trial captain, the three gym trainers are the captain's
-# trial, then the king / queen (six Pokemon, smart AI), then the totem Pokemon two steps in front of
-# them; beating the totem gives the seal.
+# trial, then the totem Pokemon (both on the ritual site, see ritual_sites.py), then the king / queen
+# in the arena (six Pokemon, smart AI), who gives the seal.
 # island n -> map prefix, town, king / queen, title, defeated flag, trial trainers, captain name,
 # captain graphics, name of the trial group, totem species, level, aura (atk, def, spe, spa, spd)
 ISLAND_TRIALS = {
     "HalunaPalmenhain_Arena": (1, "Palmgrove", "KORALIA", "Island Queen", "FLAG_DEFEATED_RUSTBORO_GYM",
                                ("TRAINER_JOSH", "TRAINER_TOMMY", "TRAINER_MARC"), "MARLIN",
-                               "OBJ_EVENT_GFX_TUCKER", "Wave Riders", "ARAQUANID", 15, (0, 1, 0, 0, 1),
+                               "OBJ_EVENT_GFX_TUCKER", "Wave Riders", "ARAQUANID", 13, (0, 1, 0, 0, 1),
                                "The water at the altar foams up…"),
     "HalunaAschental_Arena": (2, "Ashvale", "SANDRO", "Island King", "FLAG_DEFEATED_DEWFORD_GYM",
                               ("TRAINER_TAKAO", "TRAINER_JOCELYN", "TRAINER_LAURA"), "BALDUR",
-                              "OBJ_EVENT_GFX_BRANDON", "Ash Walkers", "PALOSSAND", 21, (0, 1, 0, 0, 0),
+                              "OBJ_EVENT_GFX_BRANDON", "Ash Walkers", "PALOSSAND", 19, (0, 1, 0, 0, 0),
                               "Ashen sand swirls up at the altar…"),
     "HalunaThermalstadt_Arena": (3, "Thermal City", "HELIOS", "Island King", "FLAG_DEFEATED_LAVARIDGE_GYM",
                                  ("TRAINER_COLE", "TRAINER_GERALD", "TRAINER_AXLE"), "KIANA",
-                                 "OBJ_EVENT_GFX_ANABEL", "Ember Guards", "SALAZZLE", 27, (0, 0, 0, 0, 1),
+                                 "OBJ_EVENT_GFX_ANABEL", "Ember Guards", "SALAZZLE", 25, (0, 0, 0, 0, 1),
                                  "Toxic steam rises up…"),
     "HalunaFallhoehe_Arena": (4, "Falltop", "FALKO", "Island King", "FLAG_DEFEATED_FORTREE_GYM",
                               ("TRAINER_JARED", "TRAINER_FLINT", "TRAINER_ASHLEY"), "AURO",
-                              "OBJ_EVENT_GFX_SPENSER", "Wind Riders", "BRAVIARY", 33, (1, 0, 0, 0, 0),
+                              "OBJ_EVENT_GFX_SPENSER", "Wind Riders", "BRAVIARY", 31, (1, 0, 0, 0, 0),
                               "A storm sweeps over the altar…"),
     "HalunaLianendorf_Arena": (5, "Vineville", "FLORA", "Island Queen", "FLAG_DEFEATED_MAUVILLE_GYM",
                                ("TRAINER_SHAWN", "TRAINER_VIVIAN", "TRAINER_BEN"), "MAILE",
-                               "OBJ_EVENT_GFX_GRETA", "Vine Gardeners", "LURANTIS", 39, (1, 1, 0, 0, 0),
+                               "OBJ_EVENT_GFX_GRETA", "Vine Gardeners", "LURANTIS", 37, (1, 1, 0, 0, 0),
                                "Petals whirl through the air…"),
     "HalunaDuenenposten_Arena": (6, "Dune Post", "ROCCO", "Island King", "FLAG_DEFEATED_PETALBURG_GYM",
                                  ("TRAINER_RANDALL", "TRAINER_MARY", "TRAINER_PARKER"), "KOA",
-                                 "OBJ_EVENT_GFX_NOLAND", "Rock Keepers", "STONJOURNER", 45, (0, 1, 0, 0, 0),
+                                 "OBJ_EVENT_GFX_NOLAND", "Rock Keepers", "STONJOURNER", 43, (0, 1, 0, 0, 0),
                                  "The ground at the altar trembles…"),
     "HalunaSternhafen_Arena": (7, "Starhaven", "SELENE", "Island Queen", "FLAG_DEFEATED_MOSSDEEP_GYM",
                                ("TRAINER_PRESTON", "TRAINER_MAURA", "TRAINER_SAMANTHA"), "NOA",
-                               "OBJ_EVENT_GFX_LUCY", "Stargazers", "GARDEVOIR", 51, (0, 0, 0, 1, 1),
+                               "OBJ_EVENT_GFX_LUCY", "Stargazers", "GARDEVOIR", 49, (0, 0, 0, 1, 1),
                                "The stars above the altar glow…"),
     "HalunaPerlendorf_Arena": (8, "Pearlton", "PERLA", "Island Queen", "FLAG_DEFEATED_SOOTOPOLIS_GYM",
                                ("TRAINER_ANDREA", "TRAINER_CRISSY", "TRAINER_BRIANNA"), "LANI",
-                               "OBJ_EVENT_GFX_SCOTT", "Pearl Divers", "MIMIKYU", 56, (1, 1, 1, 0, 0),
+                               "OBJ_EVENT_GFX_SCOTT", "Pearl Divers", "MIMIKYU", 54, (1, 1, 1, 0, 0),
                                "A shadow darts past…"),
 }
 STAT_NAMES = ("ATK", "DEF", "SPEED", "SP. ATK", "SP. DEF")
 
 
 def trial_objects(P, objs, leader, guide):
-    """guide -> captain, plus the totem Pokemon two steps in front of the king / queen"""
-    t = ISLAND_TRIALS[P]
+    """The arena keeps the king / queen and a helper at the door; the captain, the trial trainers
+    and the totem Pokemon are on the ritual site (ritual_sites.py)."""
+    keep = []
     for o in objs:
         if o["script"] == P + "_EventScript_Guide":
-            o["graphics_id"] = t[7]
-            o["script"] = P + "_EventScript_Captain"
-    # hidden (FLAG_TEMP_13, set on every entry) until both tiki torches at the dais burn
-    totem = npc(f"OBJ_EVENT_GFX_SPECIES({t[9]})", leader["x"], leader["y"] + 2, "MOVEMENT_TYPE_FACE_DOWN",
-                0, 0, P + "_EventScript_Totem", elevation=leader["elevation"], flag="FLAG_TEMP_13")
-    totem["local_id"] = totem_local_id(P)
-    return objs + [totem]
+            o["graphics_id"] = ritual_sites.GUIDES[P]
+        if o["script"].endswith(("_EventScript_Guide", "_EventScript_Leader")):
+            keep.append(o)
+    return keep
 
 
 def totem_local_id(P):
@@ -6286,7 +6303,11 @@ def write_map(m):
         "blockdata_filepath": f"data/layouts/{m['name']}/map.bin",
         "layout_version": "emerald",
     }
-    layouts["layouts"] = [l for l in layouts["layouts"] if l.get("id") != layout_id] + [entry]
+    at = [i for i, l in enumerate(layouts["layouts"]) if l.get("id") == layout_id]
+    if at:                      # keep its place: layout ids are saved in save files
+        layouts["layouts"][at[0]] = entry
+    else:
+        layouts["layouts"].append(entry)
     with open(lj, "w", encoding="utf-8") as f:
         json.dump(layouts, f, indent=2, ensure_ascii=False)
         f.write("\n")
@@ -6296,7 +6317,6 @@ def write_map(m):
 
 
 def write_map_json(m, layout_id):
-    import sys
     sys.path.insert(0, path("tools", "haluna_trainers"))
     from route_trainers import objects_for
     sys.path.insert(0, path("tools", "haluna_story"))
@@ -6339,6 +6359,7 @@ def write_map_json(m, layout_id):
         if new != text:
             with open(scripts, "w", encoding="utf-8") as f:
                 f.write(new)
+        ritual_sites.move_trial(sys.modules[__name__], m["name"])   # once: captain, trainers, totem -> ritual site
 
     gj = path("data", "maps", "map_groups.json")
     with open(gj, encoding="utf-8") as f:
@@ -6420,7 +6441,9 @@ def write_heal_locations():
 
 if __name__ == "__main__":
     import seams
-    outdoor = [fn() for fn in MAPS]
+    me = sys.modules[__name__]
+    outdoor = [ritual_sites.entrance(me, fn()) for fn in MAPS]
+    outdoor += [ritual_sites.build_site(me, key) for key in ritual_sites.SITES]
     for m in outdoor:
         if m.get("canvas") is not None:
             fix_secondary_blocks(m["canvas"], m["secondary"], m["name"])

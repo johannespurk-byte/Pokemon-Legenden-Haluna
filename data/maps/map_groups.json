@@ -1253,6 +1253,14 @@
     "HalunaUrzeitwald",
     "HalunaWaechterschrein",
     "HalunaKampfbaum",
-    "HalunaKampfbaum_Raum"
+    "HalunaKampfbaum_Raum",
+    "HalunaPalmenhain_Ritual",
+    "HalunaAschental_Ritual",
+    "HalunaThermalstadt_Ritual",
+    "HalunaFallhoehe_Ritual",
+    "HalunaLianendorf_Ritual",
+    "HalunaDuenenposten_Ritual",
+    "HalunaSternhafen_Ritual",
+    "HalunaPerlendorf_Ritual"
   ]
 }

@@ -40,13 +40,13 @@ static void RestoreBGMVolumeAfterPokemonCry(void);
 // The 1st argument in the table is the length of the fanfare, measured in frames. This is calculated by taking the duration of the midi file, multiplying by 59.72750056960583, and rounding up to the next nearest integer.
 static const struct Fanfare sFanfares[] = {
     [FANFARE_LEVEL_UP]            = { MUS_LEVEL_UP,             80 },
-    [FANFARE_OBTAIN_ITEM]         = { MUS_OBTAIN_ITEM,         160 },
+    [FANFARE_OBTAIN_ITEM]         = { MUS_OBTAIN_ITEM,          96 },
     [FANFARE_EVOLVED]             = { MUS_EVOLVED,             220 },
-    [FANFARE_OBTAIN_TMHM]         = { MUS_OBTAIN_TMHM,         220 },
+    [FANFARE_OBTAIN_TMHM]         = { MUS_OBTAIN_TMHM,          96 },
     [FANFARE_HEAL]                = { MUS_HEAL,                160 },
     [FANFARE_OBTAIN_BADGE]        = { MUS_OBTAIN_BADGE,        340 },
     [FANFARE_MOVE_DELETED]        = { MUS_MOVE_DELETED,        180 },
-    [FANFARE_OBTAIN_BERRY]        = { MUS_OBTAIN_BERRY,        120 },
+    [FANFARE_OBTAIN_BERRY]        = { MUS_OBTAIN_BERRY,         90 },
     [FANFARE_AWAKEN_LEGEND]       = { MUS_AWAKEN_LEGEND,       710 },
     [FANFARE_SLOTS_JACKPOT]       = { MUS_SLOTS_JACKPOT,       250 },
     [FANFARE_SLOTS_WIN]           = { MUS_SLOTS_WIN,           150 },
@@ -181,33 +181,9 @@ bool8 IsNotWaitingForBGMStop(void)
     return TRUE;
 }
 
-// Haluna: receiving a Pokemon or an item makes no sound; the map music plays on.
-// The short wait stays, so that the text can be read.
-#define SILENT_FANFARE_FRAMES 90
-
-static bool32 IsSilentFanfare(u16 songNum)
-{
-    switch (songNum)
-    {
-    case MUS_OBTAIN_ITEM:
-    case MUS_OBTAIN_TMHM:
-    case MUS_OBTAIN_BERRY:
-    case MUS_RG_OBTAIN_KEY_ITEM:
-        return TRUE;
-    default:
-        return FALSE;
-    }
-}
-
 void PlayFanfareByFanfareNum(u8 fanfareNum)
 {
     u16 songNum;
-
-    if (IsSilentFanfare(sFanfares[fanfareNum].songNum))
-    {
-        sFanfareCounter = SILENT_FANFARE_FRAMES;
-        return;
-    }
     m4aMPlayStop(&gMPlayInfo_BGM);
     songNum = sFanfares[fanfareNum].songNum;
     sFanfareCounter = sFanfares[fanfareNum].duration;
