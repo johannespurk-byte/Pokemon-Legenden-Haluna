@@ -201,6 +201,8 @@ static void CallCallbacks(void)
 
 void SetMainCallback2(MainCallback callback)
 {
+    if (gScanlineEffect.isBattleScene)   // Haluna: the battle scene ends with the battle screen
+        ScanlineEffect_Stop();
     gMain.callback2 = callback;
     gMain.state = 0;
 }

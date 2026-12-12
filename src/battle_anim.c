@@ -1,4 +1,5 @@
 #include "global.h"
+#include "haluna_battle_bg.h"
 #include "battle.h"
 #include "battle_anim.h"
 #include "battle_anim_scripts.h"
@@ -1776,6 +1777,7 @@ void LoadMoveBg(u16 bgId)
     }
     else
     {
+        HalunaBattleScene_SetShown(NULL);
         DecompressDataWithHeaderVram(gBattleAnimBackgroundTable[bgId].tilemap, (void *)BG_SCREEN_ADDR(26));
         DecompressDataWithHeaderVram(gBattleAnimBackgroundTable[bgId].image, (void *)BG_CHAR_ADDR(2));
         LoadPalette(gBattleAnimBackgroundTable[bgId].palette, BG_PLTT_ID(2), PLTT_SIZE_4BPP);

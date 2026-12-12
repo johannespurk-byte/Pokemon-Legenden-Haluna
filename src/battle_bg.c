@@ -877,6 +877,7 @@ static void LoadBattleEnvironmentGfx(u16 environment)
     if (environment >= NELEMS(gBattleEnvironmentInfo))
         environment = BATTLE_ENVIRONMENT_PLAIN;  // If higher than the number of entries in gBattleEnvironmentInfo, use the default.
     // Copy to bg3
+    HalunaBattleScene_SetShown(HalunaBattleBg_Get(environment));
     if (HalunaBattleBg_Get(environment) != NULL)   // Haluna: the island scenes
     {
         const struct HalunaBattleBg *bg = HalunaBattleBg_Get(environment);
@@ -1381,6 +1382,7 @@ bool8 LoadChosenBattleElement(u8 caseId)
             DecompressDataWithHeaderVram(gBattleEnvironmentInfo[GetBattleEnvironmentOverride()].background.tileset, (void *)(BG_CHAR_ADDR(2)));
         break;
     case 4:
+        HalunaBattleScene_SetShown(HalunaBattleBg_Get(GetBattleEnvironmentOverride()));
         if (HalunaBattleBg_Get(GetBattleEnvironmentOverride()) != NULL)
             DecompressDataWithHeaderVram(HalunaBattleBg_Get(GetBattleEnvironmentOverride())->tilemap, (void *)(BG_SCREEN_ADDR(26)));
         else

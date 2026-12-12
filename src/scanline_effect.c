@@ -20,6 +20,7 @@ EWRAM_DATA static bool8 sShouldStopWaveTask = FALSE;
 
 void ScanlineEffect_Stop(void)
 {
+    gScanlineEffect.isBattleScene = FALSE;
     gScanlineEffect.state = 0;
     DmaStop(0);
     if (gScanlineEffect.waveTaskId != TASK_NONE)
@@ -31,6 +32,7 @@ void ScanlineEffect_Stop(void)
 
 void ScanlineEffect_Clear(void)
 {
+    gScanlineEffect.isBattleScene = FALSE;
     CpuFill16(0, gScanlineEffectRegBuffers, sizeof(gScanlineEffectRegBuffers));
     gScanlineEffect.dmaSrcBuffers[0] = NULL;
     gScanlineEffect.dmaSrcBuffers[1] = NULL;
@@ -43,6 +45,7 @@ void ScanlineEffect_Clear(void)
 
 void ScanlineEffect_SetParams(struct ScanlineEffectParams params)
 {
+    gScanlineEffect.isBattleScene = FALSE;
     if (params.dmaControl == SCANLINE_EFFECT_DMACNT_16BIT)  // 16-bit
     {
         // Set the DMA src to the value for the second scanline because the

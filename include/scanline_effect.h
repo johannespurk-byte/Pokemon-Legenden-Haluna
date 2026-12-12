@@ -31,6 +31,7 @@ struct ScanlineEffect
     u8 srcBuffer;
     u8 state;
     u8 waveTaskId;
+    bool8 isBattleScene;   // Haluna: used by haluna_battle_scene.c
 };
 
 extern struct ScanlineEffect gScanlineEffect;

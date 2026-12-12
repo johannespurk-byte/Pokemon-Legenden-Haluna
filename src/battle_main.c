@@ -1738,7 +1738,7 @@ static void CB2_HandleStartMultiBattle(void)
 void BattleMainCB2(void)
 {
     AnimateSprites();
-    BuildOamBuffer();
+    HalunaBattleScene_BuildOamBuffer();   // Haluna: camera, depth and breathing
     RunTextPrinters();
     UpdatePaletteFade();
     RunTasks();

@@ -418,6 +418,37 @@ In allen 12 Insel-Pokémon-Centern steht rechts ein Inselbett (`bed()` in `tools
 - **„Strandlabor“** (`mus_haluna_lab`): Musik im Strand-Labor. 112 BPM, C-Dur, Xylophon, Flöte, Walking Bass.
 - Beide erzeugt `tools/haluna_music/professor.py`.
 
+## Musik: alle übrigen Stücke
+
+`tools/haluna_music/island_score.py` enthält 54 eigene Stücke. Sie ersetzen die MIDI-Dateien der Original-Titel mit derselben Nummer, deshalb muss an Karten und Skripten nichts geändert werden.
+
+| Ort oder Anlass | Stück |
+|---|---|
+| Pokémon-Center | Inselruhe |
+| Markt | Marktstand |
+| Spielerhaus | Zuhause am Strand |
+| Thermalstadt | Dampf und Quellen |
+| Aschental | Aschewind |
+| Glutkrater | Glutkrater |
+| Gipfelliga außen / Halle | Gipfelliga / Halle der Besten |
+| Arenen | Arenarhythmus |
+| Kampfbaum / Baumherrin | Der Kampfbaum / Die Baumherrin |
+| Salzhöhle | Salzkristall |
+| Mondgrotte | Mondgrotte |
+| Dschungelruinen, Wächterschrein | Der Wächterschrein |
+| Surfen, Fahrrad, Tauchen | Wellenreiter, Rückenwind, Unter dem Riff |
+| Trainerkampf | Inselduell |
+| Arenaleiter | Arenaleiter von Haluna |
+| Jonah | Jonah gibt Gas |
+| Team Ebbe / Anführer | Kampf gegen die Ebbe / Sturmflut |
+| Top 4 / Champion | Die vier vom Gipfel / Champion der Inseln |
+
+Dazu kommen elf Stücke für Trainerbegegnungen, fünf Siegesthemen, Fang, Entwicklung und zehn Fanfaren.
+
+- Melodien stehen dort als Tonstufen (1 bis 7), Akkorde ebenfalls. `--check` prüft Harmonien, Tonumfang und Fanfarenlängen.
+- `run_trial_test.py --pilot music` spielt nach dem Komponieren jedes Stück im Spiel ab und misst Lautstärke, Übersteuerung, Schleife und Ende.
+- Original geblieben sind Titel, die in Haluna nicht vorkommen (Wettbewerbe, Kampfzone, Abspann), und die kurzen Soundeffekte.
+
 ## Startmenü
 
 Das Startmenü hat keinen Eintrag „BOX“ mehr. Die Boxen erreichst du über den PC im Pokémon-Center und über „PC-BOX“ im Pokémon-Menü.
@@ -495,3 +526,27 @@ Seit der Übersetzung ins Englische heißen Orte, Gruppen und Begriffe im Spiel 
 | Inselkraft / Insel-Ansturm | Island Power / Island Rush |
 | Poké-Phiole / Schillerpin / Flottball | Poké Vial / Shiny Charm / Quick Ball |
 | Siegel (z. B. Korallensiegel) | Seal (z. B. Coral Seal) |
+
+## Kampfszenen mit Tiefe (2,5D)
+
+Alle acht Kampfszenen sind räumlich gebaut (`src/haluna_battle_scene.c`): Jede Bildzeile des Hintergrunds wird einzeln
+verschoben. Der Hintergrund dreht in die eine Richtung, der Boden vorne in die andere – so wirkt es, als kreise eine
+Kamera langsam um das Kampffeld. Die Pokémon bewegen sich mit dem Boden, auf dem sie stehen, und atmen leicht (im
+Schlaf langsamer, eingefroren gar nicht). Während einer Attacke fährt die Kamera in die Mitte, damit alle Effekte
+treffen; die Verschiebung gibt es nur im Bild, die Kampflogik merkt davon nichts.
+
+| Szene | Was sich bewegt |
+|---|---|
+| Wiese | Wolken, glitzerndes Meer, Wind im Gras |
+| Strand | Wolken, glitzerndes Meer, Brandung |
+| Ozean | Wolken, Wellen, Schaumringe um die Pokémon |
+| Vulkan | Rauch, flimmernde Hitze, Funken, Lavastrom und Lavabecken |
+| Dschungel | Blätterdach nah an der Kamera, Glühwürmchen, Wind im Gras |
+| Höhle | Tropfsteine nah an der Kamera, funkelnde Kristalle und Pfützen |
+| Riff | Wasser und Algen schwanken, Blasen steigen, Lichtnetz auf dem Sand |
+| Gipfel | Wolken, Wolkenmeer unter dem Gipfel, glitzernder Schnee |
+
+Gemalt werden die Szenen in `tools/haluna_battle/backgrounds.py`. `DEPTH_SCENES` legt Bewegung und Farbwechsel fest;
+das Skript schreibt daraus auch `src/data/haluna_battle_depth.h`. Regeln: Boden ab Zeile `GROUND`, alles Aufrechte
+darüber, nichts über die Grenze der obersten Ebene (`top`), höchstens 512 Kacheln.
+Prüfung: `python3 tools/haluna_test/run_trial_test.py --pilot scene`.

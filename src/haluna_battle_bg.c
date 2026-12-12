@@ -2,6 +2,7 @@
 #include "haluna_battle_bg.h"
 #include "constants/battle.h"
 #include "constants/region_map_sections.h"
+#include "constants/rgb.h"
 
 // Haluna: the battle backgrounds of the islands (tools/haluna_battle/backgrounds.py draws them).
 
@@ -59,16 +60,18 @@ static const u16 sPalette_Peak[] = INCGFX_U16("graphics/battle_environment/halun
 static const u32 sEntryTiles_Peak[] = INCGFX_U32("graphics/battle_environment/haluna/peak/anim_tiles.png", ".4bpp.smol");
 static const u32 sEntryTilemap_Peak[] = INCGFX_U32("graphics/battle_environment/haluna/peak/anim_map.bin", ".smolTM");
 
+#include "data/haluna_battle_depth.h"
+
 static const struct HalunaBattleBg sScenes[HALUNA_SCENE_COUNT] =
 {
-    [HALUNA_SCENE_MEADOW] = {sTiles_Meadow, sTilemap_Meadow, sPalette_Meadow, sEntryTiles_Meadow, sEntryTilemap_Meadow},
-    [HALUNA_SCENE_BEACH] = {sTiles_Beach, sTilemap_Beach, sPalette_Beach, sEntryTiles_Beach, sEntryTilemap_Beach},
-    [HALUNA_SCENE_OCEAN] = {sTiles_Ocean, sTilemap_Ocean, sPalette_Ocean, sEntryTiles_Ocean, sEntryTilemap_Ocean},
-    [HALUNA_SCENE_VOLCANO] = {sTiles_Volcano, sTilemap_Volcano, sPalette_Volcano, sEntryTiles_Volcano, sEntryTilemap_Volcano},
-    [HALUNA_SCENE_JUNGLE] = {sTiles_Jungle, sTilemap_Jungle, sPalette_Jungle, sEntryTiles_Jungle, sEntryTilemap_Jungle},
-    [HALUNA_SCENE_CAVE] = {sTiles_Cave, sTilemap_Cave, sPalette_Cave, sEntryTiles_Cave, sEntryTilemap_Cave},
-    [HALUNA_SCENE_REEF] = {sTiles_Reef, sTilemap_Reef, sPalette_Reef, sEntryTiles_Reef, sEntryTilemap_Reef},
-    [HALUNA_SCENE_PEAK] = {sTiles_Peak, sTilemap_Peak, sPalette_Peak, sEntryTiles_Peak, sEntryTilemap_Peak},
+    [HALUNA_SCENE_MEADOW] = {sTiles_Meadow, sTilemap_Meadow, sPalette_Meadow, sEntryTiles_Meadow, sEntryTilemap_Meadow, &sDepths[HALUNA_SCENE_MEADOW]},
+    [HALUNA_SCENE_BEACH] = {sTiles_Beach, sTilemap_Beach, sPalette_Beach, sEntryTiles_Beach, sEntryTilemap_Beach, &sDepths[HALUNA_SCENE_BEACH]},
+    [HALUNA_SCENE_OCEAN] = {sTiles_Ocean, sTilemap_Ocean, sPalette_Ocean, sEntryTiles_Ocean, sEntryTilemap_Ocean, &sDepths[HALUNA_SCENE_OCEAN]},
+    [HALUNA_SCENE_VOLCANO] = {sTiles_Volcano, sTilemap_Volcano, sPalette_Volcano, sEntryTiles_Volcano, sEntryTilemap_Volcano, &sDepths[HALUNA_SCENE_VOLCANO]},
+    [HALUNA_SCENE_JUNGLE] = {sTiles_Jungle, sTilemap_Jungle, sPalette_Jungle, sEntryTiles_Jungle, sEntryTilemap_Jungle, &sDepths[HALUNA_SCENE_JUNGLE]},
+    [HALUNA_SCENE_CAVE] = {sTiles_Cave, sTilemap_Cave, sPalette_Cave, sEntryTiles_Cave, sEntryTilemap_Cave, &sDepths[HALUNA_SCENE_CAVE]},
+    [HALUNA_SCENE_REEF] = {sTiles_Reef, sTilemap_Reef, sPalette_Reef, sEntryTiles_Reef, sEntryTilemap_Reef, &sDepths[HALUNA_SCENE_REEF]},
+    [HALUNA_SCENE_PEAK] = {sTiles_Peak, sTilemap_Peak, sPalette_Peak, sEntryTiles_Peak, sEntryTilemap_Peak, &sDepths[HALUNA_SCENE_PEAK]},
 };
 
 // the land scene of every island area; areas not listed are meadows

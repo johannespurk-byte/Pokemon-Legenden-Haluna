@@ -81,6 +81,8 @@ def render(d):
         size = cnt >> 14
         mw, mh = (256, 512)[size & 1], (256, 512)[size >> 1]
         for y in range(H):
+            if bg == 3 and "bg3h" in d:   # one offset per line (haluna_battle_scene.c)
+                hofs = u16(d["bg3h"], y * 2) & 0x1FF
             for x in range(W):
                 sx, sy = (x + hofs) % mw, (y + vofs) % mh
                 block = (sx // 256) + (sy // 256) * (2 if mw == 512 else 1)
