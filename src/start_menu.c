@@ -95,6 +95,7 @@ EWRAM_DATA static u8 (*sSaveDialogCallback)(void) = NULL;
 EWRAM_DATA static u8 sSaveDialogTimer = 0;
 EWRAM_DATA static bool8 sSavingComplete = FALSE;
 EWRAM_DATA static u8 sSaveInfoWindowId = 0;
+EWRAM_DATA static u8 sSaveFileChoice = 0; // Haluna: save file A (0) or B (1) picked in the dialog
 
 // Menu action callbacks
 static bool8 StartMenuPokedexCallback(void);
@@ -124,6 +125,10 @@ static bool8 HandleStartMenuInput(void);
 static u8 SaveConfirmSaveCallback(void);
 static u8 SaveYesNoCallback(void);
 static u8 SaveConfirmInputCallback(void);
+static u8 SaveChooseFileCallback(void);
+static u8 SaveChooseFileMenuCallback(void);
+static u8 SaveChooseFileInputCallback(void);
+static u8 SaveToCurrentFile(void);
 static u8 SaveFileExistsCallback(void);
 static u8 SaveConfirmOverwriteDefaultNoCallback(void);
 static u8 SaveConfirmOverwriteCallback(void);
@@ -1064,25 +1069,8 @@ static u8 SaveConfirmInputCallback(void)
     switch (Menu_ProcessInputNoWrapClearOnChoose())
     {
     case 0: // Yes
-        switch (gSaveFileStatus)
-        {
-        case SAVE_STATUS_EMPTY:
-        case SAVE_STATUS_CORRUPT:
-            if (gDifferentSaveFile == FALSE && !SKIP_SAVE_CONFIRMATION)
-            {
-                sSaveDialogCallback = SaveFileExistsCallback;
-                return SAVE_IN_PROGRESS;
-            }
-
-            sSaveDialogCallback = SaveSavingMessageCallback;
-            return SAVE_IN_PROGRESS;
-        default:
-            if (SKIP_SAVE_CONFIRMATION)
-                sSaveDialogCallback = SaveSavingMessageCallback;
-            else
-                sSaveDialogCallback = SaveFileExistsCallback;
-            return SAVE_IN_PROGRESS;
-        }
+        sSaveDialogCallback = SaveChooseFileCallback; // Haluna: first choose the save file
+        return SAVE_IN_PROGRESS;
     case MENU_B_PRESSED:
     case 1: // No
         HideSaveInfoWindow();
@@ -1090,6 +1078,75 @@ static u8 SaveConfirmInputCallback(void)
         return SAVE_CANCELED;
     }
 
+    return SAVE_IN_PROGRESS;
+}
+
+// Haluna: two save files, the player picks one each time
+static const u8 sText_SaveWhichFile[] = _("Save to which file?");
+static const u8 sText_SaveFileChoices[] = _("SAVE A\nSAVE B");
+static const u8 sText_OverwriteFileA[] = _("SAVE A already holds another game.\nIs it okay to overwrite it?");
+static const u8 sText_OverwriteFileB[] = _("SAVE B already holds another game.\nIs it okay to overwrite it?");
+
+static u8 SaveChooseFileCallback(void)
+{
+    sSaveFileChoice = gSaveFileSlot;
+    // a new game: suggest the free file if the current one holds another game
+    if (gDifferentSaveFile == TRUE && SaveFile_GetStatus(gSaveFileSlot) == SAVE_STATUS_OK
+     && SaveFile_GetStatus(gSaveFileSlot ^ 1) != SAVE_STATUS_OK)
+        sSaveFileChoice ^= 1;
+    ShowSaveMessage(sText_SaveWhichFile, SaveChooseFileMenuCallback);
+    return SAVE_IN_PROGRESS;
+}
+
+static u8 SaveChooseFileMenuCallback(void)
+{
+    CreateTwoChoiceMenu(sText_SaveFileChoices, 10, sSaveFileChoice);
+    sSaveDialogCallback = SaveChooseFileInputCallback;
+    return SAVE_IN_PROGRESS;
+}
+
+static u8 SaveChooseFileInputCallback(void)
+{
+    s8 choice = Menu_ProcessInputNoWrapClearOnChoose();
+
+    if (choice == MENU_NOTHING_CHOSEN)
+        return SAVE_IN_PROGRESS;
+    if (choice == MENU_B_PRESSED)
+    {
+        HideSaveInfoWindow();
+        HideSaveMessageWindow();
+        return SAVE_CANCELED;
+    }
+
+    sSaveFileChoice = choice;
+    if (sSaveFileChoice == gSaveFileSlot)
+        return SaveToCurrentFile();
+
+    if (SaveFile_GetStatus(sSaveFileChoice) == SAVE_STATUS_OK)
+        ShowSaveMessage(sSaveFileChoice == 0 ? sText_OverwriteFileA : sText_OverwriteFileB, SaveConfirmOverwriteDefaultNoCallback);
+    else
+        sSaveDialogCallback = SaveSavingMessageCallback;
+    return SAVE_IN_PROGRESS;
+}
+
+static u8 SaveToCurrentFile(void)
+{
+    switch (gSaveFileStatus)
+    {
+    case SAVE_STATUS_EMPTY:
+    case SAVE_STATUS_CORRUPT:
+        if (gDifferentSaveFile == FALSE && !SKIP_SAVE_CONFIRMATION)
+            sSaveDialogCallback = SaveFileExistsCallback;
+        else
+            sSaveDialogCallback = SaveSavingMessageCallback;
+        break;
+    default:
+        if (SKIP_SAVE_CONFIRMATION)
+            sSaveDialogCallback = SaveSavingMessageCallback;
+        else
+            sSaveDialogCallback = SaveFileExistsCallback;
+        break;
+    }
     return SAVE_IN_PROGRESS;
 }
 
@@ -1151,6 +1208,7 @@ static u8 SaveDoSaveCallback(void)
 
     IncrementGameStat(GAME_STAT_SAVED_GAME);
     PausePyramidChallenge();
+    SaveFile_SwitchTo(sSaveFileChoice, !gDifferentSaveFile);
 
     if (gDifferentSaveFile == TRUE)
     {

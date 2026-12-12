@@ -22,7 +22,7 @@
 #define SECTOR_ID_PKMN_STORAGE_START  5
 #define SECTOR_ID_PKMN_STORAGE_END   13
 #define NUM_SECTORS_PER_SLOT         14
-// Save Slot 1: 0-13;  Save Slot 2: 14-27
+// Haluna: two separate save files. File A: 0-13;  File B: 14-27; Hall of Fame: A 28, B 29
 #define SECTOR_ID_HOF_1              28
 #define SECTOR_ID_HOF_2              29
 #define SECTOR_ID_TRAINER_HILL       30
@@ -86,6 +86,7 @@ extern u32 gLastSaveCounter;
 extern u16 gLastKnownGoodSector;
 extern u32 gDamagedSaveSectors;
 extern u32 gSaveCounter;
+extern u8 gSaveFileSlot; // Haluna: 0 = file A, 1 = file B
 extern struct SaveSector *gFastSaveSector;
 extern u16 gIncrementalSectorId;
 extern u16 gSaveFileStatus;
@@ -96,6 +97,9 @@ extern struct SaveSector gSaveDataBuffer;
 
 void ClearSaveData(void);
 void Save_ResetSaveCounters(void);
+void SaveFile_SelectNewest(void);
+u8 SaveFile_GetStatus(u8 slot);
+void SaveFile_SwitchTo(u8 slot, bool32 keepHallOfFame);
 u8 HandleSavingData(u8 saveType);
 u8 TrySavingData(u8 saveType);
 bool8 LinkFullSave_Init(void);

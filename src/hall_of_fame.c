@@ -35,10 +35,10 @@
 #include "confetti_util.h"
 #include "constants/rgb.h"
 
-#define HALL_OF_FAME_MAX_TEAMS 30
+#define HALL_OF_FAME_MAX_TEAMS 27   // Haluna: one sector for each save file
 #define TAG_CONFETTI 1001
 
-STATIC_ASSERT(sizeof(struct HallofFameTeam) * HALL_OF_FAME_MAX_TEAMS <= SECTOR_DATA_SIZE * NUM_HOF_SECTORS, HallOfFameFreeSpace);
+STATIC_ASSERT(sizeof(struct HallofFameTeam) * HALL_OF_FAME_MAX_TEAMS <= SECTOR_DATA_SIZE, HallOfFameFreeSpace);
 
 struct HofGfx
 {

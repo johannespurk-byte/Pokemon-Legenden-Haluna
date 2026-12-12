@@ -378,6 +378,15 @@ In allen 12 Insel-Pokémon-Centern steht rechts ein Inselbett (`bed()` in `tools
 
 Das Startmenü hat keinen Eintrag „BOX“ mehr. Die Boxen erreichst du über den PC im Pokémon-Center und über „PC-BOX“ im Pokémon-Menü.
 
+## Zwei Spielstände (STAND A und STAND B)
+
+- **Hauptmenü:** Oben rechts steht der angezeigte Spielstand. Links/Rechts wechselt zwischen A und B. Das Menü öffnet mit dem zuletzt gesicherten Stand. Ein leerer Stand zeigt nur NEUES SPIEL.
+- **Sichern:** Nach „Möchtest du das Spiel sichern?“ wählt man STAND A oder STAND B. Liegt im anderen Stand schon ein Spiel, fragt das Spiel nach, und der Cursor steht auf NEIN. Bei einem neuen Spiel ist der freie Stand vorgewählt.
+- **Getrennt:** Jeder Stand hat seine eigene Ruhmeshalle (27 statt 30 Teams). **Gemeinsam:** die Uhr, das aufgezeichnete Kampfvideo und die Daten des Trainerhügels.
+- **Keine Sicherheitskopie mehr:** Smaragd schreibt abwechselnd in zwei Plätze und behält so eine ältere Kopie. Diese beiden Plätze sind jetzt A und B. Wird das Spiel während des Sicherns ausgeschaltet, ist dieser Stand verloren.
+- **Alte Spielstände** laufen weiter. Wer schon öfter gesichert hat, findet dasselbe Spiel in A und B, einmal etwas älter. Den älteren Stand kann man überschreiben.
+- Code: `src/save.c` (`gSaveFileSlot`, `SaveFile_*`), `src/main_menu.c`, `src/start_menu.c`. Test: `python3 tools/haluna_test/run_trial_test.py --pilot saves`.
+
 ## Leere Textboxen nach dem Heilen (behoben)
 
 Nach dem ersten Heilen in einem Insel-Pokémon-Center waren alle Texte und Menüs leer, bis zum Neustart. Ursache: Die Union-Room-Prüfung der Schwester kopierte einen zu langen Namen in `gStringVar1` und überschrieb dabei die Schrift-Tabelle `gFonts`. Behoben mit `OW_UNION_DISABLE_CHECK TRUE` und einer begrenzten Kopie in `BufferUnionRoomPlayerName` (`src/union_room.c`).

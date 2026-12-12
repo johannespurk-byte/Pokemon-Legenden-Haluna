@@ -128,3 +128,9 @@ gText_PlayerHandedOverTheItem	{PLAYER} übergibt\n{STR_VAR_1}.
 gText_PlayerFoundOneTMHM	{PLAYER} findet\n{STR_VAR_1} {STR_VAR_2}!
 gText_PlayerFoundTMHMs	{PLAYER} findet {STR_VAR_3}×\n{STR_VAR_1} {STR_VAR_2}!
 gText_LegendaryFlewAway	{STR_VAR_1} ist davongeflogen!
+sText_SaveWhichFile	In welchen Spielstand sichern?
+sText_SaveFileChoices	STAND A\nSTAND B
+sText_OverwriteFileA	In STAND A ist schon ein anderes\nSpiel. Soll es überschrieben werden?
+sText_OverwriteFileB	In STAND B ist schon ein anderes\nSpiel. Soll es überschrieben werden?
+gText_MainMenuSaveA	{LEFT_ARROW}STAND A{RIGHT_ARROW}
+gText_MainMenuSaveB	{LEFT_ARROW}STAND B{RIGHT_ARROW}

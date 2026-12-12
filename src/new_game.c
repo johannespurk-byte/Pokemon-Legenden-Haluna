@@ -168,7 +168,9 @@ void NewGameInitData(void)
 #if IS_FRLG
     u8 rivalName[PLAYER_NAME_LENGTH + 1];
 #endif
-    if (gSaveFileStatus == SAVE_STATUS_EMPTY || gSaveFileStatus == SAVE_STATUS_CORRUPT)
+    // Haluna: both save files use the same clock, resetting it would turn back the time of the other game
+    if ((gSaveFileStatus == SAVE_STATUS_EMPTY || gSaveFileStatus == SAVE_STATUS_CORRUPT)
+     && SaveFile_GetStatus(gSaveFileSlot ^ 1) != SAVE_STATUS_OK)
         RtcReset();
 
 #if IS_FRLG

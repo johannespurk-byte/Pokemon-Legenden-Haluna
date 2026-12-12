@@ -15,6 +15,9 @@
 #include "link.h"
 #include "main.h"
 #include "main_menu.h"
+#include "m4a.h"
+#include "new_game.h"
+#include "load_save.h"
 #include "menu.h"
 #include "list_menu.h"
 #include "mystery_event_menu.h"
@@ -188,6 +191,7 @@ static void ClearMainMenuWindowTilemap(const struct WindowTemplate *);
 static void Task_DisplayMainMenu(u8);
 static void Task_WaitForBatteryDryErrorWindow(u8);
 static void MainMenu_FormatSavegameText(void);
+static void PrintSaveFileName(u8 windowId);
 static void HighlightSelectedMainMenuItem(enum PartyMenuType, u8, s16);
 static void Task_HandleMainMenuInput(u8);
 static void Task_HandleMainMenuAPressed(u8);
@@ -265,6 +269,9 @@ static const u8 gText_BatteryRunDry[] = _("The internal battery has run dry.\nTh
 
 static const u8 gText_MainMenuNewGame[] = _("NEW GAME");
 static const u8 gText_MainMenuContinue[] = _("CONTINUE");
+// Haluna: two save files, switched with left/right
+static const u8 gText_MainMenuSaveA[] = _("{LEFT_ARROW}SAVE A{RIGHT_ARROW}");
+static const u8 gText_MainMenuSaveB[] = _("{LEFT_ARROW}SAVE B{RIGHT_ARROW}");
 static const u8 gText_MainMenuOption[] = _("OPTION");
 static const u8 gText_MainMenuMysteryGift[] = _("MYSTERY GIFT");
 static const u8 gText_MainMenuMysteryGift2[] = _("MYSTERY GIFT");
@@ -816,6 +823,7 @@ static void Task_DisplayMainMenu(u8 taskId)
             FillWindowPixelBuffer(1, PIXEL_FILL(0xA));
             AddTextPrinterParameterized3(0, FONT_NORMAL, 0, 1, sTextColor_Headers, TEXT_SKIP_DRAW, gText_MainMenuNewGame);
             AddTextPrinterParameterized3(1, FONT_NORMAL, 0, 1, sTextColor_Headers, TEXT_SKIP_DRAW, gText_MainMenuOption);
+            PrintSaveFileName(0);
             PutWindowTilemap(0);
             PutWindowTilemap(1);
             CopyWindowToVram(0, COPYWIN_GFX);
@@ -831,6 +839,7 @@ static void Task_DisplayMainMenu(u8 taskId)
             AddTextPrinterParameterized3(3, FONT_NORMAL, 0, 1, sTextColor_Headers, TEXT_SKIP_DRAW, gText_MainMenuNewGame);
             AddTextPrinterParameterized3(4, FONT_NORMAL, 0, 1, sTextColor_Headers, TEXT_SKIP_DRAW, gText_MainMenuOption);
             MainMenu_FormatSavegameText();
+            PrintSaveFileName(2);
             PutWindowTilemap(2);
             PutWindowTilemap(3);
             PutWindowTilemap(4);
@@ -851,6 +860,7 @@ static void Task_DisplayMainMenu(u8 taskId)
             AddTextPrinterParameterized3(4, FONT_NORMAL, 0, 1, sTextColor_Headers, TEXT_SKIP_DRAW, gText_MainMenuMysteryGift);
             AddTextPrinterParameterized3(5, FONT_NORMAL, 0, 1, sTextColor_Headers, TEXT_SKIP_DRAW, gText_MainMenuOption);
             MainMenu_FormatSavegameText();
+            PrintSaveFileName(2);
             PutWindowTilemap(2);
             PutWindowTilemap(3);
             PutWindowTilemap(4);
@@ -876,6 +886,7 @@ static void Task_DisplayMainMenu(u8 taskId)
             AddTextPrinterParameterized3(5, FONT_NORMAL, 0, 1, sTextColor_Headers, TEXT_SKIP_DRAW, gText_MainMenuMysteryEvents);
             AddTextPrinterParameterized3(6, FONT_NORMAL, 0, 1, sTextColor_Headers, TEXT_SKIP_DRAW, gText_MainMenuOption);
             MainMenu_FormatSavegameText();
+            PrintSaveFileName(2);
             PutWindowTilemap(2);
             PutWindowTilemap(3);
             PutWindowTilemap(4);
@@ -906,6 +917,42 @@ static void Task_DisplayMainMenu(u8 taskId)
     }
 }
 
+// Haluna: the save file shown, at the right edge of the top window
+static void PrintSaveFileName(u8 windowId)
+{
+    const u8 *text = gSaveFileSlot == 0 ? gText_MainMenuSaveA : gText_MainMenuSaveB;
+
+    AddTextPrinterParameterized3(windowId, FONT_NORMAL, GetStringRightAlignXOffset(FONT_NORMAL, text, MENU_WIDTH * 8 - 2), 1,
+                                 sTextColor_Headers, TEXT_SKIP_DRAW, text);
+}
+
+// Haluna: loads the other save file and shows the main menu again
+static void Task_SwitchSaveFile(u8 taskId)
+{
+    u32 language = gSaveBlock2Ptr->optionsLanguage;
+
+    if (gPaletteFade.active)
+        return;
+    FreeAllWindowBuffers();
+    gSaveFileSlot ^= 1;
+    SetSaveBlocksPointers(GetSaveBlocksPointersBaseOffset());
+    ResetMenuAndMonGlobals();
+    Save_ResetSaveCounters();
+    LoadGameSave(SAVE_NORMAL);
+    if (gSaveFileStatus == SAVE_STATUS_EMPTY || gSaveFileStatus == SAVE_STATUS_CORRUPT)
+    {
+        // nothing of the other game may stay in memory, only the menu language
+        ClearSav1();
+        ClearSav3();
+        Sav2_ClearSetDefault();
+        gSaveBlock2Ptr->optionsLanguage = language;
+    }
+    SetPokemonCryStereo(gSaveBlock2Ptr->optionsSound);
+    sCurrItemAndOptionMenuCheck = 0;
+    SetMainCallback2(CB2_ReinitMainMenu);
+    DestroyTask(taskId);
+}
+
 static void Task_HighlightSelectedMainMenuItem(u8 taskId)
 {
     HighlightSelectedMainMenuItem(gTasks[taskId].tMenuType, gTasks[taskId].tCurrItem, gTasks[taskId].tIsScrolled);
@@ -930,6 +977,14 @@ static bool8 HandleMainMenuInput(u8 taskId)
         SetGpuReg(REG_OFFSET_WIN0H, WIN_RANGE(0, DISPLAY_WIDTH));
         SetGpuReg(REG_OFFSET_WIN0V, WIN_RANGE(0, DISPLAY_HEIGHT));
         gTasks[taskId].func = Task_HandleMainMenuBPressed;
+    }
+    else if (JOY_NEW(DPAD_LEFT | DPAD_RIGHT) && gSaveFileStatus != SAVE_STATUS_NO_FLASH)
+    {
+        if (tMenuType == HAS_MYSTERY_EVENTS)
+            RemoveScrollIndicatorArrowPair(tScrollArrowTaskId);
+        PlaySE(SE_SELECT);
+        BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 0x10, RGB_BLACK);
+        gTasks[taskId].func = Task_SwitchSaveFile;
     }
     else if ((JOY_NEW(DPAD_UP)) && tCurrItem > 0)
     {
