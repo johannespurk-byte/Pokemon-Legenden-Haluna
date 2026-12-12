@@ -31,7 +31,6 @@ ROLE_NAMES = {1: ("skin", 2), 2: ("hair", 3), 3: ("hat", 2), 4: ("top", 3), 5: (
 FRONT = {
     "player_m": ("elio", "elio.png", None),
     "player_f": ("selene", "selene.png", None),
-    "rival": ("nate", "nate.png", None),
     # kings, queens, Elite Four and champion are drawn by royals.py
 }
 BACK = {

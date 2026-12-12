@@ -205,7 +205,7 @@ OBJECTS = {
         obj("OBJ_EVENT_GFX_ARCHIE", 24, 15, "MOVEMENT_TYPE_FACE_LEFT", "HalunaStory_Atoll_Grauwal"),
         obj("OBJ_EVENT_GFX_MAGMA_MEMBER_F", 25, 14, "MOVEMENT_TYPE_FACE_LEFT", "HalunaStory_Atoll_Marina"),
         # Post-Game 2 "Risse im Himmel", chapter 12
-        obj("OBJ_EVENT_GFX_ANABEL", 15, 14, "MOVEMENT_TYPE_FACE_DOWN", "HalunaStory_Rift_Nova2",
+        obj("OBJ_EVENT_GFX_HALUNA_NOVA", 15, 14, "MOVEMENT_TYPE_FACE_DOWN", "HalunaStory_Rift_Nova2",
             "FLAG_TEMP_1C", "LOCALID_HALUNA_RIFT_NOVA_2"),
         obj("OBJ_EVENT_GFX_SPECIES(CELESTEELA)", 15, 8, "MOVEMENT_TYPE_FACE_DOWN", "HalunaStory_Rift_Celesteela",
             "FLAG_TEMP_1D", "LOCALID_HALUNA_RIFT_CELESTEELA"),
@@ -248,7 +248,7 @@ OBJECTS = {
             "FLAG_TEMP_1C", "LOCALID_HALUNA_RIFT_JONAH_HOME"),
     ],
     "MAP_HALUNA_BLUETENHAIN": [
-        obj("OBJ_EVENT_GFX_ANABEL", 24, 21, "MOVEMENT_TYPE_FACE_RIGHT", "HalunaStory_Rift_Nova1",
+        obj("OBJ_EVENT_GFX_HALUNA_NOVA", 24, 21, "MOVEMENT_TYPE_FACE_RIGHT", "HalunaStory_Rift_Nova1",
             "FLAG_TEMP_1C", "LOCALID_HALUNA_RIFT_NOVA_1"),
         obj("OBJ_EVENT_GFX_SPECIES(NIHILEGO)", 27, 21, "MOVEMENT_TYPE_FACE_DOWN", "HalunaStory_Rift_Nihilego",
             "FLAG_TEMP_1D", "LOCALID_HALUNA_RIFT_NIHILEGO"),

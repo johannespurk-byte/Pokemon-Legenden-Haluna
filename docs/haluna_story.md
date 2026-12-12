@@ -79,6 +79,15 @@ Die normalen Leute in der Overworld (Wanderer, Schwimmer, Fischer, Camper, Lass 
 
 ![Inselfarben der Leute: oben Hoenn, unten Haluna](haluna_npc_farben.png)
 
+**Alle übrigen Figuren** sind ebenfalls im Gen-3-Stil neu gezeichnet:
+
+- `tools/haluna_characters/townsfolk.py`: die acht Captains, Jonah, Nova (mit eigener Figur, vorher teilte sie sich Kianas), das Personal in Centern und Märkten, 41 Leute mit Strohhut, Blumenkranz, Kette oder Sonnenbrille und 28 Kampfbilder der normalen Trainer-Klassen.
+- `tools/haluna_characters/player.py`: beide Spielfiguren. Das Outfit ist jetzt beim Laufen, Rennen, Radfahren, Surfen, Angeln, Gießen und bei Attacken im Feld gleich.
+
+Reihenfolge der Generatoren: `paperdoll.py`, `npc_colors.py`, `island_people.py`, `trainer_colors.py`, `gym_crew.py`, `townsfolk.py`, `player.py`.
+
+![Spielfiguren in allen Zuständen](haluna_spielfiguren.png)
+
 Die Kampfbilder der 39 normalen Trainer-Klassen passen dazu (`tools/haluna_characters/trainer_colors.py`):
 
 - Jede Kleidungsfarbe wird über ihren Farbton verschoben: Blau wird Türkis, Rosa wird Koralle, Khaki wird Sand, Gelb wird Mango, Rot wird Hibiskusrot, Grün wird Palmengrün, Lila wird Plumeria oder Orchidee.
@@ -101,7 +110,7 @@ Die Kampfbilder der 39 normalen Trainer-Klassen passen dazu (`tools/haluna_chara
 - Die Originale liegen in `original_people/` und `original_front_pics/`. Beide Skripte können gefahrlos erneut laufen.
 - Test: `--pilot start` zeigt am Ende Leute in Sternhafen und an der Gipfelliga.
 
-![Neue Formen der Leute: links vorher, rechts Haluna](haluna_island_people.png)
+![Captains, Personal und Leute](haluna_island_people.png)
 
 ## Kapitel
 

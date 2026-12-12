@@ -96,20 +96,7 @@ CHARACTERS = {
 
 # target sheets of the NPCs (9 frames, 16x32)
 NPC_SHEETS = {
-    "rival": "wally",
-    "marlin": "frontier_brains/tucker",
-    "baldur": "frontier_brains/brandon",
-    "kiana": "frontier_brains/anabel",
-    "auro": "frontier_brains/spenser",
-    "maile": "frontier_brains/greta",
-    "koa": "frontier_brains/noland",
-    "noa": "frontier_brains/lucy",
-    "lani": "scott",
-    "nurse": "nurse",
-    "clerk": "mart_employee",
-    "barista": "haluna_barista",
-    "vendor": "haluna_vendor",
-    # kings, queens, Elite Four and champion are drawn by royals.py
+    # everybody but the player is drawn by royals.py, gym_crew.py, townsfolk.py, ebbe.py and marino.py now
 }
 # sheets whose graphics info only uses the three standing frames (all others: 9 frames)
 NPC_FRAMES = {"gym_leaders/" + n: 3 for n in ("roxanne", "brawly", "flannery", "winona", "wattson", "tate")}
@@ -234,8 +221,9 @@ def build_player(key, slot):
 
 def main():
     preview = []
-    for key, slot in (("player_m", "brendan"), ("player_f", "may")):
-        frames, pal = build_player(key, slot)
+    # the player sheets are drawn by player.py now; build_player() stays for reference
+    for key in ("player_m", "player_f"):
+        frames, pal = compose(key)
         preview.append((key, frames, pal))
     for key, sheet in NPC_SHEETS.items():
         frames, pal = compose(key)

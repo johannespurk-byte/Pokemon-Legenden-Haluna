@@ -2616,6 +2616,10 @@ static const struct SpriteFrameImage sPicTable_GymClara[] = {
     overworld_ascending_frames(gObjectEventPic_GymClara, 2, 4),
 };
 
+static const struct SpriteFrameImage sPicTable_HalunaNova[] = {
+    overworld_ascending_frames(gObjectEventPic_HalunaNova, 2, 4),
+};
+
 static const struct SpriteFrameImage sPicTable_HalunaVendor[] = {
     overworld_ascending_frames(gObjectEventPic_HalunaVendor, 2, 4),
 };

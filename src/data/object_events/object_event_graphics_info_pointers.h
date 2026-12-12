@@ -427,6 +427,7 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_GymIris;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_GymAmelie;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_GymBella;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_GymClara;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_HalunaNova;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_HalunaVendor;
 const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM_OBJ_EVENT_GFX] = {
     [OBJ_EVENT_GFX_BRENDAN_NORMAL] =           &gObjectEventGraphicsInfo_BrendanNormal,
@@ -844,6 +845,7 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_GYM_AMELIE] = &gObjectEventGraphicsInfo_GymAmelie,
     [OBJ_EVENT_GFX_GYM_BELLA] = &gObjectEventGraphicsInfo_GymBella,
     [OBJ_EVENT_GFX_GYM_CLARA] = &gObjectEventGraphicsInfo_GymClara,
+    [OBJ_EVENT_GFX_HALUNA_NOVA] = &gObjectEventGraphicsInfo_HalunaNova,
     [OBJ_EVENT_GFX_HALUNA_VENDOR]            = &gObjectEventGraphicsInfo_HalunaVendor,
 };
 

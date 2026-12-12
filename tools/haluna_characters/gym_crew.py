@@ -118,6 +118,10 @@ def front(entry):
     p.colours(TAN)
     if cls == "fisherman":
         p.colours({4: (70, 46, 50)})
+    if cls.startswith("pokemon_ranger"):                         # the open mouth shares the jacket's red
+        for x, y in [(x, y) for x in range(29, 37) for y in (range(19, 23) if cls.endswith("_m") else range(15, 19))]:
+            if p.px[x, y] in (11, 12, 13):
+                p.px[x, y] = 4
     cols = [tuple(p.pal[3 * i:3 * i + 3]) for i in range(16)]
 
     def near(c):

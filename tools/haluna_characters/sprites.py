@@ -24,6 +24,7 @@ from portrait import Painter, portrait  # noqa: E402
 from paperdoll import NPC_SHEETS as PAPERDOLL_NPCS  # noqa: E402
 from battle_pics import FRONT as PAPERDOLL_PICS  # noqa: E402
 from royals import PICS as ROYALS  # noqa: E402
+from townsfolk import CAPTAINS as TOWNSFOLK  # noqa: E402
 
 # key -> (front pic file, overworld file, graphics info name)
 SLOTS = {
@@ -361,7 +362,7 @@ def main():
     for key, (front, ow, _) in SLOTS.items():
         if key in ("ebbe_m", "ebbe_f", "marina", "grauwal"):      # drawn by ebbe.py
             continue
-        if key in ROYALS:                                          # drawn by royals.py
+        if key in ROYALS or key in TOWNSFOLK:                                          # drawn by royals.py / townsfolk.py
             continue
         if key not in by_key:      # builder-only characters (trial captains)
             continue

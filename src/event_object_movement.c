@@ -536,6 +536,7 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
     {gObjectEventPal_HalunaGym6, OBJ_EVENT_PAL_TAG_HALUNA_GYM_6},
     {gObjectEventPal_HalunaGym7, OBJ_EVENT_PAL_TAG_HALUNA_GYM_7},
     {gObjectEventPal_HalunaGym8, OBJ_EVENT_PAL_TAG_HALUNA_GYM_8},
+    {gObjectEventPal_HalunaNova, OBJ_EVENT_PAL_TAG_HALUNA_NOVA},
     {gObjectEventPal_HalunaVendor, OBJ_EVENT_PAL_TAG_HALUNA_VENDOR},
     {gObjectEventPal_HalunaNpc1, OBJ_EVENT_PAL_TAG_HALUNA_NPC_1},
     {gObjectEventPal_HalunaNpc2, OBJ_EVENT_PAL_TAG_HALUNA_NPC_2},
