@@ -186,7 +186,7 @@ Ist das Insel-Pad auf SELECT registriert, öffnet SELECT ein kleines Auswahlmen�
 START im Insel-Pad, ein Tipp auf Rotom oder „Questlog“ im SELECT-Menü öffnet das Questlog (`src/haluna_quests.c`, Tabelle aus `tools/haluna_quests/quests.py`).
 
 - **Hauptquests (34):** die Story von Kapitel 1 bis zu den Inselwächtern, in Story-Reihenfolge: erledigte Quests und die nächste offene. Wer zu früh in eine spätere Quest gerät, sieht sie trotzdem als erledigt.
-- **Nebenquests (14):** Fangziele von Professor Marino (mit Zähler, z. B. 3/12), die vier Kapu, die Legendären der Post-Game-Kapitel (Kyogre, Anego, Masskito, Kopplosio, Groudon, Rayquaza, Diancie) und Baumherrin Liana im Kampfbaum (Serie 20 und 50, mit Zähler). Sie erscheinen, sobald sie freigeschaltet sind.
+- **Nebenquests (35):** die 21 Quests der Inselbewohner (siehe unten), Fangziele von Professor Marino (mit Zähler, z. B. 3/12), die vier Kapu, die Legendären der Post-Game-Kapitel (Kyogre, Anego, Masskito, Kopplosio, Groudon, Rayquaza, Diancie) und Baumherrin Liana im Kampfbaum (Serie 20 und 50, mit Zähler). Sie erscheinen, sobald sie freigeschaltet sind.
 - Offene Quests stehen oben (oranges Kästchen), erledigte darunter (grünes Kästchen, „ERLEDIGT“). Rechts steht der Ort oder der Zähler.
 - Rotom liest im Textfeld das Ziel der gewählten Quest vor. Links/Rechts oder L/R wechselt zwischen Haupt- und Nebenquests, B oder START geht zurück zu den Apps.
 - Rotoms Tipp beim Öffnen des Pads nennt jetzt die nächste Hauptquest; nach der Story die Zahl der offenen Nebenquests.
@@ -194,6 +194,42 @@ START im Insel-Pad, ein Tipp auf Rotom oder „Questlog“ im SELECT-Menü öffn
 - Test: `--pilot start` öffnet das Questlog, blättert und wechselt zu den Nebenquests.
 
 ![Questlog](haluna_questlog.png)
+
+### Nebenquests der Inselbewohner
+
+21 Leute in den Häusern der Orte brauchen Hilfe. Ihre Quests stehen im Questlog, sobald du den Ort besucht hast. `tools/haluna_quests/sidequests.py` enthält alle Texte und schreibt die Skripte; danach `quests.py` und `lang.py build` ausführen.
+
+- **Zeigen:** Das Pokémon muss im Team sein und bleibt bei dir.
+- **Bringen:** Die Items werden abgegeben.
+- **Suchen:** Ein entlaufenes Pokémon mit Halsband steht auf einer Route. Sprich es an, dann läuft es heim.
+- **Botengang:** Die Belohnung gibt es beim Empfänger.
+- Test: `python3 tools/haluna_test/run_trial_test.py --pilot sidequests` spielt alle Quests durch.
+
+| Ort | Quest | Aufgabe | Belohnung |
+|---|---|---|---|
+| Muschelbucht | Das Mädchen von nebenan | Zeig dem Mädchen im Nachbarhaus in MUSCHELBUCHT ein PEPPECK. | 5× Inselball |
+| Muschelbucht | Die vergessene Brotdose | Bring die Brotdose aus MUSCHELBUCHT zum Seemann in ASCHENTAL. | 5× Lavakeks |
+| Palmenhain | Opas Beerensaft | Bring drei SINELBEEREN in das Haus in PALMENHAIN. | Sanftglocke |
+| Aschental | Verirrt in der Asche | Finde das FUKANO des alten Mannes auf ROUTE 3 bei ASCHENTAL! | Holzkohle |
+| Aschental | Der Riese vom Krater | Zeig dem Jungen in ASCHENTAL ein TORTUNATOR. | Feuerstein |
+| Aschental | Die Messdaten | Bring die Messdaten aus ASCHENTAL in die Hafenhalle von STERNHAFEN. | 3× Sonderbonbon |
+| Thermalstadt | Bittere Medizin | Bring der Kräuterfrau in THERMALSTADT drei FRAGIABEEREN. | 3× Vitalkraut |
+| Thermalstadt | Die lebende Batterie | Zeig dem Mann in THERMALSTADT ein TOGEDEMARU. | Magnet |
+| Fallhöhe | Das laute Schlaflied | Finde das KRAWALLORO des alten Mannes auf ROUTE 5 bei FALLHÖHE! | Spitzer Schnabel |
+| Fallhöhe | Ein Seil für den Bruder | Bring das Seil aus FALLHÖHE zum Bruder in LIANENDORF. | Wundersaat |
+| Lianendorf | Frische Blumen | Zeig der alten Frau in LIANENDORF ein CURELEI. | Überreste |
+| Lianendorf | Eine Handvoll Sterne | Bring dem Mädchen im Baumhaus in LIANENDORF STERNENSTAUB. | Großlinse |
+| Dünenposten | Das Letzte der Karawane | Finde das alte PAMPULI der Karawane in der Wüste von ROUTE 7! | Pudersand |
+| Dünenposten | Schneller als jedes Auto | Zeig dem Mädchen in DÜNENPOSTEN ein KNATTOX. | Metallmantel |
+| Sternhafen | Der Sternenclub | Zeig dem Mädchen im Sternenclub von STERNHAFEN ein METENO. | 3× Sternenstück |
+| Sternhafen | Der Fang, der entkam | Bring dem Angler in STERNHAFEN drei TAUCHBÄLLE. | Scope-Linse |
+| Perlendorf | Immer zu zweit | Zeig dem Angler in PERLENDORF ein MAMOLIDA. | 2× Top-Beleber |
+| Perlendorf | Verliebt ins Meer | Finde das CORASONN der Frau am KORALLENRIFF! | Triperle |
+| Blütenhain | Futter für die Blumen | Bring dem Gärtner in BLÜTENHAIN drei PRUNUSBEEREN. | AP-Top |
+| Blütenhain | Die tanzende Blüte | Zeig der Tänzerin in BLÜTENHAIN ein HISUI-DRESSELLA. | Fähigkeiten-Kapsel |
+| Sternenatoll | Großvaters Drache | Zeig dem alten Mann auf dem STERNENATOLL ein SEEDRAKING. | 2× Silberkronkorken |
+
+![Nebenquests im Spiel und im Questlog](haluna_nebenquests.png)
 
 ### Rotom-Hinweise im Feld
 
@@ -224,7 +260,7 @@ Ab dem Champion-Titel bringt dich eine Empfangsdame auf dem Gipfelliga-Plateau (
 
 ## Fangziele (Professor Marino)
 
-Nach der Starterwahl prüft Professor Marino im Strand-Labor bei jedem Gespräch, wie viele Arten du gefangen hast, und belohnt jedes erreichte Ziel. Mehrere Ziele auf einmal werden nacheinander ausgezahlt. Erzeugt von `tools/haluna_dexgoals/dexgoals.py`, Skripte in `data/scripts/haluna_dexgoals.inc`.
+Professor Marino belohnt, wie viele Arten du gefangen hast. Die Belohnung kommt von selbst: Sobald du nach einem Fang oder einer Entwicklung wieder laufen kannst, bringt Rotom das Paket (`HalunaDexGoals_TryReward` in `src/haluna_quests.c`). Mehrere Ziele auf einmal werden nacheinander ausgezahlt. Ist der Beutel voll, kommt das Paket auf der nächsten Karte noch einmal. Im Gespräch nennt Marino das nächste Ziel. Erzeugt von `tools/haluna_dexgoals/dexgoals.py`, Skripte in `data/scripts/haluna_dexgoals.inc`.
 
 | Gefangene Arten | Belohnung |
 |---|---|

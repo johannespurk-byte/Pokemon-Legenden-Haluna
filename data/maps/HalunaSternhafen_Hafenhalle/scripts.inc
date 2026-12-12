@@ -2,8 +2,7 @@ HalunaSternhafen_Hafenhalle_MapScripts::
 	.byte 0
 
 HalunaSternhafen_Hafenhalle_EventScript_Npc1::
-	msgbox HalunaSternhafen_Hafenhalle_Text_Npc1, MSGBOX_NPC
-	end
+	goto HalunaSide_Tremors_To   @ tools/haluna_quests/sidequests.py
 
 HalunaSternhafen_Hafenhalle_Text_Npc1:
 	.string "We're building a ship here that will one\n"

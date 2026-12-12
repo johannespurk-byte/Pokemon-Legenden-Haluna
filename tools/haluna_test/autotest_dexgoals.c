@@ -1,8 +1,8 @@
 // Pokemon Legenden Haluna - headless autopilot for the catch goals (tools/haluna_dexgoals/dexgoals.py).
 // Only compiled into the test ROM made by tools/haluna_test/run_trial_test.py --pilot dexgoals:
-// the player has the starter; with 45 species caught Professor Marino hands out the first three
-// rewards and names the next goal, with 200 species the next six (up to the Master Ball), with 330
-// species the three charms (Catching, Oval, Exp.) and the all-done message.
+// the player has the starter; with 45 species caught the first three rewards arrive by parcel without
+// talking to anyone, with 200 species the next six (up to the Master Ball), with 330 species the three
+// charms (Catching, Oval, Exp.). Before and after that Professor Marino only names the goal.
 #include "global.h"
 #include "main.h"
 #include "battle.h"
@@ -37,14 +37,15 @@ struct Phase { u16 map; s8 x, y; u16 faceKey; const char *name; u16 caught; };
 static const struct Phase sPhases[] = {
     {MAP_HALUNA_MUSCHELBUCHT_STRANDLABOR, 6, 5, DPAD_UP, "45 caught", 45},
     {MAP_HALUNA_MUSCHELBUCHT_STRANDLABOR, 6, 5, DPAD_UP, "200 caught", 200},
-    {MAP_HALUNA_MUSCHELBUCHT_STRANDLABOR, 6, 5, DPAD_UP, "330 caught", 330},
+    {MAP_HALUNA_MUSCHELBUCHT, 12, 14, DPAD_UP, "330 caught", 330},
+    {MAP_HALUNA_MUSCHELBUCHT_STRANDLABOR, 6, 5, DPAD_UP, "talk, all done", 330},
 };
 
 enum { MODE_BOOT, MODE_SETUP, MODE_WARP, MODE_ARRIVE, MODE_FACE, MODE_RUN, MODE_DONE };
 static EWRAM_DATA struct {
     u32 frame, modeFrames, quiet, battleFrames, lastTextHash, lastBattleHash;
     u16 lastStreak, dumped;
-    u8 mode, phase, opened, sawBattle, battles, problems;
+    u8 mode, phase, opened, sawBattle, battles, problems, parcels;
 } sT = {0};
 
 static bool32 InBattle(void) { return gMain.callback2 == BattleMainCB2; }
@@ -207,6 +208,10 @@ static void Check(void)
         Expect(CheckBagHasItem(ITEM_CATCHING_CHARM, 1) && CheckBagHasItem(ITEM_OVAL_CHARM, 1)
             && CheckBagHasItem(ITEM_EXP_CHARM, 1), "Catching Charm, Oval Charm, Exp. Charm");
         Expect(CountTotalItemQuantityInBag(ITEM_MASTER_BALL) == 1, "still one Master Ball");
+        Expect(sT.parcels == 3, "three parcels came by themselves");
+        break;
+    case 3:
+        Expect(VarGet(VAR_HALUNA_DEX_REWARDS) == 12, "the professor gives nothing twice");
         break;
     }
 }
@@ -263,6 +268,13 @@ u16 HalunaAutotest_Keys(u16 real)
         break;
 
     case MODE_ARRIVE:
+        if (gMain.callback2 == CB2_Overworld && Locked() && sT.modeFrames > 60 && sT.phase != 3 && ScriptContext_IsEnabled())
+        {
+            LOG("  the parcel comes by itself");
+            sT.parcels++;
+            Run();
+            break;
+        }
         if (gMain.callback2 != CB2_Overworld || Locked())
         {
             sT.quiet = 0;

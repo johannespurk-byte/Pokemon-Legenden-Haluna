@@ -116,7 +116,8 @@ def place_all(verbose=True):
     for mid in TIERS:
         m = P.MAPS[mid]
         m["object_events"] = [o for o in m.get("object_events", [])
-                            if o["graphics_id"] not in ("OBJ_EVENT_GFX_ITEM_BALL", BALL_GFX)]
+                            if o["graphics_id"] not in ("OBJ_EVENT_GFX_ITEM_BALL", BALL_GFX)
+                            and not o.get("script", "").startswith("HalunaSide_")]   # sidequests.py adds them again
         m["bg_events"] = [b for b in m.get("bg_events", []) if b["type"] != "hidden_item"]
 
     st, maps, order, seen = P.main()

@@ -207,8 +207,8 @@ Ruf GEZEITORA, SELENARA (nachts) und SOLKOA (am Tag)!
 =Catch goals [raw]
 Fangziele
 
-=PROF. MARINO rewards every catch\ngoal. Talk to him in the beach lab! [pad]
-PROF. MARINO belohnt jedes Fangziel. Sprich im Strand-Labor mit ihm!
+=Catch many kinds of POKéMON! PROF.\nMARINO sends rewards by parcel. [pad]
+Fang viele POKéMON-Arten! PROF. MARINO schickt dir die Belohnungen.
 
 =TAPU KOKO [raw]
 KAPU-RIKI
@@ -287,3 +287,129 @@ LIANA mit voller Kraft
 
 =Reach a streak of 50 in the BATTLE\nTREE. LIANA uses six POKéMON! [pad]
 Schaffe im KAMPFBAUM eine Serie von 50. LIANA hat sechs POKéMON!
+
+=The girl next door [raw]
+Das Mädchen von nebenan
+
+=Show the girl next door in SHELLCOVE\na PIKIPEK. [pad]
+Zeig dem Mädchen im Nachbarhaus in MUSCHELBUCHT ein PEPPECK.
+
+=The forgotten lunch [raw]
+Die vergessene Brotdose
+
+=Take the lunch box from SHELLCOVE to\nthe sailor in ASHVALE. [pad]
+Bring die Brotdose aus MUSCHELBUCHT zum Seemann in ASCHENTAL.
+
+=Grandpa's berry juice [raw]
+Opas Beerensaft
+
+=Bring three ORAN BERRIES to the\nhouse in PALMGROVE. [pad]
+Bring drei SINELBEEREN in das Haus in PALMENHAIN.
+
+=Lost in the ash [raw]
+Verirrt in der Asche
+
+=Find the old man's GROWLITHE on\nROUTE 3 near ASHVALE! [pad]
+Finde das FUKANO des alten Mannes auf ROUTE 3 bei ASCHENTAL!
+
+=The giant of the crater [raw]
+Der Riese vom Krater
+
+=Show the boy in ASHVALE a\nTURTONATOR. [pad]
+Zeig dem Jungen in ASCHENTAL ein TORTUNATOR.
+
+=Tremor readings [raw]
+Die Messdaten
+
+=Take the readings from ASHVALE to\nthe shipyard in STARHAVEN. [pad]
+Bring die Messdaten aus ASCHENTAL in die Hafenhalle von STERNHAFEN.
+
+=Bitter medicine [raw]
+Bittere Medizin
+
+=Bring three RAWST BERRIES to the\nherbalist in THERMAL CITY. [pad]
+Bring der Kräuterfrau in THERMALSTADT drei FRAGIABEEREN.
+
+=The living battery [raw]
+Die lebende Batterie
+
+=Show the man in THERMAL CITY a\nTOGEDEMARU. [pad]
+Zeig dem Mann in THERMALSTADT ein TOGEDEMARU.
+
+=The loud lullaby [raw]
+Das laute Schlaflied
+
+=Find the old man's SQUAWKABILLY on\nROUTE 5 near FALLTOP! [pad]
+Finde das KRAWALLORO des alten Mannes auf ROUTE 5 bei FALLHÖHE!
+
+=A rope for my brother [raw]
+Ein Seil für den Bruder
+
+=Take the rope from FALLTOP to the\nbrother in VINEVILLE. [pad]
+Bring das Seil aus FALLHÖHE zum Bruder in LIANENDORF.
+
+=Fresh flowers [raw]
+Frische Blumen
+
+=Show the old woman in VINEVILLE a\nCOMFEY. [pad]
+Zeig der alten Frau in LIANENDORF ein CURELEI.
+
+=A handful of stars [raw]
+Eine Handvoll Sterne
+
+=Bring STARDUST to the girl in the\ntreehouse in VINEVILLE. [pad]
+Bring dem Mädchen im Baumhaus in LIANENDORF STERNENSTAUB.
+
+=The last of the caravan [raw]
+Das Letzte der Karawane
+
+=Find the caravan's old MUDBRAY in\nthe desert of ROUTE 7! [pad]
+Finde das alte PAMPULI der Karawane in der Wüste von ROUTE 7!
+
+=Faster than any car [raw]
+Schneller als jedes Auto
+
+=Show the girl in DUNE POST a VAROOM. [pad]
+Zeig dem Mädchen in DÜNENPOSTEN ein KNATTOX.
+
+=The Star Club [raw]
+Der Sternenclub
+
+=Show the girl in the Star Club of\nSTARHAVEN a MINIOR. [pad]
+Zeig dem Mädchen im Sternenclub von STERNHAFEN ein METENO.
+
+=The one that got away [raw]
+Der Fang, der entkam
+
+=Bring three DIVE BALLS to the\nfisherman in STARHAVEN. [pad]
+Bring dem Angler in STERNHAFEN drei TAUCHBÄLLE.
+
+=Always in pairs [raw]
+Immer zu zweit
+
+=Show the fisherman in PEARLTON an\nALOMOMOLA. [pad]
+Zeig dem Angler in PERLENDORF ein MAMOLIDA.
+
+=In love with the sea [raw]
+Verliebt ins Meer
+
+=Find the woman's CORSOLA at the\nCORAL REEF! [pad]
+Finde das CORASONN der Frau am KORALLENRIFF!
+
+=Food for the flowers [raw]
+Futter für die Blumen
+
+=Bring three LUM BERRIES to the\ngardener in BLOOMGROVE. [pad]
+Bring dem Gärtner in BLÜTENHAIN drei PRUNUSBEEREN.
+
+=The dancing flower [raw]
+Die tanzende Blüte
+
+=Show the dancer in BLOOMGROVE a\nHISUIAN LILLIGANT. [pad]
+Zeig der Tänzerin in BLÜTENHAIN ein HISUI-DRESSELLA.
+
+=Grandfather's dragon [raw]
+Großvaters Drache
+
+=Show the old man on STAR ATOLL a\nKINGDRA. [pad]
+Zeig dem alten Mann auf dem STERNENATOLL ein SEEDRAKING.

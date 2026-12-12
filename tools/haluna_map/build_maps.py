@@ -6436,3 +6436,6 @@ if __name__ == "__main__":
     write_heal_locations()
     import items   # item balls and hidden items on the routes (needs the written maps)
     items.place_all(verbose=False)
+    sys.path.insert(0, path("tools", "haluna_quests"))
+    import sidequests   # the quests of the island people and the runaway Pokemon (needs the written maps)
+    sidequests.apply()

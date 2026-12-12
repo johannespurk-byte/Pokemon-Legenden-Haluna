@@ -181,6 +181,19 @@
       "trainer_sight_or_berry_tree_id": "ITEM_BUGINIUM_Z",
       "script": "Common_EventScript_FindItem",
       "flag": "FLAG_ITEM_ARTISAN_CAVE_B1F_HP_UP"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(SQUAWKABILLY)",
+      "x": 10,
+      "y": 11,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "HalunaSide_Lost_Squawkabilly",
+      "flag": "FLAG_HALUNA_SIDE_SQUAWKABILLY_FOUND"
     }
   ],
   "warp_events": [

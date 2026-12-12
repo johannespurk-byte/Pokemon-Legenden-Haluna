@@ -5,8 +5,11 @@
 // the log shows the finished ones and the next open one. Side quests appear once unlocked.
 #include "global.h"
 #include "event_data.h"
+#include "field_player_avatar.h"
 #include "haluna_quests.h"
+#include "pokedex.h"
 #include "region_map.h"
+#include "script.h"
 #include "string_util.h"
 #include "constants/characters.h"
 #include "constants/region_map_sections.h"
@@ -42,6 +45,7 @@ struct HalunaQuest
 };
 
 #include "data/haluna_quests.h"
+#include "data/haluna_dexgoals.h"
 
 STATIC_ASSERT(ARRAY_COUNT(sHalunaQuests) <= HALUNA_QUESTS_MAX, HalunaQuestsMax);
 
@@ -183,5 +187,38 @@ bool32 HalunaQuest_Progress(u32 quest, u8 *dest)
     dest = ConvertIntToDecimalStringN(dest, n, STR_CONV_MODE_LEFT_ALIGN, 3);
     *dest++ = CHAR_SLASH;
     ConvertIntToDecimalStringN(dest, q->progressMax, STR_CONV_MODE_LEFT_ALIGN, 3);
+    return TRUE;
+}
+
+// ---- catch goals: the rewards come by themselves
+extern const u8 HalunaDexGoals_EventScript_Parcel[];
+
+static EWRAM_DATA bool8 sDexGoalsChecked = FALSE;
+static EWRAM_DATA u16 sDexGoalsMap = 0;
+
+void HalunaDexGoals_Recheck(void)
+{
+    sDexGoalsChecked = FALSE;
+}
+
+// Called while the player can walk around. Counting the Pokedex takes a moment, so it only happens after
+// a catch and on every new map (a parcel that did not fit into the Bag comes again there).
+bool32 HalunaDexGoals_TryReward(void)
+{
+    u16 map = (gSaveBlock1Ptr->location.mapGroup << 8) | gSaveBlock1Ptr->location.mapNum;
+    u32 next = VarGet(VAR_HALUNA_DEX_REWARDS);
+
+    if (map != sDexGoalsMap)
+    {
+        sDexGoalsMap = map;
+        sDexGoalsChecked = FALSE;
+    }
+    if (sDexGoalsChecked || gPlayerAvatar.tileTransitionState == T_TILE_TRANSITION)
+        return FALSE;
+    sDexGoalsChecked = TRUE;
+    if (next >= ARRAY_COUNT(sHalunaDexGoals) || !FlagGet(FLAG_HALUNA_RECEIVED_STARTER) || FlagGet(FLAG_HALUNA_TREE_CHALLENGE)
+     || GetNationalPokedexCount(FLAG_GET_CAUGHT) < sHalunaDexGoals[next])
+        return FALSE;
+    ScriptContext_SetupScript(HalunaDexGoals_EventScript_Parcel);
     return TRUE;
 }

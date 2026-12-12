@@ -7,6 +7,7 @@
 #include "decompress.h"
 #include "event_data.h"
 #include "gpu_regs.h"
+#include "haluna_quests.h"
 #include "graphics.h"
 #include "international_string_util.h"
 #include "main.h"
@@ -4520,6 +4521,8 @@ s8 GetSetPokedexFlag(enum NationalDexOrder nationalDexNo, u8 caseID)
         gSaveBlock1Ptr->dexSeen[index] |= mask;
         break;
     case FLAG_SET_CAUGHT:
+        if (!(gSaveBlock1Ptr->dexCaught[index] & mask))
+            HalunaDexGoals_Recheck();
         gSaveBlock1Ptr->dexCaught[index] |= mask;
         break;
     }

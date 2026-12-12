@@ -6,11 +6,14 @@ Writes
 
 A quest is done when all its flags are set and its variable has reached the value.
 Main quests run in story order: the log shows the finished ones and the next open one.
-Side quests show up once their unlock condition holds.
+Side quests show up once their unlock condition holds. The quests of the island people come from
+sidequests.py.
 
 Run from the repository root:  python3 tools/haluna_quests/quests.py
 """
 import os
+
+import sidequests
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 
@@ -171,8 +174,8 @@ def legendary(en, de, place, flag, unlock, en_where, de_where):
 
 SIDE = [
     q("Catch goals", "Fangziele",
-      "PROF. MARINO rewards every catch goal. Talk to him in the beach lab!",
-      "PROF. MARINO belohnt jedes Fangziel. Sprich im Strand-Labor mit ihm!",
+      "Catch many kinds of POKéMON! PROF. MARINO sends rewards by parcel.",
+      "Fang viele POKéMON-Arten! PROF. MARINO schickt dir die Belohnungen.",
       "MUSCHELBUCHT", cond(var="VAR_HALUNA_DEX_REWARDS", val=12), cond(["FLAG_SYS_POKEMON_GET"]),
       progress=("VAR_HALUNA_DEX_REWARDS", 12)),
 ] + [
@@ -262,8 +265,7 @@ TARGETS = {
                              Wp("PERLENDORF", "MONDGROTTE", "FLAG_HALUNA_MET_SELENARA"),
                              S("MONDGROTTE", "HalunaStory_Call_Selenara", "FLAG_HALUNA_MET_SELENARA"),
                              S("ROUTE_7", "HalunaStory_Call_Solkoa", "FLAG_HALUNA_MET_SOLKOA")],
-    "Catch goals": [Wp("MUSCHELBUCHT", "MUSCHELBUCHT_STRANDLABOR"),
-                    S("MUSCHELBUCHT_STRANDLABOR", "HalunaMuschelbucht_Strandlabor_EventScript_Professor")],
+    "Catch goals": [],   # the rewards come by parcel
     "KYOGRE": [S("GLASSTRAND", "HalunaStory_Glass_Kyogre")],
     "NIHILEGO": [S("BLUETENHAIN", "HalunaStory_Rift_Nihilego")],
     "BUZZWOLE": [S("URZEITWALD", "HalunaStory_Rift_Buzzwole")],
@@ -280,6 +282,28 @@ for _i, (_en, _de, _town, _king, _queen) in enumerate(TRIALS):
 for _up, _en, *_ in TAPUS:
     TARGETS[_en] = [Wp("URZEITWALD", "WAECHTERSCHREIN"),
                     S("WAECHTERSCHREIN", f"HalunaWaechterschrein_EventScript_Call{_up.capitalize()}")]
+
+
+# ---- the quests of the island people: open as soon as the town was visited
+for _q in sidequests.QUESTS:
+    _town = _q["town"].upper()
+    _done = sidequests.done_flag(_q)
+    SIDE.append(q(*_q["title"], *_q["goal"], _town, cond([_done]),
+                  cond(["FLAG_SYS_POKEMON_GET", f"FLAG_VISITED_HALUNA_{_town}"])))
+
+    def _person(who, done=None):
+        where, _, house = who[0].partition("_")
+        mid = who[0].upper()
+        door = [Wp(where.upper(), mid, done)] if house else []
+        return door + [S(mid, f"Haluna{who[0]}_EventScript_{who[1]}", done)]
+
+    _t = _person(_q["giver"], sidequests.step_flag(_q) if _q["kind"] == "parcel" else None)
+    if _q["kind"] == "parcel":
+        _t += _person(_q["to"])
+    if _q["kind"] == "lost":
+        _t.append(S(_q["at"][0], sidequests.lost_label(_q)))
+    assert _q["title"][0] not in TARGETS
+    TARGETS[_q["title"][0]] = _t
 
 
 def resolve(spec):

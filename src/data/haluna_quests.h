@@ -60,8 +60,6 @@ static const struct HalunaQuestTarget sHalunaQuestTargets[] =
     {.map = MAP_HALUNA_PERLENDORF, .x = 11, .y = 9, .hiddenFlag = 0, .doneFlag = FLAG_HALUNA_MET_SELENARA},   // The island guardians
     {.map = MAP_HALUNA_MONDGROTTE, .x = 14, .y = 10, .hiddenFlag = 0, .doneFlag = FLAG_HALUNA_MET_SELENARA},   // The island guardians
     {.map = MAP_HALUNA_ROUTE_7, .x = 32, .y = 6, .hiddenFlag = 0, .doneFlag = FLAG_HALUNA_MET_SOLKOA},   // The island guardians
-    {.map = MAP_HALUNA_MUSCHELBUCHT, .x = 12, .y = 11, .hiddenFlag = 0, .doneFlag = 0},   // Catch goals
-    {.map = MAP_HALUNA_MUSCHELBUCHT_STRANDLABOR, .x = 6, .y = 4, .hiddenFlag = 0, .doneFlag = 0},   // Catch goals
     {.map = MAP_HALUNA_URZEITWALD, .x = 14, .y = 5, .hiddenFlag = 0, .doneFlag = 0},   // TAPU KOKO
     {.map = MAP_HALUNA_WAECHTERSCHREIN, .x = 13, .y = 3, .hiddenFlag = 0, .doneFlag = 0},   // TAPU KOKO
     {.map = MAP_HALUNA_URZEITWALD, .x = 14, .y = 5, .hiddenFlag = 0, .doneFlag = 0},   // TAPU LELE
@@ -83,6 +81,57 @@ static const struct HalunaQuestTarget sHalunaQuestTargets[] =
     {.map = MAP_HALUNA_KAMPFBAUM, .x = 6, .y = 5, .hiddenFlag = 0, .doneFlag = 0},   // Tree Master LIANA
     {.map = MAP_HALUNA_GIPFELLIGA, .x = 25, .y = 24, .hiddenFlag = 0, .doneFlag = 0},   // LIANA at full power
     {.map = MAP_HALUNA_KAMPFBAUM, .x = 6, .y = 5, .hiddenFlag = 0, .doneFlag = 0},   // LIANA at full power
+    {.map = MAP_HALUNA_MUSCHELBUCHT, .x = 18, .y = 7, .hiddenFlag = 0, .doneFlag = 0},   // The girl next door
+    {.map = MAP_HALUNA_MUSCHELBUCHT_NACHBARHAUS, .x = 2, .y = 3, .hiddenFlag = 0, .doneFlag = 0},   // The girl next door
+    {.map = MAP_HALUNA_MUSCHELBUCHT, .x = 18, .y = 7, .hiddenFlag = 0, .doneFlag = FLAG_HALUNA_SIDE_LUNCH_PARCEL},   // The forgotten lunch
+    {.map = MAP_HALUNA_MUSCHELBUCHT_NACHBARHAUS, .x = 6, .y = 5, .hiddenFlag = 0, .doneFlag = FLAG_HALUNA_SIDE_LUNCH_PARCEL},   // The forgotten lunch
+    {.map = MAP_HALUNA_ASCHENTAL, .x = 15, .y = 15, .hiddenFlag = 0, .doneFlag = 0},   // The forgotten lunch
+    {.map = MAP_HALUNA_PALMENHAIN, .x = 15, .y = 4, .hiddenFlag = 0, .doneFlag = 0},   // Grandpa's berry juice
+    {.map = MAP_HALUNA_PALMENHAIN_HOUSE1, .x = 6, .y = 3, .hiddenFlag = 0, .doneFlag = 0},   // Grandpa's berry juice
+    {.map = MAP_HALUNA_ASCHENTAL, .x = 18, .y = 7, .hiddenFlag = 0, .doneFlag = 0},   // Lost in the ash
+    {.map = MAP_HALUNA_ASCHENTAL_HOUSE1, .x = 3, .y = 3, .hiddenFlag = 0, .doneFlag = 0},   // Lost in the ash
+    {.map = MAP_HALUNA_ROUTE_3, .x = 39, .y = 13, .hiddenFlag = FLAG_HALUNA_SIDE_GROWLITHE_FOUND, .doneFlag = 0},   // Lost in the ash
+    {.map = MAP_HALUNA_ASCHENTAL, .x = 23, .y = 7, .hiddenFlag = 0, .doneFlag = 0},   // The giant of the crater
+    {.map = MAP_HALUNA_ASCHENTAL_HOUSE2, .x = 6, .y = 6, .hiddenFlag = 0, .doneFlag = 0},   // The giant of the crater
+    {.map = MAP_HALUNA_ASCHENTAL, .x = 23, .y = 7, .hiddenFlag = 0, .doneFlag = FLAG_HALUNA_SIDE_TREMORS_PARCEL},   // Tremor readings
+    {.map = MAP_HALUNA_ASCHENTAL_HOUSE2, .x = 4, .y = 4, .hiddenFlag = 0, .doneFlag = FLAG_HALUNA_SIDE_TREMORS_PARCEL},   // Tremor readings
+    {.map = MAP_HALUNA_STERNHAFEN, .x = 32, .y = 21, .hiddenFlag = 0, .doneFlag = 0},   // Tremor readings
+    {.map = MAP_HALUNA_STERNHAFEN_HAFENHALLE, .x = 10, .y = 7, .hiddenFlag = 0, .doneFlag = 0},   // Tremor readings
+    {.map = MAP_HALUNA_THERMALSTADT, .x = 25, .y = 5, .hiddenFlag = 0, .doneFlag = 0},   // Bitter medicine
+    {.map = MAP_HALUNA_THERMALSTADT_HOUSE1, .x = 4, .y = 3, .hiddenFlag = 0, .doneFlag = 0},   // Bitter medicine
+    {.map = MAP_HALUNA_THERMALSTADT, .x = 4, .y = 19, .hiddenFlag = 0, .doneFlag = 0},   // The living battery
+    {.map = MAP_HALUNA_THERMALSTADT_HOUSE2, .x = 3, .y = 3, .hiddenFlag = 0, .doneFlag = 0},   // The living battery
+    {.map = MAP_HALUNA_FALLHOEHE, .x = 15, .y = 12, .hiddenFlag = 0, .doneFlag = 0},   // The loud lullaby
+    {.map = MAP_HALUNA_FALLHOEHE_HOUSE1, .x = 3, .y = 2, .hiddenFlag = 0, .doneFlag = 0},   // The loud lullaby
+    {.map = MAP_HALUNA_ROUTE_5, .x = 10, .y = 11, .hiddenFlag = FLAG_HALUNA_SIDE_SQUAWKABILLY_FOUND, .doneFlag = 0},   // The loud lullaby
+    {.map = MAP_HALUNA_FALLHOEHE, .x = 28, .y = 18, .hiddenFlag = 0, .doneFlag = FLAG_HALUNA_SIDE_ROPE_PARCEL},   // A rope for my brother
+    {.map = MAP_HALUNA_FALLHOEHE_HOUSE2, .x = 4, .y = 3, .hiddenFlag = 0, .doneFlag = FLAG_HALUNA_SIDE_ROPE_PARCEL},   // A rope for my brother
+    {.map = MAP_HALUNA_LIANENDORF, .x = 22, .y = 5, .hiddenFlag = 0, .doneFlag = 0},   // A rope for my brother
+    {.map = MAP_HALUNA_LIANENDORF_HOUSE2, .x = 4, .y = 3, .hiddenFlag = 0, .doneFlag = 0},   // A rope for my brother
+    {.map = MAP_HALUNA_LIANENDORF, .x = 12, .y = 6, .hiddenFlag = 0, .doneFlag = 0},   // Fresh flowers
+    {.map = MAP_HALUNA_LIANENDORF_HOUSE1, .x = 3, .y = 2, .hiddenFlag = 0, .doneFlag = 0},   // Fresh flowers
+    {.map = MAP_HALUNA_LIANENDORF, .x = 23, .y = 15, .hiddenFlag = 0, .doneFlag = 0},   // A handful of stars
+    {.map = MAP_HALUNA_LIANENDORF_HOUSE3, .x = 3, .y = 3, .hiddenFlag = 0, .doneFlag = 0},   // A handful of stars
+    {.map = MAP_HALUNA_DUENENPOSTEN, .x = 23, .y = 6, .hiddenFlag = 0, .doneFlag = 0},   // The last of the caravan
+    {.map = MAP_HALUNA_DUENENPOSTEN_HOUSE1, .x = 3, .y = 3, .hiddenFlag = 0, .doneFlag = 0},   // The last of the caravan
+    {.map = MAP_HALUNA_ROUTE_7, .x = 24, .y = 18, .hiddenFlag = FLAG_HALUNA_SIDE_MUDBRAY_FOUND, .doneFlag = 0},   // The last of the caravan
+    {.map = MAP_HALUNA_DUENENPOSTEN, .x = 26, .y = 12, .hiddenFlag = 0, .doneFlag = 0},   // Faster than any car
+    {.map = MAP_HALUNA_DUENENPOSTEN_HOUSE2, .x = 4, .y = 4, .hiddenFlag = 0, .doneFlag = 0},   // Faster than any car
+    {.map = MAP_HALUNA_STERNHAFEN, .x = 11, .y = 30, .hiddenFlag = 0, .doneFlag = 0},   // The Star Club
+    {.map = MAP_HALUNA_STERNHAFEN_HOUSE1, .x = 3, .y = 9, .hiddenFlag = 0, .doneFlag = 0},   // The Star Club
+    {.map = MAP_HALUNA_STERNHAFEN, .x = 16, .y = 30, .hiddenFlag = 0, .doneFlag = 0},   // The one that got away
+    {.map = MAP_HALUNA_STERNHAFEN_HOUSE2, .x = 4, .y = 4, .hiddenFlag = 0, .doneFlag = 0},   // The one that got away
+    {.map = MAP_HALUNA_PERLENDORF, .x = 22, .y = 9, .hiddenFlag = 0, .doneFlag = 0},   // Always in pairs
+    {.map = MAP_HALUNA_PERLENDORF_HOUSE1, .x = 3, .y = 3, .hiddenFlag = 0, .doneFlag = 0},   // Always in pairs
+    {.map = MAP_HALUNA_PERLENDORF, .x = 10, .y = 15, .hiddenFlag = 0, .doneFlag = 0},   // In love with the sea
+    {.map = MAP_HALUNA_PERLENDORF_HOUSE2, .x = 2, .y = 3, .hiddenFlag = 0, .doneFlag = 0},   // In love with the sea
+    {.map = MAP_HALUNA_KORALLENRIFF, .x = 28, .y = 6, .hiddenFlag = FLAG_HALUNA_SIDE_CORSOLA_FOUND, .doneFlag = 0},   // In love with the sea
+    {.map = MAP_HALUNA_BLUETENHAIN, .x = 6, .y = 18, .hiddenFlag = 0, .doneFlag = 0},   // Food for the flowers
+    {.map = MAP_HALUNA_BLUETENHAIN_HOUSE1, .x = 3, .y = 3, .hiddenFlag = 0, .doneFlag = 0},   // Food for the flowers
+    {.map = MAP_HALUNA_BLUETENHAIN, .x = 23, .y = 18, .hiddenFlag = 0, .doneFlag = 0},   // The dancing flower
+    {.map = MAP_HALUNA_BLUETENHAIN_HOUSE2, .x = 4, .y = 4, .hiddenFlag = 0, .doneFlag = 0},   // The dancing flower
+    {.map = MAP_HALUNA_STERNENATOLL, .x = 21, .y = 6, .hiddenFlag = 0, .doneFlag = 0},   // Grandfather's dragon
+    {.map = MAP_HALUNA_STERNENATOLL_HOUSE1, .x = 3, .y = 3, .hiddenFlag = 0, .doneFlag = 0},   // Grandfather's dragon
 };
 
 static const struct HalunaQuest sHalunaQuests[] =
@@ -429,13 +478,13 @@ static const struct HalunaQuest sHalunaQuests[] =
     },
     {
         .title = COMPOUND_STRING("Catch goals"),
-        .goal = COMPOUND_STRING("PROF. MARINO rewards every catch\ngoal. Talk to him in the beach lab!"),
+        .goal = COMPOUND_STRING("Catch many kinds of POKéMON! PROF.\nMARINO sends rewards by parcel."),
         .mapsec = MAPSEC_HALUNA_MUSCHELBUCHT,
         .kind = QUEST_SIDE,
         .done = {.flags = {0, 0, 0, 0}, .var = VAR_HALUNA_DEX_REWARDS, .value = 12},
         .unlock = {.flags = {FLAG_SYS_POKEMON_GET, 0, 0, 0}, .var = 0, .value = 0},
         .targetStart = 58,
-        .targetCount = 2,
+        .targetCount = 0,
         .progressVar = VAR_HALUNA_DEX_REWARDS,
         .progressMax = 12,
     },
@@ -446,7 +495,7 @@ static const struct HalunaQuest sHalunaQuests[] =
         .kind = QUEST_SIDE,
         .done = {.flags = {FLAG_HALUNA_MET_TAPU_KOKO, 0, 0, 0}, .var = 0, .value = 0},
         .unlock = {.flags = {FLAG_HALUNA_GRAUWAL_GIFT, 0, 0, 0}, .var = 0, .value = 0},
-        .targetStart = 60,
+        .targetStart = 58,
         .targetCount = 2,
     },
     {
@@ -456,7 +505,7 @@ static const struct HalunaQuest sHalunaQuests[] =
         .kind = QUEST_SIDE,
         .done = {.flags = {FLAG_HALUNA_MET_TAPU_LELE, 0, 0, 0}, .var = 0, .value = 0},
         .unlock = {.flags = {FLAG_HALUNA_GRAUWAL_GIFT, 0, 0, 0}, .var = 0, .value = 0},
-        .targetStart = 62,
+        .targetStart = 60,
         .targetCount = 2,
     },
     {
@@ -466,7 +515,7 @@ static const struct HalunaQuest sHalunaQuests[] =
         .kind = QUEST_SIDE,
         .done = {.flags = {FLAG_HALUNA_MET_TAPU_BULU, 0, 0, 0}, .var = 0, .value = 0},
         .unlock = {.flags = {FLAG_HALUNA_GRAUWAL_GIFT, 0, 0, 0}, .var = 0, .value = 0},
-        .targetStart = 64,
+        .targetStart = 62,
         .targetCount = 2,
     },
     {
@@ -476,7 +525,7 @@ static const struct HalunaQuest sHalunaQuests[] =
         .kind = QUEST_SIDE,
         .done = {.flags = {FLAG_HALUNA_MET_TAPU_FINI, 0, 0, 0}, .var = 0, .value = 0},
         .unlock = {.flags = {FLAG_HALUNA_GRAUWAL_GIFT, 0, 0, 0}, .var = 0, .value = 0},
-        .targetStart = 66,
+        .targetStart = 64,
         .targetCount = 2,
     },
     {
@@ -486,7 +535,7 @@ static const struct HalunaQuest sHalunaQuests[] =
         .kind = QUEST_SIDE,
         .done = {.flags = {FLAG_HALUNA_MET_KYOGRE, 0, 0, 0}, .var = 0, .value = 0},
         .unlock = {.flags = {0, 0, 0, 0}, .var = VAR_HALUNA_FLOOD, .value = 3},
-        .targetStart = 68,
+        .targetStart = 66,
         .targetCount = 1,
     },
     {
@@ -496,7 +545,7 @@ static const struct HalunaQuest sHalunaQuests[] =
         .kind = QUEST_SIDE,
         .done = {.flags = {FLAG_HALUNA_MET_NIHILEGO, 0, 0, 0}, .var = 0, .value = 0},
         .unlock = {.flags = {0, 0, 0, 0}, .var = VAR_HALUNA_RIFT, .value = 2},
-        .targetStart = 69,
+        .targetStart = 67,
         .targetCount = 1,
     },
     {
@@ -506,7 +555,7 @@ static const struct HalunaQuest sHalunaQuests[] =
         .kind = QUEST_SIDE,
         .done = {.flags = {FLAG_HALUNA_MET_BUZZWOLE, 0, 0, 0}, .var = 0, .value = 0},
         .unlock = {.flags = {0, 0, 0, 0}, .var = VAR_HALUNA_RIFT, .value = 3},
-        .targetStart = 70,
+        .targetStart = 68,
         .targetCount = 1,
     },
     {
@@ -516,7 +565,7 @@ static const struct HalunaQuest sHalunaQuests[] =
         .kind = QUEST_SIDE,
         .done = {.flags = {FLAG_HALUNA_MET_CELESTEELA, 0, 0, 0}, .var = 0, .value = 0},
         .unlock = {.flags = {0, 0, 0, 0}, .var = VAR_HALUNA_RIFT, .value = 4},
-        .targetStart = 71,
+        .targetStart = 69,
         .targetCount = 1,
     },
     {
@@ -526,7 +575,7 @@ static const struct HalunaQuest sHalunaQuests[] =
         .kind = QUEST_SIDE,
         .done = {.flags = {FLAG_HALUNA_MET_GROUDON, 0, 0, 0}, .var = 0, .value = 0},
         .unlock = {.flags = {0, 0, 0, 0}, .var = VAR_HALUNA_LEGEND, .value = 1},
-        .targetStart = 72,
+        .targetStart = 70,
         .targetCount = 1,
     },
     {
@@ -536,7 +585,7 @@ static const struct HalunaQuest sHalunaQuests[] =
         .kind = QUEST_SIDE,
         .done = {.flags = {FLAG_HALUNA_MET_RAYQUAZA, 0, 0, 0}, .var = 0, .value = 0},
         .unlock = {.flags = {0, 0, 0, 0}, .var = VAR_HALUNA_LEGEND, .value = 2},
-        .targetStart = 73,
+        .targetStart = 71,
         .targetCount = 1,
     },
     {
@@ -546,7 +595,7 @@ static const struct HalunaQuest sHalunaQuests[] =
         .kind = QUEST_SIDE,
         .done = {.flags = {FLAG_HALUNA_MET_DIANCIE, 0, 0, 0}, .var = 0, .value = 0},
         .unlock = {.flags = {0, 0, 0, 0}, .var = VAR_HALUNA_TREASURE, .value = 4},
-        .targetStart = 74,
+        .targetStart = 72,
         .targetCount = 3,
     },
     {
@@ -556,7 +605,7 @@ static const struct HalunaQuest sHalunaQuests[] =
         .kind = QUEST_SIDE,
         .done = {.flags = {0, 0, 0, 0}, .var = VAR_HALUNA_TREE_BEST, .value = 20},
         .unlock = {.flags = {FLAG_SYS_GAME_CLEAR, 0, 0, 0}, .var = 0, .value = 0},
-        .targetStart = 77,
+        .targetStart = 75,
         .targetCount = 2,
         .progressVar = VAR_HALUNA_TREE_BEST,
         .progressMax = 20,
@@ -568,9 +617,219 @@ static const struct HalunaQuest sHalunaQuests[] =
         .kind = QUEST_SIDE,
         .done = {.flags = {0, 0, 0, 0}, .var = VAR_HALUNA_TREE_BEST, .value = 50},
         .unlock = {.flags = {0, 0, 0, 0}, .var = VAR_HALUNA_TREE_BEST, .value = 20},
-        .targetStart = 79,
+        .targetStart = 77,
         .targetCount = 2,
         .progressVar = VAR_HALUNA_TREE_BEST,
         .progressMax = 50,
+    },
+    {
+        .title = COMPOUND_STRING("The girl next door"),
+        .goal = COMPOUND_STRING("Show the girl next door in SHELLCOVE\na PIKIPEK."),
+        .mapsec = MAPSEC_HALUNA_MUSCHELBUCHT,
+        .kind = QUEST_SIDE,
+        .done = {.flags = {FLAG_HALUNA_SIDE_PIKIPEK, 0, 0, 0}, .var = 0, .value = 0},
+        .unlock = {.flags = {FLAG_SYS_POKEMON_GET, FLAG_VISITED_HALUNA_MUSCHELBUCHT, 0, 0}, .var = 0, .value = 0},
+        .targetStart = 79,
+        .targetCount = 2,
+    },
+    {
+        .title = COMPOUND_STRING("The forgotten lunch"),
+        .goal = COMPOUND_STRING("Take the lunch box from SHELLCOVE to\nthe sailor in ASHVALE."),
+        .mapsec = MAPSEC_HALUNA_MUSCHELBUCHT,
+        .kind = QUEST_SIDE,
+        .done = {.flags = {FLAG_HALUNA_SIDE_LUNCH, 0, 0, 0}, .var = 0, .value = 0},
+        .unlock = {.flags = {FLAG_SYS_POKEMON_GET, FLAG_VISITED_HALUNA_MUSCHELBUCHT, 0, 0}, .var = 0, .value = 0},
+        .targetStart = 81,
+        .targetCount = 3,
+    },
+    {
+        .title = COMPOUND_STRING("Grandpa's berry juice"),
+        .goal = COMPOUND_STRING("Bring three ORAN BERRIES to the\nhouse in PALMGROVE."),
+        .mapsec = MAPSEC_HALUNA_PALMENHAIN,
+        .kind = QUEST_SIDE,
+        .done = {.flags = {FLAG_HALUNA_SIDE_BERRIES, 0, 0, 0}, .var = 0, .value = 0},
+        .unlock = {.flags = {FLAG_SYS_POKEMON_GET, FLAG_VISITED_HALUNA_PALMENHAIN, 0, 0}, .var = 0, .value = 0},
+        .targetStart = 84,
+        .targetCount = 2,
+    },
+    {
+        .title = COMPOUND_STRING("Lost in the ash"),
+        .goal = COMPOUND_STRING("Find the old man's GROWLITHE on\nROUTE 3 near ASHVALE!"),
+        .mapsec = MAPSEC_HALUNA_ASCHENTAL,
+        .kind = QUEST_SIDE,
+        .done = {.flags = {FLAG_HALUNA_SIDE_GROWLITHE, 0, 0, 0}, .var = 0, .value = 0},
+        .unlock = {.flags = {FLAG_SYS_POKEMON_GET, FLAG_VISITED_HALUNA_ASCHENTAL, 0, 0}, .var = 0, .value = 0},
+        .targetStart = 86,
+        .targetCount = 3,
+    },
+    {
+        .title = COMPOUND_STRING("The giant of the crater"),
+        .goal = COMPOUND_STRING("Show the boy in ASHVALE a\nTURTONATOR."),
+        .mapsec = MAPSEC_HALUNA_ASCHENTAL,
+        .kind = QUEST_SIDE,
+        .done = {.flags = {FLAG_HALUNA_SIDE_TURTONATOR, 0, 0, 0}, .var = 0, .value = 0},
+        .unlock = {.flags = {FLAG_SYS_POKEMON_GET, FLAG_VISITED_HALUNA_ASCHENTAL, 0, 0}, .var = 0, .value = 0},
+        .targetStart = 89,
+        .targetCount = 2,
+    },
+    {
+        .title = COMPOUND_STRING("Tremor readings"),
+        .goal = COMPOUND_STRING("Take the readings from ASHVALE to\nthe shipyard in STARHAVEN."),
+        .mapsec = MAPSEC_HALUNA_ASCHENTAL,
+        .kind = QUEST_SIDE,
+        .done = {.flags = {FLAG_HALUNA_SIDE_TREMORS, 0, 0, 0}, .var = 0, .value = 0},
+        .unlock = {.flags = {FLAG_SYS_POKEMON_GET, FLAG_VISITED_HALUNA_ASCHENTAL, 0, 0}, .var = 0, .value = 0},
+        .targetStart = 91,
+        .targetCount = 4,
+    },
+    {
+        .title = COMPOUND_STRING("Bitter medicine"),
+        .goal = COMPOUND_STRING("Bring three RAWST BERRIES to the\nherbalist in THERMAL CITY."),
+        .mapsec = MAPSEC_HALUNA_THERMALSTADT,
+        .kind = QUEST_SIDE,
+        .done = {.flags = {FLAG_HALUNA_SIDE_HERBS, 0, 0, 0}, .var = 0, .value = 0},
+        .unlock = {.flags = {FLAG_SYS_POKEMON_GET, FLAG_VISITED_HALUNA_THERMALSTADT, 0, 0}, .var = 0, .value = 0},
+        .targetStart = 95,
+        .targetCount = 2,
+    },
+    {
+        .title = COMPOUND_STRING("The living battery"),
+        .goal = COMPOUND_STRING("Show the man in THERMAL CITY a\nTOGEDEMARU."),
+        .mapsec = MAPSEC_HALUNA_THERMALSTADT,
+        .kind = QUEST_SIDE,
+        .done = {.flags = {FLAG_HALUNA_SIDE_TOGEDEMARU, 0, 0, 0}, .var = 0, .value = 0},
+        .unlock = {.flags = {FLAG_SYS_POKEMON_GET, FLAG_VISITED_HALUNA_THERMALSTADT, 0, 0}, .var = 0, .value = 0},
+        .targetStart = 97,
+        .targetCount = 2,
+    },
+    {
+        .title = COMPOUND_STRING("The loud lullaby"),
+        .goal = COMPOUND_STRING("Find the old man's SQUAWKABILLY on\nROUTE 5 near FALLTOP!"),
+        .mapsec = MAPSEC_HALUNA_FALLHOEHE,
+        .kind = QUEST_SIDE,
+        .done = {.flags = {FLAG_HALUNA_SIDE_SQUAWKABILLY, 0, 0, 0}, .var = 0, .value = 0},
+        .unlock = {.flags = {FLAG_SYS_POKEMON_GET, FLAG_VISITED_HALUNA_FALLHOEHE, 0, 0}, .var = 0, .value = 0},
+        .targetStart = 99,
+        .targetCount = 3,
+    },
+    {
+        .title = COMPOUND_STRING("A rope for my brother"),
+        .goal = COMPOUND_STRING("Take the rope from FALLTOP to the\nbrother in VINEVILLE."),
+        .mapsec = MAPSEC_HALUNA_FALLHOEHE,
+        .kind = QUEST_SIDE,
+        .done = {.flags = {FLAG_HALUNA_SIDE_ROPE, 0, 0, 0}, .var = 0, .value = 0},
+        .unlock = {.flags = {FLAG_SYS_POKEMON_GET, FLAG_VISITED_HALUNA_FALLHOEHE, 0, 0}, .var = 0, .value = 0},
+        .targetStart = 102,
+        .targetCount = 4,
+    },
+    {
+        .title = COMPOUND_STRING("Fresh flowers"),
+        .goal = COMPOUND_STRING("Show the old woman in VINEVILLE a\nCOMFEY."),
+        .mapsec = MAPSEC_HALUNA_LIANENDORF,
+        .kind = QUEST_SIDE,
+        .done = {.flags = {FLAG_HALUNA_SIDE_COMFEY, 0, 0, 0}, .var = 0, .value = 0},
+        .unlock = {.flags = {FLAG_SYS_POKEMON_GET, FLAG_VISITED_HALUNA_LIANENDORF, 0, 0}, .var = 0, .value = 0},
+        .targetStart = 106,
+        .targetCount = 2,
+    },
+    {
+        .title = COMPOUND_STRING("A handful of stars"),
+        .goal = COMPOUND_STRING("Bring STARDUST to the girl in the\ntreehouse in VINEVILLE."),
+        .mapsec = MAPSEC_HALUNA_LIANENDORF,
+        .kind = QUEST_SIDE,
+        .done = {.flags = {FLAG_HALUNA_SIDE_STARDUST, 0, 0, 0}, .var = 0, .value = 0},
+        .unlock = {.flags = {FLAG_SYS_POKEMON_GET, FLAG_VISITED_HALUNA_LIANENDORF, 0, 0}, .var = 0, .value = 0},
+        .targetStart = 108,
+        .targetCount = 2,
+    },
+    {
+        .title = COMPOUND_STRING("The last of the caravan"),
+        .goal = COMPOUND_STRING("Find the caravan's old MUDBRAY in\nthe desert of ROUTE 7!"),
+        .mapsec = MAPSEC_HALUNA_DUENENPOSTEN,
+        .kind = QUEST_SIDE,
+        .done = {.flags = {FLAG_HALUNA_SIDE_MUDBRAY, 0, 0, 0}, .var = 0, .value = 0},
+        .unlock = {.flags = {FLAG_SYS_POKEMON_GET, FLAG_VISITED_HALUNA_DUENENPOSTEN, 0, 0}, .var = 0, .value = 0},
+        .targetStart = 110,
+        .targetCount = 3,
+    },
+    {
+        .title = COMPOUND_STRING("Faster than any car"),
+        .goal = COMPOUND_STRING("Show the girl in DUNE POST a VAROOM."),
+        .mapsec = MAPSEC_HALUNA_DUENENPOSTEN,
+        .kind = QUEST_SIDE,
+        .done = {.flags = {FLAG_HALUNA_SIDE_VAROOM, 0, 0, 0}, .var = 0, .value = 0},
+        .unlock = {.flags = {FLAG_SYS_POKEMON_GET, FLAG_VISITED_HALUNA_DUENENPOSTEN, 0, 0}, .var = 0, .value = 0},
+        .targetStart = 113,
+        .targetCount = 2,
+    },
+    {
+        .title = COMPOUND_STRING("The Star Club"),
+        .goal = COMPOUND_STRING("Show the girl in the Star Club of\nSTARHAVEN a MINIOR."),
+        .mapsec = MAPSEC_HALUNA_STERNHAFEN,
+        .kind = QUEST_SIDE,
+        .done = {.flags = {FLAG_HALUNA_SIDE_MINIOR, 0, 0, 0}, .var = 0, .value = 0},
+        .unlock = {.flags = {FLAG_SYS_POKEMON_GET, FLAG_VISITED_HALUNA_STERNHAFEN, 0, 0}, .var = 0, .value = 0},
+        .targetStart = 115,
+        .targetCount = 2,
+    },
+    {
+        .title = COMPOUND_STRING("The one that got away"),
+        .goal = COMPOUND_STRING("Bring three DIVE BALLS to the\nfisherman in STARHAVEN."),
+        .mapsec = MAPSEC_HALUNA_STERNHAFEN,
+        .kind = QUEST_SIDE,
+        .done = {.flags = {FLAG_HALUNA_SIDE_BALLS, 0, 0, 0}, .var = 0, .value = 0},
+        .unlock = {.flags = {FLAG_SYS_POKEMON_GET, FLAG_VISITED_HALUNA_STERNHAFEN, 0, 0}, .var = 0, .value = 0},
+        .targetStart = 117,
+        .targetCount = 2,
+    },
+    {
+        .title = COMPOUND_STRING("Always in pairs"),
+        .goal = COMPOUND_STRING("Show the fisherman in PEARLTON an\nALOMOMOLA."),
+        .mapsec = MAPSEC_HALUNA_PERLENDORF,
+        .kind = QUEST_SIDE,
+        .done = {.flags = {FLAG_HALUNA_SIDE_ALOMOMOLA, 0, 0, 0}, .var = 0, .value = 0},
+        .unlock = {.flags = {FLAG_SYS_POKEMON_GET, FLAG_VISITED_HALUNA_PERLENDORF, 0, 0}, .var = 0, .value = 0},
+        .targetStart = 119,
+        .targetCount = 2,
+    },
+    {
+        .title = COMPOUND_STRING("In love with the sea"),
+        .goal = COMPOUND_STRING("Find the woman's CORSOLA at the\nCORAL REEF!"),
+        .mapsec = MAPSEC_HALUNA_PERLENDORF,
+        .kind = QUEST_SIDE,
+        .done = {.flags = {FLAG_HALUNA_SIDE_CORSOLA, 0, 0, 0}, .var = 0, .value = 0},
+        .unlock = {.flags = {FLAG_SYS_POKEMON_GET, FLAG_VISITED_HALUNA_PERLENDORF, 0, 0}, .var = 0, .value = 0},
+        .targetStart = 121,
+        .targetCount = 3,
+    },
+    {
+        .title = COMPOUND_STRING("Food for the flowers"),
+        .goal = COMPOUND_STRING("Bring three LUM BERRIES to the\ngardener in BLOOMGROVE."),
+        .mapsec = MAPSEC_HALUNA_BLUETENHAIN,
+        .kind = QUEST_SIDE,
+        .done = {.flags = {FLAG_HALUNA_SIDE_FLOWERS, 0, 0, 0}, .var = 0, .value = 0},
+        .unlock = {.flags = {FLAG_SYS_POKEMON_GET, FLAG_VISITED_HALUNA_BLUETENHAIN, 0, 0}, .var = 0, .value = 0},
+        .targetStart = 124,
+        .targetCount = 2,
+    },
+    {
+        .title = COMPOUND_STRING("The dancing flower"),
+        .goal = COMPOUND_STRING("Show the dancer in BLOOMGROVE a\nHISUIAN LILLIGANT."),
+        .mapsec = MAPSEC_HALUNA_BLUETENHAIN,
+        .kind = QUEST_SIDE,
+        .done = {.flags = {FLAG_HALUNA_SIDE_LILLIGANT, 0, 0, 0}, .var = 0, .value = 0},
+        .unlock = {.flags = {FLAG_SYS_POKEMON_GET, FLAG_VISITED_HALUNA_BLUETENHAIN, 0, 0}, .var = 0, .value = 0},
+        .targetStart = 126,
+        .targetCount = 2,
+    },
+    {
+        .title = COMPOUND_STRING("Grandfather's dragon"),
+        .goal = COMPOUND_STRING("Show the old man on STAR ATOLL a\nKINGDRA."),
+        .mapsec = MAPSEC_HALUNA_STERNENATOLL,
+        .kind = QUEST_SIDE,
+        .done = {.flags = {FLAG_HALUNA_SIDE_KINGDRA, 0, 0, 0}, .var = 0, .value = 0},
+        .unlock = {.flags = {FLAG_SYS_POKEMON_GET, FLAG_VISITED_HALUNA_STERNENATOLL, 0, 0}, .var = 0, .value = 0},
+        .targetStart = 128,
+        .targetCount = 2,
     },
 };

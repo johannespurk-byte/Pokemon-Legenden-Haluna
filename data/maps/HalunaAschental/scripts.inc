@@ -19,8 +19,7 @@ HalunaAschental_EventScript_Hiker::
 	end
 
 HalunaAschental_EventScript_Sailor::
-	msgbox HalunaAschental_Text_Sailor, MSGBOX_NPC
-	end
+	goto HalunaSide_Lunch_To   @ tools/haluna_quests/sidequests.py
 
 HalunaAschental_Text_TownSign:
 	.string "ASHVALE\n"

@@ -1,11 +1,14 @@
+HalunaDexGoals_Text_Parcel
+Bzzt! Ein Paket von PROF. MARINO! Dein POKéDEX hat ein Ziel erreicht!
+
 HalunaDexGoals_Text_Count
 Zeig mal deinen POKéDEX…\pDu hast schon {STR_VAR_1} Pokémon-Arten gefangen!
 
 HalunaDexGoals_Text_NextGoal
-Fang {STR_VAR_2} Pokémon-Arten und komm dann wieder. Ich habe eine Belohnung für dich!
+Fang {STR_VAR_2} Pokémon-Arten, dann schicke ich dir sofort die nächste Belohnung!
 
 HalunaDexGoals_Text_BagFull
-Oh, dein BEUTEL ist voll. Mach etwas Platz und hol dir dann deine Belohnung ab!
+Dein BEUTEL ist voll! Mach etwas Platz, dann kommt das Paket noch einmal!
 
 HalunaDexGoals_Text_AllDone
 Du hast jedes Ziel erreicht, das ich mir für dich ausgedacht habe. Jetzt kennst du die Pokémon von HALUNA besser als ich!

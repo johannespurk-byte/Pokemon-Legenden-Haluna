@@ -667,34 +667,34 @@
 #define FLAG_HIDDEN_ITEM_ROUTE_123_RARE_CANDY                (FLAG_HIDDEN_ITEMS_START + 0x6E)
 #define FLAG_HIDDEN_ITEM_ROUTE_105_BIG_PEARL                 (FLAG_HIDDEN_ITEMS_START + 0x6F)
 
-#define FLAG_UNUSED_0x264  0x264 // Unused Flag
-#define FLAG_UNUSED_0x265  0x265 // Unused Flag
-#define FLAG_UNUSED_0x266  0x266 // Unused Flag
-#define FLAG_UNUSED_0x267  0x267 // Unused Flag
-#define FLAG_UNUSED_0x268  0x268 // Unused Flag
-#define FLAG_UNUSED_0x269  0x269 // Unused Flag
-#define FLAG_UNUSED_0x26A  0x26A // Unused Flag
-#define FLAG_UNUSED_0x26B  0x26B // Unused Flag
-#define FLAG_UNUSED_0x26C  0x26C // Unused Flag
-#define FLAG_UNUSED_0x26D  0x26D // Unused Flag
-#define FLAG_UNUSED_0x26E  0x26E // Unused Flag
-#define FLAG_UNUSED_0x26F  0x26F // Unused Flag
-#define FLAG_UNUSED_0x270  0x270 // Unused Flag
-#define FLAG_UNUSED_0x271  0x271 // Unused Flag
-#define FLAG_UNUSED_0x272  0x272 // Unused Flag
-#define FLAG_UNUSED_0x273  0x273 // Unused Flag
-#define FLAG_UNUSED_0x274  0x274 // Unused Flag
-#define FLAG_UNUSED_0x275  0x275 // Unused Flag
-#define FLAG_UNUSED_0x276  0x276 // Unused Flag
-#define FLAG_UNUSED_0x277  0x277 // Unused Flag
-#define FLAG_UNUSED_0x278  0x278 // Unused Flag
-#define FLAG_UNUSED_0x279  0x279 // Unused Flag
-#define FLAG_UNUSED_0x27A  0x27A // Unused Flag
-#define FLAG_UNUSED_0x27B  0x27B // Unused Flag
-#define FLAG_UNUSED_0x27C  0x27C // Unused Flag
-#define FLAG_UNUSED_0x27D  0x27D // Unused Flag
-#define FLAG_UNUSED_0x27E  0x27E // Unused Flag
-#define FLAG_UNUSED_0x27F  0x27F // Unused Flag
+#define FLAG_HALUNA_SIDE_PIKIPEK                 0x264 // Haluna: side quest (tools/haluna_quests/sidequests.py)
+#define FLAG_HALUNA_SIDE_LUNCH                   0x265 // Haluna: side quest (tools/haluna_quests/sidequests.py)
+#define FLAG_HALUNA_SIDE_BERRIES                 0x266 // Haluna: side quest (tools/haluna_quests/sidequests.py)
+#define FLAG_HALUNA_SIDE_GROWLITHE               0x267 // Haluna: side quest (tools/haluna_quests/sidequests.py)
+#define FLAG_HALUNA_SIDE_TURTONATOR              0x268 // Haluna: side quest (tools/haluna_quests/sidequests.py)
+#define FLAG_HALUNA_SIDE_TREMORS                 0x269 // Haluna: side quest (tools/haluna_quests/sidequests.py)
+#define FLAG_HALUNA_SIDE_HERBS                   0x26A // Haluna: side quest (tools/haluna_quests/sidequests.py)
+#define FLAG_HALUNA_SIDE_TOGEDEMARU              0x26B // Haluna: side quest (tools/haluna_quests/sidequests.py)
+#define FLAG_HALUNA_SIDE_SQUAWKABILLY            0x26C // Haluna: side quest (tools/haluna_quests/sidequests.py)
+#define FLAG_HALUNA_SIDE_ROPE                    0x26D // Haluna: side quest (tools/haluna_quests/sidequests.py)
+#define FLAG_HALUNA_SIDE_COMFEY                  0x26E // Haluna: side quest (tools/haluna_quests/sidequests.py)
+#define FLAG_HALUNA_SIDE_STARDUST                0x26F // Haluna: side quest (tools/haluna_quests/sidequests.py)
+#define FLAG_HALUNA_SIDE_MUDBRAY                 0x270 // Haluna: side quest (tools/haluna_quests/sidequests.py)
+#define FLAG_HALUNA_SIDE_VAROOM                  0x271 // Haluna: side quest (tools/haluna_quests/sidequests.py)
+#define FLAG_HALUNA_SIDE_MINIOR                  0x272 // Haluna: side quest (tools/haluna_quests/sidequests.py)
+#define FLAG_HALUNA_SIDE_BALLS                   0x273 // Haluna: side quest (tools/haluna_quests/sidequests.py)
+#define FLAG_HALUNA_SIDE_ALOMOMOLA               0x274 // Haluna: side quest (tools/haluna_quests/sidequests.py)
+#define FLAG_HALUNA_SIDE_CORSOLA                 0x275 // Haluna: side quest (tools/haluna_quests/sidequests.py)
+#define FLAG_HALUNA_SIDE_FLOWERS                 0x276 // Haluna: side quest (tools/haluna_quests/sidequests.py)
+#define FLAG_HALUNA_SIDE_LILLIGANT               0x277 // Haluna: side quest (tools/haluna_quests/sidequests.py)
+#define FLAG_HALUNA_SIDE_KINGDRA                 0x278 // Haluna: side quest (tools/haluna_quests/sidequests.py)
+#define FLAG_HALUNA_SIDE_LUNCH_PARCEL            0x279 // Haluna: side quest (tools/haluna_quests/sidequests.py)
+#define FLAG_HALUNA_SIDE_GROWLITHE_FOUND         0x27A // Haluna: side quest (tools/haluna_quests/sidequests.py)
+#define FLAG_HALUNA_SIDE_TREMORS_PARCEL          0x27B // Haluna: side quest (tools/haluna_quests/sidequests.py)
+#define FLAG_HALUNA_SIDE_SQUAWKABILLY_FOUND      0x27C // Haluna: side quest (tools/haluna_quests/sidequests.py)
+#define FLAG_HALUNA_SIDE_ROPE_PARCEL             0x27D // Haluna: side quest (tools/haluna_quests/sidequests.py)
+#define FLAG_HALUNA_SIDE_MUDBRAY_FOUND           0x27E // Haluna: side quest (tools/haluna_quests/sidequests.py)
+#define FLAG_HALUNA_SIDE_CORSOLA_FOUND           0x27F // Haluna: side quest (tools/haluna_quests/sidequests.py)
 #define FLAG_UNUSED_0x280  0x280 // Unused Flag
 #define FLAG_UNUSED_0x281  0x281 // Unused Flag
 #define FLAG_UNUSED_0x282  0x282 // Unused Flag

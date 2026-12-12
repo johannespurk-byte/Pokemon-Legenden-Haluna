@@ -11,8 +11,7 @@ HalunaPalmenhain_House1_Text_Npc1:
 	.string "Mart!$"
 
 HalunaPalmenhain_House1_EventScript_Npc2::
-	msgbox HalunaPalmenhain_House1_Text_Npc2, MSGBOX_NPC
-	end
+	goto HalunaSide_Berries   @ tools/haluna_quests/sidequests.py
 
 HalunaPalmenhain_House1_Text_Npc2:
 	.string "My grandpa tells the same story every\n"

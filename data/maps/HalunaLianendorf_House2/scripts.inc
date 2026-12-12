@@ -2,8 +2,7 @@ HalunaLianendorf_House2_MapScripts::
 	.byte 0
 
 HalunaLianendorf_House2_EventScript_Npc1::
-	msgbox HalunaLianendorf_House2_Text_Npc1, MSGBOX_NPC
-	end
+	goto HalunaSide_Rope_To   @ tools/haluna_quests/sidequests.py
 
 HalunaLianendorf_House2_Text_Npc1:
 	.string "Squawkabilly steal anything shiny\n"
