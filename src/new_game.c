@@ -115,6 +115,8 @@ static void ClearPokedexFlags(void)
 {
     memset(&gSaveBlock1Ptr->dexCaught, 0, sizeof(gSaveBlock1Ptr->dexCaught));
     memset(&gSaveBlock1Ptr->dexSeen, 0, sizeof(gSaveBlock1Ptr->dexSeen));
+    memset(&gSaveBlock1Ptr->dexCaughtExtra, 0, sizeof(gSaveBlock1Ptr->dexCaughtExtra));
+    memset(&gSaveBlock1Ptr->dexSeenExtra, 0, sizeof(gSaveBlock1Ptr->dexSeenExtra));
 }
 
 void ClearAllContestWinnerPics(void)

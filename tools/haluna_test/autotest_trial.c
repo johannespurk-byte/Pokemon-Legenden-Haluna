@@ -793,6 +793,10 @@ static void LogHatched(void)
 
 u16 HalunaAutotest_Keys(u16 real)
 {
+    // the one attack of the test Pokemon must not run out of PP in a long battle
+    if (gMain.inBattle && gBattleMons[0].species != SPECIES_NONE && gBattleMons[0].pp[0] < 5)
+        gBattleMons[0].pp[0] = 5;
+
     u16 keys = 0;
     (void)real;
     if (!sT.opened) { MgbaOpen(); sT.opened = TRUE; LOG("Haluna trial autotest"); }

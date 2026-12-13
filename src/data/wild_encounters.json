@@ -38562,7 +38562,7 @@
               {
                 "min_level": 23,
                 "max_level": 25,
-                "species": "SPECIES_NYMBLE"
+                "species": "SPECIES_CARNIVINE"
               },
               {
                 "min_level": 23,
@@ -38746,7 +38746,7 @@
               {
                 "min_level": 23,
                 "max_level": 25,
-                "species": "SPECIES_NYMBLE"
+                "species": "SPECIES_CARNIVINE"
               },
               {
                 "min_level": 23,
@@ -39113,7 +39113,7 @@
               {
                 "min_level": 26,
                 "max_level": 28,
-                "species": "SPECIES_COMFEY"
+                "species": "SPECIES_CHATOT"
               },
               {
                 "min_level": 26,
@@ -39182,7 +39182,7 @@
               {
                 "min_level": 26,
                 "max_level": 28,
-                "species": "SPECIES_COMFEY"
+                "species": "SPECIES_CHATOT"
               },
               {
                 "min_level": 26,
@@ -39542,7 +39542,7 @@
               {
                 "min_level": 34,
                 "max_level": 36,
-                "species": "SPECIES_CAPSAKID"
+                "species": "SPECIES_MARACTUS"
               },
               {
                 "min_level": 34,
@@ -42097,7 +42097,7 @@
               {
                 "min_level": 31,
                 "max_level": 34,
-                "species": "SPECIES_ORICORIO_SENSU"
+                "species": "SPECIES_KOMALA"
               },
               {
                 "min_level": 31,
@@ -42251,7 +42251,7 @@
               {
                 "min_level": 31,
                 "max_level": 34,
-                "species": "SPECIES_ORICORIO_SENSU"
+                "species": "SPECIES_KOMALA"
               },
               {
                 "min_level": 31,

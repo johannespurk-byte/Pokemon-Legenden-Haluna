@@ -18114,6 +18114,7 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
             gOverworldPalette_Lapras,
             gShinyOverworldPalette_Lapras
         )
+        .evolutions = EVOLUTION({EVO_LEVEL, 42, SPECIES_LAPRARCHE}),   // Haluna evolution (gen_species.py)
         .levelUpLearnset = sLaprasLevelUpLearnset,
         .teachableLearnset = sLaprasTeachableLearnset,
         .eggMoveLearnset = sLaprasEggMoveLearnset,

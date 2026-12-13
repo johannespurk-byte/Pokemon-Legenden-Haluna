@@ -18,8 +18,9 @@ import details  # noqa: E402,F401  (hand-placed details on top of mons2/mons3)
 import mons4  # noqa: E402  (third stages)
 import mons5  # noqa: E402  (legendary guardians)
 import mons6  # noqa: E402  (the four shrine guardians)
+import mons7  # noqa: E402  (new evolutions for Pokémon that had none)
 
-ALL = mons.MONS + mons2.MONS2 + mons3.MONS3 + mons4.MONS4 + mons5.MONS5 + mons6.MONS6
+ALL = mons.MONS + mons2.MONS2 + mons3.MONS3 + mons4.MONS4 + mons5.MONS5 + mons6.MONS6 + mons7.MONS7
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 GFX = os.path.join(ROOT, 'graphics', 'pokemon')
@@ -32,7 +33,7 @@ OW_FIRST, OW_SECOND, OW_THIRD, OW_LEGEND = 0.65, 0.78, 0.9, 0.95
 def ow_factor(m):
     if m in mons5.MONS5 + mons6.MONS6:
         return OW_LEGEND
-    if m in mons4.MONS4:
+    if m in mons4.MONS4 + mons7.MONS7:
         return OW_THIRD
     if getattr(m, 'battle_scale', 1.0) < 1.0:
         return OW_FIRST

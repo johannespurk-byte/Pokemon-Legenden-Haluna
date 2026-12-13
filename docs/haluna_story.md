@@ -399,6 +399,34 @@ Alle 28 Haluna-Familien haben jetzt eine dritte Stufe (`tools/haluna_mons/mons4.
 
 ![Dritte Stufen](haluna_dritte_stufen.png)
 
+### Neue Entwicklungen für zehn Pokémon ohne Entwicklung
+
+Zehn Pokémon von außerhalb Halunas haben jetzt eine eigene Entwicklung (`tools/haluna_mons/mons7.py`, Werte in `species2.py`):
+
+| Pokémon | Entwicklung | Typ | Wie | Grundform fangen |
+|---|---|---|---|---|
+| Lapras | Laprarche | Wasser/Eis | Level 42 | Surfen: Route 4, 8, 10, Salzhöhle |
+| Plaudagei | Maestrara | Normal/Flug | Level 36 | Lianendorf (neu) |
+| Venuflibis | Venuschlund | Pflanze/Gift | Blattstein | Route 5 (neu) |
+| Maracamba | Karnevalero | Pflanze/Feuer | Feuerstein | Route 7, nur am Tag (neu) |
+| Tortunator | Vulkatunator | Feuer/Drache | Level 45 | Route 3, Glasstrand |
+| Koalelu | Koalompus | Normal/Pflanze | Level 40 | Blütenhain (neu) |
+| Kommandutan | Tikiutan | Normal/Psycho | Level 42 | Lianendorf |
+| Curelei | Kurelani | Fee/Pflanze | Leuchtstein | Palmenhain, Blütenhain |
+| Mamolida | Mamoriff | Wasser/Fee | Level 40 | Angeln: Route 2, 6, 10, Muschelbucht |
+| Moruda | Morudalas | Geist/Pflanze | Level 44 | Korallenriff, Glasstrand |
+
+- **Mega-Pokémon bleiben, wie sie sind:** Kangama, Aerodactyl, Ohrdoch, Resladero, Sen-Long und Legios haben eine Mega-Form und bekommen deshalb keine neue Entwicklung.
+- Lapras kann seine Gigadynamax-Form nur als Lapras nutzen.
+- Grundform und Entwicklung stehen zusammen im Haluna-Dex. Die Entwicklungen kommen im PC in die Box „HALUNA“.
+- **Spielstände:** Der Pokédex im Spielstand hatte nur noch Platz für drei Arten. Die neuen Einträge liegen in vier früher ungenutzten Bytes (`DexFlagByte` in `src/pokedex.c`), alles andere bleibt an seinem Platz. So passen noch 10 weitere Arten hinein.
+- Test: `python3 tools/haluna_test/run_trial_test.py --pilot evos`
+- Bild: Grundform, dann die Entwicklung von vorne, von hinten und als Shiny.
+
+![Neue Entwicklungen](haluna_neue_entwicklungen.png)
+
+![Neue Entwicklungen im Kampf](haluna_neue_entwicklungen_kampf.png)
+
 ## Kampftempo
 
 Kämpfe laufen doppelt so schnell wie in Emerald (`HALUNA_BATTLE_SPEED` 2 in `include/config/battle.h`, `BattleMainCB2` in `src/battle_main.c`): Animationen, Texte, HP- und EP-Balken bekommen zwei Schritte pro Bild. Ein Tastendruck zählt trotzdem nur einmal. Nur Farbblenden laufen in normalem Tempo. Dazu kommen das schnelle Kampf-Intro und kurze Textpausen. Link- und aufgezeichnete Kämpfe laufen normal.

@@ -392,3 +392,55 @@ SPECIES += [
            ["The guardian of the islands. Forests", "and a volcano grow on its shell. They", "say Haluna rose from the sea when it", "surfaced for the first time."],
            ["Der Wächter der Inseln. Auf seinem", "Panzer wachsen Wälder und ein Vulkan.", "Haluna stieg aus dem Meer, als es zum", "ersten Mal auftauchte, heißt es."]),
 ]
+
+
+# ------------------------------------------------------------------ new evolutions for Pokémon that had none (mons7.py)
+# No Pokémon with a Mega Evolution is in here: the Mega stays its last stage.
+def NEW(name, base, how, types, stats, abil, cat, cat_de, h, w, color, eggs, growth, models, evo_move, extra, en, de, female=50):
+    s = S(name, types, stats, abil, cat, cat_de, h, w, color, eggs, base, growth, 45, [base] + models, None, en, de, female=female)
+    s.update(base=base, how=how, evo_move=evo_move, extra=extra)
+    return s
+
+
+SPECIES += [
+    NEW('Laprarche', 'LAPRAS', ('EVO_LEVEL', 42), ('WATER', 'ICE'), (140, 75, 95, 50, 100, 100), ('WATER_ABSORB', 'SHELL_ARMOR', 'SNOW_WARNING'),
+        'Ark', 'Arche', 42, 3900, 'BLUE', ('MONSTER', 'WATER_1'), 'SLOW', ['WALREIN'], 'FREEZE_DRY', [(58, 'SPARKLING_ARIA'), (70, 'BLIZZARD')],
+        ["It carries a small island with a", "glacier on its back. When a storm", "tide came, it took a whole village", "aboard and sang until morning."],
+        ["Auf seinem Rücken trägt es eine", "Insel mit einem Gletscher. Bei einer", "Sturmflut nahm es ein ganzes Dorf an", "Bord und sang bis zum Morgen."]),
+    NEW('Maestrara', 'CHATOT', ('EVO_LEVEL', 36), ('NORMAL', 'FLYING'), (85, 70, 65, 110, 120, 85), ('PUNK_ROCK', 'KEEN_EYE', 'DANCER'),
+        'Conductor', 'Dirigent', 12, 210, 'BLACK', ('FLYING', 'FLYING'), 'MEDIUM_SLOW', ['TOUCANNON'], 'AIR_SLASH', [(54, 'HURRICANE'), (62, 'BOOMBURST')],
+        ["At dawn it raises its baton and", "leads the birds of the jungle. If one", "of them sings out of tune, it starts", "the whole song from the beginning."],
+        ["Im Morgengrauen hebt es den Stab und", "dirigiert die Vögel des Dschungels.", "Singt eines falsch, beginnt das ganze", "Lied noch einmal von vorn."]),
+    NEW('Venuschlund', 'CARNIVINE', ('EVO_ITEM', 'ITEM_LEAF_STONE'), ('GRASS', 'POISON'), (90, 125, 95, 50, 95, 85), ('STRONG_JAW', 'POISON_POINT', 'LEVITATE'),
+        'Maw Plant', 'Schlund', 22, 780, 'GREEN', ('GRASS', 'GRASS'), 'SLOW', ['VICTREEBEL'], 'POISON_FANG', [(44, 'POISON_JAB'), (56, 'GUNK_SHOT')],
+        ["Its sweet scent drifts for miles. It", "sits in the jungle with its mouth", "wide open and waits. The two small", "heads fight over the leftovers."],
+        ["Sein süßer Duft zieht kilometerweit.", "Mit offenem Maul sitzt es reglos im", "Dschungel und wartet. Um die Reste", "streiten sich seine kleinen Köpfe."]),
+    NEW('Karnevalero', 'MARACTUS', ('EVO_ITEM', 'ITEM_FIRE_STONE'), ('GRASS', 'FIRE'), (80, 95, 75, 100, 120, 70), ('DANCER', 'WATER_ABSORB', 'CHLOROPHYLL'),
+        'Carnival', 'Karneval', 16, 540, 'GREEN', ('GRASS', 'GRASS'), 'MEDIUM_FAST', ['ORICORIO'], 'FIERY_DANCE', [(1, 'TEETER_DANCE'), (40, 'MYSTICAL_FIRE'), (50, 'FLAMETHROWER')],
+        ["It dances through the desert night", "with burning rattles. Where a parade", "of Karnevalero has passed, flowers", "bloom in the sand the next day."],
+        ["Mit brennenden Rasseln tanzt es durch", "die Wüstennacht. Wo ein Umzug dieser", "Pokémon vorbeikam, blühen am nächsten", "Tag Blumen im Sand."]),
+    NEW('Vulkatunator', 'TURTONATOR', ('EVO_LEVEL', 45), ('FIRE', 'DRAGON'), (75, 90, 145, 36, 114, 90), ('SHELL_ARMOR', 'FLAME_BODY', 'DROUGHT'),
+        'Volcano', 'Vulkan', 26, 3400, 'RED', ('MONSTER', 'DRAGON'), 'MEDIUM_FAST', ['TORKOAL'], 'LAVA_PLUME', [(56, 'EARTH_POWER'), (62, 'ERUPTION')],
+        ["The crater on its shell never sleeps.", "It eats sulfur at the edge of the", "volcano. If someone hits its shell,", "the mountain answers with lava."],
+        ["Der Krater auf seinem Panzer schläft", "nie. Am Rand des Vulkans frisst es", "Schwefel. Wer gegen seinen Panzer", "schlägt, bekommt Lava als Antwort."]),
+    NEW('Koalompus', 'KOMALA', ('EVO_LEVEL', 40), ('NORMAL', 'GRASS'), (95, 130, 90, 50, 70, 110), ('COMATOSE', 'COMATOSE', 'GRASSY_SURGE'),
+        'Palm Nap', 'Palmruhe', 17, 980, 'BLUE', ('FIELD', 'FIELD'), 'SLOW', ['EXEGGUTOR'], 'SEED_BOMB', [(52, 'DOUBLE_EDGE'), (58, 'WOOD_HAMMER')],
+        ["It has slept for so long that a palm", "tree grew on its head. No one has ever", "seen it awake. It even wins its", "battles in its dreams."],
+        ["Es schläft schon so lange, dass ihm", "eine Palme auf dem Kopf gewachsen ist.", "Wach hat es noch niemand gesehen.", "Selbst Kämpfe gewinnt es im Traum."]),
+    NEW('Tikiutan', 'ORANGURU', ('EVO_LEVEL', 42), ('NORMAL', 'PSYCHIC'), (100, 65, 90, 60, 115, 120), ('INNER_FOCUS', 'PSYCHIC_SURGE', 'SYMBIOSIS'),
+        'Mask Sage', 'Maskenweiser', 18, 1150, 'WHITE', ('FIELD', 'FIELD'), 'SLOW', ['SLOWKING'], 'PSYSHOCK', [(52, 'HYPER_VOICE'), (64, 'EXPANDING_FORCE')],
+        ["Only the wisest of the troop may wear", "the mask. Its eyes light up when it", "speaks with the spirits. Kings used to", "climb the mountain for its advice."],
+        ["Nur das Weiseste der Gruppe darf die", "Maske tragen. Spricht es mit Geistern,", "leuchten ihre Augen. Selbst Könige", "holten sich früher seinen Rat."]),
+    NEW('Kurelani', 'COMFEY', ('EVO_ITEM', 'ITEM_SHINY_STONE'), ('FAIRY', 'GRASS'), (70, 55, 95, 110, 95, 120), ('FLOWER_VEIL', 'TRIAGE', 'DANCER'),
+        'Lei Dancer', 'Kranztanz', 11, 45, 'GREEN', ('GRASS', 'GRASS'), 'FAST', ['FLORGES'], 'DAZZLING_GLEAM', [(50, 'MOONBLAST'), (56, 'GRASSY_GLIDE')],
+        ["Its ring of blossoms glows when it", "dances. Islanders say every flower", "stands for someone it has healed. The", "ring has never lost a single one."],
+        ["Tanzt es, leuchtet sein Blütenkranz.", "Auf den Inseln heißt es: Jede Blüte", "steht für jemanden, den es geheilt", "hat. Noch nie fiel eine davon ab."], female=25),
+    NEW('Mamoriff', 'ALOMOMOLA', ('EVO_LEVEL', 40), ('WATER', 'FAIRY'), (170, 60, 90, 65, 75, 85), ('HEALER', 'HYDRATION', 'REGENERATOR'),
+        'Reef Nurse', 'Riffpflege', 21, 880, 'PINK', ('WATER_1', 'WATER_2'), 'FAST', ['MILOTIC'], 'DAZZLING_GLEAM', [(30, 'LIFE_DEW'), (50, 'MOONBLAST')],
+        ["Living coral grows on its fins. It", "drifts from reef to reef, cares for", "injured Pokémon and plants a new", "coral wherever one has died."],
+        ["Auf seinen Flossen wachsen Korallen.", "Es treibt von Riff zu Riff, pflegt", "verletzte Pokémon und pflanzt eine", "neue Koralle, wo eine starb."]),
+    NEW('Morudalas', 'DHELMISE', ('EVO_LEVEL', 44), ('GHOST', 'GRASS'), (85, 145, 115, 40, 75, 90), ('STEELWORKER', 'STEELWORKER', 'INTIMIDATE'),
+        'Shipwreck', 'Schiffswrack', 48, 3800, 'GREEN', ('MINERAL', 'MINERAL'), 'MEDIUM_FAST', ['TREVENANT'], 'SHADOW_CLAW', [(68, 'POLTERGEIST')],
+        ["The weed has taken over a whole", "wreck. On foggy nights its sails", "appear on the horizon, and the compass", "in its wheel points at its prey."],
+        ["Der Seetang hat ein ganzes Wrack", "erobert. In Nebelnächten tauchen", "seine Segel am Horizont auf. Der", "Kompass im Rad zeigt auf die Beute."], female=None),
+]

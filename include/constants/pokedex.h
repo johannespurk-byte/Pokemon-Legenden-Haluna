@@ -1133,13 +1133,23 @@ enum NationalDexOrder
     NATIONAL_DEX_TRAUMOAI,
     NATIONAL_DEX_URWALEON,
     NATIONAL_DEX_ATOLLORA,
+    NATIONAL_DEX_LAPRARCHE,
+    NATIONAL_DEX_MAESTRARA,
+    NATIONAL_DEX_VENUSCHLUND,
+    NATIONAL_DEX_KARNEVALERO,
+    NATIONAL_DEX_VULKATUNATOR,
+    NATIONAL_DEX_KOALOMPUS,
+    NATIONAL_DEX_TIKIUTAN,
+    NATIONAL_DEX_KURELANI,
+    NATIONAL_DEX_MAMORIFF,
+    NATIONAL_DEX_MORUDALAS,
     // Haluna wild (gen_species.py) end
 };
 
 #define JOHTO_DEX_COUNT     NATIONAL_DEX_CELEBI
 
 #if P_GEN_9_POKEMON == TRUE
-    #define NATIONAL_DEX_COUNT  NATIONAL_DEX_ATOLLORA   // Haluna: its own Pokémon come after Pecharunt
+    #define NATIONAL_DEX_COUNT  NATIONAL_DEX_MORUDALAS   // Haluna: its own Pokémon come after Pecharunt
 #elif P_GEN_9_CROSS_EVOS == TRUE
     #define NATIONAL_DEX_COUNT  NATIONAL_DEX_HYDRAPPLE
 #elif P_PALDEAN_FORMS == TRUE
@@ -1193,6 +1203,7 @@ enum NationalDexOrder
     F(ERUPTOR) \
     F(MUSCHLI) \
     F(KORALLON) \
+    F(KORALLINA) \
     F(LEILI) \
     F(HULALA) \
     F(LUALANI) \
@@ -1275,7 +1286,26 @@ enum NationalDexOrder
     F(TRAUMOAI) \
     F(URWALEON) \
     F(ATOLLORA) \
-    F(KORALLINA) \
+    F(LAPRAS) \
+    F(LAPRARCHE) \
+    F(CHATOT) \
+    F(MAESTRARA) \
+    F(CARNIVINE) \
+    F(VENUSCHLUND) \
+    F(MARACTUS) \
+    F(KARNEVALERO) \
+    F(TURTONATOR) \
+    F(VULKATUNATOR) \
+    F(KOMALA) \
+    F(KOALOMPUS) \
+    F(ORANGURU) \
+    F(TIKIUTAN) \
+    F(COMFEY) \
+    F(KURELANI) \
+    F(ALOMOMOLA) \
+    F(MAMORIFF) \
+    F(DHELMISE) \
+    F(MORUDALAS) \
     F(TREECKO) \
     F(GROVYLE) \
     F(SCEPTILE) \

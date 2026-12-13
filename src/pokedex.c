@@ -1382,8 +1382,8 @@ void ResetPokedex(void)
     DisableNationalPokedex();
     for (i = 0; i < NUM_DEX_FLAG_BYTES; i++)
     {
-        gSaveBlock1Ptr->dexCaught[i] = 0;
-        gSaveBlock1Ptr->dexSeen[i] = 0;
+        *DexFlagByte(TRUE, i) = 0;
+        *DexFlagByte(FALSE, i) = 0;
     }
 }
 
@@ -4499,6 +4499,19 @@ static u8* ConvertMeasurementToMetricString(u32 num, u32* index)
     return string;
 }
 
+STATIC_ASSERT(ROUND_BITS_TO_BYTES(POKEMON_SLOTS_NUMBER) <= NUM_DEX_FLAG_BYTES, HalunaDexFlagsFitIntoTheSave);
+
+// Haluna: byte index of the seen / caught flags; the last ones are kept apart (see include/global.h)
+u8 *DexFlagByte(bool32 caught, u32 index)
+{
+    if (index < NUM_DEX_FLAG_BYTES_MAIN)
+        return caught ? &gSaveBlock1Ptr->dexCaught[index] : &gSaveBlock1Ptr->dexSeen[index];
+    index -= NUM_DEX_FLAG_BYTES_MAIN;
+    if (index >= NUM_DEX_FLAG_BYTES_EXTRA)
+        index = NUM_DEX_FLAG_BYTES_EXTRA - 1;
+    return caught ? &gSaveBlock1Ptr->dexCaughtExtra[index] : &gSaveBlock1Ptr->dexSeenExtra[index];
+}
+
 s8 GetSetPokedexFlag(enum NationalDexOrder nationalDexNo, u8 caseID)
 {
     u32 index, bit, mask;
@@ -4512,18 +4525,18 @@ s8 GetSetPokedexFlag(enum NationalDexOrder nationalDexNo, u8 caseID)
     switch (caseID)
     {
     case FLAG_GET_SEEN:
-        retVal = ((gSaveBlock1Ptr->dexSeen[index] & mask) != 0);
+        retVal = ((*DexFlagByte(FALSE, index) & mask) != 0);
         break;
     case FLAG_GET_CAUGHT:
-         retVal = ((gSaveBlock1Ptr->dexCaught[index] & mask) != 0);
+         retVal = ((*DexFlagByte(TRUE, index) & mask) != 0);
         break;
     case FLAG_SET_SEEN:
-        gSaveBlock1Ptr->dexSeen[index] |= mask;
+        *DexFlagByte(FALSE, index) |= mask;
         break;
     case FLAG_SET_CAUGHT:
-        if (!(gSaveBlock1Ptr->dexCaught[index] & mask))
+        if (!(*DexFlagByte(TRUE, index) & mask))
             HalunaDexGoals_Recheck();
-        gSaveBlock1Ptr->dexCaught[index] |= mask;
+        *DexFlagByte(TRUE, index) |= mask;
         break;
     }
 

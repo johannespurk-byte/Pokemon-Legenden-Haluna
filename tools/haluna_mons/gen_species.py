@@ -23,10 +23,11 @@ import details  # noqa: E402,F401  (hand-placed details change a few picture siz
 import mons4  # noqa: E402
 import mons5  # noqa: E402
 import mons6  # noqa: E402
+import mons7  # noqa: E402
 from species2 import SPECIES, STARTER_EVOS  # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
-MONS = {m.name: m for m in mons2.MONS2 + mons3.MONS3 + mons4.MONS4 + mons5.MONS5 + mons6.MONS6}
+MONS = {m.name: m for m in mons2.MONS2 + mons3.MONS3 + mons4.MONS4 + mons5.MONS5 + mons6.MONS6 + mons7.MONS7}
 LAST_OLD = 'KORALLON'
 
 # moves by type, from the first moves to the strongest
@@ -69,10 +70,23 @@ def family_root():
     for s in SPECIES:
         if s['evo']:
             roots[s['evo'][1]] = s['name'].upper()
+        if s.get('base'):
+            roots[s['name'].upper()] = s['base']
     return roots
 
 
+def base_learnset(s):
+    """New evolutions (mons7.py): the moves of the first stage, one when it evolves and the extra ones."""
+    t = open(os.path.join(ROOT, 'src/data/pokemon/level_up_learnsets/gen_9.h')).read()
+    body = re.search(r's%sLevelUpLearnset\[\] = \{(.*?)LEVEL_UP_END' % camel(s['base']), t, re.S).group(1)
+    out = [(int(lv), mv) for lv, mv in re.findall(r'LEVEL_UP_MOVE\(\s*(\d+), MOVE_(\w+)\)', body)]
+    out += [(lv, mv) for lv, mv in s['extra'] if mv not in [m for _, m in out]]
+    return [(0, s['evo_move'])] + sorted(((lv, mv) for lv, mv in out if mv != s['evo_move']), key=lambda x: x[0])
+
+
 def learnset(s, evolved):
+    if s.get('base'):
+        return base_learnset(s)
     a, b = s['types']
     la, lb = TYPE_MOVES[a], TYPE_MOVES[b if b != a else 'NORMAL']
     pool = []
@@ -268,6 +282,11 @@ def patch_constants():
     t = replace_block(t, '    NATIONAL_DEX_%s,\n' % LAST_OLD, ['    NATIONAL_DEX_%s,\n' % n for n in names])
     t = re.sub(r'#define NATIONAL_DEX_COUNT  NATIONAL_DEX_\w+   // Haluna',
                '#define NATIONAL_DEX_COUNT  NATIONAL_DEX_%s   // Haluna' % names[-1], t)
+    # the first stages of the new evolutions also stand in the Haluna dex
+    bases = {s['name'].upper(): s['base'] for s in SPECIES if s.get('base')}
+    k = t.index('#define FOREACH_SPECIES_IN_HOENN_DEX_ORDER')
+    e = t.index('enum HoennDexOrder', k)
+    t = t[:k] + re.sub(r'    F\((%s)\) \\\n' % '|'.join(bases.values()), '', t[k:e]) + t[e:]
     # Haluna (regional) dex in family order: every third stage right after its second stage
     t = re.sub(r'    F\((%s)\) \\\n' % '|'.join(names), '', t)
     nxt = {pre: n for n, pre in family_root().items()}
@@ -284,9 +303,28 @@ def patch_constants():
         while k in nxt and nxt[k] in names and nxt[k] not in final:
             final.append(nxt[k])
             k = nxt[k]
-    i = t.index('    F(%s) \\\n' % LAST_OLD) + len('    F(%s) \\\n' % LAST_OLD)
-    t = t[:i] + ''.join('    F(%s) \\\n' % n for n in final) + t[i:]
+    last = next((n for n, pre in STARTER_EVOS.items() if pre == LAST_OLD), LAST_OLD)   # after Korallina
+    i = t.index('    F(%s) \\\n' % last) + len('    F(%s) \\\n' % last)
+    t = t[:i] + ''.join(('    F(%s) \\\n' % bases[n] if n in bases else '') + '    F(%s) \\\n' % n for n in final) + t[i:]
     open(p, 'w').write(t)
+
+
+def patch_first_stages():
+    """Adds the evolution to the species info of the first stage (Lapras -> Laprarche ...)."""
+    import glob
+    mark = '   // Haluna evolution (gen_species.py)\n'
+    files = {p: open(p).read() for p in sorted(glob.glob(os.path.join(ROOT, 'src/data/pokemon/species_info/gen_*_families.h')))}
+    for p, t in files.items():
+        new = re.sub(r'        \.evolutions = [^\n]*' + re.escape(mark), '', t)
+        for s in SPECIES:
+            head = '    [SPECIES_%s] =\n' % s.get('base')
+            if not s.get('base') or head not in new:
+                continue
+            i = new.index('        .levelUpLearnset = s%sLevelUpLearnset,\n' % camel(s['base']), new.index(head))
+            how, what = s['how']
+            new = new[:i] + '        .evolutions = EVOLUTION({%s, %s, SPECIES_%s}),' % (how, what, s['name'].upper()) + mark + new[i:]
+        if new != t:
+            open(p, 'w').write(new)
 
 
 def patch_orders():
@@ -372,6 +410,7 @@ def main():
     write_mons_h(evolved_set)
     write_families(sizes, evolved_set)
     patch_constants()
+    patch_first_stages()
     patch_orders()
     patch_learnables()
     patch_tsv()

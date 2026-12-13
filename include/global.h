@@ -143,7 +143,12 @@
 
 #define ROUND_BITS_TO_BYTES(numBits) DIV_ROUND_UP(numBits, 8)
 
-#define NUM_DEX_FLAG_BYTES ROUND_BITS_TO_BYTES(POKEMON_SLOTS_NUMBER)
+// Haluna: the dex arrays in the save stay at the size they had with 1117 slots, so everything behind
+// them stays where it is in old saves. The flags that do not fit go into dexSeenExtra / dexCaughtExtra
+// (formerly padding, always 0 in old saves). Use DexFlagByte() to get at a byte.
+#define NUM_DEX_FLAG_BYTES_MAIN  140
+#define NUM_DEX_FLAG_BYTES_EXTRA 2
+#define NUM_DEX_FLAG_BYTES (NUM_DEX_FLAG_BYTES_MAIN + NUM_DEX_FLAG_BYTES_EXTRA)
 #define NUM_FLAG_BYTES ROUND_BITS_TO_BYTES(FLAGS_COUNT)
 #define NUM_TRENDY_SAYING_BYTES ROUND_BITS_TO_BYTES(NUM_TRENDY_SAYINGS)
 
@@ -1190,7 +1195,8 @@ struct SaveBlock1
     /*0x3150*/ struct LinkBattleRecords linkBattleRecords;
 #endif //FREE_LINK_BATTLE_RECORDS
     /*0x31A8*/ u8 giftRibbons[NUM_GIFT_RIBBONS];
-               u8 padding[4];
+               u8 dexSeenExtra[NUM_DEX_FLAG_BYTES_EXTRA];     // Haluna, see NUM_DEX_FLAG_BYTES
+               u8 dexCaughtExtra[NUM_DEX_FLAG_BYTES_EXTRA];
     /*0x31B3*/ struct ExternalEventData externalEventData;
     /*0x31C7*/ struct ExternalEventFlags externalEventFlags;
     /*0x31DC*/ struct Roamer roamer[ROAMER_COUNT];
@@ -1200,8 +1206,8 @@ struct SaveBlock1
 #if FREE_MYSTERY_GIFT == FALSE
     /*0x322C*/ struct MysteryGiftSave mysteryGift;
 #endif //FREE_MYSTERY_GIFT
-    /*0x3???*/ u8 dexSeen[NUM_DEX_FLAG_BYTES];
-    /*0x3???*/ u8 dexCaught[NUM_DEX_FLAG_BYTES];
+    /*0x3???*/ u8 dexSeen[NUM_DEX_FLAG_BYTES_MAIN];
+    /*0x3???*/ u8 dexCaught[NUM_DEX_FLAG_BYTES_MAIN];
 #if FREE_TRAINER_HILL == FALSE
     /*0x3???*/ u32 trainerHillTimes[NUM_TRAINER_HILL_MODES];
 #endif //FREE_TRAINER_HILL
