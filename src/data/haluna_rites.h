@@ -32,7 +32,7 @@ static const struct HalunaRite sRites[] =
     {RITE_ORDER, 4, 0, 0, MAP_HALUNA_PALMENHAIN_RITUAL, FLAG_HALUNA_TRIAL_1, {TRAINER_JOSH, TRAINER_TOMMY, TRAINER_MARC},
      {{985, 986}, {0, 0}, {0, 0}, {0, 0}}, {{987, 988}, {0, 0}, {0, 0}, {0, 0}}, {0, 0, 0},
      sRiteTorches1, sRiteSpots1, sRiteOrder1, HalunaPalmenhain_Ritual_EventScript_RiteDone},
-    {RITE_TIMER, 5, 0, 38, MAP_HALUNA_ASCHENTAL_RITUAL, FLAG_HALUNA_TRIAL_2, {TRAINER_TAKAO, TRAINER_JOCELYN, TRAINER_LAURA},
+    {RITE_TIMER, 5, 0, 45, MAP_HALUNA_ASCHENTAL_RITUAL, FLAG_HALUNA_TRIAL_2, {TRAINER_TAKAO, TRAINER_JOCELYN, TRAINER_LAURA},
      {{901, 902}, {929, 930}, {0, 0}, {0, 0}}, {{903, 904}, {931, 932}, {0, 0}, {0, 0}}, {0, 0, 0},
      sRiteTorches2, sRiteSpots2, sRiteOrder2, HalunaAschental_Ritual_EventScript_RiteDone},
     {RITE_RING, 5, 0, 0, MAP_HALUNA_THERMALSTADT_RITUAL, FLAG_HALUNA_TRIAL_3, {TRAINER_COLE, TRAINER_GERALD, TRAINER_AXLE},

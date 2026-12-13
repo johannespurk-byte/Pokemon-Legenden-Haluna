@@ -30,7 +30,7 @@ STAR_PATTERNS = [0x11bd29c, 0x7fcebc, 0xffcdff]
 
 RITES = {
     "HalunaPalmenhain": dict(kind="ORDER", torches=[(6, 4), (14, 4), (6, 8), (14, 8)], order=[2, 1, 3, 0]),
-    "HalunaAschental": dict(kind="TIMER", torches=[(6, 8), (14, 8), (3, 13), (17, 14), (13, 20)], slack=1.3),
+    "HalunaAschental": dict(kind="TIMER", torches=[(6, 8), (14, 8), (3, 13), (17, 14), (13, 20)], slack=1.55),
     "HalunaThermalstadt": dict(kind="RING", torches=[(6, 4), (14, 4), (14, 8), (10, 9), (6, 8)]),
     "HalunaFallhoehe": dict(kind="WIND", torches=[(6, 3), (6, 6), (6, 9), (14, 3), (14, 6), (14, 9)]),
     "HalunaLianendorf": dict(kind="SCENT", torches=DEFAULT_TORCHES,

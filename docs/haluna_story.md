@@ -499,7 +499,7 @@ Jeder Prüfungsort stellt eine eigene Aufgabe. Vier sind Fackelrätsel, vier hab
 | Prüfung | Aufgabe | So geht es |
 |---|---|---|
 | Palmenhain | Reihenfolge | Vier Fackeln in der Reihenfolge der Welle entzünden. Eine falsche Fackel löscht alle. |
-| Aschental | Ascheregen | Fünf Fackeln auf der ganzen Lichtung. Ab der ersten Flamme bleiben 38 Schritte für die übrigen. |
+| Aschental | Ascheregen | Fünf Fackeln auf der ganzen Lichtung. Ab der ersten Flamme bleiben 45 Schritte für die übrigen (leicht 60, schwer 42). Der kürzeste Weg braucht 29. |
 | Thermalstadt | Feuerring | Fünf Fackeln im Ring. Jede schaltet auch ihre beiden Nachbarn um. Alle müssen brennen. |
 | Fallhöhe | Böen | Sechs Fackeln. Jede neue Flamme löscht die Nachbarfackel in Windrichtung. Der Wind dreht jedes Mal: Osten, Süden, Westen, Norden. |
 | Lianendorf | Sonnennektar | In drei von 16 Blumen steckt Nektar. Je näher, desto stärker der Duft. Nach 8 falschen Blumen wandert er weiter. |
