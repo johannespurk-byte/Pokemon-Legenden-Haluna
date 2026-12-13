@@ -1,4 +1,6 @@
 #include "global.h"
+#include "haluna_nuzlocke.h"
+#include "haluna_difficulty.h"
 #include "haluna_lang.h"
 #include "option_menu.h"
 #include "bg.h"
@@ -22,11 +24,12 @@
 #define tBattleSceneOff data[2]
 #define tBattleStyle data[3]
 #define tSound data[4]
-#define tButtonMode data[5]
+#define tNuzlocke data[5]
 #define tWindowFrameType data[6]
 #define tLanguage data[7]
+#define tDifficulty data[8]   // row: easy, normal, hard
 
-// Haluna: 7 items (no frame choice), 14 pixels apart, so the language fits into the window
+// Haluna: 8 items (no frame choice), 14 pixels apart, so the language fits into the window
 #define OPTION_ROW_HEIGHT 14
 
 enum
@@ -35,7 +38,8 @@ enum
     MENUITEM_BATTLESCENE,
     MENUITEM_BATTLESTYLE,
     MENUITEM_SOUND,
-    MENUITEM_BUTTONMODE,
+    MENUITEM_DIFFICULTY, // Haluna
+    MENUITEM_NUZLOCKE,   // Haluna: instead of the button mode
     MENUITEM_LANGUAGE,   // Haluna
     MENUITEM_CANCEL,
     MENUITEM_COUNT,
@@ -51,7 +55,8 @@ enum
 #define YPOS_BATTLESCENE  (MENUITEM_BATTLESCENE * OPTION_ROW_HEIGHT)
 #define YPOS_BATTLESTYLE  (MENUITEM_BATTLESTYLE * OPTION_ROW_HEIGHT)
 #define YPOS_SOUND        (MENUITEM_SOUND * OPTION_ROW_HEIGHT)
-#define YPOS_BUTTONMODE   (MENUITEM_BUTTONMODE * OPTION_ROW_HEIGHT)
+#define YPOS_NUZLOCKE     (MENUITEM_NUZLOCKE * OPTION_ROW_HEIGHT)
+#define YPOS_DIFFICULTY   (MENUITEM_DIFFICULTY * OPTION_ROW_HEIGHT)
 #define YPOS_LANGUAGE     (MENUITEM_LANGUAGE * OPTION_ROW_HEIGHT)
 
 static void Task_OptionMenuFadeIn(u8 taskId);
@@ -67,8 +72,10 @@ static u8 BattleStyle_ProcessInput(u8 selection);
 static void BattleStyle_DrawChoices(u8 selection);
 static u8 Sound_ProcessInput(u8 selection);
 static void Sound_DrawChoices(u8 selection);
-static u8 ButtonMode_ProcessInput(u8 selection);
-static void ButtonMode_DrawChoices(u8 selection);
+static u8 Nuzlocke_ProcessInput(u8 selection);
+static void Nuzlocke_DrawChoices(u8 selection);
+static u8 Difficulty_ProcessInput(u8 selection);
+static void Difficulty_DrawChoices(u8 selection);
 static u8 Language_ProcessInput(u8 selection);
 static void Language_DrawChoices(u8 selection);
 static void DrawHeaderText(void);
@@ -89,8 +96,8 @@ static const u8 gText_BattleStyleSet[]     = _("{COLOR GREEN}{SHADOW LIGHT_GREEN
 static const u8 gText_SoundMono[]          = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}MONO");
 static const u8 gText_SoundStereo[]        = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}STEREO");
 static const u8 gText_ButtonTypeNormal[]   = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}NORMAL");
-static const u8 gText_ButtonTypeLR[]       = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}LR");
-static const u8 gText_ButtonTypeLEqualsA[] = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}L=A");
+static const u8 gText_DifficultyEasy[]     = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}EASY");
+static const u8 gText_DifficultyHard[]     = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}HARD");
 static const u8 gText_LanguageEnglish[]    = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}ENGLISH");
 static const u8 gText_LanguageGerman[]     = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}DEUTSCH");
 
@@ -104,7 +111,8 @@ static const u8 *const sOptionMenuItemsNames[MENUITEM_COUNT] =
     [MENUITEM_BATTLESCENE] = COMPOUND_STRING("BATTLE SCENE"),
     [MENUITEM_BATTLESTYLE] = COMPOUND_STRING("BATTLE STYLE"),
     [MENUITEM_SOUND]       = COMPOUND_STRING("SOUND"),
-    [MENUITEM_BUTTONMODE]  = COMPOUND_STRING("BUTTON MODE"),
+    [MENUITEM_NUZLOCKE]    = COMPOUND_STRING("NUZLOCKE"),
+    [MENUITEM_DIFFICULTY]  = COMPOUND_STRING("DIFFICULTY"),
     [MENUITEM_LANGUAGE]    = COMPOUND_STRING("LANGUAGE"),
     [MENUITEM_CANCEL]      = COMPOUND_STRING("CANCEL"),
 };
@@ -254,16 +262,18 @@ void CB2_InitOptionMenu(void)
         gTasks[taskId].tBattleSceneOff = gSaveBlock2Ptr->optionsBattleSceneOff;
         gTasks[taskId].tBattleStyle = gSaveBlock2Ptr->optionsBattleStyle;
         gTasks[taskId].tSound = gSaveBlock2Ptr->optionsSound;
-        gTasks[taskId].tButtonMode = gSaveBlock2Ptr->optionsButtonMode;
+        gTasks[taskId].tNuzlocke = HalunaNuzlocke_IsOn();
         gTasks[taskId].tWindowFrameType = gSaveBlock2Ptr->optionsWindowFrameType;
         gTasks[taskId].tLanguage = gSaveBlock2Ptr->optionsLanguage;
+        gTasks[taskId].tDifficulty = HalunaDifficulty_ToRow(gSaveBlock2Ptr->optionsDifficulty);
 
         TextSpeed_DrawChoices(gTasks[taskId].tTextSpeed);
         BattleScene_DrawChoices(gTasks[taskId].tBattleSceneOff);
         BattleStyle_DrawChoices(gTasks[taskId].tBattleStyle);
         Sound_DrawChoices(gTasks[taskId].tSound);
-        ButtonMode_DrawChoices(gTasks[taskId].tButtonMode);
+        Nuzlocke_DrawChoices(gTasks[taskId].tNuzlocke);
         Language_DrawChoices(gTasks[taskId].tLanguage);
+        Difficulty_DrawChoices(gTasks[taskId].tDifficulty);
         HighlightOptionMenuItem(gTasks[taskId].tMenuSelection);
 
         CopyWindowToVram(WIN_OPTIONS, COPYWIN_FULL);
@@ -345,12 +355,19 @@ static void Task_OptionMenuProcessInput(u8 taskId)
             if (previousOption != gTasks[taskId].tSound)
                 Sound_DrawChoices(gTasks[taskId].tSound);
             break;
-        case MENUITEM_BUTTONMODE:
-            previousOption = gTasks[taskId].tButtonMode;
-            gTasks[taskId].tButtonMode = ButtonMode_ProcessInput(gTasks[taskId].tButtonMode);
+        case MENUITEM_NUZLOCKE:
+            previousOption = gTasks[taskId].tNuzlocke;
+            gTasks[taskId].tNuzlocke = Nuzlocke_ProcessInput(gTasks[taskId].tNuzlocke);
 
-            if (previousOption != gTasks[taskId].tButtonMode)
-                ButtonMode_DrawChoices(gTasks[taskId].tButtonMode);
+            if (previousOption != gTasks[taskId].tNuzlocke)
+                Nuzlocke_DrawChoices(gTasks[taskId].tNuzlocke);
+            break;
+        case MENUITEM_DIFFICULTY:
+            previousOption = gTasks[taskId].tDifficulty;
+            gTasks[taskId].tDifficulty = Difficulty_ProcessInput(gTasks[taskId].tDifficulty);
+
+            if (previousOption != gTasks[taskId].tDifficulty)
+                Difficulty_DrawChoices(gTasks[taskId].tDifficulty);
             break;
         case MENUITEM_LANGUAGE:
             previousOption = gTasks[taskId].tLanguage;
@@ -365,8 +382,9 @@ static void Task_OptionMenuProcessInput(u8 taskId)
                 BattleScene_DrawChoices(gTasks[taskId].tBattleSceneOff);
                 BattleStyle_DrawChoices(gTasks[taskId].tBattleStyle);
                 Sound_DrawChoices(gTasks[taskId].tSound);
-                ButtonMode_DrawChoices(gTasks[taskId].tButtonMode);
+                Nuzlocke_DrawChoices(gTasks[taskId].tNuzlocke);
                 Language_DrawChoices(gTasks[taskId].tLanguage);
+                Difficulty_DrawChoices(gTasks[taskId].tDifficulty);
             }
             break;
         default:
@@ -387,9 +405,10 @@ static void Task_OptionMenuSave(u8 taskId)
     gSaveBlock2Ptr->optionsBattleSceneOff = gTasks[taskId].tBattleSceneOff;
     gSaveBlock2Ptr->optionsBattleStyle = gTasks[taskId].tBattleStyle;
     gSaveBlock2Ptr->optionsSound = gTasks[taskId].tSound;
-    gSaveBlock2Ptr->optionsButtonMode = gTasks[taskId].tButtonMode;
+    gSaveBlock2Ptr->nuzlocke = gTasks[taskId].tNuzlocke;
     gSaveBlock2Ptr->optionsWindowFrameType = gTasks[taskId].tWindowFrameType;
     gSaveBlock2Ptr->optionsLanguage = gTasks[taskId].tLanguage;
+    gSaveBlock2Ptr->optionsDifficulty = HalunaDifficulty_FromRow(gTasks[taskId].tDifficulty);
 
     BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
     gTasks[taskId].func = Task_OptionMenuFadeOut;
@@ -411,7 +430,7 @@ static void HighlightOptionMenuItem(u8 index)
     SetGpuReg(REG_OFFSET_WIN0V, WIN_RANGE(index * OPTION_ROW_HEIGHT + 40, index * OPTION_ROW_HEIGHT + 40 + OPTION_ROW_HEIGHT));
 }
 
-static void DrawOptionMenuChoice(const u8 *text, u8 x, u8 y, u8 style)
+static void DrawOptionMenuChoiceFont(u32 font, const u8 *text, u8 x, u8 y, u8 style)
 {
     u8 dst[16];
     u16 i;
@@ -428,7 +447,12 @@ static void DrawOptionMenuChoice(const u8 *text, u8 x, u8 y, u8 style)
     }
 
     dst[i] = EOS;
-    AddTextPrinterParameterized(WIN_OPTIONS, FONT_NORMAL, dst, x, y, TEXT_SKIP_DRAW, NULL);   // Haluna: rows start at 0 so the last one fits
+    AddTextPrinterParameterized(WIN_OPTIONS, font, dst, x, y, TEXT_SKIP_DRAW, NULL);   // Haluna: rows start at 0 so the last one fits
+}
+
+static void DrawOptionMenuChoice(const u8 *text, u8 x, u8 y, u8 style)
+{
+    DrawOptionMenuChoiceFont(FONT_NORMAL, text, x, y, style);
 }
 
 static u8 TextSpeed_ProcessInput(u8 selection)
@@ -543,50 +567,59 @@ static void Sound_DrawChoices(u8 selection)
     DrawOptionMenuChoice(gText_SoundStereo, GetStringRightAlignXOffset(FONT_NORMAL, gText_SoundStereo, 198), YPOS_SOUND, styles[1]);
 }
 
-static u8 ButtonMode_ProcessInput(u8 selection)
+static u8 Nuzlocke_ProcessInput(u8 selection)
+{
+    if (JOY_NEW(DPAD_LEFT | DPAD_RIGHT))
+    {
+        selection ^= 1;
+        sArrowPressed = TRUE;
+    }
+
+    return selection;
+}
+
+static void Nuzlocke_DrawChoices(u8 on)
+{
+    DrawOptionMenuChoice(gText_BattleSceneOn, 104, YPOS_NUZLOCKE, on);
+    DrawOptionMenuChoice(gText_BattleSceneOff, GetStringRightAlignXOffset(FONT_NORMAL, gText_BattleSceneOff, 198), YPOS_NUZLOCKE, !on);
+}
+
+static u8 Difficulty_ProcessInput(u8 selection)
 {
     if (JOY_NEW(DPAD_RIGHT))
     {
-        if (selection <= 1)
-            selection++;
-        else
-            selection = 0;
-
+        selection = (selection + 1) % HALUNA_DIFFICULTY_COUNT;
         sArrowPressed = TRUE;
     }
     if (JOY_NEW(DPAD_LEFT))
     {
-        if (selection != 0)
-            selection--;
-        else
-            selection = 2;
-
+        selection = (selection + HALUNA_DIFFICULTY_COUNT - 1) % HALUNA_DIFFICULTY_COUNT;
         sArrowPressed = TRUE;
     }
     return selection;
 }
 
-static void ButtonMode_DrawChoices(u8 selection)
+static void Difficulty_DrawChoices(u8 selection)
 {
-    s32 widthNormal, widthLR, widthLA, xLR;
-    u8 styles[3];
+    static const u8 *const sChoices[] = {gText_DifficultyEasy, gText_ButtonTypeNormal, gText_DifficultyHard};
+    s32 i, total = 0, gap, x = 104;
+    u32 font = FONT_NORMAL;
 
-    styles[0] = 0;
-    styles[1] = 0;
-    styles[2] = 0;
-    styles[selection] = 1;
-
-    DrawOptionMenuChoice(gText_ButtonTypeNormal, 104, YPOS_BUTTONMODE, styles[0]);
-
-    widthNormal = GetStringWidth(FONT_NORMAL, gText_ButtonTypeNormal, 0);
-    widthLR = GetStringWidth(FONT_NORMAL, gText_ButtonTypeLR, 0);
-    widthLA = GetStringWidth(FONT_NORMAL, gText_ButtonTypeLEqualsA, 0);
-
-    widthLR -= 94;
-    xLR = (widthNormal - widthLR - widthLA) / 2 + 104;
-    DrawOptionMenuChoice(gText_ButtonTypeLR, xLR, YPOS_BUTTONMODE, styles[1]);
-
-    DrawOptionMenuChoice(gText_ButtonTypeLEqualsA, GetStringRightAlignXOffset(FONT_NORMAL, gText_ButtonTypeLEqualsA, 198), YPOS_BUTTONMODE, styles[2]);
+    for (i = 0; i < 3; i++)
+        total += GetStringWidth(font, sChoices[i], 0);
+    if (total + 2 * 6 > 198 - x)   // German: a long label and long words
+    {
+        font = FONT_NARROW;
+        x = 8 + GetStringWidth(FONT_NORMAL, sOptionMenuItemsNames[MENUITEM_DIFFICULTY], 0) + 8;
+        for (i = 0, total = 0; i < 3; i++)
+            total += GetStringWidth(font, sChoices[i], 0);
+    }
+    gap = (198 - x - total) / 2;
+    for (i = 0; i < 3; i++)
+    {
+        DrawOptionMenuChoiceFont(font, sChoices[i], x, YPOS_DIFFICULTY, selection == i);
+        x += GetStringWidth(font, sChoices[i], 0) + gap;
+    }
 }
 
 static u8 Language_ProcessInput(u8 selection)

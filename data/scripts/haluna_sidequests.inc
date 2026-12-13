@@ -5,6 +5,11 @@ HalunaSide_Full:
 	release
 	end
 
+HalunaSide_FoeStays:
+	msgbox HalunaSide_Text_FoeStays, MSGBOX_DEFAULT
+	release
+	end
+
 HalunaSide_End:
 	release
 	end
@@ -17,6 +22,8 @@ HalunaSide_Pikipek::
 	checkspecies SPECIES_PIKIPEK
 	goto_if_eq VAR_RESULT, FALSE, HalunaSide_End
 	playmoncry SPECIES_PIKIPEK, CRY_MODE_NORMAL
+	checkitemspace ITEM_ISLAND_BALL, 5
+	goto_if_eq VAR_RESULT, FALSE, HalunaSide_Full
 	msgbox HalunaSide_Pikipek_Text_Thanks, MSGBOX_DEFAULT
 	giveitem ITEM_ISLAND_BALL, 5
 	goto_if_eq VAR_RESULT, FALSE, HalunaSide_Full
@@ -46,6 +53,8 @@ HalunaSide_Lunch_To::
 	faceplayer
 	goto_if_set FLAG_HALUNA_SIDE_LUNCH, HalunaSide_Lunch_ToTalk
 	goto_if_unset FLAG_HALUNA_SIDE_LUNCH_PARCEL, HalunaSide_Lunch_ToTalk
+	checkitemspace ITEM_LAVA_COOKIE, 5
+	goto_if_eq VAR_RESULT, FALSE, HalunaSide_Full
 	msgbox HalunaSide_Lunch_Text_Thanks, MSGBOX_DEFAULT
 	giveitem ITEM_LAVA_COOKIE, 5
 	goto_if_eq VAR_RESULT, FALSE, HalunaSide_Full
@@ -72,6 +81,8 @@ HalunaSide_Berries::
 	goto_if_eq VAR_RESULT, FALSE, HalunaSide_End
 	msgbox HalunaSide_Text_Give, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, HalunaSide_End
+	checkitemspace ITEM_SOOTHE_BELL, 1
+	goto_if_eq VAR_RESULT, FALSE, HalunaSide_Full
 	msgbox HalunaSide_Berries_Text_Thanks, MSGBOX_DEFAULT
 	giveitem ITEM_SOOTHE_BELL, 1
 	goto_if_eq VAR_RESULT, FALSE, HalunaSide_Full
@@ -95,6 +106,8 @@ HalunaSide_Growlithe::
 	end
 
 HalunaSide_Growlithe_Home:
+	checkitemspace ITEM_CHARCOAL, 1
+	goto_if_eq VAR_RESULT, FALSE, HalunaSide_Full
 	msgbox HalunaSide_Growlithe_Text_Thanks, MSGBOX_DEFAULT
 	giveitem ITEM_CHARCOAL, 1
 	goto_if_eq VAR_RESULT, FALSE, HalunaSide_Full
@@ -130,6 +143,8 @@ HalunaSide_Turtonator::
 	checkspecies SPECIES_TURTONATOR
 	goto_if_eq VAR_RESULT, FALSE, HalunaSide_End
 	playmoncry SPECIES_TURTONATOR, CRY_MODE_NORMAL
+	checkitemspace ITEM_FIRE_STONE, 1
+	goto_if_eq VAR_RESULT, FALSE, HalunaSide_Full
 	msgbox HalunaSide_Turtonator_Text_Thanks, MSGBOX_DEFAULT
 	giveitem ITEM_FIRE_STONE, 1
 	goto_if_eq VAR_RESULT, FALSE, HalunaSide_Full
@@ -159,9 +174,19 @@ HalunaSide_Tremors_To::
 	faceplayer
 	goto_if_set FLAG_HALUNA_SIDE_TREMORS, HalunaSide_Tremors_ToTalk
 	goto_if_unset FLAG_HALUNA_SIDE_TREMORS_PARCEL, HalunaSide_Tremors_ToTalk
-	msgbox HalunaSide_Tremors_Text_Thanks, MSGBOX_DEFAULT
-	giveitem ITEM_RARE_CANDY, 3
+	goto_if_defeated TRAINER_RACHEL, HalunaSide_Tremors_Won
+	msgbox HalunaSide_Tremors_Text_Fight, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, HalunaSide_End
+	trainerbattle_no_intro TRAINER_RACHEL, HalunaSide_Tremors_Text_Lose
+HalunaSide_Tremors_Won:
+	checkitemspace ITEM_RARE_CANDY, 5
 	goto_if_eq VAR_RESULT, FALSE, HalunaSide_Full
+	checkitemspace ITEM_EXPERT_BELT, 1
+	goto_if_eq VAR_RESULT, FALSE, HalunaSide_Full
+	msgbox HalunaSide_Tremors_Text_Thanks, MSGBOX_DEFAULT
+	giveitem ITEM_RARE_CANDY, 5
+	goto_if_eq VAR_RESULT, FALSE, HalunaSide_Full
+	giveitem ITEM_EXPERT_BELT, 1
 	setflag FLAG_HALUNA_SIDE_TREMORS
 	release
 	end
@@ -185,6 +210,8 @@ HalunaSide_Herbs::
 	goto_if_eq VAR_RESULT, FALSE, HalunaSide_End
 	msgbox HalunaSide_Text_Give, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, HalunaSide_End
+	checkitemspace ITEM_REVIVAL_HERB, 3
+	goto_if_eq VAR_RESULT, FALSE, HalunaSide_Full
 	msgbox HalunaSide_Herbs_Text_Thanks, MSGBOX_DEFAULT
 	giveitem ITEM_REVIVAL_HERB, 3
 	goto_if_eq VAR_RESULT, FALSE, HalunaSide_Full
@@ -206,6 +233,8 @@ HalunaSide_Togedemaru::
 	checkspecies SPECIES_TOGEDEMARU
 	goto_if_eq VAR_RESULT, FALSE, HalunaSide_End
 	playmoncry SPECIES_TOGEDEMARU, CRY_MODE_NORMAL
+	checkitemspace ITEM_MAGNET, 1
+	goto_if_eq VAR_RESULT, FALSE, HalunaSide_Full
 	msgbox HalunaSide_Togedemaru_Text_Thanks, MSGBOX_DEFAULT
 	giveitem ITEM_MAGNET, 1
 	goto_if_eq VAR_RESULT, FALSE, HalunaSide_Full
@@ -228,9 +257,14 @@ HalunaSide_Squawkabilly::
 	end
 
 HalunaSide_Squawkabilly_Home:
+	checkitemspace ITEM_SHARP_BEAK, 1
+	goto_if_eq VAR_RESULT, FALSE, HalunaSide_Full
+	checkitemspace ITEM_RARE_CANDY, 2
+	goto_if_eq VAR_RESULT, FALSE, HalunaSide_Full
 	msgbox HalunaSide_Squawkabilly_Text_Thanks, MSGBOX_DEFAULT
 	giveitem ITEM_SHARP_BEAK, 1
 	goto_if_eq VAR_RESULT, FALSE, HalunaSide_Full
+	giveitem ITEM_RARE_CANDY, 2
 	setflag FLAG_HALUNA_SIDE_SQUAWKABILLY
 	release
 	end
@@ -242,6 +276,20 @@ HalunaSide_Lost_Squawkabilly::
 	msgbox HalunaSide_Squawkabilly_Text_Found, MSGBOX_DEFAULT
 	waitmoncry
 	closemessage
+	msgbox HalunaSide_Squawkabilly_Text_Fight, MSGBOX_DEFAULT
+	closemessage
+	playmoncry SPECIES_NOIVERN, CRY_MODE_ENCOUNTER
+	delay 40
+	waitmoncry
+	setwildbattle SPECIES_NOIVERN, 32
+	setvar VAR_0x8004, 0
+	special HalunaScaleWildBattle
+	setflag FLAG_SYS_CTRL_OBJ_DELETE
+	dowildbattle
+	clearflag FLAG_SYS_CTRL_OBJ_DELETE
+	specialvar VAR_RESULT, GetBattleOutcome
+	goto_if_eq VAR_RESULT, B_OUTCOME_RAN, HalunaSide_FoeStays
+	goto_if_eq VAR_RESULT, B_OUTCOME_PLAYER_TELEPORTED, HalunaSide_FoeStays
 	fadescreen FADE_TO_BLACK
 	removeobject VAR_LAST_TALKED
 	setflag FLAG_HALUNA_SIDE_SQUAWKABILLY_FOUND
@@ -272,9 +320,31 @@ HalunaSide_Rope_To::
 	faceplayer
 	goto_if_set FLAG_HALUNA_SIDE_ROPE, HalunaSide_Rope_ToTalk
 	goto_if_unset FLAG_HALUNA_SIDE_ROPE_PARCEL, HalunaSide_Rope_ToTalk
+	goto_if_set FLAG_HALUNA_SIDE_ROPE_WON, HalunaSide_Rope_Won
+	msgbox HalunaSide_Rope_Text_Fight, MSGBOX_DEFAULT
+	closemessage
+	playmoncry SPECIES_SQUAWKABILLY, CRY_MODE_ENCOUNTER
+	delay 40
+	waitmoncry
+	setwildbattle SPECIES_SQUAWKABILLY, 37
+	setvar VAR_0x8004, 1
+	special HalunaScaleWildBattle
+	setflag FLAG_SYS_CTRL_OBJ_DELETE
+	dowildbattle
+	clearflag FLAG_SYS_CTRL_OBJ_DELETE
+	specialvar VAR_RESULT, GetBattleOutcome
+	goto_if_eq VAR_RESULT, B_OUTCOME_RAN, HalunaSide_FoeStays
+	goto_if_eq VAR_RESULT, B_OUTCOME_PLAYER_TELEPORTED, HalunaSide_FoeStays
+	setflag FLAG_HALUNA_SIDE_ROPE_WON
+HalunaSide_Rope_Won:
+	checkitemspace ITEM_MIRACLE_SEED, 1
+	goto_if_eq VAR_RESULT, FALSE, HalunaSide_Full
+	checkitemspace ITEM_RARE_CANDY, 2
+	goto_if_eq VAR_RESULT, FALSE, HalunaSide_Full
 	msgbox HalunaSide_Rope_Text_Thanks, MSGBOX_DEFAULT
 	giveitem ITEM_MIRACLE_SEED, 1
 	goto_if_eq VAR_RESULT, FALSE, HalunaSide_Full
+	giveitem ITEM_RARE_CANDY, 2
 	setflag FLAG_HALUNA_SIDE_ROPE
 	release
 	end
@@ -297,6 +367,8 @@ HalunaSide_Comfey::
 	checkspecies SPECIES_COMFEY
 	goto_if_eq VAR_RESULT, FALSE, HalunaSide_End
 	playmoncry SPECIES_COMFEY, CRY_MODE_NORMAL
+	checkitemspace ITEM_LEFTOVERS, 1
+	goto_if_eq VAR_RESULT, FALSE, HalunaSide_Full
 	msgbox HalunaSide_Comfey_Text_Thanks, MSGBOX_DEFAULT
 	giveitem ITEM_LEFTOVERS, 1
 	goto_if_eq VAR_RESULT, FALSE, HalunaSide_Full
@@ -318,6 +390,8 @@ HalunaSide_Stardust::
 	goto_if_eq VAR_RESULT, FALSE, HalunaSide_End
 	msgbox HalunaSide_Text_Give, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, HalunaSide_End
+	checkitemspace ITEM_WIDE_LENS, 1
+	goto_if_eq VAR_RESULT, FALSE, HalunaSide_Full
 	msgbox HalunaSide_Stardust_Text_Thanks, MSGBOX_DEFAULT
 	giveitem ITEM_WIDE_LENS, 1
 	goto_if_eq VAR_RESULT, FALSE, HalunaSide_Full
@@ -341,9 +415,14 @@ HalunaSide_Mudbray::
 	end
 
 HalunaSide_Mudbray_Home:
+	checkitemspace ITEM_SOFT_SAND, 1
+	goto_if_eq VAR_RESULT, FALSE, HalunaSide_Full
+	checkitemspace ITEM_PP_UP, 2
+	goto_if_eq VAR_RESULT, FALSE, HalunaSide_Full
 	msgbox HalunaSide_Mudbray_Text_Thanks, MSGBOX_DEFAULT
 	giveitem ITEM_SOFT_SAND, 1
 	goto_if_eq VAR_RESULT, FALSE, HalunaSide_Full
+	giveitem ITEM_PP_UP, 2
 	setflag FLAG_HALUNA_SIDE_MUDBRAY
 	release
 	end
@@ -355,6 +434,20 @@ HalunaSide_Lost_Mudbray::
 	msgbox HalunaSide_Mudbray_Text_Found, MSGBOX_DEFAULT
 	waitmoncry
 	closemessage
+	msgbox HalunaSide_Mudbray_Text_Fight, MSGBOX_DEFAULT
+	closemessage
+	playmoncry SPECIES_KROOKODILE, CRY_MODE_ENCOUNTER
+	delay 40
+	waitmoncry
+	setwildbattle SPECIES_KROOKODILE, 42
+	setvar VAR_0x8004, 1
+	special HalunaScaleWildBattle
+	setflag FLAG_SYS_CTRL_OBJ_DELETE
+	dowildbattle
+	clearflag FLAG_SYS_CTRL_OBJ_DELETE
+	specialvar VAR_RESULT, GetBattleOutcome
+	goto_if_eq VAR_RESULT, B_OUTCOME_RAN, HalunaSide_FoeStays
+	goto_if_eq VAR_RESULT, B_OUTCOME_PLAYER_TELEPORTED, HalunaSide_FoeStays
 	fadescreen FADE_TO_BLACK
 	removeobject VAR_LAST_TALKED
 	setflag FLAG_HALUNA_SIDE_MUDBRAY_FOUND
@@ -376,9 +469,19 @@ HalunaSide_Varoom::
 	checkspecies SPECIES_VAROOM
 	goto_if_eq VAR_RESULT, FALSE, HalunaSide_End
 	playmoncry SPECIES_VAROOM, CRY_MODE_NORMAL
+	goto_if_defeated TRAINER_DEVAN, HalunaSide_Varoom_Won
+	msgbox HalunaSide_Varoom_Text_Fight, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, HalunaSide_End
+	trainerbattle_no_intro TRAINER_DEVAN, HalunaSide_Varoom_Text_Lose
+HalunaSide_Varoom_Won:
+	checkitemspace ITEM_METAL_COAT, 1
+	goto_if_eq VAR_RESULT, FALSE, HalunaSide_Full
+	checkitemspace ITEM_NUGGET, 1
+	goto_if_eq VAR_RESULT, FALSE, HalunaSide_Full
 	msgbox HalunaSide_Varoom_Text_Thanks, MSGBOX_DEFAULT
 	giveitem ITEM_METAL_COAT, 1
 	goto_if_eq VAR_RESULT, FALSE, HalunaSide_Full
+	giveitem ITEM_NUGGET, 1
 	setflag FLAG_HALUNA_SIDE_VAROOM
 	release
 	end
@@ -396,9 +499,19 @@ HalunaSide_Minior::
 	checkspecies SPECIES_MINIOR
 	goto_if_eq VAR_RESULT, FALSE, HalunaSide_End
 	playmoncry SPECIES_MINIOR, CRY_MODE_NORMAL
+	goto_if_defeated TRAINER_MELINA, HalunaSide_Minior_Won
+	msgbox HalunaSide_Minior_Text_Fight, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, HalunaSide_End
+	trainerbattle_no_intro TRAINER_MELINA, HalunaSide_Minior_Text_Lose
+HalunaSide_Minior_Won:
+	checkitemspace ITEM_STAR_PIECE, 3
+	goto_if_eq VAR_RESULT, FALSE, HalunaSide_Full
+	checkitemspace ITEM_COMET_SHARD, 1
+	goto_if_eq VAR_RESULT, FALSE, HalunaSide_Full
 	msgbox HalunaSide_Minior_Text_Thanks, MSGBOX_DEFAULT
 	giveitem ITEM_STAR_PIECE, 3
 	goto_if_eq VAR_RESULT, FALSE, HalunaSide_Full
+	giveitem ITEM_COMET_SHARD, 1
 	setflag FLAG_HALUNA_SIDE_MINIOR
 	release
 	end
@@ -417,9 +530,34 @@ HalunaSide_Balls::
 	goto_if_eq VAR_RESULT, FALSE, HalunaSide_End
 	msgbox HalunaSide_Text_Give, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, HalunaSide_End
+	goto_if_set FLAG_HALUNA_SIDE_BALLS_WON, HalunaSide_Balls_Won
+	msgbox HalunaSide_Balls_Text_Fight, MSGBOX_DEFAULT
+	closemessage
+	playmoncry SPECIES_JELLICENT, CRY_MODE_ENCOUNTER
+	delay 40
+	waitmoncry
+	setflag FLAG_HALUNA_TOTEM_BATTLE
+	settotemboost B_POSITION_OPPONENT_LEFT, 0, 1, 0, 1, 1
+	setwildbattle SPECIES_JELLICENT, 50, ITEM_LEFTOVERS
+	setvar VAR_0x8004, 3
+	special HalunaScaleWildBattle
+	setflag FLAG_SYS_CTRL_OBJ_DELETE
+	dowildbattle
+	clearflag FLAG_SYS_CTRL_OBJ_DELETE
+	clearflag FLAG_HALUNA_TOTEM_BATTLE
+	specialvar VAR_RESULT, GetBattleOutcome
+	goto_if_eq VAR_RESULT, B_OUTCOME_RAN, HalunaSide_FoeStays
+	goto_if_eq VAR_RESULT, B_OUTCOME_PLAYER_TELEPORTED, HalunaSide_FoeStays
+	setflag FLAG_HALUNA_SIDE_BALLS_WON
+HalunaSide_Balls_Won:
+	checkitemspace ITEM_SCOPE_LENS, 1
+	goto_if_eq VAR_RESULT, FALSE, HalunaSide_Full
+	checkitemspace ITEM_LIFE_ORB, 1
+	goto_if_eq VAR_RESULT, FALSE, HalunaSide_Full
 	msgbox HalunaSide_Balls_Text_Thanks, MSGBOX_DEFAULT
 	giveitem ITEM_SCOPE_LENS, 1
 	goto_if_eq VAR_RESULT, FALSE, HalunaSide_Full
+	giveitem ITEM_LIFE_ORB, 1
 	removeitem ITEM_DIVE_BALL, 3
 	setflag FLAG_HALUNA_SIDE_BALLS
 	release
@@ -438,6 +576,8 @@ HalunaSide_Alomomola::
 	checkspecies SPECIES_ALOMOMOLA
 	goto_if_eq VAR_RESULT, FALSE, HalunaSide_End
 	playmoncry SPECIES_ALOMOMOLA, CRY_MODE_NORMAL
+	checkitemspace ITEM_MAX_REVIVE, 2
+	goto_if_eq VAR_RESULT, FALSE, HalunaSide_Full
 	msgbox HalunaSide_Alomomola_Text_Thanks, MSGBOX_DEFAULT
 	giveitem ITEM_MAX_REVIVE, 2
 	goto_if_eq VAR_RESULT, FALSE, HalunaSide_Full
@@ -460,9 +600,14 @@ HalunaSide_Corsola::
 	end
 
 HalunaSide_Corsola_Home:
+	checkitemspace ITEM_PEARL_STRING, 1
+	goto_if_eq VAR_RESULT, FALSE, HalunaSide_Full
+	checkitemspace ITEM_BOTTLE_CAP, 1
+	goto_if_eq VAR_RESULT, FALSE, HalunaSide_Full
 	msgbox HalunaSide_Corsola_Text_Thanks, MSGBOX_DEFAULT
 	giveitem ITEM_PEARL_STRING, 1
 	goto_if_eq VAR_RESULT, FALSE, HalunaSide_Full
+	giveitem ITEM_BOTTLE_CAP, 1
 	setflag FLAG_HALUNA_SIDE_CORSOLA
 	release
 	end
@@ -474,6 +619,23 @@ HalunaSide_Lost_Corsola::
 	msgbox HalunaSide_Corsola_Text_Found, MSGBOX_DEFAULT
 	waitmoncry
 	closemessage
+	msgbox HalunaSide_Corsola_Text_Fight, MSGBOX_DEFAULT
+	closemessage
+	playmoncry SPECIES_TOXAPEX, CRY_MODE_ENCOUNTER
+	delay 40
+	waitmoncry
+	setflag FLAG_HALUNA_TOTEM_BATTLE
+	settotemboost B_POSITION_OPPONENT_LEFT, 1, 0, 0, 0, 1
+	setwildbattle SPECIES_TOXAPEX, 52, ITEM_BLACK_SLUDGE
+	setvar VAR_0x8004, 3
+	special HalunaScaleWildBattle
+	setflag FLAG_SYS_CTRL_OBJ_DELETE
+	dowildbattle
+	clearflag FLAG_SYS_CTRL_OBJ_DELETE
+	clearflag FLAG_HALUNA_TOTEM_BATTLE
+	specialvar VAR_RESULT, GetBattleOutcome
+	goto_if_eq VAR_RESULT, B_OUTCOME_RAN, HalunaSide_FoeStays
+	goto_if_eq VAR_RESULT, B_OUTCOME_PLAYER_TELEPORTED, HalunaSide_FoeStays
 	fadescreen FADE_TO_BLACK
 	removeobject VAR_LAST_TALKED
 	setflag FLAG_HALUNA_SIDE_CORSOLA_FOUND
@@ -496,6 +658,8 @@ HalunaSide_Flowers::
 	goto_if_eq VAR_RESULT, FALSE, HalunaSide_End
 	msgbox HalunaSide_Text_Give, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, HalunaSide_End
+	checkitemspace ITEM_PP_MAX, 1
+	goto_if_eq VAR_RESULT, FALSE, HalunaSide_Full
 	msgbox HalunaSide_Flowers_Text_Thanks, MSGBOX_DEFAULT
 	giveitem ITEM_PP_MAX, 1
 	goto_if_eq VAR_RESULT, FALSE, HalunaSide_Full
@@ -517,9 +681,19 @@ HalunaSide_Lilligant::
 	checkspecies SPECIES_LILLIGANT_HISUI
 	goto_if_eq VAR_RESULT, FALSE, HalunaSide_End
 	playmoncry SPECIES_LILLIGANT_HISUI, CRY_MODE_NORMAL
+	goto_if_defeated TRAINER_MAKAYLA, HalunaSide_Lilligant_Won
+	msgbox HalunaSide_Lilligant_Text_Fight, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, HalunaSide_End
+	trainerbattle_no_intro TRAINER_MAKAYLA, HalunaSide_Lilligant_Text_Lose
+HalunaSide_Lilligant_Won:
+	checkitemspace ITEM_ABILITY_CAPSULE, 1
+	goto_if_eq VAR_RESULT, FALSE, HalunaSide_Full
+	checkitemspace ITEM_ABILITY_PATCH, 1
+	goto_if_eq VAR_RESULT, FALSE, HalunaSide_Full
 	msgbox HalunaSide_Lilligant_Text_Thanks, MSGBOX_DEFAULT
 	giveitem ITEM_ABILITY_CAPSULE, 1
 	goto_if_eq VAR_RESULT, FALSE, HalunaSide_Full
+	giveitem ITEM_ABILITY_PATCH, 1
 	setflag FLAG_HALUNA_SIDE_LILLIGANT
 	release
 	end
@@ -537,9 +711,19 @@ HalunaSide_Kingdra::
 	checkspecies SPECIES_KINGDRA
 	goto_if_eq VAR_RESULT, FALSE, HalunaSide_End
 	playmoncry SPECIES_KINGDRA, CRY_MODE_NORMAL
+	goto_if_defeated TRAINER_CALLIE, HalunaSide_Kingdra_Won
+	msgbox HalunaSide_Kingdra_Text_Fight, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, HalunaSide_End
+	trainerbattle_no_intro TRAINER_CALLIE, HalunaSide_Kingdra_Text_Lose
+HalunaSide_Kingdra_Won:
+	checkitemspace ITEM_BOTTLE_CAP, 2
+	goto_if_eq VAR_RESULT, FALSE, HalunaSide_Full
+	checkitemspace ITEM_GOLD_BOTTLE_CAP, 1
+	goto_if_eq VAR_RESULT, FALSE, HalunaSide_Full
 	msgbox HalunaSide_Kingdra_Text_Thanks, MSGBOX_DEFAULT
 	giveitem ITEM_BOTTLE_CAP, 2
 	goto_if_eq VAR_RESULT, FALSE, HalunaSide_Full
+	giveitem ITEM_GOLD_BOTTLE_CAP, 1
 	setflag FLAG_HALUNA_SIDE_KINGDRA
 	release
 	end
@@ -552,6 +736,10 @@ HalunaSide_Kingdra_Talk:
 HalunaSide_Text_Full:
 	.string "Oh, your BAG is full! Come back when\n"
 	.string "you have some room.$"
+
+HalunaSide_Text_FoeStays:
+	.string "It's still around… Come back when\n"
+	.string "you're ready for it!$"
 
 HalunaSide_Text_Give:
 	.string "Do you want to hand it over?$"
@@ -637,6 +825,16 @@ HalunaSide_Tremors_Text_Take:
 	.string "{PLAYER} took the readings!\p"
 	.string "Thank you! Have a safe trip!$"
 
+HalunaSide_Tremors_Text_Fight:
+	.string "The readings from ASHVALE? At last!\p"
+	.string "PIET: Not so fast! My shipyard needs\n"
+	.string "those!\p"
+	.string "A sailor blocks your way. Will you\n"
+	.string "fight him now?$"
+
+HalunaSide_Tremors_Text_Lose:
+	.string "Man overboard…$"
+
 HalunaSide_Tremors_Text_Ask:
 	.string "I measure the volcano's tremors. My\n"
 	.string "colleague in the harbor hall of\l"
@@ -645,8 +843,8 @@ HalunaSide_Tremors_Text_Ask:
 	.string "Would you take them along?$"
 
 HalunaSide_Tremors_Text_Thanks:
-	.string "The readings from ASHVALE! Now we\n"
-	.string "know how strong the mast has to be.\p"
+	.string "That spy won't be back! Now we know\n"
+	.string "how strong the mast has to be.\p"
 	.string "You've earned a proper reward!$"
 
 HalunaSide_Herbs_Text_Ask:
@@ -681,6 +879,11 @@ HalunaSide_Squawkabilly_Text_Gone:
 	.string "The Squawkabilly set off for home!\n"
 	.string "Someone in FALLTOP will be happy.$"
 
+HalunaSide_Squawkabilly_Text_Fight:
+	.string "But a wild Noivern is screeching at\n"
+	.string "it! They're having a shouting match!\p"
+	.string "The Noivern turns on you!$"
+
 HalunaSide_Squawkabilly_Text_Ask:
 	.string "Every night my Squawkabilly sings\n"
 	.string "along with the waterfall. Now it's\l"
@@ -697,6 +900,11 @@ HalunaSide_Rope_Text_Take:
 	.string "{PLAYER} took the rope!\p"
 	.string "Thank you! Have a safe trip!$"
 
+HalunaSide_Rope_Text_Fight:
+	.string "A rope from my sister? Just in time!\n"
+	.string "That cheeky Squawkabilly… Watch out,\l"
+	.string "it wants this one, too!$"
+
 HalunaSide_Rope_Text_Ask:
 	.string "My brother climbs the vines in\n"
 	.string "VINEVILLE every day. Without a rope!\l"
@@ -704,9 +912,9 @@ HalunaSide_Rope_Text_Ask:
 	.string "Will you take him this one?$"
 
 HalunaSide_Rope_Text_Thanks:
-	.string "A rope from my sister? She worries\n"
-	.string "too much… But a Squawkabilly just\l"
-	.string "stole my old one!\p"
+	.string "You drove it off! It had already\n"
+	.string "stolen my old rope. My sister was\l"
+	.string "right to worry…\p"
 	.string "I found this seed way up high. It's\n"
 	.string "yours!$"
 
@@ -744,6 +952,11 @@ HalunaSide_Mudbray_Text_Gone:
 	.string "The Mudbray set off for home!\n"
 	.string "Someone in DUNE POST will be happy.$"
 
+HalunaSide_Mudbray_Text_Fight:
+	.string "It doesn't dare to move. A wild\n"
+	.string "Krookodile is lurking in the sand!\p"
+	.string "It jumps out at you!$"
+
 HalunaSide_Mudbray_Text_Ask:
 	.string "A caravan used to cross the desert\n"
 	.string "to Starhaven. My Mudbray still walks\l"
@@ -755,6 +968,15 @@ HalunaSide_Mudbray_Text_Thanks:
 	.string "My faithful friend is back! It's\n"
 	.string "covered in sand from ears to hooves.\p"
 	.string "Here, the finest sand of the desert!$"
+
+HalunaSide_Varoom_Text_Fight:
+	.string "A Varoom! But is it really that\n"
+	.string "fast? I have the fastest Pokémon in\l"
+	.string "DUNE POST!\p"
+	.string "Ready for a battle?$"
+
+HalunaSide_Varoom_Text_Lose:
+	.string "You left me in the dust!$"
 
 HalunaSide_Varoom_Text_Ask:
 	.string "I saw a Varoom in the dunes. It was\n"
@@ -769,6 +991,15 @@ HalunaSide_Varoom_Text_Thanks:
 	.string "This part fell off. It doesn't seem\n"
 	.string "to need it!$"
 
+HalunaSide_Minior_Text_Fight:
+	.string "A Minior! Only members of the Star\n"
+	.string "Club may enter it in our book. And\l"
+	.string "for that you have to beat me!\p"
+	.string "Are you ready?$"
+
+HalunaSide_Minior_Text_Lose:
+	.string "You shine brighter than me!$"
+
 HalunaSide_Minior_Text_Ask:
 	.string "Last week a Minior fell from the\n"
 	.string "sky, right onto the marketplace! But\l"
@@ -782,6 +1013,13 @@ HalunaSide_Minior_Text_Thanks:
 	.string "star book right away.\p"
 	.string "The Star Club thanks you!$"
 
+HalunaSide_Balls_Text_Fight:
+	.string "Off to the pier… One, two, three…\n"
+	.string "and gone. It swallowed those, too!\p"
+	.string "Wait… the water is bubbling! That's\n"
+	.string "no Frillish anymore. It's a giant\l"
+	.string "JELLICENT!$"
+
 HalunaSide_Balls_Text_Ask:
 	.string "There's a huge Frillish in the\n"
 	.string "harbor. It has already swallowed all\l"
@@ -790,10 +1028,10 @@ HalunaSide_Balls_Text_Ask:
 	.string "Can you help me out?$"
 
 HalunaSide_Balls_Text_Thanks:
-	.string "Off to the pier… One, two, three…\n"
-	.string "and gone. It swallowed those, too!\p"
-	.string "Oh well. You have my lens. I'll\n"
-	.string "stick to fishing!$"
+	.string "What a monster! And you stood up to\n"
+	.string "it! I'd have jumped into the harbor!\p"
+	.string "You have my lens. I'll stick to\n"
+	.string "small fish!$"
 
 HalunaSide_Alomomola_Text_Ask:
 	.string "Alomomola always swim in pairs. But\n"
@@ -821,6 +1059,11 @@ HalunaSide_Corsola_Text_After:
 	.string "morning. And every evening it comes\l"
 	.string "home!$"
 
+HalunaSide_Corsola_Text_Fight:
+	.string "It's hiding behind a rock. A huge\n"
+	.string "Toxapex is hunting it!\p"
+	.string "It raises its spikes and attacks!$"
+
 HalunaSide_Corsola_Text_Ask:
 	.string "My Corsola fell in love with the\n"
 	.string "sea. Its trail leads to the CORAL\l"
@@ -845,6 +1088,15 @@ HalunaSide_Flowers_Text_Thanks:
 	.string "in. Look, the first bud!\p"
 	.string "You have a green thumb. Take this!$"
 
+HalunaSide_Lilligant_Text_Fight:
+	.string "A Hisuian Lilligant! A dance is like\n"
+	.string "a battle: you only learn it by doing\l"
+	.string "it!\p"
+	.string "May I have this dance?$"
+
+HalunaSide_Lilligant_Text_Lose:
+	.string "What a finale!$"
+
 HalunaSide_Lilligant_Text_Ask:
 	.string "I'm learning the flower dance. The\n"
 	.string "best teacher is a Hisuian Lilligant!\l"
@@ -855,6 +1107,17 @@ HalunaSide_Lilligant_Text_Thanks:
 	.string "One, two, spin! Now I get it! It's\n"
 	.string "all in the toes!\p"
 	.string "Thank you for the lesson!$"
+
+HalunaSide_Kingdra_Text_Fight:
+	.string "A Kingdra! My old heart is racing! I\n"
+	.string "was once the dragon master of these\l"
+	.string "islands, like my grandfather.\p"
+	.string "One last battle, with everything we\n"
+	.string "have. Are you ready?$"
+
+HalunaSide_Kingdra_Text_Lose:
+	.string "The dragons have found their new\n"
+	.string "master!$"
 
 HalunaSide_Kingdra_Text_Ask:
 	.string "My grandfather saw the Tapu with his\n"

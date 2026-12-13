@@ -1,4 +1,5 @@
 #include "global.h"
+#include "haluna_difficulty.h"
 #include "battle.h"
 #include "battle_hold_effects.h"
 #include "battle_message.h"
@@ -4056,7 +4057,7 @@ static u32 GetTrainerMoneyToGive(u16 trainerId)
             moneyReward = 4 * lastMonLevel * gBattleStruct->moneyMultiplier * trainerMoney;
     }
 
-    return moneyReward;
+    return HalunaDifficulty_AdjustMoney(moneyReward);
 }
 
 static void Cmd_getmoneyreward(void)

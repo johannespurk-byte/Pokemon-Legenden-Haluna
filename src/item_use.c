@@ -1,4 +1,5 @@
 #include "global.h"
+#include "haluna_nuzlocke.h"
 #include "haluna_pad.h"
 #include "item_use.h"
 #include "battle.h"
@@ -289,9 +290,12 @@ void ItemUseOutOfBattle_PokeVial(u8 taskId)
     }
     else
     {
-        u32 i;
+        u32 i, lost = HalunaNuzlocke_GetLostMons();
         for (i = 0; i < gPartiesCount[B_TRAINER_PLAYER]; i++)
-            HealPokemon(&gParties[B_TRAINER_PLAYER][i]);
+        {
+            if (!(lost & (1 << i)))
+                HealPokemon(&gParties[B_TRAINER_PLAYER][i]);
+        }
         VarSet(VAR_HALUNA_VIAL_CHARGES, --charges);
         PlaySE(SE_USE_ITEM);
         ConvertIntToDecimalStringN(gStringVar1, charges, STR_CONV_MODE_LEFT_ALIGN, 1);
@@ -1183,6 +1187,10 @@ static u32 GetBallThrowableState(void)
         return BALL_THROW_UNABLE_SEMI_INVULNERABLE;
     else if (FlagGet(WE_FLAG_NO_CATCHING) || !IsAllowedToUseBag())
         return BALL_THROW_UNABLE_DISABLED_FLAG;
+    else if (HalunaNuzlocke_GetCatchState() == NUZLOCKE_CATCH_AREA_USED)
+        return BALL_THROW_UNABLE_NUZLOCKE_AREA;
+    else if (HalunaNuzlocke_GetCatchState() == NUZLOCKE_CATCH_OWNED)
+        return BALL_THROW_UNABLE_NUZLOCKE_OWNED;
 
     return BALL_THROW_ABLE;
 }
@@ -1194,6 +1202,8 @@ bool32 CanThrowBall(void)
 
 static const u8 sText_CantThrowPokeBall_TwoMons[] = _("Cannot throw a ball!\nThere are two Pokémon out there!\p");
 static const u8 sText_CantThrowPokeBall_SemiInvulnerable[] = _("Cannot throw a ball!\nThere's no Pokémon in sight!\p");
+static const u8 sText_CantThrowPokeBall_NuzlockeArea[] = _("NUZLOCKE: Only the first Pokémon\nof an area may be caught!\p");
+static const u8 sText_CantThrowPokeBall_NuzlockeOwned[] = _("NUZLOCKE: You have already caught\nthis Pokémon species!\p");
 static const u8 sText_CantThrowPokeBall_Disabled[] = _("POKé BALLS cannot be used\nright now!\p");
 
 static void ItemUseInBattle_ShowPartyMenu(u8 taskId)
@@ -1309,6 +1319,14 @@ bool32 CannotUseItemsInBattle(enum Item itemId, struct Pokemon *mon)
             failStr = sText_CantThrowPokeBall_Disabled;
             cannotUse = TRUE;
             break;
+        case BALL_THROW_UNABLE_NUZLOCKE_AREA:
+            failStr = sText_CantThrowPokeBall_NuzlockeArea;
+            cannotUse = TRUE;
+            break;
+        case BALL_THROW_UNABLE_NUZLOCKE_OWNED:
+            failStr = sText_CantThrowPokeBall_NuzlockeOwned;
+            cannotUse = TRUE;
+            break;
         }
         break;
     case EFFECT_ITEM_INCREASE_ALL_STATS:
@@ -1346,7 +1364,7 @@ bool32 CannotUseItemsInBattle(enum Item itemId, struct Pokemon *mon)
             cannotUse = TRUE;
         break;
     case EFFECT_ITEM_REVIVE:
-        if (hp != 0)
+        if (hp != 0 || HalunaNuzlocke_IsLost(mon))
             cannotUse = TRUE;
         break;
     case EFFECT_ITEM_RESTORE_PP:

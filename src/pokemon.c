@@ -1,4 +1,5 @@
 #include "global.h"
+#include "haluna_nuzlocke.h"
 #include "haluna_lang.h"
 #include "malloc.h"
 #include "apprentice.h"
@@ -3516,6 +3517,9 @@ bool8 PokemonUseItemEffects(struct Pokemon *mon, enum Item item, u8 partyIndex, 
     u8 levelBefore;
     bool8 didLevelUp = FALSE;
     bool8 isLevelUpItem;
+
+    if (HalunaNuzlocke_IsLost(mon))
+        return TRUE;
 
     // Determine the EV cap to use
     u32 maxAllowedEVs = !B_EV_ITEMS_CAP ? MAX_TOTAL_EVS : GetCurrentEVCap();

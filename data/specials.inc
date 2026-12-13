@@ -642,3 +642,5 @@ gSpecials::
 	def_special HalunaBed_IsNight
 	def_special HalunaParty_HasType
 	def_special HalunaBed_Sleep
+	def_special HalunaScaleWildBattle
+	def_special HalunaSetUpTotem

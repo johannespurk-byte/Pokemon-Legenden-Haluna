@@ -214,4 +214,6 @@ static inline void MaybeStripTrainerItem(struct Pokemon *mon, u16 trainerId, u8 
 
 #endif // B_LEVEL_SCALING_ENABLED
 
+void HalunaScaleWildBattle(void);
+
 #endif // GUARD_LEVEL_SCALING_H

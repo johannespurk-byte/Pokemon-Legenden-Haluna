@@ -1,4 +1,5 @@
 #include "global.h"
+#include "haluna_difficulty.h"
 #include "haluna_battle.h"
 #include "main.h"
 #include "malloc.h"
@@ -218,7 +219,7 @@ void BattleAI_SetupItems(void)
     {
         for (u32 itemIndex = 0; itemIndex < MAX_TRAINER_ITEMS; itemIndex++)
         {
-            if (items[itemIndex] != ITEM_NONE)
+            if (items[itemIndex] != ITEM_NONE && HalunaDifficulty_Get() != HALUNA_DIFFICULTY_EASY)   // Haluna: no potions on easy
             {
                 gBattleHistory->trainerItems[gBattleHistory->itemsNo] = items[itemIndex];
                 gBattleHistory->itemsNo++;
@@ -245,6 +246,13 @@ static u64 GetWildAiFlags(void)
 
     if (B_VAR_WILD_AI_FLAGS != 0 && VarGet(B_VAR_WILD_AI_FLAGS) != 0)
         flags |= VarGet(B_VAR_WILD_AI_FLAGS);
+
+    if (FlagGet(FLAG_HALUNA_TOTEM_BATTLE))   // Haluna: the totems think like a trainer, the later ones even more
+    {
+        flags |= AI_FLAG_BASIC_TRAINER;
+        if (HalunaDifficulty_Get() == HALUNA_DIFFICULTY_HARD || (avgLevel >= 30 && HalunaDifficulty_Get() != HALUNA_DIFFICULTY_EASY))
+            flags |= AI_FLAG_HP_AWARE | AI_FLAG_TRY_TO_2HKO;
+    }
 
     return flags;
 }

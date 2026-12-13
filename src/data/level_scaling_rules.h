@@ -52,25 +52,36 @@
 
 // Bosses fight at the level cap that applies while their badge is still missing
 #define BOSS_SCALING { .mode = LEVEL_SCALING_TO_LEVEL_CAP }
+// The later island kings and queens are above the cap
+#define KING_SCALING(n) { .mode = LEVEL_SCALING_TO_LEVEL_CAP, .levelAugmentAdd = n }
 
 // Battle Tree: player's highest level plus a bonus that grows with the tier
 #define TREE_SCALING(n) { .mode = LEVEL_SCALING_PARTY_HIGHEST, .levelAugmentAdd = n, .maxLevel = 100, .excludeFainted = TRUE }
 
+// Side quests: later islands get a bonus on the player's highest level
+#define SIDE_SCALING(n, min) { .mode = LEVEL_SCALING_PARTY_HIGHEST, .levelAugmentAdd = n, .minLevel = min, .maxLevel = 100, .excludeFainted = TRUE }
+
 const struct LevelScalingConfig gTrainerLevelScalingRules[TRAINERS_COUNT] =
 {
     [TRAINER_ROXANNE_1] = BOSS_SCALING,
-    [TRAINER_BRAWLY_1] = BOSS_SCALING,
-    [TRAINER_WATTSON_1] = BOSS_SCALING,
-    [TRAINER_FLANNERY_1] = BOSS_SCALING,
-    [TRAINER_NORMAN_1] = BOSS_SCALING,
-    [TRAINER_WINONA_1] = BOSS_SCALING,
-    [TRAINER_TATE_AND_LIZA_1] = BOSS_SCALING,
-    [TRAINER_JUAN_1] = BOSS_SCALING,
+    [TRAINER_BRAWLY_1] = KING_SCALING(1),
+    [TRAINER_WATTSON_1] = KING_SCALING(2),
+    [TRAINER_FLANNERY_1] = KING_SCALING(1),
+    [TRAINER_NORMAN_1] = KING_SCALING(2),
+    [TRAINER_WINONA_1] = KING_SCALING(2),
+    [TRAINER_TATE_AND_LIZA_1] = KING_SCALING(3),
+    [TRAINER_JUAN_1] = KING_SCALING(3),
     [TRAINER_SIDNEY] = BOSS_SCALING,
     [TRAINER_PHOEBE] = BOSS_SCALING,
     [TRAINER_GLACIA] = BOSS_SCALING,
     [TRAINER_DRAKE] = BOSS_SCALING,
     [TRAINER_WALLACE] = BOSS_SCALING,
+    // --- side quests (tools/haluna_quests/sidequests.py): bonus, minimum level ---
+    [TRAINER_DEVAN] = SIDE_SCALING(0, 42),
+    [TRAINER_MELINA] = SIDE_SCALING(1, 48),
+    [TRAINER_RACHEL] = SIDE_SCALING(1, 48),
+    [TRAINER_MAKAYLA] = SIDE_SCALING(2, 55),
+    [TRAINER_CALLIE] = SIDE_SCALING(2, 60),
     // --- Battle Tree (tools/haluna_tree/tree.py) ---
     [TRAINER_ALEXIS] = TREE_SCALING(2),
     [TRAINER_ALICE] = TREE_SCALING(2),

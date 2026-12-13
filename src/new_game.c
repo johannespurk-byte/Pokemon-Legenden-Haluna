@@ -1,4 +1,5 @@
 #include "global.h"
+#include "haluna_nuzlocke.h"
 #include "clock.h"
 #include "new_game.h"
 #include "haluna_select.h"
@@ -191,6 +192,7 @@ void NewGameInitData(void)
     InitPlayerTrainerId();
     PlayTimeCounter_Reset();
     ClearPokedexFlags();
+    HalunaNuzlocke_NewGame();
     InitEventData();
     ClearTVShowData();
     ResetGabbyAndTy();

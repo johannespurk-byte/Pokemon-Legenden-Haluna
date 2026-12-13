@@ -1,4 +1,7 @@
 #include "global.h"
+#include "haluna_difficulty.h"
+#include "event_data.h"
+#include "script_pokemon_util.h"
 #include "level_scaling.h"
 #include "pokemon.h"
 #include "move.h"
@@ -887,3 +890,20 @@ void MaybeStripTrainerItem(struct Pokemon* mon, u16 trainerId, u8 scaledLevel)
 
 
  
+
+// Haluna: raises the wild Pokemon of a script (after setwildbattle) to the highest level in the party
+// plus VAR_0x8004. The level of setwildbattle is the minimum.
+void HalunaScaleWildBattle(void)
+{
+#if B_LEVEL_SCALING_ENABLED && B_WILD_SCALING_ENABLED
+    struct Pokemon *mon = &gParties[B_TRAINER_OPPONENT_A][0];
+    u32 level;
+
+    InvalidatePartyLevelCache();
+    level = CalculatePlayerPartyBaseLevel(LEVEL_SCALING_PARTY_HIGHEST, FALSE) + gSpecialVar_0x8004;
+    level = max(level, GetMonData(mon, MON_DATA_LEVEL));
+    level = HalunaDifficulty_AdjustLevel(min(level, MAX_LEVEL));
+    if (level != GetMonData(mon, MON_DATA_LEVEL))
+        CreateScriptedWildMon(GetMonData(mon, MON_DATA_SPECIES), level, GetMonData(mon, MON_DATA_HELD_ITEM));
+#endif
+}

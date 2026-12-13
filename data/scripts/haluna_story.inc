@@ -957,6 +957,8 @@ HalunaStory_Glass_Kyogre::
 	delay 40
 	waitmoncry
 	setwildbattle SPECIES_KYOGRE, 70
+	setvar VAR_0x8004, 0
+	special HalunaScaleWildBattle   @ at least this level, else the highest of the party
 	setflag FLAG_SYS_CTRL_OBJ_DELETE
 	dowildbattle
 	clearflag FLAG_SYS_CTRL_OBJ_DELETE
@@ -1185,6 +1187,8 @@ HalunaStory_Rift_Nihilego::
 	delay 40
 	waitmoncry
 	setwildbattle SPECIES_NIHILEGO, 70
+	setvar VAR_0x8004, 0
+	special HalunaScaleWildBattle   @ at least this level, else the highest of the party
 	setflag FLAG_SYS_CTRL_OBJ_DELETE
 	dowildbattle
 	clearflag FLAG_SYS_CTRL_OBJ_DELETE
@@ -1202,6 +1206,8 @@ HalunaStory_Rift_Buzzwole::
 	delay 40
 	waitmoncry
 	setwildbattle SPECIES_BUZZWOLE, 70
+	setvar VAR_0x8004, 0
+	special HalunaScaleWildBattle   @ at least this level, else the highest of the party
 	setflag FLAG_SYS_CTRL_OBJ_DELETE
 	dowildbattle
 	clearflag FLAG_SYS_CTRL_OBJ_DELETE
@@ -1219,6 +1225,8 @@ HalunaStory_Rift_Celesteela::
 	delay 40
 	waitmoncry
 	setwildbattle SPECIES_CELESTEELA, 70
+	setvar VAR_0x8004, 0
+	special HalunaScaleWildBattle   @ at least this level, else the highest of the party
 	setflag FLAG_SYS_CTRL_OBJ_DELETE
 	dowildbattle
 	clearflag FLAG_SYS_CTRL_OBJ_DELETE
@@ -1421,6 +1429,8 @@ HalunaStory_Legend_Groudon::
 	delay 40
 	waitmoncry
 	setwildbattle SPECIES_GROUDON, 70
+	setvar VAR_0x8004, 0
+	special HalunaScaleWildBattle   @ at least this level, else the highest of the party
 	setflag FLAG_SYS_CTRL_OBJ_DELETE
 	dowildbattle
 	clearflag FLAG_SYS_CTRL_OBJ_DELETE
@@ -1438,6 +1448,8 @@ HalunaStory_Legend_Rayquaza::
 	delay 40
 	waitmoncry
 	setwildbattle SPECIES_RAYQUAZA, 70
+	setvar VAR_0x8004, 0
+	special HalunaScaleWildBattle   @ at least this level, else the highest of the party
 	setflag FLAG_SYS_CTRL_OBJ_DELETE
 	dowildbattle
 	clearflag FLAG_SYS_CTRL_OBJ_DELETE
@@ -1602,6 +1614,8 @@ HalunaStory_Treasure_Diancie::
 	delay 40
 	waitmoncry
 	setwildbattle SPECIES_DIANCIE, 70
+	setvar VAR_0x8004, 0
+	special HalunaScaleWildBattle   @ at least this level, else the highest of the party
 	setflag FLAG_SYS_CTRL_OBJ_DELETE
 	dowildbattle
 	clearflag FLAG_SYS_CTRL_OBJ_DELETE
@@ -2057,6 +2071,8 @@ HalunaStory_Guardian_Gezeitora::
 	delay 40
 	waitmoncry
 	setwildbattle SPECIES_GEZEITORA, 75
+	setvar VAR_0x8004, 0
+	special HalunaScaleWildBattle   @ at least this level, else the highest of the party
 	setflag FLAG_SYS_CTRL_OBJ_DELETE
 	dowildbattle
 	clearflag FLAG_SYS_CTRL_OBJ_DELETE
@@ -2076,6 +2092,8 @@ HalunaStory_Guardian_Selenara::
 	delay 40
 	waitmoncry
 	setwildbattle SPECIES_SELENARA, 75
+	setvar VAR_0x8004, 0
+	special HalunaScaleWildBattle   @ at least this level, else the highest of the party
 	setflag FLAG_SYS_CTRL_OBJ_DELETE
 	dowildbattle
 	clearflag FLAG_SYS_CTRL_OBJ_DELETE
@@ -2095,6 +2113,8 @@ HalunaStory_Guardian_Solkoa::
 	delay 40
 	waitmoncry
 	setwildbattle SPECIES_SOLKOA, 75
+	setvar VAR_0x8004, 0
+	special HalunaScaleWildBattle   @ at least this level, else the highest of the party
 	setflag FLAG_SYS_CTRL_OBJ_DELETE
 	dowildbattle
 	clearflag FLAG_SYS_CTRL_OBJ_DELETE

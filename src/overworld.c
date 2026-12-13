@@ -1,4 +1,5 @@
 #include "global.h"
+#include "haluna_nuzlocke.h"
 #include "haluna_ambience.h"
 #include "haluna_quests.h"
 #include "overworld.h"
@@ -395,10 +396,12 @@ static void (*const sMovementStatusHandler[])(struct LinkPlayerObjectEvent *, st
 // code
 void DoWhiteOut(void)
 {
+    FlagClear(FLAG_HALUNA_TOTEM_BATTLE);   // Haluna: a lost totem battle must not leave it set
     if (IS_FRLG)
         RunScriptImmediately(EventScript_ResetEliteFourEnd);
     else
         RunScriptImmediately(EventScript_WhiteOut);
+    HalunaNuzlocke_OnWhiteOut();
     HealPlayerParty();
     Overworld_ResetStateAfterWhiteOut();
     SetWarpDestinationToLastHealLocation();

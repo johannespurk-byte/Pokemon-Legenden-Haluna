@@ -154,6 +154,8 @@ HalunaPerlendorf_Ritual_EventScript_Totem::
 	setflag FLAG_HALUNA_TOTEM_BATTLE
 	settotemboost B_POSITION_OPPONENT_LEFT, 1, 1, 1, 0, 0
 	setwildbattle SPECIES_MIMIKYU, 54
+	setvar VAR_0x8004, 8
+	special HalunaSetUpTotem
 	setflag FLAG_SYS_CTRL_OBJ_DELETE
 	dowildbattle
 	clearflag FLAG_SYS_CTRL_OBJ_DELETE

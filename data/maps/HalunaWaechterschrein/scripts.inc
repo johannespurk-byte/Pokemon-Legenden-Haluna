@@ -17,6 +17,8 @@ HalunaWaechterschrein_EventScript_TapuKoko::
 	delay 40
 	waitmoncry
 	setwildbattle SPECIES_TAPU_KOKO, 70
+	setvar VAR_0x8004, 0
+	special HalunaScaleWildBattle   @ at least this level, else the highest of the party
 	setflag FLAG_SYS_CTRL_OBJ_DELETE
 	dowildbattle
 	clearflag FLAG_SYS_CTRL_OBJ_DELETE
@@ -39,6 +41,8 @@ HalunaWaechterschrein_EventScript_TapuLele::
 	delay 40
 	waitmoncry
 	setwildbattle SPECIES_TAPU_LELE, 70
+	setvar VAR_0x8004, 0
+	special HalunaScaleWildBattle   @ at least this level, else the highest of the party
 	setflag FLAG_SYS_CTRL_OBJ_DELETE
 	dowildbattle
 	clearflag FLAG_SYS_CTRL_OBJ_DELETE
@@ -61,6 +65,8 @@ HalunaWaechterschrein_EventScript_TapuBulu::
 	delay 40
 	waitmoncry
 	setwildbattle SPECIES_TAPU_BULU, 70
+	setvar VAR_0x8004, 0
+	special HalunaScaleWildBattle   @ at least this level, else the highest of the party
 	setflag FLAG_SYS_CTRL_OBJ_DELETE
 	dowildbattle
 	clearflag FLAG_SYS_CTRL_OBJ_DELETE
@@ -83,6 +89,8 @@ HalunaWaechterschrein_EventScript_TapuFini::
 	delay 40
 	waitmoncry
 	setwildbattle SPECIES_TAPU_FINI, 70
+	setvar VAR_0x8004, 0
+	special HalunaScaleWildBattle   @ at least this level, else the highest of the party
 	setflag FLAG_SYS_CTRL_OBJ_DELETE
 	dowildbattle
 	clearflag FLAG_SYS_CTRL_OBJ_DELETE

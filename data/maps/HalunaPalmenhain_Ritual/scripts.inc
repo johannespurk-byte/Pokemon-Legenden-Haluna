@@ -154,6 +154,8 @@ HalunaPalmenhain_Ritual_EventScript_Totem::
 	setflag FLAG_HALUNA_TOTEM_BATTLE
 	settotemboost B_POSITION_OPPONENT_LEFT, 0, 1, 0, 0, 1
 	setwildbattle SPECIES_ARAQUANID, 13
+	setvar VAR_0x8004, 1
+	special HalunaSetUpTotem
 	setflag FLAG_SYS_CTRL_OBJ_DELETE
 	dowildbattle
 	clearflag FLAG_SYS_CTRL_OBJ_DELETE

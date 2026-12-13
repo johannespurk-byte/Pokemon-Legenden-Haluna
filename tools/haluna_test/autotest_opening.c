@@ -100,7 +100,15 @@ u16 HalunaAutotest_Keys(u16 real)
                 keys = DPAD_DOWN;
             if (sT.langFrame >= 90 && sT.langFrame < 93)
                 keys = A_BUTTON;
-            if (sT.langFrame > 100)
+            if (sT.langFrame == 180)
+                ScreenDump("difficulty");
+            if (sT.langFrame >= 190 && sT.langFrame < 193)
+                keys = DPAD_DOWN;
+            if (sT.langFrame >= 210 && sT.langFrame < 213)
+                keys = A_BUTTON;
+            if (sT.langFrame == 230)
+                LOG("difficulty now %d (2 = hard)", gSaveBlock2Ptr->optionsDifficulty);
+            if (sT.langFrame > 240)
             {
                 sT.lang = 2;
                 LOG("language now %d", gSaveBlock2Ptr->optionsLanguage);

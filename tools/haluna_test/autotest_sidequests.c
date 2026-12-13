@@ -6,6 +6,11 @@
 // person that does not lead to the quest is found, too. At the end it opens the quest log.
 #include "global.h"
 #include "main.h"
+#include "battle.h"
+#include "battle_main.h"
+#include "constants/moves.h"
+#include "battle_setup.h"
+#include "constants/opponents.h"
 #include "event_data.h"
 #include "event_object_movement.h"
 #include "field_player_avatar.h"
@@ -40,15 +45,18 @@ struct Side
     u16 map; u8 x, y;          // the person
     u16 map2; u8 x2, y2;       // runaway Pokemon / receiver
     u16 species, item, count, reward, rewardCount, done, step;
+    u16 extra, extraCount, trainer, wild, level, bonus, won;   // the battle of the quest
 };
 #include "../tools/haluna_test/sidequests_table.h"
 
+static void Battle(const struct Side *q);
 enum { BOOT, WARP, ARRIVE, TALK, NEXT, PAD, DONE };
 enum { STAGE_ASK, STAGE_OTHER, STAGE_THANKS, STAGE_AGAIN, STAGE_COUNT };
 static EWRAM_DATA struct {
     u32 frame, t, quiet, hash;
     u16 before;
-    u8 mode, quest, stage, opened, problems, shot;
+    u8 mode, quest, stage, opened, problems, shot, fought, best;
+    u16 extraBefore;
 } sT = {0};
 
 static void Exit(u32 code)
@@ -142,9 +150,16 @@ static void Prepare(const struct Side *q)
 {
     ZeroPlayerPartyMons();
     ScriptGiveMon(SPECIES_MEWTWO, 50, ITEM_NONE);
+    {
+        u16 i, move = MOVE_THOUSAND_ARROWS, stat = 999;   // hits every type, also flying ones and Levitate
+        for (i = 0; i < MAX_MON_MOVES; i++)
+            SetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_MOVE1 + i, &move);
+        SetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_SPEED, &stat);
+    }
     if (sT.stage == STAGE_ASK)
     {
         FlagClear(q->done);
+        sT.fought = 0;
         if (q->kind == KIND_BRING && CheckBagHasItem(q->item, 1))
             RemoveBagItem(q->item, CountTotalItemQuantityInBag(q->item));
     }
@@ -155,7 +170,17 @@ static void Prepare(const struct Side *q)
         if (q->kind == KIND_BRING)
             AddBagItem(q->item, q->count);
     }
+    if (q->trainer || q->wild)   // two more, so that one critical hit does not lose the battle
+    {
+        u16 i, j, move = MOVE_THOUSAND_ARROWS;
+        ScriptGiveMon(SPECIES_SNORLAX, 50, ITEM_NONE);
+        ScriptGiveMon(SPECIES_METAGROSS, 50, ITEM_NONE);
+        for (j = 1; j < PARTY_SIZE && GetMonData(&gParties[B_TRAINER_PLAYER][j], MON_DATA_SPECIES); j++)
+            for (i = 0; i < MAX_MON_MOVES; i++)
+                SetMonData(&gParties[B_TRAINER_PLAYER][j], MON_DATA_MOVE1 + i, &move);
+    }
     sT.before = CountTotalItemQuantityInBag(q->reward);
+    sT.extraBefore = CountTotalItemQuantityInBag(q->extra);
 }
 
 static void Check(const struct Side *q)
@@ -173,6 +198,12 @@ static void Check(const struct Side *q)
         break;
     case STAGE_THANKS:
         Expect(got == q->rewardCount, q->key, "wrong reward");
+        if (q->extra)
+            Expect(CountTotalItemQuantityInBag(q->extra) - sT.extraBefore == q->extraCount, q->key, "wrong extra reward");
+        Expect(sT.fought == (q->trainer || q->wild), q->key, "battles");
+        if (q->trainer)
+            Expect(HasTrainerBeenFought(q->trainer), q->key, "trainer flag");
+        Expect(!FlagGet(FLAG_HALUNA_TOTEM_BATTLE), q->key, "totem flag left set");
         Expect(FlagGet(q->done), q->key, "not done");
         if (q->kind == KIND_BRING)
             Expect(CountTotalItemQuantityInBag(q->item) == (q->item == q->reward ? q->rewardCount : 0), q->key, "the items were not handed over");
@@ -181,6 +212,37 @@ static void Check(const struct Side *q)
         Expect(got == 0, q->key, "a second reward");
         LOG("  finished: %s", q->key);
         break;
+    }
+}
+
+// in the battle: check the enemy's level once, then keep it short
+static void Battle(const struct Side *q)
+{
+    u32 b;
+    static EWRAM_DATA bool8 sIn = FALSE;
+    if (!gMain.inBattle) { sIn = FALSE; return; }
+    if (gBattleMons[1].species == SPECIES_NONE || gBattleMons[1].maxHP == 0)
+        return;
+    if (!sIn)
+    {
+        struct Pokemon *foe = &gParties[B_TRAINER_OPPONENT_A][0];
+        u32 n = 0, level = GetMonData(foe, MON_DATA_LEVEL);
+        sIn = TRUE;
+        sT.fought++;
+        while (n < PARTY_SIZE && GetMonData(&foe[n], MON_DATA_SPECIES)) n++;
+        LOG("  battle: %d enemies, species %d level %d (party 50)", n, GetMonData(foe, MON_DATA_SPECIES), level);
+        if (q->wild)
+            Expect(GetMonData(foe, MON_DATA_SPECIES) == q->wild && level == max(q->level, 50 + q->bonus), q->key, "wrong wild Pokemon");
+    }
+    for (b = 0; b < gBattlersCount; b++)
+    {
+        if (b % 2 == 0)
+        {   // sturdy; a fainted one stays fainted, or the battle gets stuck
+            if (gBattleMons[b].hp != 0) gBattleMons[b].hp = gBattleMons[b].maxHP;
+            gBattleMons[b].pp[0] = 10;
+            gBattleMons[b].defense = gBattleMons[b].spDefense = gBattleMons[b].speed = gBattleMons[b].attack = 999;
+        }
+        else if (gBattleMons[b].hp > 1) gBattleMons[b].hp = 1;
     }
 }
 
@@ -254,13 +316,22 @@ u16 HalunaAutotest_Keys(u16 real)
 
     case TALK:
         LogText();
+        Battle(q);
+        if (sT.t == 12000 || sT.t == 12100) ScreenDump(Tag(q->key, sT.t == 12000 ? 6 : 7));   // a long talk: show why
+        if (gMain.inBattle && !sT.shot && sT.t % 64 == 0 && gBattleMons[1].maxHP) { sT.shot = 1; ScreenDump(Tag(q->key, 8)); }
         if (sT.t == 70 && sT.stage != STAGE_AGAIN)
             ScreenDump(Tag(q->key, sT.stage));
-        if (ScriptContext_IsEnabled() || ArePlayerFieldControlsLocked())
+        if (gMain.inBattle || gMain.callback2 != CB2_Overworld || ScriptContext_IsEnabled() || ArePlayerFieldControlsLocked())
         {
             sT.quiet = 0;
             keys = (sT.t > 75 && sT.t % 16 < 4) ? A_BUTTON : 0;
-            if (sT.t > 6000) { Expect(FALSE, q->key, "the talk does not end"); Exit(1); }
+            if (gMain.inBattle && gMain.callback2 != BattleMainCB2 && gBattleMons[1].maxHP && keys)
+            {   // party menu: B leaves it, after a fainted Pokemon the next one goes in
+                static const u16 sMenu[] = {B_BUTTON, B_BUTTON, DPAD_RIGHT, A_BUTTON, A_BUTTON, DPAD_DOWN, A_BUTTON, A_BUTTON};
+                keys = sMenu[(sT.t / 64) % ARRAY_COUNT(sMenu)];
+                if (sT.t % 64 >= 16) keys = 0;
+            }
+            if (sT.t > 25000) { Expect(FALSE, q->key, "the talk does not end"); Exit(1); }
             break;
         }
         if (++sT.quiet < 10)

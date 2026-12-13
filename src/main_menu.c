@@ -1,4 +1,5 @@
 #include "global.h"
+#include "haluna_difficulty.h"
 #include "haluna_lang.h"
 #include "trainer_pokemon_sprites.h"
 #include "bg.h"
@@ -225,6 +226,7 @@ static void NewGameBirchSpeech_ShowGenderMenu(void);
 static s8 NewGameBirchSpeech_ProcessGenderMenuInput(void);
 static void NewGameBirchSpeech_ClearGenderWindow(u8, u8);
 static void Task_NewGameBirchSpeech_WaitToShowLanguageMenu(u8);
+static void Task_NewGameBirchSpeech_WaitToShowDifficultyMenu(u8);
 static void Task_NewGameBirchSpeech_WhatsYourName(u8);
 static void Task_NewGameBirchSpeech_SlideOutOldGenderSprite(u8);
 static void Task_NewGameBirchSpeech_SlideInNewGenderSprite(u8);
@@ -488,6 +490,26 @@ static const u8 sText_LanguageGerman[] = _("DEUTSCH");
 static const struct MenuAction sMenuActions_Language[] = {
     {sText_LanguageEnglish, {NULL}},
     {sText_LanguageGerman, {NULL}}
+};
+
+// ... then the difficulty
+static const u8 sText_ChooseDifficulty[] = _("How strong should your opponents be?\nYou can change it in the OPTIONS.");
+static const u8 sText_DifficultyEasy[] = _("EASY");
+static const u8 sText_DifficultyNormal[] = _("NORMAL");
+static const u8 sText_DifficultyHard[] = _("HARD");
+static const struct MenuAction sMenuActions_Difficulty[] = {
+    {sText_DifficultyEasy, {NULL}},
+    {sText_DifficultyNormal, {NULL}},
+    {sText_DifficultyHard, {NULL}}
+};
+static const struct WindowTemplate sDifficultyWindow = {
+    .bg = 0,
+    .tilemapLeft = 3,
+    .tilemapTop = 5,
+    .width = 9,
+    .height = 6,
+    .paletteNum = 15,
+    .baseBlock = 0x8D,   // the space of the name window, which is not in use yet
 };
 
 static const struct MenuAction sMenuActions_Gender[] = {
@@ -1451,11 +1473,48 @@ static void Task_NewGameBirchSpeech_ChooseLanguage(u8 taskId)
         gSaveBlock2Ptr->optionsLanguage = choice;
         NewGameBirchSpeech_ClearGenderWindow(1, TRUE);
         NewGameBirchSpeech_ClearWindow(0);
+        StringExpandPlaceholders(gStringVar4, sText_ChooseDifficulty);
+        AddTextPrinterForMessage(TRUE);
+        gTasks[taskId].func = Task_NewGameBirchSpeech_WaitToShowDifficultyMenu;
+    }
+}
+
+#define tDifficultyWindowId data[15]
+static void Task_NewGameBirchSpeech_ChooseDifficulty(u8 taskId)
+{
+    s8 choice = Menu_ProcessInputNoWrap();
+
+    if (choice >= 0 && choice < (s32)ARRAY_COUNT(sMenuActions_Difficulty))
+    {
+        PlaySE(SE_SELECT);
+        gSaveBlock2Ptr->optionsDifficulty = HalunaDifficulty_FromRow(choice);
+        NewGameBirchSpeech_ClearGenderWindow(gTasks[taskId].tDifficultyWindowId, TRUE);
+        RemoveWindow(gTasks[taskId].tDifficultyWindowId);
+        NewGameBirchSpeech_ClearWindow(0);
         StringExpandPlaceholders(gStringVar4, gText_Birch_Welcome);
         AddTextPrinterForMessage(TRUE);
         gTasks[taskId].func = Task_NewGameBirchSpeech_ThisIsAPokemon;
     }
 }
+
+static void Task_NewGameBirchSpeech_WaitToShowDifficultyMenu(u8 taskId)
+{
+    if (!RunTextPrintersAndIsPrinter0Active())
+    {
+        u32 windowId = AddWindow(&sDifficultyWindow);
+
+        gTasks[taskId].tDifficultyWindowId = windowId;
+        DrawMainMenuWindowBorder(&sDifficultyWindow, 0xF3);
+        FillWindowPixelBuffer(windowId, PIXEL_FILL(1));
+        PrintMenuTable(windowId, ARRAY_COUNT(sMenuActions_Difficulty), sMenuActions_Difficulty);
+        // a new adventure starts on normal unless the options say otherwise
+        InitMenuInUpperLeftCornerNormal(windowId, ARRAY_COUNT(sMenuActions_Difficulty), HalunaDifficulty_ToRow(gSaveBlock2Ptr->optionsDifficulty));
+        PutWindowTilemap(windowId);
+        CopyWindowToVram(windowId, COPYWIN_FULL);
+        gTasks[taskId].func = Task_NewGameBirchSpeech_ChooseDifficulty;
+    }
+}
+#undef tDifficultyWindowId
 
 static void Task_NewGameBirchSpeech_WaitToShowLanguageMenu(u8 taskId)
 {

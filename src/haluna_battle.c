@@ -6,6 +6,7 @@
 //  - boss moments: island kings and queens, the Gipfelliga and Team Ebbe's bosses step in when
 //    their last Pokemon falls to half HP and the island (or the summit, or the tide) powers it up
 #include "global.h"
+#include "haluna_difficulty.h"
 #include "battle.h"
 #include "battle_scripts.h"
 #include "battle_setup.h"
@@ -44,6 +45,16 @@ u64 HalunaBattle_AdjustTrainerAiFlags(u64 flags)
     if (flags == 0)
         return 0;
     flags |= AI_FLAG_BASIC_TRAINER;
+    switch (HalunaDifficulty_Get())
+    {
+    case HALUNA_DIFFICULTY_EASY:   // plain trainers on every island, also the kings and the league
+        return flags & ~(AI_FLAG_OMNISCIENT | AI_FLAG_SMART_SWITCHING | AI_FLAG_SMART_MON_CHOICES | AI_FLAG_PREDICT_MOVE);
+    case HALUNA_DIFFICULTY_HARD:
+        badges += 3;
+        break;
+    default:
+        break;
+    }
     if (badges >= 2)
         flags |= AI_FLAG_HP_AWARE;
     if (badges >= 3)

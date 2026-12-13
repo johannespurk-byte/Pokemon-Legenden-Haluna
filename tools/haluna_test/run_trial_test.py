@@ -18,6 +18,9 @@ Run from the repository root:  python3 tools/haluna_test/run_trial_test.py
 ("--pilot scene" checks the battle scenes with depth: camera, moves, party menu, catch, evolution, doubles.)
 ("--pilot owe" checks wild Pokemon forms and overworld notice cries on Route 1.)
 ("--pilot boxes" checks the HALUNA box: sorting an old save, full boxes, the PC screen.)
+("--scaling" keeps the level scaling on in the trial test: totems and kings at their real levels.)
+("--difficulty easy" / "hard" plays the trial test on that difficulty, best with --scaling.)
+("--pilot nuzlocke" checks the nuzlocke rules: healing, items, boxes, catching, whiteout.)
 ("--pilot select" checks several items on SELECT: bag, field menu, full list.)
 ("--pilot balls" throws the four Haluna balls and checks the caught Pokemon are in them.)
 ("--pilot music" plays every piece of island_score.py; run that script first.)
@@ -44,8 +47,13 @@ def p(*a):
 def patch():
     if PILOT_NAME == "trial":
         patch_trial()
-    if PILOT_NAME in ("trial", "battle", "boss", "gimmick", "postgame", "pgquick"):
+    if PILOT_NAME in ("trial", "battle", "boss", "gimmick", "postgame", "pgquick") and "--scaling" not in sys.argv:
         no_level_scaling()
+    if "--difficulty" in sys.argv:
+        n = {"normal": 0, "easy": 1, "hard": 2}[sys.argv[sys.argv.index("--difficulty") + 1]]
+        c = open(p("include/config/level_scaling.h")).read()
+        i = c.rindex("#endif")
+        open(p("include/config/level_scaling.h"), "w").write(c[:i] + f"#define HALUNA_TEST_DIFFICULTY {n}\n\n" + c[i:])
     s = open(p("src/main.c")).read()
     a = "    u16 keyInput = REG_KEYINPUT ^ KEYS_MASK;\n"
     assert a in s

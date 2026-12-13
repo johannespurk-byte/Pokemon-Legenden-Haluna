@@ -152,8 +152,10 @@ HalunaFallhoehe_Ritual_EventScript_Totem::
 	delay 40
 	waitmoncry
 	setflag FLAG_HALUNA_TOTEM_BATTLE
-	settotemboost B_POSITION_OPPONENT_LEFT, 1, 0, 0, 0, 0
+	settotemboost B_POSITION_OPPONENT_LEFT, 2, 0, 0, 0, 0
 	setwildbattle SPECIES_BRAVIARY, 31
+	setvar VAR_0x8004, 4
+	special HalunaSetUpTotem
 	setflag FLAG_SYS_CTRL_OBJ_DELETE
 	dowildbattle
 	clearflag FLAG_SYS_CTRL_OBJ_DELETE

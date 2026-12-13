@@ -1,4 +1,6 @@
 #include "global.h"
+#include "haluna_nuzlocke.h"
+#include "haluna_difficulty.h"
 #include "data.h"
 #include "main.h"
 #include "battle.h"
@@ -401,6 +403,7 @@ static void DoStandardWildBattle(bool32 isDouble)
     LockPlayerFieldControls();
     FreezeObjectEvents();
     StopPlayerAvatar();
+    HalunaNuzlocke_StartWildBattle();
     gMain.savedCallback = CB2_EndWildBattle;
     gBattleTypeFlags = 0;
     if (IsNPCFollowerWildBattle())
@@ -700,6 +703,7 @@ static void CB2_EndWildBattle(void)
 {
     CpuFill16(0, (void *)(BG_PLTT), BG_PLTT_SIZE);
     ResetOamRange(0, 128);
+    HalunaNuzlocke_EndWildBattle();
 
     if (IsNPCFollowerWildBattle())
     {
@@ -2237,7 +2241,7 @@ void CreateNPCTrainerPartyFromTrainer(struct Pokemon *party, const struct Traine
             for (i = 0; i < monsCount; i++)
             {
                 const struct TrainerMon *trainerMon = &trainer->party[monIndices[i]];
-                scaledLevels[i] = CalculateScaledLevel(config, trainerMon->lvl);
+                scaledLevels[i] = HalunaDifficulty_AdjustLevel(CalculateScaledLevel(config, trainerMon->lvl));
                 scaledSpecies[i] = ValidateSpeciesForLevel(trainerMon->species, scaledLevels[i], config->manageEvolutions);
             }
             monsCount = SelectScaledTrainerParty(trainer, trainerId, monIndices, scaledLevels, scaledSpecies, monsCount);
@@ -2260,6 +2264,7 @@ void CreateNPCTrainerPartyFromTrainer(struct Pokemon *party, const struct Traine
             if (scaledMon.ev != NULL)
                 TryApplyScaledTrainerEVs(&party[i], scaledMon.ev, trainerId, scaledLevels[i]);
             CalculateMonStats(&party[i]);
+            HalunaDifficulty_AdjustTrainerMon(&party[i]);
             continue;
         }
 #endif

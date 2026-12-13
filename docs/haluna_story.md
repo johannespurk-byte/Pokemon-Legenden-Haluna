@@ -216,31 +216,42 @@ START im Insel-Pad, ein Tipp auf Rotom oder „Questlog“ im SELECT-Menü öffn
 - **Botengang:** Die Belohnung gibt es beim Empfänger.
 - Test: `python3 tools/haluna_test/run_trial_test.py --pilot sidequests` spielt alle Quests durch.
 
-| Ort | Quest | Aufgabe | Belohnung |
-|---|---|---|---|
-| Muschelbucht | Das Mädchen von nebenan | Zeig dem Mädchen im Nachbarhaus in MUSCHELBUCHT ein PEPPECK. | 5× Inselball |
-| Muschelbucht | Die vergessene Brotdose | Bring die Brotdose aus MUSCHELBUCHT zum Seemann in ASCHENTAL. | 5× Lavakeks |
-| Palmenhain | Opas Beerensaft | Bring drei SINELBEEREN in das Haus in PALMENHAIN. | Sanftglocke |
-| Aschental | Verirrt in der Asche | Finde das FUKANO des alten Mannes auf ROUTE 3 bei ASCHENTAL! | Holzkohle |
-| Aschental | Der Riese vom Krater | Zeig dem Jungen in ASCHENTAL ein TORTUNATOR. | Feuerstein |
-| Aschental | Die Messdaten | Bring die Messdaten aus ASCHENTAL in die Hafenhalle von STERNHAFEN. | 3× Sonderbonbon |
-| Thermalstadt | Bittere Medizin | Bring der Kräuterfrau in THERMALSTADT drei FRAGIABEEREN. | 3× Vitalkraut |
-| Thermalstadt | Die lebende Batterie | Zeig dem Mann in THERMALSTADT ein TOGEDEMARU. | Magnet |
-| Fallhöhe | Das laute Schlaflied | Finde das KRAWALLORO des alten Mannes auf ROUTE 5 bei FALLHÖHE! | Spitzer Schnabel |
-| Fallhöhe | Ein Seil für den Bruder | Bring das Seil aus FALLHÖHE zum Bruder in LIANENDORF. | Wundersaat |
-| Lianendorf | Frische Blumen | Zeig der alten Frau in LIANENDORF ein CURELEI. | Überreste |
-| Lianendorf | Eine Handvoll Sterne | Bring dem Mädchen im Baumhaus in LIANENDORF STERNENSTAUB. | Großlinse |
-| Dünenposten | Das Letzte der Karawane | Finde das alte PAMPULI der Karawane in der Wüste von ROUTE 7! | Pudersand |
-| Dünenposten | Schneller als jedes Auto | Zeig dem Mädchen in DÜNENPOSTEN ein KNATTOX. | Metallmantel |
-| Sternhafen | Der Sternenclub | Zeig dem Mädchen im Sternenclub von STERNHAFEN ein METENO. | 3× Sternenstück |
-| Sternhafen | Der Fang, der entkam | Bring dem Angler in STERNHAFEN drei TAUCHBÄLLE. | Scope-Linse |
-| Perlendorf | Immer zu zweit | Zeig dem Angler in PERLENDORF ein MAMOLIDA. | 2× Top-Beleber |
-| Perlendorf | Verliebt ins Meer | Finde das CORASONN der Frau am KORALLENRIFF! | Triperle |
-| Blütenhain | Futter für die Blumen | Bring dem Gärtner in BLÜTENHAIN drei PRUNUSBEEREN. | AP-Top |
-| Blütenhain | Die tanzende Blüte | Zeig der Tänzerin in BLÜTENHAIN ein HISUI-DRESSELLA. | Fähigkeiten-Kapsel |
-| Sternenatoll | Großvaters Drache | Zeig dem alten Mann auf dem STERNENATOLL ein SEEDRAKING. | 2× Silberkronkorken |
+Die Quests werden von Insel zu Insel schwerer:
+
+- **Früh (Muschelbucht, Palmenhain, Aschental):** ohne Kampf.
+- **Mitte (Thermalstadt bis Dünenposten):** einzelne wilde Gegner oder ein kleiner Trainerkampf.
+- **Spät (Sternhafen bis Sternenatoll):** Trainer mit drei bis fünf Pokémon und zwei verstärkte Riesen-Pokémon.
+- Gegner haben das Level deines stärksten Pokémon plus den Zuschlag in der Spalte „Kampf“, mindestens aber ein festes Level für den Ort (`fight=` in `sidequests.py`, Trainer in `src/data/level_scaling_rules.h`).
+- Wer verliert oder flieht, kann es wieder versuchen. Ein gewonnener Kampf kommt nicht noch einmal, auch wenn der Beutel voll war.
+- Die Kapu, die Legendären und die drei Inselwächter haben jetzt das Level deines stärksten Pokémon, mindestens 70 bzw. 75 (`HalunaScaleWildBattle`).
+
+| Ort | Quest | Aufgabe | Kampf | Belohnung |
+|---|---|---|---|---|
+| Muschelbucht | Das Mädchen von nebenan | Zeig dem Mädchen im Nachbarhaus in MUSCHELBUCHT ein PEPPECK. | – | 5× Inselball |
+| Muschelbucht | Die vergessene Brotdose | Bring die Brotdose aus MUSCHELBUCHT zum Seemann in ASCHENTAL. | – | 5× Lavakeks |
+| Palmenhain | Opas Beerensaft | Bring drei SINELBEEREN in das Haus in PALMENHAIN. | – | Sanftglocke |
+| Aschental | Verirrt in der Asche | Finde das FUKANO des alten Mannes auf ROUTE 3 bei ASCHENTAL! | – | Holzkohle |
+| Aschental | Der Riese vom Krater | Zeig dem Jungen in ASCHENTAL ein TORTUNATOR. | – | Feuerstein |
+| Aschental | Die Messdaten | Bring die Messdaten aus ASCHENTAL in die Hafenhalle von STERNHAFEN. | PIET, 3 Pokémon, +1 | 5× Sonderbonbon, Expertengurt |
+| Thermalstadt | Bittere Medizin | Bring der Kräuterfrau in THERMALSTADT drei FRAGIABEEREN. | – | 3× Vitalkraut |
+| Thermalstadt | Die lebende Batterie | Zeig dem Mann in THERMALSTADT ein TOGEDEMARU. | – | Magnet |
+| Fallhöhe | Das laute Schlaflied | Finde das KRAWALLORO des alten Mannes auf ROUTE 5 bei FALLHÖHE! | UHaFnir (wild) | Spitzer Schnabel, 2× Sonderbonbon |
+| Fallhöhe | Ein Seil für den Bruder | Bring das Seil aus FALLHÖHE zum Bruder in LIANENDORF. | Krawalloro (wild), +1 | Wundersaat, 2× Sonderbonbon |
+| Lianendorf | Frische Blumen | Zeig der alten Frau in LIANENDORF ein CURELEI. | – | Überreste |
+| Lianendorf | Eine Handvoll Sterne | Bring dem Mädchen im Baumhaus in LIANENDORF STERNENSTAUB. | – | Großlinse |
+| Dünenposten | Das Letzte der Karawane | Finde das alte PAMPULI der Karawane in der Wüste von ROUTE 7! | Rabigator (wild), +1 | Pudersand, 2× AP-Plus |
+| Dünenposten | Schneller als jedes Auto | Zeig dem Mädchen in DÜNENPOSTEN ein KNATTOX. | MILA, 2 Pokémon | Metallmantel, Nugget |
+| Sternhafen | Der Sternenclub | Zeig dem Mädchen im Sternenclub von STERNHAFEN ein METENO. | STELLA, 3 Pokémon, +1 | 3× Sternenstück, Kometstück |
+| Sternhafen | Der Fang, der entkam | Bring dem Angler in STERNHAFEN drei TAUCHBÄLLE. | Riesen-Apoquallyp, +3, verstärkt | Scope-Linse, Leben-Orb |
+| Perlendorf | Immer zu zweit | Zeig dem Angler in PERLENDORF ein MAMOLIDA. | – | 2× Top-Beleber |
+| Perlendorf | Verliebt ins Meer | Finde das CORASONN der Frau am KORALLENRIFF! | Riesen-Aggrostella, +3, verstärkt | Triperle, Silberkronkorken |
+| Blütenhain | Futter für die Blumen | Bring dem Gärtner in BLÜTENHAIN drei PRUNUSBEEREN. | – | AP-Top |
+| Blütenhain | Die tanzende Blüte | Zeig der Tänzerin in BLÜTENHAIN ein HISUI-DRESSELLA. | TAMIKA, 4 Pokémon, +2 | Fähigkeiten-Kapsel, Fähigkeiten-Pflaster |
+| Sternenatoll | Großvaters Drache | Zeig dem alten Mann auf dem STERNENATOLL ein SEEDRAKING. | KAIRO, 5 Drachen, +2 | 2× Silberkronkorken, Goldkronkorken |
 
 ![Nebenquests im Spiel und im Questlog](haluna_nebenquests.png)
+
+![Kämpfe in den Nebenquests](haluna_nebenquest_kaempfe.png)
 
 ### Rotom-Hinweise im Feld
 
@@ -398,7 +409,7 @@ Die früheren Sprechlaute (Plappern beim Text) und die Option „STIMMEN“ sind
 
 Die Inselprüfungen mit Captain, drei Prüfungs-Trainern, Tiki-Fackeln und Totem-Pokémon finden nicht mehr in den Arenen statt. Jede hat einen eigenen Ort auf der Insel (`tools/haluna_map/ritual_sites.py`, Karten `Haluna<Ort>_Ritual`). Zwei Tiki-Statuen markieren den Eingang.
 
-| Prüfung | Ort | Eingang | Totem (Level) |
+| Prüfung | Ort | Eingang | Totem (Mindestlevel) |
 |---|---|---|---|
 | Palmenhain | Lagune der Wellen | Route 1, Westen | Aranestro (13) |
 | Aschental | Aschenlichtung | Route 3, Süden | Colossand (19) |
@@ -417,7 +428,7 @@ So läuft eine Prüfung ab:
 4. In der Arena der Stadt wartet jetzt König oder Königin zur Großen Prüfung. Dafür gibt es das Siegel.
 
 - Vor der bestandenen Inselprüfung kämpfen König und Königin nicht. Sie und eine Helferfigur am Arena-Eingang sagen, wo der Prüfungsort liegt.
-- Die Totems sind etwas schwächer als früher (Level 13 bis 54 statt 15 bis 56), weil sie jetzt vor König oder Königin kommen.
+- Die Level in der Tabelle sind Mindestwerte. Totems haben das Level des stärksten eigenen Pokémon plus Zuschlag (siehe „Schwierigkeit der Prüfungen“).
 - Das Questlog hat je Insel zwei Aufgaben: „Prüfung“ und „Arena“. Rotoms Pfeil zeigt zum Eingang des Prüfungsorts.
 - Die Bauteile (Platz, Mosaik, Totempfahl, Tor, Statuen, Fackeln, Trittsteine) zeichnet `tools/haluna_map/ritual_art.py` in acht Themen. Nach `tools/haluna_ui/island_huts.py` muss dieses Skript erneut laufen.
 - Alte Spielstände: Eine bestandene Prüfung bleibt bestanden. Wer nur König oder Königin besiegt hatte, holt das Totem am Prüfungsort nach und bekommt das Siegel dann in der Arena.
@@ -429,6 +440,57 @@ So läuft eine Prüfung ab:
 ### Sternhafen aufgeräumt
 
 Am Ostrand von Sternhafen waren Gebäude und Boote zerstückelt, weil dort schon das Tileset von Route 8 gilt. Hafenhalle, Arena, Marktzelte und Segelboote stehen jetzt weiter westlich. Im Osten liegt ein kleiner Strand, von dem man nach Route 8 surft.
+
+### Schwierigkeit der Prüfungen
+
+| Insel | Totem | Zuschlag | Aura | Item des Totems | König/-in über dem Levellimit |
+|---|---|---|---|---|---|
+| 1 Palmenhain | Aranestro | – | VERT +1, SP. VERT +1 | Sinelbeere | – |
+| 2 Aschental | Colossand | +1 | VERT +1 | Tsitrubeere | +1 |
+| 3 Thermalstadt | Amfira | +1 | SP. VERT +2 | Tsitrubeere | +1 |
+| 4 Fallhöhe | Washakwil | +2 | ANGR +2 | Tsitrubeere | +2 |
+| 5 Lianendorf | Mantidea | +2 | ANGR +2, VERT +2 | Überreste | +2 |
+| 6 Dünenposten | Humanolith | +2 | VERT +2 | Schwächenschutz | +2 |
+| 7 Sternhafen | Guardevoir | +3 | SP. ANGR +2, SP. VERT +2 | Überreste | +3 |
+| 8 Perlendorf | Mimigma | +3 | ANGR, VERT, INIT je +1 | Leben-Orb | +3 |
+
+- **Totems** (`src/haluna_totem.c`): vier ausgewählte Attacken, ein Item, perfekte IVs und KP-EVs, die mit jeder Insel wachsen. Sie wählen ihre Attacken wie ein Trainer statt zufällig.
+- **Könige und Königinnen** (`tools/haluna_gyms/trainers.py`): Alle sechs Pokémon tragen ein Item, haben perfekte IVs und mit jeder Insel mehr EVs. Ab der vierten Insel haben sie drei statt zwei Heilitems.
+- **Prüfungstrainer:** ab der dritten Insel vier statt drei Pokémon, höhere IVs, eine bessere KI und eine Beere beim letzten Pokémon.
+- Test mit echten Leveln: `python3 tools/haluna_test/run_trial_test.py --scaling`
+
+## Schwierigkeitsgrad
+
+Vor der Rede des Professors wählt man Leicht, Normal oder Schwer. In den Optionen lässt sich das jederzeit ändern. Ältere Spielstände stehen auf Normal.
+
+![Auswahl des Schwierigkeitsgrads im neuen Spiel](haluna_schwierigkeit.png)
+
+| | Leicht | Normal | Schwer |
+|---|---|---|---|
+| Level der Trainer, Totems, Quest-Gegner und Legendären | 1 bis 7 niedriger | wie bisher | ab Level 10: 1 bis 6 höher |
+| Verhalten der Gegner | einfach, auch bei Königen und Liga | wird mit jedem Siegel klüger | drei Siegel weiter als normal |
+| Heilitems der Gegner | keine | wie bisher | wie bisher |
+| Werte der Trainer-Pokémon | wie bisher | wie bisher | perfekte IVs |
+| Aura der Totems | höchstens +1 | wie in der Tabelle oben | je eine Stufe mehr |
+| Preisgeld | wie bisher | wie bisher | +50 % |
+
+- Gewöhnliche wilde Pokémon, das Levellimit und die Belohnungen der Quests sind überall gleich.
+- Code: `src/haluna_difficulty.c`, Auswahl in `src/main_menu.c` und `src/option_menu.c`.
+- Test: `python3 tools/haluna_test/run_trial_test.py --scaling --difficulty easy` (oder `hard`)
+
+## Nuzlocke-Modus
+
+In den Optionen an- und abschaltbar, anstelle des früheren Tastenmodus. Ohne Auswahl ist er aus.
+
+![Optionen mit Schwierigkeitsgrad und Nuzlocke-Modus](haluna_optionen.png)
+
+- Ein besiegtes Pokémon bleibt besiegt. POKéMON-CENTER, Poké-Phiole, Boxen, Beleber und Sonderbonbons helfen ihm nicht mehr.
+- In jedem Gebiet darf nur das erste wilde Pokémon gefangen werden. Ohne Bälle im Beutel wird kein Gebiet verbraucht.
+- Schon gefangene Arten lassen sich nicht noch einmal fangen, verbrauchen das Gebiet aber auch nicht.
+- Schillernde Pokémon, Legendäre und Quest-Pokémon sind immer fangbar.
+- Ist das ganze Team besiegt, endet die Herausforderung: Der Modus schaltet sich aus, das Team wird geheilt und die Reise geht normal weiter.
+- Im Kampfbaum geht kein Pokémon verloren.
+- Code: `src/haluna_nuzlocke.c`. Test: `python3 tools/haluna_test/run_trial_test.py --pilot nuzlocke`
 
 ## Arenen der Inselprüfungen
 

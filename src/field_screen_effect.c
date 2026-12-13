@@ -1,4 +1,5 @@
 #include "global.h"
+#include "haluna_nuzlocke.h"
 #include "cable_club.h"
 #include "event_data.h"
 #include "fieldmap.h"
@@ -61,6 +62,7 @@ static void UpdateStairsMovement(s16, s16, s16*, s16*, s16*);
 static void Task_StairWarp(u8);
 static void ForceStairsMovement(u32, s16*, s16*);
 
+static const u8 sText_NuzlockeOver[] = _("Your whole team has fainted…\nThe NUZLOCKE challenge is over.\nThe journey goes on without its rules.\p");
 static const u8 sText_PlayerScurriedToCenter[] = _("{PLAYER} scurried to a POKéMON CENTER,\nprotecting the exhausted and fainted\nPOKéMON from further harm…\p");
 static const u8 sText_PlayerScurriedBackHome[] = _("{PLAYER} scurried back home, protecting\nthe exhausted and fainted POKéMON from\nfurther harm…\p");
 static const u8 sText_PlayerRegroupCenter[] = _("{PLAYER} scurried to a POKéMON CENTER,\nto regroup and reconsider the battle\nstrategy…\p");
@@ -1413,6 +1415,8 @@ static const u8 *GenerateRecoveryMessage(u8 taskId)
     bool32 forfeitTrainer = DidPlayerForfeitNormalTrainerBattle();
     bool32 destinationIsPlayersHouse = (gTasks[taskId].tIsPlayerHouse == TRUE);
 
+    if (HalunaNuzlocke_HasJustEnded())
+        return sText_NuzlockeOver;
     if (forfeitTrainer && destinationIsPlayersHouse)
         return sText_PlayerRegroupHome;
     else if (forfeitTrainer && !destinationIsPlayersHouse)

@@ -567,6 +567,9 @@ def split_trial(B, arena, text, torch_ids):
 {A}_Text_TorchBurning:
 {lines(f"The tiki torch burns with the fire of|the {cfg['en']}.")}"""
 
+    # a single boosted stat gets +2 from the 3rd trial on, two stats from the 5th (texts name the stats only)
+    single = sum(1 for v in aura if v)
+    aura = [v * 2 if (single == 1 and n >= 3) or (single == 2 and n >= 5) else v for v in aura]
     boost = ", ".join(str(v) for v in aura)
     stats = [B.STAT_NAMES[i] for i, v in enumerate(aura) if v]
     aura_txt = stats[0] if len(stats) == 1 else ", ".join(stats[:-1]) + " and " + stats[-1]
@@ -701,6 +704,8 @@ def split_trial(B, arena, text, torch_ids):
 	setflag FLAG_HALUNA_TOTEM_BATTLE
 	settotemboost B_POSITION_OPPONENT_LEFT, {boost}
 	setwildbattle SPECIES_{species}, {level}
+	setvar VAR_0x8004, {n}
+	special HalunaSetUpTotem
 	setflag FLAG_SYS_CTRL_OBJ_DELETE
 	dowildbattle
 	clearflag FLAG_SYS_CTRL_OBJ_DELETE

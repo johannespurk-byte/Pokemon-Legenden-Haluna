@@ -270,7 +270,7 @@
 #define VAR_HALUNA_TREE_BEST                             0x40F8 // Haluna: Battle Tree best streak
 #define VAR_HALUNA_TREE_BP                               0x40F9 // Haluna: Battle Points
 #define VAR_HALUNA_DEX_REWARDS                           0x40FA // Haluna: catch goal rewards from Professor Marino
-#define VAR_UNUSED_0x40FB                                0x40FB // Unused Var
+#define VAR_HALUNA_NUZLOCKE_LOST                         0x40FB // Haluna nuzlocke: party slots (bits) that may not be healed
 #define VAR_UNUSED_0x40FC                                0x40FC // Unused Var
 #define VAR_UNUSED_0x40FD                                0x40FD // Unused Var
 #define VAR_UNUSED_0x40FE                                0x40FE // Unused Var

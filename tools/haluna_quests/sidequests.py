@@ -5,6 +5,7 @@ Side quests of the island people (Pokemon Legenden Haluna).
 Writes
   data/scripts/haluna_sidequests.inc     all scripts and English texts
   tools/haluna_lang/de/sidequests.txt    the German texts
+  src/data/trainers.party                the trainers of the quests with a battle
 and patches in place (re-running is safe)
   the scripts.inc of the people: their script jumps to the quest, the old line stays as small talk
   for afterwards,
@@ -20,11 +21,16 @@ Kinds:
   lost    find a runaway Pokemon on a map and report back
   parcel  carry something to another person, who gives the reward
 
+The quests get harder from island to island: none of the first three towns has a battle, the middle
+ones have a wild Pokemon or two on the party's level, the late ones bosses with a bonus (fight=...,
+levels of the trainers in src/data/level_scaling_rules.h). Quests with a battle have an extra reward.
+
 Run from the repository root:  python3 tools/haluna_quests/sidequests.py   (then quests.py)
 """
 import json
 import os
 import re
+import sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 ANCHOR = '\t.include "data/scripts/haluna_dexgoals.inc"\n'
@@ -100,7 +106,7 @@ QUESTS = [
       ("Whoa! It's even cooler than Dad said!\\pYou can have my glowing stone for that!",
        "Boah! Das ist ja noch cooler, als Papa gesagt hat!\\pDafür bekommst du meinen glühenden Stein!"),
       species="TURTONATOR"),
-    Q("TREMORS", "parcel", ("Aschental_House2", "Npc1"), ("RARE_CANDY", 3),
+    Q("TREMORS", "parcel", ("Aschental_House2", "Npc1"), ("RARE_CANDY", 5),
       ("Tremor readings", "Die Messdaten"),
       ("Take the readings from ASHVALE to the shipyard in STARHAVEN.",
        "Bring die Messdaten aus ASCHENTAL in die Hafenhalle von STERNHAFEN."),
@@ -108,10 +114,16 @@ QUESTS = [
        "\\pWould you take them along?",
        "Ich messe die Beben des Vulkans. Mein Kollege in der Hafenhalle von STERNHAFEN braucht die Daten für das neue Schiff."
        "\\pNimmst du sie mit?"),
-      ("The readings from ASHVALE! Now we know how strong the mast has to be.\\pYou've earned a proper reward!",
-       "Die Messdaten aus ASCHENTAL! Jetzt wissen wir, wie stark der Mast sein muss."
+      ("That spy won't be back! Now we know how strong the mast has to be.\\pYou've earned a proper reward!",
+       "Der Spion kommt nicht wieder! Jetzt wissen wir, wie stark der Mast sein muss."
        "\\pDu hast dir eine ordentliche Belohnung verdient!"),
-      to=("Sternhafen_Hafenhalle", "Npc1"), parcel=("the readings", "die Messdaten")),
+      to=("Sternhafen_Hafenhalle", "Npc1"), parcel=("the readings", "die Messdaten"),
+      extra=("EXPERT_BELT", 1),
+      fight=dict(trainer="TRAINER_RACHEL", party=("PIET", "Sailor", "Sailor", "Male", "Male",
+                                                    [("Krookodile", 48), ("Grimmsnarl", 49), ("Toxapex", 50, "Sitrus Berry")]), iv=20,
+                 text=("The readings from ASHVALE? At last!\\pPIET: Not so fast! My shipyard needs those!\\pA sailor blocks your way. Will you fight him now?",
+                       "Die Messdaten aus ASCHENTAL? Endlich!\\pPIET: Nicht so schnell! Die braucht meine Werft!\\pEin Seemann versperrt dir den Weg. Willst du jetzt gegen ihn kämpfen?"),
+                 lose=("Man overboard…", "Mann über Bord…"))),
     Q("HERBS", "bring", ("Thermalstadt_House1", "Npc1"), ("REVIVAL_HERB", 3),
       ("Bitter medicine", "Bittere Medizin"),
       ("Bring three RAWST BERRIES to the herbalist in THERMAL CITY.",
@@ -143,7 +155,11 @@ QUESTS = [
        "\\pEs ist sicher unten auf ROUTE 5. Suchst du es?"),
       ("KRAAAH! Ah, what a lovely noise! Now I'll sleep like a Snorlax.\\pIt dropped this for you!",
        "KRAAAH! Ah, was für ein schöner Lärm! Jetzt schlafe ich wie ein Relaxo.\\pDas hier hat es für dich fallen gelassen!"),
-      species="SQUAWKABILLY", at=("ROUTE_5", "Route5", 10, 11), name=("Squawkabilly", "Krawalloro")),
+      species="SQUAWKABILLY", at=("ROUTE_5", "Route5", 10, 11), name=("Squawkabilly", "Krawalloro"),
+      extra=("RARE_CANDY", 2),
+      fight=dict(wild="NOIVERN", level=32,
+                 text=("But a wild Noivern is screeching at it! They're having a shouting match!\\pThe Noivern turns on you!",
+                       "Aber ein wildes UHaFnir kreischt es an! Die beiden brüllen um die Wette!\\pDas UHaFnir geht auf dich los!"))),
     Q("ROPE", "parcel", ("Fallhoehe_House2", "Npc1"), ("MIRACLE_SEED", 1),
       ("A rope for my brother", "Ein Seil für den Bruder"),
       ("Take the rope from FALLTOP to the brother in VINEVILLE.",
@@ -151,11 +167,15 @@ QUESTS = [
       ("My brother climbs the vines in VINEVILLE every day. Without a rope! I'm so worried!\\pWill you take him this one?",
        "Mein Bruder klettert in LIANENDORF jeden Tag an den Lianen. Ohne Seil! Ich mache mir solche Sorgen!"
        "\\pBringst du ihm dieses hier?"),
-      ("A rope from my sister? She worries too much… But a Squawkabilly just stole my old one!"
+      ("You drove it off! It had already stolen my old rope. My sister was right to worry…"
        "\\pI found this seed way up high. It's yours!",
-       "Ein Seil von meiner Schwester? Sie macht sich zu viele Sorgen… Aber ein Krawalloro hat mir gerade mein altes geklaut!"
+       "Du hast es verjagt! Mein altes Seil hatte es schon geklaut. Meine Schwester macht sich wohl zu Recht Sorgen…"
        "\\pDiesen Samen habe ich ganz weit oben gefunden. Er gehört dir!"),
-      to=("Lianendorf_House2", "Npc1"), parcel=("the rope", "das Seil")),
+      to=("Lianendorf_House2", "Npc1"), parcel=("the rope", "das Seil"),
+      extra=("RARE_CANDY", 2),
+      fight=dict(wild="SQUAWKABILLY", level=37, bonus=1,
+                 text=("A rope from my sister? Just in time! That cheeky Squawkabilly… Watch out, it wants this one, too!",
+                       "Ein Seil von meiner Schwester? Wie gerufen! Dieses freche Krawalloro… Pass auf, es will auch dieses klauen!"))),
     Q("COMFEY", "show", ("Lianendorf_House1", "Npc1"), ("LEFTOVERS", 1),
       ("Fresh flowers", "Frische Blumen"),
       ("Show the old woman in VINEVILLE a COMFEY.", "Zeig der alten Frau in LIANENDORF ein CURELEI."),
@@ -187,7 +207,11 @@ QUESTS = [
        "\\pDiesmal kam es nicht zurück. Such bitte auf ROUTE 7!"),
       ("My faithful friend is back! It's covered in sand from ears to hooves.\\pHere, the finest sand of the desert!",
        "Mein treuer Freund ist wieder da! Voller Sand, von den Ohren bis zu den Hufen.\\pHier, der feinste Sand der Wüste!"),
-      species="MUDBRAY", at=("ROUTE_7", "Route7", 24, 18), name=("Mudbray", "Pampuli")),
+      species="MUDBRAY", at=("ROUTE_7", "Route7", 24, 18), name=("Mudbray", "Pampuli"),
+      extra=("PP_UP", 2),
+      fight=dict(wild="KROOKODILE", level=42, bonus=1,
+                 text=("It doesn't dare to move. A wild Krookodile is lurking in the sand!\\pIt jumps out at you!",
+                       "Es traut sich nicht vom Fleck. Im Sand lauert ein wildes Rabigator!\\pEs springt auf dich zu!"))),
     Q("VAROOM", "show", ("Duenenposten_House2", "Npc1"), ("METAL_COAT", 1),
       ("Faster than any car", "Schneller als jedes Auto"),
       ("Show the girl in DUNE POST a VAROOM.", "Zeig dem Mädchen in DÜNENPOSTEN ein KNATTOX."),
@@ -197,7 +221,12 @@ QUESTS = [
        "\\pIm GLUTKRATER gibt es welche. Bring mir eins als Beweis!"),
       ("Vroom, vroom! I knew it! Now they have to believe me!\\pThis part fell off. It doesn't seem to need it!",
        "Brumm, brumm! Ich wusste es! Jetzt müssen mir alle glauben!\\pDas Teil hier ist abgefallen. Es braucht das wohl nicht!"),
-      species="VAROOM"),
+      species="VAROOM",
+      extra=("NUGGET", 1),
+      fight=dict(trainer="TRAINER_DEVAN", party=("MILA", "Lass", "Lass", "Female", "Girl", [("Rapidash", 42), ("Boltund", 43)]), iv=15,
+                 text=("A Varoom! But is it really that fast? I have the fastest Pokémon in DUNE POST!\\pReady for a battle?",
+                       "Ein Knattox! Aber ist es wirklich so schnell? Ich habe die schnellsten Pokémon in DÜNENPOSTEN!\\pBereit für einen Kampf?"),
+                 lose=("You left me in the dust!", "Du hast mich abgehängt!"))),
     Q("MINIOR", "show", ("Sternhafen_House1", "Npc2"), ("STAR_PIECE", 3),
       ("The Star Club", "Der Sternenclub"),
       ("Show the girl in the Star Club of STARHAVEN a MINIOR.",
@@ -208,7 +237,13 @@ QUESTS = [
        "\\pHast du ein Meteno, das ich ansehen darf?"),
       ("It's beautiful! I'll draw it in our star book right away.\\pThe Star Club thanks you!",
        "Ist das schön! Das male ich sofort in unser Sternenbuch.\\pDer Sternenclub bedankt sich!"),
-      species="MINIOR"),
+      species="MINIOR",
+      extra=("COMET_SHARD", 1),
+      fight=dict(trainer="TRAINER_MELINA", party=("STELLA", "Psychic", "Psychic F", "Female", "Female",
+                                                    [("Lunatone", 48), ("Solrock", 48), ("Clefable", 50, "Sitrus Berry")]), iv=20,
+                 text=("A Minior! Only members of the Star Club may enter it in our book. And for that you have to beat me!\\pAre you ready?",
+                       "Ein Meteno! Aber nur Mitglieder dürfen es in unser Sternenbuch eintragen. Dafür musst du mich besiegen!\\pBist du bereit?"),
+                 lose=("You shine brighter than me!", "Du strahlst heller als ich!"))),
     Q("BALLS", "bring", ("Sternhafen_House2", "Npc1"), ("SCOPE_LENS", 1),
       ("The one that got away", "Der Fang, der entkam"),
       ("Bring three DIVE BALLS to the fisherman in STARHAVEN.",
@@ -217,11 +252,17 @@ QUESTS = [
        "\\pWith three Dive Balls I'd get it. Can you help me out?",
        "Im Hafen schwimmt ein riesiges Quabbel. Es hat schon alle meine Pokébälle verschluckt!"
        "\\pMit drei Tauchbällen würde ich es kriegen. Hilfst du mir aus?"),
-      ("Off to the pier… One, two, three… and gone. It swallowed those, too!"
-       "\\pOh well. You have my lens. I'll stick to fishing!",
-       "Ab zum Steg… Eins, zwei, drei… und weg. Die hat es auch verschluckt!"
-       "\\pNa ja. Nimm du meine Linse. Ich bleibe beim Angeln!"),
-      item=("DIVE_BALL", 3)),
+      ("What a monster! And you stood up to it! I'd have jumped into the harbor!"
+       "\\pYou have my lens. I'll stick to small fish!",
+       "Was für ein Brocken! Und du hast ihm die Stirn geboten! Ich wäre ins Hafenbecken gesprungen!"
+       "\\pNimm du meine Linse. Ich bleibe bei kleinen Fischen!"),
+      item=("DIVE_BALL", 3),
+      extra=("LIFE_ORB", 1),
+      fight=dict(wild="JELLICENT", level=50, bonus=3, boost="0, 1, 0, 1, 1", item="LEFTOVERS",
+                 text=("Off to the pier… One, two, three… and gone. It swallowed those, too!"
+                       "\\pWait… the water is bubbling! That's no Frillish anymore. It's a giant JELLICENT!",
+                       "Ab zum Steg… Eins, zwei, drei… und weg. Die hat es auch verschluckt!"
+                       "\\pMoment… das Wasser brodelt! Das ist kein Quabbel mehr. Das ist ein riesiges APOQUALLYP!"))),
     Q("ALOMOMOLA", "show", ("Perlendorf_House1", "Npc1"), ("MAX_REVIVE", 2),
       ("Always in pairs", "Immer zu zweit"),
       ("Show the fisherman in PEARLTON an ALOMOMOLA.", "Zeig dem Angler in PERLENDORF ein MAMOLIDA."),
@@ -241,7 +282,11 @@ QUESTS = [
        "Es ist wieder da! Und es hat Perlen mitgebracht. Jetzt hat es eben zwei Zuhause!\\pNimm bitte welche!"),
       species="CORSOLA", at=("KORALLENRIFF", "Korallenriff", 28, 6), name=("Corsola", "Corasonn"),
       after=("My Corsola visits the reef every morning. And every evening it comes home!",
-             "Mein Corasonn besucht jeden Morgen das Riff. Und jeden Abend kommt es nach Hause!")),
+             "Mein Corasonn besucht jeden Morgen das Riff. Und jeden Abend kommt es nach Hause!"),
+      extra=("BOTTLE_CAP", 1),
+      fight=dict(wild="TOXAPEX", level=52, bonus=3, boost="1, 0, 0, 0, 1", item="BLACK_SLUDGE",
+                 text=("It's hiding behind a rock. A huge Toxapex is hunting it!\\pIt raises its spikes and attacks!",
+                       "Es versteckt sich hinter einem Felsen. Ein riesiges Aggrostella macht Jagd auf es!\\pEs stellt die Stacheln auf und greift an!"))),
     Q("FLOWERS", "bring", ("Bluetenhain_House1", "Npc1"), ("PP_MAX", 1),
       ("Food for the flowers", "Futter für die Blumen"),
       ("Bring three LUM BERRIES to the gardener in BLOOMGROVE.",
@@ -263,7 +308,13 @@ QUESTS = [
        "\\pBringst du mal eins mit?"),
       ("One, two, spin! Now I get it! It's all in the toes!\\pThank you for the lesson!",
        "Eins, zwei, drehen! Jetzt hab ich's! Es kommt auf die Zehen an!\\pDanke für die Tanzstunde!"),
-      species="LILLIGANT_HISUI"),
+      species="LILLIGANT_HISUI",
+      extra=("ABILITY_PATCH", 1),
+      fight=dict(trainer="TRAINER_MAKAYLA", party=("TAMIKA", "Beauty", "Beauty", "Female", "Female",
+                                                     [("Oricorio", 55), ("Ludicolo", 55), ("Lilligant", 56), ("Tsareena", 57, "Sitrus Berry")]), iv=25,
+                 text=("A Hisuian Lilligant! A dance is like a battle: you only learn it by doing it!\\pMay I have this dance?",
+                       "Ein Hisui-Dressella! Ein Tanz ist wie ein Kampf: Man lernt ihn nur, wenn man ihn wagt!\\pDarf ich bitten?"),
+                 lose=("What a finale!", "Was für ein Finale!"))),
     Q("KINGDRA", "show", ("Sternenatoll_House1", "Npc1"), ("BOTTLE_CAP", 2),
       ("Grandfather's dragon", "Großvaters Drache"),
       ("Show the old man on STAR ATOLL a KINGDRA.", "Zeig dem alten Mann auf dem STERNENATOLL ein SEEDRAKING."),
@@ -273,12 +324,23 @@ QUESTS = [
        "\\pIch glaube, es war ein Seedraking. Ich würde so gern mal eins sehen!"),
       ("That's exactly how he described it! So the story was true!\\pHe left these to me. Now they're yours!",
        "Genau so hat er es beschrieben! Dann ist die Geschichte also wahr!\\pDie hier sind von ihm. Jetzt gehören sie dir!"),
-      species="KINGDRA"),
+      species="KINGDRA",
+      extra=("GOLD_BOTTLE_CAP", 1),
+      fight=dict(trainer="TRAINER_CALLIE", party=("KAIRO", "Expert", "Expert M", "Male", "Male",
+                                                    [("Dragalge", 60), ("Druddigon", 60), ("Altaria", 61), ("Dragonite", 62),
+                                                     ("Kingdra", 63, "Sitrus Berry")]), iv=31, ai="Smart Trainer", items=["Full Restore"],
+                 text=("A Kingdra! My old heart is racing! I was once the dragon master of these islands, like my grandfather."
+                       "\\pOne last battle, with everything we have. Are you ready?",
+                       "Ein Seedraking! Mein altes Herz klopft! Ich war einst der Drachenmeister dieser Inseln, wie mein Großvater."
+                       "\\pEin letzter Kampf, mit allem, was wir haben. Bist du bereit?"),
+                 lose=("The dragons have found their new master!", "Die Drachen haben ihren neuen Meister gefunden!"))),
 ]
 
 COMMON = {
     "Full": ("Oh, your BAG is full! Come back when you have some room.",
              "Oh, dein BEUTEL ist voll! Komm wieder, wenn du Platz hast."),
+    "FoeStays": ("It's still around… Come back when you're ready for it!",
+                 "Es ist noch da… Komm wieder, wenn du bereit dafür bist!"),
     "Give": ("Do you want to hand it over?", "Möchtest du das abgeben?"),
 }
 
@@ -312,8 +374,53 @@ def step_flag(q):
     return done_flag(q) + ("_FOUND" if q["kind"] == "lost" else "_PARCEL")
 
 
+def won_flag(q):
+    """a wild battle on delivery is won (a lost Pokemon has its FOUND flag, trainers have their own)"""
+    f = q.get("fight", {})
+    return done_flag(q) + "_WON" if "wild" in f and q["kind"] != "lost" else None
+
+
+def fight(q, name):
+    """script part: the battle of the quest; goes on behind it only when it is won"""
+    f = q.get("fight")
+    if not f:
+        return ""
+    if "trainer" in f:
+        return (f"\tgoto_if_defeated {f['trainer']}, {name}_Won\n"
+                f"\tmsgbox {name}_Text_Fight, MSGBOX_YESNO\n\tgoto_if_eq VAR_RESULT, NO, HalunaSide_End\n"
+                f"\ttrainerbattle_no_intro {f['trainer']}, {name}_Text_Lose\n{name}_Won:\n")
+    won = won_flag(q)
+    boost, item = f.get("boost"), f.get("item")
+    return ((f"\tgoto_if_set {won}, {name}_Won\n" if won else "")
+            + f"\tmsgbox {name}_Text_Fight, MSGBOX_DEFAULT\n\tclosemessage\n"
+            f"\tplaymoncry SPECIES_{f['wild']}, CRY_MODE_ENCOUNTER\n\tdelay 40\n\twaitmoncry\n"
+            + (f"\tsetflag FLAG_HALUNA_TOTEM_BATTLE\n\tsettotemboost B_POSITION_OPPONENT_LEFT, {boost}\n" if boost else "")
+            + f"\tsetwildbattle SPECIES_{f['wild']}, {f['level']}" + (f", ITEM_{item}" if item else "") + "\n"
+            f"\tsetvar VAR_0x8004, {f.get('bonus', 0)}\n\tspecial HalunaScaleWildBattle\n"
+            "\tsetflag FLAG_SYS_CTRL_OBJ_DELETE\n\tdowildbattle\n\tclearflag FLAG_SYS_CTRL_OBJ_DELETE\n"
+            + ("\tclearflag FLAG_HALUNA_TOTEM_BATTLE\n" if boost else "")
+            + "\tspecialvar VAR_RESULT, GetBattleOutcome\n"
+            "\tgoto_if_eq VAR_RESULT, B_OUTCOME_RAN, HalunaSide_FoeStays\n"
+            "\tgoto_if_eq VAR_RESULT, B_OUTCOME_PLAYER_TELEPORTED, HalunaSide_FoeStays\n"
+            + (f"\tsetflag {won}\n{name}_Won:\n" if won else ""))
+
+
+def write_trainers():
+    sys.path.insert(0, os.path.join(ROOT, "tools", "haluna_gyms"))
+    import trainers as gym
+    keep = dict(gym.TRAINERS)
+    gym.TRAINERS.clear()
+    for q in QUESTS:
+        f = q.get("fight", {})
+        if "trainer" in f:
+            gym.TRAINERS[f["trainer"]] = gym.trainer(*f["party"], items=f.get("items"), ai=f.get("ai", "Basic Trainer"), iv=f["iv"])
+    gym.main()
+    gym.TRAINERS.clear()
+    gym.TRAINERS.update(keep)
+
+
 def flags():
-    return [done_flag(q) for q in QUESTS] + [step_flag(q) for q in QUESTS if q["kind"] in ("lost", "parcel")]
+    return [won_flag(q) for q in QUESTS if won_flag(q)] + [done_flag(q) for q in QUESTS] + [step_flag(q) for q in QUESTS if q["kind"] in ("lost", "parcel")]
 
 
 def label(q):
@@ -331,6 +438,7 @@ def small_talk(who):
 def scripts():
     out = ["@ Generated by tools/haluna_quests/sidequests.py - do not edit by hand.\n\n"
            "HalunaSide_Full:\n\tmsgbox HalunaSide_Text_Full, MSGBOX_DEFAULT\n\trelease\n\tend\n\n"
+           "HalunaSide_FoeStays:\n\tmsgbox HalunaSide_Text_FoeStays, MSGBOX_DEFAULT\n\trelease\n\tend\n\n"
            "HalunaSide_End:\n\trelease\n\tend\n\n"]
     texts = [(f"HalunaSide_Text_{k}", *v) for k, v in COMMON.items()]
     for q in QUESTS:
@@ -338,8 +446,14 @@ def scripts():
         item, n = q["reward"]
         head = f"{name}::\n\tlock\n\tfaceplayer\n\tgoto_if_set {done}, {name}_Talk\n"
         ask = f"\tmsgbox {name}_Text_Ask, MSGBOX_DEFAULT\n"
-        thanks = (f"\tmsgbox {name}_Text_Thanks, MSGBOX_DEFAULT\n\tgiveitem ITEM_{item}, {n}\n"
-                  "\tgoto_if_eq VAR_RESULT, FALSE, HalunaSide_Full\n")
+        battle = fight(q, name)
+        thanks = "" if q["kind"] == "lost" else battle
+        for i, c in [q["reward"]] + ([q["extra"]] if "extra" in q else []):
+            thanks += f"\tcheckitemspace ITEM_{i}, {c}\n\tgoto_if_eq VAR_RESULT, FALSE, HalunaSide_Full\n"
+        thanks += (f"\tmsgbox {name}_Text_Thanks, MSGBOX_DEFAULT\n\tgiveitem ITEM_{item}, {n}\n"
+                   "\tgoto_if_eq VAR_RESULT, FALSE, HalunaSide_Full\n")
+        if "extra" in q:
+            thanks += f"\tgiveitem ITEM_{q['extra'][0]}, {q['extra'][1]}\n"
         tail = f"\tsetflag {done}\n\trelease\n\tend\n\n"
         if q["kind"] == "show":
             out.append(head + ask + f"\tcheckspecies SPECIES_{q['species']}\n"
@@ -358,7 +472,7 @@ def scripts():
                        + f"{name}_Home:\n" + thanks + tail)
             out.append(f"{lost_label(q)}::\n\tlock\n\tfaceplayer\n\tplaymoncry SPECIES_{q['species']}, CRY_MODE_NORMAL\n"
                        f"\tmsgbox {name}_Text_Found, MSGBOX_DEFAULT\n\twaitmoncry\n\tclosemessage\n"
-                       "\tfadescreen FADE_TO_BLACK\n\tremoveobject VAR_LAST_TALKED\n"
+                       + battle + "\tfadescreen FADE_TO_BLACK\n\tremoveobject VAR_LAST_TALKED\n"
                        f"\tsetflag {found}\n\tfadescreen FADE_FROM_BLACK\n"
                        f"\tmsgbox {name}_Text_Gone, MSGBOX_DEFAULT\n\trelease\n\tend\n\n")
             en, de = q["name"]
@@ -384,6 +498,10 @@ def scripts():
             talk = f"{name}_Text_After"
             texts.append((talk, *q["after"]))
         out.append(f"{name}_Talk:\n\tmsgbox {talk}, MSGBOX_DEFAULT\n\trelease\n\tend\n\n")
+        if battle:
+            texts.append((f"{name}_Text_Fight", *q["fight"]["text"]))
+            if "lose" in q["fight"]:
+                texts.append((f"{name}_Text_Lose", *q["fight"]["lose"]))
         texts.append((f"{name}_Text_Ask", *q["ask"]))
         texts.append((f"{name}_Text_Thanks", *q["thanks"]))
     german = ["# Side quests of the island people (generated by tools/haluna_quests/sidequests.py - do not edit).", ""]
@@ -436,6 +554,13 @@ def spot(who):
     raise SystemExit(f"side quests: no {who[1]} on {who[0]}")
 
 
+def fight_row(q):
+    """extra reward, trainer (or 0), first enemy species, its minimum level, bonus on the party's highest level, flag"""
+    f, (xi, xn) = q.get("fight", {}), q.get("extra", ("NONE", 0))
+    t, sp = f.get("trainer", 0), f.get("wild", "NONE")
+    return f"ITEM_{xi}, {xn}, {t}, SPECIES_{sp}, {f.get('level', 0)}, {f.get('bonus', 0)}, {won_flag(q) or 0}"
+
+
 def test_table():
     rows = ["// Generated by tools/haluna_quests/sidequests.py - do not edit.",
             "static const struct Side sSides[] =", "{"]
@@ -449,7 +574,8 @@ def test_table():
         item, n = q.get("item", ("NONE", 0))
         rows.append(f"    {{\"{q['key']}\", KIND_{q['kind'].upper()}, {person}, {other}, SPECIES_{q.get('species', 'NONE')}, "
                     f"ITEM_{item}, {n}, ITEM_{q['reward'][0]}, {q['reward'][1]}, {done_flag(q)}, "
-                    f"{step_flag(q) if q['kind'] in ('lost', 'parcel') else 0}}},")
+                    f"{step_flag(q) if q['kind'] in ('lost', 'parcel') else 0}, "
+                    f"{fight_row(q)}}},")
     return "\n".join(rows + ["};", ""])
 
 
@@ -458,6 +584,7 @@ def apply():
         known = f.read()
     for flag in flags():
         assert flag + " " in known, "not in flags.h: " + flag
+    write_trainers()
     inc, german = scripts()
     with open(os.path.join(ROOT, "data", "scripts", "haluna_sidequests.inc"), "w", encoding="utf-8", newline="\n") as f:
         f.write(inc)

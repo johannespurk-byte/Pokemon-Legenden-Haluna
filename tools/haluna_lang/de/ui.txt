@@ -57,11 +57,26 @@ KAMPFSTIL
 =SOUND [raw]
 TON
 
-=BUTTON MODE [raw]
-TASTENMODUS
-
 =LANGUAGE [raw]
 SPRACHE
+
+=DIFFICULTY [raw]
+SCHWIERIGKEIT
+
+gText_DifficultyEasy [raw]
+{COLOR GREEN}{SHADOW LIGHT_GREEN}LEICHT
+
+gText_DifficultyHard [raw]
+{COLOR GREEN}{SHADOW LIGHT_GREEN}SCHWER
+
+sText_ChooseDifficulty [raw]
+Wie stark sollen deine Gegner sein?\nDu kannst es in den OPTIONEN ändern.
+
+sText_DifficultyEasy [raw]
+LEICHT
+
+sText_DifficultyHard [raw]
+SCHWER
 
 =CANCEL [raw]
 ZURÜCK
@@ -90,3 +105,8 @@ gText_BattleStyleShift [raw]
 gText_BattleStyleSet [raw]
 {COLOR GREEN}{SHADOW LIGHT_GREEN}FEST
 
+sText_CantThrowPokeBall_NuzlockeArea [raw]
+NUZLOCKE: Nur das erste Pokémon\neines Gebiets darf gefangen werden!\p
+
+sText_CantThrowPokeBall_NuzlockeOwned [raw]
+NUZLOCKE: Diese Pokémon-Art hast\ndu schon gefangen!\p

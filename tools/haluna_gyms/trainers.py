@@ -26,7 +26,7 @@ def evolved(species, level):
     return third if lv is not None and level >= lv else species
 
 
-def trainer(name, cls, pic, gender, music, mons, items=None, ai="Basic Trainer", iv=20):
+def trainer(name, cls, pic, gender, music, mons, items=None, ai="Basic Trainer", iv=20, ev=0):
     head = [f"Name: {name}", f"Class: {cls}", f"Pic: {pic}", f"Gender: {gender}", f"Music: {music}"]
     if items:
         head.append("Items: " + " / ".join(items))
@@ -34,20 +34,45 @@ def trainer(name, cls, pic, gender, music, mons, items=None, ai="Basic Trainer",
     body = []
     for species, level, *rest in mons:
         line = evolved(species, level) + (f" @ {rest[0]}" if rest else "")
-        body += [line, f"Level: {level}", f"IVs: {iv} HP / {iv} Atk / {iv} Def / {iv} SpA / {iv} SpD / {iv} Spe", ""]
+        body += [line, f"Level: {level}"]
+        if ev:
+            body.append(f"EVs: {ev} HP / {ev} Atk / {ev} Def / {ev} SpA / {ev} SpD / {ev} Spe")
+        body += [f"IVs: {iv} HP / {iv} Atk / {iv} Def / {iv} SpA / {iv} SpD / {iv} Spe", ""]
     return "\n".join(head + body)
 
 
-def king(n, *args, **kw):
-    """island king / queen of the n-th trial: smart AI, IVs grow from 20 (1st) to 31 (8th island)"""
-    return trainer(*args, ai="Smart Trainer", iv=min(31, 19 + n + n // 2), **kw)
+# the type item of each island (1st to 8th), then what the other Pokemon of the king / queen hold
+TYPE_ITEM = ["Mystic Water", "Soft Sand", "Charcoal", "Sharp Beak", "Miracle Seed", "Hard Stone", "Twisted Spoon", "Pixie Plate"]
+EARLY = ["Oran Berry", "Oran Berry", "Quick Claw", "Oran Berry"]
+MIDDLE = ["Muscle Band", "Lum Berry", "Wise Glasses", "Quick Claw"]
+LATE = ["Focus Sash", "Life Orb", "Expert Belt", "Rocky Helmet"]
+
+
+def king(n, name, cls, pic, gender, music, mons, items):
+    """island king / queen of the n-th trial: smart AI, perfect IVs, every Pokemon holds an item, EVs grow
+    with the island and from the 4th on there is a third potion. Levels: KING_SCALING in level_scaling_rules.h"""
+    pool = [TYPE_ITEM[n - 1]] + (EARLY if n <= 2 else MIDDLE if n <= 5 else LATE)
+    used = {m[2] for m in mons if len(m) > 2}
+    pool = [i for i in pool if i not in used or i == "Oran Berry"]
+    armed = [m if len(m) > 2 else (*m, pool.pop(0)) for m in mons]
+    if n >= 4:
+        items = items + items[-1:]
+    return trainer(name, cls, pic, gender, music, armed, items=items, ai="Smart Trainer", iv=31, ev=8 * n)
 
 
 def trial(n, *args):
-    """trial trainer of the n-th island: always three Pokemon of the island's type, IVs 12 + n;
+    """trial trainer of the n-th island: Pokemon of the island's type (three, from the 3rd island on four),
+    the last one holds a berry, IVs 14 + 2n;
     the battle picture is the trainer's own one (tools/haluna_characters/gym_crew.py)"""
-    args = (*args[:2], "Gym " + args[0].title(), *args[3:])
-    return trainer(*args, ai="Check Bad Move", iv=12 + n)
+    mons = args[5] + ([(FOURTH[args[0]], args[5][-1][1])] if n >= 3 else [])
+    mons[-1] = (*mons[-1], "Oran Berry" if n <= 2 else "Sitrus Berry")
+    return trainer(args[0], args[1], "Gym " + args[0].title(), *args[3:5], mons, ai="Basic Trainer", iv=14 + 2 * n)
+
+
+FOURTH = {"FINN": "Magby", "LENA": "Ponyta", "KARL": "Numel", "PAUL": "Swellow", "TOBI": "Pelipper", "MIRA": "Swablu",
+          "JONAS": "Leavanny", "ROSA": "Roselia", "LUKAS": "Gogoat", "ODA": "Graveler", "GRETA": "Lunatone", "EMIL": "Rhydon",
+          "VIKTOR": "Hypno", "LUNA": "Gothorita", "IRIS": "Slowbro", "AMELIE": "Granbull", "BELLA": "Wigglytuff",
+          "CLARA": "Grimmsnarl"}
 
 
 # Arena 1 - Palmenhain, Wasser (Kapitaen MARLIN, Wellenreiter)

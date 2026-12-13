@@ -7,6 +7,8 @@
 // mGBA's debug log, takes screenshots and exits with swi 3 (code 1 if something is missing).
 // The sites: tools/haluna_map/ritual_sites.py.
 #include "global.h"
+#include "caps.h"
+#include "config/level_scaling.h"
 #include "item.h"
 #include "main.h"
 #include "battle.h"
@@ -223,6 +225,18 @@ static void LogBattle(void)
     else
         LOG("    BATTLE wild species=%d level=%d", GetMonData(&gParties[B_TRAINER_OPPONENT_A][0], MON_DATA_SPECIES),
             GetMonData(&gParties[B_TRAINER_OPPONENT_A][0], MON_DATA_LEVEL));
+    {   // boss data: item and moves of the first enemy
+        struct Pokemon *foe = &gParties[B_TRAINER_OPPONENT_A][0];
+        u32 n = 0;
+        while (n < PARTY_SIZE && GetMonData(&foe[n], MON_DATA_SPECIES)) n++;
+        LOG("    ENEMY count=%d level=%d item=%d moves=%d/%d/%d/%d hp=%d", n, GetMonData(foe, MON_DATA_LEVEL), GetMonData(foe, MON_DATA_HELD_ITEM),
+            GetMonData(foe, MON_DATA_MOVE1), GetMonData(foe, MON_DATA_MOVE2), GetMonData(foe, MON_DATA_MOVE3), GetMonData(foe, MON_DATA_MOVE4),
+            GetMonData(foe, MON_DATA_MAX_HP));
+        LOG("    ENEMY difficulty=%d iv=%d potions=%d aura=%d/%d/%d/%d/%d ai=%x", gSaveBlock2Ptr->optionsDifficulty, GetMonData(foe, MON_DATA_ATK_IV),
+            gBattleHistory->itemsNo, gBattleMons[1].statStages[STAT_ATK] - 6, gBattleMons[1].statStages[STAT_DEF] - 6,
+            gBattleMons[1].statStages[STAT_SPEED] - 6, gBattleMons[1].statStages[STAT_SPATK] - 6, gBattleMons[1].statStages[STAT_SPDEF] - 6,
+            (u32)gAiThinkingStruct->aiFlags[1]);
+    }
 }
 
 static bool32 Passable(s16 x, s16 y)
@@ -392,6 +406,19 @@ static void Settle(u8 returnMode);
 static void StartStep(void)
 {
     const struct Step *s;
+#ifdef HALUNA_TEST_DIFFICULTY   // --difficulty easy / hard
+    gSaveBlock2Ptr->optionsDifficulty = HALUNA_TEST_DIFFICULTY;
+#endif
+#if B_LEVEL_SCALING_ENABLED   // --scaling: the test Pokemon is at the level cap, as a player would be
+    {
+        struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][0];
+        u32 level = GetCurrentLevelCap();
+        u32 exp = gExperienceTables[gSpeciesInfo[GetMonData(mon, MON_DATA_SPECIES)].growthRate][level];
+        SetMonData(mon, MON_DATA_EXP, &exp);
+        CalculateMonStats(mon);
+        LOG("    player level=%d cap=%d", GetMonData(mon, MON_DATA_LEVEL), level);
+    }
+#endif
     HealPlayerParty();
     while (TRUE)
     {
@@ -435,6 +462,14 @@ u16 HalunaAutotest_Keys(u16 real)
     if (!sT.opened) { MgbaOpen(); sT.opened = TRUE; LOG("Haluna trial autotest"); }
     sT.frame++; sT.modeFrames++;
     if (sT.frame > 1500000) { LOG("TIMEOUT"); LogFlags("timeout"); Exit(1); }
+
+#if B_LEVEL_SCALING_ENABLED   // ... but strong enough to win alone, only the levels are checked
+    if (InBattle() && gBattleMons[0].hp != 0)
+    {
+        gBattleMons[0].spAttack = gBattleMons[0].defense = gBattleMons[0].spDefense = 5000;
+        gBattleMons[0].speed = 2000;
+    }
+#endif
 
     switch (sT.mode)
     {

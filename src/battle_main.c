@@ -5845,6 +5845,8 @@ void ScriptSetTotemBoost(struct ScriptContext *ctx)
 
 bool32 IsWildMonSmart(void)
 {
+    if (FlagGet(FLAG_HALUNA_TOTEM_BATTLE))   // Haluna: totems do not pick their moves at random
+        return TRUE;
     return (FlagGet(WE_SMART_WILD_AI_FLAG));
 }
 

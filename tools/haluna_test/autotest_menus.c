@@ -126,7 +126,9 @@ static const struct Step sTownMap[] = {
     {150, 0, "town_map"}, {160, B_BUTTON, NULL}, {320, 0, NULL},
 };
 static const struct Step sOptions[] = {
-    {120, 0, "options"}, {130, B_BUTTON, NULL}, {280, 0, NULL},
+    {120, 0, "options"}, {130, DPAD_UP, NULL}, {150, DPAD_UP, NULL}, {170, DPAD_UP, NULL}, {180, DPAD_RIGHT, NULL}, {190, DPAD_UP, NULL}, {200, 0, "options_difficulty"},
+    {210, DPAD_RIGHT, NULL}, {240, 0, "options_hard"}, {250, DPAD_RIGHT, NULL}, {280, 0, "options_easy"},
+    {290, DPAD_LEFT, NULL}, {310, B_BUTTON, NULL}, {480, 0, "options_again"},
 };
 static const struct Screen sScreens[] = {
     {"bag", OpenBag, sBag}, {"bag toss", OpenBag, sBagToss}, {"party", OpenParty, sParty}, {"summary", OpenSummary, sSummary},

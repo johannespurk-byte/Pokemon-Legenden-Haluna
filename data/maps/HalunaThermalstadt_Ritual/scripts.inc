@@ -152,8 +152,10 @@ HalunaThermalstadt_Ritual_EventScript_Totem::
 	delay 40
 	waitmoncry
 	setflag FLAG_HALUNA_TOTEM_BATTLE
-	settotemboost B_POSITION_OPPONENT_LEFT, 0, 0, 0, 0, 1
+	settotemboost B_POSITION_OPPONENT_LEFT, 0, 0, 0, 0, 2
 	setwildbattle SPECIES_SALAZZLE, 25
+	setvar VAR_0x8004, 3
+	special HalunaSetUpTotem
 	setflag FLAG_SYS_CTRL_OBJ_DELETE
 	dowildbattle
 	clearflag FLAG_SYS_CTRL_OBJ_DELETE

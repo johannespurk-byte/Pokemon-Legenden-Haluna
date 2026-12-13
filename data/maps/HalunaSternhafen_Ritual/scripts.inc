@@ -152,8 +152,10 @@ HalunaSternhafen_Ritual_EventScript_Totem::
 	delay 40
 	waitmoncry
 	setflag FLAG_HALUNA_TOTEM_BATTLE
-	settotemboost B_POSITION_OPPONENT_LEFT, 0, 0, 0, 1, 1
+	settotemboost B_POSITION_OPPONENT_LEFT, 0, 0, 0, 2, 2
 	setwildbattle SPECIES_GARDEVOIR, 49
+	setvar VAR_0x8004, 7
+	special HalunaSetUpTotem
 	setflag FLAG_SYS_CTRL_OBJ_DELETE
 	dowildbattle
 	clearflag FLAG_SYS_CTRL_OBJ_DELETE
