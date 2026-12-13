@@ -38,7 +38,7 @@
 
 #define LOG(...) MgbaPrintf(MGBA_LOG_WARN, __VA_ARGS__)
 
-enum { MODE_BOOT, MODE_SCENE, MODE_MENU, MODE_DEXNAV, MODE_VIAL, MODE_TEMPO, MODE_LEAGUE, MODE_ITEM, MODE_PAD, MODE_DONE };
+enum { MODE_BOOT, MODE_SCENE, MODE_MENU, MODE_DEXNAV, MODE_VIAL, MODE_TEMPO, MODE_LEAGUE, MODE_ITEM, MODE_PAD, MODE_PLACE, MODE_DONE };
 static EWRAM_DATA struct {
     u32 frame, modeFrames, quiet, lastHash;
     u8 mode, opened, op;
@@ -136,6 +136,82 @@ static void Check(u32 all, u32 haluna)
     if (n != all || h != haluna) { LOG("FAIL: count"); Exit(1); }
 }
 
+static void Expect(u32 box, u32 pos, enum Species species, const char *what)
+{
+    u32 is = GetBoxMonDataAt(box, pos, MON_DATA_SPECIES);
+    LOG("%s %s: box %d place %d is %d (%d)", is == species ? "ok  " : "FAIL", what, box, pos, is, species);
+    if (is != species) Exit(1);
+}
+
+static u16 PlaceKeys(void)
+{
+    static const struct { u16 at, keys; } sKeys[] = {
+        {200, DPAD_DOWN}, {220, A_BUTTON},                      // PC menu: deposit
+        {500, A_BUTTON}, {560, A_BUTTON},                       // first party Pokemon: store
+        {820, B_BUTTON}, {900, B_BUTTON},                       // leave the box
+        {1200, DPAD_UP}, {1220, A_BUTTON},                      // PC menu: move Pokemon
+        {1500, A_BUTTON}, {1560, A_BUTTON},                     // first box Pokemon: take it
+        {1700, DPAD_DOWN}, {1760, A_BUTTON}, {1820, A_BUTTON},  // put it down one row below
+        {2040, DPAD_UP}, {2100, SELECT_BUTTON},                 // back up, quick mode
+        {2460, DPAD_DOWN}, {2540, A_BUTTON},                    // put the group down one row below
+    };
+    u32 i, f = sT.modeFrames;
+
+    if (f == 1)
+    {
+        ResetPokemonStorageSystem();
+        FlagSet(FLAG_HALUNA_BOX_SET_UP);
+        Put(HALUNA_BOX_HALUNA, 2, SPECIES_PALMAGON); Put(HALUNA_BOX_HALUNA, 9, SPECIES_FUNKINI);
+        Put(HALUNA_BOX_HALUNA, 20, SPECIES_BULBASAUR); Put(HALUNA_BOX_EXTRA, 7, SPECIES_MUSCHLI);
+        gPokemonStoragePtr->currentBox = HALUNA_BOX_HALUNA;
+        CreateRandomMonWithIVs(&gParties[B_TRAINER_PLAYER][0], SPECIES_KOKOLU, 5, 5);
+        CreateRandomMonWithIVs(&gParties[B_TRAINER_PLAYER][1], SPECIES_PIKACHU, 5, 5);
+        CreateRandomMonWithIVs(&gParties[B_TRAINER_PLAYER][2], SPECIES_LITTEN, 5, 5);
+        CalculatePlayerPartyCount();
+    }
+    if (f == 60) { LockPlayerFieldControls(); ShowPokemonStorageSystemPC(); }
+    if (f == 450)
+    {
+        ScreenDump("sort_open");
+        Expect(HALUNA_BOX_HALUNA, 0, SPECIES_PALMAGON, "opening the PC sorts");
+        Expect(HALUNA_BOX_KANTO, 0, SPECIES_BULBASAUR, "a stranger moves to its own box");
+        Expect(HALUNA_BOX_EXTRA, 7, SPECIES_MUSCHLI, "EXTRA boxes stay as they are");
+    }
+    if (f == 790)
+    {
+        ScreenDump("sort_deposited");
+        Expect(HALUNA_BOX_HALUNA, 0, SPECIES_KOKOLU, "deposit sorts at once");
+        Expect(HALUNA_BOX_HALUNA, 1, SPECIES_PALMAGON, "deposit: the next one moves up");
+        Expect(HALUNA_BOX_HALUNA, 2, SPECIES_FUNKINI, "deposit: the last one");
+    }
+    if (f == 1690) { ScreenDump("sort_holding"); Expect(HALUNA_BOX_HALUNA, 0, SPECIES_NONE, "the first one is in the hand"); }
+    if (f == 2000)
+    {
+        ScreenDump("sort_placed");
+        Expect(HALUNA_BOX_HALUNA, 0, SPECIES_KOKOLU, "put down by hand: sorted at once");
+        Expect(HALUNA_BOX_HALUNA, 1, SPECIES_PALMAGON, "put down by hand: second");
+        Expect(HALUNA_BOX_HALUNA, 6, SPECIES_NONE, "put down by hand: nothing left there");
+    }
+    if (f == 2420) { ScreenDump("sort_group"); Expect(HALUNA_BOX_HALUNA, 1, SPECIES_NONE, "two are in the hand"); }
+    if (f == 2800)
+    {
+        ScreenDump("sort_group_placed");
+        Expect(HALUNA_BOX_HALUNA, 0, SPECIES_KOKOLU, "group put down: sorted at once");
+        Expect(HALUNA_BOX_HALUNA, 1, SPECIES_PALMAGON, "group put down: second");
+        Expect(HALUNA_BOX_HALUNA, 2, SPECIES_FUNKINI, "group put down: third");
+        Expect(HALUNA_BOX_HALUNA, 6, SPECIES_NONE, "group put down: nothing left there");
+        sT.mode = MODE_DONE; sT.modeFrames = 0;
+    }
+    if (f >= 2200 && f < 2400)   // quick mode: hold A and mark the first two
+        return A_BUTTON | ((f >= 2260 && f < 2263) ? DPAD_RIGHT : 0);
+    for (i = 0; i < ARRAY_COUNT(sKeys); i++)
+    {
+        if (f >= sKeys[i].at && f < sKeys[i].at + 3)
+            return sKeys[i].keys;
+    }
+    return 0;
+}
+
 u16 HalunaAutotest_Keys(u16 real)
 {
     u16 keys = 0;
@@ -218,11 +294,7 @@ u16 HalunaAutotest_Keys(u16 real)
             Check(9, 5);
             gPokemonStoragePtr->currentBox = HALUNA_BOX_HALUNA;
         }
-        if (f == 60) { LockPlayerFieldControls(); ShowPokemonStorageSystemPC(); }
-        if (f == 200) ScreenDump("pc_menu");
-        if (f >= 210 && f < 213) keys = A_BUTTON;
-        if (f == 400) ScreenDump("haluna_box");
-        if (f > 420)   // every place taken, 40 Haluna Pokemon outside: 30 fit in, nobody gets lost
+        if (f > 2)   // every place taken, 40 Haluna Pokemon outside: 30 fit in, nobody gets lost
         {
             u32 b, p;
             Old();
@@ -232,10 +304,15 @@ u16 HalunaAutotest_Keys(u16 real)
             HalunaBoxes_SortOldSave();
             Report("full boxes");
             Check(TOTAL_BOXES_COUNT * IN_BOX_COUNT, 30);
-            sT.mode = MODE_DONE; sT.modeFrames = 0;
+            Old();
+            sT.mode = MODE_PLACE; sT.modeFrames = 0;
         }
         break;
     }
+
+    case MODE_PLACE:   // straight in the PC: put one down by deposit and one by hand
+        keys = PlaceKeys();
+        break;
 
     case MODE_DONE:
     {

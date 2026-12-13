@@ -641,6 +641,8 @@ static void SetMovingMonPriority(u8);
 static void SpriteCB_HeldMon(struct Sprite *);
 static struct Sprite *CreateMonIconSprite(enum Species species, u32 personality, s16 x, s16 y, u8 oamPriority, u8 subpriority, bool32 isEgg);
 static void DestroyBoxMonIcon(struct Sprite *);
+static void DestroyBoxMonIconAtPosition(u8);
+static void InitBoxMonSprites(u8);
 
 // Pokémon data
 static void MoveMon(void);
@@ -1853,6 +1855,86 @@ void HalunaBoxes_SortOldSave(void)
     }
 }
 
+// dex number, then the higher level; eggs and empty places at the end
+static u32 RegionBoxSortKey(struct BoxPokemon *mon)
+{
+    if (GetBoxMonData(mon, MON_DATA_SPECIES) == SPECIES_NONE)
+        return 0xFFFFFFFF;
+    if (GetBoxMonData(mon, MON_DATA_IS_EGG))
+        return 0xFFFFFFFE;
+    return (SpeciesToNationalPokedexNum(GetBoxMonData(mon, MON_DATA_SPECIES)) << 8) | (MAX_LEVEL - GetLevelFromBoxMonExp(mon));
+}
+
+// Haluna: keeps the region boxes in order. A Pokémon in the box of another region moves to its own
+// (as long as there is room), then every region box is sorted by dex number. The EXTRA boxes belong
+// to the player: nothing is moved in or out there. Pokémon only swap places, so none can get lost.
+// Returns TRUE if anything moved.
+bool32 HalunaBoxes_Sort(void)
+{
+    u32 boxId, pos, i, n;
+    bool32 moved = FALSE;
+
+    for (boxId = 0; boxId < HALUNA_BOX_EXTRA; boxId++)
+    {
+        for (pos = 0; pos < IN_BOX_COUNT; pos++)
+        {
+            struct BoxPokemon *mon = GetBoxedMonPtr(boxId, pos);
+            u32 home;
+            s32 spot;
+
+            if (GetBoxMonData(mon, MON_DATA_SPECIES) == SPECIES_NONE)
+                continue;
+            home = HalunaRegionBoxOf(mon);
+            if (home == boxId)
+                continue;
+            spot = GetFirstFreeBoxSpot(home);
+            if (spot != -1)
+            {
+                SwapBoxMons(boxId, pos, home, spot);
+                moved = TRUE;
+            }
+        }
+    }
+
+    for (boxId = 0; boxId < HALUNA_BOX_EXTRA; boxId++)
+    {
+        u32 keys[IN_BOX_COUNT];
+
+        for (pos = 0; pos < IN_BOX_COUNT; pos++)
+            keys[pos] = RegionBoxSortKey(GetBoxedMonPtr(boxId, pos));
+        for (pos = 0; pos + 1 < IN_BOX_COUNT; pos++)
+        {
+            for (n = pos, i = pos + 1; i < IN_BOX_COUNT; i++)
+            {
+                if (keys[i] < keys[n])
+                    n = i;
+            }
+            if (n != pos)
+            {
+                u32 key = keys[pos];
+                SwapBoxMons(boxId, pos, boxId, n);
+                keys[pos] = keys[n];
+                keys[n] = key;
+                moved = TRUE;
+            }
+        }
+    }
+    return moved;
+}
+
+// after Pokémon were put down in the open PC: sorts and shows the current box again
+static void SortBoxesAndRedraw(void)
+{
+    u32 pos;
+
+    if (sIsMonBeingMoved || !HalunaBoxes_Sort())
+        return;
+    for (pos = 0; pos < IN_BOX_COUNT; pos++)
+        DestroyBoxMonIconAtPosition(pos);
+    InitBoxMonSprites(StorageGetCurrentBox());
+    RefreshDisplayMon();
+    StartDisplayMonMosaicEffect();   // another Pokémon (or none) is under the cursor now
+}
 
 //------------------------------------------------------------------------------
 //  SECTION: Choose Box menu
@@ -2203,6 +2285,8 @@ static void Task_InitPokeStorage(u8 taskId)
         SetVBlankCallback(NULL);
         SetGpuReg(REG_OFFSET_DISPCNT, 0);
         ResetForPokeStorage();
+        if (!sStorage->isReopening)
+            HalunaBoxes_Sort();   // also for Pokémon that were caught since
         if (sStorage->isReopening)
         {
             switch (sWhichToReshow)
@@ -2906,7 +2990,10 @@ static void Task_PlaceMon(u8 taskId)
             if (sInPartyMenu)
                 SetPokeStorageTask(Task_HandleMovingMonFromParty);
             else
+            {
+                SortBoxesAndRedraw();
                 SetPokeStorageTask(Task_PokeStorageMain);
+            }
         }
         break;
     }
@@ -3034,6 +3121,7 @@ static void Task_DepositMenu(u8 taskId)
     case 2:
         if (GetNumPartySpritesCompacting() == 0)
         {
+            SortBoxesAndRedraw();
             ResetSelectionAfterDeposit();
             StartDisplayMonMosaicEffect();
             UpdatePartySlotColors();
@@ -8602,6 +8690,7 @@ static bool8 MultiMove_PlaceMons(void)
             LoadPalette(GetTextWindowPalette(3), BG_PLTT_ID(13), PLTT_SIZE_4BPP);
             SetCursorPriorityTo1();
             ShowBg(0);
+            SortBoxesAndRedraw();
             return FALSE;
         }
         break;

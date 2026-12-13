@@ -625,6 +625,7 @@ Das Startmenü hat keinen Eintrag „BOX“ mehr. Die Boxen erreichst du über d
 ## HALUNA-Box im PC
 
 - Jede Region hat ihre eigene Box. Halunas eigene Pokémon (Kokolu bis Solkoa) haben die Box „HALUNA“ mit Strand-Hintergrund, zwischen PALDEA und EXTRA 1. Gefangene und abgelegte Haluna-Pokémon kommen von selbst hinein.
+- Alle Regionsboxen bleiben von selbst nach Pokédex-Nummer sortiert (`HalunaBoxes_Sort`): beim Öffnen des PCs und jedes Mal, wenn ein Pokémon abgelegt wird. Liegt es in der Box einer anderen Region, zieht es in seine eigene um. Die EXTRA-Boxen ordnest du selbst, dort wird nichts verschoben.
 - In die Box passen 30 Pokémon. Ist sie voll, gehen weitere wie bei den anderen Regionen in die EXTRA-Boxen.
 - Ältere Spielstände werden beim ersten Laden einmal umgeräumt (`HalunaBoxes_SortOldSave`): Aus EXTRA 1 wird die HALUNA-Box, deren bisherige Bewohner ziehen in ihre Regions- oder eine EXTRA-Box, und alle Haluna-Pokémon werden nach Pokédex-Nummer einsortiert. Selbst vergebene Namen der übrigen Boxen bleiben.
 - Test: `python3 tools/haluna_test/run_trial_test.py --pilot boxes`.
