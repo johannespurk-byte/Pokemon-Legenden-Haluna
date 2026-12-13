@@ -216,6 +216,8 @@ u16 HalunaAutotest_Keys(u16 real)
         if (sT.sawHelper && sT.modeFrames == sT.helperAt + 30) Shot("call");
         if (sT.sawHelper && sT.modeFrames == sT.helperAt + 160) Shot("helper");
         if (sT.sawRage && sT.modeFrames == sT.rageAt + 460) Shot("rage");
+        if (sT.sawRage && sT.modeFrames > sT.rageAt + 1500)   // NIGHT SHADE alone can lose against a totem that heals
+            gBattleMons[1].hp = min(gBattleMons[1].hp, 5);
         keys = (sT.modeFrames % 30 < 4) ? A_BUTTON : 0;
         break;
     }

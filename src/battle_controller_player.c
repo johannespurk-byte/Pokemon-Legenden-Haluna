@@ -461,7 +461,7 @@ void HandleInputChooseTarget(enum BattlerId battler)
         PlaySE(SE_SELECT);
         gSprites[gBattlerSpriteIds[gMultiUsePlayerCursor]].callback = SpriteCB_HideAsMoveTarget;
         gBattlerControllerFuncs[battler] = HandleInputChooseMove;
-        if (gBattleStruct->gimmick.playerSelect == 1 && gBattleStruct->gimmick.usableGimmick[battler] == GIMMICK_Z_MOVE)
+        if (gBattleStruct->gimmick.playerSelect == 1 && IsZMoveKind(gBattleStruct->gimmick.usableGimmick[battler]))
         {
             gBattleStruct->gimmick.playerSelect = 0;
             gBattleStruct->zmove.viewing = TRUE;
@@ -917,12 +917,28 @@ void HandleInputChooseMove(enum BattlerId battler)
     }
     else if (JOY_NEW(START_BUTTON))
     {
-        if (gBattleStruct->gimmick.usableGimmick[battler] != GIMMICK_NONE
-            && !HasTrainerUsedGimmick(battler, gBattleStruct->gimmick.usableGimmick[battler])
-            && !(gBattleStruct->gimmick.usableGimmick[battler] == GIMMICK_Z_MOVE
-                 && GetUsableZMove(battler, moveInfo->moves[gMoveSelectionCursor[battler]]) == MOVE_NONE))
+        // Haluna: START goes through all gimmicks that fit the move (Mega, Z-Move, Tera, island power), then off
+        u32 slot = gMoveSelectionCursor[battler];
+        enum Gimmick gimmick = gBattleStruct->gimmick.usableGimmick[battler];
+
+        if (!gBattleStruct->gimmick.playerSelect)
         {
-            gBattleStruct->gimmick.playerSelect ^= 1;
+            if (IsGimmickUsableForMove(battler, gimmick, slot))
+                gBattleStruct->gimmick.playerSelect = TRUE;
+            else
+                gimmick = GIMMICK_NONE;
+        }
+        else
+        {
+            gimmick = GetNextGimmickForMove(battler, gimmick, slot);
+            gBattleStruct->gimmick.playerSelect = (gimmick != GIMMICK_NONE);
+            if (gimmick == GIMMICK_NONE)
+                gimmick = GetNextGimmickForMove(battler, GIMMICK_NONE, slot);
+        }
+
+        if (gimmick != GIMMICK_NONE)
+        {
+            SelectGimmickForMove(battler, gimmick, slot);
             ReloadMoveNames(battler);
             ChangeGimmickTriggerSprite(gBattleStruct->gimmick.triggerSpriteId, gBattleStruct->gimmick.playerSelect);
             PlaySE(SE_SELECT);
@@ -932,7 +948,7 @@ void HandleInputChooseMove(enum BattlerId battler)
 
 static void ReloadMoveNames(enum BattlerId battler)
 {
-    if (gBattleStruct->zmove.viable && !gBattleStruct->zmove.viewing)
+    if (gBattleStruct->zmove.viable && gBattleStruct->gimmick.playerSelect)
     {
         struct ChooseMoveStruct *moveInfo = (struct ChooseMoveStruct *)(&gBattleResources->bufferA[battler][4]);
         MoveSelectionDisplayZMove(GetUsableZMove(battler, moveInfo->moves[gMoveSelectionCursor[battler]]), battler);
@@ -940,7 +956,7 @@ static void ReloadMoveNames(enum BattlerId battler)
     else
     {
         gBattleStruct->zmove.viewing = FALSE;
-        MoveSelectionDestroyCursorAt(battler);
+        MoveSelectionDestroyCursorAt(0);   // the Z-Move view puts the cursor there
         MoveSelectionDisplayMoveNames(battler);
         MoveSelectionCreateCursorAt(gMoveSelectionCursor[battler], 0);
         if (B_SHOW_EFFECTIVENESS)
@@ -1008,7 +1024,6 @@ void HandleMoveSwitching(enum BattlerId battler)
 
     if (JOY_NEW(A_BUTTON | SELECT_BUTTON))
     {
-        struct ChooseMoveStruct *moveInfo = (struct ChooseMoveStruct *)(&gBattleResources->bufferA[battler][4]);
         PlaySE(SE_SELECT);
 
         if (gMoveSelectionCursor[battler] != gMultiUsePlayerCursor)
@@ -1106,7 +1121,7 @@ void HandleMoveSwitching(enum BattlerId battler)
             MoveSelectionDisplayPPString(battler);
         MoveSelectionDisplayPPNumber(battler);
         MoveSelectionDisplayMoveType(battler);
-        AssignUsableZMoves(battler, moveInfo->moves);
+        TryChangeZTrigger(battler, gMoveSelectionCursor[battler]);
     }
     else if (JOY_NEW(B_BUTTON | SELECT_BUTTON))
     {
@@ -2133,21 +2148,17 @@ void PlayerHandleChooseMove(enum BattlerId battler)
     }
     else
     {
-        struct ChooseMoveStruct *moveInfo = (struct ChooseMoveStruct *)(&gBattleResources->bufferA[battler][4]);
-
         InitMoveSelectionsVarsAndStrings(battler);
         gBattleStruct->gimmick.playerSelect = FALSE;
         TryToAddMoveInfoWindow();
-
-        AssignUsableZMoves(battler, moveInfo->moves);
-        gBattleStruct->zmove.viable = (gBattleStruct->zmove.possibleZMoves[battler] & (1u << gMoveSelectionCursor[battler])) != 0;
 
         if (!IsGimmickTriggerSpriteActive())
             gBattleStruct->gimmick.triggerSpriteId = 0xFF;
         else if (!IsGimmickTriggerSpriteMatchingBattler(battler))
             DestroyGimmickTriggerSprite();
-        if (!(gBattleStruct->gimmick.usableGimmick[battler] == GIMMICK_Z_MOVE && !gBattleStruct->zmove.viable))
-            CreateGimmickTriggerSprite(battler);
+        // Haluna: start with the first gimmick that fits the move under the cursor
+        gBattleStruct->gimmick.usableGimmick[battler] = GIMMICK_NONE;
+        TryChangeZTrigger(battler, gMoveSelectionCursor[battler]);
 
         gBattlerControllerFuncs[battler] = HandleChooseMoveAfterDma3;
     }

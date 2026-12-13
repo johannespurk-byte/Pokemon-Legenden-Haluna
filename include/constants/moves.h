@@ -1008,7 +1008,30 @@ enum __attribute__((packed)) Move
     MOVE_G_MAX_RAPID_FLOW,
     LAST_MAX_MOVE = MOVE_G_MAX_RAPID_FLOW,
     MOVES_COUNT_DYNAMAX,
-    MOVES_COUNT_ALL = MOVES_COUNT_DYNAMAX,
+
+    // Haluna: island power moves, in the order of the typed Z-Moves (battle_island_power.c)
+    FIRST_ISLAND_MOVE = MOVES_COUNT_DYNAMAX,
+    MOVE_ISLAND_RUSH = FIRST_ISLAND_MOVE,
+    MOVE_BREAKER_FIST,
+    MOVE_TRADE_WIND_GALE,
+    MOVE_CORAL_VENOM,
+    MOVE_ISLAND_QUAKE,
+    MOVE_LAVA_ROCK_HAIL,
+    MOVE_JUNGLE_SWARM,
+    MOVE_SPIRIT_TIDE,
+    MOVE_ANCHOR_STRIKE,
+    MOVE_VOLCANO_BURST,
+    MOVE_TITAN_SWELL,
+    MOVE_VINE_CYCLONE,
+    MOVE_STORM_FRONT,
+    MOVE_STAR_CALL,
+    MOVE_GLACIER_BREAK,
+    MOVE_DRAGON_VOLCANO,
+    MOVE_NEW_MOON_SHADE,
+    MOVE_PEARL_GLEAM,
+    LAST_ISLAND_MOVE = MOVE_PEARL_GLEAM,
+    MOVES_COUNT_ISLAND,
+    MOVES_COUNT_ALL = MOVES_COUNT_ISLAND,
 };
 
 #define MOVE_DEFAULT     0x3FFF // Used when creating a mon to be replaced by a level-up move (needs to be less than that 0x4000 because of VarGet)

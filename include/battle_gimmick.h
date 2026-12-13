@@ -11,6 +11,7 @@ enum Gimmick
     GIMMICK_Z_MOVE,
     GIMMICK_DYNAMAX,
     GIMMICK_TERA,
+    GIMMICK_ISLAND,    // Haluna: island power; while its move runs the active gimmick is GIMMICK_Z_MOVE
     GIMMICKS_COUNT,
 };
 
@@ -29,6 +30,10 @@ struct GimmickInfo
 
 void AssignUsableGimmicks(void);
 bool32 CanActivateGimmick(enum BattlerId battler, enum Gimmick gimmick);
+bool32 IsGimmickUsableForMove(enum BattlerId battler, enum Gimmick gimmick, u32 moveIndex);
+enum Gimmick GetNextGimmickForMove(enum BattlerId battler, enum Gimmick gimmick, u32 moveIndex);
+enum Gimmick GetZMoveKind(enum BattlerId battler);
+bool32 IsZMoveKind(enum Gimmick gimmick);
 bool32 IsGimmickSelected(enum BattlerId battler, enum Gimmick gimmick);
 void SetActiveGimmick(enum BattlerId battler, enum Gimmick gimmick);
 enum Gimmick GetActiveGimmick(enum BattlerId battler);

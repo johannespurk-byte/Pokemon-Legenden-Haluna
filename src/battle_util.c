@@ -1424,7 +1424,8 @@ static bool32 SetCantSelectScript(enum BattlerId battler, enum Move move, const 
 static bool32 IsGimmickChosenForAction(enum BattlerId battler, enum Gimmick gimmick)
 {
     return (gBattleResources->bufferB[battler][2] & RET_GIMMICK)
-         && gBattleStruct->gimmick.usableGimmick[battler] == gimmick;
+         && (gBattleStruct->gimmick.usableGimmick[battler] == gimmick
+          || (gimmick == GIMMICK_Z_MOVE && gBattleStruct->gimmick.usableGimmick[battler] == GIMMICK_ISLAND));
 }
 
 u32 TrySetCantSelectMoveBattleScript(enum BattlerId battler)
@@ -5676,8 +5677,8 @@ enum Obedience GetAttackerObedienceForAction(void)
     //  Clear the Z-Move flags if the battler is disobedient as to not waste the Z-Move
     if (GetActiveGimmick(gBattlerAttacker) == GIMMICK_Z_MOVE)
     {
-        gBattleStruct->gimmick.activated[gBattlerAttacker][GIMMICK_Z_MOVE] = FALSE;
-        gBattleStruct->gimmick.activeGimmick[GetBattlerSide(gBattlerAttacker)][gBattlerPartyIndexes[gBattlerAttacker]] = GIMMICK_NONE;
+        gBattleStruct->gimmick.activated[gBattlerAttacker][GetZMoveKind(gBattlerAttacker)] = FALSE;
+        EndZMove(gBattlerAttacker);
     }
 
     // is not obedient
@@ -8577,7 +8578,8 @@ bool32 CanMegaEvolve(enum BattlerId battler)
         return FALSE;
 
     // Check if battler is holding a Z-Crystal.
-    if (holdEffect == HOLD_EFFECT_Z_CRYSTAL)
+    // Haluna: that only matters for Rayquaza (no Mega Stone), and Z-Moves and Megas do not exclude each other
+    if (TESTING && holdEffect == HOLD_EFFECT_Z_CRYSTAL)
         return FALSE;
 
     enum Ability ability = GetBattlerAbility(battler);

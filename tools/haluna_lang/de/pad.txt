@@ -147,6 +147,9 @@ Bzzt! Halte B, um zu schleichen! Dann bemerken dich wilde POKéMON kaum.
 =Bzzt! ISLAND POWER is strong! But it\ncosts HP and a turn of rest. [pad]
 Bzzt! INSELKRAFT ist stark! Aber sie kostet KP und eine Runde Pause.
 
+=Bzzt! Press START in battle: MEGA,\nZ-MOVE, ISLAND POWER in turn! [pad]
+Bzzt! START im Kampf schaltet durch: MEGA, Z-ATTACKE, INSELKRAFT!
+
 =Bzzt! Rustling grass? Your DEXNAV\nshows what is hiding there! [pad]
 Bzzt! Raschelndes Gras? Dein DEXNAV zeigt, was sich dort versteckt!
 

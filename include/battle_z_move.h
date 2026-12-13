@@ -1,6 +1,8 @@
 #ifndef GUARD_BATTLE_Z_MOVE_H
 #define GUARD_BATTLE_Z_MOVE_H
 
+#include "battle_gimmick.h"
+
 #define MOVE_Z_STATUS   0xFFFF
 
 struct SignatureZMove
@@ -13,6 +15,10 @@ struct SignatureZMove
 
 bool32 IsZMove(enum Move move);
 bool32 CanUseZMove(enum BattlerId battler);
+enum Move GetZMoveForGimmick(enum BattlerId battler, enum Move move, enum Gimmick gimmick);
+void EndZMove(enum BattlerId battler);
+enum Move GetTypeBasedZMoveOf(enum BattlerId battler, enum Move move);
+void SelectGimmickForMove(enum BattlerId battler, enum Gimmick gimmick, u32 moveIndex);
 enum Move GetUsableZMove(enum BattlerId battler, enum Move move);
 void ActivateZMove(enum BattlerId battler);
 bool32 IsViableZMove(enum BattlerId battler, enum Move move);

@@ -6,8 +6,10 @@
 // unleash its ISLAND POWER once per battle: any damaging move becomes the island power move of
 // its type. After the hit every type leaves the blessing of its island behind (a stat boost, a status
 // condition, weather or terrain). The user itself pays the price: its defenses fall, it loses a
-// quarter of its HP and has to rest for a turn. Both lists are the additionalEffects in moves_info.h. This reuses the engine's Z-Move gimmick (trigger button, power, animation), but
-// needs neither a Z-Crystal nor the Z-Power Ring - the gauge is the requirement.
+// quarter of its HP and has to rest for a turn. Both lists are the additionalEffects in moves_info.h. It is a
+// gimmick of its own (GIMMICK_ISLAND) beside the Z-Moves: a trainer can use a Z-Move, the island power
+// and a Mega Evolution in the same battle, and a Mega can use the island power too. It runs on the engine's
+// Z-Move code (power, animation), but needs neither a Z-Crystal nor the Z-Power Ring - the gauge is the requirement.
 // The opponent side only gets a gauge in trainer battles and totem battles.
 // The gauge is drawn as a small bar next to each side's first healthbox.
 #include "global.h"
@@ -71,14 +73,21 @@ bool32 IslandPower_IsReady(enum BattlerId battler)
     enum BattleSide side = GetBattlerSide(battler);
     return IslandPower_SideHasGauge(side)
         && gBattleStruct->halunaIslandGauge[side] >= GAUGE_MAX
-        && !HasTrainerUsedGimmick(battler, GIMMICK_Z_MOVE);
+        && !HasTrainerUsedGimmick(battler, GIMMICK_ISLAND);
+}
+
+bool32 IslandPower_CanUse(enum BattlerId battler)
+{
+    enum Gimmick active = GetActiveGimmick(battler);
+    return !TESTING && IslandPower_IsReady(battler)
+        && (active == GIMMICK_NONE || active == GIMMICK_ULTRA_BURST || active == GIMMICK_MEGA);
 }
 
 static void AddGauge(enum BattlerId battler, u32 amount)
 {
     enum BattleSide side = GetBattlerSide(battler);
     u32 value;
-    if (!IslandPower_SideHasGauge(side) || HasTrainerUsedGimmick(battler, GIMMICK_Z_MOVE))
+    if (!IslandPower_SideHasGauge(side) || HasTrainerUsedGimmick(battler, GIMMICK_ISLAND))
         return;
     value = gBattleStruct->halunaIslandGauge[side] + amount;
     gBattleStruct->halunaIslandGauge[side] = min(value, GAUGE_MAX);
@@ -150,7 +159,7 @@ static void SpriteCB_Gauge(struct Sprite *sprite)
     if (sprite->sShown < gBattleStruct->halunaIslandGauge[side])
         sprite->sShown++;
 
-    if (HasTrainerUsedGimmick(battler, GIMMICK_Z_MOVE))
+    if (HasTrainerUsedGimmick(battler, GIMMICK_ISLAND))
         frame = FRAME_USED;
     else if (sprite->sShown >= GAUGE_MAX)
         frame = FRAME_READY + (sprite->sAnimTime / 8) % READY_FRAMES;

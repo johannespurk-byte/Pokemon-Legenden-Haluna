@@ -5782,6 +5782,14 @@ BattleScript_ZMoveActivateDamaging::
 	waitmessage B_WAIT_TIME_LONG
 	return
 
+BattleScript_IslandPowerActivate::   @ Haluna
+	flushtextbox
+	printstring STRINGID_ISLANDPOWERSURROUNDS
+	playanimation BS_ATTACKER, B_ANIM_ZMOVE_ACTIVATE, NULL
+	printstring STRINGID_ISLANDPOWERUNLEASHED
+	waitmessage B_WAIT_TIME_LONG
+	return
+
 BattleScript_ZMoveActivateStatus::
 	flushtextbox
 	printstring STRINGID_ZPOWERSURROUNDS

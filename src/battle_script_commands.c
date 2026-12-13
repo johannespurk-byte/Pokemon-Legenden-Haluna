@@ -7427,7 +7427,7 @@ static void Cmd_switchoutabilities(void)
     enum BattlerId battler = GetBattlerForBattleScript(cmd->battler);
 
     if (GetActiveGimmick(battler) == GIMMICK_Z_MOVE)
-        SetActiveGimmick(battler, GIMMICK_NONE);
+        EndZMove(battler);
 
     if (gBattleMons[battler].volatiles.neutralizingGas)
     {

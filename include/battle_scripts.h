@@ -528,6 +528,7 @@ extern const u8 BattleScript_MegaSolActivatesTwoTurnMove[];
 
 // zmoves
 extern const u8 BattleScript_ZMoveActivateDamaging[];
+extern const u8 BattleScript_IslandPowerActivate[];
 extern const u8 BattleScript_ZMoveActivateStatus[];
 extern const u8 BattleScript_ZEffectPrintString[];
 extern const u8 BattleScript_RecoverHPZMove[];

@@ -60,5 +60,15 @@ const struct GimmickInfo gGimmicksInfo[GIMMICKS_COUNT] =
         .ActivateGimmick = ActivateTera,
         .attackerSlideType = TRAINER_SLIDE_ATTACKER_TERA,
         .opponentSlideType = TRAINER_SLIDE_OPPONENT_TERA,
-    }
+    },
+    [GIMMICK_ISLAND] =
+    {
+        .triggerSheet = &sSpriteSheet_IslandTrigger,
+        .triggerPal = &sSpritePalette_IslandTrigger,
+        .triggerTemplate = &sSpriteTemplate_GimmickTrigger,
+        .CanActivate = IslandPower_CanUse,
+        .ActivateGimmick = ActivateZMove,
+        .attackerSlideType = TRAINER_SLIDE_ATTACKER_Z_MOVE,
+        .opponentSlideType = TRAINER_SLIDE_OPPONENT_Z_MOVE,
+    },
 };

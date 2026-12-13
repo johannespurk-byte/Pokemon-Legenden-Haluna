@@ -4845,7 +4845,7 @@ static bool32 TryActivateGimmick(enum BattlerId battler)
 {
     if ((gBattleStruct->gimmick.toActivate & (1u << battler)) && !(gProtectStructs[battler].noValidMoves))
     {
-        if (gBattleStruct->gimmick.usableGimmick[battler] != GIMMICK_Z_MOVE && TryTrainerSlideGimmick(battler))
+        if (!IsZMoveKind(gBattleStruct->gimmick.usableGimmick[battler]) && TryTrainerSlideGimmick(battler))
         {
             return TRUE;
         }

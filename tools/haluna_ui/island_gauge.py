@@ -3,7 +3,7 @@
 Battle graphics of the island power (Inselkraft):
   graphics/battle_interface/island_gauge.png   - the gauge, 32x8 per frame, 28 frames stacked vertically:
       0-22  filled pixel by pixel, 23-26 ready (a shine runs through the bar), 27 already used this battle
-  graphics/battle_interface/z_move_trigger.png - the button next to the move menu: a hibiscus blossom,
+  graphics/battle_interface/island_trigger.png - the button next to the move menu: a hibiscus blossom,
       closed and grey-blue while off, glowing coral while on
 
 Usage (from the repository root):  python3 tools/haluna_ui/island_gauge.py
@@ -113,4 +113,4 @@ def button(on):
 
 
 save(os.path.join(OUT, "island_gauge.png"), W, H * FRAMES, PAL, [v for k in range(FRAMES) for row in gauge(k) for v in row])
-save(os.path.join(OUT, "z_move_trigger.png"), 32, 64, BPAL, [v for on in (0, 1) for row in button(on) for v in row])
+save(os.path.join(OUT, "island_trigger.png"), 32, 64, BPAL, [v for on in (0, 1) for row in button(on) for v in row])

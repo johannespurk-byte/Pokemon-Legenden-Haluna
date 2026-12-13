@@ -86,24 +86,24 @@ MOVE_SUPERCELL_SLAM	Ein Elektro-Rammer. Geht\ner daneben, verletzt er sich.
 MOVE_PSYCHIC_NOISE	Schallwellen. 2 Runden\nkeine Heilung möglich.
 MOVE_UPPER_HAND	Lässt zurückschrecken, wenn\ndas Ziel zuerst handeln will.
 MOVE_MALIGNANT_CHAIN	Eine ätzende Kette. Kann\nschwer vergiften.
-MOVE_BREAKNECK_BLITZ	INSELKRAFT. Erhöht Angriff und Sp.-Ang.
-MOVE_ALL_OUT_PUMMELING	INSELKRAFT. Erhöht den Angriff stark.
-MOVE_SUPERSONIC_SKYSTRIKE	INSELKRAFT. Erhöht die Init. des Anwenders.
-MOVE_ACID_DOWNPOUR	INSELKRAFT. Vergiftet den Gegner schwer.
-MOVE_TECTONIC_RAGE	INSELKRAFT. Senkt die Init. des Gegners.
-MOVE_CONTINENTAL_CRUSH	INSELKRAFT. Löst einen Sandsturm aus.
-MOVE_SAVAGE_SPIN_OUT	INSELKRAFT. Senkt Angriff und Sp.-Ang.
-MOVE_NEVER_ENDING_NIGHTMARE	INSELKRAFT. Senkt die Ver-teidigung.
-MOVE_CORKSCREW_CRASH	INSELKRAFT. Baut einen Reflektor auf.
-MOVE_INFERNO_OVERDRIVE	INSELKRAFT. Verbrennt den Gegner.
-MOVE_HYDRO_VORTEX	INSELKRAFT. Lässt es regnen.
-MOVE_BLOOM_DOOM	INSELKRAFT. Grasfeld heilt 5 Runden lang.
-MOVE_GIGAVOLT_HAVOC	INSELKRAFT. Paralysiert den Gegner.
-MOVE_SHATTERED_PSYCHE	INSELKRAFT. Erzeugt ein Psychofeld.
-MOVE_SUBZERO_SLAMMER	INSELKRAFT. Lässt es hageln oder schneien.
-MOVE_DEVASTATING_DRAKE	INSELKRAFT. Erhöht Angriff und Initiative.
-MOVE_BLACK_HOLE_ECLIPSE	INSELKRAFT. Senkt die Sp.-Vert.
-MOVE_TWINKLE_TACKLE	INSELKRAFT. Erzeugt ein Nebelfeld.
+MOVE_BREAKNECK_BLITZ	Rast mit voller Wucht in\nden Gegner.
+MOVE_ALL_OUT_PUMMELING	Rammt den Gegner mit einer\nKugel aus Energie.
+MOVE_SUPERSONIC_SKYSTRIKE	Steigt hoch auf und stürzt\nauf den Gegner.
+MOVE_ACID_DOWNPOUR	Versenkt den Gegner in\neinem Giftsumpf.
+MOVE_TECTONIC_RAGE	Gräbt sich tief ein und\nrammt den Gegner.
+MOVE_CONTINENTAL_CRUSH	Lässt einen Felsberg auf\nden Gegner fallen.
+MOVE_SAVAGE_SPIN_OUT	Fesselt den Gegner mit\nSeidenfäden.
+MOVE_NEVER_ENDING_NIGHTMARE	Tiefer Groll packt den\nGegner.
+MOVE_CORKSCREW_CRASH	Dreht sich rasend schnell\nund rammt den Gegner.
+MOVE_INFERNO_OVERDRIVE	Speit gewaltiges Feuer auf\nden Gegner.
+MOVE_HYDRO_VORTEX	Ein riesiger Strudel\nverschlingt den Gegner.
+MOVE_BLOOM_DOOM	Greift mit der Kraft der\nPflanzen an.
+MOVE_GIGAVOLT_HAVOC	Trifft den Gegner mit\nstarkem Strom.
+MOVE_SHATTERED_PSYCHE	Steuert den Gegner, bis er\nsich verletzt.
+MOVE_SUBZERO_SLAMMER	Senkt die Temperatur auf\nden Nullpunkt.
+MOVE_DEVASTATING_DRAKE	Nimmt Drachengestalt an und\ngreift an.
+MOVE_BLACK_HOLE_ECLIPSE	Zieht den Gegner in dunkle\nEnergie.
+MOVE_TWINKLE_TACKLE	Trifft den Gegner in einer\nzauberhaften Welt.
 MOVE_CATASTROPIKA	Pikachu nutzt all seinen\nStrom und springt an.
 MOVE_10000000_VOLT_THUNDERBOLT	Pikachu mit Kappe entlädt\nStrom. Oft Volltreffer.
 MOVE_STOKED_SPARKSURFER	Alola-Raichu mit voller\nKraft. Paralysiert.
@@ -214,3 +214,21 @@ MOVE_FREEZING_GLARE	Psychokraft aus den Augen.\nKann einfrieren.
 MOVE_CHILLY_RECEPTION	Ein schlechter Witz ruft\nSchnee. Dann Wechsel.
 MOVE_SNOWSCAPE	Ruft einen Hagelsturm, der\njede Runde trifft.
 MOVE_MAX_HAILSTORM	Dynamax-Eisangriff.\nRuft einen Hagelsturm.
+MOVE_ISLAND_RUSH	INSELKRAFT. Erhöht Angriff und Sp.-Ang.
+MOVE_BREAKER_FIST	INSELKRAFT. Erhöht den Angriff stark.
+MOVE_TRADE_WIND_GALE	INSELKRAFT. Erhöht die Init. des Anwenders.
+MOVE_CORAL_VENOM	INSELKRAFT. Vergiftet den Gegner schwer.
+MOVE_ISLAND_QUAKE	INSELKRAFT. Senkt die Init. des Gegners.
+MOVE_LAVA_ROCK_HAIL	INSELKRAFT. Löst einen Sandsturm aus.
+MOVE_JUNGLE_SWARM	INSELKRAFT. Senkt Angriff und Sp.-Ang.
+MOVE_SPIRIT_TIDE	INSELKRAFT. Senkt die Ver-teidigung.
+MOVE_ANCHOR_STRIKE	INSELKRAFT. Baut einen Reflektor auf.
+MOVE_VOLCANO_BURST	INSELKRAFT. Verbrennt den Gegner.
+MOVE_TITAN_SWELL	INSELKRAFT. Lässt es regnen.
+MOVE_VINE_CYCLONE	INSELKRAFT. Grasfeld heilt 5 Runden lang.
+MOVE_STORM_FRONT	INSELKRAFT. Paralysiert den Gegner.
+MOVE_STAR_CALL	INSELKRAFT. Erzeugt ein Psychofeld.
+MOVE_GLACIER_BREAK	INSELKRAFT. Lässt es hageln oder schneien.
+MOVE_DRAGON_VOLCANO	INSELKRAFT. Erhöht Angriff und Initiative.
+MOVE_NEW_MOON_SHADE	INSELKRAFT. Senkt die Sp.-Vert.
+MOVE_PEARL_GLEAM	INSELKRAFT. Erzeugt ein Nebelfeld.

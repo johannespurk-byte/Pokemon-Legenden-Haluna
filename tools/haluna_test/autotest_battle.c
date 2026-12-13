@@ -247,13 +247,13 @@ u16 HalunaAutotest_Keys(u16 real)
             if (sT.idle == 319) LOG("  idle: opponent sprite changed %d times in 320 frames", sT.idleMoves);
             break;
         }
-        if (!sT.used && gBattleMons[1].hp != 0 && HasTrainerUsedGimmick(0, GIMMICK_Z_MOVE))
+        if (!sT.used && gBattleMons[1].hp != 0 && HasTrainerUsedGimmick(0, GIMMICK_ISLAND))
         {
             sT.used = TRUE; sT.usedAt = sT.modeFrames;
             LOG("  island power used at frame %d", sT.modeFrames);
         }
 
-        if (InMoveMenu() && !sT.used && gBattleStruct->gimmick.usableGimmick[0] == GIMMICK_Z_MOVE)
+        if (InMoveMenu() && !sT.used && gBattleStruct->gimmick.usableGimmick[0] == GIMMICK_ISLAND)
         {
             // gauge full: the trigger is shown - toggle it with START, then attack
             if (!gBattleStruct->gimmick.playerSelect)

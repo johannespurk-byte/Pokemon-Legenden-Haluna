@@ -4,6 +4,7 @@
 #include "battle_controllers.h"
 #include "battle_interface.h"
 #include "battle_gimmick.h"
+#include "battle_island_power.h"
 #include "battle_z_move.h"
 #include "battle_setup.h"
 #include "battle_util.h"
@@ -30,6 +31,13 @@ void AssignUsableGimmicks(void)
                 break;
             }
         }
+
+        // Haluna: the player switches with START, a trainer spends a full gauge before anything but a transformation
+        if (!IsOnPlayerSide(battler)
+         && gBattleStruct->gimmick.usableGimmick[battler] != GIMMICK_MEGA
+         && gBattleStruct->gimmick.usableGimmick[battler] != GIMMICK_ULTRA_BURST
+         && CanActivateGimmick(battler, GIMMICK_ISLAND))
+            gBattleStruct->gimmick.usableGimmick[battler] = GIMMICK_ISLAND;
     }
 }
 
@@ -39,6 +47,40 @@ bool32 CanActivateGimmick(enum BattlerId battler, enum Gimmick gimmick)
     return gGimmicksInfo[gimmick].CanActivate != NULL && gGimmicksInfo[gimmick].CanActivate(battler);
 }
 
+// Haluna: whether a gimmick may be used now and fits the move in this slot
+bool32 IsGimmickUsableForMove(enum BattlerId battler, enum Gimmick gimmick, u32 moveIndex)
+{
+    if (gimmick == GIMMICK_NONE || HasTrainerUsedGimmick(battler, gimmick) || !CanActivateGimmick(battler, gimmick))
+        return FALSE;
+    if (IsZMoveKind(gimmick))
+        return gBattleMons[battler].pp[moveIndex] != 0
+            && GetZMoveForGimmick(battler, gBattleMons[battler].moves[moveIndex], gimmick) != MOVE_NONE;
+    return TRUE;
+}
+
+// Haluna: the gimmick after this one that fits the move, GIMMICK_NONE behind the last one
+enum Gimmick GetNextGimmickForMove(enum BattlerId battler, enum Gimmick gimmick, u32 moveIndex)
+{
+    for (u32 next = gimmick + 1; next < GIMMICKS_COUNT; next++)
+    {
+        if (IsGimmickUsableForMove(battler, next, moveIndex))
+            return next;
+    }
+    return GIMMICK_NONE;
+}
+
+// Haluna: Z-Moves and island power share the Z-Move engine, but each can be used once per battle
+bool32 IsZMoveKind(enum Gimmick gimmick)
+{
+    return gimmick == GIMMICK_Z_MOVE || gimmick == GIMMICK_ISLAND;
+}
+
+// Haluna: which of the two the battler chose this turn
+enum Gimmick GetZMoveKind(enum BattlerId battler)
+{
+    return gBattleStruct->gimmick.usableGimmick[battler] == GIMMICK_ISLAND ? GIMMICK_ISLAND : GIMMICK_Z_MOVE;
+}
+
 // Returns whether the player has a gimmick selected while in the move selection menu.
 bool32 IsGimmickSelected(enum BattlerId battler, enum Gimmick gimmick)
 {
@@ -46,7 +88,9 @@ bool32 IsGimmickSelected(enum BattlerId battler, enum Gimmick gimmick)
     #if TESTING
     return (gBattleStruct->gimmick.toActivate & (1u << battler)) && gBattleStruct->gimmick.usableGimmick[battler] == gimmick;
     #else
-    return gBattleStruct->gimmick.usableGimmick[battler] == gimmick && gBattleStruct->gimmick.playerSelect;
+    return (gBattleStruct->gimmick.usableGimmick[battler] == gimmick
+         || (gimmick == GIMMICK_Z_MOVE && gBattleStruct->gimmick.usableGimmick[battler] == GIMMICK_ISLAND))
+        && gBattleStruct->gimmick.playerSelect;
     #endif
 }
 
@@ -284,9 +328,16 @@ static inline u32 GetIndicatorSpriteId(u32 healthboxId)
     return gBattleStruct->gimmick.indicatorSpriteId[gSprites[healthboxId].hMain_Battler];
 }
 
-const u32 *GetIndicatorSpriteSrc(enum BattlerId battler)
+// Haluna: a Mega keeps its symbol while it uses a Z-Move or island power
+static enum Gimmick GetIndicatorGimmick(enum BattlerId battler)
 {
     enum Gimmick gimmick = GetActiveGimmick(battler);
+    return gimmick == GIMMICK_Z_MOVE ? gBattleStruct->halunaPrevGimmick[battler] : gimmick;
+}
+
+const u32 *GetIndicatorSpriteSrc(enum BattlerId battler)
+{
+    enum Gimmick gimmick = GetIndicatorGimmick(battler);
 
     if (IsBattlerPrimalReverted(battler))
     {
@@ -307,7 +358,7 @@ const u32 *GetIndicatorSpriteSrc(enum BattlerId battler)
 
 u32 GetIndicatorPalTag(enum BattlerId battler)
 {
-    enum Gimmick gimmick = GetActiveGimmick(battler);
+    enum Gimmick gimmick = GetIndicatorGimmick(battler);
     if (IsBattlerPrimalReverted(battler))
         return TAG_MISC_INDICATOR_PAL;
     else if (gGimmicksInfo[gimmick].indicatorPalTag != 0)

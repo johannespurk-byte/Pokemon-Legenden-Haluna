@@ -900,13 +900,13 @@ struct SimulatedDamage AI_CalcDamage(struct AiCalcValues *aiCalc, enum BattlerId
     if (aiCalc->gimmickAtk != GIMMICK_NONE && GetActiveGimmick(battlerAtk) == GIMMICK_NONE)
     {
         toggledGimmickAtk = TRUE;
-        SetActiveGimmick(battlerAtk, aiCalc->gimmickAtk);
+        SetActiveGimmick(battlerAtk, aiCalc->gimmickAtk == GIMMICK_ISLAND ? GIMMICK_Z_MOVE : aiCalc->gimmickAtk);
     }
 
     if (aiCalc->gimmickDef != GIMMICK_NONE && GetActiveGimmick(battlerDef) == GIMMICK_NONE)
     {
         toggledGimmickDef = TRUE;
-        SetActiveGimmick(battlerDef, aiCalc->gimmickDef);
+        SetActiveGimmick(battlerDef, aiCalc->gimmickDef == GIMMICK_ISLAND ? GIMMICK_Z_MOVE : aiCalc->gimmickDef);
     }
 
     // We can set those globals because they are going to get rerolled on attack execution
@@ -5135,7 +5135,7 @@ bool32 IsConsideringZMove(enum BattlerId battlerAtk, enum BattlerId battlerDef, 
     if (GetMovePower(move) == 0 && GetMoveZEffect(move) == Z_EFFECT_NONE)
         return FALSE;
 
-    return gBattleStruct->gimmick.usableGimmick[battlerAtk] == GIMMICK_Z_MOVE && ShouldUseZMove(battlerAtk, battlerDef, move);
+    return IsZMoveKind(gBattleStruct->gimmick.usableGimmick[battlerAtk]) && ShouldUseZMove(battlerAtk, battlerDef, move);
 }
 
 //TODO - this could use some more sophisticated logic
@@ -5145,7 +5145,7 @@ bool32 ShouldUseZMove(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum
     enum MoveTarget target = AI_GetBattlerMoveTargetType(battlerAtk, chosenMove);
     if ((IsDoubleBattle()) && battlerDef == GetPartnerBattler(battlerAtk) && target != TARGET_ALLY && target != TARGET_USER_OR_ALLY)
         return FALSE;   // don't use z move on partner
-    if (HasTrainerUsedGimmick(battlerAtk, GIMMICK_Z_MOVE))
+    if (HasTrainerUsedGimmick(battlerAtk, GetZMoveKind(battlerAtk)))
         return FALSE;   // can't use z move twice
 
     if (IsViableZMove(battlerAtk, chosenMove))

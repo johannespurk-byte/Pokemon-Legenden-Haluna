@@ -588,6 +588,7 @@ struct BattleStruct
     struct BattlerState battlerState[MAX_BATTLERS_COUNT];
     struct PartyState partyState[MAX_BATTLE_TRAINERS][PARTY_SIZE];
     struct EventStates eventState;
+    u8 halunaPrevGimmick[MAX_BATTLERS_COUNT]; // Haluna: active gimmick (Mega) to go back to after a Z-Move or island power
     u8 halunaIslandGauge[NUM_BATTLE_SIDES];   // Haluna: Inselkraft-Leiste, 0..100 (battle_island_power.c)
     struct FutureSight futureSight[MAX_BATTLERS_COUNT];
     struct Wish wish[MAX_BATTLERS_COUNT];

@@ -195,13 +195,15 @@ PKMNINSNAPTRAP	{B_EFF_NAME_WITH_PREFIX} sitzt in einer Fangeisen-Falle fest!
 METEORBEAMCHARGING	{B_ATK_NAME_WITH_PREFIX} strotzt vor kosmischer Kraft!
 HEATUPBEAK	{B_SCR_NAME_WITH_PREFIX} heizt seinen Schnabel auf!
 COURTCHANGE	{B_ATK_NAME_WITH_PREFIX} vertauscht die Effekte auf beiden Seiten des Feldes!
-ZPOWERSURROUNDS	{B_ATK_NAME_WITH_PREFIX} ist erfüllt von INSELKRAFT!
-ZMOVEUNLEASHED	{B_ATK_NAME_WITH_PREFIX} entfesselt seine INSELKRAFT!
-ZMOVERESETSSTATS	{B_SCR_NAME_WITH_PREFIX} setzt mit INSELKRAFT seine gesenkten Statuswerte zurück!
-ZMOVEALLSTATSUP	{B_SCR_NAME_WITH_PREFIX} erhöht mit INSELKRAFT seine Statuswerte!
-ZMOVEZBOOSTCRIT	{B_SCR_NAME_WITH_PREFIX} erhöht mit INSELKRAFT seine Volltrefferquote!
-ZMOVERESTOREHP	{B_SCR_NAME_WITH_PREFIX} füllt mit INSELKRAFT seine KP auf!
-ZMOVEHPTRAP	Die KP von {B_SCR_NAME_WITH_PREFIX} wurden durch INSELKRAFT aufgefüllt!
+ZPOWERSURROUNDS	{B_ATK_NAME_WITH_PREFIX} umgibt sich mit Z-Kraft!
+ISLANDPOWERSURROUNDS	{B_ATK_NAME_WITH_PREFIX} ist erfüllt von INSELKRAFT!
+ZMOVEUNLEASHED	{B_ATK_NAME_WITH_PREFIX} entfesselt seine Z-Attacke!
+ISLANDPOWERUNLEASHED	{B_ATK_NAME_WITH_PREFIX} entfesselt seine INSELKRAFT!
+ZMOVERESETSSTATS	{B_SCR_NAME_WITH_PREFIX} setzt mit Z-Kraft seine gesenkten Statuswerte zurück!
+ZMOVEALLSTATSUP	{B_SCR_NAME_WITH_PREFIX} erhöht mit Z-Kraft seine Statuswerte!
+ZMOVEZBOOSTCRIT	{B_SCR_NAME_WITH_PREFIX} erhöht mit Z-Kraft seine Volltrefferquote!
+ZMOVERESTOREHP	{B_SCR_NAME_WITH_PREFIX} füllt mit Z-Kraft seine KP auf!
+ZMOVEHPTRAP	Die KP von {B_SCR_NAME_WITH_PREFIX} wurden durch Z-Kraft aufgefüllt!
 ATTACKEREXPELLEDTHEPOISON	{B_ATK_NAME_WITH_PREFIX} hat das Gift ausgestoßen, damit du dir keine Sorgen machst!
 ATTACKERSHOOKITSELFAWAKE	{B_ATK_NAME_WITH_PREFIX} hat sich wachgerüttelt, damit du dir keine Sorgen machst!
 ATTACKERBROKETHROUGHPARALYSIS	{B_ATK_NAME_WITH_PREFIX} hat mit aller Kraft die Paralyse überwunden, damit du dir keine Sorgen machst!

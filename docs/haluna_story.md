@@ -879,8 +879,8 @@ Magnayen das; sonst meldet es, dass hier nichts mehr versteckt ist. Den Pfeil ze
 ## Inselkraft
 
 Die Leiste neben dem Pokémon füllt sich im Kampf (`src/battle_island_power.c`): durch Treffer, stärker durch sehr effektive
-Attacken und Siege; auch die Seite, die ein Pokémon verliert, bekommt etwas dazu. Ist sie golden, schaltet START im
-Attackenmenü die Hibiskusblüte ein, und die nächste Attacke wird zur Inselattacke. Leiste und Blüte zeichnet
+Attacken und Siege; auch die Seite, die ein Pokémon verliert, bekommt etwas dazu. Ist sie golden, wählt START im
+Attackenmenü die Hibiskusblüte, und die nächste Attacke wird zur Inselattacke. Leiste und Blüte zeichnet
 `tools/haluna_ui/island_gauge.py`.
 
 ![Leiste, Hibiskusknopf und Inselattacke](haluna_inselkraft.png)
@@ -915,7 +915,28 @@ Dafür zahlt immer das Pokémon, das die Inselkraft einsetzt:
 - Es muss in der nächsten Runde aussetzen.
 
 Trifft die Attacke nicht (zum Beispiel Geist gegen Normal), gibt es weder Segen noch Nachteile; die Leiste ist trotzdem leer.
-Segen und Preis stehen als `additionalEffects` bei den Z-Attacken in `src/data/moves_info.h`.
+Die 18 Inselattacken sind eigene Attacken (`FIRST_ISLAND_MOVE` bis `LAST_ISLAND_MOVE`); Segen und Preis stehen als
+`additionalEffects` in `src/data/moves_info.h`.
+
+## Mega, Z-Attacke und Inselkraft nebeneinander
+
+Die drei Kräfte blockieren sich nicht mehr. Jede geht einmal pro Kampf, auch alle drei im selben Kampf. **START** im
+Attackenmenü schaltet durch alles, was zur gewählten Attacke passt, und am Ende wieder aus. Das Symbol zeigt, was gerade gewählt ist.
+
+![Aus, Mega, Z-Attacke, Inselkraft](haluna_kampfkraefte.png)
+
+| Kraft | Was man braucht | Wirkung |
+|---|---|---|
+| Mega-Entwicklung | Mega-Ring und Mega-Stein | bleibt bis zum Ende des Kampfes |
+| Z-Attacke | Z-Kraftring und passender Z-Kristall | starke Attacke, ohne Segen und ohne Preis |
+| Inselkraft | volle Leiste | starke Attacke mit Segen und Preis |
+
+- Pro Pokémon und Runde geht eine Kraft. Im Doppelkampf können die beiden Pokémon in derselben Runde verschiedene einsetzen.
+- Ein Mega-Pokémon kann die Inselkraft nutzen und bleibt danach Mega. Rayquaza braucht keinen Mega-Stein und kann daher auch mit Z-Kristall alle drei nutzen.
+- Nach einer Z-Attacke füllt sich die Leiste weiter.
+- Trainer und Totem-Pokémon nutzen die Inselkraft, sobald ihre Leiste voll ist, eine mögliche Mega-Entwicklung kommt zuerst.
+- Code: `GIMMICK_ISLAND`, `GetNextGimmickForMove` (`src/battle_gimmick.c`), `GetZMoveKind` und `EndZMove` (`src/battle_z_move.c`).
+- Test: `python3 tools/haluna_test/run_trial_test.py --pilot zpower`
 
 ## EP-Teiler zum Start
 

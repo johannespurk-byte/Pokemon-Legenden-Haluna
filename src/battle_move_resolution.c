@@ -497,11 +497,15 @@ static enum CancelerResult CancelerZMoves(struct BattleCalcValues *cv)
     if (GetActiveGimmick(cv->battlerAtk) == GIMMICK_Z_MOVE)
     {
         // attacker has a queued z move
-        RecordItemEffectBattle(cv->battlerAtk, HOLD_EFFECT_Z_CRYSTAL);
-        SetGimmickAsActivated(cv->battlerAtk, GIMMICK_Z_MOVE);
+        enum Gimmick kind = GetZMoveKind(cv->battlerAtk);   // Haluna: or island power
+        if (kind == GIMMICK_Z_MOVE)
+            RecordItemEffectBattle(cv->battlerAtk, HOLD_EFFECT_Z_CRYSTAL);
+        SetGimmickAsActivated(cv->battlerAtk, kind);
 
         gBattleScripting.battler = cv->battlerAtk;
-        if (IsBattleMoveStatus(cv->move))
+        if (kind == GIMMICK_ISLAND)
+            BattleScriptCall(BattleScript_IslandPowerActivate);
+        else if (IsBattleMoveStatus(cv->move))
             BattleScriptCall(BattleScript_ZMoveActivateStatus);
         else
             BattleScriptCall(BattleScript_ZMoveActivateDamaging);
@@ -581,7 +585,7 @@ static enum CancelerResult CancelerCallSubmove(struct BattleCalcValues *cv)
     if (calledMove != MOVE_NONE)
     {
         if (GetActiveGimmick(cv->battlerAtk) == GIMMICK_Z_MOVE && !IsBattleMoveStatus(calledMove))
-            calledMove = GetTypeBasedZMove(calledMove);
+            calledMove = GetTypeBasedZMoveOf(cv->battlerAtk, calledMove);
         if (cv->moveEffect == EFFECT_COPYCAT && IsMaxMove(calledMove))
             calledMove = gBattleStruct->dynamax.lastUsedBaseMove;
 
@@ -1542,7 +1546,7 @@ static enum CancelerResult CancelerPowderStatus(struct BattleCalcValues *cv)
 
         // This might be incorrect
         if (GetActiveGimmick(cv->battlerAtk) != GIMMICK_Z_MOVE
-         || HasTrainerUsedGimmick(cv->battlerAtk, GIMMICK_Z_MOVE))
+         || HasTrainerUsedGimmick(cv->battlerAtk, GetZMoveKind(cv->battlerAtk)))
             gBattlescriptCurrInstr = BattleScript_MoveUsedPowder;
         return CANCELER_RESULT_FAILURE;
     }
@@ -5264,7 +5268,7 @@ static enum MoveEndResult MoveEndClearBits(struct BattleCalcValues *cv)
         gBattleStruct->pledgeState = PLEDGE_COMBO_NONE;
 
     if (GetActiveGimmick(cv->battlerAtk) == GIMMICK_Z_MOVE)
-        SetActiveGimmick(cv->battlerAtk, GIMMICK_NONE);
+        EndZMove(cv->battlerAtk);
 
     if (gBattleMons[cv->battlerAtk].volatiles.destinyBond > 0)
         gBattleMons[cv->battlerAtk].volatiles.destinyBond--;
@@ -5994,7 +5998,7 @@ static enum Move GetMirrorMoveMove(void)
         move = validMoves[Random() % validMovesCount];
 
     if (GetActiveGimmick(gBattlerAttacker) == GIMMICK_Z_MOVE && !IsBattleMoveStatus(move))
-        move = GetTypeBasedZMove(move);
+        move = GetTypeBasedZMoveOf(gBattlerAttacker, move);
 
     return move;
 }

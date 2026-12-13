@@ -113,18 +113,14 @@ static const u8 sText_NoAdditionalEffect[] = _("No Additional Effect");
 // Functions
 bool32 IsZMove(enum Move move)
 {
-    return move >= FIRST_Z_MOVE && move <= LAST_Z_MOVE;
+    return (move >= FIRST_Z_MOVE && move <= LAST_Z_MOVE)
+        || (move >= FIRST_ISLAND_MOVE && move <= LAST_ISLAND_MOVE);   // Haluna: island power moves
 }
 
 bool32 CanUseZMove(enum BattlerId battler)
 {
     enum HoldEffect holdEffect = GetBattlerHoldEffectIgnoreNegation(battler);
     enum BattlerPosition position = GetBattlerPosition(battler);
-
-    // Haluna: a full Inselkraft-Leiste allows the island power (a Z-Move) without crystal or ring
-    if (!TESTING && IslandPower_IsReady(battler)
-     && (GetActiveGimmick(battler) == GIMMICK_NONE || GetActiveGimmick(battler) == GIMMICK_ULTRA_BURST))
-        return TRUE;
 
     // Check if Player has Z-Power Ring.
     if (!TESTING && (position == B_POSITION_PLAYER_LEFT
@@ -141,7 +137,9 @@ bool32 CanUseZMove(enum BattlerId battler)
         return FALSE;
 
     // Check if battler has another gimmick active.
-    if (GetActiveGimmick(battler) != GIMMICK_NONE && GetActiveGimmick(battler) != GIMMICK_ULTRA_BURST)
+    // Haluna: a Mega may still use a Z-Move
+    if (GetActiveGimmick(battler) != GIMMICK_NONE && GetActiveGimmick(battler) != GIMMICK_ULTRA_BURST
+     && (TESTING || GetActiveGimmick(battler) != GIMMICK_MEGA))
         return FALSE;
 
     // Check if battler isn't holding a Z-Crystal.
@@ -152,74 +150,78 @@ bool32 CanUseZMove(enum BattlerId battler)
     return TRUE;
 }
 
-enum Move GetUsableZMove(enum BattlerId battler, enum Move move)
+// Haluna: the island move of the same type
+static enum Move GetIslandMove(enum Move move)
+{
+    return GetTypeBasedZMove(move) - FIRST_Z_MOVE + FIRST_ISLAND_MOVE;
+}
+
+enum Move GetZMoveForGimmick(enum BattlerId battler, enum Move move, enum Gimmick gimmick)
 {
     enum Item item = gBattleMons[battler].item;
-    enum HoldEffect holdEffect = GetBattlerHoldEffectIgnoreNegation(battler);
 
-    if (holdEffect == HOLD_EFFECT_Z_CRYSTAL)
+    if (move == MOVE_NONE || move == MOVE_UNAVAILABLE)
+        return MOVE_NONE;
+
+    // Haluna: island power turns any damaging move into the island power move of its type
+    if (gimmick == GIMMICK_ISLAND)
+        return IsBattleMoveStatus(move) ? MOVE_NONE : GetIslandMove(move);
+
+    if (GetBattlerHoldEffectIgnoreNegation(battler) == HOLD_EFFECT_Z_CRYSTAL)
     {
         enum Move zMove = GetSignatureZMove(move, gBattleMons[battler].species, item);
         if (zMove != MOVE_NONE)
             return zMove;  // Signature z move exists
 
-        if (move != MOVE_NONE && zMove != MOVE_Z_STATUS && GetMoveType(move) == GetItemSecondaryId(item))
+        if (GetMoveType(move) == GetItemSecondaryId(item))
             return GetTypeBasedZMove(move);
     }
-
-    // Haluna: island power turns any damaging move into the island power move of its type
-    if (!TESTING && IslandPower_IsReady(battler) && move != MOVE_NONE && !IsBattleMoveStatus(move))
-        return GetTypeBasedZMove(move);
 
     return MOVE_NONE;
 }
 
+enum Move GetUsableZMove(enum BattlerId battler, enum Move move)
+{
+    return GetZMoveForGimmick(battler, move, GetZMoveKind(battler));
+}
+
+// for moves called by another move
+enum Move GetTypeBasedZMoveOf(enum BattlerId battler, enum Move move)
+{
+    return GetZMoveKind(battler) == GIMMICK_ISLAND ? GetIslandMove(move) : GetTypeBasedZMove(move);
+}
+
+// Z-Move or island power: the battler's chosen gimmick tells them apart (GetZMoveKind)
 void ActivateZMove(enum BattlerId battler)
 {
+    gBattleStruct->halunaPrevGimmick[battler] = GetActiveGimmick(battler);
     SetActiveGimmick(battler, GIMMICK_Z_MOVE);
+}
+
+// Haluna: the move is over, a Mega is a Mega again
+void EndZMove(enum BattlerId battler)
+{
+    SetActiveGimmick(battler, gBattleStruct->halunaPrevGimmick[battler]);
+    gBattleStruct->halunaPrevGimmick[battler] = GIMMICK_NONE;
 }
 
 bool32 IsViableZMove(enum BattlerId battler, enum Move move)
 {
-    enum Item item;
-    enum HoldEffect holdEffect = GetBattlerHoldEffectIgnoreNegation(battler);
-    int moveSlotIndex;
+    enum Gimmick gimmick = gBattleStruct->gimmick.usableGimmick[battler];
 
-    item = gBattleMons[battler].item;
-
-    if (gBattleStruct->gimmick.usableGimmick[battler] != GIMMICK_Z_MOVE)
+    if (!IsZMoveKind(gimmick))
         return FALSE;
 
-    for (moveSlotIndex = 0; moveSlotIndex < MAX_MON_MOVES; moveSlotIndex++)
+    for (u32 moveSlotIndex = 0; moveSlotIndex < MAX_MON_MOVES; moveSlotIndex++)
     {
         if (gBattleMons[battler].moves[moveSlotIndex] == move && gBattleMons[battler].pp[moveSlotIndex] == 0)
             return FALSE;
     }
 
-    // Haluna: with a full Inselkraft-Leiste every damaging move qualifies
-    if (!TESTING && IslandPower_IsReady(battler) && move != MOVE_NONE && !IsBattleMoveStatus(move))
-        return TRUE;
-
-    enum BattlerPosition position = GetBattlerPosition(battler);
-    // Check if Player has Z-Power Ring.
-    if ((position == B_POSITION_PLAYER_LEFT || (!(gBattleTypeFlags & BATTLE_TYPE_MULTI) && position == B_POSITION_PLAYER_RIGHT))
-        && !CheckBagHasItem(ITEM_Z_POWER_RING, 1))
-    {
+    if (!CanActivateGimmick(battler, gimmick))
         return FALSE;
-    }
 
-    // Check for signature Z-Move or type-based Z-Move.
-    if (holdEffect == HOLD_EFFECT_Z_CRYSTAL)
-    {
-        enum Move zMove = GetSignatureZMove(move, gBattleMons[battler].species, item);
-        if (zMove != MOVE_NONE)
-            return TRUE;
-
-        if (move != MOVE_NONE && GetMoveType(move) == GetItemSecondaryId(item))
-            return TRUE;
-    }
-
-    return FALSE;
+    return GetZMoveForGimmick(battler, move, gimmick) != MOVE_NONE;
 }
 
 void AssignUsableZMoves(enum BattlerId battler, enum Move *moves)
@@ -233,18 +235,34 @@ void AssignUsableZMoves(enum BattlerId battler, enum Move *moves)
     }
 }
 
+// Haluna: offers this gimmick (or none) on the trigger button of the move menu
+void SelectGimmickForMove(enum BattlerId battler, enum Gimmick gimmick, u32 moveIndex)
+{
+    bool32 changed = gBattleStruct->gimmick.usableGimmick[battler] != gimmick;
+
+    gBattleStruct->gimmick.usableGimmick[battler] = gimmick;
+    AssignUsableZMoves(battler, gBattleMons[battler].moves);
+    gBattleStruct->zmove.viable = (gBattleStruct->zmove.possibleZMoves[battler] & (1u << moveIndex)) != 0;
+
+    if (gimmick == GIMMICK_NONE)
+    {
+        HideGimmickTriggerSprite();   // slide out
+    }
+    else if (changed)
+    {
+        if (gBattleStruct->gimmick.triggerSpriteId != 0xFF)
+            DestroyGimmickTriggerSprite();   // every gimmick has its own picture
+        CreateGimmickTriggerSprite(battler);
+    }
+}
+
+// Haluna: the cursor moved to another move: offer the first gimmick that fits it
 bool32 TryChangeZTrigger(enum BattlerId battler, u32 moveIndex)
 {
-    bool32 viableZMove = (gBattleStruct->zmove.possibleZMoves[battler] & (1u << moveIndex)) != 0;
+    if (!gBattleStruct->gimmick.playerSelect)
+        SelectGimmickForMove(battler, GetNextGimmickForMove(battler, GIMMICK_NONE, moveIndex), moveIndex);
 
-    if (gBattleStruct->zmove.viable && !viableZMove)
-        HideGimmickTriggerSprite();   // Was a viable z move, now is not -> slide out
-    else if (!gBattleStruct->zmove.viable && viableZMove)
-        CreateGimmickTriggerSprite(battler);   // Was not a viable z move, now is -> slide back in
-
-    gBattleStruct->zmove.viable = viableZMove;
-
-    return viableZMove;
+    return gBattleStruct->zmove.viable;
 }
 
 enum Move GetSignatureZMove(enum Move move, enum Species species, enum Item item)
@@ -410,7 +428,7 @@ static void ZMoveSelectionDisplayPower(enum Move move, enum Move zMove)
     u8 *txtPtr;
     u16 power = GetZMovePower(move);
 
-    if (zMove >= MOVE_CATASTROPIKA)
+    if (zMove >= MOVE_CATASTROPIKA && zMove <= LAST_Z_MOVE)
         power = GetMovePower(zMove);
 
     if (GetMoveCategory(move) != DAMAGE_CATEGORY_STATUS)
