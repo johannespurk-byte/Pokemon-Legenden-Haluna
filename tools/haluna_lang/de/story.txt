@@ -189,6 +189,9 @@ Mir ist zu heiß geworden.
 HalunaRouteTrainer_Austina_Text_Post
 Am Glasstrand funkelt der Sand wie Sterne.
 
+HalunaStory_Text_EbbFlag
+Das Banner von Team Ebbe: ein Mond, der das Meer wegzieht.
+
 HalunaStory_Reef_Text_Grunt1Intro
 He! Wir bohren hier! Team Ebbe braucht diese Korallen!
 

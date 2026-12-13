@@ -33,13 +33,20 @@ Vor dem Titelbild stellt der Vorspann die Inseln, die Starter, Jonah, die Inselk
 - **Team Ebbe**: will das Meer zurückdrängen.
   - Ihr Ziel: Korallen und Salz abbauen und neues Land für eine Firmen-Insel gewinnen.
   - Erkennungszeichen: dunkles Petrol wie nasses Watt mit Bernstein wie trockener Sand bei Ebbe. Die Crew ist für die Arbeit im Watt angezogen:
-    - **Rüpel:** bernsteinfarbener Südwester mit Wellenzeichen, petrolfarbene Wathose mit Hosenträgern, Gummistiefel. Er trägt eine Salzkiste, sie hat braunes Haar.
+    - **Rüpel:** bernsteinfarbener Südwester mit dem Team-Zeichen, petrolfarbene Wathose mit Hosenträgern, Gummistiefel. Er trägt eine Salzkiste, sie hat braunes Haar.
     - **Marina:** Taucherin mit langem türkisem Haar, Taucherbrille, Neoprenanzug und bernsteinfarbener Schwimmweste.
     - **Kapitän Grauwal:** alter Seebär mit Kapitänsmütze, grauem Vollbart, Ringelhemd und langem Mantel.
     - **Captain Brack:** sturmgrauer Anzug mit Blitz, bernsteinfarbenes Kopftuch, Augenklappe.
   - Kampfbilder und Laufbilder zeichnet `tools/haluna_characters/ebbe.py` im schattierten Gen-3-Stil. Die Körperhaltungen kommen von Figuren des Grundspiels (`ebbe_base/`), Köpfe, Hüte und Kleidung sind neu.
 
   ![Team Ebbe](haluna_ebbe.png)
+  - Das Zeichen von Team Ebbe: ein Sichelmond, der das Meer wegzieht, mit zwei Wellen, die in ihm auslaufen. Zusammen ergeben sie ein „E“.
+    - Zu sehen beim Übergang in jeden Kampf gegen Team Ebbe, groß hinter der Crew im Opening, auf Südwestern, Latzhose, Marinas Weste und Grauwals Mütze.
+    - In den Lagern am Korallenriff, im Glutkrater, in den Dschungelruinen und in der Salzhöhle stehen Banner. Man kann sie ansprechen, und sie verschwinden mit der Crew.
+    - Captain Brack trägt es nicht mehr, er hat den Blitz.
+    - Gezeichnet von `tools/haluna_ui/ebbe_sign.py`.
+
+  ![Das Zeichen von Team Ebbe](haluna_ebbe_zeichen.png)
   - Rüpel: „Ebbe-Rüpel“.
   - Admiralin: **Marina**.
   - Anführer: **Kapitän Grauwal**.

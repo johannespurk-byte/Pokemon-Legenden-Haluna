@@ -48,8 +48,9 @@
 
 #define TAG_GUARDIANS 0x5180
 #define PAL_GUARDIANS 0x5180
+#define TAG_EBBE_SIGN 0x5181
 
-enum { SHOT_TEXT, SHOT_TRAINER, SHOT_MON, SHOT_TOTEM, SHOT_GUARDIAN };
+enum { SHOT_TEXT, SHOT_TRAINER, SHOT_MON, SHOT_TOTEM, SHOT_GUARDIAN, SHOT_SIGN };
 
 struct Shot
 {
@@ -128,6 +129,7 @@ static const struct Shot sShots[] =
     {TOTEM(6), TOTEM(7), SHOT_TOTEM, SPECIES_GOTHITELLE, 120, PIC_Y, 0, NULL},
     {TOTEM(7), TOTEM(8), SHOT_TOTEM, SPECIES_MILOTIC, 120, PIC_Y, 0, NULL},
 
+    {12 * BAR,      14 * BAR, SHOT_SIGN, 0, 120, PIC_Y, 0, NULL},
     {12 * BAR,      14 * BAR, SHOT_TRAINER, TRAINER_PIC_AQUA_LEADER_ARCHIE, 120, PIC_Y, 0, sText_Ebbe},
     {12 * BAR + 50, 14 * BAR, SHOT_TRAINER, TRAINER_PIC_AQUA_ADMIN_F, 48, PIC_Y + 6, -1, NULL},
     {12 * BAR + 50, 14 * BAR, SHOT_TRAINER, TRAINER_PIC_AQUA_GRUNT_M, 192, PIC_Y + 6, 1, NULL},
@@ -181,6 +183,12 @@ static const u16 sPal_Guardians[] = INCGFX_U16("graphics/haluna_title/guardians.
 static const struct CompressedSpriteSheet sSheet_Guardians = {sGfx_Guardians, 32 * 32 * 4 / 2, TAG_GUARDIANS};
 static const struct SpritePalette sSpritePal_Guardians = {sPal_Guardians, PAL_GUARDIANS};
 
+// the sign of Team Ebbe behind its crew (tools/haluna_ui/ebbe_sign.py)
+static const u32 sGfx_EbbeSign[] = INCGFX_U32("graphics/haluna_title/ebbe_sign.png", ".4bpp.smol");
+static const u16 sPal_EbbeSign[] = INCGFX_U16("graphics/haluna_title/ebbe_sign.png", ".gbapal");
+static const struct CompressedSpriteSheet sSheet_EbbeSign = {sGfx_EbbeSign, 64 * 64 / 2, TAG_EBBE_SIGN};
+static const struct SpritePalette sSpritePal_EbbeSign = {sPal_EbbeSign, TAG_EBBE_SIGN};
+
 static const struct OamData sOam_Guardian =
 {
     .affineMode = ST_OAM_AFFINE_DOUBLE,
@@ -213,6 +221,24 @@ static const struct SpriteTemplate sTemplate_Guardian =
     .images = NULL,
     .affineAnims = sAffines_Guardian,
     .callback = SpriteCB_Shot,
+};
+
+static const struct OamData sOam_EbbeSign =
+{
+    .affineMode = ST_OAM_AFFINE_DOUBLE,
+    .shape = SPRITE_SHAPE(64x64),
+    .size = SPRITE_SIZE(64x64),
+    .priority = 2,
+};
+static const struct SpriteTemplate sTemplate_EbbeSign =
+{
+    .tileTag = TAG_EBBE_SIGN,
+    .paletteTag = TAG_EBBE_SIGN,
+    .oam = &sOam_EbbeSign,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = sAffines_Guardian,
+    .callback = SpriteCallbackDummy,
 };
 
 // ------------------------------------------------------------------ state
@@ -368,6 +394,10 @@ static void StartShot(u32 i)
         else
             StartSpriteAnim(&gSprites[id], s->id);
         break;
+    case SHOT_SIGN:   // stands still behind the crew
+        id = CreateSprite(&sTemplate_EbbeSign, s->x, s->y, 2);
+        sOp->spriteIds[i] = (id == MAX_SPRITES) ? NO_SPRITE : id;
+        return;
     }
 
     if (id != NO_SPRITE)
@@ -405,6 +435,7 @@ static void EndShot(u32 i)
         FreeAndDestroyMonPicSprite(id);
         break;
     case SHOT_GUARDIAN:
+    case SHOT_SIGN:
         FreeOamMatrix(gSprites[id].oam.matrixNum);
         DestroySprite(&gSprites[id]);
         break;
@@ -515,6 +546,8 @@ static void HalunaOpening_Init(void)
 
     LoadCompressedSpriteSheet(&sSheet_Guardians);
     LoadSpritePalette(&sSpritePal_Guardians);
+    LoadCompressedSpriteSheet(&sSheet_EbbeSign);
+    LoadSpritePalette(&sSpritePal_EbbeSign);
 
     ApplyTheme(0);
     BeginNormalPaletteFade(PALETTES_ALL, 1, 16, 0, RGB_BLACK);

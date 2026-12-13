@@ -303,6 +303,7 @@ static const u8 sUnusedBrendan_Gfx[] = INCGFX_U8("graphics/battle_transitions/un
 static const u8 sUnusedLass_Gfx[] = INCGFX_U8("graphics/battle_transitions/unused_lass.png", ".4bpp");
 static const u32 sShrinkingBoxTileset[] = INCGFX_U32("graphics/battle_transitions/shrinking_box.png", ".4bpp");
 static const u16 sEvilTeam_Palette[] = INCGFX_U16("graphics/battle_transitions/evil_team.pal", ".gbapal");
+static const u16 sTeamEbbe_Palette[] = INCGFX_U16("graphics/battle_transitions/team_ebbe.pal", ".gbapal");   // tools/haluna_ui/ebbe_sign.py
 static const u32 sTeamAqua_Tileset[] = INCGFX_U32("graphics/battle_transitions/team_aqua.png", ".4bpp.smol");
 static const u32 sTeamAqua_Tilemap[] = INCGFX_U32("graphics/battle_transitions/team_aqua.bin", ".smolTM");
 static const u32 sTeamMagma_Tileset[] = INCGFX_U32("graphics/battle_transitions/team_magma.png", ".4bpp.smol");
@@ -1390,7 +1391,7 @@ static bool8 Aqua_Init(struct Task *task)
     GetBg0TilesDst(&tilemap, &tileset);
     CpuFill16(0, tilemap, BG_SCREEN_SIZE);
     DecompressDataWithHeaderVram(sTeamAqua_Tileset, tileset);
-    LoadPalette(sEvilTeam_Palette, BG_PLTT_ID(15), sizeof(sEvilTeam_Palette));
+    LoadPalette(sTeamEbbe_Palette, BG_PLTT_ID(15), sizeof(sTeamEbbe_Palette));
 
     task->tState++;
     return FALSE;

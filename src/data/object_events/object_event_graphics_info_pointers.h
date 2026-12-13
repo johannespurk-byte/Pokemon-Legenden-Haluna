@@ -402,6 +402,7 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_UnusedMauvi
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_ApricornTree;
 
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_HalunaItem;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_HalunaEbbeFlag;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_HalunaBarista;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_GymJannik;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_GymLotta;
@@ -820,6 +821,7 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_SS_ANNE]                  = &gObjectEventGraphicsInfo_SSAnne,
 #endif // IS_FRLG
     [OBJ_EVENT_GFX_HALUNA_ITEM]              = &gObjectEventGraphicsInfo_HalunaItem,
+    [OBJ_EVENT_GFX_HALUNA_EBBE_FLAG]         = &gObjectEventGraphicsInfo_HalunaEbbeFlag,
     [OBJ_EVENT_GFX_HALUNA_BARISTA]           = &gObjectEventGraphicsInfo_HalunaBarista,
     [OBJ_EVENT_GFX_GYM_JANNIK] = &gObjectEventGraphicsInfo_GymJannik,
     [OBJ_EVENT_GFX_GYM_LOTTA] = &gObjectEventGraphicsInfo_GymLotta,

@@ -3,7 +3,7 @@
 Team Ebbe in the shaded Gen 3 style: battle pictures and overworld sprites.
 
 Team Ebbe works on the mud flats at low tide, so the crew dresses for it:
-  - grunts (m/f):    amber sou'wester with the petrol ebb sign, petrol waders with amber straps,
+  - grunts (m/f):    amber sou'wester with the petrol sign of the team, petrol waders with amber straps,
                      cream shirt, rubber boots; he carries a salt box, she has brown hair
   - Admin Marina:    diver with long turquoise hair, goggles, wetsuit and amber life jacket
   - Captain Grauwal: old sea captain, petrol cap with amber badge, grey full beard, striped shirt
@@ -78,15 +78,15 @@ def load(name):
 
 
 # ================================================================ battle pictures (64x64)
-# sou'wester: 8 light, 9 mid, 6 dark; F the petrol ebb sign (a wave running out)
+# sou'wester: 8 light, 9 mid, 6 dark; the petrol sign is stamped on it afterwards
 HAT = """
 .....6666666.......
 ...66888999966.....
 ..6888889999996....
-..68888FF999996....
-.6888FF9FF999996...
-.688F8999F9F9996...
-.688999999FF9996...
+..6888889999996....
+.688888999999996...
+.688889999999996...
+.688999999999996...
 .66666666666999996.
 68888888999666999966
 66666666999999669996
@@ -95,6 +95,11 @@ HAT = """
 ..............566996
 ...............5666.
 """
+
+
+# the sign of Team Ebbe (tools/haluna_ui/ebbe_sign.py): crescent moon with the waves running out, an "E"
+SIGN = ".FFFF. FF.... FFFFFF FF.... .FFFF."
+SIGN_SMALL = ".FF F.. FFF F.. .FF"
 
 
 def mirrored(text):
@@ -118,10 +123,11 @@ def grunt_m():
             if px[x, y] in (0, 13, 14, 15):
                 px[x, y] = 4
     stamp(px, HAT, 23, 0)
+    stamp(px, SIGN, 29, 2)
     for y in range(19, 28):                 # amber straps of the waders
         for x in (28, 36):
             px[x, y] = 9 if y % 4 else 8
-    stamp(px, "..9.. .9.9.9 9...9.", 30, 24) # ebb sign on the bib
+    stamp(px, SIGN_SMALL, 31, 23, {15: 9})  # sign on the bib
     return setpal(im, {
         1: (12, 20, 28), 2: TAN[1], 3: TAN[2], 4: TAN[3], 5: TAN[4],
         6: AMBER[2], 8: AMBER[0], 9: AMBER[1], 7: (255, 255, 255),
@@ -148,6 +154,7 @@ def grunt_f():
         px[x, 11] = 4
         px[x, 12] = px[x, 12] if px[x, 12] == 15 else 3
     stamp(px, mirrored(HAT), 23, 1, {8: 12, 9: 13, 6: 10, 5: 4, 15: 8})
+    stamp(px, SIGN, 31, 3, {15: 8})
     for y in range(22, 30):                 # straps
         for x in (28, 35):
             if px[x, y]:
@@ -187,6 +194,7 @@ def marina():
     clear(px, 20, 0, 45, 7)
     clear(px, 20, 7, 31, 9)
     stamp(px, MARINA_HAIR, 26, 0)
+    stamp(px, SIGN_SMALL, 33, 22, {15: 11})
     return setpal(im, {
         **PALE, 10: TURQUOISE[0], 12: TURQUOISE[1], 13: TURQUOISE[2],
         5: PETROL[0], 6: PETROL[1], 7: PETROL[2], 8: PETROL[3],
@@ -214,6 +222,8 @@ def grauwal():
             if px[x, y] in (1, 2, 3, 4) and x < 31:
                 px[x, y] = 14 if y % 4 < 2 else 13
     stamp(px, GRAUWAL_BEARD, 21, 13)
+    stamp(px, "CCCC CCCC CCCC CCCC CCCC", 26, 3)                          # sign instead of the old badge
+    stamp(px, SIGN_SMALL, 27, 3, {15: 10})
     return setpal(im, {
         **TAN, 4: (96, 52, 40), 5: (112, 124, 142), 6: (78, 88, 106), 7: (38, 64, 78), 8: (22, 40, 52),
         9: GREY[1], 14: GREY[0], 10: AMBER[0], 11: AMBER[1],
@@ -254,11 +264,11 @@ SW_DOWN = """
 ......AAAA......
 ....AA8899AA....
 ...A88889999A...
-..A8888999999A..
-..A8777888999A..
-..A7888777899A..
-.A888888999999A.
-.AAAAAAAAAAAAAA.
+..A8877779999A..
+..A8779999999A..
+..A8777779999A..
+.A887799999999A.
+.AAAA7777AAAAAA.
 """
 SW_UP = """
 ......AAAA......

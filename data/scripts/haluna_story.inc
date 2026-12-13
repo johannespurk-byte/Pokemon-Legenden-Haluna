@@ -18,6 +18,15 @@ HalunaStory_Reef_Grunt2::
 	msgbox HalunaStory_Reef_Text_Grunt2Post, MSGBOX_AUTOCLOSE
 	end
 
+@ the banners of Team Ebbe at their camps (tools/haluna_ui/ebbe_sign.py)
+HalunaStory_EbbFlag::
+	msgbox HalunaStory_Text_EbbFlag, MSGBOX_SIGN
+	end
+
+HalunaStory_Text_EbbFlag:
+	.string "The banner of Team Ebb: a moon that\n"
+	.string "pulls away the sea.$"
+
 HalunaStory_Reef_Leader::
 	lock
 	faceplayer
@@ -29,6 +38,7 @@ HalunaStory_Reef_Leader::
 	removeobject LOCALID_HALUNA_REEF_GRUNT_1
 	removeobject LOCALID_HALUNA_REEF_GRUNT_2
 	removeobject LOCALID_HALUNA_REEF_LEADER
+	removeobject LOCALID_HALUNA_REEF_FLAG_1
 	setflag FLAG_HALUNA_REEF_CLEARED
 	fadescreen FADE_FROM_BLACK
 	msgbox HalunaStory_Reef_Text_Gone, MSGBOX_DEFAULT
@@ -110,6 +120,8 @@ HalunaStory_Crater_Marina::
 	removeobject LOCALID_HALUNA_CRATER_GRUNT_1
 	removeobject LOCALID_HALUNA_CRATER_GRUNT_2
 	removeobject LOCALID_HALUNA_CRATER_MARINA
+	removeobject LOCALID_HALUNA_CRATER_FLAG_1
+	removeobject LOCALID_HALUNA_CRATER_FLAG_2
 	setflag FLAG_HALUNA_CRATER_CLEARED
 	setvar VAR_HALUNA_CRATER, 1
 	fadescreen FADE_FROM_BLACK
@@ -193,6 +205,8 @@ HalunaStory_Ruins_Leader::
 	removeobject LOCALID_HALUNA_RUINS_GRUNT_1
 	removeobject LOCALID_HALUNA_RUINS_GRUNT_2
 	removeobject LOCALID_HALUNA_RUINS_LEADER
+	removeobject LOCALID_HALUNA_RUINS_FLAG_1
+	removeobject LOCALID_HALUNA_RUINS_FLAG_2
 	setflag FLAG_HALUNA_RUINS_DONE
 	fadescreen FADE_FROM_BLACK
 	msgbox HalunaStory_Ruins_Text_Gone, MSGBOX_DEFAULT
@@ -351,6 +365,8 @@ HalunaStory_Hideout_Grauwal::
 	fadescreen FADE_TO_BLACK
 	removeobject LOCALID_HALUNA_HIDEOUT_GRAUWAL
 	removeobject LOCALID_HALUNA_HIDEOUT_GRUNT_3
+	removeobject LOCALID_HALUNA_CHAMBER_FLAG_1
+	removeobject LOCALID_HALUNA_CHAMBER_FLAG_2
 	setflag FLAG_HALUNA_HIDEOUT_DONE
 	setflag FLAG_HALUNA_MARINA_2
 	setvar VAR_HALUNA_HIDEOUT, 1

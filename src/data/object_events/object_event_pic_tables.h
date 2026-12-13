@@ -1104,6 +1104,15 @@ static const struct SpriteFrameImage sPicTable_Brandon[] = {
     overworld_ascending_frames(gObjectEventPic_Brandon, 2, 4),
 };
 
+static const struct SpriteFrameImage sPicTable_HalunaEbbeFlag[] = {
+    overworld_frame(gObjectEventPic_HalunaEbbeFlag, 2, 4, 0),
+    overworld_frame(gObjectEventPic_HalunaEbbeFlag, 2, 4, 0),
+    overworld_frame(gObjectEventPic_HalunaEbbeFlag, 2, 4, 0),
+    overworld_frame(gObjectEventPic_HalunaEbbeFlag, 2, 4, 0),
+    overworld_frame(gObjectEventPic_HalunaEbbeFlag, 2, 4, 0),
+    overworld_frame(gObjectEventPic_HalunaEbbeFlag, 2, 4, 0),
+};
+
 static const struct SpriteFrameImage sPicTable_HalunaItem[] = {   // same frame for the 6 frames of sAnimTable_Following
     overworld_frame(gObjectEventPic_HalunaItem, 2, 4, 0),
     overworld_frame(gObjectEventPic_HalunaItem, 2, 4, 0),

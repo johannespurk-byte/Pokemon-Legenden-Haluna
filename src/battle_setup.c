@@ -932,9 +932,11 @@ enum BattleTransition GetTrainerBattleTransition(void)
         || trainerClass == TRAINER_CLASS_MAGMA_ADMIN)
         return B_TRANSITION_MAGMA;
 
-    if (trainerClass == TRAINER_CLASS_TEAM_AQUA
+    // the sign of Team Ebbe, but not for Captain Brack: he left the team
+    if ((trainerClass == TRAINER_CLASS_TEAM_AQUA
         || trainerClass == TRAINER_CLASS_AQUA_LEADER
         || trainerClass == TRAINER_CLASS_AQUA_ADMIN)
+        && GetTrainerPicFromId(trainerId) != TRAINER_PIC_AQUA_ADMIN_M)
         return B_TRANSITION_AQUA;
 
     switch (GetTrainerBattleType(trainerId))
