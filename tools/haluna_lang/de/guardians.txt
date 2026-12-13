@@ -30,29 +30,29 @@ Der Sonnenstein ist warm.\pNur ein FEUER-POKéMON kann den Wächter der Sonne ru
 HalunaStory_Call_Text_Solkoa
 Dein FEUER-POKéMON bringt den Stein zum Glühen...\pDie Sonne antwortet!
 
-HalunaWaechterschrein_Text_CallKokoNeed
-Ein Rufstein mit dem Zeichen von KAPU-RIKI.\pNur ein ELEKTRO-POKéMON kann ihn rufen.
+HalunaWaechterschrein_Text_CallTikivoltNeed
+Ein Rufstein mit dem Zeichen von TIKIVOLT.\pNur ein ELEKTRO-POKéMON kann ihn rufen.
 
-HalunaWaechterschrein_Text_CallKoko
-Dein ELEKTRO-POKéMON antwortet auf den alten Ruf...\pKAPU-RIKI erscheint!
+HalunaWaechterschrein_Text_CallTikivolt
+Dein ELEKTRO-POKéMON antwortet auf den alten Ruf...\pTIKIVOLT erscheint!
 
-HalunaWaechterschrein_Text_CallLeleNeed
-Ein Rufstein mit dem Zeichen von KAPU-FALA.\pNur ein PSYCHO-POKéMON kann es rufen.
+HalunaWaechterschrein_Text_CallTraumoaiNeed
+Ein Rufstein mit dem Zeichen von TRAUMOAI.\pNur ein PSYCHO-POKéMON kann es rufen.
 
-HalunaWaechterschrein_Text_CallLele
-Dein PSYCHO-POKéMON antwortet auf den alten Ruf...\pKAPU-FALA erscheint!
+HalunaWaechterschrein_Text_CallTraumoai
+Dein PSYCHO-POKéMON antwortet auf den alten Ruf...\pTRAUMOAI erscheint!
 
-HalunaWaechterschrein_Text_CallBuluNeed
-Ein Rufstein mit dem Zeichen von KAPU-TORO.\pNur ein PFLANZEN-POKéMON kann ihn rufen.
+HalunaWaechterschrein_Text_CallUrwaleonNeed
+Ein Rufstein mit dem Zeichen von URWALEON.\pNur ein PFLANZEN-POKéMON kann ihn rufen.
 
-HalunaWaechterschrein_Text_CallBulu
-Dein PFLANZEN-POKéMON antwortet auf den alten Ruf...\pKAPU-TORO erscheint!
+HalunaWaechterschrein_Text_CallUrwaleon
+Dein PFLANZEN-POKéMON antwortet auf den alten Ruf...\pURWALEON erscheint!
 
-HalunaWaechterschrein_Text_CallFiniNeed
-Ein Rufstein mit dem Zeichen von KAPU-KIME.\pNur ein WASSER-POKéMON kann es rufen.
+HalunaWaechterschrein_Text_CallAtolloraNeed
+Ein Rufstein mit dem Zeichen von ATOLLORA.\pNur ein WASSER-POKéMON kann es rufen.
 
-HalunaWaechterschrein_Text_CallFini
-Dein WASSER-POKéMON antwortet auf den alten Ruf...\pKAPU-KIME erscheint!
+HalunaWaechterschrein_Text_CallAtollora
+Dein WASSER-POKéMON antwortet auf den alten Ruf...\pATOLLORA erscheint!
 
 HalunaWaechterschrein_Text_CallQuiet
 Der Rufstein ist still.

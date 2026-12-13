@@ -1,4 +1,5 @@
 #include "global.h"
+#include "haluna_arena_gifts.h"
 #include "pokemon.h"
 #include "egg_hatch.h"
 #include "pokedex.h"
@@ -347,6 +348,7 @@ static void AddHatchedMonToParty(u8 id)
     SetMonData(mon, MON_DATA_OT_NAME, gSaveBlock2Ptr->playerName);
     SetMonData(mon, MON_DATA_OT_GENDER, &gSaveBlock2Ptr->playerGender);
 
+    HalunaArenaGift_SetHatchLevel(mon);
     MonRestorePP(mon);
     CalculateMonStats(mon);
 }

@@ -157,6 +157,7 @@ gStdScripts_End::
 	.include "data/scripts/haluna_dexgoals.inc"
 	.include "data/scripts/haluna_sidequests.inc"
 	.include "data/scripts/haluna_rites.inc"
+	.include "data/scripts/haluna_arena_gifts.inc"
 	.include "data/scripts/haluna_tree.inc"
 	.include "data/scripts/haluna_pad.inc"
 	.include "data/scripts/haluna_shops.inc"

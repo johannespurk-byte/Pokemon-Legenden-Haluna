@@ -22,6 +22,7 @@ HalunaThermalstadt_Arena_EventScript_Leader::
 	trainerbattle_single TRAINER_FLANNERY_1, HalunaThermalstadt_Arena_Text_LeaderIntro, HalunaThermalstadt_Arena_Text_LeaderDefeat, HalunaThermalstadt_Arena_EventScript_LeaderDefeated, NO_MUSIC
 	goto_if_unset FLAG_DEFEATED_LAVARIDGE_GYM, HalunaThermalstadt_Arena_EventScript_LeaderDefeated
 	goto_if_unset FLAG_RECEIVED_TM_OVERHEAT, HalunaThermalstadt_Arena_EventScript_GiveTM
+	call HalunaArenaGift_EventScript_3
 	msgbox HalunaThermalstadt_Arena_Text_LeaderPostBattle, MSGBOX_DEFAULT
 	release
 	end
@@ -51,6 +52,7 @@ HalunaThermalstadt_Arena_EventScript_GiveTM::
 	setvar VAR_0x8004, HALUNA_RIDE_SALAMENCE
 	call Common_EventScript_HalunaRegisterRide
 HalunaThermalstadt_Arena_EventScript_End::
+	call HalunaArenaGift_EventScript_3
 	release
 	end
 

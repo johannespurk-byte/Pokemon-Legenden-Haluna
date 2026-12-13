@@ -22,6 +22,7 @@ HalunaFallhoehe_Arena_EventScript_Leader::
 	trainerbattle_single TRAINER_WINONA_1, HalunaFallhoehe_Arena_Text_LeaderIntro, HalunaFallhoehe_Arena_Text_LeaderDefeat, HalunaFallhoehe_Arena_EventScript_LeaderDefeated, NO_MUSIC
 	goto_if_unset FLAG_DEFEATED_FORTREE_GYM, HalunaFallhoehe_Arena_EventScript_LeaderDefeated
 	goto_if_unset FLAG_RECEIVED_TM_AERIAL_ACE, HalunaFallhoehe_Arena_EventScript_GiveTM
+	call HalunaArenaGift_EventScript_4
 	msgbox HalunaFallhoehe_Arena_Text_LeaderPostBattle, MSGBOX_DEFAULT
 	release
 	end
@@ -66,6 +67,7 @@ HalunaFallhoehe_Arena_EventScript_GiftPartnerMega_Done:
 	setflag FLAG_RECEIVED_HM_STRENGTH
 	setvar VAR_0x8004, HALUNA_RIDE_HARIYAMA
 	call Common_EventScript_HalunaRegisterRide
+	call HalunaArenaGift_EventScript_4
 	release
 	end
 

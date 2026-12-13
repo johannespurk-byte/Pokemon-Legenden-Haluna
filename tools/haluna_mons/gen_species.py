@@ -22,10 +22,11 @@ import mons3  # noqa: E402
 import details  # noqa: E402,F401  (hand-placed details change a few picture sizes)
 import mons4  # noqa: E402
 import mons5  # noqa: E402
+import mons6  # noqa: E402
 from species2 import SPECIES, STARTER_EVOS  # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
-MONS = {m.name: m for m in mons2.MONS2 + mons3.MONS3 + mons4.MONS4 + mons5.MONS5}
+MONS = {m.name: m for m in mons2.MONS2 + mons3.MONS3 + mons4.MONS4 + mons5.MONS5 + mons6.MONS6}
 LAST_OLD = 'KORALLON'
 
 # moves by type, from the first moves to the strongest
@@ -93,6 +94,7 @@ def learnset(s, evolved):
     for i, (_, mv) in enumerate(moves):
         if not any(m == mv for _, m in out):
             out.append((lv[min(i, len(lv) - 1)], mv))
+    out += [(lv2, mv) for lv2, mv in s['extra'] if mv not in [m for _, m in out]]
     return out
 
 

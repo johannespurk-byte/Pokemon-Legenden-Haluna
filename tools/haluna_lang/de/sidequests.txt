@@ -214,7 +214,7 @@ HalunaSide_Kingdra_Text_Lose
 Die Drachen haben ihren neuen Meister gefunden!
 
 HalunaSide_Kingdra_Text_Ask
-Mein Großvater hat die Kapu mit eigenen Augen gesehen. Und einen Drachen, der im Strudel des Atolls schlief!\pIch glaube, es war ein Seedraking. Ich würde so gern mal eins sehen!
+Mein Großvater hat die Wächter mit eigenen Augen gesehen. Und einen Drachen, der im Strudel des Atolls schlief!\pIch glaube, es war ein Seedraking. Ich würde so gern mal eins sehen!
 
 HalunaSide_Kingdra_Text_Thanks
 Genau so hat er es beschrieben! Dann ist die Geschichte also wahr!\pDie hier sind von ihm. Jetzt gehören sie dir!

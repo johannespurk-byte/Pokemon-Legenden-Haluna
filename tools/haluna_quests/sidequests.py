@@ -318,9 +318,9 @@ QUESTS = [
     Q("KINGDRA", "show", ("Sternenatoll_House1", "Npc1"), ("BOTTLE_CAP", 2),
       ("Grandfather's dragon", "Großvaters Drache"),
       ("Show the old man on STAR ATOLL a KINGDRA.", "Zeig dem alten Mann auf dem STERNENATOLL ein SEEDRAKING."),
-      ("My grandfather saw the Tapu with his own eyes. And a dragon that slept in the whirlpool of the atoll!"
+      ("My grandfather saw the guardians with his own eyes. And a dragon that slept in the whirlpool of the atoll!"
        "\\pI think it was a Kingdra. I'd love to see one!",
-       "Mein Großvater hat die Kapu mit eigenen Augen gesehen. Und einen Drachen, der im Strudel des Atolls schlief!"
+       "Mein Großvater hat die Wächter mit eigenen Augen gesehen. Und einen Drachen, der im Strudel des Atolls schlief!"
        "\\pIch glaube, es war ein Seedraking. Ich würde so gern mal eins sehen!"),
       ("That's exactly how he described it! So the story was true!\\pHe left these to me. Now they're yours!",
        "Genau so hat er es beschrieben! Dann ist die Geschichte also wahr!\\pDie hier sind von ihm. Jetzt gehören sie dir!"),

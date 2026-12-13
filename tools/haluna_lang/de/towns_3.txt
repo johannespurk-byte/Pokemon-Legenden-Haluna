@@ -202,7 +202,7 @@ HalunaSternenatoll_Text_Expert
 Man sagt, die vier Wächter des Archipels schlafen in einem Schrein auf dieser Insel.
 
 HalunaSternenatoll_House1_Text_Npc1
-Mein Großvater hat die Kapu mit eigenen Augen gesehen. Sie beschützen unsere Inseln.
+Mein Großvater hat die Wächter mit eigenen Augen gesehen. Sie beschützen unsere Inseln.
 
 HalunaSternenatoll_Mart_Text_Npc
 Hier verkaufen wir Waren, die nur Champions bekommen!

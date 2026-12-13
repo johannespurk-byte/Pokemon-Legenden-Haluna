@@ -1120,9 +1120,9 @@ HalunaSide_Kingdra_Text_Lose:
 	.string "master!$"
 
 HalunaSide_Kingdra_Text_Ask:
-	.string "My grandfather saw the Tapu with his\n"
-	.string "own eyes. And a dragon that slept in\l"
-	.string "the whirlpool of the atoll!\p"
+	.string "My grandfather saw the guardians\n"
+	.string "with his own eyes. And a dragon that\l"
+	.string "slept in the whirlpool of the atoll!\p"
 	.string "I think it was a Kingdra. I'd love\n"
 	.string "to see one!$"
 

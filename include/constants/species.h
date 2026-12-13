@@ -1781,6 +1781,10 @@ enum __attribute__((packed)) Species
     SPECIES_GEZEITORA,
     SPECIES_SELENARA,
     SPECIES_SOLKOA,
+    SPECIES_TIKIVOLT,
+    SPECIES_TRAUMOAI,
+    SPECIES_URWALEON,
+    SPECIES_ATOLLORA,
     // Haluna wild (gen_species.py) end
     SPECIES_CUSTOM_END,
 

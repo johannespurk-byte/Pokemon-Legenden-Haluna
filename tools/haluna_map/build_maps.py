@@ -5785,7 +5785,7 @@ def sternenatoll_interiors():
     h1 = talk_room("HalunaSternenatoll_House1", "MAP_HALUNA_STERNENATOLL_HOUSE1", "DewfordTown_House1",
                    town, 2, sec, mus, [
         ("OBJ_EVENT_GFX_OLD_MAN", 3, 3, "MOVEMENT_TYPE_FACE_DOWN",
-         s("My grandfather saw the Tapu with his", "own eyes. They protect our islands.")),
+         s("My grandfather saw the guardians with", "his own eyes. They protect our islands.")),
     ])
     return [pc, mart, h1]
 
@@ -5869,7 +5869,7 @@ HalunaUrzeitwald_Text_Cooltrainer:
 
 
 # --------------------------------------------------------------------------
-# Post-Game: Waechterschrein - Schrein der vier Kapu unter dem Urzeitwald
+# Post-Game: Waechterschrein - Schrein der vier Inselgeister (Tikivolt, Traumoai, Urwaleon, Atollora) unter dem Urzeitwald
 # --------------------------------------------------------------------------
 def waechterschrein():
     W, H = 27, 26
@@ -5881,10 +5881,10 @@ def waechterschrein():
     ROCK = typ(0x212) if 0x212 in TYPICAL else walls.get(tuple([False] * 8), 0)
     floor = (cells_rect(6, 8, 15, 10)          # the great hall with the spring
              | cells_rect(12, 18, 3, 7)         # passage to the exit
-             | cells_rect(11, 2, 5, 6)          # north alcove (Kapu-Riki)
-             | cells_rect(1, 10, 5, 5)          # west alcove (Kapu-Fala)
-             | cells_rect(21, 10, 5, 5)         # east alcove (Kapu-Toro)
-             | cells_rect(3, 18, 6, 4) | cells_rect(6, 17, 3, 1))   # south-west alcove (Kapu-Kime)
+             | cells_rect(11, 2, 5, 6)          # north alcove (Tikivolt)
+             | cells_rect(1, 10, 5, 5)          # west alcove (Traumoai)
+             | cells_rect(21, 10, 5, 5)         # east alcove (Urwaleon)
+             | cells_rect(3, 18, 6, 4) | cells_rect(6, 17, 3, 1))   # south-west alcove (Atollora)
     lake = cells_rect(10, 11, 7, 4)
     c = Canvas(W, H, ROCK)
     wall_autotile(c, floor, walls, ROCK)
@@ -5905,10 +5905,10 @@ def waechterschrein():
 
     obj = []
     bg = []
-    for i, (up, cap, x, y) in enumerate(TAPUS):
-        o = npc(f"OBJ_EVENT_GFX_SPECIES(TAPU_{up})", x, y, "MOVEMENT_TYPE_FACE_DOWN", 0, 0,
-                f"HalunaWaechterschrein_EventScript_Tapu{cap}", flag=f"FLAG_TEMP_{0x14 + i:X}")
-        o["local_id"] = f"LOCALID_HALUNA_TAPU_{up}"
+    for i, (up, cap, x, y) in enumerate(SHRINE_MONS):
+        o = npc(f"OBJ_EVENT_GFX_SPECIES({up})", x, y, "MOVEMENT_TYPE_FACE_DOWN", 0, 0,
+                f"HalunaWaechterschrein_EventScript_{cap}", flag=f"FLAG_TEMP_{0x14 + i:X}")
+        o["local_id"] = f"LOCALID_HALUNA_{up}"
         obj.append(o)
         bg.append(sign(x, y, f"HalunaWaechterschrein_EventScript_Call{cap}"))
     obj.append(npc("OBJ_EVENT_GFX_OLD_WOMAN", 14, 20, "MOVEMENT_TYPE_FACE_UP", 0, 0, "HalunaWaechterschrein_EventScript_Priestess"))
@@ -5922,20 +5922,20 @@ def waechterschrein():
     )
 
 
-TAPUS = [('KOKO', 'Koko', 13, 3), ('LELE', 'Lele', 2, 12), ('BULU', 'Bulu', 24, 12), ('FINI', 'Fini', 5, 20)]
-TAPU_TYPES = {"KOKO": "ELECTRIC", "LELE": "PSYCHIC", "BULU": "GRASS", "FINI": "WATER"}
+SHRINE_MONS = [('TIKIVOLT', 'Tikivolt', 13, 3), ('TRAUMOAI', 'Traumoai', 2, 12), ('URWALEON', 'Urwaleon', 24, 12), ('ATOLLORA', 'Atollora', 5, 20)]
+SHRINE_TYPES = {"TIKIVOLT": "ELECTRIC", "TRAUMOAI": "PSYCHIC", "URWALEON": "GRASS", "ATOLLORA": "WATER"}
 
 
 def shrine_calls(text):
-    """the call stones of the four Tapus: a Tapu stays hidden (FLAG_TEMP_14..17, set on every entry)
+    """the call stones of the four shrine guardians: a guardian stays hidden (FLAG_TEMP_14..17, set on every entry)
     until a party Pokemon of its type answers the call (src/haluna_guardians.c). Adds itself once,
     also to an existing scripts.inc."""
     P = "HalunaWaechterschrein"
-    if f"{P}_EventScript_CallKoko::" in text:
+    if f"{P}_EventScript_CallTikivolt::" in text:
         return text
     old = f"{P}_MapScripts::\n\t.byte 0\n"
     assert old in text
-    hide = "".join(f"\tsetflag FLAG_TEMP_{0x14 + i:X}\n" for i in range(len(TAPUS)))
+    hide = "".join(f"\tsetflag FLAG_TEMP_{0x14 + i:X}\n" for i in range(len(SHRINE_MONS)))
     text = text.replace(old, f"""{P}_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, {P}_OnTransition
 	.byte 0
@@ -5944,18 +5944,18 @@ def shrine_calls(text):
 {hide}	end
 """, 1)
     out = []
-    for i, (up, cap, x, y) in enumerate(TAPUS):
-        typ = TAPU_TYPES[up]
+    for i, (up, cap, x, y) in enumerate(SHRINE_MONS):
+        typ = SHRINE_TYPES[up]
         out.append(f"""{P}_EventScript_Call{cap}::
 	lockall
-	goto_if_set FLAG_HALUNA_MET_TAPU_{up}, {P}_EventScript_CallQuiet
+	goto_if_set FLAG_HALUNA_MET_{up}, {P}_EventScript_CallQuiet
 	setvar VAR_0x8004, TYPE_{typ}
 	specialvar VAR_RESULT, HalunaParty_HasType
 	goto_if_eq VAR_RESULT, FALSE, {P}_EventScript_Call{cap}Need
 	msgbox {P}_Text_Call{cap}, MSGBOX_DEFAULT
 	closemessage
 	clearflag FLAG_TEMP_{0x14 + i:X}
-	addobject LOCALID_HALUNA_TAPU_{up}
+	addobject LOCALID_HALUNA_{up}
 	playse SE_M_DETECT
 	waitse
 	releaseall
@@ -5968,13 +5968,13 @@ def shrine_calls(text):
 
 {P}_Text_Call{cap}Need:
 	.string "A call stone with the sign of\\n"
-	.string "TAPU {up}.\\p"
+	.string "{up}.\\p"
 	.string "Only a {typ} POKéMON can call it.$"
 
 {P}_Text_Call{cap}:
 	.string "Your {typ} POKéMON answers the\\n"
 	.string "old call…\\p"
-	.string "TAPU {up} appears!$"
+	.string "{up} appears!$"
 """)
     out.append(f"""{P}_EventScript_CallQuiet::
 	msgbox {P}_Text_CallQuiet, MSGBOX_DEFAULT
@@ -5984,104 +5984,104 @@ def shrine_calls(text):
 {P}_Text_CallQuiet:
 	.string "The call stone is quiet.$"
 """)
-    return text.rstrip("\n") + "\n\n@ ---- call stones of the Tapus ----\n" + "\n".join(out)
+    return text.rstrip("\n") + "\n\n@ ---- call stones of the guardians ----\n" + "\n".join(out)
 
 WAECHTERSCHREIN_SCRIPTS = """HalunaWaechterschrein_MapScripts::
 	.byte 0
 
-HalunaWaechterschrein_EventScript_TapuKoko::
+HalunaWaechterschrein_EventScript_Tikivolt::
 	lock
 	faceplayer
 	waitse
-	playmoncry SPECIES_TAPU_KOKO, CRY_MODE_ENCOUNTER
+	playmoncry SPECIES_TIKIVOLT, CRY_MODE_ENCOUNTER
 	delay 40
 	waitmoncry
-	setwildbattle SPECIES_TAPU_KOKO, 70
+	setwildbattle SPECIES_TIKIVOLT, 70
 	setvar VAR_0x8004, 0
 	special HalunaScaleWildBattle   @ at least this level, else the highest of the party
 	setflag FLAG_SYS_CTRL_OBJ_DELETE
 	dowildbattle
 	clearflag FLAG_SYS_CTRL_OBJ_DELETE
 	specialvar VAR_RESULT, GetBattleOutcome
-	goto_if_eq VAR_RESULT, B_OUTCOME_RAN, HalunaWaechterschrein_EventScript_TapuKoko_Stay
-	goto_if_eq VAR_RESULT, B_OUTCOME_PLAYER_TELEPORTED, HalunaWaechterschrein_EventScript_TapuKoko_Stay
-	setflag FLAG_HALUNA_MET_TAPU_KOKO
+	goto_if_eq VAR_RESULT, B_OUTCOME_RAN, HalunaWaechterschrein_EventScript_Tikivolt_Stay
+	goto_if_eq VAR_RESULT, B_OUTCOME_PLAYER_TELEPORTED, HalunaWaechterschrein_EventScript_Tikivolt_Stay
+	setflag FLAG_HALUNA_MET_TIKIVOLT
 	goto Common_EventScript_RemoveStaticPokemon
 	end
 
-HalunaWaechterschrein_EventScript_TapuKoko_Stay::
+HalunaWaechterschrein_EventScript_Tikivolt_Stay::
 	release
 	end
 
-HalunaWaechterschrein_EventScript_TapuLele::
+HalunaWaechterschrein_EventScript_Traumoai::
 	lock
 	faceplayer
 	waitse
-	playmoncry SPECIES_TAPU_LELE, CRY_MODE_ENCOUNTER
+	playmoncry SPECIES_TRAUMOAI, CRY_MODE_ENCOUNTER
 	delay 40
 	waitmoncry
-	setwildbattle SPECIES_TAPU_LELE, 70
+	setwildbattle SPECIES_TRAUMOAI, 70
 	setvar VAR_0x8004, 0
 	special HalunaScaleWildBattle   @ at least this level, else the highest of the party
 	setflag FLAG_SYS_CTRL_OBJ_DELETE
 	dowildbattle
 	clearflag FLAG_SYS_CTRL_OBJ_DELETE
 	specialvar VAR_RESULT, GetBattleOutcome
-	goto_if_eq VAR_RESULT, B_OUTCOME_RAN, HalunaWaechterschrein_EventScript_TapuLele_Stay
-	goto_if_eq VAR_RESULT, B_OUTCOME_PLAYER_TELEPORTED, HalunaWaechterschrein_EventScript_TapuLele_Stay
-	setflag FLAG_HALUNA_MET_TAPU_LELE
+	goto_if_eq VAR_RESULT, B_OUTCOME_RAN, HalunaWaechterschrein_EventScript_Traumoai_Stay
+	goto_if_eq VAR_RESULT, B_OUTCOME_PLAYER_TELEPORTED, HalunaWaechterschrein_EventScript_Traumoai_Stay
+	setflag FLAG_HALUNA_MET_TRAUMOAI
 	goto Common_EventScript_RemoveStaticPokemon
 	end
 
-HalunaWaechterschrein_EventScript_TapuLele_Stay::
+HalunaWaechterschrein_EventScript_Traumoai_Stay::
 	release
 	end
 
-HalunaWaechterschrein_EventScript_TapuBulu::
+HalunaWaechterschrein_EventScript_Urwaleon::
 	lock
 	faceplayer
 	waitse
-	playmoncry SPECIES_TAPU_BULU, CRY_MODE_ENCOUNTER
+	playmoncry SPECIES_URWALEON, CRY_MODE_ENCOUNTER
 	delay 40
 	waitmoncry
-	setwildbattle SPECIES_TAPU_BULU, 70
+	setwildbattle SPECIES_URWALEON, 70
 	setvar VAR_0x8004, 0
 	special HalunaScaleWildBattle   @ at least this level, else the highest of the party
 	setflag FLAG_SYS_CTRL_OBJ_DELETE
 	dowildbattle
 	clearflag FLAG_SYS_CTRL_OBJ_DELETE
 	specialvar VAR_RESULT, GetBattleOutcome
-	goto_if_eq VAR_RESULT, B_OUTCOME_RAN, HalunaWaechterschrein_EventScript_TapuBulu_Stay
-	goto_if_eq VAR_RESULT, B_OUTCOME_PLAYER_TELEPORTED, HalunaWaechterschrein_EventScript_TapuBulu_Stay
-	setflag FLAG_HALUNA_MET_TAPU_BULU
+	goto_if_eq VAR_RESULT, B_OUTCOME_RAN, HalunaWaechterschrein_EventScript_Urwaleon_Stay
+	goto_if_eq VAR_RESULT, B_OUTCOME_PLAYER_TELEPORTED, HalunaWaechterschrein_EventScript_Urwaleon_Stay
+	setflag FLAG_HALUNA_MET_URWALEON
 	goto Common_EventScript_RemoveStaticPokemon
 	end
 
-HalunaWaechterschrein_EventScript_TapuBulu_Stay::
+HalunaWaechterschrein_EventScript_Urwaleon_Stay::
 	release
 	end
 
-HalunaWaechterschrein_EventScript_TapuFini::
+HalunaWaechterschrein_EventScript_Atollora::
 	lock
 	faceplayer
 	waitse
-	playmoncry SPECIES_TAPU_FINI, CRY_MODE_ENCOUNTER
+	playmoncry SPECIES_ATOLLORA, CRY_MODE_ENCOUNTER
 	delay 40
 	waitmoncry
-	setwildbattle SPECIES_TAPU_FINI, 70
+	setwildbattle SPECIES_ATOLLORA, 70
 	setvar VAR_0x8004, 0
 	special HalunaScaleWildBattle   @ at least this level, else the highest of the party
 	setflag FLAG_SYS_CTRL_OBJ_DELETE
 	dowildbattle
 	clearflag FLAG_SYS_CTRL_OBJ_DELETE
 	specialvar VAR_RESULT, GetBattleOutcome
-	goto_if_eq VAR_RESULT, B_OUTCOME_RAN, HalunaWaechterschrein_EventScript_TapuFini_Stay
-	goto_if_eq VAR_RESULT, B_OUTCOME_PLAYER_TELEPORTED, HalunaWaechterschrein_EventScript_TapuFini_Stay
-	setflag FLAG_HALUNA_MET_TAPU_FINI
+	goto_if_eq VAR_RESULT, B_OUTCOME_RAN, HalunaWaechterschrein_EventScript_Atollora_Stay
+	goto_if_eq VAR_RESULT, B_OUTCOME_PLAYER_TELEPORTED, HalunaWaechterschrein_EventScript_Atollora_Stay
+	setflag FLAG_HALUNA_MET_ATOLLORA
 	goto Common_EventScript_RemoveStaticPokemon
 	end
 
-HalunaWaechterschrein_EventScript_TapuFini_Stay::
+HalunaWaechterschrein_EventScript_Atollora_Stay::
 	release
 	end
 
@@ -6091,7 +6091,7 @@ HalunaWaechterschrein_EventScript_Priestess::
 
 HalunaWaechterschrein_Text_Priestess:
 	.string "Welcome to the Guardian Shrine.\\p"
-	.string "Here rest the four Tapu, the guardians\\n"
+	.string "Here rest the four great guardians\\n"
 	.string "of the Haluna Archipelago.\\p"
 	.string "They only battle Trainers who have\\n"
 	.string "conquered the Summit League. Show\\l"

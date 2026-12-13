@@ -22,6 +22,7 @@ HalunaDuenenposten_Arena_EventScript_Leader::
 	trainerbattle_single TRAINER_NORMAN_1, HalunaDuenenposten_Arena_Text_LeaderIntro, HalunaDuenenposten_Arena_Text_LeaderDefeat, HalunaDuenenposten_Arena_EventScript_LeaderDefeated, NO_MUSIC
 	goto_if_unset FLAG_DEFEATED_PETALBURG_GYM, HalunaDuenenposten_Arena_EventScript_LeaderDefeated
 	goto_if_unset FLAG_RECEIVED_TM_FACADE, HalunaDuenenposten_Arena_EventScript_GiveTM
+	call HalunaArenaGift_EventScript_6
 	msgbox HalunaDuenenposten_Arena_Text_LeaderPostBattle, MSGBOX_DEFAULT
 	release
 	end
@@ -45,6 +46,7 @@ HalunaDuenenposten_Arena_EventScript_GiveTM::
 	msgbox HalunaDuenenposten_Arena_Text_ExplainTM, MSGBOX_DEFAULT
 	msgbox HalunaDuenenposten_Arena_Text_GiftZ, MSGBOX_DEFAULT
 	giveitem ITEM_ROCKIUM_Z
+	call HalunaArenaGift_EventScript_6
 	release
 	end
 

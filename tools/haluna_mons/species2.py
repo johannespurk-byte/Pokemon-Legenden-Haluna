@@ -7,10 +7,10 @@ teachable moves, evolution (level, species) or None, dex text EN / DE (4 lines e
 
 
 def S(name, types, stats, abil, cat, cat_de, h, w, color, eggs, cry, growth, catch, models, evo, en, de, female=50,
-      legend=False, elevation=0):
+      legend=False, elevation=0, extra=()):
     return dict(name=name, types=types, stats=stats, abil=abil, cat=cat, cat_de=cat_de, h=h, w=w, color=color,
                 eggs=eggs, cry=cry, growth=growth, catch=catch, models=models, evo=evo, en=en, de=de, female=female,
-                legend=legend, elevation=elevation)
+                legend=legend, elevation=elevation, extra=extra)
 
 
 SPECIES = [
@@ -359,4 +359,36 @@ SPECIES += [
         'Sun Ram', 'Sonnenwidder', 21, 3400, 'BROWN', 'HEATRAN', ['HEATRAN', 'ARCANINE'],
         ["The guardian of the sun. Each", "morning its sun disc lights up and", "wakes the islands. Its bronze body", "never cools, not even at night."],
         ["Der Wächter der Sonne. Jeden Morgen", "leuchtet seine Sonnenscheibe auf und", "weckt die Inseln. Sein Bronzekörper", "kühlt nie ab, nicht mal nachts."]),
+]
+
+
+# ------------------------------------------------------------------ the four guardians of the shrine (mons6.py)
+def SHRINE(name, types, stats, abil, cat, cat_de, h, w, color, cry, models, extra, en, de, elevation=0):
+    s = LEG(name, types, stats, abil, cat, cat_de, h, w, color, cry, models, en, de, elevation=elevation)
+    s['extra'] = [(60, 'NATURES_MADNESS')] + extra
+    return s
+
+
+LEGENDS += ['TIKIVOLT', 'TRAUMOAI', 'URWALEON', 'ATOLLORA']
+SPECIES += [
+    SHRINE('Tikivolt', ('ELECTRIC', 'FLYING'), (85, 95, 80, 130, 125, 85), ('TRANSISTOR', 'TRANSISTOR', 'LIGHTNING_ROD'),
+           'Storm Totem', 'Sturmtotem', 24, 620, 'BLUE', 'ZAPDOS', ['ZAPDOS', 'BRAVIARY'],
+           [(65, 'HURRICANE'), (70, 'THUNDER')],
+           ["The guardian of the storm. Every beat", "of its wings is a thunderclap. The", "mask on its chest holds the wrath of", "a thousand thunderstorms."],
+           ["Der Wächter des Sturms. Jeder Schlag", "seiner Flügel ist ein Donner. Die", "Maske auf seiner Brust birgt den Zorn", "von tausend Gewittern."], elevation=8),
+    SHRINE('Traumoai', ('PSYCHIC', 'ROCK'), (100, 70, 130, 60, 130, 110), ('PSYCHIC_SURGE', 'PSYCHIC_SURGE', 'SOLID_ROCK'),
+           'Dream Stone', 'Traumstein', 38, 9500, 'PURPLE', 'REGIROCK', ['LUNATONE', 'SOLROCK', 'CLAYDOL', 'NECROZMA'],
+           [(65, 'POWER_GEM'), (70, 'EXPANDING_FORCE')],
+           ["The guardian of dreams. It slept for", "a thousand years and dreamed up the", "islands. If its third eye opens, it", "sees what will happen tomorrow."],
+           ["Der Wächter der Träume. Es schlief", "tausend Jahre und träumte die Inseln", "herbei. Öffnet es sein drittes Auge,", "sieht es, was morgen geschieht."], elevation=6),
+    SHRINE('Urwaleon', ('GRASS', 'FIGHTING'), (110, 135, 100, 100, 70, 85), ('GRASSY_SURGE', 'GRASSY_SURGE', 'INTIMIDATE'),
+           'Jungle King', 'Urwaldkönig', 28, 3100, 'GREEN', 'ENTEI', ['VIRIZION', 'RILLABOOM', 'PYROAR'],
+           [(65, 'WOOD_HAMMER'), (70, 'SACRED_SWORD')],
+           ["The guardian of the jungle. When it", "roars, flowers bloom and old trees", "bow. No one has ever cut down a tree", "under its gaze."],
+           ["Der Wächter des Urwalds. Brüllt es,", "erblühen Blumen, und alte Bäume", "verneigen sich. Unter seinem Blick", "wurde nie ein Baum gefällt."]),
+    SHRINE('Atollora', ('WATER', 'GROUND'), (130, 95, 135, 45, 100, 95), ('STAMINA', 'STAMINA', 'STORM_DRAIN'),
+           'Island', 'Inselträger', 95, 9990, 'BLUE', 'TORTERRA', ['TORTERRA', 'LAPRAS', 'SWAMPERT'],
+           [(65, 'EARTH_POWER'), (70, 'WATER_SPOUT')],
+           ["The guardian of the islands. Forests", "and a volcano grow on its shell. They", "say Haluna rose from the sea when it", "surfaced for the first time."],
+           ["Der Wächter der Inseln. Auf seinem", "Panzer wachsen Wälder und ein Vulkan.", "Haluna stieg aus dem Meer, als es zum", "ersten Mal auftauchte, heißt es."]),
 ]

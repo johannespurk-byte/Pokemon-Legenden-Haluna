@@ -85,14 +85,14 @@ static const struct HalunaQuestTarget sHalunaQuestTargets[] =
     {.map = MAP_HALUNA_PERLENDORF, .x = 11, .y = 9, .hiddenFlag = 0, .doneFlag = FLAG_HALUNA_MET_SELENARA},   // The island guardians
     {.map = MAP_HALUNA_MONDGROTTE, .x = 14, .y = 10, .hiddenFlag = 0, .doneFlag = FLAG_HALUNA_MET_SELENARA},   // The island guardians
     {.map = MAP_HALUNA_ROUTE_7, .x = 32, .y = 6, .hiddenFlag = 0, .doneFlag = FLAG_HALUNA_MET_SOLKOA},   // The island guardians
-    {.map = MAP_HALUNA_URZEITWALD, .x = 14, .y = 5, .hiddenFlag = 0, .doneFlag = 0},   // TAPU KOKO
-    {.map = MAP_HALUNA_WAECHTERSCHREIN, .x = 13, .y = 3, .hiddenFlag = 0, .doneFlag = 0},   // TAPU KOKO
-    {.map = MAP_HALUNA_URZEITWALD, .x = 14, .y = 5, .hiddenFlag = 0, .doneFlag = 0},   // TAPU LELE
-    {.map = MAP_HALUNA_WAECHTERSCHREIN, .x = 2, .y = 12, .hiddenFlag = 0, .doneFlag = 0},   // TAPU LELE
-    {.map = MAP_HALUNA_URZEITWALD, .x = 14, .y = 5, .hiddenFlag = 0, .doneFlag = 0},   // TAPU BULU
-    {.map = MAP_HALUNA_WAECHTERSCHREIN, .x = 24, .y = 12, .hiddenFlag = 0, .doneFlag = 0},   // TAPU BULU
-    {.map = MAP_HALUNA_URZEITWALD, .x = 14, .y = 5, .hiddenFlag = 0, .doneFlag = 0},   // TAPU FINI
-    {.map = MAP_HALUNA_WAECHTERSCHREIN, .x = 5, .y = 20, .hiddenFlag = 0, .doneFlag = 0},   // TAPU FINI
+    {.map = MAP_HALUNA_URZEITWALD, .x = 14, .y = 5, .hiddenFlag = 0, .doneFlag = 0},   // TIKIVOLT
+    {.map = MAP_HALUNA_WAECHTERSCHREIN, .x = 13, .y = 3, .hiddenFlag = 0, .doneFlag = 0},   // TIKIVOLT
+    {.map = MAP_HALUNA_URZEITWALD, .x = 14, .y = 5, .hiddenFlag = 0, .doneFlag = 0},   // TRAUMOAI
+    {.map = MAP_HALUNA_WAECHTERSCHREIN, .x = 2, .y = 12, .hiddenFlag = 0, .doneFlag = 0},   // TRAUMOAI
+    {.map = MAP_HALUNA_URZEITWALD, .x = 14, .y = 5, .hiddenFlag = 0, .doneFlag = 0},   // URWALEON
+    {.map = MAP_HALUNA_WAECHTERSCHREIN, .x = 24, .y = 12, .hiddenFlag = 0, .doneFlag = 0},   // URWALEON
+    {.map = MAP_HALUNA_URZEITWALD, .x = 14, .y = 5, .hiddenFlag = 0, .doneFlag = 0},   // ATOLLORA
+    {.map = MAP_HALUNA_WAECHTERSCHREIN, .x = 5, .y = 20, .hiddenFlag = 0, .doneFlag = 0},   // ATOLLORA
     {.map = MAP_HALUNA_GLASSTRAND, .x = 15, .y = 16, .hiddenFlag = FLAG_TEMP_1B, .doneFlag = 0},   // KYOGRE
     {.map = MAP_HALUNA_BLUETENHAIN, .x = 27, .y = 21, .hiddenFlag = FLAG_TEMP_1D, .doneFlag = 0},   // NIHILEGO
     {.map = MAP_HALUNA_URZEITWALD, .x = 15, .y = 14, .hiddenFlag = FLAG_TEMP_1D, .doneFlag = 0},   // BUZZWOLE
@@ -594,41 +594,41 @@ static const struct HalunaQuest sHalunaQuests[] =
         .progressMax = 12,
     },
     {
-        .title = COMPOUND_STRING("TAPU KOKO"),
+        .title = COMPOUND_STRING("TIKIVOLT"),
         .goal = COMPOUND_STRING("Bring an ELECTRIC POKéMON to the\ncall stone in the GUARDIAN SHRINE."),
         .mapsec = MAPSEC_HALUNA_WAECHTERSCHREIN,
         .kind = QUEST_SIDE,
-        .done = {.flags = {FLAG_HALUNA_MET_TAPU_KOKO, 0, 0, 0}, .var = 0, .value = 0},
+        .done = {.flags = {FLAG_HALUNA_MET_TIKIVOLT, 0, 0, 0}, .var = 0, .value = 0},
         .unlock = {.flags = {FLAG_HALUNA_GRAUWAL_GIFT, 0, 0, 0}, .var = 0, .value = 0},
         .targetStart = 83,
         .targetCount = 2,
     },
     {
-        .title = COMPOUND_STRING("TAPU LELE"),
+        .title = COMPOUND_STRING("TRAUMOAI"),
         .goal = COMPOUND_STRING("Bring a PSYCHIC POKéMON to the call\nstone in the GUARDIAN SHRINE."),
         .mapsec = MAPSEC_HALUNA_WAECHTERSCHREIN,
         .kind = QUEST_SIDE,
-        .done = {.flags = {FLAG_HALUNA_MET_TAPU_LELE, 0, 0, 0}, .var = 0, .value = 0},
+        .done = {.flags = {FLAG_HALUNA_MET_TRAUMOAI, 0, 0, 0}, .var = 0, .value = 0},
         .unlock = {.flags = {FLAG_HALUNA_GRAUWAL_GIFT, 0, 0, 0}, .var = 0, .value = 0},
         .targetStart = 85,
         .targetCount = 2,
     },
     {
-        .title = COMPOUND_STRING("TAPU BULU"),
+        .title = COMPOUND_STRING("URWALEON"),
         .goal = COMPOUND_STRING("Bring a GRASS POKéMON to the call\nstone in the GUARDIAN SHRINE."),
         .mapsec = MAPSEC_HALUNA_WAECHTERSCHREIN,
         .kind = QUEST_SIDE,
-        .done = {.flags = {FLAG_HALUNA_MET_TAPU_BULU, 0, 0, 0}, .var = 0, .value = 0},
+        .done = {.flags = {FLAG_HALUNA_MET_URWALEON, 0, 0, 0}, .var = 0, .value = 0},
         .unlock = {.flags = {FLAG_HALUNA_GRAUWAL_GIFT, 0, 0, 0}, .var = 0, .value = 0},
         .targetStart = 87,
         .targetCount = 2,
     },
     {
-        .title = COMPOUND_STRING("TAPU FINI"),
+        .title = COMPOUND_STRING("ATOLLORA"),
         .goal = COMPOUND_STRING("Bring a WATER POKéMON to the call\nstone in the GUARDIAN SHRINE."),
         .mapsec = MAPSEC_HALUNA_WAECHTERSCHREIN,
         .kind = QUEST_SIDE,
-        .done = {.flags = {FLAG_HALUNA_MET_TAPU_FINI, 0, 0, 0}, .var = 0, .value = 0},
+        .done = {.flags = {FLAG_HALUNA_MET_ATOLLORA, 0, 0, 0}, .var = 0, .value = 0},
         .unlock = {.flags = {FLAG_HALUNA_GRAUWAL_GIFT, 0, 0, 0}, .var = 0, .value = 0},
         .targetStart = 89,
         .targetCount = 2,

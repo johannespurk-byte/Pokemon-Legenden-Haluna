@@ -8177,7 +8177,7 @@ const struct ItemInfo gItemsInfo[] =
         .price = 0,
         .holdEffect = HOLD_EFFECT_Z_CRYSTAL,
         .description = COMPOUND_STRING(
-            "Upgrade the tapu's\n"
+            "Upgrade a guardian's\n"
             "Nature's Madness\n"
             "to a Z-Move."),
         .pocket = POCKET_Z_CRYSTALS,

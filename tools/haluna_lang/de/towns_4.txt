@@ -85,7 +85,7 @@ HalunaUrzeitwald_Text_Cooltrainer
 Weit im Norden steht ein alter Steinhügel. Er ist versiegelt, aber man hört etwas darin...
 
 HalunaWaechterschrein_Text_Priestess
-Willkommen im Wächterschrein.\pHier ruhen die vier Kapu, die Wächter des Haluna-Archipels.\pSie kämpfen nur gegen Trainer, die die Gipfelliga bezwungen haben. Zeig ihnen deine Stärke!
+Willkommen im Wächterschrein.\pHier ruhen die vier großen Wächter des Haluna-Archipels.\pSie kämpfen nur gegen Trainer, die die Gipfelliga bezwungen haben. Zeig ihnen deine Stärke!
 
 HalunaPad_Text_RideRegistered
 {STR_VAR_1} wurde dem INSEL-PAD hinzugefügt!

@@ -22,6 +22,7 @@ HalunaSternhafen_Arena_EventScript_Leader::
 	trainerbattle_single TRAINER_TATE_AND_LIZA_1, HalunaSternhafen_Arena_Text_LeaderIntro, HalunaSternhafen_Arena_Text_LeaderDefeat, HalunaSternhafen_Arena_EventScript_LeaderDefeated, NO_MUSIC
 	goto_if_unset FLAG_DEFEATED_MOSSDEEP_GYM, HalunaSternhafen_Arena_EventScript_LeaderDefeated
 	goto_if_unset FLAG_RECEIVED_TM_CALM_MIND, HalunaSternhafen_Arena_EventScript_GiveTM
+	call HalunaArenaGift_EventScript_7
 	msgbox HalunaSternhafen_Arena_Text_LeaderPostBattle, MSGBOX_DEFAULT
 	release
 	end
@@ -51,6 +52,7 @@ HalunaSternhafen_Arena_EventScript_GiveTM::
 	setflag FLAG_RECEIVED_HM_DIVE
 	setvar VAR_0x8004, HALUNA_RIDE_RELICANTH
 	call Common_EventScript_HalunaRegisterRide
+	call HalunaArenaGift_EventScript_7
 	release
 	end
 

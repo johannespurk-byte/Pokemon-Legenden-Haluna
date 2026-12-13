@@ -22,6 +22,7 @@ HalunaLianendorf_Arena_EventScript_Leader::
 	trainerbattle_single TRAINER_WATTSON_1, HalunaLianendorf_Arena_Text_LeaderIntro, HalunaLianendorf_Arena_Text_LeaderDefeat, HalunaLianendorf_Arena_EventScript_LeaderDefeated, NO_MUSIC
 	goto_if_unset FLAG_DEFEATED_MAUVILLE_GYM, HalunaLianendorf_Arena_EventScript_LeaderDefeated
 	goto_if_unset FLAG_RECEIVED_TM_SHOCK_WAVE, HalunaLianendorf_Arena_EventScript_GiveTM
+	call HalunaArenaGift_EventScript_5
 	msgbox HalunaLianendorf_Arena_Text_LeaderPostBattle, MSGBOX_DEFAULT
 	release
 	end
@@ -45,6 +46,7 @@ HalunaLianendorf_Arena_EventScript_GiveTM::
 	msgbox HalunaLianendorf_Arena_Text_ExplainTM, MSGBOX_DEFAULT
 	msgbox HalunaLianendorf_Arena_Text_GiftZ, MSGBOX_DEFAULT
 	giveitem ITEM_GRASSIUM_Z
+	call HalunaArenaGift_EventScript_5
 	release
 	end
 

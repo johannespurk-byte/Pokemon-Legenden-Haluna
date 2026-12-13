@@ -22,6 +22,7 @@ HalunaPalmenhain_Arena_EventScript_Leader::
 	trainerbattle_single TRAINER_ROXANNE_1, HalunaPalmenhain_Arena_Text_LeaderIntro, HalunaPalmenhain_Arena_Text_LeaderDefeat, HalunaPalmenhain_Arena_EventScript_LeaderDefeated, NO_MUSIC
 	goto_if_unset FLAG_DEFEATED_RUSTBORO_GYM, HalunaPalmenhain_Arena_EventScript_LeaderDefeated
 	goto_if_unset FLAG_RECEIVED_TM_ROCK_TOMB, HalunaPalmenhain_Arena_EventScript_GiveTM
+	call HalunaArenaGift_EventScript_1
 	msgbox HalunaPalmenhain_Arena_Text_LeaderPostBattle, MSGBOX_DEFAULT
 	release
 	end
@@ -55,6 +56,7 @@ HalunaPalmenhain_Arena_EventScript_GiveTM::
 	case 29, HalunaPalmenhain_Arena_EventScript_GiftPartnerZ_9_1
 	goto HalunaPalmenhain_Arena_EventScript_GiftPartnerZ_Done
 HalunaPalmenhain_Arena_EventScript_GiftPartnerZ_Done:
+	call HalunaArenaGift_EventScript_1
 	release
 	end
 

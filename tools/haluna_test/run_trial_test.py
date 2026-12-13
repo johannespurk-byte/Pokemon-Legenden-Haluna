@@ -11,6 +11,7 @@ Run from the repository root:  python3 tools/haluna_test/run_trial_test.py
                                python3 tools/haluna_test/run_trial_test.py --pilot start
 ("--pilot start" runs autotest_start.c on an unchanged new game: bed, wake-up scene, PC-BOX.)
 ("--pilot postgame" plays the post-game story, chapters 7-21: python3 tools/haluna_test/gen_postgame.py first.)
+("--pilot shrine" calls and fights the four guardians of the Guardian Shrine.)
 ("--pilot tree" plays the Battle Tree: guide, 21-win streak, a lost challenge, BP shop.)
 ("--pilot dexgoals" checks Professor Marino's catch goal rewards.)
 ("--pilot saves" checks the two save files: SAVE A, SAVE B, main menu, Hall of Fame.)
@@ -48,7 +49,7 @@ def p(*a):
 def patch():
     if PILOT_NAME == "trial":
         patch_trial()
-    if PILOT_NAME in ("trial", "battle", "boss", "gimmick", "postgame", "pgquick") and "--scaling" not in sys.argv:
+    if PILOT_NAME in ("trial", "battle", "boss", "gimmick", "postgame", "pgquick", "shrine") and "--scaling" not in sys.argv:
         no_level_scaling()
     if "--difficulty" in sys.argv:
         n = {"normal": 0, "easy": 1, "hard": 2}[sys.argv[sys.argv.index("--difficulty") + 1]]

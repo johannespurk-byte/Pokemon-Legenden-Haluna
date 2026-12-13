@@ -16,7 +16,7 @@
   "connections": [],
   "object_events": [
     {
-      "graphics_id": "OBJ_EVENT_GFX_SPECIES(TAPU_KOKO)",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(TIKIVOLT)",
       "x": 13,
       "y": 3,
       "elevation": 3,
@@ -25,12 +25,12 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "HalunaWaechterschrein_EventScript_TapuKoko",
+      "script": "HalunaWaechterschrein_EventScript_Tikivolt",
       "flag": "FLAG_TEMP_14",
-      "local_id": "LOCALID_HALUNA_TAPU_KOKO"
+      "local_id": "LOCALID_HALUNA_TIKIVOLT"
     },
     {
-      "graphics_id": "OBJ_EVENT_GFX_SPECIES(TAPU_LELE)",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(TRAUMOAI)",
       "x": 2,
       "y": 12,
       "elevation": 3,
@@ -39,12 +39,12 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "HalunaWaechterschrein_EventScript_TapuLele",
+      "script": "HalunaWaechterschrein_EventScript_Traumoai",
       "flag": "FLAG_TEMP_15",
-      "local_id": "LOCALID_HALUNA_TAPU_LELE"
+      "local_id": "LOCALID_HALUNA_TRAUMOAI"
     },
     {
-      "graphics_id": "OBJ_EVENT_GFX_SPECIES(TAPU_BULU)",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(URWALEON)",
       "x": 24,
       "y": 12,
       "elevation": 3,
@@ -53,12 +53,12 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "HalunaWaechterschrein_EventScript_TapuBulu",
+      "script": "HalunaWaechterschrein_EventScript_Urwaleon",
       "flag": "FLAG_TEMP_16",
-      "local_id": "LOCALID_HALUNA_TAPU_BULU"
+      "local_id": "LOCALID_HALUNA_URWALEON"
     },
     {
-      "graphics_id": "OBJ_EVENT_GFX_SPECIES(TAPU_FINI)",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(ATOLLORA)",
       "x": 5,
       "y": 20,
       "elevation": 3,
@@ -67,9 +67,9 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "HalunaWaechterschrein_EventScript_TapuFini",
+      "script": "HalunaWaechterschrein_EventScript_Atollora",
       "flag": "FLAG_TEMP_17",
-      "local_id": "LOCALID_HALUNA_TAPU_FINI"
+      "local_id": "LOCALID_HALUNA_ATOLLORA"
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_OLD_WOMAN",
@@ -180,7 +180,7 @@
       "y": 3,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "HalunaWaechterschrein_EventScript_CallKoko"
+      "script": "HalunaWaechterschrein_EventScript_CallTikivolt"
     },
     {
       "type": "sign",
@@ -188,7 +188,7 @@
       "y": 12,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "HalunaWaechterschrein_EventScript_CallLele"
+      "script": "HalunaWaechterschrein_EventScript_CallTraumoai"
     },
     {
       "type": "sign",
@@ -196,7 +196,7 @@
       "y": 12,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "HalunaWaechterschrein_EventScript_CallBulu"
+      "script": "HalunaWaechterschrein_EventScript_CallUrwaleon"
     },
     {
       "type": "sign",
@@ -204,7 +204,7 @@
       "y": 20,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "HalunaWaechterschrein_EventScript_CallFini"
+      "script": "HalunaWaechterschrein_EventScript_CallAtollora"
     },
     {
       "type": "hidden_item",

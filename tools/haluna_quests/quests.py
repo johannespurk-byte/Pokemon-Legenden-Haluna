@@ -183,10 +183,10 @@ MAIN = [
       "KORALLENRIFF", cond(["FLAG_HALUNA_MET_GEZEITORA", "FLAG_HALUNA_MET_SELENARA", "FLAG_HALUNA_MET_SOLKOA"])),
 ]
 
-TAPUS = [("KOKO", "TAPU KOKO", "KAPU-RIKI", "an ELECTRIC", "ein ELEKTRO"),
-         ("LELE", "TAPU LELE", "KAPU-FALA", "a PSYCHIC", "ein PSYCHO"),
-         ("BULU", "TAPU BULU", "KAPU-TORO", "a GRASS", "ein PFLANZEN"),
-         ("FINI", "TAPU FINI", "KAPU-KIME", "a WATER", "ein WASSER")]
+SHRINE_MONS = [("TIKIVOLT", "TIKIVOLT", "TIKIVOLT", "an ELECTRIC", "ein ELEKTRO"),
+         ("TRAUMOAI", "TRAUMOAI", "TRAUMOAI", "a PSYCHIC", "ein PSYCHO"),
+         ("URWALEON", "URWALEON", "URWALEON", "a GRASS", "ein PFLANZEN"),
+         ("ATOLLORA", "ATOLLORA", "ATOLLORA", "a WATER", "ein WASSER")]
 
 
 def legendary(en, de, place, flag, unlock, en_where, de_where):
@@ -203,8 +203,8 @@ SIDE = [
 ] + [
     q(en, de, f"Bring {a} POKéMON to the call stone in the GUARDIAN SHRINE.",
       f"Bring {b}-POKéMON zum Rufstein im WÄCHTERSCHREIN.",
-      "WAECHTERSCHREIN", cond([f"FLAG_HALUNA_MET_TAPU_{up}"]), cond(["FLAG_HALUNA_GRAUWAL_GIFT"]))
-    for up, en, de, a, b in TAPUS
+      "WAECHTERSCHREIN", cond([f"FLAG_HALUNA_MET_{up}"]), cond(["FLAG_HALUNA_GRAUWAL_GIFT"]))
+    for up, en, de, a, b in SHRINE_MONS
 ] + [
     legendary("KYOGRE", "KYOGRE", "GLASSTRAND", "FLAG_HALUNA_MET_KYOGRE", cond(var="VAR_HALUNA_FLOOD", val=3),
               "at GLASS BEACH", "am GLASSTRAND"),
@@ -307,7 +307,7 @@ TARGETS = {
 }
 for _i, (_en, _de, _town, _king, _queen) in enumerate(TRIALS):
     TARGETS[f"Trial of {_en.title()}"], TARGETS[f"Arena of {_en.title()}"] = trial_targets(_town)
-for _up, _en, *_ in TAPUS:
+for _up, _en, *_ in SHRINE_MONS:
     TARGETS[_en] = [Wp("URZEITWALD", "WAECHTERSCHREIN"),
                     S("WAECHTERSCHREIN", f"HalunaWaechterschrein_EventScript_Call{_up.capitalize()}")]
 

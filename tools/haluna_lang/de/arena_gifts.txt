@@ -1,0 +1,43 @@
+# gifts of the island kings and queens (data/scripts/haluna_arena_gifts.inc)
+
+HalunaArenaGift_Text_Stone
+Und hier ist ein MEGA-STEIN für dich. Er gehört zu {STR_VAR_1}!
+
+HalunaArenaGift_Text_NoRingYet
+Um ihn zu benutzen, brauchst du einen MEGA-RING. Den bekommst du von FALKO in Fallhöhe.
+
+HalunaArenaGift_Text_Egg1
+Dieses EI haben die Wellen in einer Sturmnacht ins KORALLENRIFF gespült.\pEs gehört zu jemandem, der sich mit dem Meer versteht. Nimm es!
+
+HalunaArenaGift_Text_Egg2
+Dieses EI habe ich tief unter der Asche ausgegraben. Es ist noch immer warm.\pDu stehst fest auf dem Boden. Bei dir ist es sicher!
+
+HalunaArenaGift_Text_Egg3
+Dieses EI lag am Rand des GLUTKRATERS. Nicht einmal die Lava konnte ihm etwas anhaben.\pDarin schläft etwas Mächtiges. Nimm es mit!
+
+HalunaArenaGift_Text_Egg4
+Dieses EI fand ich in einem Nest hoch über den Wolken. Niemand kam je zurück.\pZeig ihm, wie weit der Himmel ist!
+
+HalunaArenaGift_Text_Egg5
+Dieses EI lag versteckt zwischen den ältesten Wurzeln des Dschungels.\pDie Pflanzen haben es ewig behütet. Jetzt bist du dran!
+
+HalunaArenaGift_Text_Egg6
+Erst hielt ich es für ein Fossil. Aber dieses EI lebt!\pEs hat lange in der Wüste gewartet. Zeig ihm die Welt!
+
+HalunaArenaGift_Text_Egg7
+Die Sterne haben mir von diesem EI erzählt. Es fiel wie ein Komet vom Himmel.\pSie haben mir auch verraten, wem es gehört: dir!
+
+HalunaArenaGift_Text_Egg8
+Dieses EI schimmerte zwischen den Perlen am Grund der Grotte.\pGeduld macht Perlen und auch Legenden. Pass gut darauf auf!
+
+HalunaArenaGift_Text_GotEgg
+{PLAYER} erhält ein geheimnisvolles EI!
+
+HalunaArenaGift_Text_EggInBox
+Dein Team ist voll. Das EI wurde in eine POKéMON-BOX geschickt.
+
+HalunaArenaGift_Text_EggInfo
+Trag das EI im Team und lauf mit ihm umher.\pHab etwas Geduld! Daraus schlüpft ein sehr seltenes POKéMON.
+
+HalunaArenaGift_Text_NoRoom
+Oh, du hast keinen Platz dafür. Komm wieder, wenn in deinen BOXEN Platz ist!

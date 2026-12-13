@@ -1,5 +1,5 @@
 // Pokemon Legenden Haluna - the call stones of the island guardians.
-// A guardian (the four Tapus in the Guardian Shrine, Gezeitora, Selenara, Solkoa) only shows itself
+// A guardian (Tikivolt, Traumoai, Urwaleon and Atollora in the Guardian Shrine, Gezeitora, Selenara, Solkoa) only shows itself
 // when a party Pokemon of its type answers the call at its stone (tools/haluna_map/build_maps.py,
 // tools/haluna_story/story.py).
 #include "global.h"

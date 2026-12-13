@@ -22,6 +22,7 @@ HalunaAschental_Arena_EventScript_Leader::
 	trainerbattle_single TRAINER_BRAWLY_1, HalunaAschental_Arena_Text_LeaderIntro, HalunaAschental_Arena_Text_LeaderDefeat, HalunaAschental_Arena_EventScript_LeaderDefeated, NO_MUSIC
 	goto_if_unset FLAG_DEFEATED_DEWFORD_GYM, HalunaAschental_Arena_EventScript_LeaderDefeated
 	goto_if_unset FLAG_RECEIVED_TM_BULK_UP, HalunaAschental_Arena_EventScript_GiveTM
+	call HalunaArenaGift_EventScript_2
 	msgbox HalunaAschental_Arena_Text_LeaderPostBattle, MSGBOX_DEFAULT
 	release
 	end
@@ -51,6 +52,7 @@ HalunaAschental_Arena_EventScript_GiveTM::
 	setvar VAR_0x8004, HALUNA_RIDE_DONPHAN
 	call Common_EventScript_HalunaRegisterRide
 HalunaAschental_Arena_EventScript_End::
+	call HalunaArenaGift_EventScript_2
 	release
 	end
 

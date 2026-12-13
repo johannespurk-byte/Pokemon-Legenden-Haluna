@@ -67,10 +67,10 @@
 #define FLAG_VISITED_HALUNA_PERLENDORF 0x2A // Pokemon Legenden Haluna: Fly destination
 #define FLAG_VISITED_HALUNA_BLUETENHAIN 0x2B // Pokemon Legenden Haluna: Fly destination
 #define FLAG_VISITED_HALUNA_STERNENATOLL 0x2C // Pokemon Legenden Haluna: Fly destination
-#define FLAG_HALUNA_MET_TAPU_KOKO 0x2D // Pokemon Legenden Haluna: guardian in the Waechterschrein
-#define FLAG_HALUNA_MET_TAPU_LELE 0x2E // Pokemon Legenden Haluna: guardian in the Waechterschrein
-#define FLAG_HALUNA_MET_TAPU_BULU 0x2F // Pokemon Legenden Haluna: guardian in the Waechterschrein
-#define FLAG_HALUNA_MET_TAPU_FINI 0x30 // Pokemon Legenden Haluna: guardian in the Waechterschrein
+#define FLAG_UNUSED_MET_TAPU_KOKO 0x2D // Haluna: free again (old saves: met TIKIVOLT\'s forerunner in the shrine)
+#define FLAG_UNUSED_MET_TAPU_LELE 0x2E // Haluna: free again (old saves: met TRAUMOAI\'s forerunner in the shrine)
+#define FLAG_UNUSED_MET_TAPU_BULU 0x2F // Haluna: free again (old saves: met URWALEON\'s forerunner in the shrine)
+#define FLAG_UNUSED_MET_TAPU_FINI 0x30 // Haluna: free again (old saves: met ATOLLORA\'s forerunner in the shrine)
 #define FLAG_HALUNA_REEF_CLEARED 0x31 // Haluna story: Team Ebbe driven out of the Korallenriff
 #define FLAG_HALUNA_JONAH_2 0x32 // Haluna story: second rival battle in Palmenhain done
 #define FLAG_HALUNA_CRATER_CLEARED 0x33 // Haluna story: Admiral Marina beaten in the Glutkrater
@@ -698,26 +698,26 @@
 #define FLAG_HALUNA_BOX_SET_UP                   0x280 // Haluna: the PC has the HALUNA box and the Pokémon were sorted into it
 #define FLAG_HALUNA_SIDE_ROPE_WON                0x281 // Haluna: side quest, its wild battle is won (tools/haluna_quests/sidequests.py)
 #define FLAG_HALUNA_SIDE_BALLS_WON               0x282 // Haluna: side quest, its wild battle is won (tools/haluna_quests/sidequests.py)
-#define FLAG_UNUSED_0x283  0x283 // Unused Flag
-#define FLAG_UNUSED_0x284  0x284 // Unused Flag
-#define FLAG_UNUSED_0x285  0x285 // Unused Flag
-#define FLAG_UNUSED_0x286  0x286 // Unused Flag
-#define FLAG_UNUSED_0x287  0x287 // Unused Flag
-#define FLAG_UNUSED_0x288  0x288 // Unused Flag
-#define FLAG_UNUSED_0x289  0x289 // Unused Flag
-#define FLAG_UNUSED_0x28A  0x28A // Unused Flag
-#define FLAG_UNUSED_0x28B  0x28B // Unused Flag
-#define FLAG_UNUSED_0x28C  0x28C // Unused Flag
-#define FLAG_UNUSED_0x28D  0x28D // Unused Flag
-#define FLAG_UNUSED_0x28E  0x28E // Unused Flag
-#define FLAG_UNUSED_0x28F  0x28F // Unused Flag
-#define FLAG_UNUSED_0x290  0x290 // Unused Flag
-#define FLAG_UNUSED_0x291  0x291 // Unused Flag
-#define FLAG_UNUSED_0x292  0x292 // Unused Flag
-#define FLAG_UNUSED_0x293  0x293 // Unused Flag
-#define FLAG_UNUSED_0x294  0x294 // Unused Flag
-#define FLAG_UNUSED_0x295  0x295 // Unused Flag
-#define FLAG_UNUSED_0x296  0x296 // Unused Flag
+#define FLAG_HALUNA_ARENA_STONE_1  0x283 // Haluna: gift of the 1. arena (Mega Stone)
+#define FLAG_HALUNA_ARENA_STONE_2  0x284 // Haluna: gift of the 2. arena (Mega Stone)
+#define FLAG_HALUNA_ARENA_STONE_3  0x285 // Haluna: gift of the 3. arena (Mega Stone)
+#define FLAG_HALUNA_ARENA_STONE_4  0x286 // Haluna: gift of the 4. arena (Mega Stone)
+#define FLAG_HALUNA_ARENA_STONE_5  0x287 // Haluna: gift of the 5. arena (Mega Stone)
+#define FLAG_HALUNA_ARENA_STONE_6  0x288 // Haluna: gift of the 6. arena (Mega Stone)
+#define FLAG_HALUNA_ARENA_STONE_7  0x289 // Haluna: gift of the 7. arena (Mega Stone)
+#define FLAG_HALUNA_ARENA_STONE_8  0x28A // Haluna: gift of the 8. arena (Mega Stone)
+#define FLAG_HALUNA_ARENA_EGG_1  0x28B // Haluna: gift of the 1. arena (egg)
+#define FLAG_HALUNA_ARENA_EGG_2  0x28C // Haluna: gift of the 2. arena (egg)
+#define FLAG_HALUNA_ARENA_EGG_3  0x28D // Haluna: gift of the 3. arena (egg)
+#define FLAG_HALUNA_ARENA_EGG_4  0x28E // Haluna: gift of the 4. arena (egg)
+#define FLAG_HALUNA_ARENA_EGG_5  0x28F // Haluna: gift of the 5. arena (egg)
+#define FLAG_HALUNA_ARENA_EGG_6  0x290 // Haluna: gift of the 6. arena (egg)
+#define FLAG_HALUNA_ARENA_EGG_7  0x291 // Haluna: gift of the 7. arena (egg)
+#define FLAG_HALUNA_ARENA_EGG_8  0x292 // Haluna: gift of the 8. arena (egg)
+#define FLAG_HALUNA_MET_TIKIVOLT  0x293 // Haluna: guardian in the Waechterschrein caught or beaten
+#define FLAG_HALUNA_MET_TRAUMOAI  0x294 // Haluna: guardian in the Waechterschrein caught or beaten
+#define FLAG_HALUNA_MET_URWALEON  0x295 // Haluna: guardian in the Waechterschrein caught or beaten
+#define FLAG_HALUNA_MET_ATOLLORA  0x296 // Haluna: guardian in the Waechterschrein caught or beaten
 #define FLAG_UNUSED_0x297  0x297 // Unused Flag
 #define FLAG_UNUSED_0x298  0x298 // Unused Flag
 #define FLAG_UNUSED_0x299  0x299 // Unused Flag

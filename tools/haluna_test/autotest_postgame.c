@@ -33,6 +33,12 @@
 #include "gba/isagbprint.h"
 #include "../tools/haluna_test/screendump.h"
 
+#ifndef PG_FIRST       // autotest_shrine.c plays only the steps of the Guardian Shrine
+#define PG_FIRST 0
+#define PG_LAST  (ARRAY_COUNT(sPgSteps) - 1)
+#define PG_LEAD  SPECIES_MEWTWO
+#endif
+
 #define LOG(...) MgbaPrintf(MGBA_LOG_WARN, __VA_ARGS__)
 
 struct PgStep { u8 group, num; s8 x, y; u16 faceKey; s8 ox, oy; const char *script; };
@@ -41,7 +47,7 @@ struct PgStep { u8 group, num; s8 x, y; u16 faceKey; s8 ox, oy; const char *scri
 enum { MODE_BOOT, MODE_SETUP, MODE_WARP, MODE_ARRIVE, MODE_FACE, MODE_SETTLE, MODE_DONE };
 static EWRAM_DATA struct {
     u32 frame, modeFrames, quiet, battleFrames, lastTextHash, lastBattleHash;
-    u8 mode, step, opened, sawBattle, sawText, battles, problems, arrivalSettle;
+    u8 mode, step, opened, sawBattle, sawText, battles, problems, arrivalSettle, called;
 } sT = {0};
 
 static bool32 InBattle(void) { return gMain.callback2 == BattleMainCB2; }
@@ -141,6 +147,13 @@ static void Setup(void)
     FlagSet(FLAG_SYS_POKEMON_GET);
     ZeroPlayerPartyMons();
     ScriptGiveMon(SPECIES_MEWTWO, 100, ITEM_NONE);
+    gSaveBlock2Ptr->optionsBattleStyle = OPTIONS_BATTLE_STYLE_SET;   // no "switch Pokemon?" question
+    // the types that the call stones of the guardians ask for
+    ScriptGiveMon(SPECIES_RAICHU, 100, ITEM_NONE);
+    ScriptGiveMon(SPECIES_VENUSAUR, 100, ITEM_NONE);
+    ScriptGiveMon(SPECIES_BLASTOISE, 100, ITEM_NONE);
+    ScriptGiveMon(SPECIES_ARCANINE, 100, ITEM_NONE);
+    ScriptGiveMon(SPECIES_CLEFABLE, 100, ITEM_NONE);
     SetMonData(mon, MON_DATA_MET_LEVEL, &met);   // stays obedient
     for (i = 0; i < MAX_MON_MOVES; i++)
         SetMonData(mon, MON_DATA_MOVE1 + i, &move);
@@ -152,8 +165,12 @@ static void Setup(void)
 
 static void Warp(void)
 {
-    sT.arrivalSettle = FALSE;
     const struct PgStep *s = &sPgSteps[sT.step];
+    u16 lead = PG_LEAD;
+    sT.arrivalSettle = FALSE;
+    sT.called = FALSE;
+    SetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_SPECIES, &lead);
+    CalculateMonStats(&gParties[B_TRAINER_PLAYER][0]);
     HealPlayerParty();
     LOG("STEP %d %s: map %d.%d stand %d,%d person %d,%d", sT.step, s->script, s->group, s->num, s->x, s->y, s->ox, s->oy);
     SetWarpDestination(s->group, s->num, WARP_ID_NONE, s->x, s->y);
@@ -164,7 +181,7 @@ static void Warp(void)
 static void Next(void)
 {
     sT.step++;
-    sT.mode = sT.step < ARRAY_COUNT(sPgSteps) ? MODE_WARP : MODE_DONE;
+    sT.mode = sT.step <= PG_LAST ? MODE_WARP : MODE_DONE;
     sT.modeFrames = 0;
 }
 
@@ -232,7 +249,7 @@ u16 HalunaAutotest_Keys(u16 real)
     case MODE_SETUP:
         LOG("new game ready after %d frames", sT.frame);
         Setup();
-        sT.step = 0;
+        sT.step = PG_FIRST;
         sT.mode = MODE_WARP;
         break;
 
@@ -277,6 +294,13 @@ u16 HalunaAutotest_Keys(u16 real)
             {
                 LOG("  PROBLEM: player at %d,%d instead of %d,%d", PX(), PY(), s->x, s->y);
                 sT.problems++;
+            }
+            if (o == NULL && !sT.called)
+            {   // a call stone: press A there, then the guardian shows itself
+                LOG("  nobody there yet: trying the call stone");
+                sT.called = TRUE;
+                sT.mode = MODE_FACE; sT.modeFrames = 0;
+                break;
             }
             if (o == NULL)
             {
@@ -327,6 +351,20 @@ u16 HalunaAutotest_Keys(u16 real)
                 if (sT.battles == 1)
                 ScreenDump(Tag("battle"));
             }
+#ifdef PG_SHRINE
+            if (sT.battleFrames < 1100)
+            {   // no buttons until both sides stand there
+                LogText();
+                if (sT.battleFrames % 16 < 4 && sT.battleFrames > 400 && sT.battleFrames < 700)
+                    keys = A_BUTTON;
+                if (sT.battleFrames == 700)
+                    LOG("    fighters: %d ability %d / %d ability %d, terrain timer %d", gBattleMons[0].species, gBattleMons[0].ability,
+                        gBattleMons[1].species, gBattleMons[1].ability, gFieldTimers.terrainTimer);
+                if (sT.battleFrames == 1090)
+                    ScreenDump(Tag("fight"));
+                break;
+            }
+#endif
             LogText();
             sT.quiet = 0;
             keys = (sT.modeFrames % 16 < 4) ? A_BUTTON : 0;
@@ -346,6 +384,12 @@ u16 HalunaAutotest_Keys(u16 real)
         else if (++sT.quiet > 60 && sT.arrivalSettle == TRUE)
         {   // the arrival scene is over: now talk to the person
             sT.arrivalSettle = 2;
+            sT.mode = MODE_ARRIVE; sT.modeFrames = 0; sT.quiet = 0;
+        }
+        else if (sT.quiet > 60 && sT.called == TRUE)
+        {   // the stone was used: now look for the guardian
+            sT.called = 2;
+            ScreenDump(Tag("called"));
             sT.mode = MODE_ARRIVE; sT.modeFrames = 0; sT.quiet = 0;
         }
         else if (sT.quiet > 60)

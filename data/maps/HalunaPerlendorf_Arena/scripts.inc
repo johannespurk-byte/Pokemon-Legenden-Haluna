@@ -22,6 +22,7 @@ HalunaPerlendorf_Arena_EventScript_Leader::
 	trainerbattle_single TRAINER_JUAN_1, HalunaPerlendorf_Arena_Text_LeaderIntro, HalunaPerlendorf_Arena_Text_LeaderDefeat, HalunaPerlendorf_Arena_EventScript_LeaderDefeated, NO_MUSIC
 	goto_if_unset FLAG_DEFEATED_SOOTOPOLIS_GYM, HalunaPerlendorf_Arena_EventScript_LeaderDefeated
 	goto_if_unset FLAG_RECEIVED_TM_WATER_PULSE, HalunaPerlendorf_Arena_EventScript_GiveTM
+	call HalunaArenaGift_EventScript_8
 	msgbox HalunaPerlendorf_Arena_Text_LeaderPostBattle, MSGBOX_DEFAULT
 	release
 	end
@@ -48,6 +49,7 @@ HalunaPerlendorf_Arena_EventScript_GiveTM::
 	setflag FLAG_RECEIVED_HM_WATERFALL
 	setvar VAR_0x8004, HALUNA_RIDE_GYARADOS
 	call Common_EventScript_HalunaRegisterRide
+	call HalunaArenaGift_EventScript_8
 	release
 	end
 

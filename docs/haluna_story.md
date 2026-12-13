@@ -130,7 +130,7 @@ Die Kampfbilder der 39 normalen Trainer-Klassen passen dazu (`tools/haluna_chara
 | 4 | Dschungelruinen / Lianendorf | Zwei Rüpel und ihr Truppführer graben in den Ruinen. Sie finden den Gezeitenstein und fliehen damit zum Versteck auf der Sichelinsel. Danach kämpft Jonah in Lianendorf (Kampf 3) und berichtet von Ebbe-Booten Richtung Westen. | gebaut |
 | 5 | Salzhöhle (Versteck) / Sternhafen | Ebbe-Boote sperren die Slipanlage von Sternhafen (kein Weg nach Route 8). In der Salzhöhle warten zwei Rüpel und Marina vor dem Gang zur Kristallkammer. Dort warten ein Rüpel und Kapitän Grauwal. Nach seinem Sieg gibt Team Ebbe auf, der Hafen ist frei, und Jonah kämpft in Sternhafen (Kampf 4). | gebaut |
 | 6 | Himmelspfad | Jonah hält dich auf dem Gipfelweg an und kämpft ein letztes Mal (Kampf 5). Danach geht es zur Gipfelliga. | gebaut |
-| Post-Game | Sternenatoll / Wächterschrein | Grauwal und Marina entschuldigen sich am Sternenatoll. Grauwal schenkt einen Meisterball für die vier Kapus im Wächterschrein und erzählt von Captain Brack. | gebaut |
+| Post-Game | Sternenatoll / Wächterschrein | Grauwal und Marina entschuldigen sich am Sternenatoll. Grauwal schenkt einen Meisterball für die vier großen Wächter im Wächterschrein und erzählt von Captain Brack. | gebaut |
 | 7 (Post-Game) | Sturmfels | „Die Sturmflut“: Nur als Champion sind dort zwei Rüpel aus Bracks Crew und Captain Brack (Kampf 1). Nach seiner Niederlage segelt er zur Mondgrotte. `VAR_HALUNA_FLOOD` 0 → 1. | gebaut |
 | 8 (Post-Game) | Mondgrotte (Perlendorf) | Drei Rüpel laden die Splitter mit Mondlicht auf. Marina hilft: Sind alle drei besiegt, heilt sie dein Team und verrät, dass Brack am Glasstrand ein uraltes Meeres-Pokémon wecken will. 1 → 2. | gebaut |
 | 9 (Post-Game) | Glasstrand | Zwei Rüpel und Captain Brack (Endkampf, Lv. 65–68). Danach fliegen die Splitter in die Lagune, Kyogre erwacht und Grauwal führt Brack ab. Grauwal schenkt den Blauen Edelstein, Kyogre (Lv. 70) wartet in der Lagune. 2 → 3. | gebaut |
@@ -164,7 +164,7 @@ Die Kampfbilder der 39 normalen Trainer-Klassen passen dazu (`tools/haluna_chara
 
 Das erste Pokémon im Team läuft dir in der Overworld hinterher, wie in HeartGold/SoulSilver (`OW_FOLLOWERS_ENABLED` in `include/config/overworld.h`).
 
-- Alle 87 Haluna-Pokémon haben dafür eigene Overworld-Sprites, die übrigen Arten nutzen die der Expansion.
+- Alle 91 Haluna-Pokémon haben dafür eigene Overworld-Sprites, die übrigen Arten nutzen die der Expansion.
 - Beim Surfen, Fliegen und Tauchen geht es in seinen Ball zurück und kommt danach wieder heraus, aus dem Ball, in dem es gefangen wurde.
 - Sprich es mit A an, dann reagiert es je nach Laune und Ort.
 - Test: Alle Piloten laufen mit folgendem Pokémon. Die Wegsuche des Prüfungs-Piloten läuft durch das folgende Pokémon hindurch, wie der Spieler.
@@ -197,7 +197,7 @@ Ist das Insel-Pad auf SELECT registriert, öffnet SELECT ein kleines Auswahlmen�
 START im Insel-Pad, ein Tipp auf Rotom oder „Questlog“ im SELECT-Menü öffnet das Questlog (`src/haluna_quests.c`, Tabelle aus `tools/haluna_quests/quests.py`).
 
 - **Hauptquests (34):** die Story von Kapitel 1 bis zu den Inselwächtern, in Story-Reihenfolge: erledigte Quests und die nächste offene. Wer zu früh in eine spätere Quest gerät, sieht sie trotzdem als erledigt.
-- **Nebenquests (35):** die 21 Quests der Inselbewohner (siehe unten), Fangziele von Professor Marino (mit Zähler, z. B. 3/12), die vier Kapu, die Legendären der Post-Game-Kapitel (Kyogre, Anego, Masskito, Kopplosio, Groudon, Rayquaza, Diancie) und Baumherrin Liana im Kampfbaum (Serie 20 und 50, mit Zähler). Sie erscheinen, sobald sie freigeschaltet sind.
+- **Nebenquests (35):** die 21 Quests der Inselbewohner (siehe unten), Fangziele von Professor Marino (mit Zähler, z. B. 3/12), die vier Wächter im Schrein, die Legendären der Post-Game-Kapitel (Kyogre, Anego, Masskito, Kopplosio, Groudon, Rayquaza, Diancie) und Baumherrin Liana im Kampfbaum (Serie 20 und 50, mit Zähler). Sie erscheinen, sobald sie freigeschaltet sind.
 - Offene Quests stehen oben (oranges Kästchen), erledigte darunter (grünes Kästchen, „ERLEDIGT“). Rechts steht der Ort oder der Zähler.
 - Rotom liest im Textfeld das Ziel der gewählten Quest vor. Links/Rechts oder L/R wechselt zwischen Haupt- und Nebenquests, B oder START geht zurück zu den Apps.
 - Rotoms Tipp beim Öffnen des Pads nennt jetzt die nächste Hauptquest; nach der Story die Zahl der offenen Nebenquests.
@@ -223,7 +223,7 @@ Die Quests werden von Insel zu Insel schwerer:
 - **Spät (Sternhafen bis Sternenatoll):** Trainer mit drei bis fünf Pokémon und zwei verstärkte Riesen-Pokémon.
 - Gegner haben das Level deines stärksten Pokémon plus den Zuschlag in der Spalte „Kampf“, mindestens aber ein festes Level für den Ort (`fight=` in `sidequests.py`, Trainer in `src/data/level_scaling_rules.h`).
 - Wer verliert oder flieht, kann es wieder versuchen. Ein gewonnener Kampf kommt nicht noch einmal, auch wenn der Beutel voll war.
-- Die Kapu, die Legendären und die drei Inselwächter haben jetzt das Level deines stärksten Pokémon, mindestens 70 bzw. 75 (`HalunaScaleWildBattle`).
+- Die Wächter und die Legendären haben jetzt das Level deines stärksten Pokémon, mindestens 70 bzw. 75 (`HalunaScaleWildBattle`).
 
 | Ort | Quest | Aufgabe | Kampf | Belohnung |
 |---|---|---|---|---|
@@ -318,7 +318,7 @@ Wilde Pokémon laufen sichtbar herum (Overworld-Begegnungen der Expansion, `src/
 
 ## Die Haluna-Pokémon im Überblick
 
-Haluna hat 87 eigene Pokémon:
+Haluna hat 91 eigene Pokémon:
 
 | Gruppe | Anzahl | Datei |
 |---|---|---|
@@ -333,7 +333,7 @@ Haluna hat 87 eigene Pokémon:
 
 ## Grafiken der Haluna-Pokémon
 
-Alle 87 Haluna-Pokémon zeichnet `tools/haluna_mons/draw.py` mit der Pixel-Engine `tools/haluna_mons/engine.py` (Front mit 2 Bildern, Rücken, Icon, Overworld). Die Engine schattiert seit dem Update schöner:
+Alle 91 Haluna-Pokémon zeichnet `tools/haluna_mons/draw.py` mit der Pixel-Engine `tools/haluna_mons/engine.py` (Front mit 2 Bildern, Rücken, Icon, Overworld). Die Engine schattiert seit dem Update schöner:
 
 - **Farbige Umrisse:** Auf der Lichtseite oben links nimmt der Umriss die dunkle Farbe des Körperteils an, auf der Schattenseite bleibt er dunkel.
 - **Gen-3-Stil wie in Rubin/Saphir/Smaragd:** Kein Raster-Muster mehr, sondern klare Farbflächen. Runde Körperteile werden wie Kugeln schattiert: Licht kommt von oben links, der Schatten liegt als gebogene Sichel unten rechts.
@@ -347,21 +347,34 @@ Alle 87 Haluna-Pokémon zeichnet `tools/haluna_mons/draw.py` mit der Pixel-Engin
 
 ## Legendäre Inselwächter
 
-Haluna hat drei eigene Legendäre (`tools/haluna_mons/mons5.py`, Daten in `species2.py`). Sie stehen am Ende des Haluna-Dex, sind geschlechtslos, haben 3 perfekte DVs und einen Basiswert von 600.
+Haluna hat sieben eigene Legendäre (`tools/haluna_mons/mons5.py` und `mons6.py`, Daten in `species2.py`). Sie stehen am Ende des Haluna-Dex, sind geschlechtslos, haben 3 perfekte DVs und einen Basiswert von 600.
 
 | Wächter | Typ | Fähigkeiten | Fundort |
 |---|---|---|---|
 | Gezeitora – Seeschlange mit dem Gezeitenstein auf der Stirn | Wasser/Drache | Niesel, versteckt Wassertempo | Sandbank im Korallenriff |
 | Selenara – Mondmotte mit Sichelflügeln, schwebt im Kampf | Fee/Geist | Nebelfeld, versteckt Tastfluch | Insel im Mondsee der Mondgrotte |
 | Solkoa – Bronzewidder mit Sonnenscheibe | Feuer/Stahl | Dürre, versteckt Feuerfänger | Wüstental auf Route 7 |
+| Tikivolt – Donnervogel mit Tiki-Maske auf der Brust, schwebt im Kampf | Elektro/Flug | Transistor, versteckt Blitzfänger | Wächterschrein, Norden |
+| Traumoai – schwebender Steinkopf mit drittem Auge und Kristallkrone | Psycho/Gestein | Psycho-Erzeuger, versteckt Felskern | Wächterschrein, Westen |
+| Urwaleon – Dschungellöwe mit Blättermähne und Hibiskus | Pflanze/Kampf | Gras-Erzeuger, versteckt Bedroher | Wächterschrein, Osten |
+| Atollora – Riesenschildkröte mit einer Vulkaninsel auf dem Panzer | Wasser/Boden | Zähigkeit, versteckt Sturmsog | Wächterschrein, Südwesten |
 
-- Freigeschaltet nach dem Turnier der Inselkönige (Kapitel 22). Selene verrät dann die drei Orte.
+- Gezeitora, Selenara und Solkoa: freigeschaltet nach dem Turnier der Inselkönige (Kapitel 22). Selene verrät dann die drei Orte.
 - Wer flieht, kann es später erneut versuchen. Erst nach Fangen oder Besiegen verschwindet der Wächter.
 - **Rufsteine:** Jeder Wächter ist beim Betreten der Karte unsichtbar. Erst am Rufstein auf seinem Platz erscheint er, wenn ein Pokémon seines Typs im Team ist (`HalunaParty_HasType` in `src/haluna_guardians.c`): Gezeitora braucht ein Wasser-, Selenara ein Fee- und Solkoa ein Feuer-Pokémon. Selenara kommt nur nachts, Solkoa nur am Tag (Tag und Nacht lassen sich im Bett des Pokémon-Centers wechseln).
-- Die vier Kapu im Wächterschrein haben ebenfalls Rufsteine: Kapu-Riki braucht ein Elektro-, Kapu-Fala ein Psycho-, Kapu-Toro ein Pflanzen- und Kapu-Kime ein Wasser-Pokémon (`shrine_calls` in `build_maps.py`).
+- **Wächterschrein:** Tikivolt, Traumoai, Urwaleon und Atollora ersetzen dort die vier Kapus, die es jetzt in den Arena-Eiern gibt. Alle vier lernen Naturzorn; mit Kapium Z wird daraus die Z-Attacke. Wer in einem alten Spielstand schon die Kapus getroffen hat, kann die neuen Wächter trotzdem rufen.
+- Die vier Wächter im Schrein haben ebenfalls Rufsteine: Tikivolt braucht ein Elektro-, Traumoai ein Psycho-, Urwaleon ein Pflanzen- und Atollora ein Wasser-Pokémon (`shrine_calls` in `build_maps.py`).
 - Test: Der Post-Game-Pilot kämpft gegen alle drei, und der Durchspiel-Checker prüft die drei Begegnungen.
 
 ![Inselwächter](haluna_legendaere.png)
+
+Die vier Wächter im Schrein (zwei Bilder, Rücken, schillernd):
+
+![Wächter im Schrein](haluna_waechter_schrein.png)
+
+Im Spiel (Testlauf `--pilot shrine`):
+
+![Wächter im Spiel](haluna_waechter_spiel.png)
 
 ## Dritte Entwicklungsstufen
 
@@ -467,6 +480,29 @@ Jeder Prüfungsort stellt eine eigene Aufgabe. Vier sind Fackelrätsel, vier hab
 - Technik: Orte, Texte und Grenzen stehen in `tools/haluna_map/rites.py`, die Regeln in `src/haluna_rites.c`, die Skripte in `data/scripts/haluna_rites.inc`. `VAR_HALUNA_RITES` merkt sich gelöste Aufgaben.
 
 ![Die acht Aufgaben im Spiel](haluna_aufgaben.png)
+
+### Geschenke der Könige und Königinnen
+
+Nach dem Sieg gibt es zusätzlich zu Siegel, TM und Z-Kristall einen Mega-Stein und ein geheimnisvolles Ei.
+
+- **Mega-Stein:** Er passt zu einem Pokémon im Team oder zu dessen Entwicklung und ist einer, den man noch nicht hat. Passt keiner, gibt es den Stein der Arena. Den Mega-Ring gibt weiterhin Falko in Fallhöhe, dort auch den Stein des Partners.
+- **Ei:** Der Inhalt ist in jeder Arena ganz zufällig: zur Hälfte eines von 93 legendären (auch Titel-Legenden wie Mewtu, mysteriöse Pokémon und die vier Kapus), zur Hälfte eines von 20 Paradox-Pokémon. Was man schon hat, kommt nicht noch einmal. Nur die sieben eigenen Wächter von Haluna sind nicht dabei.
+- **Schlüpfen:** nach rund 2.500 Schritten im Team, mit Flammkörper im Team nach etwa der Hälfte.
+- **Level:** 10 unter dem stärksten Pokémon des Teams (höchstens 10 unter dem Levellimit, mindestens Level 5).
+- Bei vollem Team kommt das Ei in die Box. Wer ein Siegel schon hat, spricht König oder Königin einfach noch einmal an.
+
+| Arena | Stein, wenn keiner passt |
+|---|---|
+| Palmenhain | Tohaido |
+| Aschental | Golgantes |
+| Thermalstadt | Pyroleo |
+| Fallhöhe | Garados |
+| Lianendorf | Halupenjo |
+| Dünenposten | Despotar |
+| Sternhafen | Metagross |
+| Perlendorf | Pixi |
+
+Technik: `src/haluna_arena_gifts.c` und `data/scripts/haluna_arena_gifts.inc`.
 
 ### Sternhafen aufgeräumt
 

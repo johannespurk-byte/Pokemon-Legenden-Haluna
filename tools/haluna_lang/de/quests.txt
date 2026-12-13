@@ -258,26 +258,26 @@ Fangziele
 =Catch many kinds of POKéMON! PROF.\nMARINO sends rewards by parcel. [pad]
 Fang viele POKéMON-Arten! PROF. MARINO schickt dir die Belohnungen.
 
-=TAPU KOKO [raw]
-KAPU-RIKI
+=TIKIVOLT [raw]
+TIKIVOLT
 
 =Bring an ELECTRIC POKéMON to the\ncall stone in the GUARDIAN SHRINE. [pad]
 Bring ein ELEKTRO-POKéMON zum Rufstein im WÄCHTERSCHREIN.
 
-=TAPU LELE [raw]
-KAPU-FALA
+=TRAUMOAI [raw]
+TRAUMOAI
 
 =Bring a PSYCHIC POKéMON to the call\nstone in the GUARDIAN SHRINE. [pad]
 Bring ein PSYCHO-POKéMON zum Rufstein im WÄCHTERSCHREIN.
 
-=TAPU BULU [raw]
-KAPU-TORO
+=URWALEON [raw]
+URWALEON
 
 =Bring a GRASS POKéMON to the call\nstone in the GUARDIAN SHRINE. [pad]
 Bring ein PFLANZEN-POKéMON zum Rufstein im WÄCHTERSCHREIN.
 
-=TAPU FINI [raw]
-KAPU-KIME
+=ATOLLORA [raw]
+ATOLLORA
 
 =Bring a WATER POKéMON to the call\nstone in the GUARDIAN SHRINE. [pad]
 Bring ein WASSER-POKéMON zum Rufstein im WÄCHTERSCHREIN.

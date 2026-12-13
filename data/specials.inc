@@ -645,6 +645,8 @@ gSpecials::
 	def_special HalunaScaleWildBattle
 	def_special HalunaSetUpTotem
 	def_special HalunaRite_IsSolved
+	def_special HalunaArenaGift_Stone
+	def_special HalunaArenaGift_Egg
 	def_special HalunaRite_Torch
 	def_special HalunaRite_Scent
 	def_special HalunaRite_Pearl

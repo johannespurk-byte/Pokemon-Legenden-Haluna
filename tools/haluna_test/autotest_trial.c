@@ -7,7 +7,9 @@
 // mGBA's debug log, takes screenshots and exits with swi 3 (code 1 if something is missing).
 // The sites: tools/haluna_map/ritual_sites.py.
 #include "global.h"
+#include "pokemon_storage_system.h"
 #include "haluna_rites.h"
+#include "haluna_arena_gifts.h"
 #include "caps.h"
 #include "config/level_scaling.h"
 #include "item.h"
@@ -206,6 +208,7 @@ static void CheckStep(u32 step)
     case 16: Check(trial, "totem beaten"); break;
     case 18: Check(CurMap() == t->host && PX() == t->backX && PY() == t->backY, "back on the island"); break;
     case 21: Check(FlagGet(FLAG_BADGE01_GET + gHalunaAutotestTrial) && TFlag(t->king), "seal"); break;
+    case 22: Check(FlagGet(FLAG_HALUNA_ARENA_STONE_1 + gHalunaAutotestTrial) && FlagGet(FLAG_HALUNA_ARENA_EGG_1 + gHalunaAutotestTrial), "presents later"); break;
     }
 }
 
@@ -411,6 +414,47 @@ static void Exit(u32 code)
 
 static void Settle(u8 returnMode);
 
+// The king's or queen's presents: Mega Stone and egg. The egg is made to hatch within one cycle.
+static void CheckGifts(void)
+{
+    u32 i, eggs = 0, stone = FlagGet(FLAG_HALUNA_ARENA_STONE_1 + gHalunaAutotestTrial);
+    for (i = 0; i < PARTY_SIZE; i++)
+    {
+        struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][i];
+        u32 one = 0, species = GetMonData(mon, MON_DATA_SPECIES);
+        if (species == SPECIES_NONE || !GetMonData(mon, MON_DATA_IS_EGG)) continue;
+        eggs++;
+        LOG("  egg %S species=%d cycles=%d", GetSpeciesName(species), species, GetMonData(mon, MON_DATA_FRIENDSHIP));
+        SetMonData(mon, MON_DATA_FRIENDSHIP, &one);
+        gSaveBlock1Ptr->daycare.stepCounter = 122;   // hatches on the way back to the arena entrance
+    }
+    for (i = 0; i < IN_BOX_COUNT * TOTAL_BOXES_COUNT; i++)
+        if (GetBoxMonDataAt(i / IN_BOX_COUNT, i % IN_BOX_COUNT, MON_DATA_IS_EGG)) { eggs += 10; LOG("  egg in box %d", i / IN_BOX_COUNT + 1); }
+    LOG("  gifts: stone %d egg %d, found %d", stone, FlagGet(FLAG_HALUNA_ARENA_EGG_1 + gHalunaAutotestTrial), eggs);
+    Check(stone && FlagGet(FLAG_HALUNA_ARENA_EGG_1 + gHalunaAutotestTrial), "presents");
+    Check(gHalunaAutotestTrial < 4 ? eggs == 1 : gHalunaAutotestTrial == 4 ? eggs == 10 : eggs == 11, "egg");
+    if (gHalunaAutotestTrial == 0)   // what 2000 eggs would hold
+    {
+        static EWRAM_DATA u8 hit[NUM_SPECIES / 8 + 1] = {0};
+        u32 kinds = 0, paradox = 0, bad = 0;
+        for (i = 0; i < 2000; i++)
+        {
+            u32 sp = HalunaArenaGift_EggSpecies();
+            const struct SpeciesInfo *info = &gSpeciesInfo[sp];
+            paradox += info->isParadox;
+            if (!(info->isParadox || info->isSubLegendary || info->isRestrictedLegendary || info->isMythical) || info->baseHP == 0) { bad++; LOG("  odd species %d", sp); }
+            if (!(hit[sp / 8] & (1 << sp % 8))) { hit[sp / 8] |= 1 << sp % 8; kinds++; }
+        }
+        LOG("  2000 eggs: %d kinds, %d Paradox, %d odd", kinds, paradox, bad);
+        Check(kinds >= 100 && paradox > 900 && paradox < 1150 && bad == 0, "egg mix");
+    }
+    if (gHalunaAutotestTrial == 7)   // as if the seal was won before there were presents: they come when talking again
+    {
+        FlagClear(FLAG_HALUNA_ARENA_STONE_8);
+        FlagClear(FLAG_HALUNA_ARENA_EGG_8);
+    }
+}
+
 static void StartStep(void)
 {
     const struct Step *s;
@@ -427,10 +471,20 @@ static void StartStep(void)
         LOG("    player level=%d cap=%d", GetMonData(mon, MON_DATA_LEVEL), level);
     }
 #endif
-    if (sT.step == 0 && !(gHalunaAutotestTrial & 1))   // trials 1, 3, 5, 7 with two Pokemon: the totem calls its helper
-        gParties[B_TRAINER_PLAYER][1] = gParties[B_TRAINER_PLAYER][0];
-    else if (sT.step == 0)                             // the others with one: the totem stays alone
-        ZeroMonData(&gParties[B_TRAINER_PLAYER][1]);
+    if (sT.step == 0 || sT.step >= STEPS)
+    {
+        u32 i, trial = gHalunaAutotestTrial + (sT.step >= STEPS);   // the one that starts now
+        for (i = 1; i < PARTY_SIZE; i++)
+        {
+            // trials 1, 3, 5, 7 with two Pokemon: the totem calls its helper; the others with one: it stays
+            // alone; trial 5 with a full team: the egg goes into a box
+            if (trial == 4 || (i == 1 && !(trial & 1)))
+                gParties[B_TRAINER_PLAYER][i] = gParties[B_TRAINER_PLAYER][0];
+            else
+                ZeroMonData(&gParties[B_TRAINER_PLAYER][i]);
+        }
+    }
+    if (sT.step == 22) CheckGifts();
     CalculatePlayerPartyCount();
     HealPlayerParty();
     while (TRUE)
@@ -722,6 +776,21 @@ static u16 RiteKeys(void)
     return A_BUTTON;
 }
 
+static void LogHatched(void)
+{
+    static EWRAM_DATA u8 seen[NUM_SPECIES / 8 + 1] = {0};
+    u32 i;
+    for (i = 1; i < PARTY_SIZE; i++)
+    {
+        struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][i];
+        u32 species = GetMonData(mon, MON_DATA_SPECIES);
+        if (species == SPECIES_NONE || species == SPECIES_MEWTWO || GetMonData(mon, MON_DATA_IS_EGG) || (seen[species / 8] & (1 << species % 8))) continue;
+        seen[species / 8] |= 1 << species % 8;
+        LOG("  HATCHED species=%d level=%d hp=%d moves=%d/%d/%d/%d", species, GetMonData(mon, MON_DATA_LEVEL), GetMonData(mon, MON_DATA_MAX_HP),
+            GetMonData(mon, MON_DATA_MOVE1), GetMonData(mon, MON_DATA_MOVE2), GetMonData(mon, MON_DATA_MOVE3), GetMonData(mon, MON_DATA_MOVE4));
+    }
+}
+
 u16 HalunaAutotest_Keys(u16 real)
 {
     u16 keys = 0;
@@ -738,6 +807,7 @@ u16 HalunaAutotest_Keys(u16 real)
     }
 #endif
 
+    if (sT.mode != MODE_BOOT && sT.frame % 16 == 0) LogHatched();
     switch (sT.mode)
     {
     case MODE_BOOT:

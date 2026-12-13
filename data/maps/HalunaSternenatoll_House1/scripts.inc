@@ -5,5 +5,5 @@ HalunaSternenatoll_House1_EventScript_Npc1::
 	goto HalunaSide_Kingdra   @ tools/haluna_quests/sidequests.py
 
 HalunaSternenatoll_House1_Text_Npc1:
-	.string "My grandfather saw the Tapu with his\n"
-	.string "own eyes. They protect our islands.$"
+	.string "My grandfather saw the guardians with\n"
+	.string "his own eyes. They protect our islands.$"
