@@ -16,7 +16,6 @@ import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from engine import render, bbox  # noqa: E402
 import mons2  # noqa: E402
 import mons3  # noqa: E402
 import details  # noqa: E402,F401  (hand-placed details change a few picture sizes)
@@ -112,18 +111,10 @@ def learnset(s, evolved):
     return out
 
 
-def ceil8(v):
-    return (v + 7) // 8 * 8
-
-
 def pic_sizes(m):
-    s = getattr(m, 'battle_scale', 1.0)
-    org = (32 * (1 - s), 64 * (1 - s))
-    f0 = render(m.views['front'](0), m.regions, 64, scale=s, origin=org, shift=m.shift.get(0))
-    bk = render(m.views['back'](0), m.regions, 64, scale=min(1.0, s + 0.1), origin=(32 * (0.9 - s), 64 * (0.9 - s)) if s < 1 else (0, 0))
-    fb, bb = bbox(f0), bbox(bk)
-    return (min(64, ceil8(fb[2] - fb[0] + 1)), min(64, ceil8(fb[3] - fb[1] + 1)), 63 - fb[3],
-            min(64, ceil8(bb[2] - bb[0] + 1)), min(64, ceil8(bb[3] - bb[1] + 1)), 63 - bb[3])
+    import draw
+    f0, _, bk = draw.battle_pics(m)
+    return draw.pic_size(f0) + draw.pic_size(bk)
 
 
 # ---------------------------------------------------------------------------------- C files

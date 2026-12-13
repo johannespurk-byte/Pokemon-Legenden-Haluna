@@ -6,7 +6,11 @@ The engine paints them onto a label map and then adds the GBA look by itself:
   - a darker line where a part lies on top of another part,
   - a shadow band along the lower right edge and a light band along the upper left edge
     of every region (light comes from the upper left).
+Corners of polygons and joints of thick lines are rounded (smooth / spline), the shapes are painted
+four times larger and scaled down, and every part is shaded like a soft, rounded body.
 """
+import math
+
 from PIL import Image, ImageDraw
 
 
@@ -75,6 +79,99 @@ def texture(reg, x, y, box, inside, col):
     return col
 
 
+SS = 4                # shapes are painted this much larger, then scaled down
+# parts that are sharp by nature keep (almost) all of their corners
+SHARP = ('bolt', 'xbolt', 'star', 'spark', 'tooth', 'teeth', 'fang', 'claw', 'carve', 'glow')
+CRYSTAL = ('salt', 'ice', 'gem', 'crystal')
+
+
+def _angle(a, v, b):
+    """Inner angle at v in degrees."""
+    ax, ay, bx, by = a[0] - v[0], a[1] - v[1], b[0] - v[0], b[1] - v[1]
+    la, lb = math.hypot(ax, ay), math.hypot(bx, by)
+    if la < 1e-6 or lb < 1e-6:
+        return 180.0
+    return math.degrees(math.acos(max(-1.0, min(1.0, (ax * bx + ay * by) / (la * lb)))))
+
+
+def _toward(v, o, d):
+    ln = math.hypot(o[0] - v[0], o[1] - v[1]) or 1
+    return (v[0] + (o[0] - v[0]) * d / ln, v[1] + (o[1] - v[1]) * d / ln)
+
+
+def smooth(pts, reg):
+    """Rounds the corners of a polygon: wide corners become full curves, tips stay pointed but soft."""
+    if reg in SHARP:
+        return list(pts)
+    pts = [p for i, p in enumerate(pts) if math.hypot(p[0] - pts[i - 1][0], p[1] - pts[i - 1][1]) > 1e-6]
+    n = len(pts)
+    if n < 3:
+        return list(pts)
+    xs, ys = [p[0] for p in pts], [p[1] for p in pts]
+    if max(max(xs) - min(xs), max(ys) - min(ys)) < 10 and any(_angle(pts[i - 1], pts[i], pts[(i + 1) % n]) < 60 for i in range(n)) and n > 4:
+        return list(pts)        # small signs (bolts, stars) need every corner
+    k = 0.35 if reg in CRYSTAL else 1.0
+    out = []
+    for i, v in enumerate(pts):
+        a, b = pts[i - 1], pts[(i + 1) % n]
+        side = min(math.hypot(a[0] - v[0], a[1] - v[1]), math.hypot(b[0] - v[0], b[1] - v[1]))
+        ang = _angle(a, v, b)
+        if ang > 165:
+            out.append(v)
+            continue
+        if ang > 115:
+            d, push = side * 0.5 * k, 0.4        # the curve bulges back out to where the corner was
+        elif ang > 60:
+            d, push = min(side * 0.42, 7) * k, 0.15
+        else:
+            d, push = min(side * 0.2, 2) * k, 0.0
+        p, q = _toward(v, a, d), _toward(v, b, d)
+        cx = v[0] + (v[0] - (p[0] + q[0]) / 2) * push
+        cy = v[1] + (v[1] - (p[1] + q[1]) / 2) * push
+        for j in range(7):
+            t = j / 6
+            out.append(((1 - t) ** 2 * p[0] + 2 * t * (1 - t) * cx + t * t * q[0],
+                        (1 - t) ** 2 * p[1] + 2 * t * (1 - t) * cy + t * t * q[1]))
+    return out
+
+
+def spline(pts):
+    """A soft curve through the points of a line; zigzag lines (sharp turns) stay as they are."""
+    n = len(pts)
+    if n < 3 or any(_angle(pts[i - 1], pts[i], pts[i + 1]) < 80 for i in range(1, n - 1)):
+        return list(pts)
+    out = []
+    for i in range(n - 1):
+        p0, p1, p2, p3 = pts[max(0, i - 1)], pts[i], pts[i + 1], pts[min(n - 1, i + 2)]
+        for j in range(8):
+            t = j / 8
+            out.append(tuple(0.5 * (2 * p1[c] + (p2[c] - p0[c]) * t + (2 * p0[c] - 5 * p1[c] + 4 * p2[c] - p3[c]) * t * t
+                                    + (3 * p1[c] - p0[c] - 3 * p2[c] + p3[c]) * t ** 3) for c in (0, 1)))
+    return out + [pts[-1]]
+
+
+NEAR = sorted(((x * x + y * y) ** 0.5, x, y) for x in range(-9, 10) for y in range(-9, 10) if 0 < x * x + y * y <= 81)
+
+
+def relief(mask, own, W, H):
+    """(distance to the edge, direction to it) for every pixel of own inside mask, and the half width."""
+    out, top = {}, 1.0
+    for x, y in own:
+        best, sx, sy = None, 0.0, 0.0
+        for d, dx, dy in NEAR:
+            if best is not None and d > best + 0.8:
+                break
+            nx, ny = x + dx, y + dy
+            if not (0 <= nx < W and 0 <= ny < H) or not mask[nx, ny]:
+                best = d if best is None else best
+                sx += dx / d
+                sy += dy / d
+        ln = math.hypot(sx, sy)
+        out[x, y] = (best or 9.0, sx / ln if ln > 1e-6 else 0.0, sy / ln if ln > 1e-6 else 0.0)
+        top = max(top, best or 9.0)
+    return out, top
+
+
 def render(prims, regions, size, scale=1.0, origin=(0, 0), shift=None, flip=False, outline=1):
     """Returns a size x size list of palette indices (0 = transparent)."""
     shift = shift or {}
@@ -92,6 +189,21 @@ def render(prims, regions, size, scale=1.0, origin=(0, 0), shift=None, flip=Fals
         return (ox + (x + dx) * scale, oy + (y + dy) * scale)
 
     ells = {}   # primitive number -> ellipse in pixels (for the shine spot)
+    parts = {}  # (region, group) or primitive number -> mask of the whole part, also where it is covered
+
+    def stamp(draw, rid, z, key):
+        """Paints one shape in four times the size and scales it down."""
+        big = Image.new('L', (W * SS, H * SS), 0)
+        draw(ImageDraw.Draw(big))
+        m = big.resize((W, H), Image.BOX).point(lambda v: 255 if v >= 122 else 0)
+        lab.paste(rid, (0, 0), m)
+        zmap.paste(z, (0, 0), m)
+        if key not in parts:
+            parts[key] = Image.new('L', (W, H), 0)
+        parts[key].paste(255, (0, 0), m)
+
+    def up(p):
+        return (p[0] * SS, p[1] * SS)
     for i, (kind, d, reg, g) in enumerate(prims):
         if reg not in names:
             names.append(reg)
@@ -102,19 +214,41 @@ def render(prims, regions, size, scale=1.0, origin=(0, 0), shift=None, flip=Fals
             x0, y0 = tr(cx - rx, cy - ry, g)
             x1, y1 = tr(cx + rx, cy + ry, g)
             box = [round(x0), round(y0), max(round(x0), round(x1) - 1), max(round(y0), round(y1) - 1)]
-            dl.ellipse(box, fill=rid)
-            dz.ellipse(box, fill=z)
+            if min(rx, ry) * scale < 3.2 or reg in EYE_REGIONS:   # eyes, cheeks, toes: set pixel by pixel
+                # the size is rounded on its own, so both eyes look the same wherever they stand
+                w, h = max(1, round(x1 - x0)), max(1, round(y1 - y0))
+                if reg == 'dark' and (w, h) == (3, 3):
+                    h = 2
+                bx, by = math.floor((x0 + x1 - w) / 2 + 0.5), math.floor((y0 + y1 - h) / 2 + 0.5)
+                box = [bx, by, bx + w - 1, by + h - 1]
+                for dr, v in ((dl, rid), (dz, z)):
+                    if max(w, h) <= 3 and (reg in EYE_REGIONS or reg in ('glow', 'white')):     # a 3x3 ellipse would be a cross
+                        dr.rectangle(box, fill=v)
+                    else:
+                        dr.ellipse(box, fill=v)
+            else:
+                stamp(lambda b: b.ellipse([x0 * SS, y0 * SS, x1 * SS - 1, y1 * SS - 1], fill=255), rid, z, (reg, g) if g else z)
             ells[z] = ((x0 + x1) / 2, (y0 + y1) / 2, abs(x1 - x0) / 2, abs(y1 - y0) / 2)
         elif kind == 'poly':
-            pts = [tuple(round(v) for v in tr(x, y, g)) for x, y in d]
-            dl.polygon(pts, fill=rid)
-            dz.polygon(pts, fill=z)
+            pts = [tr(x, y, g) for x, y in smooth(d, reg)]
+            # thin parts would lose pixels when scaled down: a fine outline keeps their width
+            stamp(lambda b: (b.polygon([up((x + 0.5, y + 0.5)) for x, y in pts], fill=255),
+                             b.line([up((x + 0.5, y + 0.5)) for x, y in pts + pts[:1]], fill=255, width=SS)), rid, z, (reg, g) if g else z)
         elif kind == 'line':
             pts, w = d
-            pts = [tuple(round(v) for v in tr(x, y, g)) for x, y in pts]
-            ww = max(1, round(w * scale))
-            dl.line(pts, fill=rid, width=ww)
-            dz.line(pts, fill=z, width=ww)
+            pts = [tr(x, y, g) for x, y in spline(pts)]
+            ww = w * scale
+            if ww < 2:
+                pts = [tuple(round(v) for v in p) for p in pts]
+                dl.line(pts, fill=rid, width=max(1, round(ww)))
+                dz.line(pts, fill=z, width=max(1, round(ww)))
+            else:
+                def draw(b):      # round ends and joints
+                    q = [up((x + 0.5, y + 0.5)) for x, y in pts]
+                    b.line(q, fill=255, width=round(ww * SS), joint='curve')
+                    for x, y in q:
+                        b.ellipse([x - ww * SS / 2, y - ww * SS / 2, x + ww * SS / 2, y + ww * SS / 2], fill=255)
+                stamp(draw, rid, z, (reg, g) if g else z)
         else:
             x, y = tr(d[0], d[1], g)
             dl.point((int(x), int(y)), fill=rid)
@@ -135,6 +269,19 @@ def render(prims, regions, size, scale=1.0, origin=(0, 0), shift=None, flip=Fals
             if z:
                 b = ext.setdefault(z, [x, y, x, y])
                 b[0], b[1], b[2], b[3] = min(b[0], x), min(b[1], y), max(b[2], x), max(b[3], y)
+
+    # soft bodies: how far every pixel of a polygon or thick line is from the edge of its part
+    own = {}
+    for y in range(H):
+        for x in range(W):
+            z = zz[y][x]
+            if z and z not in ells and not regions[names[lbl[y][x] - 1]].flat:
+                own.setdefault(z, []).append((x, y))
+    soft = {}
+    for z, cells in own.items():
+        key = (prims[z - 1][2], grp[z - 1]) if grp[z - 1] else z
+        if key in parts:
+            soft[z] = relief(parts[key].load(), cells, W, H)
 
     def same_part(x, y, nx, ny):
         """False when (nx,ny) is empty or a part that lies below the part at (x,y)."""
@@ -173,6 +320,16 @@ def render(prims, regions, size, scale=1.0, origin=(0, 0), shift=None, flip=Fals
                     VOL_DONE = False
             else:
                 VOL_DONE = False
+            if not reg.flat and not VOL_DONE and zz[y][x] in soft and soft[zz[y][x]][1] >= 2:
+                cells, top = soft[zz[y][x]]
+                d, dx, dy = cells[x, y]
+                tilt = max(0.0, 1.0 - (d - 0.5) / min(top, 7.5))
+                lit = -0.45 * dx * tilt - 0.6 * dy * tilt + 0.66 * (1.0 - tilt * tilt) ** 0.5
+                if reg.shade is not None and lit < 0.24:
+                    col = reg.shade
+                elif reg.light is not None and lit > 0.88 and top >= 2.5:
+                    col = reg.light
+                VOL_DONE = True
             if not reg.flat and not VOL_DONE:
                 b = ext[zz[y][x]]
                 small = min(b[2] - b[0], b[3] - b[1]) + 1
@@ -210,7 +367,11 @@ def render(prims, regions, size, scale=1.0, origin=(0, 0), shift=None, flip=Fals
             cx, cy, rx, ry = d
             x0, y0 = tr(cx - rx, cy - ry, g)
             x1, y1 = tr(cx + rx, cy + ry, g)
-            di.ellipse([round(x0), round(y0), max(round(x0), round(x1) - 1), max(round(y0), round(y1) - 1)], fill=1)
+            w, h = max(1, round(x1 - x0)), max(1, round(y1 - y0))
+            if (w, h) == (3, 3):
+                w = h = 2                    # spots, not crosses
+            bx, by = math.floor((x0 + x1 - w) / 2 + 0.5), math.floor((y0 + y1 - h) / 2 + 0.5)
+            di.ellipse([bx, by, bx + w - 1, by + h - 1], fill=1)
         elif kind == 'poly':
             di.polygon([tuple(round(v) for v in tr(x, y, g)) for x, y in d], fill=1)
         elif kind == 'line':

@@ -31,12 +31,12 @@
             "wears it around its neck. Islanders\n"
             "say a Leili on your doorstep means\n"
             "guests will come soon."),
-        .pokemonScale = 256,
-        .pokemonOffset = 0,
+        .pokemonScale = 470,
+        .pokemonOffset = 12,
         .trainerScale = 256,
         .trainerOffset = 0,
         .frontPic = gMonFrontPic_Leili,
-        .frontPicSize = MON_COORDS_SIZE(40, 48),
+        .frontPicSize = MON_COORDS_SIZE(40, 40),
         .frontPicYOffset = 0,
         .frontAnimFrames = ANIM_FRAMES(
             ANIMCMD_FRAME(0, 15),
@@ -46,7 +46,7 @@
         ),
         .frontAnimId = ANIM_V_SQUISH_AND_BOUNCE,
         .backPic = gMonBackPic_Leili,
-        .backPicSize = MON_COORDS_SIZE(48, 56),
+        .backPicSize = MON_COORDS_SIZE(48, 48),
         .backPicYOffset = 0,
         .backAnimId = BACK_ANIM_CONCAVE_ARC_SMALL,
         .palette = gMonPalette_Leili,
@@ -54,7 +54,7 @@
         .iconSprite = gMonIcon_Leili,
         .iconPalIndex = 1,
         .pokemonJumpType = PKMN_JUMP_TYPE_NORMAL,
-        SHADOW(0, 0, SHADOW_SIZE_M)
+        SHADOW(0, 0, SHADOW_SIZE_S)
         FOOTPRINT(Leili)
         OVERWORLD(
             sPicTable_Leili,
@@ -105,8 +105,8 @@
         .trainerScale = 256,
         .trainerOffset = 0,
         .frontPic = gMonFrontPic_Hulala,
-        .frontPicSize = MON_COORDS_SIZE(64, 64),
-        .frontPicYOffset = 1,
+        .frontPicSize = MON_COORDS_SIZE(56, 56),
+        .frontPicYOffset = 0,
         .frontAnimFrames = ANIM_FRAMES(
             ANIMCMD_FRAME(0, 15),
             ANIMCMD_FRAME(1, 15),
@@ -175,7 +175,7 @@
         .trainerOffset = 0,
         .frontPic = gMonFrontPic_Surfli,
         .frontPicSize = MON_COORDS_SIZE(48, 40),
-        .frontPicYOffset = 1,
+        .frontPicYOffset = 0,
         .frontAnimFrames = ANIM_FRAMES(
             ANIMCMD_FRAME(0, 15),
             ANIMCMD_FRAME(1, 15),
@@ -184,7 +184,7 @@
         ),
         .frontAnimId = ANIM_V_SQUISH_AND_BOUNCE,
         .backPic = gMonBackPic_Surfli,
-        .backPicSize = MON_COORDS_SIZE(64, 48),
+        .backPicSize = MON_COORDS_SIZE(48, 48),
         .backPicYOffset = 0,
         .backAnimId = BACK_ANIM_CONCAVE_ARC_SMALL,
         .palette = gMonPalette_Surfli,
@@ -243,7 +243,7 @@
         .trainerScale = 256,
         .trainerOffset = 0,
         .frontPic = gMonFrontPic_Brandor,
-        .frontPicSize = MON_COORDS_SIZE(64, 64),
+        .frontPicSize = MON_COORDS_SIZE(64, 56),
         .frontPicYOffset = 0,
         .frontAnimFrames = ANIM_FRAMES(
             ANIMCMD_FRAME(0, 15),
@@ -307,13 +307,13 @@
             "and glides on its fins. Its lure\n"
             "lights up the waves, so sailors\n"
             "follow it back to the harbour."),
-        .pokemonScale = 256,
-        .pokemonOffset = 0,
+        .pokemonScale = 470,
+        .pokemonOffset = 12,
         .trainerScale = 256,
         .trainerOffset = 0,
         .frontPic = gMonFrontPic_Flunki,
-        .frontPicSize = MON_COORDS_SIZE(40, 48),
-        .frontPicYOffset = 3,
+        .frontPicSize = MON_COORDS_SIZE(40, 40),
+        .frontPicYOffset = 0,
         .frontAnimFrames = ANIM_FRAMES(
             ANIMCMD_FRAME(0, 15),
             ANIMCMD_FRAME(1, 15),
@@ -322,7 +322,7 @@
         ),
         .frontAnimId = ANIM_V_SQUISH_AND_BOUNCE,
         .backPic = gMonBackPic_Flunki,
-        .backPicSize = MON_COORDS_SIZE(56, 56),
+        .backPicSize = MON_COORDS_SIZE(48, 48),
         .backPicYOffset = 0,
         .backAnimId = BACK_ANIM_CONCAVE_ARC_SMALL,
         .palette = gMonPalette_Flunki,
@@ -330,7 +330,7 @@
         .iconSprite = gMonIcon_Flunki,
         .iconPalIndex = 3,
         .pokemonJumpType = PKMN_JUMP_TYPE_NORMAL,
-        SHADOW(0, 0, SHADOW_SIZE_M)
+        SHADOW(0, 0, SHADOW_SIZE_S)
         FOOTPRINT(Flunki)
         OVERWORLD(
             sPicTable_Flunki,
@@ -445,12 +445,12 @@
             "dollar. When danger comes, it digs\n"
             "itself into the beach so only the\n"
             "star on its shell can be seen."),
-        .pokemonScale = 256,
-        .pokemonOffset = 0,
+        .pokemonScale = 470,
+        .pokemonOffset = 12,
         .trainerScale = 256,
         .trainerOffset = 0,
         .frontPic = gMonFrontPic_Sandoli,
-        .frontPicSize = MON_COORDS_SIZE(48, 48),
+        .frontPicSize = MON_COORDS_SIZE(40, 40),
         .frontPicYOffset = 0,
         .frontAnimFrames = ANIM_FRAMES(
             ANIMCMD_FRAME(0, 15),
@@ -468,7 +468,7 @@
         .iconSprite = gMonIcon_Sandoli,
         .iconPalIndex = 3,
         .pokemonJumpType = PKMN_JUMP_TYPE_NORMAL,
-        SHADOW(0, 0, SHADOW_SIZE_M)
+        SHADOW(0, 0, SHADOW_SIZE_S)
         FOOTPRINT(Sandoli)
         OVERWORLD(
             sPicTable_Sandoli,
@@ -519,7 +519,7 @@
         .trainerScale = 256,
         .trainerOffset = 0,
         .frontPic = gMonFrontPic_Duenkrab,
-        .frontPicSize = MON_COORDS_SIZE(64, 64),
+        .frontPicSize = MON_COORDS_SIZE(56, 56),
         .frontPicYOffset = 0,
         .frontAnimFrames = ANIM_FRAMES(
             ANIMCMD_FRAME(0, 15),
@@ -583,12 +583,12 @@
             "tiki mask. At night it floats\n"
             "through the jungle and plays\n"
             "tricks on people who are lost."),
-        .pokemonScale = 256,
-        .pokemonOffset = 0,
+        .pokemonScale = 470,
+        .pokemonOffset = 12,
         .trainerScale = 256,
         .trainerOffset = 0,
         .frontPic = gMonFrontPic_Tikiwi,
-        .frontPicSize = MON_COORDS_SIZE(32, 56),
+        .frontPicSize = MON_COORDS_SIZE(24, 40),
         .frontPicYOffset = 0,
         .frontAnimFrames = ANIM_FRAMES(
             ANIMCMD_FRAME(0, 15),
@@ -606,7 +606,7 @@
         .iconSprite = gMonIcon_Tikiwi,
         .iconPalIndex = 5,
         .pokemonJumpType = PKMN_JUMP_TYPE_NORMAL,
-        SHADOW(0, 0, SHADOW_SIZE_M)
+        SHADOW(0, 0, SHADOW_SIZE_S)
         FOOTPRINT(Tikiwi)
         OVERWORLD(
             sPicTable_Tikiwi,
@@ -657,7 +657,7 @@
         .trainerScale = 256,
         .trainerOffset = 0,
         .frontPic = gMonFrontPic_Totemoa,
-        .frontPicSize = MON_COORDS_SIZE(64, 64),
+        .frontPicSize = MON_COORDS_SIZE(56, 64),
         .frontPicYOffset = 0,
         .frontAnimFrames = ANIM_FRAMES(
             ANIMCMD_FRAME(0, 15),
@@ -721,13 +721,13 @@
             "When fishermen see a Gewitti over\n"
             "the sea, they head home quickly,\n"
             "because a storm is coming."),
-        .pokemonScale = 256,
-        .pokemonOffset = 0,
+        .pokemonScale = 470,
+        .pokemonOffset = 12,
         .trainerScale = 256,
         .trainerOffset = 0,
         .frontPic = gMonFrontPic_Gewitti,
-        .frontPicSize = MON_COORDS_SIZE(48, 48),
-        .frontPicYOffset = 1,
+        .frontPicSize = MON_COORDS_SIZE(40, 40),
+        .frontPicYOffset = 0,
         .frontAnimFrames = ANIM_FRAMES(
             ANIMCMD_FRAME(0, 15),
             ANIMCMD_FRAME(1, 15),
@@ -736,7 +736,7 @@
         ),
         .frontAnimId = ANIM_V_SQUISH_AND_BOUNCE,
         .backPic = gMonBackPic_Gewitti,
-        .backPicSize = MON_COORDS_SIZE(64, 56),
+        .backPicSize = MON_COORDS_SIZE(56, 48),
         .backPicYOffset = 0,
         .backAnimId = BACK_ANIM_CONCAVE_ARC_SMALL,
         .palette = gMonPalette_Gewitti,
@@ -744,7 +744,7 @@
         .iconSprite = gMonIcon_Gewitti,
         .iconPalIndex = 3,
         .pokemonJumpType = PKMN_JUMP_TYPE_NORMAL,
-        SHADOW(0, 0, SHADOW_SIZE_M)
+        SHADOW(0, 0, SHADOW_SIZE_S)
         FOOTPRINT(Gewitti)
         OVERWORLD(
             sPicTable_Gewitti,
@@ -795,7 +795,7 @@
         .trainerScale = 256,
         .trainerOffset = 0,
         .frontPic = gMonFrontPic_Donnerfalk,
-        .frontPicSize = MON_COORDS_SIZE(64, 64),
+        .frontPicSize = MON_COORDS_SIZE(64, 56),
         .frontPicYOffset = 0,
         .frontAnimFrames = ANIM_FRAMES(
             ANIMCMD_FRAME(0, 15),
@@ -864,8 +864,8 @@
         .trainerScale = 256,
         .trainerOffset = 0,
         .frontPic = gMonFrontPic_Salzi,
-        .frontPicSize = MON_COORDS_SIZE(48, 40),
-        .frontPicYOffset = 1,
+        .frontPicSize = MON_COORDS_SIZE(48, 32),
+        .frontPicYOffset = 0,
         .frontAnimFrames = ANIM_FRAMES(
             ANIMCMD_FRAME(0, 15),
             ANIMCMD_FRAME(1, 15),
@@ -874,8 +874,8 @@
         ),
         .frontAnimId = ANIM_V_SQUISH_AND_BOUNCE,
         .backPic = gMonBackPic_Salzi,
-        .backPicSize = MON_COORDS_SIZE(48, 40),
-        .backPicYOffset = 2,
+        .backPicSize = MON_COORDS_SIZE(56, 48),
+        .backPicYOffset = 0,
         .backAnimId = BACK_ANIM_CONCAVE_ARC_SMALL,
         .palette = gMonPalette_Salzi,
         .shinyPalette = gMonShinyPalette_Salzi,
@@ -933,7 +933,7 @@
         .trainerScale = 256,
         .trainerOffset = 0,
         .frontPic = gMonFrontPic_Kristoll,
-        .frontPicSize = MON_COORDS_SIZE(64, 64),
+        .frontPicSize = MON_COORDS_SIZE(56, 56),
         .frontPicYOffset = 0,
         .frontAnimFrames = ANIM_FRAMES(
             ANIMCMD_FRAME(0, 15),
@@ -997,13 +997,13 @@
             "steals snacks from market stalls.\n"
             "The red scarf around its neck was\n"
             "a gift from a fisherman."),
-        .pokemonScale = 470,
-        .pokemonOffset = 12,
+        .pokemonScale = 256,
+        .pokemonOffset = 0,
         .trainerScale = 256,
         .trainerOffset = 0,
         .frontPic = gMonFrontPic_Mungino,
-        .frontPicSize = MON_COORDS_SIZE(40, 40),
-        .frontPicYOffset = 1,
+        .frontPicSize = MON_COORDS_SIZE(48, 40),
+        .frontPicYOffset = 0,
         .frontAnimFrames = ANIM_FRAMES(
             ANIMCMD_FRAME(0, 15),
             ANIMCMD_FRAME(1, 15),
@@ -1013,14 +1013,14 @@
         .frontAnimId = ANIM_V_SQUISH_AND_BOUNCE,
         .backPic = gMonBackPic_Mungino,
         .backPicSize = MON_COORDS_SIZE(48, 48),
-        .backPicYOffset = 1,
+        .backPicYOffset = 0,
         .backAnimId = BACK_ANIM_CONCAVE_ARC_SMALL,
         .palette = gMonPalette_Mungino,
         .shinyPalette = gMonShinyPalette_Mungino,
         .iconSprite = gMonIcon_Mungino,
         .iconPalIndex = 3,
         .pokemonJumpType = PKMN_JUMP_TYPE_NORMAL,
-        SHADOW(0, 0, SHADOW_SIZE_S)
+        SHADOW(0, 0, SHADOW_SIZE_M)
         FOOTPRINT(Mungino)
         OVERWORLD(
             sPicTable_Mungino,
@@ -1071,7 +1071,7 @@
         .trainerScale = 256,
         .trainerOffset = 0,
         .frontPic = gMonFrontPic_Mungard,
-        .frontPicSize = MON_COORDS_SIZE(64, 56),
+        .frontPicSize = MON_COORDS_SIZE(56, 48),
         .frontPicYOffset = 0,
         .frontAnimFrames = ANIM_FRAMES(
             ANIMCMD_FRAME(0, 15),
@@ -1081,7 +1081,7 @@
         ),
         .frontAnimId = ANIM_GROW_VIBRATE,
         .backPic = gMonBackPic_Mungard,
-        .backPicSize = MON_COORDS_SIZE(64, 56),
+        .backPicSize = MON_COORDS_SIZE(64, 64),
         .backPicYOffset = 0,
         .backAnimId = BACK_ANIM_CONCAVE_ARC_SMALL,
         .palette = gMonPalette_Mungard,
@@ -1150,7 +1150,7 @@
         ),
         .frontAnimId = ANIM_V_SQUISH_AND_BOUNCE,
         .backPic = gMonBackPic_Skraiti,
-        .backPicSize = MON_COORDS_SIZE(48, 48),
+        .backPicSize = MON_COORDS_SIZE(56, 56),
         .backPicYOffset = 0,
         .backAnimId = BACK_ANIM_CONCAVE_ARC_SMALL,
         .palette = gMonPalette_Skraiti,
@@ -1209,7 +1209,7 @@
         .trainerScale = 256,
         .trainerOffset = 0,
         .frontPic = gMonFrontPic_Skraitor,
-        .frontPicSize = MON_COORDS_SIZE(64, 56),
+        .frontPicSize = MON_COORDS_SIZE(64, 64),
         .frontPicYOffset = 0,
         .frontAnimFrames = ANIM_FRAMES(
             ANIMCMD_FRAME(0, 15),
@@ -1279,7 +1279,7 @@
         .trainerOffset = 0,
         .frontPic = gMonFrontPic_Honumi,
         .frontPicSize = MON_COORDS_SIZE(48, 40),
-        .frontPicYOffset = 3,
+        .frontPicYOffset = 0,
         .frontAnimFrames = ANIM_FRAMES(
             ANIMCMD_FRAME(0, 15),
             ANIMCMD_FRAME(1, 15),
@@ -1288,8 +1288,8 @@
         ),
         .frontAnimId = ANIM_V_SQUISH_AND_BOUNCE,
         .backPic = gMonBackPic_Honumi,
-        .backPicSize = MON_COORDS_SIZE(64, 40),
-        .backPicYOffset = 1,
+        .backPicSize = MON_COORDS_SIZE(56, 40),
+        .backPicYOffset = 0,
         .backAnimId = BACK_ANIM_CONCAVE_ARC_SMALL,
         .palette = gMonPalette_Honumi,
         .shinyPalette = gMonShinyPalette_Honumi,
@@ -1347,7 +1347,7 @@
         .trainerScale = 256,
         .trainerOffset = 0,
         .frontPic = gMonFrontPic_Honustar,
-        .frontPicSize = MON_COORDS_SIZE(64, 64),
+        .frontPicSize = MON_COORDS_SIZE(64, 56),
         .frontPicYOffset = 0,
         .frontAnimFrames = ANIM_FRAMES(
             ANIMCMD_FRAME(0, 15),
@@ -1358,7 +1358,7 @@
         .frontAnimId = ANIM_GROW_VIBRATE,
         .backPic = gMonBackPic_Honustar,
         .backPicSize = MON_COORDS_SIZE(64, 56),
-        .backPicYOffset = 1,
+        .backPicYOffset = 0,
         .backAnimId = BACK_ANIM_CONCAVE_ARC_SMALL,
         .palette = gMonPalette_Honustar,
         .shinyPalette = gMonShinyPalette_Honustar,
@@ -1417,7 +1417,7 @@
         .trainerOffset = 0,
         .frontPic = gMonFrontPic_Fruchti,
         .frontPicSize = MON_COORDS_SIZE(48, 40),
-        .frontPicYOffset = 5,
+        .frontPicYOffset = 0,
         .frontAnimFrames = ANIM_FRAMES(
             ANIMCMD_FRAME(0, 15),
             ANIMCMD_FRAME(1, 15),
@@ -1426,8 +1426,8 @@
         ),
         .frontAnimId = ANIM_V_SQUISH_AND_BOUNCE,
         .backPic = gMonBackPic_Fruchti,
-        .backPicSize = MON_COORDS_SIZE(64, 48),
-        .backPicYOffset = 6,
+        .backPicSize = MON_COORDS_SIZE(56, 40),
+        .backPicYOffset = 0,
         .backAnimId = BACK_ANIM_CONCAVE_ARC_SMALL,
         .palette = gMonPalette_Fruchti,
         .shinyPalette = gMonShinyPalette_Fruchti,
@@ -1485,7 +1485,7 @@
         .trainerScale = 256,
         .trainerOffset = 0,
         .frontPic = gMonFrontPic_Drakfru,
-        .frontPicSize = MON_COORDS_SIZE(64, 64),
+        .frontPicSize = MON_COORDS_SIZE(64, 56),
         .frontPicYOffset = 0,
         .frontAnimFrames = ANIM_FRAMES(
             ANIMCMD_FRAME(0, 15),
@@ -1549,13 +1549,13 @@
             "water around its fists boils. It\n"
             "cracks open shells for breakfast\n"
             "with a single blow."),
-        .pokemonScale = 256,
-        .pokemonOffset = 0,
+        .pokemonScale = 470,
+        .pokemonOffset = 12,
         .trainerScale = 256,
         .trainerOffset = 0,
         .frontPic = gMonFrontPic_Schrimpo,
-        .frontPicSize = MON_COORDS_SIZE(56, 48),
-        .frontPicYOffset = 1,
+        .frontPicSize = MON_COORDS_SIZE(40, 40),
+        .frontPicYOffset = 0,
         .frontAnimFrames = ANIM_FRAMES(
             ANIMCMD_FRAME(0, 15),
             ANIMCMD_FRAME(1, 15),
@@ -1564,7 +1564,7 @@
         ),
         .frontAnimId = ANIM_V_SQUISH_AND_BOUNCE,
         .backPic = gMonBackPic_Schrimpo,
-        .backPicSize = MON_COORDS_SIZE(48, 56),
+        .backPicSize = MON_COORDS_SIZE(48, 48),
         .backPicYOffset = 0,
         .backAnimId = BACK_ANIM_CONCAVE_ARC_SMALL,
         .palette = gMonPalette_Schrimpo,
@@ -1572,7 +1572,7 @@
         .iconSprite = gMonIcon_Schrimpo,
         .iconPalIndex = 0,
         .pokemonJumpType = PKMN_JUMP_TYPE_NORMAL,
-        SHADOW(0, 0, SHADOW_SIZE_M)
+        SHADOW(0, 0, SHADOW_SIZE_S)
         FOOTPRINT(Schrimpo)
         OVERWORLD(
             sPicTable_Schrimpo,
@@ -1623,7 +1623,7 @@
         .trainerScale = 256,
         .trainerOffset = 0,
         .frontPic = gMonFrontPic_Panzrimp,
-        .frontPicSize = MON_COORDS_SIZE(64, 64),
+        .frontPicSize = MON_COORDS_SIZE(56, 48),
         .frontPicYOffset = 0,
         .frontAnimFrames = ANIM_FRAMES(
             ANIMCMD_FRAME(0, 15),
@@ -1633,7 +1633,7 @@
         ),
         .frontAnimId = ANIM_GROW_VIBRATE,
         .backPic = gMonBackPic_Panzrimp,
-        .backPicSize = MON_COORDS_SIZE(64, 64),
+        .backPicSize = MON_COORDS_SIZE(64, 56),
         .backPicYOffset = 0,
         .backAnimId = BACK_ANIM_CONCAVE_ARC_SMALL,
         .palette = gMonPalette_Panzrimp,
@@ -1687,13 +1687,13 @@
             "little flame on its head flickers\n"
             "wildly when it is happy, and goes\n"
             "out for a while when it sulks."),
-        .pokemonScale = 470,
-        .pokemonOffset = 12,
+        .pokemonScale = 256,
+        .pokemonOffset = 0,
         .trainerScale = 256,
         .trainerOffset = 0,
         .frontPic = gMonFrontPic_Lavadi,
-        .frontPicSize = MON_COORDS_SIZE(40, 40),
-        .frontPicYOffset = 1,
+        .frontPicSize = MON_COORDS_SIZE(48, 48),
+        .frontPicYOffset = 0,
         .frontAnimFrames = ANIM_FRAMES(
             ANIMCMD_FRAME(0, 15),
             ANIMCMD_FRAME(1, 15),
@@ -1703,14 +1703,14 @@
         .frontAnimId = ANIM_V_SQUISH_AND_BOUNCE,
         .backPic = gMonBackPic_Lavadi,
         .backPicSize = MON_COORDS_SIZE(56, 56),
-        .backPicYOffset = 1,
+        .backPicYOffset = 0,
         .backAnimId = BACK_ANIM_CONCAVE_ARC_SMALL,
         .palette = gMonPalette_Lavadi,
         .shinyPalette = gMonShinyPalette_Lavadi,
         .iconSprite = gMonIcon_Lavadi,
         .iconPalIndex = 3,
         .pokemonJumpType = PKMN_JUMP_TYPE_NORMAL,
-        SHADOW(0, 0, SHADOW_SIZE_S)
+        SHADOW(0, 0, SHADOW_SIZE_M)
         FOOTPRINT(Lavadi)
         OVERWORLD(
             sPicTable_Lavadi,
@@ -1831,7 +1831,7 @@
         .trainerOffset = 0,
         .frontPic = gMonFrontPic_Fackli,
         .frontPicSize = MON_COORDS_SIZE(40, 48),
-        .frontPicYOffset = 1,
+        .frontPicYOffset = 0,
         .frontAnimFrames = ANIM_FRAMES(
             ANIMCMD_FRAME(0, 15),
             ANIMCMD_FRAME(1, 15),
@@ -1841,7 +1841,7 @@
         .frontAnimId = ANIM_V_SQUISH_AND_BOUNCE,
         .backPic = gMonBackPic_Fackli,
         .backPicSize = MON_COORDS_SIZE(48, 56),
-        .backPicYOffset = 2,
+        .backPicYOffset = 0,
         .backAnimId = BACK_ANIM_CONCAVE_ARC_SMALL,
         .palette = gMonPalette_Fackli,
         .shinyPalette = gMonShinyPalette_Fackli,
@@ -1899,8 +1899,8 @@
         .trainerScale = 256,
         .trainerOffset = 0,
         .frontPic = gMonFrontPic_Fackelhund,
-        .frontPicSize = MON_COORDS_SIZE(64, 56),
-        .frontPicYOffset = 1,
+        .frontPicSize = MON_COORDS_SIZE(56, 56),
+        .frontPicYOffset = 0,
         .frontAnimFrames = ANIM_FRAMES(
             ANIMCMD_FRAME(0, 15),
             ANIMCMD_FRAME(1, 15),
@@ -1909,7 +1909,7 @@
         ),
         .frontAnimId = ANIM_GROW_VIBRATE,
         .backPic = gMonBackPic_Fackelhund,
-        .backPicSize = MON_COORDS_SIZE(56, 56),
+        .backPicSize = MON_COORDS_SIZE(56, 64),
         .backPicYOffset = 0,
         .backAnimId = BACK_ANIM_CONCAVE_ARC_SMALL,
         .palette = gMonPalette_Fackelhund,
@@ -1978,7 +1978,7 @@
         ),
         .frontAnimId = ANIM_V_SQUISH_AND_BOUNCE,
         .backPic = gMonBackPic_Tausi,
-        .backPicSize = MON_COORDS_SIZE(48, 48),
+        .backPicSize = MON_COORDS_SIZE(48, 56),
         .backPicYOffset = 0,
         .backAnimId = BACK_ANIM_CONCAVE_ARC_SMALL,
         .palette = gMonPalette_Tausi,
@@ -2037,8 +2037,8 @@
         .trainerScale = 256,
         .trainerOffset = 0,
         .frontPic = gMonFrontPic_Tausendra,
-        .frontPicSize = MON_COORDS_SIZE(56, 64),
-        .frontPicYOffset = 0,
+        .frontPicSize = MON_COORDS_SIZE(48, 64),
+        .frontPicYOffset = 1,
         .frontAnimFrames = ANIM_FRAMES(
             ANIMCMD_FRAME(0, 15),
             ANIMCMD_FRAME(1, 15),
@@ -2101,13 +2101,13 @@
             "climbs palm trees at night and uses\n"
             "its horn to knock down coconuts for\n"
             "its friends."),
-        .pokemonScale = 256,
-        .pokemonOffset = 0,
+        .pokemonScale = 470,
+        .pokemonOffset = 12,
         .trainerScale = 256,
         .trainerOffset = 0,
         .frontPic = gMonFrontPic_Horni,
-        .frontPicSize = MON_COORDS_SIZE(32, 48),
-        .frontPicYOffset = 1,
+        .frontPicSize = MON_COORDS_SIZE(32, 40),
+        .frontPicYOffset = 0,
         .frontAnimFrames = ANIM_FRAMES(
             ANIMCMD_FRAME(0, 15),
             ANIMCMD_FRAME(1, 15),
@@ -2116,7 +2116,7 @@
         ),
         .frontAnimId = ANIM_V_SQUISH_AND_BOUNCE,
         .backPic = gMonBackPic_Horni,
-        .backPicSize = MON_COORDS_SIZE(40, 56),
+        .backPicSize = MON_COORDS_SIZE(32, 48),
         .backPicYOffset = 0,
         .backAnimId = BACK_ANIM_CONCAVE_ARC_SMALL,
         .palette = gMonPalette_Horni,
@@ -2124,7 +2124,7 @@
         .iconSprite = gMonIcon_Horni,
         .iconPalIndex = 3,
         .pokemonJumpType = PKMN_JUMP_TYPE_NORMAL,
-        SHADOW(0, 0, SHADOW_SIZE_M)
+        SHADOW(0, 0, SHADOW_SIZE_S)
         FOOTPRINT(Horni)
         OVERWORLD(
             sPicTable_Horni,
@@ -2175,7 +2175,7 @@
         .trainerScale = 256,
         .trainerOffset = 0,
         .frontPic = gMonFrontPic_Hornkaefer,
-        .frontPicSize = MON_COORDS_SIZE(56, 64),
+        .frontPicSize = MON_COORDS_SIZE(48, 56),
         .frontPicYOffset = 0,
         .frontAnimFrames = ANIM_FRAMES(
             ANIMCMD_FRAME(0, 15),
@@ -2239,12 +2239,12 @@
             "spirit lives. When the desert wind\n"
             "blows, it rolls along and whistles\n"
             "a sad song."),
-        .pokemonScale = 470,
-        .pokemonOffset = 12,
+        .pokemonScale = 256,
+        .pokemonOffset = 0,
         .trainerScale = 256,
         .trainerOffset = 0,
         .frontPic = gMonFrontPic_Staubi,
-        .frontPicSize = MON_COORDS_SIZE(40, 40),
+        .frontPicSize = MON_COORDS_SIZE(40, 48),
         .frontPicYOffset = 0,
         .frontAnimFrames = ANIM_FRAMES(
             ANIMCMD_FRAME(0, 15),
@@ -2254,7 +2254,7 @@
         ),
         .frontAnimId = ANIM_V_SQUISH_AND_BOUNCE,
         .backPic = gMonBackPic_Staubi,
-        .backPicSize = MON_COORDS_SIZE(48, 40),
+        .backPicSize = MON_COORDS_SIZE(56, 48),
         .backPicYOffset = 0,
         .backAnimId = BACK_ANIM_CONCAVE_ARC_SMALL,
         .palette = gMonPalette_Staubi,
@@ -2262,7 +2262,7 @@
         .iconSprite = gMonIcon_Staubi,
         .iconPalIndex = 2,
         .pokemonJumpType = PKMN_JUMP_TYPE_NORMAL,
-        SHADOW(0, 0, SHADOW_SIZE_S)
+        SHADOW(0, 0, SHADOW_SIZE_M)
         FOOTPRINT(Staubi)
         OVERWORLD(
             sPicTable_Staubi,
@@ -2323,7 +2323,7 @@
         ),
         .frontAnimId = ANIM_GROW_VIBRATE,
         .backPic = gMonBackPic_Staubspuk,
-        .backPicSize = MON_COORDS_SIZE(64, 56),
+        .backPicSize = MON_COORDS_SIZE(64, 48),
         .backPicYOffset = 0,
         .backAnimId = BACK_ANIM_CONCAVE_ARC_SMALL,
         .palette = gMonPalette_Staubspuk,
@@ -2383,7 +2383,7 @@
         .trainerOffset = 0,
         .frontPic = gMonFrontPic_Quallmi,
         .frontPicSize = MON_COORDS_SIZE(32, 40),
-        .frontPicYOffset = 1,
+        .frontPicYOffset = 0,
         .frontAnimFrames = ANIM_FRAMES(
             ANIMCMD_FRAME(0, 15),
             ANIMCMD_FRAME(1, 15),
@@ -2451,7 +2451,7 @@
         .trainerScale = 256,
         .trainerOffset = 0,
         .frontPic = gMonFrontPic_Eisqualle,
-        .frontPicSize = MON_COORDS_SIZE(48, 64),
+        .frontPicSize = MON_COORDS_SIZE(48, 56),
         .frontPicYOffset = 0,
         .frontAnimFrames = ANIM_FRAMES(
             ANIMCMD_FRAME(0, 15),
@@ -2520,8 +2520,8 @@
         .trainerScale = 256,
         .trainerOffset = 0,
         .frontPic = gMonFrontPic_Sirupi,
-        .frontPicSize = MON_COORDS_SIZE(32, 32),
-        .frontPicYOffset = 1,
+        .frontPicSize = MON_COORDS_SIZE(40, 40),
+        .frontPicYOffset = 0,
         .frontAnimFrames = ANIM_FRAMES(
             ANIMCMD_FRAME(0, 15),
             ANIMCMD_FRAME(1, 15),
@@ -2530,7 +2530,7 @@
         ),
         .frontAnimId = ANIM_V_SQUISH_AND_BOUNCE,
         .backPic = gMonBackPic_Sirupi,
-        .backPicSize = MON_COORDS_SIZE(40, 40),
+        .backPicSize = MON_COORDS_SIZE(48, 48),
         .backPicYOffset = 0,
         .backAnimId = BACK_ANIM_CONCAVE_ARC_SMALL,
         .palette = gMonPalette_Sirupi,
@@ -2589,7 +2589,7 @@
         .trainerScale = 256,
         .trainerOffset = 0,
         .frontPic = gMonFrontPic_Sirupfee,
-        .frontPicSize = MON_COORDS_SIZE(64, 56),
+        .frontPicSize = MON_COORDS_SIZE(56, 48),
         .frontPicYOffset = 0,
         .frontAnimFrames = ANIM_FRAMES(
             ANIMCMD_FRAME(0, 15),
@@ -2659,7 +2659,7 @@
         .trainerOffset = 0,
         .frontPic = gMonFrontPic_Wurmi,
         .frontPicSize = MON_COORDS_SIZE(40, 48),
-        .frontPicYOffset = 0,
+        .frontPicYOffset = 1,
         .frontAnimFrames = ANIM_FRAMES(
             ANIMCMD_FRAME(0, 15),
             ANIMCMD_FRAME(1, 15),
@@ -2668,7 +2668,7 @@
         ),
         .frontAnimId = ANIM_V_SQUISH_AND_BOUNCE,
         .backPic = gMonBackPic_Wurmi,
-        .backPicSize = MON_COORDS_SIZE(48, 48),
+        .backPicSize = MON_COORDS_SIZE(56, 56),
         .backPicYOffset = 0,
         .backAnimId = BACK_ANIM_CONCAVE_ARC_SMALL,
         .palette = gMonPalette_Wurmi,
@@ -2727,7 +2727,7 @@
         .trainerScale = 256,
         .trainerOffset = 0,
         .frontPic = gMonFrontPic_Duendrache,
-        .frontPicSize = MON_COORDS_SIZE(64, 64),
+        .frontPicSize = MON_COORDS_SIZE(56, 64),
         .frontPicYOffset = 0,
         .frontAnimFrames = ANIM_FRAMES(
             ANIMCMD_FRAME(0, 15),
@@ -2806,7 +2806,7 @@
         ),
         .frontAnimId = ANIM_V_SQUISH_AND_BOUNCE,
         .backPic = gMonBackPic_Spukpilz,
-        .backPicSize = MON_COORDS_SIZE(48, 40),
+        .backPicSize = MON_COORDS_SIZE(56, 48),
         .backPicYOffset = 0,
         .backAnimId = BACK_ANIM_CONCAVE_ARC_SMALL,
         .palette = gMonPalette_Spukpilz,
@@ -2865,7 +2865,7 @@
         .trainerScale = 256,
         .trainerOffset = 0,
         .frontPic = gMonFrontPic_Moderpilz,
-        .frontPicSize = MON_COORDS_SIZE(64, 56),
+        .frontPicSize = MON_COORDS_SIZE(56, 48),
         .frontPicYOffset = 0,
         .frontAnimFrames = ANIM_FRAMES(
             ANIMCMD_FRAME(0, 15),
@@ -2929,13 +2929,13 @@
             "the deep sea and feels the moods\n"
             "of the tides. It rises to the\n"
             "surface before a storm."),
-        .pokemonScale = 470,
-        .pokemonOffset = 12,
+        .pokemonScale = 256,
+        .pokemonOffset = 0,
         .trainerScale = 256,
         .trainerOffset = 0,
         .frontPic = gMonFrontPic_Nauti,
-        .frontPicSize = MON_COORDS_SIZE(40, 40),
-        .frontPicYOffset = 6,
+        .frontPicSize = MON_COORDS_SIZE(48, 40),
+        .frontPicYOffset = 0,
         .frontAnimFrames = ANIM_FRAMES(
             ANIMCMD_FRAME(0, 15),
             ANIMCMD_FRAME(1, 15),
@@ -2945,14 +2945,14 @@
         .frontAnimId = ANIM_V_SQUISH_AND_BOUNCE,
         .backPic = gMonBackPic_Nauti,
         .backPicSize = MON_COORDS_SIZE(48, 48),
-        .backPicYOffset = 2,
+        .backPicYOffset = 0,
         .backAnimId = BACK_ANIM_CONCAVE_ARC_SMALL,
         .palette = gMonPalette_Nauti,
         .shinyPalette = gMonShinyPalette_Nauti,
         .iconSprite = gMonIcon_Nauti,
         .iconPalIndex = 3,
         .pokemonJumpType = PKMN_JUMP_TYPE_NORMAL,
-        SHADOW(0, 0, SHADOW_SIZE_S)
+        SHADOW(0, 0, SHADOW_SIZE_M)
         FOOTPRINT(Nauti)
         OVERWORLD(
             sPicTable_Nauti,
@@ -3003,8 +3003,8 @@
         .trainerScale = 256,
         .trainerOffset = 0,
         .frontPic = gMonFrontPic_Nautilor,
-        .frontPicSize = MON_COORDS_SIZE(64, 64),
-        .frontPicYOffset = 3,
+        .frontPicSize = MON_COORDS_SIZE(56, 56),
+        .frontPicYOffset = 1,
         .frontAnimFrames = ANIM_FRAMES(
             ANIMCMD_FRAME(0, 15),
             ANIMCMD_FRAME(1, 15),
@@ -3013,7 +3013,7 @@
         ),
         .frontAnimId = ANIM_GROW_VIBRATE,
         .backPic = gMonBackPic_Nautilor,
-        .backPicSize = MON_COORDS_SIZE(64, 64),
+        .backPicSize = MON_COORDS_SIZE(56, 64),
         .backPicYOffset = 0,
         .backAnimId = BACK_ANIM_CONCAVE_ARC_SMALL,
         .palette = gMonPalette_Nautilor,
@@ -3073,7 +3073,7 @@
         .trainerOffset = 0,
         .frontPic = gMonFrontPic_Kueki,
         .frontPicSize = MON_COORDS_SIZE(40, 40),
-        .frontPicYOffset = 1,
+        .frontPicYOffset = 0,
         .frontAnimFrames = ANIM_FRAMES(
             ANIMCMD_FRAME(0, 15),
             ANIMCMD_FRAME(1, 15),
@@ -3083,7 +3083,7 @@
         .frontAnimId = ANIM_V_SQUISH_AND_BOUNCE,
         .backPic = gMonBackPic_Kueki,
         .backPicSize = MON_COORDS_SIZE(40, 48),
-        .backPicYOffset = 4,
+        .backPicYOffset = 0,
         .backAnimId = BACK_ANIM_CONCAVE_ARC_SMALL,
         .palette = gMonPalette_Kueki,
         .shinyPalette = gMonShinyPalette_Kueki,
@@ -3141,7 +3141,7 @@
         .trainerScale = 256,
         .trainerOffset = 0,
         .frontPic = gMonFrontPic_Hahnoa,
-        .frontPicSize = MON_COORDS_SIZE(64, 64),
+        .frontPicSize = MON_COORDS_SIZE(56, 56),
         .frontPicYOffset = 0,
         .frontAnimFrames = ANIM_FRAMES(
             ANIMCMD_FRAME(0, 15),
@@ -3152,7 +3152,7 @@
         .frontAnimId = ANIM_GROW_VIBRATE,
         .backPic = gMonBackPic_Hahnoa,
         .backPicSize = MON_COORDS_SIZE(64, 56),
-        .backPicYOffset = 3,
+        .backPicYOffset = 0,
         .backAnimId = BACK_ANIM_CONCAVE_ARC_SMALL,
         .palette = gMonPalette_Hahnoa,
         .shinyPalette = gMonShinyPalette_Hahnoa,
@@ -3211,7 +3211,7 @@
         .trainerOffset = 0,
         .frontPic = gMonFrontPic_Banani,
         .frontPicSize = MON_COORDS_SIZE(40, 48),
-        .frontPicYOffset = 1,
+        .frontPicYOffset = 0,
         .frontAnimFrames = ANIM_FRAMES(
             ANIMCMD_FRAME(0, 15),
             ANIMCMD_FRAME(1, 15),
@@ -3220,8 +3220,8 @@
         ),
         .frontAnimId = ANIM_V_SQUISH_AND_BOUNCE,
         .backPic = gMonBackPic_Banani,
-        .backPicSize = MON_COORDS_SIZE(48, 48),
-        .backPicYOffset = 2,
+        .backPicSize = MON_COORDS_SIZE(48, 56),
+        .backPicYOffset = 0,
         .backAnimId = BACK_ANIM_CONCAVE_ARC_SMALL,
         .palette = gMonPalette_Banani,
         .shinyPalette = gMonShinyPalette_Banani,
@@ -3427,7 +3427,7 @@
         ),
         .frontAnimId = ANIM_GROW_VIBRATE,
         .backPic = gMonBackPic_Nachtaal,
-        .backPicSize = MON_COORDS_SIZE(64, 64),
+        .backPicSize = MON_COORDS_SIZE(56, 64),
         .backPicYOffset = 0,
         .backAnimId = BACK_ANIM_CONCAVE_ARC_SMALL,
         .palette = gMonPalette_Nachtaal,
@@ -3486,7 +3486,7 @@
         .trainerScale = 256,
         .trainerOffset = 0,
         .frontPic = gMonFrontPic_Tropidrak,
-        .frontPicSize = MON_COORDS_SIZE(64, 64),
+        .frontPicSize = MON_COORDS_SIZE(56, 64),
         .frontPicYOffset = 0,
         .frontAnimFrames = ANIM_FRAMES(
             ANIMCMD_FRAME(0, 15),
@@ -3690,8 +3690,8 @@
         .trainerScale = 256,
         .trainerOffset = 0,
         .frontPic = gMonFrontPic_Lualani,
-        .frontPicSize = MON_COORDS_SIZE(64, 64),
-        .frontPicYOffset = 1,
+        .frontPicSize = MON_COORDS_SIZE(64, 56),
+        .frontPicYOffset = 0,
         .frontAnimFrames = ANIM_FRAMES(
             ANIMCMD_FRAME(0, 15),
             ANIMCMD_FRAME(1, 15),
@@ -4176,7 +4176,7 @@
         ),
         .frontAnimId = ANIM_GROW_VIBRATE,
         .backPic = gMonBackPic_Mungmeister,
-        .backPicSize = MON_COORDS_SIZE(64, 56),
+        .backPicSize = MON_COORDS_SIZE(64, 64),
         .backPicYOffset = 0,
         .backAnimId = BACK_ANIM_CONCAVE_ARC_SMALL,
         .palette = gMonPalette_Mungmeister,
@@ -4302,7 +4302,7 @@
         .trainerScale = 256,
         .trainerOffset = 0,
         .frontPic = gMonFrontPic_Sternhonu,
-        .frontPicSize = MON_COORDS_SIZE(64, 64),
+        .frontPicSize = MON_COORDS_SIZE(64, 56),
         .frontPicYOffset = 0,
         .frontAnimFrames = ANIM_FRAMES(
             ANIMCMD_FRAME(0, 15),
@@ -4313,7 +4313,7 @@
         .frontAnimId = ANIM_GROW_VIBRATE,
         .backPic = gMonBackPic_Sternhonu,
         .backPicSize = MON_COORDS_SIZE(64, 56),
-        .backPicYOffset = 1,
+        .backPicYOffset = 0,
         .backAnimId = BACK_ANIM_CONCAVE_ARC_SMALL,
         .palette = gMonPalette_Sternhonu,
         .shinyPalette = gMonShinyPalette_Sternhonu,
@@ -4438,7 +4438,7 @@
         .trainerScale = 256,
         .trainerOffset = 0,
         .frontPic = gMonFrontPic_Kanonrimp,
-        .frontPicSize = MON_COORDS_SIZE(64, 64),
+        .frontPicSize = MON_COORDS_SIZE(64, 56),
         .frontPicYOffset = 0,
         .frontAnimFrames = ANIM_FRAMES(
             ANIMCMD_FRAME(0, 15),
@@ -4574,8 +4574,8 @@
         .trainerScale = 256,
         .trainerOffset = 0,
         .frontPic = gMonFrontPic_Fackelwolf,
-        .frontPicSize = MON_COORDS_SIZE(64, 56),
-        .frontPicYOffset = 1,
+        .frontPicSize = MON_COORDS_SIZE(64, 64),
+        .frontPicYOffset = 0,
         .frontAnimFrames = ANIM_FRAMES(
             ANIMCMD_FRAME(0, 15),
             ANIMCMD_FRAME(1, 15),
@@ -4643,7 +4643,7 @@
         .trainerOffset = 0,
         .frontPic = gMonFrontPic_Tausendor,
         .frontPicSize = MON_COORDS_SIZE(56, 64),
-        .frontPicYOffset = 0,
+        .frontPicYOffset = 1,
         .frontAnimFrames = ANIM_FRAMES(
             ANIMCMD_FRAME(0, 15),
             ANIMCMD_FRAME(1, 15),
@@ -4710,7 +4710,7 @@
         .trainerScale = 256,
         .trainerOffset = 0,
         .frontPic = gMonFrontPic_Hornkoloss,
-        .frontPicSize = MON_COORDS_SIZE(64, 64),
+        .frontPicSize = MON_COORDS_SIZE(56, 64),
         .frontPicYOffset = 0,
         .frontAnimFrames = ANIM_FRAMES(
             ANIMCMD_FRAME(0, 15),
@@ -4720,7 +4720,7 @@
         ),
         .frontAnimId = ANIM_GROW_VIBRATE,
         .backPic = gMonBackPic_Hornkoloss,
-        .backPicSize = MON_COORDS_SIZE(64, 64),
+        .backPicSize = MON_COORDS_SIZE(56, 64),
         .backPicYOffset = 0,
         .backAnimId = BACK_ANIM_CONCAVE_ARC_SMALL,
         .palette = gMonPalette_Hornkoloss,
@@ -4846,7 +4846,7 @@
         .trainerScale = 256,
         .trainerOffset = 0,
         .frontPic = gMonFrontPic_Polarqualle,
-        .frontPicSize = MON_COORDS_SIZE(64, 64),
+        .frontPicSize = MON_COORDS_SIZE(56, 64),
         .frontPicYOffset = 0,
         .frontAnimFrames = ANIM_FRAMES(
             ANIMCMD_FRAME(0, 15),
@@ -4914,7 +4914,7 @@
         .trainerScale = 256,
         .trainerOffset = 0,
         .frontPic = gMonFrontPic_Parfeia,
-        .frontPicSize = MON_COORDS_SIZE(64, 64),
+        .frontPicSize = MON_COORDS_SIZE(56, 56),
         .frontPicYOffset = 0,
         .frontAnimFrames = ANIM_FRAMES(
             ANIMCMD_FRAME(0, 15),
@@ -4982,7 +4982,7 @@
         .trainerScale = 256,
         .trainerOffset = 0,
         .frontPic = gMonFrontPic_Wuestenwyrm,
-        .frontPicSize = MON_COORDS_SIZE(64, 64),
+        .frontPicSize = MON_COORDS_SIZE(56, 64),
         .frontPicYOffset = 0,
         .frontAnimFrames = ANIM_FRAMES(
             ANIMCMD_FRAME(0, 15),
@@ -5050,7 +5050,7 @@
         .trainerScale = 256,
         .trainerOffset = 0,
         .frontPic = gMonFrontPic_Pilzfuerst,
-        .frontPicSize = MON_COORDS_SIZE(64, 64),
+        .frontPicSize = MON_COORDS_SIZE(56, 56),
         .frontPicYOffset = 0,
         .frontAnimFrames = ANIM_FRAMES(
             ANIMCMD_FRAME(0, 15),
@@ -5119,7 +5119,7 @@
         .trainerOffset = 0,
         .frontPic = gMonFrontPic_Ammonitor,
         .frontPicSize = MON_COORDS_SIZE(64, 64),
-        .frontPicYOffset = 3,
+        .frontPicYOffset = 1,
         .frontAnimFrames = ANIM_FRAMES(
             ANIMCMD_FRAME(0, 15),
             ANIMCMD_FRAME(1, 15),
@@ -5186,7 +5186,7 @@
         .trainerScale = 256,
         .trainerOffset = 0,
         .frontPic = gMonFrontPic_Hahnkrieger,
-        .frontPicSize = MON_COORDS_SIZE(64, 64),
+        .frontPicSize = MON_COORDS_SIZE(56, 64),
         .frontPicYOffset = 0,
         .frontAnimFrames = ANIM_FRAMES(
             ANIMCMD_FRAME(0, 15),
@@ -5197,7 +5197,7 @@
         .frontAnimId = ANIM_GROW_VIBRATE,
         .backPic = gMonBackPic_Hahnkrieger,
         .backPicSize = MON_COORDS_SIZE(64, 64),
-        .backPicYOffset = 3,
+        .backPicYOffset = 0,
         .backAnimId = BACK_ANIM_CONCAVE_ARC_SMALL,
         .palette = gMonPalette_Hahnkrieger,
         .shinyPalette = gMonShinyPalette_Hahnkrieger,
@@ -5332,7 +5332,7 @@
         ),
         .frontAnimId = ANIM_GROW_VIBRATE,
         .backPic = gMonBackPic_Abyssaal,
-        .backPicSize = MON_COORDS_SIZE(64, 64),
+        .backPicSize = MON_COORDS_SIZE(56, 64),
         .backPicYOffset = 0,
         .backAnimId = BACK_ANIM_CONCAVE_ARC_SMALL,
         .palette = gMonPalette_Abyssaal,
@@ -5460,7 +5460,7 @@
         .trainerScale = 256,
         .trainerOffset = 0,
         .frontPic = gMonFrontPic_Selenara,
-        .frontPicSize = MON_COORDS_SIZE(64, 64),
+        .frontPicSize = MON_COORDS_SIZE(64, 56),
         .frontPicYOffset = 0,
         .frontAnimFrames = ANIM_FRAMES(
             ANIMCMD_FRAME(0, 15),
@@ -5470,7 +5470,7 @@
         ),
         .frontAnimId = ANIM_GROW_VIBRATE,
         .backPic = gMonBackPic_Selenara,
-        .backPicSize = MON_COORDS_SIZE(64, 64),
+        .backPicSize = MON_COORDS_SIZE(64, 56),
         .backPicYOffset = 0,
         .backAnimId = BACK_ANIM_CONCAVE_ARC_SMALL,
         .palette = gMonPalette_Selenara,
@@ -5531,8 +5531,8 @@
         .trainerScale = 256,
         .trainerOffset = 0,
         .frontPic = gMonFrontPic_Solkoa,
-        .frontPicSize = MON_COORDS_SIZE(64, 64),
-        .frontPicYOffset = 1,
+        .frontPicSize = MON_COORDS_SIZE(56, 64),
+        .frontPicYOffset = 0,
         .frontAnimFrames = ANIM_FRAMES(
             ANIMCMD_FRAME(0, 15),
             ANIMCMD_FRAME(1, 15),
@@ -5602,7 +5602,7 @@
         .trainerOffset = 0,
         .frontPic = gMonFrontPic_Tikivolt,
         .frontPicSize = MON_COORDS_SIZE(64, 64),
-        .frontPicYOffset = 0,
+        .frontPicYOffset = 1,
         .frontAnimFrames = ANIM_FRAMES(
             ANIMCMD_FRAME(0, 15),
             ANIMCMD_FRAME(1, 15),
@@ -5673,7 +5673,7 @@
         .trainerOffset = 0,
         .frontPic = gMonFrontPic_Traumoai,
         .frontPicSize = MON_COORDS_SIZE(64, 64),
-        .frontPicYOffset = 0,
+        .frontPicYOffset = 1,
         .frontAnimFrames = ANIM_FRAMES(
             ANIMCMD_FRAME(0, 15),
             ANIMCMD_FRAME(1, 15),
@@ -5951,7 +5951,7 @@
         .trainerScale = 256,
         .trainerOffset = 0,
         .frontPic = gMonFrontPic_Maestrara,
-        .frontPicSize = MON_COORDS_SIZE(64, 64),
+        .frontPicSize = MON_COORDS_SIZE(56, 64),
         .frontPicYOffset = 0,
         .frontAnimFrames = ANIM_FRAMES(
             ANIMCMD_FRAME(0, 15),
@@ -6097,7 +6097,7 @@
         ),
         .frontAnimId = ANIM_GROW_VIBRATE,
         .backPic = gMonBackPic_Karnevalero,
-        .backPicSize = MON_COORDS_SIZE(64, 56),
+        .backPicSize = MON_COORDS_SIZE(64, 64),
         .backPicYOffset = 0,
         .backAnimId = BACK_ANIM_CONCAVE_ARC_SMALL,
         .palette = gMonPalette_Karnevalero,
@@ -6155,7 +6155,7 @@
         .trainerScale = 256,
         .trainerOffset = 0,
         .frontPic = gMonFrontPic_Vulkatunator,
-        .frontPicSize = MON_COORDS_SIZE(64, 64),
+        .frontPicSize = MON_COORDS_SIZE(56, 64),
         .frontPicYOffset = 0,
         .frontAnimFrames = ANIM_FRAMES(
             ANIMCMD_FRAME(0, 15),
@@ -6165,7 +6165,7 @@
         ),
         .frontAnimId = ANIM_GROW_VIBRATE,
         .backPic = gMonBackPic_Vulkatunator,
-        .backPicSize = MON_COORDS_SIZE(64, 64),
+        .backPicSize = MON_COORDS_SIZE(56, 64),
         .backPicYOffset = 0,
         .backAnimId = BACK_ANIM_CONCAVE_ARC_SMALL,
         .palette = gMonPalette_Vulkatunator,
@@ -6291,7 +6291,7 @@
         .trainerScale = 256,
         .trainerOffset = 0,
         .frontPic = gMonFrontPic_Tikiutan,
-        .frontPicSize = MON_COORDS_SIZE(64, 64),
+        .frontPicSize = MON_COORDS_SIZE(56, 64),
         .frontPicYOffset = 0,
         .frontAnimFrames = ANIM_FRAMES(
             ANIMCMD_FRAME(0, 15),
@@ -6359,7 +6359,7 @@
         .trainerScale = 256,
         .trainerOffset = 0,
         .frontPic = gMonFrontPic_Kurelani,
-        .frontPicSize = MON_COORDS_SIZE(64, 64),
+        .frontPicSize = MON_COORDS_SIZE(56, 56),
         .frontPicYOffset = 0,
         .frontAnimFrames = ANIM_FRAMES(
             ANIMCMD_FRAME(0, 15),
@@ -6369,7 +6369,7 @@
         ),
         .frontAnimId = ANIM_GROW_VIBRATE,
         .backPic = gMonBackPic_Kurelani,
-        .backPicSize = MON_COORDS_SIZE(64, 56),
+        .backPicSize = MON_COORDS_SIZE(64, 64),
         .backPicYOffset = 0,
         .backAnimId = BACK_ANIM_CONCAVE_ARC_SMALL,
         .palette = gMonPalette_Kurelani,
@@ -6505,7 +6505,7 @@
         ),
         .frontAnimId = ANIM_GROW_VIBRATE,
         .backPic = gMonBackPic_Morudalas,
-        .backPicSize = MON_COORDS_SIZE(64, 56),
+        .backPicSize = MON_COORDS_SIZE(64, 64),
         .backPicYOffset = 0,
         .backAnimId = BACK_ANIM_CONCAVE_ARC_SMALL,
         .palette = gMonPalette_Morudalas,

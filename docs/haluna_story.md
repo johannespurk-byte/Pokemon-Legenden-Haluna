@@ -352,6 +352,13 @@ Alle 91 Haluna-Pokémon zeichnet `tools/haluna_mons/draw.py` mit der Pixel-Engin
 
 ![Gen-3-Stil](haluna_mons_gen3_stil.png)
 
+- **Weichere Formen:** Ecken an Flügeln, Blättern, Flossen und Körpern sind abgerundet, Schwänze, Arme und Hälse sind fließende Bögen mit runden Enden. Alle Teile werden wie weiche, runde Körper schattiert. Kristalle, Zähne, Blitze und Sterne bleiben spitz.
+- **Stimmige Größen:** Wie groß ein Haluna-Pokémon gezeichnet wird, richtet sich nach seiner Pokédex-Größe, von 38 Pixeln bei 0,3 m bis zum vollen Bild bei den Riesen (`SIZE` in `tools/haluna_mons/draw.py`). Endstufen bekommen etwas mehr, die Wächter füllen das ganze Bild. Kein Flügel oder Schwanz wird mehr am Bildrand abgeschnitten, und alle stehen mit den Füßen auf dem Boden.
+
+Jeweils links vorher, rechts nachher:
+
+![Weichere Formen](haluna_mons_weich.png)
+
 ## Legendäre Inselwächter
 
 Haluna hat sieben eigene Legendäre (`tools/haluna_mons/mons5.py` und `mons6.py`, Daten in `species2.py`). Sie stehen am Ende des Haluna-Dex, sind geschlechtslos, haben 3 perfekte DVs und einen Basiswert von 600.
@@ -775,7 +782,7 @@ Nach dem ersten Heilen in einem Insel-Pokémon-Center waren alle Texte und Menü
 
 ## Overworld-Größe der Haluna-Pokémon
 
-Folgende und wilde Haluna-Pokémon sind auf der Karte kleiner gezeichnet, je nach Stufe: erste Stufe 65 %, zweite 78 %, dritte 90 %, Inselwächter 95 % (`ow_factor()` in `tools/haluna_mons/draw.py`).
+Folgende und wilde Haluna-Pokémon sind auf der Karte knapp halb so groß gezeichnet wie im Kampf (`OW_SIZE` in `tools/haluna_mons/draw.py`). Kleine Arten reichen der Spielfigur bis zum Bauch, große Endstufen überragen sie.
 
 ## Haluna-Bälle
 
