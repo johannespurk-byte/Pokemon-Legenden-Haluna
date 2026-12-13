@@ -8,6 +8,7 @@
 #include "main.h"
 #include "battle.h"
 #include "battle_gimmick.h"
+#include "battle_util.h"
 #include "battle_setup.h"
 #include "event_data.h"
 #include "event_object_movement.h"
@@ -107,6 +108,26 @@ static void SetMoves(struct Pokemon *mon, u16 move1, u16 move2)
     }
 }
 
+// how often a Pokemon of the player obeys in 1000 tries (no seal yet, level cap 16)
+static void CheckObedience(const char *what, u32 level, u32 metLevel, bool32 traded, bool32 always)
+{
+    struct BattlePokemon old = gBattleMons[0];
+    enum BattlerId attacker = gBattlerAttacker;
+    u32 i, n = 0;
+
+    gBattlerAttacker = 0;
+    gBattleMons[0].level = level;
+    gBattleMons[0].metLevel = metLevel;
+    if (traded)
+        gBattleMons[0].otId ^= 0x1234;
+    for (i = 0; i < 1000; i++)
+        n += (GetAttackerObedienceForAction() == OBEYS);
+    gBattleMons[0] = old;
+    gBattlerAttacker = attacker;
+    LOG("  obeys %d/1000: %s (Lv%d, met at Lv%d)", n, what, level, metLevel);
+    if ((n == 1000) != always) { LOG("FAIL: obedience"); Exit(1); }
+}
+
 u16 HalunaAutotest_Keys(u16 real)
 {
     u16 keys = 0;
@@ -157,9 +178,7 @@ u16 HalunaAutotest_Keys(u16 real)
     case MODE_SETUP:
     {
         struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][0];
-        u8 met = 5;
         ScriptGiveMon(SPECIES_PIKACHU, 30, ITEM_NONE);
-        SetMonData(mon, MON_DATA_MET_LEVEL, &met);
         SetMoves(mon, MOVE_TACKLE, MOVE_THUNDER_SHOCK);
         FlagSet(FLAG_SYS_POKEMON_GET);
         FlagSet(FLAG_HALUNA_TOTEM_BATTLE);   // totem battle: the opponent gets a gauge too
@@ -202,6 +221,10 @@ u16 HalunaAutotest_Keys(u16 real)
         {
             ScreenDump("battle_start");
             sT.nextDump = 1;
+            CheckObedience("own", 14, 11, FALSE, TRUE);
+            CheckObedience("own", 60, 52, FALSE, TRUE);
+            CheckObedience("traded, up to the cap", 16, 5, TRUE, TRUE);
+            CheckObedience("traded, over the cap", 30, 5, TRUE, FALSE);
         }
         if (sT.nextDump == 1 && sT.idle < 320)   // idle: nothing pressed, the opponent should move
         {
