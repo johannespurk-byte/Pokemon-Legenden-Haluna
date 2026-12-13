@@ -71,7 +71,7 @@ HalunaSternhafen_Arena_Text_ReceivedBadge:
 
 HalunaSternhafen_Arena_Text_BadgeInfo:
 	.string "With the STAR SEAL, Pokémon up to level\n"
-	.string "55 will obey you.\p"
+	.string "59 will obey you.\p"
 	.string "Take this with you, too!$"
 
 HalunaSternhafen_Arena_Text_ExplainTM:

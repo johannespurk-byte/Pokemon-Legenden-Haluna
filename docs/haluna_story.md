@@ -622,6 +622,26 @@ Dazu kommen elf Stücke für Trainerbegegnungen, fünf Siegesthemen, Fang, Entwi
 
 Das Startmenü hat keinen Eintrag „BOX“ mehr. Die Boxen erreichst du über den PC im Pokémon-Center und über „PC-BOX“ im Pokémon-Menü.
 
+## Level-Caps und Gehorsam
+
+Über das Level-Cap hinaus bekommen Pokémon keine Erfahrung, auch Sonderbonbons und die Pension helfen dann nicht (`src/caps.c`).
+
+| Abschnitt | Cap |
+|---|---|
+| bis zum 1. Siegel (Palmenhain) | 16 |
+| bis zum 2. Siegel (Aschental) | 23 |
+| bis zum 3. Siegel (Thermalstadt) | 29 |
+| bis zum 4. Siegel (Fallhöhe) | 35 |
+| bis zum 5. Siegel (Lianendorf) | 41 |
+| bis zum 6. Siegel (Dünenposten) | 47 |
+| bis zum 7. Siegel (Sternhafen) | 53 |
+| bis zum 8. Siegel (Perlendorf) | 59 |
+| bis zum Champion | 70 |
+| danach | 100 |
+
+- Die Arenen und die Liga treten auf dem Cap an, spätere Arenen bis zu 3 Level darüber (`src/data/level_scaling_rules.h`). Andere Trainer und wilde Pokémon richten sich nach deinem stärksten Pokémon.
+- Selbst gefangene Pokémon gehorchen immer. Getauschte gehorchen bis zum Cap, nach dem 8. Siegel immer.
+
 ## HALUNA-Box im PC
 
 - Jede Region hat ihre eigene Box. Halunas eigene Pokémon (Kokolu bis Solkoa) haben die Box „HALUNA“ mit Strand-Hintergrund, zwischen PALDEA und EXTRA 1. Gefangene und abgelegte Haluna-Pokémon kommen von selbst hinein.

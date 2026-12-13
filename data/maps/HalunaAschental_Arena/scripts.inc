@@ -70,7 +70,7 @@ HalunaAschental_Arena_Text_ReceivedBadge:
 
 HalunaAschental_Arena_Text_BadgeInfo:
 	.string "With the ASH SEAL, Pokémon up to level\n"
-	.string "26 will obey you.\p"
+	.string "29 will obey you.\p"
 	.string "Take this with you, too!$"
 
 HalunaAschental_Arena_Text_ExplainTM:

@@ -9,16 +9,17 @@ u32 GetCurrentLevelCap(void)
 {
     static const u32 sLevelCapFlagMap[][2] =
     {
-        // Haluna-Archipel: caps follow the wild levels of each island
-        {FLAG_BADGE01_GET, 14}, // Korallinsel   (Route 1-2, Korallenriff: Lv. 2-12)
-        {FLAG_BADGE02_GET, 20}, // Glutinsel     (Route 3, Glutkrater: Lv. 12-21)
-        {FLAG_BADGE03_GET, 26}, // Glutinsel/See (Route 4-5: Lv. 18-26)
-        {FLAG_BADGE04_GET, 32}, // Nebelwald     (Dschungelruinen, Route 6: Lv. 27-34)
-        {FLAG_BADGE05_GET, 38}, // Sichelinsel   (Route 7: Lv. 34-38)
-        {FLAG_BADGE06_GET, 44}, // Sichelinsel   (Salzhoehle, Route 8: Lv. 38-44)
-        {FLAG_BADGE07_GET, 50}, // Himmelsinsel  (Himmelspfad: Lv. 45-52)
-        {FLAG_BADGE08_GET, 55},
-        {FLAG_IS_CHAMPION, 65}, // Gipfelliga
+        // Haluna-Archipel: a little above the levels of each island. The Island Kings and the League
+        // battle at the cap (src/data/level_scaling_rules.h); their seal texts name the next cap
+        {FLAG_BADGE01_GET, 16}, // Korallinsel   (Route 1-2, Korallenriff: Lv. 2-12)
+        {FLAG_BADGE02_GET, 23}, // Glutinsel     (Route 3, Glutkrater: Lv. 12-21)
+        {FLAG_BADGE03_GET, 29}, // Glutinsel/See (Route 4-5: Lv. 18-26)
+        {FLAG_BADGE04_GET, 35}, // Nebelwald     (Dschungelruinen, Route 6: Lv. 27-34)
+        {FLAG_BADGE05_GET, 41}, // Sichelinsel   (Route 7: Lv. 34-38)
+        {FLAG_BADGE06_GET, 47}, // Sichelinsel   (Salzhoehle, Route 8: Lv. 38-44)
+        {FLAG_BADGE07_GET, 53}, // Himmelsinsel  (Himmelspfad: Lv. 45-52)
+        {FLAG_BADGE08_GET, 59},
+        {FLAG_IS_CHAMPION, 70}, // Gipfelliga
     };
 
     u32 i;

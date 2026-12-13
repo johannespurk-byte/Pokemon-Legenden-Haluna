@@ -4526,7 +4526,7 @@ HalunaPalmenhain_Arena_Text_ReceivedBadge:
 
 HalunaPalmenhain_Arena_Text_BadgeInfo:
 	.string "With the CORAL SEAL, Pokémon up to\\n"
-	.string "level 20 will obey you.\\p"
+	.string "level 23 will obey you.\\p"
 	.string "And take this with you, too!$"
 
 HalunaPalmenhain_Arena_Text_ExplainTM:
@@ -4692,7 +4692,7 @@ HalunaAschental_Arena_Text_ReceivedBadge:
 
 HalunaAschental_Arena_Text_BadgeInfo:
 	.string "With the ASH SEAL, Pokémon up to level\\n"
-	.string "26 will obey you.\\p"
+	.string "29 will obey you.\\p"
 	.string "Take this with you, too!$"
 
 HalunaAschental_Arena_Text_ExplainTM:
@@ -4851,7 +4851,7 @@ HalunaThermalstadt_Arena_Text_ReceivedBadge:
 
 HalunaThermalstadt_Arena_Text_BadgeInfo:
 	.string "With the EMBER SEAL, Pokémon up to\\n"
-	.string "level 32 will obey you.\\p"
+	.string "level 35 will obey you.\\p"
 	.string "And now you can use FLY outside of\\n"
 	.string "battle!\\p"
 	.string "Take this with you, too!$"
@@ -5009,7 +5009,7 @@ HalunaFallhoehe_Arena_Text_ReceivedBadge:
 
 HalunaFallhoehe_Arena_Text_BadgeInfo:
 	.string "With the MIST SEAL, Pokémon up to level\\n"
-	.string "38 will obey you.\\p"
+	.string "41 will obey you.\\p"
 	.string "Take this with you, too!$"
 
 HalunaFallhoehe_Arena_Text_ExplainTM:
@@ -5156,7 +5156,7 @@ HalunaLianendorf_Arena_Text_ReceivedBadge:
 
 HalunaLianendorf_Arena_Text_BadgeInfo:
 	.string "With the VINE SEAL, Pokémon up to level\\n"
-	.string "44 will obey you.\\p"
+	.string "47 will obey you.\\p"
 	.string "Take this with you, too!$"
 
 HalunaLianendorf_Arena_Text_ExplainTM:
@@ -5306,7 +5306,7 @@ HalunaDuenenposten_Arena_Text_ReceivedBadge:
 
 HalunaDuenenposten_Arena_Text_BadgeInfo:
 	.string "With the DUNE SEAL, Pokémon up to level\\n"
-	.string "50 will obey you.\\p"
+	.string "53 will obey you.\\p"
 	.string "Take this with you, too!$"
 
 HalunaDuenenposten_Arena_Text_ExplainTM:
@@ -5460,7 +5460,7 @@ HalunaSternhafen_Arena_Text_ReceivedBadge:
 
 HalunaSternhafen_Arena_Text_BadgeInfo:
 	.string "With the STAR SEAL, Pokémon up to level\\n"
-	.string "55 will obey you.\\p"
+	.string "59 will obey you.\\p"
 	.string "Take this with you, too!$"
 
 HalunaSternhafen_Arena_Text_ExplainTM:

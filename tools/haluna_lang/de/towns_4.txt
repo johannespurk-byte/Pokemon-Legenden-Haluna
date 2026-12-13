@@ -52,7 +52,7 @@ HalunaThermalstadt_Arena_Text_ReceivedBadge
 {PLAYER} erhält das GLUT-SIEGEL von HELIOS.
 
 HalunaThermalstadt_Arena_Text_BadgeInfo
-Mit dem GLUT-SIEGEL gehorchen dir Pokémon bis Level 32.\pUnd jetzt kannst du FLIEGEN auch außerhalb von Kämpfen einsetzen!\pNimm das hier auch noch mit!
+Mit dem GLUT-SIEGEL gehorchen dir Pokémon bis Level 35.\pUnd jetzt kannst du FLIEGEN auch außerhalb von Kämpfen einsetzen!\pNimm das hier auch noch mit!
 
 HalunaThermalstadt_Arena_Text_ExplainTM
 Das ist FLAMMENWURF. Eine echte Feuerwand, die den Gegner verbrennt!\pIm Süden liegt die Nebelwaldinsel. Dort wartet die nächste Prüfung!

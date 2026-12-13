@@ -79,7 +79,7 @@ HalunaLianendorf_Arena_Text_ReceivedBadge
 {PLAYER} erhält das LIANEN-SIEGEL von FLORA.
 
 HalunaLianendorf_Arena_Text_BadgeInfo
-Mit dem LIANEN-SIEGEL gehorchen dir Pokémon bis Level 44.\pNimm das hier auch noch mit!
+Mit dem LIANEN-SIEGEL gehorchen dir Pokémon bis Level 47.\pNimm das hier auch noch mit!
 
 HalunaLianendorf_Arena_Text_ExplainTM
 Das ist GIGASAUGER. Dein Pokémon saugt dem Gegner Kraft ab und heilt sich selbst!\pDie nächste Prüfung ist auf der Sichelinsel, in Dünenposten.

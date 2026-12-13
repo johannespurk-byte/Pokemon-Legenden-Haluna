@@ -23,7 +23,7 @@ HalunaAschental_Arena_Text_ReceivedBadge
 {PLAYER} erhält das ASCHE-SIEGEL von SANDRO.
 
 HalunaAschental_Arena_Text_BadgeInfo
-Mit dem ASCHE-SIEGEL gehorchen dir Pokémon bis Level 26.\pNimm das hier auch noch mit!
+Mit dem ASCHE-SIEGEL gehorchen dir Pokémon bis Level 29.\pNimm das hier auch noch mit!
 
 HalunaAschental_Arena_Text_ExplainTM
 Das ist SCHAUFLER. Dein Pokémon gräbt sich ein und greift dann von unten an!\pDie nächste Prüfung wartet in Thermalstadt. Viel Glück!
@@ -104,7 +104,7 @@ HalunaDuenenposten_Arena_Text_ReceivedBadge
 {PLAYER} erhält das DÜNEN-SIEGEL von ROCCO.
 
 HalunaDuenenposten_Arena_Text_BadgeInfo
-Mit dem DÜNEN-SIEGEL gehorchen dir Pokémon bis Level 50.\pNimm das hier auch noch mit!
+Mit dem DÜNEN-SIEGEL gehorchen dir Pokémon bis Level 53.\pNimm das hier auch noch mit!
 
 HalunaDuenenposten_Arena_Text_ExplainTM
 Das ist FELSGRAB. Es trifft den Gegner und macht ihn langsamer!\pDurch die Wüste im Norden, in Sternhafen, wartet die nächste Prüfung!
@@ -146,7 +146,7 @@ HalunaFallhoehe_Arena_Text_ReceivedBadge
 {PLAYER} erhält das NEBEL-SIEGEL von FALKO.
 
 HalunaFallhoehe_Arena_Text_BadgeInfo
-Mit dem NEBEL-SIEGEL gehorchen dir Pokémon bis Level 38.\pNimm das hier auch noch mit!
+Mit dem NEBEL-SIEGEL gehorchen dir Pokémon bis Level 41.\pNimm das hier auch noch mit!
 
 HalunaFallhoehe_Arena_Text_ExplainTM
 Das ist AERO-ASS. Diese Attacke trifft immer, schnell wie der Wind!\pIm Westen, in Lianendorf, wartet die nächste Prüfung!

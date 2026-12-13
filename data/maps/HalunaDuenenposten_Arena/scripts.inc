@@ -64,7 +64,7 @@ HalunaDuenenposten_Arena_Text_ReceivedBadge:
 
 HalunaDuenenposten_Arena_Text_BadgeInfo:
 	.string "With the DUNE SEAL, Pokémon up to level\n"
-	.string "50 will obey you.\p"
+	.string "53 will obey you.\p"
 	.string "Take this with you, too!$"
 
 HalunaDuenenposten_Arena_Text_ExplainTM:

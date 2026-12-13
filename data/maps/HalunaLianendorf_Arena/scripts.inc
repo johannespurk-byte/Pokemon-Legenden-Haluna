@@ -64,7 +64,7 @@ HalunaLianendorf_Arena_Text_ReceivedBadge:
 
 HalunaLianendorf_Arena_Text_BadgeInfo:
 	.string "With the VINE SEAL, Pokémon up to level\n"
-	.string "44 will obey you.\p"
+	.string "47 will obey you.\p"
 	.string "Take this with you, too!$"
 
 HalunaLianendorf_Arena_Text_ExplainTM:

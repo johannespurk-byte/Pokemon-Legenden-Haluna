@@ -75,7 +75,7 @@ HalunaPalmenhain_Arena_Text_ReceivedBadge:
 
 HalunaPalmenhain_Arena_Text_BadgeInfo:
 	.string "With the CORAL SEAL, Pokémon up to\n"
-	.string "level 20 will obey you.\p"
+	.string "level 23 will obey you.\p"
 	.string "And take this with you, too!$"
 
 HalunaPalmenhain_Arena_Text_ExplainTM:

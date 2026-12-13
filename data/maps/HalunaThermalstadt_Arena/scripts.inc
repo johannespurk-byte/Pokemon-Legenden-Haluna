@@ -69,7 +69,7 @@ HalunaThermalstadt_Arena_Text_ReceivedBadge:
 
 HalunaThermalstadt_Arena_Text_BadgeInfo:
 	.string "With the EMBER SEAL, Pokémon up to\n"
-	.string "level 32 will obey you.\p"
+	.string "level 35 will obey you.\p"
 	.string "And now you can use FLY outside of\n"
 	.string "battle!\p"
 	.string "Take this with you, too!$"

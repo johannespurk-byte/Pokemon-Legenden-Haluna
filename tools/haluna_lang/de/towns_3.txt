@@ -1,7 +1,7 @@
 # Towns, routes and island trials (German), part 3: Palmenhain .. Sternhafen.
 
 HalunaPalmenhain_Arena_Text_BadgeInfo
-Mit dem KORALLEN-SIEGEL gehorchen dir Pokémon bis Level 20.\pUnd nimm das hier auch noch mit!
+Mit dem KORALLEN-SIEGEL gehorchen dir Pokémon bis Level 23.\pUnd nimm das hier auch noch mit!
 
 HalunaPalmenhain_Arena_Text_ExplainTM
 Das ist AQUAWELLE. Die Welle kann den Gegner sogar verwirren!\pDie nächste Inselprüfung wartet auf der Glutinsel. Viel Glück!
@@ -253,7 +253,7 @@ HalunaSternhafen_Arena_Text_ReceivedBadge
 {PLAYER} erhält das STERNEN-SIEGEL von SELENE.
 
 HalunaSternhafen_Arena_Text_BadgeInfo
-Mit dem STERNEN-SIEGEL gehorchen dir Pokémon bis Level 55.\pNimm das hier auch noch mit!
+Mit dem STERNEN-SIEGEL gehorchen dir Pokémon bis Level 59.\pNimm das hier auch noch mit!
 
 HalunaSternhafen_Arena_Text_ExplainTM
 Das ist PSYCHOKINESE. Eine mächtige Attacke aus reiner Geisteskraft!\pDas letzte Siegel wartet in Perlendorf, östlich der Himmelsinsel.

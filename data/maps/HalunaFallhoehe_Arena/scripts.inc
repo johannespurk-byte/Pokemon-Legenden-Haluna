@@ -84,7 +84,7 @@ HalunaFallhoehe_Arena_Text_ReceivedBadge:
 
 HalunaFallhoehe_Arena_Text_BadgeInfo:
 	.string "With the MIST SEAL, Pokémon up to level\n"
-	.string "38 will obey you.\p"
+	.string "41 will obey you.\p"
 	.string "Take this with you, too!$"
 
 HalunaFallhoehe_Arena_Text_ExplainTM:
