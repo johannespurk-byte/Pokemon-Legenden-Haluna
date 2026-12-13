@@ -1375,6 +1375,9 @@ bool32 CanAwareOWESeePlayer(struct ObjectEvent *owe)
     u32 viewDistance = OWE_GetViewDistanceFromSpecies(speciesId);
     u32 viewWidth = OWE_GetViewWidthFromSpecies(speciesId);
 
+    if (FlagGet(FLAG_HALUNA_FOLLOWER_IN_BALL) && viewDistance > 2)   // Haluna: harder to notice without the follower
+        viewDistance = max(2, viewDistance - 2);
+
     if (gPlayerAvatar.creeping)   // Haluna: a sneaking player is only seen from right in front
     {
         viewDistance = 1;

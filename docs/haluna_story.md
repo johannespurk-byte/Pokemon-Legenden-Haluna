@@ -900,6 +900,17 @@ Gespräch mit Marino (`FLAG_HALUNA_EXP_SHARE`).
 Wer B gedrückt hält, schleicht; ohne B läuft die Figur wie bisher. Wilde Pokémon auf der Karte bemerken eine schleichende
 Figur nur direkt vor sich (`CanAwareOWESeePlayer` in `src/wild_encounter_ow.c`). Das klappt auch beim Surfen.
 
+## Begleiter in den Ball rufen
+
+Die **L-Taste** ruft das Pokémon hinter der Figur in seinen Ball zurück, mit der Ball-Animation. Noch einmal L, und es kommt beim
+nächsten Schritt wieder heraus. Die Wahl bleibt auf allen Karten und im Spielstand erhalten (`FLAG_HALUNA_FOLLOWER_IN_BALL`,
+`ToggleFollowerInBall` in `src/event_object_movement.c`).
+
+- Ohne Begleiter bemerken wilde Pokémon die Figur erst auf 2 statt 4 Felder. Rennen verscheucht sie weiterhin, Schleichen (B) bleibt am leisesten.
+- Außerdem stößt der Begleiter dann im Gras keine wilden Pokémon mehr an.
+- Beim ersten Mal im hohen Gras mit Begleiter erklärt Rotom die Taste (einmalig, mit Insel-Pad).
+- Test: `python3 tools/haluna_test/run_trial_test.py --pilot follower`
+
 ## Sanfte Fund-Melodien
 
 Beim Finden oder Bekommen von Items, TMs, Beeren, Basisitems und Pokémon erklingt eine kurze, tiefe Harfe mit Gitarre.

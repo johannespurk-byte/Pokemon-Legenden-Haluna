@@ -17,6 +17,7 @@
 #include "menu.h"
 #include "fieldmap.h"
 #include "map_name_popup.h"
+#include "metatile_behavior.h"
 #include "overworld.h"
 #include "palette.h"
 #include "pokemon_icon.h"
@@ -58,6 +59,7 @@ static const struct WindowTemplate sBubbleWindow =
 
 static const u8 sText_RotomPoint[] = _("Bzzt! {STR_VAR_1}!\n{STR_VAR_3} steps to the {STR_VAR_2}!");
 static const u8 sText_RotomHere[] = _("Bzzt! {STR_VAR_1}!\nIt's right here, {STR_VAR_2}!");
+static const u8 sText_RotomFollower[] = _("Bzzt! L puts your partner in its\nball. Shy POKéMON notice you less!");
 static const u8 *const sDirections[8] =
 {
     COMPOUND_STRING("north"), COMPOUND_STRING("north-east"), COMPOUND_STRING("east"), COMPOUND_STRING("south-east"),
@@ -130,24 +132,15 @@ void HalunaRotom_Hide(void)
     LoadPalette(sSavedPal, BG_PLTT_ID(ROTOM_PAL), sizeof(sSavedPal));
 }
 
-static bool32 Show(u32 quest, s16 tx, s16 ty, bool32 close)
+static bool32 ShowBubble(const u8 *text)
 {
-    struct ObjectEvent *player = &gObjectEvents[gPlayerAvatar.objectEventId];
-    s32 dx = tx - (player->currentCoords.x - MAP_OFFSET), dy = ty - (player->currentCoords.y - MAP_OFFSET);
-    s32 steps = (dx < 0 ? -dx : dx) + (dy < 0 ? -dy : dy);
-
     sWindowId = AddWindow(&sBubbleWindow);
     if (sWindowId == WINDOW_NONE)
         return FALSE;
     CpuCopy16(&gPlttBufferUnfaded[BG_PLTT_ID(ROTOM_PAL)], sSavedPal, sizeof(sSavedPal));
     LoadPalette(sBubblePal, BG_PLTT_ID(ROTOM_PAL), sizeof(sBubblePal));
-
-    StringCopy(gStringVar1, HalunaLang_Translate(HalunaQuest_Title(quest)));
-    StringCopy(gStringVar2, HalunaLang_Translate(sDirections[Direction(dx, dy)]));
-    ConvertIntToDecimalStringN(gStringVar3, steps, STR_CONV_MODE_LEFT_ALIGN, 3);
-    StringExpandPlaceholders(gStringVar4, close ? sText_RotomHere : sText_RotomPoint);
     PutWindowTilemap(sWindowId);
-    DrawBubble(gStringVar4);
+    DrawBubble(text);
 
     LoadMonIconPalette(SPECIES_ROTOM);
     sSpriteId = CreateMonIcon(SPECIES_ROTOM, SpriteCB_Rotom, 18, 28, 0, 0);
@@ -158,6 +151,32 @@ static bool32 Show(u32 quest, s16 tx, s16 ty, bool32 close)
     sVisible = TRUE;
     sTimer = BUBBLE_FRAMES;
     gHalunaRotomShown++;
+    return TRUE;
+}
+
+static bool32 Show(u32 quest, s16 tx, s16 ty, bool32 close)
+{
+    struct ObjectEvent *player = &gObjectEvents[gPlayerAvatar.objectEventId];
+    s32 dx = tx - (player->currentCoords.x - MAP_OFFSET), dy = ty - (player->currentCoords.y - MAP_OFFSET);
+    s32 steps = (dx < 0 ? -dx : dx) + (dy < 0 ? -dy : dy);
+
+    StringCopy(gStringVar1, HalunaLang_Translate(HalunaQuest_Title(quest)));
+    StringCopy(gStringVar2, HalunaLang_Translate(sDirections[Direction(dx, dy)]));
+    ConvertIntToDecimalStringN(gStringVar3, steps, STR_CONV_MODE_LEFT_ALIGN, 3);
+    StringExpandPlaceholders(gStringVar4, close ? sText_RotomHere : sText_RotomPoint);
+    return ShowBubble(gStringVar4);
+}
+
+// once: the first time the player stands in tall grass with a Pokemon behind them
+static bool32 TryFollowerHint(void)
+{
+    struct ObjectEvent *follower = GetFollowerObject();
+
+    if (FlagGet(FLAG_HALUNA_FOLLOWER_HINT) || follower == NULL || follower->invisible
+     || !MetatileBehavior_IsLandWildEncounter(gObjectEvents[gPlayerAvatar.objectEventId].currentMetatileBehavior)
+     || !ShowBubble(sText_RotomFollower))
+        return FALSE;
+    FlagSet(FLAG_HALUNA_FOLLOWER_HINT);
     return TRUE;
 }
 
@@ -202,7 +221,7 @@ void HalunaRotom_Update(void)
         sDelay--;
         return;
     }
-    if ((gMain.vblankCounter1 & 15) != 0 || (sShownHere && sCloseShown) || !CanShow())
+    if ((gMain.vblankCounter1 & 15) != 0 || !CanShow() || TryFollowerHint() || (sShownHere && sCloseShown))
         return;
     player = &gObjectEvents[gPlayerAvatar.objectEventId];
     if (!HalunaQuests_NearestTarget(player->currentCoords.x - MAP_OFFSET, player->currentCoords.y - MAP_OFFSET, &quest, &tx, &ty))

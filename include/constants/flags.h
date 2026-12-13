@@ -718,8 +718,8 @@
 #define FLAG_HALUNA_MET_TRAUMOAI  0x294 // Haluna: guardian in the Waechterschrein caught or beaten
 #define FLAG_HALUNA_MET_URWALEON  0x295 // Haluna: guardian in the Waechterschrein caught or beaten
 #define FLAG_HALUNA_MET_ATOLLORA  0x296 // Haluna: guardian in the Waechterschrein caught or beaten
-#define FLAG_UNUSED_0x297  0x297 // Unused Flag
-#define FLAG_UNUSED_0x298  0x298 // Unused Flag
+#define FLAG_HALUNA_FOLLOWER_IN_BALL  0x297 // Haluna: the follower Pokemon was called back into its ball (L button)
+#define FLAG_HALUNA_FOLLOWER_HINT     0x298 // Haluna: Rotom told the player about the L button (follower into its ball)
 #define FLAG_UNUSED_0x299  0x299 // Unused Flag
 #define FLAG_UNUSED_0x29A  0x29A // Unused Flag
 #define FLAG_UNUSED_0x29B  0x29B // Unused Flag

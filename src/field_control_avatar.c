@@ -98,6 +98,7 @@ void FieldClearPlayerInput(struct FieldInput *input)
     input->tookStep = FALSE;
     input->pressedBButton = FALSE;
     input->pressedRButton = FALSE;
+    input->pressedLButton = FALSE;
     input->input_field_1_1 = FALSE;
     input->input_field_1_2 = FALSE;
     input->input_field_1_3 = FALSE;
@@ -132,6 +133,9 @@ void FieldGetPlayerInput(struct FieldInput *input, u16 newKeys, u16 heldKeys)
             input->heldDirection2 = TRUE;
         }
     }
+
+    if (newKeys & L_BUTTON)   // also in the middle of a step
+        input->pressedLButton = TRUE;
 
     if (forcedMove == FALSE)
     {
@@ -175,6 +179,9 @@ int ProcessPlayerFieldInput(struct FieldInput *input)
     playerDirection = GetPlayerFacingDirection();
     GetPlayerPosition(&position);
     metatileBehavior = MapGridGetMetatileBehaviorAt(position.x, position.y);
+
+    if (input->pressedLButton)
+        ToggleFollowerInBall();
 
     if (CheckForTrainersWantingBattle() == TRUE)
         return TRUE;

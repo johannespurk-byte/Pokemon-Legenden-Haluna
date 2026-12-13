@@ -2460,9 +2460,22 @@ void RemoveFollowingPokemon(void)
 // Determine whether follower *should* be visible
 bool32 IsFollowerVisible(void)
 {
-    return !(TestPlayerAvatarFlags(FOLLOWER_INVISIBLE_FLAGS)
+    return !(FlagGet(FLAG_HALUNA_FOLLOWER_IN_BALL)
+            || TestPlayerAvatarFlags(FOLLOWER_INVISIBLE_FLAGS)
             || MetatileBehavior_IsSurfableWaterOrUnderwater(gObjectEvents[gPlayerAvatar.objectEventId].previousMetatileBehavior)
             || MetatileBehavior_IsForcedMovementTile(gObjectEvents[gPlayerAvatar.objectEventId].currentMetatileBehavior));
+}
+
+// Haluna: L calls the follower back into its ball, so it does not disturb shy wild Pokemon
+// (CanAwareOWESeePlayer). L again lets it out; it appears with the next step.
+void ToggleFollowerInBall(void)
+{
+    if (GetFollowerObject() == NULL || TestPlayerAvatarFlags(FOLLOWER_INVISIBLE_FLAGS))
+        return;
+    FlagToggle(FLAG_HALUNA_FOLLOWER_IN_BALL);
+    FlagSet(FLAG_HALUNA_FOLLOWER_HINT);   // the player knows it: no hint from Rotom any more
+    if (!FlagGet(FLAG_HALUNA_FOLLOWER_IN_BALL))
+        PlaySE(SE_SELECT);
 }
 
 static bool8 SpeciesHasType(enum Species species, u8 type)

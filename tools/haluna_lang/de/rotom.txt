@@ -29,3 +29,6 @@ Westen
 
 =north-west [raw]
 Nordwesten
+
+sText_RotomFollower [pad]
+Bzzt! L ruft den Partner in den Ball. So flüchten POKéMON seltener!
