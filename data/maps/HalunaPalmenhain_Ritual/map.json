@@ -68,7 +68,7 @@
       "flag": "0"
     },
     {
-      "graphics_id": "OBJ_EVENT_GFX_SPECIES(ARAQUANID)",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(LUDICOLO)",
       "x": 10,
       "y": 6,
       "elevation": 3,
@@ -224,18 +224,66 @@
     {
       "type": "sign",
       "x": 6,
+      "y": 4,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "HalunaPalmenhain_Ritual_EventScript_Torch0"
+    },
+    {
+      "type": "sign",
+      "x": 6,
+      "y": 3,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "HalunaPalmenhain_Ritual_EventScript_Torch0"
+    },
+    {
+      "type": "sign",
+      "x": 14,
+      "y": 4,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "HalunaPalmenhain_Ritual_EventScript_Torch1"
+    },
+    {
+      "type": "sign",
+      "x": 14,
+      "y": 3,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "HalunaPalmenhain_Ritual_EventScript_Torch1"
+    },
+    {
+      "type": "sign",
+      "x": 6,
       "y": 8,
       "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
-      "script": "HalunaPalmenhain_Ritual_EventScript_TorchLeft"
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "HalunaPalmenhain_Ritual_EventScript_Torch2"
+    },
+    {
+      "type": "sign",
+      "x": 6,
+      "y": 7,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "HalunaPalmenhain_Ritual_EventScript_Torch2"
     },
     {
       "type": "sign",
       "x": 14,
       "y": 8,
       "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
-      "script": "HalunaPalmenhain_Ritual_EventScript_TorchRight"
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "HalunaPalmenhain_Ritual_EventScript_Torch3"
+    },
+    {
+      "type": "sign",
+      "x": 14,
+      "y": 7,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "HalunaPalmenhain_Ritual_EventScript_Torch3"
     },
     {
       "type": "sign",

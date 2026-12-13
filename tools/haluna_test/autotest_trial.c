@@ -7,6 +7,7 @@
 // mGBA's debug log, takes screenshots and exits with swi 3 (code 1 if something is missing).
 // The sites: tools/haluna_map/ritual_sites.py.
 #include "global.h"
+#include "haluna_rites.h"
 #include "caps.h"
 #include "config/level_scaling.h"
 #include "item.h"
@@ -39,7 +40,7 @@
 
 #define AREA_W 21
 #define AREA_H 27
-enum { KIND_FIXED, KIND_TRAINER, KIND_SIGN, KIND_WARP, KIND_WALK, KIND_SHOT };
+enum { KIND_FIXED, KIND_TRAINER, KIND_SIGN, KIND_WARP, KIND_WALK, KIND_SHOT, KIND_RITE };
 struct Step { s16 x, y; u8 kind; u16 arg; const char *tag; };   // arg: trainer, map or key
 struct Trial
 {
@@ -88,13 +89,18 @@ static const struct Step *Plan(u32 i)
     case 5: st = S(0, 0, KIND_WALK, t->key, "walk_in"); break;
     case 6: st = S(0, 0, KIND_SHOT, 0, "site"); break;
     case 7: st = S(t->captain[0], t->captain[1], KIND_FIXED, 0, "captain_start"); break;
-    case 8: st = S(6, 8, KIND_SIGN, 0, "torch_too_early"); break;
+    case 8: st = S(14, 8, KIND_FIXED, 0, "torch_too_early"); break;
     case 9: case 10: case 11:
         st = S(t->crew[i - 9].x, t->crew[i - 9].y, KIND_TRAINER, t->crew[i - 9].trainer, "trainer"); break;
     case 12: st = S(t->captain[0], t->captain[1], KIND_FIXED, 0, "captain_after_trainers"); break;
-    case 13: st = S(6, 8, KIND_SIGN, 0, "torch_left"); break;
-    case 14: st = S(14, 8, KIND_SIGN, 0, "torch_right"); break;
-    case 15: st = S(0, 0, KIND_SHOT, 0, "totem"); break;
+    case 13: st = S(10, 4, KIND_SIGN, 0, "pole_rule"); break;
+    case 14: st = S(0, 0, KIND_RITE, 0, "rite"); break;
+    case 15:
+        if (gHalunaAutotestTrial & 1)   // out and in again (as after a lost battle): the task stays done
+            st = S(10, 24, KIND_WARP, t->site, "in_again");
+        else
+            st = S(0, 0, KIND_SHOT, 0, "totem");
+        break;
     case 16: st = S(10, 6, KIND_FIXED, 0, "totem_battle"); break;
     case 17: st = S(t->captain[0], t->captain[1], KIND_FIXED, 0, "captain_after_totem"); break;
     case 18: st = S(10, 26, KIND_WALK, DPAD_DOWN, "walk_out"); break;
@@ -111,9 +117,10 @@ static const struct Step *Plan(u32 i)
 EWRAM_DATA u8 gHalunaAutotestTrial = 0;
 static EWRAM_DATA u32 sErrors = 0;
 
-enum { MODE_BOOT, MODE_NEXT, MODE_WARP, MODE_WALK, MODE_SHOT, MODE_MOVE, MODE_FACE, MODE_SETTLE, MODE_DONE };
+enum { MODE_BOOT, MODE_NEXT, MODE_WARP, MODE_WALK, MODE_SHOT, MODE_MOVE, MODE_FACE, MODE_SETTLE, MODE_DONE, MODE_RITE };
 static EWRAM_DATA struct {
     u32 frame, modeFrames, quiet, battleFrames;
+    u32 menuFrames;
     u8 mode, returnMode, step, opened, sawBattle, faceDir;
     u16 faceKey;
     s16 tx, ty, lastX, lastY;
@@ -194,7 +201,8 @@ static void CheckStep(u32 step)
               "torch stays cold");
         break;
     case 12: Check(TFlag(t->crew[0].trainer) && TFlag(t->crew[1].trainer) && TFlag(t->crew[2].trainer), "crew beaten"); break;
-    case 14: Check(FlagGet(FLAG_TEMP_11) && FlagGet(FLAG_TEMP_12) && !FlagGet(FLAG_TEMP_13), "totem called"); break;
+    case 14: Check(HalunaRite_IsSolved() && !FlagGet(FLAG_TEMP_13), "totem called"); break;
+    case 15: Check(HalunaRite_IsSolved() && !FlagGet(FLAG_TEMP_13), "totem waits"); break;
     case 16: Check(trial, "totem beaten"); break;
     case 18: Check(CurMap() == t->host && PX() == t->backX && PY() == t->backY, "back on the island"); break;
     case 21: Check(FlagGet(FLAG_BADGE01_GET + gHalunaAutotestTrial) && TFlag(t->king), "seal"); break;
@@ -419,6 +427,11 @@ static void StartStep(void)
         LOG("    player level=%d cap=%d", GetMonData(mon, MON_DATA_LEVEL), level);
     }
 #endif
+    if (sT.step == 0 && !(gHalunaAutotestTrial & 1))   // trials 1, 3, 5, 7 with two Pokemon: the totem calls its helper
+        gParties[B_TRAINER_PLAYER][1] = gParties[B_TRAINER_PLAYER][0];
+    else if (sT.step == 0)                             // the others with one: the totem stays alone
+        ZeroMonData(&gParties[B_TRAINER_PLAYER][1]);
+    CalculatePlayerPartyCount();
     HealPlayerParty();
     while (TRUE)
     {
@@ -443,7 +456,7 @@ static void StartStep(void)
         }
         sT.tx = s->x; sT.ty = s->y;
         LOG("STEP %d.%d %s -> %d,%d (player %d,%d)", gHalunaAutotestTrial + 1, sT.step, s->tag, sT.tx, sT.ty, PX(), PY());
-        sT.mode = s->kind == KIND_WARP ? MODE_WARP : s->kind == KIND_SHOT ? MODE_SHOT
+        sT.mode = s->kind == KIND_WARP ? MODE_WARP : s->kind == KIND_RITE ? MODE_RITE : s->kind == KIND_SHOT ? MODE_SHOT
                 : s->kind == KIND_WALK && s->x == 0 ? MODE_WALK : MODE_MOVE;
         return;
     }
@@ -453,6 +466,260 @@ static void Settle(u8 returnMode)
 {
     sT.mode = MODE_SETTLE; sT.returnMode = returnMode; sT.quiet = 0; sT.modeFrames = 0;
     sT.sawBattle = FALSE; sT.battleFrames = 0;
+}
+
+// ------------------------------------------------------------------ the tasks of the sites
+// Solves every task like a player (walks, touches, pushes); makes one mistake first where that is possible.
+static const struct { s8 x, y, dir; } sPushes[] = {
+    {12,10,1},{12,11,1},{12,12,2},{11,12,1},{11,13,1},{12,13,1},{11,14,1},{12,14,1},{4,15,3},{5,15,3},{6,15,0},{12,15,1},{11,15,2},
+    {12,16,1},{12,17,2},{11,17,1},{11,18,2},{10,18,2}};
+static EWRAM_DATA struct { u16 goal, acts; u8 push, mistake, shots, wait, path[25], pathLen, known[8]; } sR = {0};
+
+static struct ObjectEvent *At(s16 x, s16 y)
+{
+    u32 i;
+    for (i = 0; i < OBJECT_EVENTS_COUNT; i++)
+        if (gObjectEvents[i].active && &gObjectEvents[i] != Player() && &gObjectEvents[i] != GetFollowerObject()
+         && gObjectEvents[i].currentCoords.x - MAP_OFFSET == x && gObjectEvents[i].currentCoords.y - MAP_OFFSET == y)
+            return &gObjectEvents[i];
+    return NULL;
+}
+
+static bool32 StarAt(s32 x, s32 y)
+{
+    const struct HalunaRite *r = HalunaRite_Get();
+    if (r->kind != RITE_STARS || HalunaRite_IsSolved()) return FALSE;
+    x -= r->spots[0].x; y -= r->spots[0].y;
+    return x >= 0 && x < 5 && y >= 0 && y < 5 && (HalunaRite_StarPattern() & (1u << (y * 5 + x)));
+}
+
+// first step of the shortest way to (x, y), or next to one of its sides; 0xFF there, 0xFE no way
+static u32 Way(s16 x, s16 y, bool32 beside, bool32 noStars)
+{
+    static EWRAM_DATA u8 from[64 * 64]; static EWRAM_DATA u16 queue[64 * 64];
+    u32 head = 0, tail = 0, i, w = gMapHeader.mapLayout->width;
+    s16 px = PX(), py = PY();
+    memset(from, 0xFF, sizeof(from));
+    from[py * w + px] = 4; queue[tail++] = py * w + px;
+    while (head < tail)
+    {
+        u32 c = queue[head++]; s16 cx = c % w, cy = c / w;
+        bool32 there = (cx == x && cy == y && !beside);
+        for (i = 0; i < 4 && beside; i++)
+            there |= (cx + sDX[i] == x && cy + sDY[i] == y);
+        if (there)
+        {
+            if (from[c] == 4) return 0xFF;
+            while (TRUE)
+            {
+                u32 d = from[c], p = c - sDX[d] - sDY[d] * (s32)w;
+                if (from[p] == 4) return d;
+                c = p;
+            }
+        }
+        for (i = 0; i < 4; i++)
+        {
+            s16 nx = cx + sDX[i], ny = cy + sDY[i];
+            if (!Passable(nx, ny) || from[ny * w + nx] != 0xFF) continue;
+            if (noStars && StarAt(nx, ny) && !(nx == x && ny == y)) continue;
+            from[ny * w + nx] = i; queue[tail++] = ny * w + nx;
+        }
+    }
+    return 0xFE;
+}
+
+static u32 BitsOf(u32 v) { u32 n = 0; while (v) { n += v & 1; v >>= 1; } return n; }
+
+static bool32 WindSearch(u32 mask, u32 gust, u32 depth, u8 *first)
+{
+    u32 i;
+    if (mask == 0x3F) return TRUE;
+    if (depth == 0) return FALSE;
+    for (i = 0; i < 6; i++)
+    {
+        s32 o; u32 m; u8 dummy;
+        if (mask & (1u << i)) continue;
+        o = HalunaRite_Downwind(i, gust); m = mask | (1u << i);
+        if (o >= 0) m &= ~(1u << o);
+        if (WindSearch(m, (gust + 1) & 3, depth - 1, &dummy)) { *first = i; return TRUE; }
+    }
+    return FALSE;
+}
+
+static bool32 StarPath(u32 pattern, u32 done, s32 c, u32 n)
+{
+    s32 i;
+    sR.path[n] = c; done |= 1u << c;
+    if (done == pattern) { sR.pathLen = n + 1; return TRUE; }
+    for (i = 0; i < 4; i++)
+    {
+        s32 x = c % 5 + sDX[i], y = c / 5 + sDY[i];
+        if (x < 0 || x > 4 || y < 0 || y > 4 || !(pattern & (1u << (y * 5 + x))) || (done & (1u << (y * 5 + x)))) continue;
+        if (StarPath(pattern, done, y * 5 + x, n + 1)) return TRUE;
+    }
+    return FALSE;
+}
+
+// which torch, flower or pearl next; TRUE in *spot if it is not a torch
+static u32 NextTouch(const struct HalunaRite *r, bool32 *spot)
+{
+    u32 mask = VarGet(VAR_TEMP_3), i, k;
+    u8 first = 0;
+    *spot = FALSE;
+    switch (r->kind)
+    {
+    case RITE_ORDER:
+        if (!sR.mistake && BitsOf(mask) == 2) { sR.mistake = TRUE; return 0; }
+        return r->order[VarGet(VAR_TEMP_5)];
+    case RITE_TIMER:
+        for (i = 0; i < r->torchCount; i++)
+            if (!(mask & (1u << r->order[i]))) return r->order[i];
+        break;
+    case RITE_RING:
+        for (k = 1; k < 32; k++)
+        {
+            u32 m = mask;
+            for (i = 0; i < 5; i++)
+                if (k & (1u << i)) m ^= (1u << i) | (1u << ((i + 1) % 5)) | (1u << ((i + 4) % 5));
+            if (m == 31)
+                for (i = 0; i < 5; i++) if (k & (1u << i)) return i;
+        }
+        break;
+    case RITE_WIND:
+        for (k = 1; k < 9; k++)
+            if (WindSearch(mask, VarGet(VAR_TEMP_5), k, &first)) return first;
+        break;
+    case RITE_SCENT:
+        *spot = TRUE;
+        if (!sR.mistake || (sR.acts < 11 && sR.acts > 0)) { sR.mistake = TRUE; return (HalunaRite_NectarFlower() + 1 + sR.acts) % 15 == HalunaRite_NectarFlower() ? 15 : (HalunaRite_NectarFlower() + 1 + sR.acts) % 15; }
+        return HalunaRite_NectarFlower();
+    case RITE_PAIRS:
+        *spot = TRUE;
+        k = VarGet(VAR_TEMP_5);
+        for (i = 0; i < 8; i++)
+        {
+            if ((mask & (1u << i)) || i + 1 == k) continue;
+            if (k == 0) return i;
+            if (sR.mistake < 8) { sR.mistake++; if (HalunaRite_PearlSpecies(i) != HalunaRite_PearlSpecies(k - 1)) return i; continue; }
+            if (HalunaRite_PearlSpecies(i) == HalunaRite_PearlSpecies(k - 1)) return i;
+        }
+        break;
+    }
+    return 0;
+}
+
+static void RiteShot(const char *what)
+{
+    char tag[24] = "t0_rite_0";
+    tag[1] = '1' + gHalunaAutotestTrial; tag[8] = '0' + sR.shots++;
+    ScreenDump(tag);
+    LOG("    shot %s = %s", tag, what);
+}
+
+static u16 RiteKeys(void)
+{
+    const struct HalunaRite *r = HalunaRite_Get();
+    u32 d, i; s16 tx, ty; bool32 spot;
+
+    if (sT.modeFrames == 1) { memset(&sR, 0, sizeof(sR)); LOG("  rite kind %d", r->kind); }
+    if (InBattle() || Locked() || gMain.callback2 != CB2_Overworld)
+    {
+        LogText();
+        sR.wait = 0;
+        if (sT.modeFrames % 64 == 0 && sR.shots < 3 && r->kind == RITE_PAIRS) RiteShot("text");
+        return (sT.modeFrames % 16 < 4) ? B_BUTTON : 0;
+    }
+    if (gPlayerAvatar.tileTransitionState != T_NOT_MOVING || gPlayerAvatar.preventStep) { sR.wait = 0; return 0; }
+    if (PX() != sT.lastX || PY() != sT.lastY) { sT.lastX = PX(); sT.lastY = PY(); sR.wait = 0; }   // the step counts a moment later
+    if (++sR.wait < 8) return 0;
+    if (HalunaRite_IsSolved())
+    {
+        if (++sR.goal > 60) { RiteShot("solved"); LOG("  rite solved, %d actions, %d frames", sR.acts, sT.modeFrames); Settle(MODE_NEXT); }
+        return 0;
+    }
+    if (sT.modeFrames > 60000) { Check(FALSE, "rite timeout"); Settle(MODE_NEXT); return 0; }
+
+    if (r->kind == RITE_BOULDERS)
+    {
+        s8 bx = sPushes[sR.push].x, by = sPushes[sR.push].y; u32 dir = sPushes[sR.push].dir;
+        if (sR.push == 10 && sR.shots == 0) RiteShot("boulders");
+        if (sR.push == 10 && !sR.mistake)      // start again once, as at the totem pole
+        {
+            void HalunaRite_Reset(void);
+            sR.mistake = TRUE; sR.push = 0; HalunaRite_Reset(); LOG("    boulders back: %d", At(12, 13) && At(12, 10) && At(4, 15));
+            Check(At(12, 13) && At(12, 10) && At(4, 15), "boulder reset");
+            return 0;
+        }
+        if (!At(bx, by) && At(bx + sDX[dir], by + sDY[dir])) { sR.push++; sR.acts++; return 0; }
+        d = Way(bx - sDX[dir], by - sDY[dir], FALSE, FALSE);
+        if (d == 0xFE) { LOG("  push %d: no way", sR.push); Check(FALSE, "boulder"); Settle(MODE_NEXT); return 0; }
+        return sDKey[d == 0xFF ? dir : d];
+    }
+    if (r->kind == RITE_STARS)
+    {
+        u32 pattern = HalunaRite_StarPattern(), stars = HalunaRite_Stars();
+        s32 cx = PX() - r->spots[0].x, cy = PY() - r->spots[0].y;
+        if (sR.push)                                                   // cross the field, then look again
+        {
+            d = Way(10, sR.push, FALSE, FALSE);
+            if (d < 4) return sDKey[d];
+            sR.push = 0;
+        }
+        if (stars == 0 || !StarAt(PX(), PY()))
+        {
+            u32 best = 0xFE;
+            for (i = 0; i < 25; i++)
+                if ((pattern & (1u << i)) && StarPath(pattern, 0, i, 0)
+                 && (best = Way(r->spots[0].x + i % 5, r->spots[0].y + i / 5, FALSE, TRUE)) < 4) break;
+            if (best < 4) return sDKey[best];
+            if (++sR.known[0] > 20) { Check(FALSE, "stars"); Settle(MODE_NEXT); return 0; }
+            sR.push = cy < 2 ? 18 : 10;
+            return 0;
+        }
+        for (i = 0; i < sR.pathLen; i++)
+            if (sR.path[i] == cy * 5 + cx) break;
+        if (i + 1 >= sR.pathLen || BitsOf(stars) != i + 1) { sR.push = cy < 2 ? 18 : 10; return 0; }
+        if (sR.shots == VarGet(VAR_TEMP_5) && i == sR.pathLen / 2) RiteShot("stars");
+        if (!sR.mistake && i == 3) { sR.mistake = TRUE; d = sR.path[i - 1]; }
+        else d = sR.path[i + 1];
+        sR.acts++;
+        for (i = 0; i < 4; i++)
+            if (cx + sDX[i] == d % 5 && cy + sDY[i] == d / 5) return sDKey[i];
+        return 0;
+    }
+    if (r->kind == RITE_TIMER && !sR.mistake && sR.acts != 0 && VarGet(VAR_TEMP_3) == 0 && sR.goal == 0 && sR.known[0])
+    {
+        sR.mistake = TRUE; LOG("    the ash was faster");
+    }
+    if (r->kind == RITE_TIMER && !sR.mistake && VarGet(VAR_TEMP_3) != 0)   // be too slow once
+    {
+        sR.known[0] = TRUE; sR.goal = 0;
+        return Passable(PX() - 1, PY()) ? DPAD_LEFT : DPAD_RIGHT;
+    }
+    if (sR.goal == 0)
+    {
+        if (sR.acts == 2 && sR.shots == 0) RiteShot("state");
+        i = NextTouch(r, &spot);
+        sR.goal = 1 + i + (spot ? 100 : 0);
+        LOG("    touch %s %d (mask %x, count %d)", spot ? "spot" : "torch", i, VarGet(VAR_TEMP_3), VarGet(VAR_TEMP_6));
+    }
+    i = sR.goal - 1;
+    tx = i >= 100 ? r->spots[i - 100].x : r->torches[i].x;
+    ty = i >= 100 ? r->spots[i - 100].y : r->torches[i].y;
+    d = Way(tx, ty, TRUE, FALSE);
+    if (r->kind != RITE_SCENT)      // the upper half may be nearer
+    {
+        for (i = 0; i < 4; i++)
+            if (PX() + sDX[i] == tx && PY() + sDY[i] == ty - 1) { d = 0xFF; ty--; break; }
+    }
+    if (d == 0xFE) { LOG("  no way to %d,%d", tx, ty); Check(FALSE, "rite way"); Settle(MODE_NEXT); return 0; }
+    if (d < 4) return sDKey[d];
+    for (i = 0; i < 4; i++)
+        if (PX() + sDX[i] == tx && PY() + sDY[i] == ty) break;
+    if (Player()->facingDirection != sDDir[i])
+        return r->kind == RITE_SCENT ? ((sT.modeFrames % 16 < 2) ? sDKey[i] : 0) : sDKey[i];
+    sR.goal = 0; sR.acts++; sR.wait = 0;
+    return A_BUTTON;
 }
 
 u16 HalunaAutotest_Keys(u16 real)
@@ -522,6 +789,10 @@ u16 HalunaAutotest_Keys(u16 real)
         }
         else if (sT.modeFrames > 30)
             Settle(MODE_NEXT);
+        break;
+
+    case MODE_RITE:
+        keys = RiteKeys();
         break;
 
     case MODE_WALK:
@@ -615,6 +886,7 @@ u16 HalunaAutotest_Keys(u16 real)
         {
             if (!sT.sawBattle) { sT.sawBattle = TRUE; sT.battleFrames = 0; }
             sT.battleFrames++;
+            sT.menuFrames = 0;
             if (sT.battleFrames == 200)
                 LogBattle();
             if (!(gBattleTypeFlags & BATTLE_TYPE_TRAINER) && (sT.battleFrames == 700 || sT.battleFrames == 1200))
@@ -630,7 +902,10 @@ u16 HalunaAutotest_Keys(u16 real)
         {
             LogText();
             sT.quiet = 0;
-            keys = (sT.modeFrames % 16 < 4) ? B_BUTTON : 0;
+            if (gMain.inBattle && ++sT.menuFrames > 600)   // the lead fainted: B does not leave the menu, send out the next
+                keys = (sT.menuFrames % 64 < 4) ? DPAD_DOWN : (sT.menuFrames % 64 % 24 < 20) ? 0 : A_BUTTON;
+            else
+                keys = (sT.modeFrames % 16 < 4) ? B_BUTTON : 0;
         }
         else if (++sT.quiet > 45)
         {

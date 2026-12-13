@@ -34,10 +34,10 @@ HalunaPalmenhain_Ritual_Text_Pole
 Ein riesiger geschnitzter Totempfahl.\pDie Insulaner haben Blumenkränze und Muscheln davor niedergelegt.
 
 HalunaPalmenhain_Ritual_Text_Captain
-Willkommen! Ich bin Captain MARLIN.\pHier in der LAGUNE DER WELLEN beginnt die INSELPRÜFUNG von Palmenhain!\pBesiege zuerst meine drei Wellenreiter.\pEntzünde dann die beiden Tiki-Fackeln auf dem Platz. Ihr Feuer ruft das TOTEM!
+Willkommen! Ich bin Captain MARLIN.\pHier in der LAGUNE DER WELLEN beginnt die INSELPRÜFUNG von Palmenhain!\pBesiege zuerst meine drei Wellenreiter.\pMeistere dann die Aufgabe dieses Ortes. Erst das ruft das TOTEM!
 
 HalunaPalmenhain_Ritual_Text_CaptainTorches
-Du hast alle drei Wellenreiter besiegt!\pEntzünde jetzt die beiden Tiki-Fackeln. Das TOTEM-POKéMON erscheint dann auf dem Mosaik.\pVorsicht: Eine Aura stärkt seine VERT und SP. VERT!\pUnd fliehen kannst du nicht!
+Du hast alle drei Wellenreiter besiegt!\pJetzt kommt die Aufgabe dieses Ortes. Meisterst du sie, erscheint das TOTEM-POKéMON auf dem Mosaik.\pVorsicht: Eine Aura stärkt seine VERT und SP. VERT!\pUnd fliehen kannst du nicht!
 
 HalunaPalmenhain_Ritual_Text_CaptainKing
 Die LAGUNE DER WELLEN hat dich angenommen!\pGeh jetzt in die Arena von Palmenhain.\pDort wartet Inselkönigin KORALIA auf dich. Zeit für die GROSSE PRÜFUNG!
@@ -48,14 +48,8 @@ Du hast auch KORALIA besiegt! Die Fackeln werden immer für dich brennen.
 HalunaPalmenhain_Ritual_Text_TorchCold
 Eine kalte Tiki-Fackel.\pSie brennt nur für jemanden, der alle drei Wellenreiter besiegt hat.
 
-HalunaPalmenhain_Ritual_Text_TorchLit
-{PLAYER} entzündet die Tiki-Fackel!
-
-HalunaPalmenhain_Ritual_Text_TorchBurning
-Die Tiki-Fackel brennt hell.
-
 HalunaPalmenhain_Ritual_Text_TotemAwakens
-Beide Fackeln brennen...\pAuf dem Mosaik regt sich etwas!
+Alle Fackeln brennen...\pAuf dem Mosaik regt sich etwas!
 
 HalunaPalmenhain_Ritual_Text_TotemAppears
 Das Wasser am Altar schäumt auf...\pDas TOTEM-POKéMON erscheint!
@@ -124,10 +118,10 @@ HalunaAschental_Ritual_Text_Pole
 Ein riesiger geschnitzter Totempfahl.\pDie Insulaner haben Blumenkränze und Muscheln davor niedergelegt.
 
 HalunaAschental_Ritual_Text_Captain
-Willkommen! Ich bin Captain BALDUR.\pHier auf der ASCHENLICHTUNG beginnt die INSELPRÜFUNG von Aschental!\pBesiege zuerst meine drei Aschewanderer.\pEntzünde dann die beiden Tiki-Fackeln auf dem Platz. Ihr Feuer ruft das TOTEM!
+Willkommen! Ich bin Captain BALDUR.\pHier auf der ASCHENLICHTUNG beginnt die INSELPRÜFUNG von Aschental!\pBesiege zuerst meine drei Aschewanderer.\pMeistere dann die Aufgabe dieses Ortes. Erst das ruft das TOTEM!
 
 HalunaAschental_Ritual_Text_CaptainTorches
-Du hast alle drei Aschewanderer besiegt!\pEntzünde jetzt die beiden Tiki-Fackeln. Das TOTEM-POKéMON erscheint dann auf dem Mosaik.\pVorsicht: Eine Aura stärkt seine VERT!\pUnd fliehen kannst du nicht!
+Du hast alle drei Aschewanderer besiegt!\pJetzt kommt die Aufgabe dieses Ortes. Meisterst du sie, erscheint das TOTEM-POKéMON auf dem Mosaik.\pVorsicht: Eine Aura stärkt seine VERT!\pUnd fliehen kannst du nicht!
 
 HalunaAschental_Ritual_Text_CaptainKing
 Die ASCHENLICHTUNG hat dich angenommen!\pGeh jetzt in die Arena von Aschental.\pDort wartet Inselkönig SANDRO auf dich. Zeit für die GROSSE PRÜFUNG!
@@ -138,14 +132,8 @@ Du hast auch SANDRO besiegt! Die Fackeln werden immer für dich brennen.
 HalunaAschental_Ritual_Text_TorchCold
 Eine kalte Tiki-Fackel.\pSie brennt nur für jemanden, der alle drei Aschewanderer besiegt hat.
 
-HalunaAschental_Ritual_Text_TorchLit
-{PLAYER} entzündet die Tiki-Fackel!
-
-HalunaAschental_Ritual_Text_TorchBurning
-Die Tiki-Fackel brennt hell.
-
 HalunaAschental_Ritual_Text_TotemAwakens
-Beide Fackeln brennen...\pAuf dem Mosaik regt sich etwas!
+Alle Fackeln brennen...\pAuf dem Mosaik regt sich etwas!
 
 HalunaAschental_Ritual_Text_TotemAppears
 Aschiger Sand wirbelt am Altar auf...\pDas TOTEM-POKéMON erscheint!
@@ -211,10 +199,10 @@ HalunaThermalstadt_Ritual_Text_Pole
 Ein riesiger geschnitzter Totempfahl.\pDie Insulaner haben Blumenkränze und Muscheln davor niedergelegt.
 
 HalunaThermalstadt_Ritual_Text_Captain
-Willkommen! Ich bin Captain KIANA.\pHier am LAVA-ALTAR beginnt die INSELPRÜFUNG von Thermalstadt!\pBesiege zuerst meine drei Glutwächter.\pEntzünde dann die beiden Tiki-Fackeln auf dem Platz. Ihr Feuer ruft das TOTEM!
+Willkommen! Ich bin Captain KIANA.\pHier am LAVA-ALTAR beginnt die INSELPRÜFUNG von Thermalstadt!\pBesiege zuerst meine drei Glutwächter.\pMeistere dann die Aufgabe dieses Ortes. Erst das ruft das TOTEM!
 
 HalunaThermalstadt_Ritual_Text_CaptainTorches
-Du hast alle drei Glutwächter besiegt!\pEntzünde jetzt die beiden Tiki-Fackeln. Das TOTEM-POKéMON erscheint dann auf dem Mosaik.\pVorsicht: Eine Aura stärkt seine SP. VERT!\pUnd fliehen kannst du nicht!
+Du hast alle drei Glutwächter besiegt!\pJetzt kommt die Aufgabe dieses Ortes. Meisterst du sie, erscheint das TOTEM-POKéMON auf dem Mosaik.\pVorsicht: Eine Aura stärkt seine SP. VERT!\pUnd fliehen kannst du nicht!
 
 HalunaThermalstadt_Ritual_Text_CaptainKing
 Der LAVA-ALTAR hat dich angenommen!\pGeh jetzt in die Arena von Thermalstadt.\pDort wartet Inselkönig HELIOS auf dich. Zeit für die GROSSE PRÜFUNG!
@@ -225,14 +213,8 @@ Du hast auch HELIOS besiegt! Die Fackeln werden immer für dich brennen.
 HalunaThermalstadt_Ritual_Text_TorchCold
 Eine kalte Tiki-Fackel.\pSie brennt nur für jemanden, der alle drei Glutwächter besiegt hat.
 
-HalunaThermalstadt_Ritual_Text_TorchLit
-{PLAYER} entzündet die Tiki-Fackel!
-
-HalunaThermalstadt_Ritual_Text_TorchBurning
-Die Tiki-Fackel brennt hell.
-
 HalunaThermalstadt_Ritual_Text_TotemAwakens
-Beide Fackeln brennen...\pAuf dem Mosaik regt sich etwas!
+Alle Fackeln brennen...\pAuf dem Mosaik regt sich etwas!
 
 HalunaThermalstadt_Ritual_Text_TotemAppears
 Giftiger Dampf steigt auf...\pDas TOTEM-POKéMON erscheint!
@@ -298,10 +280,10 @@ HalunaFallhoehe_Ritual_Text_Pole
 Ein riesiger geschnitzter Totempfahl.\pDie Insulaner haben Blumenkränze und Muscheln davor niedergelegt.
 
 HalunaFallhoehe_Ritual_Text_Captain
-Willkommen! Ich bin Captain AURO.\pHier auf den WINDTERRASSEN beginnt die INSELPRÜFUNG von Fallhöhe!\pBesiege zuerst meine drei Windreiter.\pEntzünde dann die beiden Tiki-Fackeln auf dem Platz. Ihr Feuer ruft das TOTEM!
+Willkommen! Ich bin Captain AURO.\pHier auf den WINDTERRASSEN beginnt die INSELPRÜFUNG von Fallhöhe!\pBesiege zuerst meine drei Windreiter.\pMeistere dann die Aufgabe dieses Ortes. Erst das ruft das TOTEM!
 
 HalunaFallhoehe_Ritual_Text_CaptainTorches
-Du hast alle drei Windreiter besiegt!\pEntzünde jetzt die beiden Tiki-Fackeln. Das TOTEM-POKéMON erscheint dann auf dem Mosaik.\pVorsicht: Eine Aura stärkt seinen ANGR!\pUnd fliehen kannst du nicht!
+Du hast alle drei Windreiter besiegt!\pJetzt kommt die Aufgabe dieses Ortes. Meisterst du sie, erscheint das TOTEM-POKéMON auf dem Mosaik.\pVorsicht: Eine Aura stärkt seinen ANGR!\pUnd fliehen kannst du nicht!
 
 HalunaFallhoehe_Ritual_Text_CaptainKing
 Die WINDTERRASSEN haben dich angenommen!\pGeh jetzt in die Arena von Fallhöhe.\pDort wartet Inselkönig FALKO auf dich. Zeit für die GROSSE PRÜFUNG!
@@ -312,14 +294,8 @@ Du hast auch FALKO besiegt! Die Fackeln werden immer für dich brennen.
 HalunaFallhoehe_Ritual_Text_TorchCold
 Eine kalte Tiki-Fackel.\pSie brennt nur für jemanden, der alle drei Windreiter besiegt hat.
 
-HalunaFallhoehe_Ritual_Text_TorchLit
-{PLAYER} entzündet die Tiki-Fackel!
-
-HalunaFallhoehe_Ritual_Text_TorchBurning
-Die Tiki-Fackel brennt hell.
-
 HalunaFallhoehe_Ritual_Text_TotemAwakens
-Beide Fackeln brennen...\pAuf dem Mosaik regt sich etwas!
+Alle Fackeln brennen...\pAuf dem Mosaik regt sich etwas!
 
 HalunaFallhoehe_Ritual_Text_TotemAppears
 Ein Sturm fegt über den Altar...\pDas TOTEM-POKéMON erscheint!
@@ -385,10 +361,10 @@ HalunaLianendorf_Ritual_Text_Pole
 Ein riesiger geschnitzter Totempfahl.\pDie Insulaner haben Blumenkränze und Muscheln davor niedergelegt.
 
 HalunaLianendorf_Ritual_Text_Captain
-Willkommen! Ich bin Captain MAILE.\pHier auf der BLÜTENLICHTUNG beginnt die INSELPRÜFUNG von Lianendorf!\pBesiege zuerst meine drei Lianengärtner.\pEntzünde dann die beiden Tiki-Fackeln auf dem Platz. Ihr Feuer ruft das TOTEM!
+Willkommen! Ich bin Captain MAILE.\pHier auf der BLÜTENLICHTUNG beginnt die INSELPRÜFUNG von Lianendorf!\pBesiege zuerst meine drei Lianengärtner.\pMeistere dann die Aufgabe dieses Ortes. Erst das ruft das TOTEM!
 
 HalunaLianendorf_Ritual_Text_CaptainTorches
-Du hast alle drei Lianengärtner besiegt!\pEntzünde jetzt die beiden Tiki-Fackeln. Das TOTEM-POKéMON erscheint dann auf dem Mosaik.\pVorsicht: Eine Aura stärkt seinen ANGR und seine VERT!\pUnd fliehen kannst du nicht!
+Du hast alle drei Lianengärtner besiegt!\pJetzt kommt die Aufgabe dieses Ortes. Meisterst du sie, erscheint das TOTEM-POKéMON auf dem Mosaik.\pVorsicht: Eine Aura stärkt seinen ANGR und seine VERT!\pUnd fliehen kannst du nicht!
 
 HalunaLianendorf_Ritual_Text_CaptainKing
 Die BLÜTENLICHTUNG hat dich angenommen!\pGeh jetzt in die Arena von Lianendorf.\pDort wartet Inselkönigin FLORA auf dich. Zeit für die GROSSE PRÜFUNG!
@@ -399,14 +375,8 @@ Du hast auch FLORA besiegt! Die Fackeln werden immer für dich brennen.
 HalunaLianendorf_Ritual_Text_TorchCold
 Eine kalte Tiki-Fackel.\pSie brennt nur für jemanden, der alle drei Lianengärtner besiegt hat.
 
-HalunaLianendorf_Ritual_Text_TorchLit
-{PLAYER} entzündet die Tiki-Fackel!
-
-HalunaLianendorf_Ritual_Text_TorchBurning
-Die Tiki-Fackel brennt hell.
-
 HalunaLianendorf_Ritual_Text_TotemAwakens
-Beide Fackeln brennen...\pAuf dem Mosaik regt sich etwas!
+Alle Fackeln brennen...\pAuf dem Mosaik regt sich etwas!
 
 HalunaLianendorf_Ritual_Text_TotemAppears
 Blütenblätter wirbeln durch die Luft...\pDas TOTEM-POKéMON erscheint!
@@ -472,10 +442,10 @@ HalunaDuenenposten_Ritual_Text_Pole
 Ein riesiger geschnitzter Totempfahl.\pDie Insulaner haben Blumenkränze und Muscheln davor niedergelegt.
 
 HalunaDuenenposten_Ritual_Text_Captain
-Willkommen! Ich bin Captain KOA.\pHier im STEINKREIS beginnt die INSELPRÜFUNG von Dünenposten!\pBesiege zuerst meine drei Felshüter.\pEntzünde dann die beiden Tiki-Fackeln auf dem Platz. Ihr Feuer ruft das TOTEM!
+Willkommen! Ich bin Captain KOA.\pHier im STEINKREIS beginnt die INSELPRÜFUNG von Dünenposten!\pBesiege zuerst meine drei Felshüter.\pMeistere dann die Aufgabe dieses Ortes. Erst das ruft das TOTEM!
 
 HalunaDuenenposten_Ritual_Text_CaptainTorches
-Du hast alle drei Felshüter besiegt!\pEntzünde jetzt die beiden Tiki-Fackeln. Das TOTEM-POKéMON erscheint dann auf dem Mosaik.\pVorsicht: Eine Aura stärkt seine VERT!\pUnd fliehen kannst du nicht!
+Du hast alle drei Felshüter besiegt!\pJetzt kommt die Aufgabe dieses Ortes. Meisterst du sie, erscheint das TOTEM-POKéMON auf dem Mosaik.\pVorsicht: Eine Aura stärkt seine VERT!\pUnd fliehen kannst du nicht!
 
 HalunaDuenenposten_Ritual_Text_CaptainKing
 Der STEINKREIS hat dich angenommen!\pGeh jetzt in die Arena von Dünenposten.\pDort wartet Inselkönig ROCCO auf dich. Zeit für die GROSSE PRÜFUNG!
@@ -486,14 +456,8 @@ Du hast auch ROCCO besiegt! Die Fackeln werden immer für dich brennen.
 HalunaDuenenposten_Ritual_Text_TorchCold
 Eine kalte Tiki-Fackel.\pSie brennt nur für jemanden, der alle drei Felshüter besiegt hat.
 
-HalunaDuenenposten_Ritual_Text_TorchLit
-{PLAYER} entzündet die Tiki-Fackel!
-
-HalunaDuenenposten_Ritual_Text_TorchBurning
-Die Tiki-Fackel brennt hell.
-
 HalunaDuenenposten_Ritual_Text_TotemAwakens
-Beide Fackeln brennen...\pAuf dem Mosaik regt sich etwas!
+Alle Fackeln brennen...\pAuf dem Mosaik regt sich etwas!
 
 HalunaDuenenposten_Ritual_Text_TotemAppears
 Der Boden am Altar zittert...\pDas TOTEM-POKéMON erscheint!
@@ -559,10 +523,10 @@ HalunaSternhafen_Ritual_Text_Pole
 Ein riesiger geschnitzter Totempfahl.\pDie Insulaner haben Blumenkränze und Muscheln davor niedergelegt.
 
 HalunaSternhafen_Ritual_Text_Captain
-Willkommen! Ich bin Captain NOA.\pHier auf dem STERNENHÜGEL beginnt die INSELPRÜFUNG von Sternhafen!\pBesiege zuerst meine drei Sternengucker.\pEntzünde dann die beiden Tiki-Fackeln auf dem Platz. Ihr Feuer ruft das TOTEM!
+Willkommen! Ich bin Captain NOA.\pHier auf dem STERNENHÜGEL beginnt die INSELPRÜFUNG von Sternhafen!\pBesiege zuerst meine drei Sternengucker.\pMeistere dann die Aufgabe dieses Ortes. Erst das ruft das TOTEM!
 
 HalunaSternhafen_Ritual_Text_CaptainTorches
-Du hast alle drei Sternengucker besiegt!\pEntzünde jetzt die beiden Tiki-Fackeln. Das TOTEM-POKéMON erscheint dann auf dem Mosaik.\pVorsicht: Eine Aura stärkt seinen SP. ANGR und seine SP. VERT!\pUnd fliehen kannst du nicht!
+Du hast alle drei Sternengucker besiegt!\pJetzt kommt die Aufgabe dieses Ortes. Meisterst du sie, erscheint das TOTEM-POKéMON auf dem Mosaik.\pVorsicht: Eine Aura stärkt seinen SP. ANGR und seine SP. VERT!\pUnd fliehen kannst du nicht!
 
 HalunaSternhafen_Ritual_Text_CaptainKing
 Der STERNENHÜGEL hat dich angenommen!\pGeh jetzt in die Arena von Sternhafen.\pDort wartet Inselkönigin SELENE auf dich. Zeit für die GROSSE PRÜFUNG!
@@ -573,14 +537,8 @@ Du hast auch SELENE besiegt! Die Fackeln werden immer für dich brennen.
 HalunaSternhafen_Ritual_Text_TorchCold
 Eine kalte Tiki-Fackel.\pSie brennt nur für jemanden, der alle drei Sternengucker besiegt hat.
 
-HalunaSternhafen_Ritual_Text_TorchLit
-{PLAYER} entzündet die Tiki-Fackel!
-
-HalunaSternhafen_Ritual_Text_TorchBurning
-Die Tiki-Fackel brennt hell.
-
 HalunaSternhafen_Ritual_Text_TotemAwakens
-Beide Fackeln brennen...\pAuf dem Mosaik regt sich etwas!
+Alle Fackeln brennen...\pAuf dem Mosaik regt sich etwas!
 
 HalunaSternhafen_Ritual_Text_TotemAppears
 Die Sterne über dem Altar leuchten...\pDas TOTEM-POKéMON erscheint!
@@ -646,10 +604,10 @@ HalunaPerlendorf_Ritual_Text_Pole
 Ein riesiger geschnitzter Totempfahl.\pDie Insulaner haben Blumenkränze und Muscheln davor niedergelegt.
 
 HalunaPerlendorf_Ritual_Text_Captain
-Willkommen! Ich bin Captain LANI.\pHier in der PERLENGROTTE beginnt die INSELPRÜFUNG von Perlendorf!\pBesiege zuerst meine drei Perlentaucher.\pEntzünde dann die beiden Tiki-Fackeln auf dem Platz. Ihr Feuer ruft das TOTEM!
+Willkommen! Ich bin Captain LANI.\pHier in der PERLENGROTTE beginnt die INSELPRÜFUNG von Perlendorf!\pBesiege zuerst meine drei Perlentaucher.\pMeistere dann die Aufgabe dieses Ortes. Erst das ruft das TOTEM!
 
 HalunaPerlendorf_Ritual_Text_CaptainTorches
-Du hast alle drei Perlentaucher besiegt!\pEntzünde jetzt die beiden Tiki-Fackeln. Das TOTEM-POKéMON erscheint dann auf dem Mosaik.\pVorsicht: Eine Aura stärkt seinen ANGR, seine VERT und seine INIT!\pUnd fliehen kannst du nicht!
+Du hast alle drei Perlentaucher besiegt!\pJetzt kommt die Aufgabe dieses Ortes. Meisterst du sie, erscheint das TOTEM-POKéMON auf dem Mosaik.\pVorsicht: Eine Aura stärkt seine VERT, seine INIT und seinen SP. ANGR!\pUnd fliehen kannst du nicht!
 
 HalunaPerlendorf_Ritual_Text_CaptainKing
 Die PERLENGROTTE hat dich angenommen!\pGeh jetzt in die Arena von Perlendorf.\pDort wartet Inselkönigin PERLA auf dich. Zeit für die GROSSE PRÜFUNG!
@@ -660,17 +618,11 @@ Du hast auch PERLA besiegt! Die Fackeln werden immer für dich brennen.
 HalunaPerlendorf_Ritual_Text_TorchCold
 Eine kalte Tiki-Fackel.\pSie brennt nur für jemanden, der alle drei Perlentaucher besiegt hat.
 
-HalunaPerlendorf_Ritual_Text_TorchLit
-{PLAYER} entzündet die Tiki-Fackel!
-
-HalunaPerlendorf_Ritual_Text_TorchBurning
-Die Tiki-Fackel brennt hell.
-
 HalunaPerlendorf_Ritual_Text_TotemAwakens
-Beide Fackeln brennen...\pAuf dem Mosaik regt sich etwas!
+Alle Fackeln brennen...\pAuf dem Mosaik regt sich etwas!
 
 HalunaPerlendorf_Ritual_Text_TotemAppears
-Ein Schatten huscht vorbei...\pDas TOTEM-POKéMON erscheint!
+Etwas Riesiges gleitet durchs Wasser...\pDas TOTEM-POKéMON erscheint!
 
 HalunaPerlendorf_Ritual_Text_TrialCleared
 Das TOTEM-POKéMON zieht sich zurück.\pDu hast die INSELPRÜFUNG von Perlendorf bestanden!

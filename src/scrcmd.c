@@ -3081,6 +3081,12 @@ bool8 ScrCmd_warpwhitefade(struct ScriptContext *ctx)
     return TRUE;
 }
 
+// Haluna: the totem battles decide themselves if they are a double battle
+void SetScriptedWildDouble(bool32 isDouble)
+{
+    sIsScriptedWildDouble = isDouble;
+}
+
 void ScriptSetDoubleBattleFlag(struct ScriptContext *ctx)
 {
     Script_RequestEffects(SCREFF_V1);

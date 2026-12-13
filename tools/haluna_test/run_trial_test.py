@@ -21,6 +21,7 @@ Run from the repository root:  python3 tools/haluna_test/run_trial_test.py
 ("--scaling" keeps the level scaling on in the trial test: totems and kings at their real levels.)
 ("--difficulty easy" / "hard" plays the trial test on that difficulty, best with --scaling.)
 ("--pilot nuzlocke" checks the nuzlocke rules: healing, items, boxes, catching, whiteout.)
+("--pilot totem" fights all eight totems: helper, second phase, size and aura.)
 ("--pilot select" checks several items on SELECT: bag, field menu, full list.)
 ("--pilot balls" throws the four Haluna balls and checks the caught Pokemon are in them.)
 ("--pilot music" plays every piece of island_score.py; run that script first.)

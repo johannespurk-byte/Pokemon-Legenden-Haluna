@@ -5,6 +5,7 @@
 #include "battle_ai_record.h"
 #include "battle_controllers.h"
 #include "battle_message.h"
+#include "haluna_totem.h"
 #include "battle_setup.h"
 #include "battle_special.h"
 #include "battle_z_move.h"
@@ -91,6 +92,7 @@ static const u8 sText_OpponentMon1Appeared[] = _("{B_OPPONENT_MON1_NAME} appeare
 static const u8 sText_WildPkmnAppeared[] = _("You encountered a wild {B_OPPONENT_MON1_NAME}!\p");
 static const u8 sText_LegendaryPkmnAppeared[] = _("You encountered a wild {B_OPPONENT_MON1_NAME}!\p");
 static const u8 sText_WildPkmnAppearedPause[] = _("You encountered a wild {B_OPPONENT_MON1_NAME}!{PAUSE 127}");
+static const u8 sText_HalunaTotemAppeared[] = _("The TOTEM {B_OPPONENT_MON1_NAME} rises up before you!\p");
 static const u8 sText_TwoWildPkmnAppeared[] = _("Oh! A wild {B_OPPONENT_MON1_NAME} and {B_OPPONENT_MON2_NAME} appeared!\p");
 static const u8 sText_GhostAppearedCantId[] = _("The GHOST appeared!\pDarn!\nThe GHOST can't be ID'd!\p");
 static const u8 sText_TheGhostAppeared[] = _("The GHOST appeared!\p");
@@ -906,6 +908,9 @@ const u8 *const gBattleStringsTable[STRINGID_COUNT] =
     [STRINGID_LOSTSOMEOFITSHP]                      = COMPOUND_STRING("{B_ATK_NAME_WITH_PREFIX} lost some of its HP!"),
     [STRINGID_HALUNATROPICALSHOWER]                 = COMPOUND_STRING("A tropical rain shower sweeps across the island!"),
     [STRINGID_HALUNABOSSSURGE]                      = COMPOUND_STRING("{B_ATK_NAME_WITH_PREFIX} is filled with new strength! Its stats rose!"),
+    [STRINGID_HALUNATOTEMCALLS]                     = COMPOUND_STRING("{B_ATK_NAME_WITH_PREFIX} called out for its ally!"),
+    [STRINGID_HALUNATOTEMJOINS]                     = COMPOUND_STRING("{B_SCR_NAME_WITH_PREFIX} rushed over to help!"),
+    [STRINGID_HALUNATOTEMRAGE]                      = COMPOUND_STRING("{B_ATK_NAME_WITH_PREFIX} flew into a rage! Its aura blazes red!"),
     [STRINGID_BELCHCANTUSE]                         = COMPOUND_STRING("{B_ATK_NAME_WITH_PREFIX} hasn't eaten any held Berries, so it can't possibly belch!\p"),
 };
 
@@ -2513,6 +2518,8 @@ void BufferStringBattle(enum StringID stringID, enum BattlerId battler)
                 stringPtr = sText_TheGhostAppeared;
             else if (gBattleTypeFlags & BATTLE_TYPE_LEGENDARY)
                 stringPtr = sText_LegendaryPkmnAppeared;
+            else if (HalunaTotem_IsTrial())
+                stringPtr = sText_HalunaTotemAppeared;
             else if (IsDoubleBattle() && IsValidForBattle(GetBattlerMon(GetBattlerAtPosition(B_POSITION_OPPONENT_RIGHT))))
                 stringPtr = sText_TwoWildPkmnAppeared;
             else if (gBattleTypeFlags & BATTLE_TYPE_CATCH_TUTORIAL)

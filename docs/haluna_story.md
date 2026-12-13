@@ -407,23 +407,23 @@ Die früheren Sprechlaute (Plappern beim Text) und die Option „STIMMEN“ sind
 
 ## Prüfungsorte der Inseln
 
-Die Inselprüfungen mit Captain, drei Prüfungs-Trainern, Tiki-Fackeln und Totem-Pokémon finden nicht mehr in den Arenen statt. Jede hat einen eigenen Ort auf der Insel (`tools/haluna_map/ritual_sites.py`, Karten `Haluna<Ort>_Ritual`). Zwei Tiki-Statuen markieren den Eingang.
+Die Inselprüfungen mit Captain, drei Prüfungs-Trainern, einer eigenen Aufgabe und Totem-Pokémon finden nicht mehr in den Arenen statt. Jede hat einen eigenen Ort auf der Insel (`tools/haluna_map/ritual_sites.py`, Karten `Haluna<Ort>_Ritual`). Zwei Tiki-Statuen markieren den Eingang.
 
 | Prüfung | Ort | Eingang | Totem (Mindestlevel) |
 |---|---|---|---|
-| Palmenhain | Lagune der Wellen | Route 1, Westen | Aranestro (13) |
-| Aschental | Aschenlichtung | Route 3, Süden | Colossand (19) |
-| Thermalstadt | Lava-Altar | Glutkrater, Osten | Amfira (25) |
-| Fallhöhe | Windterrassen | Fallhöhe, Süden | Washakwil (31) |
-| Lianendorf | Blütenlichtung | Route 5, Dschungel | Mantidea (37) |
-| Dünenposten | Steinkreis | Route 7, Süden | Humanolith (43) |
-| Sternhafen | Sternenhügel | Sternhafen, Westen | Guardevoir (49) |
-| Perlendorf | Perlengrotte | Mondgrotte, Westen | Mimigma (54) |
+| Palmenhain | Lagune der Wellen | Route 1, Westen | Kappalores (13) |
+| Aschental | Aschenlichtung | Route 3, Süden | Lepumentas (19) |
+| Thermalstadt | Lava-Altar | Glutkrater, Osten | Hundemon (25) |
+| Fallhöhe | Windterrassen | Fallhöhe, Süden | Krarmor (31) |
+| Lianendorf | Blütenlichtung | Route 5, Dschungel | Sarzenia (37) |
+| Dünenposten | Steinkreis | Route 7, Süden | Brockoloss (43) |
+| Sternhafen | Sternenhügel | Sternhafen, Westen | Morbitesse (49) |
+| Perlendorf | Perlengrotte | Mondgrotte, Westen | Milotic (54) |
 
 So läuft eine Prüfung ab:
 
 1. Am Prüfungsort mit dem Captain sprechen und seine drei Trainer besiegen.
-2. Beide Tiki-Fackeln auf dem Platz entzünden (A vor der Fackel). Vorher bleiben sie kalt.
+2. Die Aufgabe des Ortes lösen (siehe „Die acht Aufgaben“). Vorher bleiben die Tiki-Fackeln kalt.
 3. Das Totem-Pokémon erscheint auf dem Mosaik. Nach dem Sieg ist die Inselprüfung bestanden.
 4. In der Arena der Stadt wartet jetzt König oder Königin zur Großen Prüfung. Dafür gibt es das Siegel.
 
@@ -437,6 +437,37 @@ So läuft eine Prüfung ab:
 
 ![Prüfungsorte im Spiel: Eingangstor und Totem](haluna_pruefungsorte_spiel.png)
 
+### Die acht Aufgaben
+
+Jeder Prüfungsort stellt eine eigene Aufgabe. Vier sind Fackelrätsel, vier haben mit Fackeln nichts zu tun. Der Captain und der Totempfahl erklären die Regel.
+
+| Prüfung | Aufgabe | So geht es |
+|---|---|---|
+| Palmenhain | Reihenfolge | Vier Fackeln in der Reihenfolge der Welle entzünden. Eine falsche Fackel löscht alle. |
+| Aschental | Ascheregen | Fünf Fackeln auf der ganzen Lichtung. Ab der ersten Flamme bleiben 38 Schritte für die übrigen. |
+| Thermalstadt | Feuerring | Fünf Fackeln im Ring. Jede schaltet auch ihre beiden Nachbarn um. Alle müssen brennen. |
+| Fallhöhe | Böen | Sechs Fackeln. Jede neue Flamme löscht die Nachbarfackel in Windrichtung. Der Wind dreht jedes Mal: Osten, Süden, Westen, Norden. |
+| Lianendorf | Sonnennektar | In drei von 16 Blumen steckt Nektar. Je näher, desto stärker der Duft. Nach 8 falschen Blumen wandert er weiter. |
+| Dünenposten | Felsen | Drei Felsen auf drei Steinplatten schieben. |
+| Sternhafen | Sternenpfad | Jeden Stern genau einmal betreten, bis das Sternbild leuchtet. Drei Sternbilder nacheinander. |
+| Perlendorf | Perlenpaare | Acht Perlen zeigen vier Pokémon-Paare. Nach 6 Fehlern tauschen alle die Plätze. |
+
+- Am Totempfahl lässt sich die Aufgabe jederzeit neu beginnen. Auch Verlassen des Ortes setzt sie zurück.
+- Eine gelöste Aufgabe bleibt gelöst. Wer gegen das Totem verliert, trifft es beim nächsten Besuch gleich wieder an.
+- In den Aufgaben 5 bis 8 entzünden sich die beiden Fackeln am Ende von selbst.
+- Der Schwierigkeitsgrad ändert den Spielraum:
+
+| Grenze | Leicht | Normal | Schwer |
+|---|---|---|---|
+| Aschental: Schritte | 50 | 38 | 35 |
+| Lianendorf: falsche Blumen | 10 | 8 | 6 |
+| Perlendorf: Fehler | 7 | 6 | 5 |
+
+- Lösungen: Palmenhain vorn links, hinten rechts, vorn rechts, hinten links. Dünenposten braucht mindestens 18 Schübe. Thermalstadt ist immer mit drei Berührungen lösbar. Die Sternbilder beginnen auch unten rechts oder links, nicht nur oben.
+- Technik: Orte, Texte und Grenzen stehen in `tools/haluna_map/rites.py`, die Regeln in `src/haluna_rites.c`, die Skripte in `data/scripts/haluna_rites.inc`. `VAR_HALUNA_RITES` merkt sich gelöste Aufgaben.
+
+![Die acht Aufgaben im Spiel](haluna_aufgaben.png)
+
 ### Sternhafen aufgeräumt
 
 Am Ostrand von Sternhafen waren Gebäude und Boote zerstückelt, weil dort schon das Tileset von Route 8 gilt. Hafenhalle, Arena, Marktzelte und Segelboote stehen jetzt weiter westlich. Im Osten liegt ein kleiner Strand, von dem man nach Route 8 surft.
@@ -445,19 +476,25 @@ Am Ostrand von Sternhafen waren Gebäude und Boote zerstückelt, weil dort schon
 
 | Insel | Totem | Zuschlag | Aura | Item des Totems | König/-in über dem Levellimit |
 |---|---|---|---|---|---|
-| 1 Palmenhain | Aranestro | – | VERT +1, SP. VERT +1 | Sinelbeere | – |
-| 2 Aschental | Colossand | +1 | VERT +1 | Tsitrubeere | +1 |
-| 3 Thermalstadt | Amfira | +1 | SP. VERT +2 | Tsitrubeere | +1 |
-| 4 Fallhöhe | Washakwil | +2 | ANGR +2 | Tsitrubeere | +2 |
-| 5 Lianendorf | Mantidea | +2 | ANGR +2, VERT +2 | Überreste | +2 |
-| 6 Dünenposten | Humanolith | +2 | VERT +2 | Schwächenschutz | +2 |
-| 7 Sternhafen | Guardevoir | +3 | SP. ANGR +2, SP. VERT +2 | Überreste | +3 |
-| 8 Perlendorf | Mimigma | +3 | ANGR, VERT, INIT je +1 | Leben-Orb | +3 |
+| 1 Palmenhain | Kappalores | – | VERT +1, SP. VERT +1 | Sinelbeere | – |
+| 2 Aschental | Lepumentas | +1 | VERT +1 | Tsitrubeere | +1 |
+| 3 Thermalstadt | Hundemon | +1 | SP. VERT +2 | Tsitrubeere | +1 |
+| 4 Fallhöhe | Krarmor | +2 | ANGR +2 | Tsitrubeere | +2 |
+| 5 Lianendorf | Sarzenia | +2 | ANGR +2, VERT +2 | Überreste | +2 |
+| 6 Dünenposten | Brockoloss | +2 | VERT +2 | Schwächenschutz | +2 |
+| 7 Sternhafen | Morbitesse | +3 | SP. ANGR +2, SP. VERT +2 | Überreste | +3 |
+| 8 Perlendorf | Milotic | +3 | VERT, INIT, SP. ANGR je +1 | Leben-Orb | +3 |
 
 - **Totems** (`src/haluna_totem.c`): vier ausgewählte Attacken, ein Item, perfekte IVs und KP-EVs, die mit jeder Insel wachsen. Sie wählen ihre Attacken wie ein Trainer statt zufällig.
+- **Größe und Aura:** Im Kampf ist das Totem ein Viertel größer als normal und hat eine leuchtende, pulsierende Aura.
+- **Helfer:** Nach der ersten Runde ruft das Totem einen Helfer. Es sind Pokémon aus Haluna, drei Level unter dem Totem: Surfli, Sandoli, Skraiti, Donnerfalk, Hulala, Duenkrab, Honustar, Rochvolt (in der Reihenfolge der Inseln). Deshalb ist der Kampf von Anfang an ein Doppelkampf. Wer nur ein kampffähiges Pokémon hat, kämpft ohne Helfer gegen das Totem.
+- **Zweite Phase:** Hat das Totem am Ende einer Runde höchstens die halben KP, gerät es einmal in Rage. Statusprobleme und gesenkte Werte verschwinden. Auf Leicht steigt INIT, auf Normal dazu ANGR und SP. ANGR, auf Schwer auch VERT und SP. VERT. Die Aura lodert dann rot. Wer das Totem vorher in einem Zug besiegt, überspringt diese Phase.
 - **Könige und Königinnen** (`tools/haluna_gyms/trainers.py`): Alle sechs Pokémon tragen ein Item, haben perfekte IVs und mit jeder Insel mehr EVs. Ab der vierten Insel haben sie drei statt zwei Heilitems.
 - **Prüfungstrainer:** ab der dritten Insel vier statt drei Pokémon, höhere IVs, eine bessere KI und eine Beere beim letzten Pokémon.
 - Test mit echten Leveln: `python3 tools/haluna_test/run_trial_test.py --scaling`
+- Test der Totem-Kämpfe (Helfer, zweite Phase, Bilder): `python3 tools/haluna_test/run_trial_test.py --pilot totem`
+
+![Totem-Kämpfe: Helfer gerufen und zweite Phase](haluna_totems.png)
 
 ## Schwierigkeitsgrad
 
@@ -545,7 +582,7 @@ Die beiden Tiki-Fackeln neben dem Podest sind Deko: Sie brennen, sobald die Inse
 - Feste Plätze: König/Königin (6,2), Helferfigur (4,18), Eingang (6,19)/(7,19).
 - `build_maps.py` ruft `island_arenas.apply()` für jede Arena auf. Beim Erzeugen prüft das Skript, dass alle Figuren vom Eingang aus erreichbar sind.
 - Die Layout-Nummern stehen im Spielstand. `build_maps.py` behält deshalb die Reihenfolge in `data/layouts/layouts.json` bei und hängt neue Layouts hinten an.
-- Test: `python3 tools/haluna_test/run_trial_test.py` spielt alle acht Prüfungen durch: Arena zu früh, Weg zum Prüfungsort, Captain, Fackel zu früh, drei Trainer, Fackeln, Totem, Rückweg, König oder Königin, Siegel.
+- Test: `python3 tools/haluna_test/run_trial_test.py` spielt alle acht Prüfungen durch: Arena zu früh, Weg zum Prüfungsort, Captain, Fackel zu früh, drei Trainer, die Aufgabe (mit einem absichtlichen Fehler), Totem, Rückweg, König oder Königin, Siegel.
 
 ![Arenen](haluna_arenen.png)
 
@@ -569,7 +606,7 @@ Die Spezialitäten der Inselstände (Bälle, Steine, Beeren) bleiben wie bisher.
 
 ## Mega-Entwicklung
 
-Den Mega-Ring gibt es nach dem 4. Siegel (Fallhöhe). Alle 37 Mega-fähigen Arten, die man in Haluna bekommen kann, haben ihren Mega-Stein (`tools/haluna_map/gimmicks.py`). Neu ist Garchompit Z im Wächterschrein. Er liegt auf der letzten Karte, damit sich die Item-Flags der anderen Karten nicht verschieben. Guardevoir ist nur Herrscher-Pokémon in Sternhafen und nicht fangbar, deshalb gibt es kein Guardevoirnit.
+Den Mega-Ring gibt es nach dem 4. Siegel (Fallhöhe). Alle 37 Mega-fähigen Arten, die man in Haluna bekommen kann, haben ihren Mega-Stein (`tools/haluna_map/gimmicks.py`). Neu ist Garchompit Z im Wächterschrein. Er liegt auf der letzten Karte, damit sich die Item-Flags der anderen Karten nicht verschieben. Guardevoir ist nicht fangbar, deshalb gibt es kein Guardevoirnit.
 
 ## Bett im Pokémon-Center (Tag und Nacht)
 

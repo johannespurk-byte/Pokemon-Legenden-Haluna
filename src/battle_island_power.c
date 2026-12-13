@@ -121,7 +121,15 @@ static void SpriteCB_Gauge(struct Sprite *sprite)
     enum BattleSide side = sprite->sSide;
     enum BattlerId battler = FirstBattlerOfSide(side);
     struct Sprite *box = &gSprites[gHealthboxSpriteIds[battler]];
+    s32 offset = -14;
     u32 frame;
+
+    // two opponents: below the lower healthbox, so the gauge does not cover the second name
+    if (side == B_SIDE_OPPONENT && IsDoubleBattle() && IsBattlerAlive(B_BATTLER_3) && !gSprites[gHealthboxSpriteIds[B_BATTLER_3]].invisible)
+    {
+        box = &gSprites[gHealthboxSpriteIds[B_BATTLER_3]];
+        offset = 8;
+    }
 
     // follow the healthbox (it slides in and hides during move animations)
     sprite->invisible = box->invisible;
@@ -132,7 +140,7 @@ static void SpriteCB_Gauge(struct Sprite *sprite)
     }
     else
     {
-        sprite->x = box->x - 14;
+        sprite->x = box->x + offset;
         sprite->y = box->y + 15;
     }
     sprite->x2 = box->x2;

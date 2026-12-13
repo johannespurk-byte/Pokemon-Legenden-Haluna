@@ -4,9 +4,10 @@ HalunaLianendorf_Ritual_MapScripts::
 	map_script MAP_SCRIPT_ON_WARP_INTO_MAP_TABLE, HalunaLianendorf_Ritual_OnWarp
 	.byte 0
 
-@ the totem Pokemon hides until both torches burn (again after a lost or interrupted battle)
+@ the totem Pokemon hides until the task of the site is done (tools/haluna_map/rites.py)
 HalunaLianendorf_Ritual_OnTransition:
 	setflag FLAG_TEMP_13
+	callnative HalunaRite_OnTransition
 	end
 
 HalunaLianendorf_Ritual_OnWarp:
@@ -19,21 +20,8 @@ HalunaLianendorf_Ritual_OnWarpFaceAltar:
 	end
 
 HalunaLianendorf_Ritual_OnLoad:
-	call_if_set FLAG_HALUNA_TRIAL_5, HalunaLianendorf_Ritual_EventScript_LightLeft
-	call_if_set FLAG_HALUNA_TRIAL_5, HalunaLianendorf_Ritual_EventScript_LightRight
-	call_if_set FLAG_TEMP_11, HalunaLianendorf_Ritual_EventScript_LightLeft
-	call_if_set FLAG_TEMP_12, HalunaLianendorf_Ritual_EventScript_LightRight
+	callnative HalunaRite_OnLoad
 	end
-
-HalunaLianendorf_Ritual_EventScript_LightLeft::
-	setmetatile 6, 7, 816, TRUE
-	setmetatile 6, 8, 817, TRUE
-	return
-
-HalunaLianendorf_Ritual_EventScript_LightRight::
-	setmetatile 14, 7, 816, TRUE
-	setmetatile 14, 8, 817, TRUE
-	return
 
 @ ---- the way in (from MAP_HALUNA_ROUTE_5) and out ----
 HalunaLianendorf_Ritual_EventScript_Enter::
@@ -57,6 +45,19 @@ HalunaLianendorf_Ritual_EventScript_Sign::
 	end
 
 HalunaLianendorf_Ritual_EventScript_Pole::
+	goto_if_set FLAG_HALUNA_TRIAL_5, HalunaLianendorf_Ritual_EventScript_PoleLook
+	goto_if_not_defeated TRAINER_SHAWN, HalunaLianendorf_Ritual_EventScript_PoleLook
+	goto_if_not_defeated TRAINER_VIVIAN, HalunaLianendorf_Ritual_EventScript_PoleLook
+	goto_if_not_defeated TRAINER_BEN, HalunaLianendorf_Ritual_EventScript_PoleLook
+	lockall
+	specialvar VAR_RESULT, HalunaRite_IsSolved
+	goto_if_eq VAR_RESULT, TRUE, HalunaRites_EventScript_Waiting
+	special HalunaRite_BufferLimit
+	msgbox HalunaLianendorf_Ritual_Text_Rule, MSGBOX_DEFAULT
+	goto HalunaRites_EventScript_AskReset
+	end
+
+HalunaLianendorf_Ritual_EventScript_PoleLook::
 	msgbox HalunaLianendorf_Ritual_Text_Pole, MSGBOX_SIGN
 	end
 
@@ -69,7 +70,16 @@ HalunaLianendorf_Ritual_EventScript_Captain::
 	goto_if_not_defeated TRAINER_SHAWN, HalunaLianendorf_Ritual_EventScript_CaptainStart
 	goto_if_not_defeated TRAINER_VIVIAN, HalunaLianendorf_Ritual_EventScript_CaptainStart
 	goto_if_not_defeated TRAINER_BEN, HalunaLianendorf_Ritual_EventScript_CaptainStart
+	specialvar VAR_RESULT, HalunaRite_IsSolved
+	goto_if_eq VAR_RESULT, TRUE, HalunaLianendorf_Ritual_EventScript_CaptainTotem
 	msgbox HalunaLianendorf_Ritual_Text_CaptainTorches, MSGBOX_DEFAULT
+	special HalunaRite_BufferLimit
+	msgbox HalunaLianendorf_Ritual_Text_Rule, MSGBOX_DEFAULT
+	release
+	end
+
+HalunaLianendorf_Ritual_EventScript_CaptainTotem::
+	msgbox HalunaRites_Text_Waiting, MSGBOX_DEFAULT
 	release
 	end
 
@@ -88,58 +98,130 @@ HalunaLianendorf_Ritual_EventScript_CaptainAfter::
 	release
 	end
 
-@ ---- the tiki torches: both lit -> the totem Pokemon appears on the mosaic ----
-HalunaLianendorf_Ritual_EventScript_TorchLeft::
+@ ---- the task of this site (src/haluna_rites.c, data/scripts/haluna_rites.inc) ----
+HalunaLianendorf_Ritual_EventScript_Torch0::
+	setvar VAR_0x8004, 0
+	goto HalunaLianendorf_Ritual_EventScript_Torch
+	end
+
+HalunaLianendorf_Ritual_EventScript_Torch1::
+	setvar VAR_0x8004, 1
+	goto HalunaLianendorf_Ritual_EventScript_Torch
+	end
+
+HalunaLianendorf_Ritual_EventScript_Torch::
 	lockall
-	goto_if_set FLAG_TEMP_11, HalunaLianendorf_Ritual_EventScript_TorchBurning
-	goto_if_set FLAG_HALUNA_TRIAL_5, HalunaLianendorf_Ritual_EventScript_TorchBurning
+	goto_if_set FLAG_HALUNA_TRIAL_5, HalunaRites_EventScript_Burning
 	goto_if_not_defeated TRAINER_SHAWN, HalunaLianendorf_Ritual_EventScript_TorchCold
 	goto_if_not_defeated TRAINER_VIVIAN, HalunaLianendorf_Ritual_EventScript_TorchCold
 	goto_if_not_defeated TRAINER_BEN, HalunaLianendorf_Ritual_EventScript_TorchCold
-	setflag FLAG_TEMP_11
-	playse SE_M_FLAME_WHEEL
-	call HalunaLianendorf_Ritual_EventScript_LightLeft
-	special DrawWholeMapView
-	waitse
-	msgbox HalunaLianendorf_Ritual_Text_TorchLit, MSGBOX_DEFAULT
-	goto HalunaLianendorf_Ritual_EventScript_TorchCheck
+	goto HalunaRites_EventScript_Torch
 	end
 
-HalunaLianendorf_Ritual_EventScript_TorchRight::
+HalunaLianendorf_Ritual_EventScript_TorchCold::
+	msgbox HalunaLianendorf_Ritual_Text_TorchCold, MSGBOX_DEFAULT
+	releaseall
+	end
+
+HalunaLianendorf_Ritual_EventScript_Spot0::
+	setvar VAR_0x8004, 0
+	goto HalunaLianendorf_Ritual_EventScript_Spot
+	end
+
+HalunaLianendorf_Ritual_EventScript_Spot1::
+	setvar VAR_0x8004, 1
+	goto HalunaLianendorf_Ritual_EventScript_Spot
+	end
+
+HalunaLianendorf_Ritual_EventScript_Spot2::
+	setvar VAR_0x8004, 2
+	goto HalunaLianendorf_Ritual_EventScript_Spot
+	end
+
+HalunaLianendorf_Ritual_EventScript_Spot3::
+	setvar VAR_0x8004, 3
+	goto HalunaLianendorf_Ritual_EventScript_Spot
+	end
+
+HalunaLianendorf_Ritual_EventScript_Spot4::
+	setvar VAR_0x8004, 4
+	goto HalunaLianendorf_Ritual_EventScript_Spot
+	end
+
+HalunaLianendorf_Ritual_EventScript_Spot5::
+	setvar VAR_0x8004, 5
+	goto HalunaLianendorf_Ritual_EventScript_Spot
+	end
+
+HalunaLianendorf_Ritual_EventScript_Spot6::
+	setvar VAR_0x8004, 6
+	goto HalunaLianendorf_Ritual_EventScript_Spot
+	end
+
+HalunaLianendorf_Ritual_EventScript_Spot7::
+	setvar VAR_0x8004, 7
+	goto HalunaLianendorf_Ritual_EventScript_Spot
+	end
+
+HalunaLianendorf_Ritual_EventScript_Spot8::
+	setvar VAR_0x8004, 8
+	goto HalunaLianendorf_Ritual_EventScript_Spot
+	end
+
+HalunaLianendorf_Ritual_EventScript_Spot9::
+	setvar VAR_0x8004, 9
+	goto HalunaLianendorf_Ritual_EventScript_Spot
+	end
+
+HalunaLianendorf_Ritual_EventScript_Spot10::
+	setvar VAR_0x8004, 10
+	goto HalunaLianendorf_Ritual_EventScript_Spot
+	end
+
+HalunaLianendorf_Ritual_EventScript_Spot11::
+	setvar VAR_0x8004, 11
+	goto HalunaLianendorf_Ritual_EventScript_Spot
+	end
+
+HalunaLianendorf_Ritual_EventScript_Spot12::
+	setvar VAR_0x8004, 12
+	goto HalunaLianendorf_Ritual_EventScript_Spot
+	end
+
+HalunaLianendorf_Ritual_EventScript_Spot13::
+	setvar VAR_0x8004, 13
+	goto HalunaLianendorf_Ritual_EventScript_Spot
+	end
+
+HalunaLianendorf_Ritual_EventScript_Spot14::
+	setvar VAR_0x8004, 14
+	goto HalunaLianendorf_Ritual_EventScript_Spot
+	end
+
+HalunaLianendorf_Ritual_EventScript_Spot15::
+	setvar VAR_0x8004, 15
+	goto HalunaLianendorf_Ritual_EventScript_Spot
+	end
+
+HalunaLianendorf_Ritual_EventScript_Spot::
 	lockall
-	goto_if_set FLAG_TEMP_12, HalunaLianendorf_Ritual_EventScript_TorchBurning
-	goto_if_set FLAG_HALUNA_TRIAL_5, HalunaLianendorf_Ritual_EventScript_TorchBurning
-	goto_if_not_defeated TRAINER_SHAWN, HalunaLianendorf_Ritual_EventScript_TorchCold
-	goto_if_not_defeated TRAINER_VIVIAN, HalunaLianendorf_Ritual_EventScript_TorchCold
-	goto_if_not_defeated TRAINER_BEN, HalunaLianendorf_Ritual_EventScript_TorchCold
-	setflag FLAG_TEMP_12
-	playse SE_M_FLAME_WHEEL
-	call HalunaLianendorf_Ritual_EventScript_LightRight
-	special DrawWholeMapView
-	waitse
-	msgbox HalunaLianendorf_Ritual_Text_TorchLit, MSGBOX_DEFAULT
-	goto HalunaLianendorf_Ritual_EventScript_TorchCheck
+	goto_if_set FLAG_HALUNA_TRIAL_5, HalunaRites_EventScript_ScentLook
+	goto_if_not_defeated TRAINER_SHAWN, HalunaRites_EventScript_ScentLook
+	goto_if_not_defeated TRAINER_VIVIAN, HalunaRites_EventScript_ScentLook
+	goto_if_not_defeated TRAINER_BEN, HalunaRites_EventScript_ScentLook
+	goto HalunaRites_EventScript_Scent
 	end
 
-HalunaLianendorf_Ritual_EventScript_TorchCheck::
-	goto_if_unset FLAG_TEMP_11, HalunaLianendorf_Ritual_EventScript_TorchDone
-	goto_if_unset FLAG_TEMP_12, HalunaLianendorf_Ritual_EventScript_TorchDone
+HalunaLianendorf_Ritual_EventScript_RiteDone::
+	lockall
+	waitse
+	playse SE_M_FLAME_WHEEL
+	waitse
 	msgbox HalunaLianendorf_Ritual_Text_TotemAwakens, MSGBOX_DEFAULT
 	clearflag FLAG_TEMP_13
 	addobject LOCALID_HALUNALIANENDORF_RITUAL_TOTEM
 	playse SE_M_DETECT
 	waitse
-HalunaLianendorf_Ritual_EventScript_TorchDone::
-	releaseall
-	end
-
-HalunaLianendorf_Ritual_EventScript_TorchBurning::
-	msgbox HalunaLianendorf_Ritual_Text_TorchBurning, MSGBOX_DEFAULT
-	releaseall
-	end
-
-HalunaLianendorf_Ritual_EventScript_TorchCold::
-	msgbox HalunaLianendorf_Ritual_Text_TorchCold, MSGBOX_DEFAULT
 	releaseall
 	end
 
@@ -148,12 +230,12 @@ HalunaLianendorf_Ritual_EventScript_Totem::
 	lock
 	msgbox HalunaLianendorf_Ritual_Text_TotemAppears, MSGBOX_DEFAULT
 	waitse
-	playmoncry SPECIES_LURANTIS, CRY_MODE_ENCOUNTER
+	playmoncry SPECIES_VICTREEBEL, CRY_MODE_ENCOUNTER
 	delay 40
 	waitmoncry
 	setflag FLAG_HALUNA_TOTEM_BATTLE
 	settotemboost B_POSITION_OPPONENT_LEFT, 2, 2, 0, 0, 0
-	setwildbattle SPECIES_LURANTIS, 37
+	setwildbattle SPECIES_VICTREEBEL, 37
 	setvar VAR_0x8004, 5
 	special HalunaSetUpTotem
 	setflag FLAG_SYS_CTRL_OBJ_DELETE
@@ -239,14 +321,14 @@ HalunaLianendorf_Ritual_Text_Captain:
 	.string "ISLAND TRIAL of Vineville begins!\p"
 	.string "First, defeat my three\n"
 	.string "Vine Gardeners.\p"
-	.string "Then light both tiki torches on the\n"
-	.string "plaza. Their fire calls the TOTEM!$"
+	.string "Then master the task of this place.\n"
+	.string "Only that calls the TOTEM!$"
 
 HalunaLianendorf_Ritual_Text_CaptainTorches:
 	.string "You beat all three Vine Gardeners!\p"
-	.string "Now light the two tiki torches.\n"
-	.string "The TOTEM POKéMON will appear\l"
-	.string "on the mosaic.\p"
+	.string "Now comes the task of this place.\n"
+	.string "If you master it, the TOTEM POKéMON\l"
+	.string "will appear on the mosaic.\p"
 	.string "Careful: an aura boosts its\n"
 	.string "ATK and DEF!\p"
 	.string "And you can't run away from it!$"
@@ -269,14 +351,17 @@ HalunaLianendorf_Ritual_Text_TorchCold:
 	.string "defeated all three\l"
 	.string "Vine Gardeners.$"
 
-HalunaLianendorf_Ritual_Text_TorchLit:
-	.string "{PLAYER} lit the tiki torch!$"
-
-HalunaLianendorf_Ritual_Text_TorchBurning:
-	.string "The tiki torch burns brightly.$"
+HalunaLianendorf_Ritual_Text_Rule:
+	.string "The TOTEM loves the rare SUN NECTAR.\p"
+	.string "Three flowers on this glade hide a\n"
+	.string "drop of it.\p"
+	.string "Smell the flowers: the closer you\n"
+	.string "are, the stronger the scent.\p"
+	.string "But after {STR_VAR_1} wrong flowers the wind\n"
+	.string "carries it somewhere else!$"
 
 HalunaLianendorf_Ritual_Text_TotemAwakens:
-	.string "Both torches are burning…\p"
+	.string "All the torches are burning…\p"
 	.string "Something stirs on the mosaic!$"
 
 HalunaLianendorf_Ritual_Text_TotemAppears:

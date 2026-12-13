@@ -21,6 +21,7 @@ hands over the seal. The art comes from ritual_art.py.
 import os
 import re
 
+import rites
 import ritual_art
 
 ROOT = ritual_art.ROOT
@@ -28,7 +29,7 @@ W, H = 21, 27                            # every site; the gate is at the bottom
 OUTLOOK = 4                              # rows below the way out, only to look at
 CX = 10
 TOTEM = (CX, 6)                          # on the mosaic
-TORCHES = [(6, 8), (14, 8)]              # lower half, read from below
+TORCHES = [(6, 8), (14, 8)]              # as in the arena; every site has its own ones (rites.py)
 STATUES = [(7, 4), (13, 4)]              # beside the great totem pole
 ARRIVE = (CX, 24)                        # under the gate
 
@@ -77,7 +78,7 @@ SITES = {
         en="STAR HILL", de="STERNENHÜGEL",
         where_en="west of STARHAVEN", where_de="westlich von STERNHAFEN",
         host="MAP_HALUNA_STERNHAFEN", entry=[(0, 28), (0, 29)], back=(2, 28), weather="WEATHER_SHADE",
-        captain=(7, 20), trainers=[(9, 17), (11, 13), (9, 11)]),
+        captain=(7, 20), trainers=[(6, 18), (14, 17), (6, 11)]),
     "HalunaPerlendorf": dict(
         n=8, theme="pearl", tileset="cave", secondary="gTileset_Cave", mapsec="MAPSEC_HALUNA_MONDGROTTE",
         en="PEARL GROTTO", de="PERLENGROTTE",
@@ -215,6 +216,7 @@ def draw_circle(B):
     path = [(10, 21), (10, 19), (10, 17), (10, 15), (10, 13)]
     # the stone circle around the way to the altar
     stones = [(3, 6), (17, 6), (3, 10), (17, 10), (4, 14), (16, 14), (7, 17), (13, 16), (5, 22), (15, 22)]
+    stones += rites.RITES["HalunaDuenenposten"]["stones"]
     return c, [[rock, rock], [rock, rock]], path, stones, floor
 
 
@@ -233,7 +235,7 @@ def draw_hill(B):
         c.set(x, y, B.FLOWERS)
     path = [(10, 21), (10, 19), (10, 17), (10, 15), (10, 13), (10, 11)]
     return c, [[B.forest(0, 0), B.forest(1, 0)], [B.forest(0, 1), B.forest(1, 1)]], path, \
-        [(3, 4), (17, 4), (6, 23), (14, 23), (8, 14), (12, 14)], land
+        [(3, 4), (17, 4), (6, 23), (14, 23)], land
 
 
 def draw_grotto(B):
@@ -260,7 +262,7 @@ def draw_grotto(B):
         if (x, y - 1) in lake and (x, y) not in lake:
             c.set(x, y, VR[0x357])
     path = [(10, 22), (12, 20), (14, 18), (14, 16), (12, 15), (10, 14), (8, 14), (6, 13), (5, 11)]
-    return c, [[rock, rock], [rock, rock]], path, [(3, 5), (17, 5), (6, 24), (14, 24), (17, 15)], floor - lake
+    return c, [[rock, rock], [rock, rock]], path, [(6, 24), (14, 24)] + rites.RITES["HalunaPerlendorf"]["spots"], floor - lake
 
 
 DRAW = {"water": draw_lagoon, "ash": draw_ash, "lava": draw_lava, "sky": draw_terraces, "jungle": draw_glade,
@@ -291,15 +293,13 @@ def build_site(B, key):
     for x, y in STATUES:
         c.set(x, y - 1, solid(ids["statue_plaza"][0]))
         c.set(x, y, solid(ids["statue_plaza"][1]))
-    for x, y in TORCHES:
-        c.set(x, y - 1, solid(ids["torch_cold"][0]))
-        c.set(x, y, solid(ids["torch_cold"][1]))
     for r in range(3):
         for k in range(5):
             c.set(CX - 2 + k, 22 + r, (solid if k in (0, 4) else free)(ids["gate"][r][k]))
     for x, y in stones:
         c.set(x, y - 1, solid(ids["stone"][0]))
         c.set(x, y, solid(ids["stone"][1]))
+    rites.patch_canvas(B, key, ids, c, solid, free)
     check(key, cfg, c)
     out = exits(c)
     c = with_outlook(B, c)
@@ -312,15 +312,16 @@ def build_site(B, key):
     obj = []
     for (who, pic, sight), (x, y) in zip(gfx, cfg["trainers"]):
         o = B.npc(pic, x, y, "MOVEMENT_TYPE_LOOK_AROUND", 0, 0, E + who)
-        o["trainer_type"], o["trainer_sight_or_berry_tree_id"] = "TRAINER_TYPE_SEE_ALL_DIRECTIONS", sight
+        if rites.RITES[key]["kind"] != "BOULDERS":      # there nobody may walk into the way of the boulders
+            o["trainer_type"], o["trainer_sight_or_berry_tree_id"] = "TRAINER_TYPE_SEE_ALL_DIRECTIONS", sight
         obj.append(o)
     obj.append(B.npc(t[7], *cfg["captain"], "MOVEMENT_TYPE_FACE_DOWN", 0, 0, E + "Captain"))
     totem = B.npc(f"OBJ_EVENT_GFX_SPECIES({t[9]})", *TOTEM, "MOVEMENT_TYPE_FACE_DOWN", 0, 0, E + "Totem",
                   flag="FLAG_TEMP_13")
     totem["local_id"] = totem_local_id(P)
     obj.append(totem)
-    bg = [{"type": "sign", "x": x, "y": y, "elevation": 0, "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
-           "script": E + "Torch" + side} for (x, y), side in zip(TORCHES, ("Left", "Right"))]
+    bg, boulders = rites.events(B, key, E)
+    obj += boulders
     bg += [B.sign(x, y, E + "Pole") for x, y in ((CX - 1, 4), (CX, 4), (CX + 1, 4))]
     bg += [B.sign(x, y, E + "Sign") for x, y in ((CX - 2, 24), (CX + 2, 24))]
     return dict(
@@ -350,7 +351,8 @@ def with_outlook(B, c):
 def check(key, cfg, c):
     """everybody can be talked to and the way out is open"""
     people = {TOTEM, cfg["captain"]} | set(cfg["trainers"])
-    ok = {(x, y) for y in range(H) for x in range(W) if not c.g[y][x] & 0xC00 and c.g[y][x] >> 12 != 1} - people
+    boulders = set(rites.RITES[key].get("boulders", []))
+    ok = {(x, y) for y in range(H) for x in range(W) if not c.g[y][x] & 0xC00 and c.g[y][x] >> 12 != 1} - people - boulders
     for p in people:
         assert not c.g[p[1]][p[0]] & 0xC00, f"{key}: person on a wall at {p}"
     seen, todo = {ARRIVE}, [ARRIVE]
@@ -362,9 +364,19 @@ def check(key, cfg, c):
                 todo.append(q)
     for x, y in people:
         assert any(q in seen for q in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1))), f"{key}: no way to {x, y}"
-    for x, y in TORCHES:
-        assert (x, y + 1) in seen, f"{key}: no way to the torch {x, y}"
+    for cells in rites.targets(key):
+        assert any(q in seen for x, y in cells for q in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1))), \
+            f"{key}: no way to {cells}"
+    if rites.RITES[key]["kind"] == "TIMER":
+        rites.RITES[key]["steps"] = rites.budget(key, seen)
     assert (CX, H - 1) in exits(c) and all(e in seen for e in exits(c)), key
+
+
+def measure_rites():
+    """rites.py on its own: the step budget comes from the finished map"""
+    import build_maps
+    for key in SITES:
+        build_site(build_maps, key)
 
 
 def totem_local_id(P):
@@ -443,7 +455,7 @@ def lines(*pages):
     for i, p in enumerate(pages):
         ls = p.split("|")
         for j, l in enumerate(ls):
-            assert len(l) <= 40, l
+            assert len(re.sub(r"\{\w+\}", "00", l)) <= 40, l
             end = "\\n" if j == 0 and len(ls) > 1 else "\\l" if j < len(ls) - 1 else "\\p" if i < len(pages) - 1 else "$"
             out.append(f'\t.string "{l}{end}"')
     return "\n".join(out) + "\n"

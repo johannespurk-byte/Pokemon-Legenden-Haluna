@@ -356,3 +356,31 @@ BattleScript_HalunaBossEvent::
 	printstring STRINGID_HALUNABOSSSURGE
 	waitmessage B_WAIT_TIME_LONG
 	return
+
+@ the totem calls its helper: it runs in from the side like a wild Pokemon
+BattleScript_HalunaTotemCall::
+	playanimation BS_ATTACKER, B_ANIM_TOTEM_FLARE
+	printstring STRINGID_HALUNATOTEMCALLS
+	waitmessage B_WAIT_TIME_LONG
+	callnative BS_HalunaTotemWakeHelper
+	getswitchedmondata BS_SCRIPTING
+	switchindataupdate BS_SCRIPTING
+	hpthresholds BS_SCRIPTING
+	callnative BS_HalunaTotemShowHelper
+	callnative BS_HalunaTotemWaitHelper
+	printstring STRINGID_HALUNATOTEMJOINS
+	waitmessage B_WAIT_TIME_LONG
+	switchineffects BS_SCRIPTING
+	switchinevents
+	return
+
+@ second phase at half HP
+BattleScript_HalunaTotemRage::
+	updatestatusicon BS_ATTACKER
+	waitstate
+	playanimation BS_ATTACKER, B_ANIM_TOTEM_FLARE
+	printstring STRINGID_HALUNATOTEMRAGE
+	waitmessage B_WAIT_TIME_LONG
+	printstring STRINGID_HALUNABOSSSURGE
+	waitmessage B_WAIT_TIME_LONG
+	return

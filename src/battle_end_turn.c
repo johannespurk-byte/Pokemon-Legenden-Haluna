@@ -1,5 +1,6 @@
 #include "global.h"
 #include "haluna_battle.h"
+#include "haluna_totem.h"
 #include "battle.h"
 #include "battle_hold_effects.h"
 #include "battle_setup.h"
@@ -1452,6 +1453,17 @@ static bool32 TryEndTurnTrainerSlide(enum BattlerId battler)
          || (ShouldDoTrainerSlide(battler, TRAINER_SLIDE_SELF_MON_UNAFFECTED) != TRAINER_SLIDE_TARGET_NONE));
 }
 
+static bool32 HandleEndTurnHalunaTotem(enum BattlerId battler)
+{
+    const u8 *script = HalunaTotem_EndTurn();
+
+    gBattleStruct->eventState.endTurnBattler++;
+    if (script == NULL)
+        return FALSE;
+    BattleScriptCall(script);
+    return TRUE;
+}
+
 static bool32 HandleEndTurnTrainerASlides(enum BattlerId battler)
 {
     gBattleStruct->eventState.endTurnBattler++;
@@ -1616,6 +1628,7 @@ static bool32 (*const sEndTurnEffectHandlers[])(enum BattlerId battler) =
     [ENDTURN_ARENA_TURN_END] = HandleEndTurnArenaTurnEnd,
     [ENDTURN_FAINTED_MON_ACTIONS] = HandleEndTurnFaintedMonActions,
     [ENDTURN_DYNAMAX] = HandleEndTurnDynamax,
+    [ENDTURN_HALUNA_TOTEM] = HandleEndTurnHalunaTotem,
     [ENDTURN_TRAINER_A_SLIDES] = HandleEndTurnTrainerASlides,
     [ENDTURN_TRAINER_B_SLIDES] = HandleEndTurnTrainerBSlides,
     [ENDTURN_TRAINER_PARTNER_SLIDES] = HandleEndTurnTrainerPartnerSlides,

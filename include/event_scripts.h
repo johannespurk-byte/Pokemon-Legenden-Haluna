@@ -809,4 +809,16 @@ extern const u8 EventScript_Indigo_HighestAuthority[];
 
 extern const u8 HalunaMenu_EventScript_Box[];
 
+// Haluna: the tasks of the island trials
+extern const u8 HalunaRites_EventScript_NextStars[];
+extern const u8 HalunaRites_EventScript_AshFell[];
+extern const u8 HalunaPalmenhain_Ritual_EventScript_RiteDone[];
+extern const u8 HalunaAschental_Ritual_EventScript_RiteDone[];
+extern const u8 HalunaThermalstadt_Ritual_EventScript_RiteDone[];
+extern const u8 HalunaFallhoehe_Ritual_EventScript_RiteDone[];
+extern const u8 HalunaLianendorf_Ritual_EventScript_RiteDone[];
+extern const u8 HalunaDuenenposten_Ritual_EventScript_RiteDone[];
+extern const u8 HalunaSternhafen_Ritual_EventScript_RiteDone[];
+extern const u8 HalunaPerlendorf_Ritual_EventScript_RiteDone[];
+
 #endif // GUARD_EVENT_SCRIPTS_H

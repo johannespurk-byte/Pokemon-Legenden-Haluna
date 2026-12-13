@@ -175,6 +175,10 @@ sText_TwoLinkTrainersWantToBattlePause	{B_LINK_OPPONENT1_NAME} und {B_LINK_OPPON
 sText_PowerColon	Stärke: 
 HALUNATROPICALSHOWER	Ein tropischer Regenschauer zieht über die Insel!
 HALUNABOSSSURGE	{B_ATK_NAME_WITH_PREFIX} schöpft neue Kraft! Seine Statuswerte steigen!
+HALUNATOTEMCALLS	{B_ATK_NAME_WITH_PREFIX} ruft nach seinem Gefährten!
+HALUNATOTEMJOINS	{B_SCR_NAME_WITH_PREFIX} eilt zu Hilfe!
+HALUNATOTEMRAGE	{B_ATK_NAME_WITH_PREFIX} gerät in Rage! Seine Aura lodert rot!
+sText_HalunaTotemAppeared	Das TOTEM-POKéMON {B_OPPONENT_MON1_NAME} erhebt sich vor dir!\p
 sText_BossIsland	Du bist gut, aber diese Insel kämpft mit uns! Spür ihre Kraft!
 sText_BossLeague	Das ist der Gipfel von Haluna! Jetzt gebe ich alles!
 sText_BossEbbe	Die Flut kehrt sich um, Kleiner! Team Ebbe gibt niemals kampflos auf!

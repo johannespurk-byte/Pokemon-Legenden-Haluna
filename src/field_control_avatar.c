@@ -1,4 +1,5 @@
 #include "global.h"
+#include "haluna_rites.h"
 #include "haluna_quests.h"
 #include "battle_setup.h"
 #include "bike.h"
@@ -760,6 +761,13 @@ static bool8 TryStartStepCountScript(u16 metatileBehavior)
     UpdateFriendshipStepCounter();
     UpdateFarawayIslandStepCounter();
     UpdateFollowerStepCounter();
+
+    const u8 *rite = HalunaRite_OnStep();   // Haluna: tasks of the island trials
+    if (rite != NULL)
+    {
+        ScriptContext_SetupScript(rite);
+        return TRUE;
+    }
 
     if (!(gPlayerAvatar.flags & PLAYER_AVATAR_FLAG_FORCED_MOVE) && !MetatileBehavior_IsForcedMovementTile(metatileBehavior))
     {

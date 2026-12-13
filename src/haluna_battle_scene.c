@@ -5,6 +5,7 @@
 #include "battle_main.h"
 #include "gpu_regs.h"
 #include "haluna_battle_bg.h"
+#include "haluna_totem.h"
 #include "main.h"
 #include "palette.h"
 #include "scanline_effect.h"
@@ -186,7 +187,7 @@ void HalunaBattleScene_BuildOamBuffer(void)
 
     if (!UpdateScene() || sEnv == 0 || gBattleSpritesDataPtr == NULL)
     {
-        BuildOamBuffer();
+        HalunaTotem_BuildOamBuffer();
         return;
     }
 
@@ -234,7 +235,7 @@ void HalunaBattleScene_BuildOamBuffer(void)
         }
     }
 
-    BuildOamBuffer();
+    HalunaTotem_BuildOamBuffer();
 
     for (battler = 0; battler < gBattlersCount; battler++)
     {

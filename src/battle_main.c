@@ -12,6 +12,7 @@
 #include "battle_interface.h"
 #include "battle_main.h"
 #include "haluna_battle_bg.h"
+#include "haluna_totem.h"
 #include "battle_message.h"
 #include "battle_pyramid.h"
 #include "battle_scripts.h"
@@ -481,6 +482,7 @@ void CB2_InitBattle(void)
     AllocateBattleSpritesData();
     AllocateMonSpritesGfx();
     RecordedBattle_ClearFrontierPassFlag();
+    HalunaTotem_ResetAura();
 
 #if TESTING
     gLoadFail = FALSE;

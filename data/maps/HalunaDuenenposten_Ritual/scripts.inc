@@ -4,9 +4,10 @@ HalunaDuenenposten_Ritual_MapScripts::
 	map_script MAP_SCRIPT_ON_WARP_INTO_MAP_TABLE, HalunaDuenenposten_Ritual_OnWarp
 	.byte 0
 
-@ the totem Pokemon hides until both torches burn (again after a lost or interrupted battle)
+@ the totem Pokemon hides until the task of the site is done (tools/haluna_map/rites.py)
 HalunaDuenenposten_Ritual_OnTransition:
 	setflag FLAG_TEMP_13
+	callnative HalunaRite_OnTransition
 	end
 
 HalunaDuenenposten_Ritual_OnWarp:
@@ -19,21 +20,8 @@ HalunaDuenenposten_Ritual_OnWarpFaceAltar:
 	end
 
 HalunaDuenenposten_Ritual_OnLoad:
-	call_if_set FLAG_HALUNA_TRIAL_6, HalunaDuenenposten_Ritual_EventScript_LightLeft
-	call_if_set FLAG_HALUNA_TRIAL_6, HalunaDuenenposten_Ritual_EventScript_LightRight
-	call_if_set FLAG_TEMP_11, HalunaDuenenposten_Ritual_EventScript_LightLeft
-	call_if_set FLAG_TEMP_12, HalunaDuenenposten_Ritual_EventScript_LightRight
+	callnative HalunaRite_OnLoad
 	end
-
-HalunaDuenenposten_Ritual_EventScript_LightLeft::
-	setmetatile 6, 7, 754, TRUE
-	setmetatile 6, 8, 755, TRUE
-	return
-
-HalunaDuenenposten_Ritual_EventScript_LightRight::
-	setmetatile 14, 7, 754, TRUE
-	setmetatile 14, 8, 755, TRUE
-	return
 
 @ ---- the way in (from MAP_HALUNA_ROUTE_7) and out ----
 HalunaDuenenposten_Ritual_EventScript_Enter::
@@ -57,6 +45,19 @@ HalunaDuenenposten_Ritual_EventScript_Sign::
 	end
 
 HalunaDuenenposten_Ritual_EventScript_Pole::
+	goto_if_set FLAG_HALUNA_TRIAL_6, HalunaDuenenposten_Ritual_EventScript_PoleLook
+	goto_if_not_defeated TRAINER_RANDALL, HalunaDuenenposten_Ritual_EventScript_PoleLook
+	goto_if_not_defeated TRAINER_MARY, HalunaDuenenposten_Ritual_EventScript_PoleLook
+	goto_if_not_defeated TRAINER_PARKER, HalunaDuenenposten_Ritual_EventScript_PoleLook
+	lockall
+	specialvar VAR_RESULT, HalunaRite_IsSolved
+	goto_if_eq VAR_RESULT, TRUE, HalunaRites_EventScript_Waiting
+	special HalunaRite_BufferLimit
+	msgbox HalunaDuenenposten_Ritual_Text_Rule, MSGBOX_DEFAULT
+	goto HalunaRites_EventScript_AskReset
+	end
+
+HalunaDuenenposten_Ritual_EventScript_PoleLook::
 	msgbox HalunaDuenenposten_Ritual_Text_Pole, MSGBOX_SIGN
 	end
 
@@ -69,7 +70,16 @@ HalunaDuenenposten_Ritual_EventScript_Captain::
 	goto_if_not_defeated TRAINER_RANDALL, HalunaDuenenposten_Ritual_EventScript_CaptainStart
 	goto_if_not_defeated TRAINER_MARY, HalunaDuenenposten_Ritual_EventScript_CaptainStart
 	goto_if_not_defeated TRAINER_PARKER, HalunaDuenenposten_Ritual_EventScript_CaptainStart
+	specialvar VAR_RESULT, HalunaRite_IsSolved
+	goto_if_eq VAR_RESULT, TRUE, HalunaDuenenposten_Ritual_EventScript_CaptainTotem
 	msgbox HalunaDuenenposten_Ritual_Text_CaptainTorches, MSGBOX_DEFAULT
+	special HalunaRite_BufferLimit
+	msgbox HalunaDuenenposten_Ritual_Text_Rule, MSGBOX_DEFAULT
+	release
+	end
+
+HalunaDuenenposten_Ritual_EventScript_CaptainTotem::
+	msgbox HalunaRites_Text_Waiting, MSGBOX_DEFAULT
 	release
 	end
 
@@ -88,58 +98,41 @@ HalunaDuenenposten_Ritual_EventScript_CaptainAfter::
 	release
 	end
 
-@ ---- the tiki torches: both lit -> the totem Pokemon appears on the mosaic ----
-HalunaDuenenposten_Ritual_EventScript_TorchLeft::
+@ ---- the task of this site (src/haluna_rites.c, data/scripts/haluna_rites.inc) ----
+HalunaDuenenposten_Ritual_EventScript_Torch0::
+	setvar VAR_0x8004, 0
+	goto HalunaDuenenposten_Ritual_EventScript_Torch
+	end
+
+HalunaDuenenposten_Ritual_EventScript_Torch1::
+	setvar VAR_0x8004, 1
+	goto HalunaDuenenposten_Ritual_EventScript_Torch
+	end
+
+HalunaDuenenposten_Ritual_EventScript_Torch::
 	lockall
-	goto_if_set FLAG_TEMP_11, HalunaDuenenposten_Ritual_EventScript_TorchBurning
-	goto_if_set FLAG_HALUNA_TRIAL_6, HalunaDuenenposten_Ritual_EventScript_TorchBurning
+	goto_if_set FLAG_HALUNA_TRIAL_6, HalunaRites_EventScript_Burning
 	goto_if_not_defeated TRAINER_RANDALL, HalunaDuenenposten_Ritual_EventScript_TorchCold
 	goto_if_not_defeated TRAINER_MARY, HalunaDuenenposten_Ritual_EventScript_TorchCold
 	goto_if_not_defeated TRAINER_PARKER, HalunaDuenenposten_Ritual_EventScript_TorchCold
-	setflag FLAG_TEMP_11
-	playse SE_M_FLAME_WHEEL
-	call HalunaDuenenposten_Ritual_EventScript_LightLeft
-	special DrawWholeMapView
-	waitse
-	msgbox HalunaDuenenposten_Ritual_Text_TorchLit, MSGBOX_DEFAULT
-	goto HalunaDuenenposten_Ritual_EventScript_TorchCheck
+	goto HalunaRites_EventScript_Torch
 	end
 
-HalunaDuenenposten_Ritual_EventScript_TorchRight::
+HalunaDuenenposten_Ritual_EventScript_TorchCold::
+	msgbox HalunaDuenenposten_Ritual_Text_TorchCold, MSGBOX_DEFAULT
+	releaseall
+	end
+
+HalunaDuenenposten_Ritual_EventScript_RiteDone::
 	lockall
-	goto_if_set FLAG_TEMP_12, HalunaDuenenposten_Ritual_EventScript_TorchBurning
-	goto_if_set FLAG_HALUNA_TRIAL_6, HalunaDuenenposten_Ritual_EventScript_TorchBurning
-	goto_if_not_defeated TRAINER_RANDALL, HalunaDuenenposten_Ritual_EventScript_TorchCold
-	goto_if_not_defeated TRAINER_MARY, HalunaDuenenposten_Ritual_EventScript_TorchCold
-	goto_if_not_defeated TRAINER_PARKER, HalunaDuenenposten_Ritual_EventScript_TorchCold
-	setflag FLAG_TEMP_12
-	playse SE_M_FLAME_WHEEL
-	call HalunaDuenenposten_Ritual_EventScript_LightRight
-	special DrawWholeMapView
 	waitse
-	msgbox HalunaDuenenposten_Ritual_Text_TorchLit, MSGBOX_DEFAULT
-	goto HalunaDuenenposten_Ritual_EventScript_TorchCheck
-	end
-
-HalunaDuenenposten_Ritual_EventScript_TorchCheck::
-	goto_if_unset FLAG_TEMP_11, HalunaDuenenposten_Ritual_EventScript_TorchDone
-	goto_if_unset FLAG_TEMP_12, HalunaDuenenposten_Ritual_EventScript_TorchDone
+	playse SE_M_FLAME_WHEEL
+	waitse
 	msgbox HalunaDuenenposten_Ritual_Text_TotemAwakens, MSGBOX_DEFAULT
 	clearflag FLAG_TEMP_13
 	addobject LOCALID_HALUNADUENENPOSTEN_RITUAL_TOTEM
 	playse SE_M_DETECT
 	waitse
-HalunaDuenenposten_Ritual_EventScript_TorchDone::
-	releaseall
-	end
-
-HalunaDuenenposten_Ritual_EventScript_TorchBurning::
-	msgbox HalunaDuenenposten_Ritual_Text_TorchBurning, MSGBOX_DEFAULT
-	releaseall
-	end
-
-HalunaDuenenposten_Ritual_EventScript_TorchCold::
-	msgbox HalunaDuenenposten_Ritual_Text_TorchCold, MSGBOX_DEFAULT
 	releaseall
 	end
 
@@ -148,12 +141,12 @@ HalunaDuenenposten_Ritual_EventScript_Totem::
 	lock
 	msgbox HalunaDuenenposten_Ritual_Text_TotemAppears, MSGBOX_DEFAULT
 	waitse
-	playmoncry SPECIES_STONJOURNER, CRY_MODE_ENCOUNTER
+	playmoncry SPECIES_GIGALITH, CRY_MODE_ENCOUNTER
 	delay 40
 	waitmoncry
 	setflag FLAG_HALUNA_TOTEM_BATTLE
 	settotemboost B_POSITION_OPPONENT_LEFT, 0, 2, 0, 0, 0
-	setwildbattle SPECIES_STONJOURNER, 43
+	setwildbattle SPECIES_GIGALITH, 43
 	setvar VAR_0x8004, 6
 	special HalunaSetUpTotem
 	setflag FLAG_SYS_CTRL_OBJ_DELETE
@@ -238,14 +231,14 @@ HalunaDuenenposten_Ritual_Text_Captain:
 	.string "ISLAND TRIAL of Dune Post begins!\p"
 	.string "First, defeat my three\n"
 	.string "Rock Keepers.\p"
-	.string "Then light both tiki torches on the\n"
-	.string "plaza. Their fire calls the TOTEM!$"
+	.string "Then master the task of this place.\n"
+	.string "Only that calls the TOTEM!$"
 
 HalunaDuenenposten_Ritual_Text_CaptainTorches:
 	.string "You beat all three Rock Keepers!\p"
-	.string "Now light the two tiki torches.\n"
-	.string "The TOTEM POKéMON will appear\l"
-	.string "on the mosaic.\p"
+	.string "Now comes the task of this place.\n"
+	.string "If you master it, the TOTEM POKéMON\l"
+	.string "will appear on the mosaic.\p"
 	.string "Careful: an aura boosts its\n"
 	.string "DEF!\p"
 	.string "And you can't run away from it!$"
@@ -268,14 +261,16 @@ HalunaDuenenposten_Ritual_Text_TorchCold:
 	.string "defeated all three\l"
 	.string "Rock Keepers.$"
 
-HalunaDuenenposten_Ritual_Text_TorchLit:
-	.string "{PLAYER} lit the tiki torch!$"
-
-HalunaDuenenposten_Ritual_Text_TorchBurning:
-	.string "The tiki torch burns brightly.$"
+HalunaDuenenposten_Ritual_Text_Rule:
+	.string "Three stone plates lie in the sand,\n"
+	.string "and three boulders wait for them.\p"
+	.string "Push every boulder onto a plate.\n"
+	.string "It doesn't matter which one.\p"
+	.string "You can only push, never pull. If you\n"
+	.string "get stuck, touch the totem pole.$"
 
 HalunaDuenenposten_Ritual_Text_TotemAwakens:
-	.string "Both torches are burning…\p"
+	.string "All the torches are burning…\p"
 	.string "Something stirs on the mosaic!$"
 
 HalunaDuenenposten_Ritual_Text_TotemAppears:

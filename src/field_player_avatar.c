@@ -1,4 +1,5 @@
 #include "global.h"
+#include "haluna_rites.h"
 #include "haluna_pad.h"
 #include "main.h"
 #include "bike.h"
@@ -1029,7 +1030,7 @@ static bool8 ShouldJumpLedge(s16 x, s16 y, enum Direction direction)
 
 static bool8 TryPushBoulder(s16 x, s16 y, enum Direction direction)
 {
-    if (FlagGet(FLAG_SYS_USE_STRENGTH))
+    if (FlagGet(FLAG_SYS_USE_STRENGTH) || HalunaRite_CanPushBoulders())
     {
         u8 objectEventId = GetObjectEventIdByXY(x, y);
 
@@ -1862,6 +1863,7 @@ static bool8 PushBoulder_End(struct Task *task, struct ObjectEvent *player, stru
         gPlayerAvatar.preventStep = FALSE;
         UnlockPlayerFieldControls();
         DestroyTask(FindTaskIdByFunc(Task_PushBoulder));
+        HalunaRite_BoulderMoved(boulder);
     }
     return FALSE;
 }

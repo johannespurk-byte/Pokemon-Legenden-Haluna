@@ -289,6 +289,8 @@ extern const u8 BattleScript_MoveEffectFlameBurst[];
 extern const u8 BattleScript_TrainerASlideMsgRet[];
 extern const u8 BattleScript_HalunaTropicalShower[];
 extern const u8 BattleScript_HalunaBossEvent[];
+extern const u8 BattleScript_HalunaTotemCall[];
+extern const u8 BattleScript_HalunaTotemRage[];
 extern const u8 BattleScript_TrainerASlideMsgEnd[];
 extern const u8 BattleScript_TrainerBSlideMsgRet[];
 extern const u8 BattleScript_TrainerBSlideMsgEnd[];

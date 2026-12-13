@@ -96,6 +96,14 @@
      633,
      928
     ]
+   ],
+   "torch_ground_cold": [
+    929,
+    930
+   ],
+   "torch_ground_lit": [
+    931,
+    932
    ]
   }
  }

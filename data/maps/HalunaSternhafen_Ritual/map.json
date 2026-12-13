@@ -17,8 +17,8 @@
   "object_events": [
     {
       "graphics_id": "OBJ_EVENT_GFX_GYM_VIKTOR",
-      "x": 9,
-      "y": 17,
+      "x": 6,
+      "y": 18,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
       "movement_range_x": 0,
@@ -30,8 +30,8 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_GYM_LUNA",
-      "x": 11,
-      "y": 13,
+      "x": 14,
+      "y": 17,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
       "movement_range_x": 0,
@@ -43,7 +43,7 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_GYM_IRIS",
-      "x": 9,
+      "x": 6,
       "y": 11,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
@@ -68,7 +68,7 @@
       "flag": "0"
     },
     {
-      "graphics_id": "OBJ_EVENT_GFX_SPECIES(GARDEVOIR)",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(GOTHITELLE)",
       "x": 10,
       "y": 6,
       "elevation": 3,
@@ -208,16 +208,32 @@
       "x": 6,
       "y": 8,
       "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
-      "script": "HalunaSternhafen_Ritual_EventScript_TorchLeft"
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "HalunaSternhafen_Ritual_EventScript_Torch0"
+    },
+    {
+      "type": "sign",
+      "x": 6,
+      "y": 7,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "HalunaSternhafen_Ritual_EventScript_Torch0"
     },
     {
       "type": "sign",
       "x": 14,
       "y": 8,
       "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
-      "script": "HalunaSternhafen_Ritual_EventScript_TorchRight"
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "HalunaSternhafen_Ritual_EventScript_Torch1"
+    },
+    {
+      "type": "sign",
+      "x": 14,
+      "y": 7,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "HalunaSternhafen_Ritual_EventScript_Torch1"
     },
     {
       "type": "sign",

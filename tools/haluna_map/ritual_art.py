@@ -221,6 +221,31 @@ def gate(kind):
     return p
 
 
+def star(lit):
+    """16x16: a star lying in the grass"""
+    p = Pic(16, 16)
+    rows = ["...............", ".......#.......", ".......#.......", "......###......", "......###......", ".#############.",
+            "..###########..", "...#########...", "....#######....", "....#######....", "...#########...", "...####.####...",
+            "..###.....###..", "..#.........#.."]
+    for y, row in enumerate(rows):
+        for x, ch in enumerate(row):
+            if ch == "#":
+                d = abs(x - 7) + abs(y - 7)
+                p.set(x, y + 1, (WH if d < 3 else GD) if lit else (C2 if d < 3 else C1))
+    p.outline(O_)
+    return p
+
+
+def stone_plate(kind):
+    """16x16: a square plate with the island's sign, a boulder belongs on it"""
+    p = Pic(16, 16)
+    p.rect(1, 1, 14, 14, O_)
+    p.rect(2, 2, 13, 13, A1)
+    p.rect(3, 3, 12, 12, C3)
+    draw_motif(p, kind, 4, 4)
+    return p
+
+
 # -------------------------------------------------------------------- tileset ----
 def _metas(d):
     mt = open(os.path.join(d, "metatiles.bin"), "rb").read()
@@ -312,6 +337,27 @@ class Set:
         ids["gate"] = [[self.meta(gt, c, r, g, slot, 0 if r < 2 else 1) if (r < 2 or c in (0, 4)) else ground
                         for c in range(5)] for r in range(3)]
 
+    def extras(self, theme, slot, ground):
+        """what the tasks of the trials need (rites.py); appended last, so all other ids stay"""
+        kind, g, ids = DECOR[theme][0], self.ground(ground), self.ids[theme]
+        if theme == "ash":
+            for lit in (False, True):
+                t = tiki_torch(kind, lit)
+                ids["torch_ground_lit" if lit else "torch_ground_cold"] = [self.meta(t, 0, r, g, slot, 1) for r in (0, 1)]
+        if theme in ("lava", "sky"):     # torches on the rim of the plaza: its inlay shows behind them
+            top, slab, low = (self.metas[ids["plaza"][r][1] - 512][4:] for r in range(3))
+            for what, ground2, rows in (("torch_low", low, (1,)), ("torch_top", top, (0,))):
+                if what == "torch_top" and theme == "lava":
+                    continue
+                for lit in (False, True):
+                    t = tiki_torch(kind, lit)
+                    ids[what + ("_lit" if lit else "_cold")] = [
+                        self.meta(t, 0, r, ground2, slot, 1) if r in rows else ids["torch_lit" if lit else "torch_cold"][r] for r in (0, 1)]
+        if theme == "stars":
+            ids["star"] = [self.meta(star(lit), 0, 0, g, slot, 1) for lit in (False, True)] + [ground]
+        if theme == "rock":
+            ids["plate"] = self.meta(stone_plate(kind), 0, 0, g, slot, 1)
+
     def save(self, slots):
         self.im.save(os.path.join(self.dir, "tiles.png"))
         with open(os.path.join(self.dir, "metatiles.bin"), "wb") as f:
@@ -340,6 +386,9 @@ def main():
                 second = s.ids[theme]["statue"]
                 s.ids[theme]["statue"] = ids["statue"]
                 s.ids[theme]["statue_grass"] = second
+        for theme, slot, what, ground in sets:
+            if what == "full":
+                s.extras(theme, slot, ground)
         s.save({slot: theme for theme, slot, _, _ in sets})
         print(f"ritual_art: {key}: metatiles {s.first}-{len(s.metas) - 1}, {s.start_free - len(s.free)} tiles, "
               f"{len(s.free)} free")

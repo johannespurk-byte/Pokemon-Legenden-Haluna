@@ -4,9 +4,10 @@ HalunaAschental_Ritual_MapScripts::
 	map_script MAP_SCRIPT_ON_WARP_INTO_MAP_TABLE, HalunaAschental_Ritual_OnWarp
 	.byte 0
 
-@ the totem Pokemon hides until both torches burn (again after a lost or interrupted battle)
+@ the totem Pokemon hides until the task of the site is done (tools/haluna_map/rites.py)
 HalunaAschental_Ritual_OnTransition:
 	setflag FLAG_TEMP_13
+	callnative HalunaRite_OnTransition
 	end
 
 HalunaAschental_Ritual_OnWarp:
@@ -19,21 +20,8 @@ HalunaAschental_Ritual_OnWarpFaceAltar:
 	end
 
 HalunaAschental_Ritual_OnLoad:
-	call_if_set FLAG_HALUNA_TRIAL_2, HalunaAschental_Ritual_EventScript_LightLeft
-	call_if_set FLAG_HALUNA_TRIAL_2, HalunaAschental_Ritual_EventScript_LightRight
-	call_if_set FLAG_TEMP_11, HalunaAschental_Ritual_EventScript_LightLeft
-	call_if_set FLAG_TEMP_12, HalunaAschental_Ritual_EventScript_LightRight
+	callnative HalunaRite_OnLoad
 	end
-
-HalunaAschental_Ritual_EventScript_LightLeft::
-	setmetatile 6, 7, 903, TRUE
-	setmetatile 6, 8, 904, TRUE
-	return
-
-HalunaAschental_Ritual_EventScript_LightRight::
-	setmetatile 14, 7, 903, TRUE
-	setmetatile 14, 8, 904, TRUE
-	return
 
 @ ---- the way in (from MAP_HALUNA_ROUTE_3) and out ----
 HalunaAschental_Ritual_EventScript_Enter::
@@ -57,6 +45,19 @@ HalunaAschental_Ritual_EventScript_Sign::
 	end
 
 HalunaAschental_Ritual_EventScript_Pole::
+	goto_if_set FLAG_HALUNA_TRIAL_2, HalunaAschental_Ritual_EventScript_PoleLook
+	goto_if_not_defeated TRAINER_TAKAO, HalunaAschental_Ritual_EventScript_PoleLook
+	goto_if_not_defeated TRAINER_JOCELYN, HalunaAschental_Ritual_EventScript_PoleLook
+	goto_if_not_defeated TRAINER_LAURA, HalunaAschental_Ritual_EventScript_PoleLook
+	lockall
+	specialvar VAR_RESULT, HalunaRite_IsSolved
+	goto_if_eq VAR_RESULT, TRUE, HalunaRites_EventScript_Waiting
+	special HalunaRite_BufferLimit
+	msgbox HalunaAschental_Ritual_Text_Rule, MSGBOX_DEFAULT
+	goto HalunaRites_EventScript_AskReset
+	end
+
+HalunaAschental_Ritual_EventScript_PoleLook::
 	msgbox HalunaAschental_Ritual_Text_Pole, MSGBOX_SIGN
 	end
 
@@ -69,7 +70,16 @@ HalunaAschental_Ritual_EventScript_Captain::
 	goto_if_not_defeated TRAINER_TAKAO, HalunaAschental_Ritual_EventScript_CaptainStart
 	goto_if_not_defeated TRAINER_JOCELYN, HalunaAschental_Ritual_EventScript_CaptainStart
 	goto_if_not_defeated TRAINER_LAURA, HalunaAschental_Ritual_EventScript_CaptainStart
+	specialvar VAR_RESULT, HalunaRite_IsSolved
+	goto_if_eq VAR_RESULT, TRUE, HalunaAschental_Ritual_EventScript_CaptainTotem
 	msgbox HalunaAschental_Ritual_Text_CaptainTorches, MSGBOX_DEFAULT
+	special HalunaRite_BufferLimit
+	msgbox HalunaAschental_Ritual_Text_Rule, MSGBOX_DEFAULT
+	release
+	end
+
+HalunaAschental_Ritual_EventScript_CaptainTotem::
+	msgbox HalunaRites_Text_Waiting, MSGBOX_DEFAULT
 	release
 	end
 
@@ -88,58 +98,56 @@ HalunaAschental_Ritual_EventScript_CaptainAfter::
 	release
 	end
 
-@ ---- the tiki torches: both lit -> the totem Pokemon appears on the mosaic ----
-HalunaAschental_Ritual_EventScript_TorchLeft::
+@ ---- the task of this site (src/haluna_rites.c, data/scripts/haluna_rites.inc) ----
+HalunaAschental_Ritual_EventScript_Torch0::
+	setvar VAR_0x8004, 0
+	goto HalunaAschental_Ritual_EventScript_Torch
+	end
+
+HalunaAschental_Ritual_EventScript_Torch1::
+	setvar VAR_0x8004, 1
+	goto HalunaAschental_Ritual_EventScript_Torch
+	end
+
+HalunaAschental_Ritual_EventScript_Torch2::
+	setvar VAR_0x8004, 2
+	goto HalunaAschental_Ritual_EventScript_Torch
+	end
+
+HalunaAschental_Ritual_EventScript_Torch3::
+	setvar VAR_0x8004, 3
+	goto HalunaAschental_Ritual_EventScript_Torch
+	end
+
+HalunaAschental_Ritual_EventScript_Torch4::
+	setvar VAR_0x8004, 4
+	goto HalunaAschental_Ritual_EventScript_Torch
+	end
+
+HalunaAschental_Ritual_EventScript_Torch::
 	lockall
-	goto_if_set FLAG_TEMP_11, HalunaAschental_Ritual_EventScript_TorchBurning
-	goto_if_set FLAG_HALUNA_TRIAL_2, HalunaAschental_Ritual_EventScript_TorchBurning
+	goto_if_set FLAG_HALUNA_TRIAL_2, HalunaRites_EventScript_Burning
 	goto_if_not_defeated TRAINER_TAKAO, HalunaAschental_Ritual_EventScript_TorchCold
 	goto_if_not_defeated TRAINER_JOCELYN, HalunaAschental_Ritual_EventScript_TorchCold
 	goto_if_not_defeated TRAINER_LAURA, HalunaAschental_Ritual_EventScript_TorchCold
-	setflag FLAG_TEMP_11
-	playse SE_M_FLAME_WHEEL
-	call HalunaAschental_Ritual_EventScript_LightLeft
-	special DrawWholeMapView
-	waitse
-	msgbox HalunaAschental_Ritual_Text_TorchLit, MSGBOX_DEFAULT
-	goto HalunaAschental_Ritual_EventScript_TorchCheck
+	goto HalunaRites_EventScript_Torch
 	end
 
-HalunaAschental_Ritual_EventScript_TorchRight::
+HalunaAschental_Ritual_EventScript_TorchCold::
+	msgbox HalunaAschental_Ritual_Text_TorchCold, MSGBOX_DEFAULT
+	releaseall
+	end
+
+HalunaAschental_Ritual_EventScript_RiteDone::
 	lockall
-	goto_if_set FLAG_TEMP_12, HalunaAschental_Ritual_EventScript_TorchBurning
-	goto_if_set FLAG_HALUNA_TRIAL_2, HalunaAschental_Ritual_EventScript_TorchBurning
-	goto_if_not_defeated TRAINER_TAKAO, HalunaAschental_Ritual_EventScript_TorchCold
-	goto_if_not_defeated TRAINER_JOCELYN, HalunaAschental_Ritual_EventScript_TorchCold
-	goto_if_not_defeated TRAINER_LAURA, HalunaAschental_Ritual_EventScript_TorchCold
-	setflag FLAG_TEMP_12
-	playse SE_M_FLAME_WHEEL
-	call HalunaAschental_Ritual_EventScript_LightRight
-	special DrawWholeMapView
 	waitse
-	msgbox HalunaAschental_Ritual_Text_TorchLit, MSGBOX_DEFAULT
-	goto HalunaAschental_Ritual_EventScript_TorchCheck
-	end
-
-HalunaAschental_Ritual_EventScript_TorchCheck::
-	goto_if_unset FLAG_TEMP_11, HalunaAschental_Ritual_EventScript_TorchDone
-	goto_if_unset FLAG_TEMP_12, HalunaAschental_Ritual_EventScript_TorchDone
+	playse SE_M_FLAME_WHEEL
+	waitse
 	msgbox HalunaAschental_Ritual_Text_TotemAwakens, MSGBOX_DEFAULT
 	clearflag FLAG_TEMP_13
 	addobject LOCALID_HALUNAASCHENTAL_RITUAL_TOTEM
 	playse SE_M_DETECT
 	waitse
-HalunaAschental_Ritual_EventScript_TorchDone::
-	releaseall
-	end
-
-HalunaAschental_Ritual_EventScript_TorchBurning::
-	msgbox HalunaAschental_Ritual_Text_TorchBurning, MSGBOX_DEFAULT
-	releaseall
-	end
-
-HalunaAschental_Ritual_EventScript_TorchCold::
-	msgbox HalunaAschental_Ritual_Text_TorchCold, MSGBOX_DEFAULT
 	releaseall
 	end
 
@@ -148,12 +156,12 @@ HalunaAschental_Ritual_EventScript_Totem::
 	lock
 	msgbox HalunaAschental_Ritual_Text_TotemAppears, MSGBOX_DEFAULT
 	waitse
-	playmoncry SPECIES_PALOSSAND, CRY_MODE_ENCOUNTER
+	playmoncry SPECIES_CLAYDOL, CRY_MODE_ENCOUNTER
 	delay 40
 	waitmoncry
 	setflag FLAG_HALUNA_TOTEM_BATTLE
 	settotemboost B_POSITION_OPPONENT_LEFT, 0, 1, 0, 0, 0
-	setwildbattle SPECIES_PALOSSAND, 19
+	setwildbattle SPECIES_CLAYDOL, 19
 	setvar VAR_0x8004, 2
 	special HalunaSetUpTotem
 	setflag FLAG_SYS_CTRL_OBJ_DELETE
@@ -237,14 +245,14 @@ HalunaAschental_Ritual_Text_Captain:
 	.string "ISLAND TRIAL of Ashvale begins!\p"
 	.string "First, defeat my three\n"
 	.string "Ash Walkers.\p"
-	.string "Then light both tiki torches on the\n"
-	.string "plaza. Their fire calls the TOTEM!$"
+	.string "Then master the task of this place.\n"
+	.string "Only that calls the TOTEM!$"
 
 HalunaAschental_Ritual_Text_CaptainTorches:
 	.string "You beat all three Ash Walkers!\p"
-	.string "Now light the two tiki torches.\n"
-	.string "The TOTEM POKéMON will appear\l"
-	.string "on the mosaic.\p"
+	.string "Now comes the task of this place.\n"
+	.string "If you master it, the TOTEM POKéMON\l"
+	.string "will appear on the mosaic.\p"
 	.string "Careful: an aura boosts its\n"
 	.string "DEF!\p"
 	.string "And you can't run away from it!$"
@@ -267,14 +275,17 @@ HalunaAschental_Ritual_Text_TorchCold:
 	.string "defeated all three\l"
 	.string "Ash Walkers.$"
 
-HalunaAschental_Ritual_Text_TorchLit:
-	.string "{PLAYER} lit the tiki torch!$"
-
-HalunaAschental_Ritual_Text_TorchBurning:
-	.string "The tiki torch burns brightly.$"
+HalunaAschental_Ritual_Text_Rule:
+	.string "Five torches stand all over this\n"
+	.string "glade.\p"
+	.string "The falling ash smothers every flame\n"
+	.string "after a while.\p"
+	.string "Once the first one burns, you only\n"
+	.string "have {STR_VAR_1} steps for the others.\p"
+	.string "Plan your way before you start!$"
 
 HalunaAschental_Ritual_Text_TotemAwakens:
-	.string "Both torches are burning…\p"
+	.string "All the torches are burning…\p"
 	.string "Something stirs on the mosaic!$"
 
 HalunaAschental_Ritual_Text_TotemAppears:

@@ -1,0 +1,88 @@
+# common texts of the island trials (data/scripts/haluna_rites.inc)
+
+HalunaRites_Text_Waiting
+Das Feuer der Prüfung brennt.\pDas TOTEM-POKéMON wartet auf dem Mosaik!
+
+HalunaRites_Text_AskReset
+Die Aufgabe von vorn beginnen?
+
+HalunaRites_Text_Reset
+Alles ist wieder wie am Anfang.
+
+HalunaRites_Text_Burning
+Die Tiki-Fackel brennt hell.
+
+HalunaRites_Text_Wrong
+Das war die falsche Fackel! Eine Gischtwelle löscht alle Flammen.
+
+HalunaRites_Text_Start
+Die Fackel brennt, aber die Asche fällt weiter. Beeil dich!
+
+HalunaRites_Text_AshFell
+Die Asche erstickt die letzte Flamme. Zu langsam!
+
+HalunaRites_Text_Wind0
+Der Wind dreht. Jetzt weht er nach Osten.
+
+HalunaRites_Text_Wind1
+Der Wind dreht. Jetzt weht er nach Süden.
+
+HalunaRites_Text_Wind2
+Der Wind dreht. Jetzt weht er nach Westen.
+
+HalunaRites_Text_Wind3
+Der Wind dreht. Jetzt weht er nach Norden.
+
+HalunaRites_Text_ColdTorch
+Sie entzündet sich von selbst, wenn die Aufgabe dieses Ortes geschafft ist.
+
+HalunaRites_Text_FlowerLook
+Eine hübsche Inselblume.
+
+HalunaRites_Text_Strong
+Mmh! Hier duftet es sehr stark. Der Nektar muss ganz nah sein!
+
+HalunaRites_Text_Medium
+Ein süßer Duft liegt in der Luft.
+
+HalunaRites_Text_Weak
+Hier riechst du kaum etwas.
+
+HalunaRites_Text_Moved
+Ein Windstoß! Der Duft ist weg. Der Nektar ist jetzt woanders.
+
+HalunaRites_Text_Found
+Ein Tropfen SONNENNEKTAR! Es fehlen noch: {STR_VAR_1}
+
+HalunaRites_Text_FlowerOld
+Den Nektar dieser Blume hast du schon.
+
+HalunaRites_Text_LastDrop
+Der letzte Tropfen SONNENNEKTAR! Sein Duft zieht zum Altar.
+
+HalunaRites_Text_Boulder
+Ein schwerer Felsen. Mit etwas Kraft kannst du ihn schieben.
+
+HalunaRites_Text_BoulderLook
+Ein schwerer Felsen. Er gehört zur Prüfung.
+
+HalunaRites_Text_NextStars
+Das Sternbild leuchtet! Aber da erscheint schon ein neues!
+
+HalunaRites_Text_PearlLook
+In den Stein ist eine große Perle eingelassen. Sie schimmert.
+
+HalunaRites_Text_Pearl
+Die Perle zeigt {STR_VAR_3}!
+
+HalunaRites_Text_PearlOpen
+Wo ist das zweite?
+
+HalunaRites_Text_Pair
+Ein Paar! Beide Perlen leuchten jetzt.
+
+HalunaRites_Text_Miss
+Das ist kein Paar. Die Perlen werden dunkel. Fehler übrig: {STR_VAR_2}
+
+HalunaRites_Text_Shuffle
+Das ist kein Paar. Die Perlen trüben sich, und alle tauschen die Plätze!

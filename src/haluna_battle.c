@@ -16,6 +16,7 @@
 #include "random.h"
 #include "trainer_slide.h"
 #include "haluna_battle.h"
+#include "haluna_totem.h"
 #include "constants/battle.h"
 #include "constants/battle_ai.h"
 #include "constants/flags.h"
@@ -86,6 +87,7 @@ void HalunaBattle_InitField(void)
 
     sTropicalShower = FALSE;
     sBossSurgeDone = FALSE;
+    HalunaTotem_StartBattle();
     if (gBattleTypeFlags & (BATTLE_TYPE_SAFARI | BATTLE_TYPE_RECORDED | BATTLE_TYPE_LINK | BATTLE_TYPE_FRONTIER))
         return;
 

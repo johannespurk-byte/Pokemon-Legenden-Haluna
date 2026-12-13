@@ -299,6 +299,12 @@ def run(label, state, warps):
                     alt_calls = calls + ((lab, i),) if cmd.startswith("call") else calls
                     stack.append((dest, 0, st.copy(), alt_calls))
                 continue
+            # the task of an island trial: the captain and the totem pole tell the rule once the crew is
+            # beaten; from then on it can be solved (checked by ritual_sites.py and the trial autotest)
+            done = lab.split("_EventScript_")[0] + "_EventScript_RiteDone"
+            if cmd == "special" and a == ["HalunaRite_BufferLimit"] and done in SCRIPTS:
+                stack.append((done, 0, st.copy(), ()))
+                continue
             if cmd == "setflag":
                 st.flags.add(a[0])
             elif cmd == "clearflag":
@@ -408,6 +414,7 @@ def temp_flags(map_id, st):
     out = set(out or ())
     torches = [b["script"] for b in MAPS[map_id].get("bg_events", [])
                if b.get("type") == "sign" and ("_EventScript_Torch" in b.get("script", "")
+                                                or "_Ritual_EventScript_Pole" in b.get("script", "")
                                                 or "_Call" in b.get("script", ""))]
     if torches:      # arena tiki torches (build_maps.trial_scripts), guardian call stones (story.py)
         cur = st.copy()

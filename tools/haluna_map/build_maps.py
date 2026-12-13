@@ -4079,36 +4079,36 @@ def gym_trainer(gfx, src, script):
 ISLAND_TRIALS = {
     "HalunaPalmenhain_Arena": (1, "Palmgrove", "KORALIA", "Island Queen", "FLAG_DEFEATED_RUSTBORO_GYM",
                                ("TRAINER_JOSH", "TRAINER_TOMMY", "TRAINER_MARC"), "MARLIN",
-                               "OBJ_EVENT_GFX_TUCKER", "Wave Riders", "ARAQUANID", 13, (0, 1, 0, 0, 1),
+                               "OBJ_EVENT_GFX_TUCKER", "Wave Riders", "LUDICOLO", 13, (0, 1, 0, 0, 1),
                                "The water at the altar foams up…"),
     "HalunaAschental_Arena": (2, "Ashvale", "SANDRO", "Island King", "FLAG_DEFEATED_DEWFORD_GYM",
                               ("TRAINER_TAKAO", "TRAINER_JOCELYN", "TRAINER_LAURA"), "BALDUR",
-                              "OBJ_EVENT_GFX_BRANDON", "Ash Walkers", "PALOSSAND", 19, (0, 1, 0, 0, 0),
+                              "OBJ_EVENT_GFX_BRANDON", "Ash Walkers", "CLAYDOL", 19, (0, 1, 0, 0, 0),
                               "Ashen sand swirls up at the altar…"),
     "HalunaThermalstadt_Arena": (3, "Thermal City", "HELIOS", "Island King", "FLAG_DEFEATED_LAVARIDGE_GYM",
                                  ("TRAINER_COLE", "TRAINER_GERALD", "TRAINER_AXLE"), "KIANA",
-                                 "OBJ_EVENT_GFX_ANABEL", "Ember Guards", "SALAZZLE", 25, (0, 0, 0, 0, 1),
+                                 "OBJ_EVENT_GFX_ANABEL", "Ember Guards", "HOUNDOOM", 25, (0, 0, 0, 0, 1),
                                  "Toxic steam rises up…"),
     "HalunaFallhoehe_Arena": (4, "Falltop", "FALKO", "Island King", "FLAG_DEFEATED_FORTREE_GYM",
                               ("TRAINER_JARED", "TRAINER_FLINT", "TRAINER_ASHLEY"), "AURO",
-                              "OBJ_EVENT_GFX_SPENSER", "Wind Riders", "BRAVIARY", 31, (1, 0, 0, 0, 0),
+                              "OBJ_EVENT_GFX_SPENSER", "Wind Riders", "CORVIKNIGHT", 31, (1, 0, 0, 0, 0),
                               "A storm sweeps over the altar…"),
     "HalunaLianendorf_Arena": (5, "Vineville", "FLORA", "Island Queen", "FLAG_DEFEATED_MAUVILLE_GYM",
                                ("TRAINER_SHAWN", "TRAINER_VIVIAN", "TRAINER_BEN"), "MAILE",
-                               "OBJ_EVENT_GFX_GRETA", "Vine Gardeners", "LURANTIS", 37, (1, 1, 0, 0, 0),
+                               "OBJ_EVENT_GFX_GRETA", "Vine Gardeners", "VICTREEBEL", 37, (1, 1, 0, 0, 0),
                                "Petals whirl through the air…"),
     "HalunaDuenenposten_Arena": (6, "Dune Post", "ROCCO", "Island King", "FLAG_DEFEATED_PETALBURG_GYM",
                                  ("TRAINER_RANDALL", "TRAINER_MARY", "TRAINER_PARKER"), "KOA",
-                                 "OBJ_EVENT_GFX_NOLAND", "Rock Keepers", "STONJOURNER", 43, (0, 1, 0, 0, 0),
+                                 "OBJ_EVENT_GFX_NOLAND", "Rock Keepers", "GIGALITH", 43, (0, 1, 0, 0, 0),
                                  "The ground at the altar trembles…"),
     "HalunaSternhafen_Arena": (7, "Starhaven", "SELENE", "Island Queen", "FLAG_DEFEATED_MOSSDEEP_GYM",
                                ("TRAINER_PRESTON", "TRAINER_MAURA", "TRAINER_SAMANTHA"), "NOA",
-                               "OBJ_EVENT_GFX_LUCY", "Stargazers", "GARDEVOIR", 49, (0, 0, 0, 1, 1),
+                               "OBJ_EVENT_GFX_LUCY", "Stargazers", "GOTHITELLE", 49, (0, 0, 0, 1, 1),
                                "The stars above the altar glow…"),
     "HalunaPerlendorf_Arena": (8, "Pearlton", "PERLA", "Island Queen", "FLAG_DEFEATED_SOOTOPOLIS_GYM",
                                ("TRAINER_ANDREA", "TRAINER_CRISSY", "TRAINER_BRIANNA"), "LANI",
-                               "OBJ_EVENT_GFX_SCOTT", "Pearl Divers", "MIMIKYU", 54, (1, 1, 1, 0, 0),
-                               "A shadow darts past…"),
+                               "OBJ_EVENT_GFX_SCOTT", "Pearl Divers", "MILOTIC", 54, (0, 1, 1, 1, 0),
+                               "Something huge glides through the|water…"),
 }
 STAT_NAMES = ("ATK", "DEF", "SPEED", "SP. ATK", "SP. DEF")
 
@@ -6452,6 +6452,7 @@ if __name__ == "__main__":
     me = sys.modules[__name__]
     outdoor = [ritual_sites.entrance(me, fn()) for fn in MAPS]
     outdoor += [ritual_sites.build_site(me, key) for key in ritual_sites.SITES]
+    ritual_sites.rites.write(ritual_sites.SITES, ritual_sites.lines)
     for m in outdoor:
         if m.get("canvas") is not None:
             fix_secondary_blocks(m["canvas"], m["secondary"], m["name"])

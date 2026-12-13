@@ -4,9 +4,10 @@ HalunaPerlendorf_Ritual_MapScripts::
 	map_script MAP_SCRIPT_ON_WARP_INTO_MAP_TABLE, HalunaPerlendorf_Ritual_OnWarp
 	.byte 0
 
-@ the totem Pokemon hides until both torches burn (again after a lost or interrupted battle)
+@ the totem Pokemon hides until the task of the site is done (tools/haluna_map/rites.py)
 HalunaPerlendorf_Ritual_OnTransition:
 	setflag FLAG_TEMP_13
+	callnative HalunaRite_OnTransition
 	end
 
 HalunaPerlendorf_Ritual_OnWarp:
@@ -19,21 +20,8 @@ HalunaPerlendorf_Ritual_OnWarpFaceAltar:
 	end
 
 HalunaPerlendorf_Ritual_OnLoad:
-	call_if_set FLAG_HALUNA_TRIAL_8, HalunaPerlendorf_Ritual_EventScript_LightLeft
-	call_if_set FLAG_HALUNA_TRIAL_8, HalunaPerlendorf_Ritual_EventScript_LightRight
-	call_if_set FLAG_TEMP_11, HalunaPerlendorf_Ritual_EventScript_LightLeft
-	call_if_set FLAG_TEMP_12, HalunaPerlendorf_Ritual_EventScript_LightRight
+	callnative HalunaRite_OnLoad
 	end
-
-HalunaPerlendorf_Ritual_EventScript_LightLeft::
-	setmetatile 6, 7, 950, TRUE
-	setmetatile 6, 8, 951, TRUE
-	return
-
-HalunaPerlendorf_Ritual_EventScript_LightRight::
-	setmetatile 14, 7, 950, TRUE
-	setmetatile 14, 8, 951, TRUE
-	return
 
 @ ---- the way in (from MAP_HALUNA_MONDGROTTE) and out ----
 HalunaPerlendorf_Ritual_EventScript_Enter::
@@ -57,6 +45,19 @@ HalunaPerlendorf_Ritual_EventScript_Sign::
 	end
 
 HalunaPerlendorf_Ritual_EventScript_Pole::
+	goto_if_set FLAG_HALUNA_TRIAL_8, HalunaPerlendorf_Ritual_EventScript_PoleLook
+	goto_if_not_defeated TRAINER_ANDREA, HalunaPerlendorf_Ritual_EventScript_PoleLook
+	goto_if_not_defeated TRAINER_CRISSY, HalunaPerlendorf_Ritual_EventScript_PoleLook
+	goto_if_not_defeated TRAINER_BRIANNA, HalunaPerlendorf_Ritual_EventScript_PoleLook
+	lockall
+	specialvar VAR_RESULT, HalunaRite_IsSolved
+	goto_if_eq VAR_RESULT, TRUE, HalunaRites_EventScript_Waiting
+	special HalunaRite_BufferLimit
+	msgbox HalunaPerlendorf_Ritual_Text_Rule, MSGBOX_DEFAULT
+	goto HalunaRites_EventScript_AskReset
+	end
+
+HalunaPerlendorf_Ritual_EventScript_PoleLook::
 	msgbox HalunaPerlendorf_Ritual_Text_Pole, MSGBOX_SIGN
 	end
 
@@ -69,7 +70,16 @@ HalunaPerlendorf_Ritual_EventScript_Captain::
 	goto_if_not_defeated TRAINER_ANDREA, HalunaPerlendorf_Ritual_EventScript_CaptainStart
 	goto_if_not_defeated TRAINER_CRISSY, HalunaPerlendorf_Ritual_EventScript_CaptainStart
 	goto_if_not_defeated TRAINER_BRIANNA, HalunaPerlendorf_Ritual_EventScript_CaptainStart
+	specialvar VAR_RESULT, HalunaRite_IsSolved
+	goto_if_eq VAR_RESULT, TRUE, HalunaPerlendorf_Ritual_EventScript_CaptainTotem
 	msgbox HalunaPerlendorf_Ritual_Text_CaptainTorches, MSGBOX_DEFAULT
+	special HalunaRite_BufferLimit
+	msgbox HalunaPerlendorf_Ritual_Text_Rule, MSGBOX_DEFAULT
+	release
+	end
+
+HalunaPerlendorf_Ritual_EventScript_CaptainTotem::
+	msgbox HalunaRites_Text_Waiting, MSGBOX_DEFAULT
 	release
 	end
 
@@ -88,58 +98,90 @@ HalunaPerlendorf_Ritual_EventScript_CaptainAfter::
 	release
 	end
 
-@ ---- the tiki torches: both lit -> the totem Pokemon appears on the mosaic ----
-HalunaPerlendorf_Ritual_EventScript_TorchLeft::
+@ ---- the task of this site (src/haluna_rites.c, data/scripts/haluna_rites.inc) ----
+HalunaPerlendorf_Ritual_EventScript_Torch0::
+	setvar VAR_0x8004, 0
+	goto HalunaPerlendorf_Ritual_EventScript_Torch
+	end
+
+HalunaPerlendorf_Ritual_EventScript_Torch1::
+	setvar VAR_0x8004, 1
+	goto HalunaPerlendorf_Ritual_EventScript_Torch
+	end
+
+HalunaPerlendorf_Ritual_EventScript_Torch::
 	lockall
-	goto_if_set FLAG_TEMP_11, HalunaPerlendorf_Ritual_EventScript_TorchBurning
-	goto_if_set FLAG_HALUNA_TRIAL_8, HalunaPerlendorf_Ritual_EventScript_TorchBurning
+	goto_if_set FLAG_HALUNA_TRIAL_8, HalunaRites_EventScript_Burning
 	goto_if_not_defeated TRAINER_ANDREA, HalunaPerlendorf_Ritual_EventScript_TorchCold
 	goto_if_not_defeated TRAINER_CRISSY, HalunaPerlendorf_Ritual_EventScript_TorchCold
 	goto_if_not_defeated TRAINER_BRIANNA, HalunaPerlendorf_Ritual_EventScript_TorchCold
-	setflag FLAG_TEMP_11
-	playse SE_M_FLAME_WHEEL
-	call HalunaPerlendorf_Ritual_EventScript_LightLeft
-	special DrawWholeMapView
-	waitse
-	msgbox HalunaPerlendorf_Ritual_Text_TorchLit, MSGBOX_DEFAULT
-	goto HalunaPerlendorf_Ritual_EventScript_TorchCheck
+	goto HalunaRites_EventScript_Torch
 	end
 
-HalunaPerlendorf_Ritual_EventScript_TorchRight::
+HalunaPerlendorf_Ritual_EventScript_TorchCold::
+	msgbox HalunaPerlendorf_Ritual_Text_TorchCold, MSGBOX_DEFAULT
+	releaseall
+	end
+
+HalunaPerlendorf_Ritual_EventScript_Spot0::
+	setvar VAR_0x8004, 0
+	goto HalunaPerlendorf_Ritual_EventScript_Spot
+	end
+
+HalunaPerlendorf_Ritual_EventScript_Spot1::
+	setvar VAR_0x8004, 1
+	goto HalunaPerlendorf_Ritual_EventScript_Spot
+	end
+
+HalunaPerlendorf_Ritual_EventScript_Spot2::
+	setvar VAR_0x8004, 2
+	goto HalunaPerlendorf_Ritual_EventScript_Spot
+	end
+
+HalunaPerlendorf_Ritual_EventScript_Spot3::
+	setvar VAR_0x8004, 3
+	goto HalunaPerlendorf_Ritual_EventScript_Spot
+	end
+
+HalunaPerlendorf_Ritual_EventScript_Spot4::
+	setvar VAR_0x8004, 4
+	goto HalunaPerlendorf_Ritual_EventScript_Spot
+	end
+
+HalunaPerlendorf_Ritual_EventScript_Spot5::
+	setvar VAR_0x8004, 5
+	goto HalunaPerlendorf_Ritual_EventScript_Spot
+	end
+
+HalunaPerlendorf_Ritual_EventScript_Spot6::
+	setvar VAR_0x8004, 6
+	goto HalunaPerlendorf_Ritual_EventScript_Spot
+	end
+
+HalunaPerlendorf_Ritual_EventScript_Spot7::
+	setvar VAR_0x8004, 7
+	goto HalunaPerlendorf_Ritual_EventScript_Spot
+	end
+
+HalunaPerlendorf_Ritual_EventScript_Spot::
 	lockall
-	goto_if_set FLAG_TEMP_12, HalunaPerlendorf_Ritual_EventScript_TorchBurning
-	goto_if_set FLAG_HALUNA_TRIAL_8, HalunaPerlendorf_Ritual_EventScript_TorchBurning
-	goto_if_not_defeated TRAINER_ANDREA, HalunaPerlendorf_Ritual_EventScript_TorchCold
-	goto_if_not_defeated TRAINER_CRISSY, HalunaPerlendorf_Ritual_EventScript_TorchCold
-	goto_if_not_defeated TRAINER_BRIANNA, HalunaPerlendorf_Ritual_EventScript_TorchCold
-	setflag FLAG_TEMP_12
-	playse SE_M_FLAME_WHEEL
-	call HalunaPerlendorf_Ritual_EventScript_LightRight
-	special DrawWholeMapView
-	waitse
-	msgbox HalunaPerlendorf_Ritual_Text_TorchLit, MSGBOX_DEFAULT
-	goto HalunaPerlendorf_Ritual_EventScript_TorchCheck
+	goto_if_set FLAG_HALUNA_TRIAL_8, HalunaRites_EventScript_PearlLook
+	goto_if_not_defeated TRAINER_ANDREA, HalunaRites_EventScript_PearlLook
+	goto_if_not_defeated TRAINER_CRISSY, HalunaRites_EventScript_PearlLook
+	goto_if_not_defeated TRAINER_BRIANNA, HalunaRites_EventScript_PearlLook
+	goto HalunaRites_EventScript_Pearl
 	end
 
-HalunaPerlendorf_Ritual_EventScript_TorchCheck::
-	goto_if_unset FLAG_TEMP_11, HalunaPerlendorf_Ritual_EventScript_TorchDone
-	goto_if_unset FLAG_TEMP_12, HalunaPerlendorf_Ritual_EventScript_TorchDone
+HalunaPerlendorf_Ritual_EventScript_RiteDone::
+	lockall
+	waitse
+	playse SE_M_FLAME_WHEEL
+	waitse
 	msgbox HalunaPerlendorf_Ritual_Text_TotemAwakens, MSGBOX_DEFAULT
 	clearflag FLAG_TEMP_13
 	addobject LOCALID_HALUNAPERLENDORF_RITUAL_TOTEM
 	playse SE_M_DETECT
 	waitse
-HalunaPerlendorf_Ritual_EventScript_TorchDone::
-	releaseall
-	end
-
-HalunaPerlendorf_Ritual_EventScript_TorchBurning::
-	msgbox HalunaPerlendorf_Ritual_Text_TorchBurning, MSGBOX_DEFAULT
-	releaseall
-	end
-
-HalunaPerlendorf_Ritual_EventScript_TorchCold::
-	msgbox HalunaPerlendorf_Ritual_Text_TorchCold, MSGBOX_DEFAULT
 	releaseall
 	end
 
@@ -148,12 +190,12 @@ HalunaPerlendorf_Ritual_EventScript_Totem::
 	lock
 	msgbox HalunaPerlendorf_Ritual_Text_TotemAppears, MSGBOX_DEFAULT
 	waitse
-	playmoncry SPECIES_MIMIKYU, CRY_MODE_ENCOUNTER
+	playmoncry SPECIES_MILOTIC, CRY_MODE_ENCOUNTER
 	delay 40
 	waitmoncry
 	setflag FLAG_HALUNA_TOTEM_BATTLE
-	settotemboost B_POSITION_OPPONENT_LEFT, 1, 1, 1, 0, 0
-	setwildbattle SPECIES_MIMIKYU, 54
+	settotemboost B_POSITION_OPPONENT_LEFT, 0, 1, 1, 1, 0
+	setwildbattle SPECIES_MILOTIC, 54
 	setvar VAR_0x8004, 8
 	special HalunaSetUpTotem
 	setflag FLAG_SYS_CTRL_OBJ_DELETE
@@ -239,16 +281,16 @@ HalunaPerlendorf_Ritual_Text_Captain:
 	.string "ISLAND TRIAL of Pearlton begins!\p"
 	.string "First, defeat my three\n"
 	.string "Pearl Divers.\p"
-	.string "Then light both tiki torches on the\n"
-	.string "plaza. Their fire calls the TOTEM!$"
+	.string "Then master the task of this place.\n"
+	.string "Only that calls the TOTEM!$"
 
 HalunaPerlendorf_Ritual_Text_CaptainTorches:
 	.string "You beat all three Pearl Divers!\p"
-	.string "Now light the two tiki torches.\n"
-	.string "The TOTEM POKéMON will appear\l"
-	.string "on the mosaic.\p"
+	.string "Now comes the task of this place.\n"
+	.string "If you master it, the TOTEM POKéMON\l"
+	.string "will appear on the mosaic.\p"
 	.string "Careful: an aura boosts its\n"
-	.string "ATK, DEF and SPEED!\p"
+	.string "DEF, SPEED and SP. ATK!\p"
 	.string "And you can't run away from it!$"
 
 HalunaPerlendorf_Ritual_Text_CaptainKing:
@@ -269,18 +311,21 @@ HalunaPerlendorf_Ritual_Text_TorchCold:
 	.string "defeated all three\l"
 	.string "Pearl Divers.$"
 
-HalunaPerlendorf_Ritual_Text_TorchLit:
-	.string "{PLAYER} lit the tiki torch!$"
-
-HalunaPerlendorf_Ritual_Text_TorchBurning:
-	.string "The tiki torch burns brightly.$"
+HalunaPerlendorf_Ritual_Text_Rule:
+	.string "Eight pearl stones stand in this\n"
+	.string "grotto. Each one shows a POKéMON.\p"
+	.string "Every POKéMON is there twice.\n"
+	.string "Find the four pairs!\p"
+	.string "After {STR_VAR_1} mistakes the pearls cloud\n"
+	.string "over, and all of them change places.$"
 
 HalunaPerlendorf_Ritual_Text_TotemAwakens:
-	.string "Both torches are burning…\p"
+	.string "All the torches are burning…\p"
 	.string "Something stirs on the mosaic!$"
 
 HalunaPerlendorf_Ritual_Text_TotemAppears:
-	.string "A shadow darts past…\p"
+	.string "Something huge glides through the\n"
+	.string "water…\p"
 	.string "The TOTEM POKéMON appears!$"
 
 HalunaPerlendorf_Ritual_Text_TrialCleared:

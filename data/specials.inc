@@ -644,3 +644,9 @@ gSpecials::
 	def_special HalunaBed_Sleep
 	def_special HalunaScaleWildBattle
 	def_special HalunaSetUpTotem
+	def_special HalunaRite_IsSolved
+	def_special HalunaRite_Torch
+	def_special HalunaRite_Scent
+	def_special HalunaRite_Pearl
+	def_special HalunaRite_Reset
+	def_special HalunaRite_BufferLimit

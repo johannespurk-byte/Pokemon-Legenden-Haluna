@@ -57,6 +57,7 @@ enum EndTurnResolutionOrder
     ENDTURN_ARENA_TURN_END,
     ENDTURN_FAINTED_MON_ACTIONS,
     ENDTURN_DYNAMAX,
+    ENDTURN_HALUNA_TOTEM,   // Haluna: helper and second phase; skipped once the battle is decided
     ENDTURN_TRAINER_A_SLIDES,
     ENDTURN_TRAINER_B_SLIDES,
     ENDTURN_TRAINER_PARTNER_SLIDES,
