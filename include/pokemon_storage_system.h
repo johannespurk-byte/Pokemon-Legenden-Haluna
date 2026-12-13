@@ -8,6 +8,7 @@ enum {
     HALUNA_BOX_KANTO, HALUNA_BOX_JOHTO, HALUNA_BOX_HOENN, HALUNA_BOX_SINNOH, HALUNA_BOX_UNOVA,
     HALUNA_BOX_KALOS, HALUNA_BOX_ALOLA, HALUNA_BOX_GALAR, HALUNA_BOX_PALDEA,
     HALUNA_BOX_HALUNA,   // Haluna's own Pokémon (was EXTRA 1 in older saves, see HalunaBoxes_SortOldSave)
+    HALUNA_BOX_HISUI,    // the Pokémon and forms of Hisui (was EXTRA 1 in older saves)
     HALUNA_BOX_EXTRA,
 };
 #define IN_BOX_ROWS             5 // Number of rows, 6 Pokémon per row

@@ -2976,7 +2976,7 @@ u32 HalunaRegionBoxOf(struct BoxPokemon *boxMon)
     if (gSpeciesInfo[species].isGalarianForm)
         return HALUNA_BOX_GALAR;
     if (gSpeciesInfo[species].isHisuianForm)
-        return HALUNA_BOX_SINNOH;   // Hisui is old Sinnoh
+        return HALUNA_BOX_HISUI;
     if (gSpeciesInfo[species].isPaldeanForm)
         return HALUNA_BOX_PALDEA;
     if (dexNum <= NATIONAL_DEX_MEW)
@@ -2996,7 +2996,7 @@ u32 HalunaRegionBoxOf(struct BoxPokemon *boxMon)
     if (dexNum <= NATIONAL_DEX_CALYREX)
         return HALUNA_BOX_GALAR;
     if (dexNum <= NATIONAL_DEX_ENAMORUS)
-        return HALUNA_BOX_SINNOH;   // the new Hisui Pokémon (Wyrdeer ... Enamorus)
+        return HALUNA_BOX_HISUI;   // the new Hisui Pokémon (Wyrdeer ... Enamorus)
     if (dexNum >= NATIONAL_DEX_KOKOLU)
         return HALUNA_BOX_HALUNA;   // Haluna's own Pokémon (Kokolu ... Solkoa)
     return HALUNA_BOX_PALDEA;

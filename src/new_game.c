@@ -212,6 +212,7 @@ void NewGameInitData(void)
     ZeroPlayerPartyMons();
     ResetPokemonStorageSystem();
     FlagSet(FLAG_HALUNA_BOX_SET_UP);
+    FlagSet(FLAG_HALUNA_HISUI_BOX_SET_UP);
     DeactivateAllRoamers();
     HalunaSelect_Clear();
     ClearBag();

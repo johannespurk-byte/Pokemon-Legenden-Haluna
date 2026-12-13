@@ -1738,6 +1738,7 @@ void ResetPokemonStorageSystem(void)
             [HALUNA_BOX_GALAR]  = COMPOUND_STRING("GALAR"),
             [HALUNA_BOX_PALDEA] = COMPOUND_STRING("PALDEA"),
             [HALUNA_BOX_HALUNA] = COMPOUND_STRING("HALUNA"),
+            [HALUNA_BOX_HISUI]  = COMPOUND_STRING("HISUI"),
         };
         if (boxId < HALUNA_BOX_EXTRA)
         {
@@ -1753,6 +1754,7 @@ void ResetPokemonStorageSystem(void)
     for (boxId = 0; boxId < TOTAL_BOXES_COUNT; boxId++)
         SetBoxWallpaper(boxId, boxId % (MAX_DEFAULT_WALLPAPER + 1));
     SetBoxWallpaper(HALUNA_BOX_HALUNA, WALLPAPER_BEACH);
+    SetBoxWallpaper(HALUNA_BOX_HISUI, WALLPAPER_SNOW);
 
     ResetWaldaWallpaper();
 }
@@ -1765,81 +1767,96 @@ static void SwapBoxMons(u32 boxA, u32 posA, u32 boxB, u32 posB)
     SetBoxMonAt(boxB, posB, &mon);
 }
 
-// sort key in the HALUNA box: dex number, empty places and other Pokémon behind
-static u32 HalunaBoxKey(u32 pos)
+// sort key in a region box: dex number, empty places and other Pokémon behind
+static u32 RegionBoxKey(u32 boxId, u32 pos)
 {
-    struct BoxPokemon *mon = GetBoxedMonPtr(HALUNA_BOX_HALUNA, pos);
+    struct BoxPokemon *mon = GetBoxedMonPtr(boxId, pos);
     enum Species species = GetBoxMonData(mon, MON_DATA_SPECIES);
 
     if (species == SPECIES_NONE)
         return 0xFFFF;
-    if (HalunaRegionBoxOf(mon) != HALUNA_BOX_HALUNA)
+    if (HalunaRegionBoxOf(mon) != boxId)
         return 0xFFFE;
     return SpeciesToNationalPokedexNum(species);
 }
 
-// Haluna: saves from before the HALUNA box have EXTRA 1 in its place and Haluna's Pokémon in other
-// boxes. Runs once when such a save is continued. Pokémon only ever swap places with another
-// Pokémon or an empty place, so none can get lost, also when all boxes are full.
-void HalunaBoxes_SortOldSave(void)
+static void ExtraBoxName(u8 *dest, u32 n)
+{
+    ConvertIntToDecimalStringN(StringCopy(dest, COMPOUND_STRING("EXTRA ")), n, STR_CONV_MODE_LEFT_ALIGN, 1);
+}
+
+// Turns EXTRA 1 of an older save, the box newBox, into the box of a region. Pokémon only ever swap
+// places with another Pokémon or an empty place, so none can get lost, also when all boxes are full.
+static void MakeRegionBox(u32 newBox, const u8 *title, u32 wallpaper)
 {
     u32 boxId, pos, i, n;
-    u8 name[BOX_NAME_LENGTH + 1];
+    u8 name[BOX_NAME_LENGTH + 1], oldName[BOX_NAME_LENGTH + 1];
+    u32 oldWallpaper = GetBoxWallpaper(newBox);
 
-    if (FlagGet(FLAG_HALUNA_BOX_SET_UP))
-        return;
-    FlagSet(FLAG_HALUNA_BOX_SET_UP);
-
-    StringCopy(GetBoxNamePtr(HALUNA_BOX_HALUNA), COMPOUND_STRING("HALUNA"));
-    SetBoxWallpaper(HALUNA_BOX_HALUNA, WALLPAPER_BEACH);
-    for (boxId = HALUNA_BOX_EXTRA; boxId < TOTAL_BOXES_COUNT; boxId++)
+    StringCopy(oldName, GetBoxNamePtr(newBox));
+    StringCopy(GetBoxNamePtr(newBox), title);
+    SetBoxWallpaper(newBox, wallpaper);
+    for (boxId = newBox + 1; boxId < TOTAL_BOXES_COUNT; boxId++)
     {   // EXTRA 2 is EXTRA 1 now, names given by the player stay
-        n = boxId - HALUNA_BOX_EXTRA + 1;
-        ConvertIntToDecimalStringN(StringCopy(name, COMPOUND_STRING("EXTRA ")), n + 1, STR_CONV_MODE_LEFT_ALIGN, 1);
+        ExtraBoxName(name, boxId - newBox + 1);
         if (StringCompare(GetBoxNamePtr(boxId), name) == 0)
-            ConvertIntToDecimalStringN(StringCopy(GetBoxNamePtr(boxId), COMPOUND_STRING("EXTRA ")), n, STR_CONV_MODE_LEFT_ALIGN, 1);
+            ExtraBoxName(GetBoxNamePtr(boxId), boxId - newBox);
     }
 
-    // the Pokémon of the old EXTRA 1 box move to their region's box or an EXTRA box
+    // the player's own order in the old EXTRA 1 box stays: it moves as a whole into an empty EXTRA box
+    for (boxId = newBox + 1; boxId < TOTAL_BOXES_COUNT; boxId++)
+    {
+        if (CountMonsInBox(newBox) == 0 || CountMonsInBox(boxId) != 0)
+            continue;
+        for (pos = 0; pos < IN_BOX_COUNT; pos++)
+            SwapBoxMons(newBox, pos, boxId, pos);
+        ExtraBoxName(name, 1);
+        if (StringCompare(oldName, name) != 0)
+            StringCopy(GetBoxNamePtr(boxId), oldName);
+        SetBoxWallpaper(boxId, oldWallpaper);
+        break;
+    }
+
+    // no empty box: its Pokémon move to their region's box or an EXTRA box
     for (pos = 0; pos < IN_BOX_COUNT; pos++)
     {
-        struct BoxPokemon *mon = GetBoxedMonPtr(HALUNA_BOX_HALUNA, pos);
+        struct BoxPokemon *mon = GetBoxedMonPtr(newBox, pos);
         u32 target;
         s32 spot;
 
         if (GetBoxMonData(mon, MON_DATA_SPECIES) == SPECIES_NONE)
             continue;
         target = HalunaRegionBoxOf(mon);
-        if (target == HALUNA_BOX_HALUNA)
+        if (target == newBox)
             continue;
         spot = GetFirstFreeBoxSpot(target);
-        for (i = HALUNA_BOX_EXTRA; spot == -1 && i < TOTAL_BOXES_COUNT; i++)
+        for (i = newBox + 1; spot == -1 && i < TOTAL_BOXES_COUNT; i++)
         {
             target = i;
             spot = GetFirstFreeBoxSpot(i);
         }
         if (spot != -1)
-            SwapBoxMons(HALUNA_BOX_HALUNA, pos, target, spot);
+            SwapBoxMons(newBox, pos, target, spot);
     }
 
-    // Haluna's Pokémon of all other boxes move in, as long as there is room
+    // the region's Pokémon of all other boxes move in, as long as there is room
     for (boxId = 0; boxId < TOTAL_BOXES_COUNT; boxId++)
     {
-        if (boxId == HALUNA_BOX_HALUNA)
+        if (boxId == newBox)
             continue;
         for (pos = 0; pos < IN_BOX_COUNT; pos++)
         {
             struct BoxPokemon *mon = GetBoxedMonPtr(boxId, pos);
 
-            if (GetBoxMonData(mon, MON_DATA_SPECIES) == SPECIES_NONE || HalunaRegionBoxOf(mon) != HALUNA_BOX_HALUNA)
+            if (GetBoxMonData(mon, MON_DATA_SPECIES) == SPECIES_NONE || HalunaRegionBoxOf(mon) != newBox)
                 continue;
             for (n = 0, i = 1; i < IN_BOX_COUNT; i++)   // an empty place first, else one with another Pokémon
             {
-                if (HalunaBoxKey(i) > HalunaBoxKey(n))
+                if (RegionBoxKey(newBox, i) > RegionBoxKey(newBox, n))
                     n = i;
             }
-            if (HalunaBoxKey(n) >= 0xFFFE)
-                SwapBoxMons(boxId, pos, HALUNA_BOX_HALUNA, n);
+            if (RegionBoxKey(newBox, n) >= 0xFFFE)
+                SwapBoxMons(boxId, pos, newBox, n);
         }
     }
 
@@ -1847,11 +1864,28 @@ void HalunaBoxes_SortOldSave(void)
     {
         for (n = pos, i = pos + 1; i < IN_BOX_COUNT; i++)
         {
-            if (HalunaBoxKey(i) < HalunaBoxKey(n))
+            if (RegionBoxKey(newBox, i) < RegionBoxKey(newBox, n))
                 n = i;
         }
         if (n != pos)
-            SwapBoxMons(HALUNA_BOX_HALUNA, pos, HALUNA_BOX_HALUNA, n);
+            SwapBoxMons(newBox, pos, newBox, n);
+    }
+}
+
+// Haluna: saves from before the HALUNA box or the HISUI box get them when they are continued
+// (once each, in the order in which the boxes were added to the game).
+void HalunaBoxes_SortOldSave(void)
+{
+    if (!FlagGet(FLAG_HALUNA_BOX_SET_UP))
+    {
+        FlagSet(FLAG_HALUNA_BOX_SET_UP);
+        FlagClear(FLAG_HALUNA_HISUI_BOX_SET_UP);
+        MakeRegionBox(HALUNA_BOX_HALUNA, COMPOUND_STRING("HALUNA"), WALLPAPER_BEACH);
+    }
+    if (!FlagGet(FLAG_HALUNA_HISUI_BOX_SET_UP))
+    {
+        FlagSet(FLAG_HALUNA_HISUI_BOX_SET_UP);
+        MakeRegionBox(HALUNA_BOX_HISUI, COMPOUND_STRING("HISUI"), WALLPAPER_SNOW);
     }
 }
 

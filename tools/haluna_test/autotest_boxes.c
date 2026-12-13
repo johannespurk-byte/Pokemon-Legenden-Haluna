@@ -154,6 +154,7 @@ static u16 PlaceKeys(void)
         {1700, DPAD_DOWN}, {1760, A_BUTTON}, {1820, A_BUTTON},  // put it down one row below
         {2040, DPAD_UP}, {2100, SELECT_BUTTON},                 // back up, quick mode
         {2460, DPAD_DOWN}, {2540, A_BUTTON},                    // put the group down one row below
+        {2860, DPAD_UP}, {2900, DPAD_UP}, {2960, DPAD_RIGHT},   // box title, next box: HISUI
     };
     u32 i, f = sT.modeFrames;
 
@@ -161,6 +162,8 @@ static u16 PlaceKeys(void)
     {
         ResetPokemonStorageSystem();
         FlagSet(FLAG_HALUNA_BOX_SET_UP);
+        FlagSet(FLAG_HALUNA_HISUI_BOX_SET_UP);
+        Put(HALUNA_BOX_SINNOH, 0, SPECIES_GROWLITHE_HISUI);
         Put(HALUNA_BOX_HALUNA, 2, SPECIES_PALMAGON); Put(HALUNA_BOX_HALUNA, 9, SPECIES_FUNKINI);
         Put(HALUNA_BOX_HALUNA, 20, SPECIES_BULBASAUR); Put(HALUNA_BOX_EXTRA, 7, SPECIES_MUSCHLI);
         gPokemonStoragePtr->currentBox = HALUNA_BOX_HALUNA;
@@ -174,6 +177,7 @@ static u16 PlaceKeys(void)
     {
         ScreenDump("sort_open");
         Expect(HALUNA_BOX_HALUNA, 0, SPECIES_PALMAGON, "opening the PC sorts");
+        Expect(HALUNA_BOX_HISUI, 0, SPECIES_GROWLITHE_HISUI, "Hisui form moves from SINNOH to HISUI");
         Expect(HALUNA_BOX_KANTO, 0, SPECIES_BULBASAUR, "a stranger moves to its own box");
         Expect(HALUNA_BOX_EXTRA, 7, SPECIES_MUSCHLI, "EXTRA boxes stay as they are");
     }
@@ -200,8 +204,8 @@ static u16 PlaceKeys(void)
         Expect(HALUNA_BOX_HALUNA, 1, SPECIES_PALMAGON, "group put down: second");
         Expect(HALUNA_BOX_HALUNA, 2, SPECIES_FUNKINI, "group put down: third");
         Expect(HALUNA_BOX_HALUNA, 6, SPECIES_NONE, "group put down: nothing left there");
-        sT.mode = MODE_DONE; sT.modeFrames = 0;
     }
+    if (f == 3150) { ScreenDump("hisui_box"); sT.mode = MODE_DONE; sT.modeFrames = 0; }
     if (f >= 2200 && f < 2400)   // quick mode: hold A and mark the first two
         return A_BUTTON | ((f >= 2260 && f < 2263) ? DPAD_RIGHT : 0);
     for (i = 0; i < ARRAY_COUNT(sKeys); i++)
@@ -292,7 +296,26 @@ u16 HalunaAutotest_Keys(u16 real)
                 ZeroMonData(mon);
             }
             Check(9, 5);
-            gPokemonStoragePtr->currentBox = HALUNA_BOX_HALUNA;
+            // a save with the HALUNA box but without the HISUI box
+            Old();
+            FlagSet(FLAG_HALUNA_BOX_SET_UP);
+            FlagClear(FLAG_HALUNA_HISUI_BOX_SET_UP);
+            StringCopy(GetBoxNamePtr(HALUNA_BOX_HALUNA), COMPOUND_STRING("HALUNA"));
+            for (f = HALUNA_BOX_HISUI; f < TOTAL_BOXES_COUNT - 1; f++)
+                ConvertIntToDecimalStringN(StringCopy(GetBoxNamePtr(f), COMPOUND_STRING("EXTRA ")), f - HALUNA_BOX_HISUI + 1, STR_CONV_MODE_LEFT_ALIGN, 1);
+            Put(HALUNA_BOX_SINNOH, 0, SPECIES_TURTWIG); Put(HALUNA_BOX_SINNOH, 1, SPECIES_WYRDEER); Put(HALUNA_BOX_SINNOH, 2, SPECIES_GROWLITHE_HISUI);
+            Put(HALUNA_BOX_HISUI, 4, SPECIES_PIKACHU); Put(HALUNA_BOX_HISUI, 17, SPECIES_ZORUA_HISUI); Put(HALUNA_BOX_HISUI + 1, 3, SPECIES_EEVEE);
+            HalunaBoxes_SortOldSave();
+            Report("save without the HISUI box");
+            Check(6, 0);
+            Expect(HALUNA_BOX_HISUI, 0, SPECIES_GROWLITHE_HISUI, "HISUI box");
+            Expect(HALUNA_BOX_HISUI, 1, SPECIES_ZORUA_HISUI, "HISUI box");
+            Expect(HALUNA_BOX_HISUI, 2, SPECIES_WYRDEER, "HISUI box");
+            Expect(HALUNA_BOX_SINNOH, 0, SPECIES_TURTWIG, "Sinnoh stays");
+            Expect(HALUNA_BOX_HISUI + 1, 3, SPECIES_EEVEE, "EXTRA box untouched");
+            Expect(HALUNA_BOX_HISUI + 2, 4, SPECIES_PIKACHU, "old EXTRA 1 moved as a whole");
+            HalunaBoxes_SortOldSave();
+            Expect(HALUNA_BOX_HISUI + 2, 4, SPECIES_PIKACHU, "only once");
         }
         if (f > 2)   // every place taken, 40 Haluna Pokemon outside: 30 fit in, nobody gets lost
         {
