@@ -977,6 +977,10 @@ Gespräch mit Marino (`FLAG_HALUNA_EXP_SHARE`).
 Wer B gedrückt hält, schleicht; ohne B läuft die Figur wie bisher. Wilde Pokémon auf der Karte bemerken eine schleichende
 Figur nur direkt vor sich (`CanAwareOWESeePlayer` in `src/wild_encounter_ow.c`). Das klappt auch beim Surfen.
 
+## VM-Attacken verlernen
+
+VM-Attacken wie Surfer oder Zerschneider lassen sich wie jede andere Attacke durch eine neue ersetzen: beim Levelaufstieg, bei der Entwicklung, mit einer TM und beim Wiedererlernen im Bericht. Für Haluna braucht man sie nicht, das erledigen die Reit-Pokémon im Insel-Pad.
+
 ## Pfeifen
 
 Die **R-Taste** pfeift (`src/haluna_whistle.c`), ohne Menü und ohne Text; man kann dabei weiterlaufen. Ist hohes Gras in der Nähe, kommt
