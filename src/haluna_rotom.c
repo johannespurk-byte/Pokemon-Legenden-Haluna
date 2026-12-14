@@ -60,6 +60,7 @@ static const struct WindowTemplate sBubbleWindow =
 static const u8 sText_RotomPoint[] = _("Bzzt! {STR_VAR_1}!\n{STR_VAR_3} steps to the {STR_VAR_2}!");
 static const u8 sText_RotomHere[] = _("Bzzt! {STR_VAR_1}!\nIt's right here, {STR_VAR_2}!");
 static const u8 sText_RotomFollower[] = _("Bzzt! L puts your partner in its\nball. Shy POKéMON notice you less!");
+static const u8 sText_RotomWhistle[] = _("Bzzt! R whistles for shy POKéMON!\nDon't run then, hold B to sneak!");
 static const u8 *const sDirections[8] =
 {
     COMPOUND_STRING("north"), COMPOUND_STRING("north-east"), COMPOUND_STRING("east"), COMPOUND_STRING("south-east"),
@@ -180,6 +181,17 @@ static bool32 TryFollowerHint(void)
     return TRUE;
 }
 
+// once, later: whistling
+static bool32 TryWhistleHint(void)
+{
+    if (FlagGet(FLAG_HALUNA_WHISTLE_HINT)
+     || !MetatileBehavior_IsLandWildEncounter(gObjectEvents[gPlayerAvatar.objectEventId].currentMetatileBehavior)
+     || !ShowBubble(sText_RotomWhistle))
+        return FALSE;
+    FlagSet(FLAG_HALUNA_WHISTLE_HINT);
+    return TRUE;
+}
+
 static bool32 CanShow(void)
 {
     return gMain.callback2 == CB2_Overworld
@@ -221,7 +233,7 @@ void HalunaRotom_Update(void)
         sDelay--;
         return;
     }
-    if ((gMain.vblankCounter1 & 15) != 0 || !CanShow() || TryFollowerHint() || (sShownHere && sCloseShown))
+    if ((gMain.vblankCounter1 & 15) != 0 || !CanShow() || TryFollowerHint() || TryWhistleHint() || (sShownHere && sCloseShown))
         return;
     player = &gObjectEvents[gPlayerAvatar.objectEventId];
     if (!HalunaQuests_NearestTarget(player->currentCoords.x - MAP_OFFSET, player->currentCoords.y - MAP_OFFSET, &quest, &tx, &ty))

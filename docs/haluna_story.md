@@ -977,6 +977,21 @@ Gespräch mit Marino (`FLAG_HALUNA_EXP_SHARE`).
 Wer B gedrückt hält, schleicht; ohne B läuft die Figur wie bisher. Wilde Pokémon auf der Karte bemerken eine schleichende
 Figur nur direkt vor sich (`CanAwareOWESeePlayer` in `src/wild_encounter_ow.c`). Das klappt auch beim Surfen.
 
+## Pfeifen
+
+Die **R-Taste** pfeift (`src/haluna_whistle.c`), ohne Menü und ohne Text; man kann dabei weiterlaufen. Ist hohes Gras in der Nähe, kommt
+ein besonders scheues Pokémon heraus und schleicht sich langsam an (`TrySpawnShyOWE` in `src/wild_encounter_ow.c`).
+
+- Es ist immer eine der seltenen Arten des Gebiets (Plätze mit 5 % oder weniger), passend zu Tag und Nacht.
+- Es hat seine versteckte Fähigkeit, falls die Art eine hat, und mindestens drei perfekte DV.
+- Wer rennt, verscheucht es. Wer mit B schleicht, kommt heran.
+- Nach einem Pokémon dauert es 50 Schritte, bis das nächste auf das Pfeifen hört. Unter Schutz kommt keins.
+- Ist im DexNav ein Pokémon registriert, sucht R danach; dann pfeift B + R.
+- Beim ersten Mal im hohen Gras erklärt Rotom die Taste (einmalig, mit Insel-Pad).
+- Test: `python3 tools/haluna_test/run_trial_test.py --pilot whistle`
+
+![Pfeifen, das Pokémon bemerkt die Figur und kommt näher](haluna_pfeifen.png)
+
 ## Begleiter in den Ball rufen
 
 Die **L-Taste** ruft das Pokémon hinter der Figur in seinen Ball zurück, mit der Ball-Animation. Noch einmal L, und es kommt beim

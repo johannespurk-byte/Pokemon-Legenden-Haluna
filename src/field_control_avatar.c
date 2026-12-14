@@ -23,6 +23,7 @@
 #include "field_specials.h"
 #include "fldeff_misc.h"
 #include "follower_npc.h"
+#include "haluna_whistle.h"
 #include "item_menu.h"
 #include "link.h"
 #include "match_call.h"
@@ -250,8 +251,12 @@ int ProcessPlayerFieldInput(struct FieldInput *input)
     if (input->pressedSelectButton && UseRegisteredKeyItemOnField() == TRUE)
         return TRUE;
 
-    if (input->pressedRButton && TryStartDexNavSearch())
+    // Haluna: R whistles. With a Pokemon registered in the DexNav R looks for it, B + R still whistles.
+    if (input->pressedRButton && !JOY_HELD(B_BUTTON) && TryStartDexNavSearch())
         return TRUE;
+
+    if (input->pressedRButton && !FlagGet(DN_FLAG_SEARCHING))
+        HalunaWhistle_Start();
 
     if (input->input_field_1_2 && DEBUG_OVERWORLD_MENU && !DEBUG_OVERWORLD_IN_MENU)
     {

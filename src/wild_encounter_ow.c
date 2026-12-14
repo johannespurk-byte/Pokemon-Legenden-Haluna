@@ -22,6 +22,7 @@
 #include "task.h"
 #include "trainer_hill.h"
 #include "wild_encounter.h"
+#include "constants/abilities.h"
 #include "constants/battle_frontier.h"
 #include "constants/event_objects.h"
 #include "constants/field_effects.h"
@@ -66,6 +67,7 @@ enum __attribute__((packed)) CategoryOWE
     // If Roamers are used, they will exist as values, implicitly, within this enum.
     OWE_CATEGORY_MASS_OUTBREAK = ROAMER_COUNT,
     OWE_CATEGORY_FEEBAS,
+    OWE_CATEGORY_SHY,   // Haluna: called with a whistle (src/haluna_whistle.c)
     OWE_CATEGORY_WILD,
     OWE_CATEGORY_UNDEFINED
 };
@@ -153,6 +155,8 @@ static u32 GetNextOWESpawnSlot(void);
 static enum Species GetSpeciesByOWESpawnSlot(u32 spawnSlot);
 static bool32 TrySelectTileForOWE(s32* outX, s32* outY);
 static void SetSpeciesInfoForOWE(struct InfoOWE *info, u32 x, u32 y);
+static void ReadEnemyPartyInfoForOWE(struct InfoOWE *info);
+static void GiveShyOWEPerks(struct Pokemon *mon);
 static u32 GetGraphicsIdForOWE(const struct InfoOWE *info);
 static bool32 CheckCanLoadOWE(enum Species speciesId, bool32 isFemale, bool32 isShiny, s32 x, s32 y);
 static bool32 CheckCanLoadOWE_Palette(enum Species speciesId, bool32 isFemale, bool32 isShiny, s32 x, s32 y);
@@ -398,7 +402,9 @@ void StartWildBattleWithOWE(struct ScriptContext *ctx)
     CreateMonWithIVs(&gParties[B_TRAINER_OPPONENT_A][0], speciesId, level, personality, OTID_STRUCT_PLAYER_ID, USE_RANDOM_IVS);
     GiveMonInitialMoveset(&gParties[B_TRAINER_OPPONENT_A][0]);
     SetMonData(&gParties[B_TRAINER_OPPONENT_A][0], MON_DATA_IS_SHINY, &shiny);
-    
+    if (category == OWE_CATEGORY_SHY)
+        GiveShyOWEPerks(&gParties[B_TRAINER_OPPONENT_A][0]);
+
     if (StartWildBattleWithOWE_CheckBattleFrontier(headerId))
         return;
     
@@ -842,15 +848,21 @@ static bool32 TrySelectTileForOWE(s32* outX, s32* outY)
 
 static void SetSpeciesInfoForOWE(struct InfoOWE *info, u32 x, u32 y)
 {
-    u32 personality;
-
     if (!CreateEnemyPartyOWE(info, x, y))
     {
         ZeroEnemyPartyMons();
         info->speciesId = SPECIES_NONE;
         return;
     }
- 
+
+    ReadEnemyPartyInfoForOWE(info);
+}
+
+// What CreateWildMon has just made is the Pokemon on the map
+static void ReadEnemyPartyInfoForOWE(struct InfoOWE *info)
+{
+    u32 personality;
+
     info->speciesId = GetMonData(&gParties[B_TRAINER_OPPONENT_A][0], MON_DATA_SPECIES);
     info->level = GetMonData(&gParties[B_TRAINER_OPPONENT_A][0], MON_DATA_LEVEL);
     personality = GetMonData(&gParties[B_TRAINER_OPPONENT_A][0], MON_DATA_PERSONALITY);
@@ -1313,7 +1325,8 @@ bool32 CheckRestrictedOWEMovement(struct ObjectEvent *owe, enum Direction direct
 
 static bool32 CheckRestrictedOWEMovementAtCoords(struct ObjectEvent *owe, s32 xNew, s32 yNew, enum Direction newDirection, enum Direction collisionDirection)
 {
-    if (CheckRestrictedOWEMovementMetatile(owe->currentCoords.x, owe->currentCoords.y, xNew, yNew))
+    // Haluna: a shy Pokemon that was called leaves the grass
+    if ((GetOWECategory(owe) != OWE_CATEGORY_SHY && CheckRestrictedOWEMovementMetatile(owe->currentCoords.x, owe->currentCoords.y, xNew, yNew)))
         return FALSE;
 
     if (CheckRestrictedOWEMovementMap(owe, xNew, yNew))
@@ -1815,6 +1828,186 @@ bool32 CanRemoveObjectForOWEMovement(struct ObjectEvent *objectEvent)
     if (WE_OWE_PREVENT_SPECIAL_MOVEMENT_DESPAWN && IsObjectActiveOWE(objectEvent) && HasOWENoDespawnFlag(objectEvent))
         return FALSE;
 
+    return TRUE;
+}
+
+// ---------------------------------------------------------------- Haluna: shy Pokemon
+// Whistling (src/haluna_whistle.c) calls one out of the grass. It is one of the rare species of the place
+// and comes closer by itself, as long as the player does not run.
+#define SHY_FIRST_RARE_SLOT   6    // land slots from here on have a chance of 5% or less
+#define SHY_DISTANCE_MIN      3
+#define SHY_DISTANCE_MAX      5    // at this distance it still notices the player
+#define SHY_DISTANCE_SUM      7
+#define SHY_DISTANCE_Y        4    // not under the edge of the screen
+#define SHY_PERFECT_IVS       3
+
+static const struct WildPokemonInfo *GetLandMonsHere(void)
+{
+    u32 headerId = GetCurrentMapWildMonHeaderId();
+
+    if (headerId == HEADER_NONE)
+        return NULL;
+    return gWildMonHeaders[headerId].encounterTypes[GetTimeOfDayForEncounters(headerId, WILD_AREA_LAND)].landMonsInfo;
+}
+
+static bool32 IsShyOWETile(s32 x, s32 y)
+{
+    u32 elevation = MapGridGetElevationAt(x, y);
+
+    return AreCoordsInsidePlayerMap(x, y)
+        && elevation != ELEVATION_TRANSITION && elevation != ELEVATION_MULTI_LEVEL
+        && MetatileBehavior_IsLandWildEncounter(MapGridGetMetatileBehaviorAt(x, y))
+        && !MapGridGetCollisionAt(x, y)
+        && GetObjectEventIdByPosition(x, y, 0) == OBJECT_EVENTS_COUNT;
+}
+
+// a random grass tile on the screen, not right next to the player
+static bool32 SelectShyOWETile(s32 *outX, s32 *outY)
+{
+    s16 playerX, playerY;
+    s32 dx, dy;
+    u32 count = 0;
+
+    PlayerGetDestCoords(&playerX, &playerY);
+    for (dy = -SHY_DISTANCE_Y; dy <= SHY_DISTANCE_Y; dy++)
+    {
+        for (dx = -SHY_DISTANCE_MAX; dx <= SHY_DISTANCE_MAX; dx++)
+        {
+            if (max(abs(dx), abs(dy)) < SHY_DISTANCE_MIN || abs(dx) + abs(dy) > SHY_DISTANCE_SUM)
+                continue;
+            if (!IsShyOWETile(playerX + dx, playerY + dy))
+                continue;
+            if (Random() % ++count == 0)
+            {
+                *outX = playerX + dx;
+                *outY = playerY + dy;
+            }
+        }
+    }
+    return count != 0;
+}
+
+bool32 CanShyOWESpawnHere(void)
+{
+    s32 x, y;
+
+    return WE_OW_ENCOUNTERS
+        && !ShouldSpawnWaterOWE()
+        && !FlagGet(WE_OWE_FLAG_DISABLED) && !FlagGet(WE_FLAG_NO_ENCOUNTER) && !FlagGet(DN_FLAG_SEARCHING)
+        && !InTrainerHillChallenge()
+        && GetLandMonsHere() != NULL
+        && SelectShyOWETile(&x, &y);
+}
+
+static struct ObjectEvent *GetShyOWE(void)
+{
+    for (u32 i = 0; i < OBJECT_EVENTS_COUNT; i++)
+    {
+        struct ObjectEvent *owe = &gObjectEvents[i];
+        if (IsOverworldWildEncounter(owe, OWE_GENERATED) && GetOWECategory(owe) == OWE_CATEGORY_SHY)
+            return owe;
+    }
+    return NULL;
+}
+
+bool32 IsShyOWEActive(void)
+{
+    return GetShyOWE() != NULL;
+}
+
+bool32 IsShyOWEScared(struct ObjectEvent *owe)
+{
+    return GetOWECategory(owe) == OWE_CATEGORY_SHY
+        && gPlayerAvatar.runningState == MOVING
+        && TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_DASH | PLAYER_AVATAR_FLAG_BIKE)
+        && IsPlayerInsideOWEActiveDistance(owe);
+}
+
+static void GiveShyOWEPerks(struct Pokemon *mon)
+{
+    u32 perfect = MAX_PER_STAT_IVS, abilityNum = NUM_NORMAL_ABILITY_SLOTS, given = 0, done = 0;
+
+    while (given < SHY_PERFECT_IVS)
+    {
+        u32 stat = Random() % NUM_STATS;
+        if (done & (1u << stat))
+            continue;
+        done |= 1u << stat;
+        given++;
+        SetMonData(mon, MON_DATA_HP_IV + stat, &perfect);
+    }
+    if (gSpeciesInfo[GetMonData(mon, MON_DATA_SPECIES)].abilities[abilityNum] != ABILITY_NONE)
+        SetMonData(mon, MON_DATA_ABILITY_NUM, &abilityNum);
+    CalculateMonStats(mon);
+}
+
+// one of the rare species that is not among the common ones, too
+static u32 ChooseShySlot(const struct WildPokemon *mons)
+{
+    u32 slot = SHY_FIRST_RARE_SLOT, count = 0;
+
+    for (u32 i = SHY_FIRST_RARE_SLOT; i < NUM_LAND_MONS_ENCOUNTER_SLOTS; i++)
+    {
+        bool32 common = FALSE;
+        for (u32 j = 0; j < SHY_FIRST_RARE_SLOT; j++)
+            common |= mons[i].species == mons[j].species;
+        if (!common && Random() % ++count == 0)
+            slot = i;
+    }
+    return slot;
+}
+
+static bool32 CanLoadShyOWE(const struct InfoOWE *info, s32 x, s32 y)
+{
+    return CheckCanLoadOWE_Palette(info->speciesId, info->isFemale, info->isShiny, x, y)
+        && CheckCanLoadOWE_Tiles(info->speciesId, info->isFemale, info->isShiny, x, y);
+}
+
+bool32 TrySpawnShyOWE(void)
+{
+    const struct WildPokemonInfo *wildMons = GetLandMonsHere();
+    struct InfoOWE info = {0};
+    s32 x, y;
+    u32 slot, spawnSlot;
+
+    if (wildMons == NULL || !SelectShyOWETile(&x, &y))
+        return FALSE;
+
+    slot = ChooseShySlot(wildMons->wildPokemon);
+    CreateWildMon(wildMons->wildPokemon[slot].species, ChooseWildMonLevel(wildMons->wildPokemon, slot, WILD_AREA_LAND));
+    info.category = OWE_CATEGORY_SHY;
+    ReadEnemyPartyInfoForOWE(&info);
+
+    // the others make room, the oldest first
+    while ((spawnSlot = GetNextOWESpawnSlot()) == OWE_INVALID_SPAWN_SLOT || !CanLoadShyOWE(&info, x, y))
+    {
+        u32 oldest = GetNumberOfActiveOWEs(OWE_GENERATED) != 0 ? GetOldestActiveOWESlot(FALSE) : OWE_INVALID_SPAWN_SLOT;
+        if (oldest == OWE_INVALID_SPAWN_SLOT)
+            return FALSE;
+        RemoveObjectEvent(&gObjectEvents[GetObjectEventIdByLocalId(GetLocalIdByOWESpawnSlot(oldest))]);
+    }
+
+    info.localId = GetLocalIdByOWESpawnSlot(spawnSlot);
+    struct ObjectEventTemplate template = {
+        .localId = info.localId,
+        .graphicsId = GetGraphicsIdForOWE(&info),
+        .x = x - MAP_OFFSET,
+        .y = y - MAP_OFFSET,
+        .elevation = MapGridGetElevationAt(x, y),
+        .movementType = MOVEMENT_TYPE_APPROACH_PLAYER_OWE,
+        .trainerType = TRAINER_TYPE_OW_WILD_ENCOUNTER,
+    };
+    u32 objectEventId = SpawnSpecialObjectEvent(&template);
+    if (objectEventId >= OBJECT_EVENTS_COUNT)
+        return FALSE;
+
+    struct ObjectEvent *owe = &gObjectEvents[objectEventId];
+    owe->disableCoveringGroundEffects = TRUE;
+    owe->sOverworldEncounterLevel = info.noDespawn ? (info.level | OWE_NO_DESPAWN_FLAG) : info.level;
+    owe->sOverworldEncounterCategory = info.category;
+    ObjectEventTurn(owe, DetermineObjectEventDirectionFromObject(&gObjectEvents[gPlayerAvatar.objectEventId], owe));
+    gSprites[owe->spriteId].data[1] = 7;   // sTypeFuncId: it has noticed the player
+    SetNewOWESpawnCountdown();
     return TRUE;
 }
 

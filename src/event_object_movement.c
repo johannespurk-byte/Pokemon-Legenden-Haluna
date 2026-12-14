@@ -2485,7 +2485,7 @@ static bool8 SpeciesHasType(enum Species species, u8 type)
 
 // Display an emote above an object event
 // Note that this is not a movement action
-static void ObjectEventEmote(struct ObjectEvent *objEvent, u8 emotion)
+void ObjectEventEmote(struct ObjectEvent *objEvent, u8 emotion)
 {
     emotion %= FOLLOWER_EMOTION_LENGTH;
     ObjectEventGetLocalIdAndMap(objEvent, &gFieldEffectArguments[0], &gFieldEffectArguments[1], &gFieldEffectArguments[2]);
@@ -12081,6 +12081,14 @@ bool8 MovementType_OverworldWildEncounter_ApproachPlayer_Step8(struct ObjectEven
 
 bool8 MovementType_OverworldWildEncounter_ApproachPlayer_Step10(struct ObjectEvent *objectEvent, struct Sprite *sprite)
 {
+    if (IsShyOWEScared(objectEvent))   // Haluna: called with a whistle, but the player runs
+    {
+        SetTrainerMovementType(objectEvent, MOVEMENT_TYPE_FLEE_PLAYER_OWE);
+        sprite->data[6] = 0;           // sCollisionTimer
+        sprite->sTypeFuncId = 7;
+        return FALSE;
+    }
+
     enum Direction direction = DetermineObjectEventDirectionFromObject(&gObjectEvents[gPlayerAvatar.objectEventId], objectEvent);
     SetObjectEventDirection(objectEvent, direction);
     sprite->sTypeFuncId = 11;

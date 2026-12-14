@@ -13,6 +13,7 @@ Run from the repository root:  python3 tools/haluna_test/run_trial_test.py
 ("--pilot postgame" plays the post-game story, chapters 7-21: python3 tools/haluna_test/gen_postgame.py first.)
 ("--pilot shrine" calls and fights the four guardians of the Guardian Shrine.)
 ("--pilot zpower" uses Z-Move, island power and Mega in one battle, also in doubles.)
+("--pilot whistle" whistles for shy Pokemon in the tall grass.)
 ("--pilot battleevo" evolves Pokemon in the middle of trainer, wild and double battles.)
 ("--pilot evos" evolves the ten Pokemon of mons7.py and shows each one in a battle.)
 ("--pilot follower" calls the follower Pokemon into its ball and out again with L.)

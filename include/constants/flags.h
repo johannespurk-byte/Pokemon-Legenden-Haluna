@@ -721,7 +721,7 @@
 #define FLAG_HALUNA_FOLLOWER_IN_BALL  0x297 // Haluna: the follower Pokemon was called back into its ball (L button)
 #define FLAG_HALUNA_FOLLOWER_HINT     0x298 // Haluna: Rotom told the player about the L button (follower into its ball)
 #define FLAG_HALUNA_HISUI_BOX_SET_UP             0x299 // Haluna: the PC has the HISUI box and the Pokémon were sorted into it
-#define FLAG_UNUSED_0x29A  0x29A // Unused Flag
+#define FLAG_HALUNA_WHISTLE_HINT      0x29A // Haluna: Rotom told the player about whistling (R button)
 #define FLAG_UNUSED_0x29B  0x29B // Unused Flag
 #define FLAG_UNUSED_0x29C  0x29C // Unused Flag
 #define FLAG_UNUSED_0x29D  0x29D // Unused Flag

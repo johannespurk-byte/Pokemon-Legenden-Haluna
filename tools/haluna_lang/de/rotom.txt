@@ -3,6 +3,9 @@
 sText_RotomPoint [raw]
 Bzzt! {STR_VAR_1}!\n{STR_VAR_3} Schritte Richtung {STR_VAR_2}!
 
+sText_RotomWhistle [raw]
+Bzzt! R lockt scheue POKéMON an!\nNicht rennen, mit B schleichen!
+
 sText_RotomHere [raw]
 Bzzt! {STR_VAR_1}!\nEs ist ganz nah, im {STR_VAR_2}!
 
