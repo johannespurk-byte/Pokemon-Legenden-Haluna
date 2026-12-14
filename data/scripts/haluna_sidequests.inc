@@ -10,6 +10,12 @@ HalunaSide_FoeStays:
 	release
 	end
 
+@ the money is given already, STR_VAR_1 is the amount
+HalunaSide_Money::
+	playse SE_SHOP
+	msgbox HalunaSide_Text_Money, MSGBOX_DEFAULT
+	return
+
 HalunaSide_End:
 	release
 	end
@@ -27,6 +33,9 @@ HalunaSide_Pikipek::
 	msgbox HalunaSide_Pikipek_Text_Thanks, MSGBOX_DEFAULT
 	giveitem ITEM_ISLAND_BALL, 5
 	goto_if_eq VAR_RESULT, FALSE, HalunaSide_Full
+	addmoney 500
+	buffernumberstring STR_VAR_1, 500
+	call HalunaSide_Money
 	setflag FLAG_HALUNA_SIDE_PIKIPEK
 	release
 	end
@@ -58,6 +67,9 @@ HalunaSide_Lunch_To::
 	msgbox HalunaSide_Lunch_Text_Thanks, MSGBOX_DEFAULT
 	giveitem ITEM_LAVA_COOKIE, 5
 	goto_if_eq VAR_RESULT, FALSE, HalunaSide_Full
+	addmoney 1200
+	buffernumberstring STR_VAR_1, 1200
+	call HalunaSide_Money
 	setflag FLAG_HALUNA_SIDE_LUNCH
 	release
 	end
@@ -86,6 +98,9 @@ HalunaSide_Berries::
 	msgbox HalunaSide_Berries_Text_Thanks, MSGBOX_DEFAULT
 	giveitem ITEM_SOOTHE_BELL, 1
 	goto_if_eq VAR_RESULT, FALSE, HalunaSide_Full
+	addmoney 800
+	buffernumberstring STR_VAR_1, 800
+	call HalunaSide_Money
 	removeitem ITEM_ORAN_BERRY, 3
 	setflag FLAG_HALUNA_SIDE_BERRIES
 	release
@@ -111,6 +126,9 @@ HalunaSide_Growlithe_Home:
 	msgbox HalunaSide_Growlithe_Text_Thanks, MSGBOX_DEFAULT
 	giveitem ITEM_CHARCOAL, 1
 	goto_if_eq VAR_RESULT, FALSE, HalunaSide_Full
+	addmoney 1200
+	buffernumberstring STR_VAR_1, 1200
+	call HalunaSide_Money
 	setflag FLAG_HALUNA_SIDE_GROWLITHE
 	release
 	end
@@ -148,6 +166,9 @@ HalunaSide_Turtonator::
 	msgbox HalunaSide_Turtonator_Text_Thanks, MSGBOX_DEFAULT
 	giveitem ITEM_FIRE_STONE, 1
 	goto_if_eq VAR_RESULT, FALSE, HalunaSide_Full
+	addmoney 1200
+	buffernumberstring STR_VAR_1, 1200
+	call HalunaSide_Money
 	setflag FLAG_HALUNA_SIDE_TURTONATOR
 	release
 	end
@@ -187,6 +208,9 @@ HalunaSide_Tremors_Won:
 	giveitem ITEM_RARE_CANDY, 5
 	goto_if_eq VAR_RESULT, FALSE, HalunaSide_Full
 	giveitem ITEM_EXPERT_BELT, 1
+	addmoney 5250
+	buffernumberstring STR_VAR_1, 5250
+	call HalunaSide_Money
 	setflag FLAG_HALUNA_SIDE_TREMORS
 	release
 	end
@@ -215,6 +239,9 @@ HalunaSide_Herbs::
 	msgbox HalunaSide_Herbs_Text_Thanks, MSGBOX_DEFAULT
 	giveitem ITEM_REVIVAL_HERB, 3
 	goto_if_eq VAR_RESULT, FALSE, HalunaSide_Full
+	addmoney 1600
+	buffernumberstring STR_VAR_1, 1600
+	call HalunaSide_Money
 	removeitem ITEM_RAWST_BERRY, 3
 	setflag FLAG_HALUNA_SIDE_HERBS
 	release
@@ -238,6 +265,9 @@ HalunaSide_Togedemaru::
 	msgbox HalunaSide_Togedemaru_Text_Thanks, MSGBOX_DEFAULT
 	giveitem ITEM_MAGNET, 1
 	goto_if_eq VAR_RESULT, FALSE, HalunaSide_Full
+	addmoney 1600
+	buffernumberstring STR_VAR_1, 1600
+	call HalunaSide_Money
 	setflag FLAG_HALUNA_SIDE_TOGEDEMARU
 	release
 	end
@@ -265,6 +295,9 @@ HalunaSide_Squawkabilly_Home:
 	giveitem ITEM_SHARP_BEAK, 1
 	goto_if_eq VAR_RESULT, FALSE, HalunaSide_Full
 	giveitem ITEM_RARE_CANDY, 2
+	addmoney 3000
+	buffernumberstring STR_VAR_1, 3000
+	call HalunaSide_Money
 	setflag FLAG_HALUNA_SIDE_SQUAWKABILLY
 	release
 	end
@@ -345,6 +378,9 @@ HalunaSide_Rope_Won:
 	giveitem ITEM_MIRACLE_SEED, 1
 	goto_if_eq VAR_RESULT, FALSE, HalunaSide_Full
 	giveitem ITEM_RARE_CANDY, 2
+	addmoney 3750
+	buffernumberstring STR_VAR_1, 3750
+	call HalunaSide_Money
 	setflag FLAG_HALUNA_SIDE_ROPE
 	release
 	end
@@ -372,6 +408,9 @@ HalunaSide_Comfey::
 	msgbox HalunaSide_Comfey_Text_Thanks, MSGBOX_DEFAULT
 	giveitem ITEM_LEFTOVERS, 1
 	goto_if_eq VAR_RESULT, FALSE, HalunaSide_Full
+	addmoney 2500
+	buffernumberstring STR_VAR_1, 2500
+	call HalunaSide_Money
 	setflag FLAG_HALUNA_SIDE_COMFEY
 	release
 	end
@@ -395,6 +434,9 @@ HalunaSide_Stardust::
 	msgbox HalunaSide_Stardust_Text_Thanks, MSGBOX_DEFAULT
 	giveitem ITEM_WIDE_LENS, 1
 	goto_if_eq VAR_RESULT, FALSE, HalunaSide_Full
+	addmoney 2500
+	buffernumberstring STR_VAR_1, 2500
+	call HalunaSide_Money
 	removeitem ITEM_STARDUST, 1
 	setflag FLAG_HALUNA_SIDE_STARDUST
 	release
@@ -423,6 +465,9 @@ HalunaSide_Mudbray_Home:
 	giveitem ITEM_SOFT_SAND, 1
 	goto_if_eq VAR_RESULT, FALSE, HalunaSide_Full
 	giveitem ITEM_PP_UP, 2
+	addmoney 4500
+	buffernumberstring STR_VAR_1, 4500
+	call HalunaSide_Money
 	setflag FLAG_HALUNA_SIDE_MUDBRAY
 	release
 	end
@@ -482,6 +527,9 @@ HalunaSide_Varoom_Won:
 	giveitem ITEM_METAL_COAT, 1
 	goto_if_eq VAR_RESULT, FALSE, HalunaSide_Full
 	giveitem ITEM_NUGGET, 1
+	addmoney 4500
+	buffernumberstring STR_VAR_1, 4500
+	call HalunaSide_Money
 	setflag FLAG_HALUNA_SIDE_VAROOM
 	release
 	end
@@ -512,6 +560,9 @@ HalunaSide_Minior_Won:
 	giveitem ITEM_STAR_PIECE, 3
 	goto_if_eq VAR_RESULT, FALSE, HalunaSide_Full
 	giveitem ITEM_COMET_SHARD, 1
+	addmoney 5250
+	buffernumberstring STR_VAR_1, 5250
+	call HalunaSide_Money
 	setflag FLAG_HALUNA_SIDE_MINIOR
 	release
 	end
@@ -558,6 +609,9 @@ HalunaSide_Balls_Won:
 	giveitem ITEM_SCOPE_LENS, 1
 	goto_if_eq VAR_RESULT, FALSE, HalunaSide_Full
 	giveitem ITEM_LIFE_ORB, 1
+	addmoney 5250
+	buffernumberstring STR_VAR_1, 5250
+	call HalunaSide_Money
 	removeitem ITEM_DIVE_BALL, 3
 	setflag FLAG_HALUNA_SIDE_BALLS
 	release
@@ -581,6 +635,9 @@ HalunaSide_Alomomola::
 	msgbox HalunaSide_Alomomola_Text_Thanks, MSGBOX_DEFAULT
 	giveitem ITEM_MAX_REVIVE, 2
 	goto_if_eq VAR_RESULT, FALSE, HalunaSide_Full
+	addmoney 4000
+	buffernumberstring STR_VAR_1, 4000
+	call HalunaSide_Money
 	setflag FLAG_HALUNA_SIDE_ALOMOMOLA
 	release
 	end
@@ -608,6 +665,9 @@ HalunaSide_Corsola_Home:
 	giveitem ITEM_PEARL_STRING, 1
 	goto_if_eq VAR_RESULT, FALSE, HalunaSide_Full
 	giveitem ITEM_BOTTLE_CAP, 1
+	addmoney 6000
+	buffernumberstring STR_VAR_1, 6000
+	call HalunaSide_Money
 	setflag FLAG_HALUNA_SIDE_CORSOLA
 	release
 	end
@@ -663,6 +723,9 @@ HalunaSide_Flowers::
 	msgbox HalunaSide_Flowers_Text_Thanks, MSGBOX_DEFAULT
 	giveitem ITEM_PP_MAX, 1
 	goto_if_eq VAR_RESULT, FALSE, HalunaSide_Full
+	addmoney 5000
+	buffernumberstring STR_VAR_1, 5000
+	call HalunaSide_Money
 	removeitem ITEM_LUM_BERRY, 3
 	setflag FLAG_HALUNA_SIDE_FLOWERS
 	release
@@ -694,6 +757,9 @@ HalunaSide_Lilligant_Won:
 	giveitem ITEM_ABILITY_CAPSULE, 1
 	goto_if_eq VAR_RESULT, FALSE, HalunaSide_Full
 	giveitem ITEM_ABILITY_PATCH, 1
+	addmoney 7500
+	buffernumberstring STR_VAR_1, 7500
+	call HalunaSide_Money
 	setflag FLAG_HALUNA_SIDE_LILLIGANT
 	release
 	end
@@ -724,6 +790,9 @@ HalunaSide_Kingdra_Won:
 	giveitem ITEM_BOTTLE_CAP, 2
 	goto_if_eq VAR_RESULT, FALSE, HalunaSide_Full
 	giveitem ITEM_GOLD_BOTTLE_CAP, 1
+	addmoney 9000
+	buffernumberstring STR_VAR_1, 9000
+	call HalunaSide_Money
 	setflag FLAG_HALUNA_SIDE_KINGDRA
 	release
 	end
@@ -732,6 +801,9 @@ HalunaSide_Kingdra_Talk:
 	msgbox HalunaSternenatoll_House1_Text_Npc1, MSGBOX_DEFAULT
 	release
 	end
+
+HalunaSide_Text_Money:
+	.string "{PLAYER} also received ¥{STR_VAR_1}!$"
 
 HalunaSide_Text_Full:
 	.string "Oh, your BAG is full! Come back when\n"

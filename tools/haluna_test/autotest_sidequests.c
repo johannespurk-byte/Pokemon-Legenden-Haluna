@@ -19,6 +19,7 @@
 #include "haluna_pad.h"
 #include "haluna_quests.h"
 #include "item.h"
+#include "money.h"
 #include "overworld.h"
 #include "pokemon.h"
 #include "script.h"
@@ -45,7 +46,7 @@ struct Side
     u16 map; u8 x, y;          // the person
     u16 map2; u8 x2, y2;       // runaway Pokemon / receiver
     u16 species, item, count, reward, rewardCount, done, step;
-    u16 extra, extraCount, trainer, wild, level, bonus, won;   // the battle of the quest
+    u16 extra, extraCount, trainer, wild, level, bonus, won, money;   // the battle of the quest
 };
 #include "../tools/haluna_test/sidequests_table.h"
 
@@ -57,6 +58,7 @@ static EWRAM_DATA struct {
     u16 before;
     u8 mode, quest, stage, opened, problems, shot, fought, best;
     u16 extraBefore;
+    u32 money, paidFrames;
 } sT = {0};
 
 static void Exit(u32 code)
@@ -180,12 +182,17 @@ static void Prepare(const struct Side *q)
                 SetMonData(&gParties[B_TRAINER_PLAYER][j], MON_DATA_MOVE1 + i, &move);
     }
     sT.before = CountTotalItemQuantityInBag(q->reward);
+    sT.money = GetMoney(&gSaveBlock1Ptr->money);
+    sT.paidFrames = 0;
     sT.extraBefore = CountTotalItemQuantityInBag(q->extra);
 }
 
 static void Check(const struct Side *q)
 {
     u32 got = CountTotalItemQuantityInBag(q->reward) - sT.before;
+    u32 paid = GetMoney(&gSaveBlock1Ptr->money) - sT.money;
+    Expect(paid == (sT.stage == STAGE_THANKS ? q->money : 0), q->key, "wrong money");
+    if (sT.stage == STAGE_THANKS) LOG("  money: %d", paid);
     switch (sT.stage)
     {
     case STAGE_ASK:
@@ -272,6 +279,7 @@ u16 HalunaAutotest_Keys(u16 real)
                 for (f = FLAG_VISITED_HALUNA_MUSCHELBUCHT; f <= FLAG_VISITED_HALUNA_STERNENATOLL; f++)
                     FlagSet(f);
                 VarSet(VAR_HALUNA_STORY, 2);
+                VarSet(VAR_HALUNA_DEX_REWARDS, 12);   // no parcel with its own money in between
                 LOG("open side quests at the start: %d of %d quests", HalunaQuests_OpenCount(QUEST_SIDE), HalunaQuests_Total());
                 sT.mode = WARP;
                 sT.t = 0;
@@ -317,6 +325,8 @@ u16 HalunaAutotest_Keys(u16 real)
     case TALK:
         LogText();
         Battle(q);
+        if (gMain.inBattle) sT.money = GetMoney(&gSaveBlock1Ptr->money);   // without the prize money
+        if (!gMain.inBattle && sT.money != GetMoney(&gSaveBlock1Ptr->money) && ++sT.paidFrames == 25) ScreenDump(Tag(q->key, 9));
         if (sT.t == 12000 || sT.t == 12100) ScreenDump(Tag(q->key, sT.t == 12000 ? 6 : 7));   // a long talk: show why
         if (gMain.inBattle && !sT.shot && sT.t % 64 == 0 && gBattleMons[1].maxHP) { sT.shot = 1; ScreenDump(Tag(q->key, 8)); }
         if (sT.t == 70 && sT.stage != STAGE_AGAIN)
@@ -324,7 +334,7 @@ u16 HalunaAutotest_Keys(u16 real)
         if (gMain.inBattle || gMain.callback2 != CB2_Overworld || ScriptContext_IsEnabled() || ArePlayerFieldControlsLocked())
         {
             sT.quiet = 0;
-            keys = (sT.t > 75 && sT.t % 16 < 4) ? A_BUTTON : 0;
+            keys = (sT.t > 75 && sT.t % 16 < 4 && (sT.paidFrames == 0 || sT.paidFrames > 25)) ? A_BUTTON : 0;
             if (gMain.inBattle && gMain.callback2 != BattleMainCB2 && gBattleMons[1].maxHP && keys)
             {   // party menu: B leaves it, after a fainted Pokemon the next one goes in
                 static const u16 sMenu[] = {B_BUTTON, B_BUTTON, DPAD_RIGHT, A_BUTTON, A_BUTTON, DPAD_DOWN, A_BUTTON, A_BUTTON};

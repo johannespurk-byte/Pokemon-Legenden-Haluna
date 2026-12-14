@@ -15,6 +15,7 @@
 #include "field_player_avatar.h"
 #include "fieldmap.h"
 #include "item.h"
+#include "money.h"
 #include "overworld.h"
 #include "pokemon.h"
 #include "pokedex.h"
@@ -45,6 +46,7 @@ enum { MODE_BOOT, MODE_SETUP, MODE_WARP, MODE_ARRIVE, MODE_FACE, MODE_RUN, MODE_
 static EWRAM_DATA struct {
     u32 frame, modeFrames, quiet, battleFrames, lastTextHash, lastBattleHash;
     u16 lastStreak, dumped;
+    u32 money;
     u8 mode, phase, opened, sawBattle, battles, problems, parcels;
 } sT = {0};
 
@@ -160,6 +162,7 @@ static void Setup(void)
     EnableNationalPokedex();
     ZeroPlayerPartyMons();
     ScriptGiveMon(SPECIES_MEWTWO, 50, ITEM_NONE);
+    sT.money = GetMoney(&gSaveBlock1Ptr->money);
     LogVars("start");
 }
 
@@ -186,7 +189,9 @@ static void Warp(void)
 
 static void Check(void)
 {
+    static const u32 sMoney[] = {6000, 46000, 84000, 84000};
     LogVars(sPhases[sT.phase].name);
+    Expect(GetMoney(&gSaveBlock1Ptr->money) - sT.money == sMoney[sT.phase], "money of the goals");
     switch (sT.phase)
     {
     case 0:

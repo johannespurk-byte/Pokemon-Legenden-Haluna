@@ -39,6 +39,9 @@ HalunaDexGoals_EventScript_Goal0:
 	msgbox HalunaDexGoals_Text_Reached0, MSGBOX_DEFAULT
 	giveitem ITEM_GREAT_BALL, 10
 	goto_if_eq VAR_RESULT, FALSE, HalunaDexGoals_EventScript_BagFull
+	addmoney 1000
+	buffernumberstring STR_VAR_1, 1000
+	call HalunaSide_Money
 	addvar VAR_HALUNA_DEX_REWARDS, 1
 	goto HalunaDexGoals_EventScript_Check
 
@@ -48,6 +51,9 @@ HalunaDexGoals_EventScript_Goal1:
 	msgbox HalunaDexGoals_Text_Reached1, MSGBOX_DEFAULT
 	giveitem ITEM_LUCKY_EGG, 1
 	goto_if_eq VAR_RESULT, FALSE, HalunaDexGoals_EventScript_BagFull
+	addmoney 2000
+	buffernumberstring STR_VAR_1, 2000
+	call HalunaSide_Money
 	addvar VAR_HALUNA_DEX_REWARDS, 1
 	goto HalunaDexGoals_EventScript_Check
 
@@ -57,6 +63,9 @@ HalunaDexGoals_EventScript_Goal2:
 	msgbox HalunaDexGoals_Text_Reached2, MSGBOX_DEFAULT
 	giveitem ITEM_ULTRA_BALL, 10
 	goto_if_eq VAR_RESULT, FALSE, HalunaDexGoals_EventScript_BagFull
+	addmoney 3000
+	buffernumberstring STR_VAR_1, 3000
+	call HalunaSide_Money
 	addvar VAR_HALUNA_DEX_REWARDS, 1
 	goto HalunaDexGoals_EventScript_Check
 
@@ -66,6 +75,9 @@ HalunaDexGoals_EventScript_Goal3:
 	msgbox HalunaDexGoals_Text_Reached3, MSGBOX_DEFAULT
 	giveitem ITEM_AMULET_COIN, 1
 	goto_if_eq VAR_RESULT, FALSE, HalunaDexGoals_EventScript_BagFull
+	addmoney 4000
+	buffernumberstring STR_VAR_1, 4000
+	call HalunaSide_Money
 	addvar VAR_HALUNA_DEX_REWARDS, 1
 	goto HalunaDexGoals_EventScript_Check
 
@@ -75,6 +87,9 @@ HalunaDexGoals_EventScript_Goal4:
 	msgbox HalunaDexGoals_Text_Reached4, MSGBOX_DEFAULT
 	giveitem ITEM_ABILITY_CAPSULE, 1
 	goto_if_eq VAR_RESULT, FALSE, HalunaDexGoals_EventScript_BagFull
+	addmoney 5000
+	buffernumberstring STR_VAR_1, 5000
+	call HalunaSide_Money
 	addvar VAR_HALUNA_DEX_REWARDS, 1
 	goto HalunaDexGoals_EventScript_Check
 
@@ -84,6 +99,9 @@ HalunaDexGoals_EventScript_Goal5:
 	msgbox HalunaDexGoals_Text_Reached5, MSGBOX_DEFAULT
 	giveitem ITEM_GOLD_BOTTLE_CAP, 1
 	goto_if_eq VAR_RESULT, FALSE, HalunaDexGoals_EventScript_BagFull
+	addmoney 6000
+	buffernumberstring STR_VAR_1, 6000
+	call HalunaSide_Money
 	addvar VAR_HALUNA_DEX_REWARDS, 1
 	goto HalunaDexGoals_EventScript_Check
 
@@ -93,6 +111,9 @@ HalunaDexGoals_EventScript_Goal6:
 	msgbox HalunaDexGoals_Text_Reached6, MSGBOX_DEFAULT
 	giveitem ITEM_BOTTLE_CAP, 3
 	goto_if_eq VAR_RESULT, FALSE, HalunaDexGoals_EventScript_BagFull
+	addmoney 7000
+	buffernumberstring STR_VAR_1, 7000
+	call HalunaSide_Money
 	addvar VAR_HALUNA_DEX_REWARDS, 1
 	goto HalunaDexGoals_EventScript_Check
 
@@ -102,6 +123,9 @@ HalunaDexGoals_EventScript_Goal7:
 	msgbox HalunaDexGoals_Text_Reached7, MSGBOX_DEFAULT
 	giveitem ITEM_ABILITY_PATCH, 1
 	goto_if_eq VAR_RESULT, FALSE, HalunaDexGoals_EventScript_BagFull
+	addmoney 8000
+	buffernumberstring STR_VAR_1, 8000
+	call HalunaSide_Money
 	addvar VAR_HALUNA_DEX_REWARDS, 1
 	goto HalunaDexGoals_EventScript_Check
 
@@ -111,6 +135,9 @@ HalunaDexGoals_EventScript_Goal8:
 	msgbox HalunaDexGoals_Text_Reached8, MSGBOX_DEFAULT
 	giveitem ITEM_MASTER_BALL, 1
 	goto_if_eq VAR_RESULT, FALSE, HalunaDexGoals_EventScript_BagFull
+	addmoney 10000
+	buffernumberstring STR_VAR_1, 10000
+	call HalunaSide_Money
 	addvar VAR_HALUNA_DEX_REWARDS, 1
 	goto HalunaDexGoals_EventScript_Check
 
@@ -120,6 +147,9 @@ HalunaDexGoals_EventScript_Goal9:
 	msgbox HalunaDexGoals_Text_Reached9, MSGBOX_DEFAULT
 	giveitem ITEM_CATCHING_CHARM, 1
 	goto_if_eq VAR_RESULT, FALSE, HalunaDexGoals_EventScript_BagFull
+	addmoney 11000
+	buffernumberstring STR_VAR_1, 11000
+	call HalunaSide_Money
 	addvar VAR_HALUNA_DEX_REWARDS, 1
 	goto HalunaDexGoals_EventScript_Check
 
@@ -129,6 +159,9 @@ HalunaDexGoals_EventScript_Goal10:
 	msgbox HalunaDexGoals_Text_Reached10, MSGBOX_DEFAULT
 	giveitem ITEM_OVAL_CHARM, 1
 	goto_if_eq VAR_RESULT, FALSE, HalunaDexGoals_EventScript_BagFull
+	addmoney 12000
+	buffernumberstring STR_VAR_1, 12000
+	call HalunaSide_Money
 	addvar VAR_HALUNA_DEX_REWARDS, 1
 	goto HalunaDexGoals_EventScript_Check
 
@@ -138,6 +171,9 @@ HalunaDexGoals_EventScript_Goal11:
 	msgbox HalunaDexGoals_Text_Reached11, MSGBOX_DEFAULT
 	giveitem ITEM_EXP_CHARM, 1
 	goto_if_eq VAR_RESULT, FALSE, HalunaDexGoals_EventScript_BagFull
+	addmoney 15000
+	buffernumberstring STR_VAR_1, 15000
+	call HalunaSide_Money
 	addvar VAR_HALUNA_DEX_REWARDS, 1
 	goto HalunaDexGoals_EventScript_Check
 

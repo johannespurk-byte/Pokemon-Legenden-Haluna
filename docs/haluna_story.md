@@ -221,6 +221,7 @@ START im Insel-Pad, ein Tipp auf Rotom oder „Questlog“ im SELECT-Menü öffn
 - **Bringen:** Die Items werden abgegeben.
 - **Suchen:** Ein entlaufenes Pokémon mit Halsband steht auf einer Route. Sprich es an, dann läuft es heim.
 - **Botengang:** Die Belohnung gibt es beim Empfänger.
+- **Geld:** Zu den Items kommt Geld dazu, je später die Insel, desto mehr. Quests mit Kampf zahlen die Hälfte obendrauf (`MONEY` in `sidequests.py`).
 - Test: `python3 tools/haluna_test/run_trial_test.py --pilot sidequests` spielt alle Quests durch.
 
 Die Quests werden von Insel zu Insel schwerer:
@@ -232,29 +233,29 @@ Die Quests werden von Insel zu Insel schwerer:
 - Wer verliert oder flieht, kann es wieder versuchen. Ein gewonnener Kampf kommt nicht noch einmal, auch wenn der Beutel voll war.
 - Die Wächter und die Legendären haben jetzt das Level deines stärksten Pokémon, mindestens 70 bzw. 75 (`HalunaScaleWildBattle`).
 
-| Ort | Quest | Aufgabe | Kampf | Belohnung |
-|---|---|---|---|---|
-| Muschelbucht | Das Mädchen von nebenan | Zeig dem Mädchen im Nachbarhaus in MUSCHELBUCHT ein PEPPECK. | – | 5× Inselball |
-| Muschelbucht | Die vergessene Brotdose | Bring die Brotdose aus MUSCHELBUCHT zum Seemann in ASCHENTAL. | – | 5× Lavakeks |
-| Palmenhain | Opas Beerensaft | Bring drei SINELBEEREN in das Haus in PALMENHAIN. | – | Sanftglocke |
-| Aschental | Verirrt in der Asche | Finde das FUKANO des alten Mannes auf ROUTE 3 bei ASCHENTAL! | – | Holzkohle |
-| Aschental | Der Riese vom Krater | Zeig dem Jungen in ASCHENTAL ein TORTUNATOR. | – | Feuerstein |
-| Aschental | Die Messdaten | Bring die Messdaten aus ASCHENTAL in die Hafenhalle von STERNHAFEN. | PIET, 3 Pokémon, +1 | 5× Sonderbonbon, Expertengurt |
-| Thermalstadt | Bittere Medizin | Bring der Kräuterfrau in THERMALSTADT drei FRAGIABEEREN. | – | 3× Vitalkraut |
-| Thermalstadt | Die lebende Batterie | Zeig dem Mann in THERMALSTADT ein TOGEDEMARU. | – | Magnet |
-| Fallhöhe | Das laute Schlaflied | Finde das KRAWALLORO des alten Mannes auf ROUTE 5 bei FALLHÖHE! | UHaFnir (wild) | Spitzer Schnabel, 2× Sonderbonbon |
-| Fallhöhe | Ein Seil für den Bruder | Bring das Seil aus FALLHÖHE zum Bruder in LIANENDORF. | Krawalloro (wild), +1 | Wundersaat, 2× Sonderbonbon |
-| Lianendorf | Frische Blumen | Zeig der alten Frau in LIANENDORF ein CURELEI. | – | Überreste |
-| Lianendorf | Eine Handvoll Sterne | Bring dem Mädchen im Baumhaus in LIANENDORF STERNENSTAUB. | – | Großlinse |
-| Dünenposten | Das Letzte der Karawane | Finde das alte PAMPULI der Karawane in der Wüste von ROUTE 7! | Rabigator (wild), +1 | Pudersand, 2× AP-Plus |
-| Dünenposten | Schneller als jedes Auto | Zeig dem Mädchen in DÜNENPOSTEN ein KNATTOX. | MILA, 2 Pokémon | Metallmantel, Nugget |
-| Sternhafen | Der Sternenclub | Zeig dem Mädchen im Sternenclub von STERNHAFEN ein METENO. | STELLA, 3 Pokémon, +1 | 3× Sternenstück, Kometstück |
-| Sternhafen | Der Fang, der entkam | Bring dem Angler in STERNHAFEN drei TAUCHBÄLLE. | Riesen-Apoquallyp, +3, verstärkt | Scope-Linse, Leben-Orb |
-| Perlendorf | Immer zu zweit | Zeig dem Angler in PERLENDORF ein MAMOLIDA. | – | 2× Top-Beleber |
-| Perlendorf | Verliebt ins Meer | Finde das CORASONN der Frau am KORALLENRIFF! | Riesen-Aggrostella, +3, verstärkt | Triperle, Silberkronkorken |
-| Blütenhain | Futter für die Blumen | Bring dem Gärtner in BLÜTENHAIN drei PRUNUSBEEREN. | – | AP-Top |
-| Blütenhain | Die tanzende Blüte | Zeig der Tänzerin in BLÜTENHAIN ein HISUI-DRESSELLA. | TAMIKA, 4 Pokémon, +2 | Fähigkeiten-Kapsel, Fähigkeiten-Pflaster |
-| Sternenatoll | Großvaters Drache | Zeig dem alten Mann auf dem STERNENATOLL ein SEEDRAKING. | KAIRO, 5 Drachen, +2 | 2× Silberkronkorken, Goldkronkorken |
+| Ort | Quest | Aufgabe | Kampf | Belohnung | Geld |
+|---|---|---|---|---|---|
+| Muschelbucht | Das Mädchen von nebenan | Zeig dem Mädchen im Nachbarhaus in MUSCHELBUCHT ein PEPPECK. | – | 5× Inselball | 500 ¥ |
+| Muschelbucht | Die vergessene Brotdose | Bring die Brotdose aus MUSCHELBUCHT zum Seemann in ASCHENTAL. | – | 5× Lavakeks | 1.200 ¥ |
+| Palmenhain | Opas Beerensaft | Bring drei SINELBEEREN in das Haus in PALMENHAIN. | – | Sanftglocke | 800 ¥ |
+| Aschental | Verirrt in der Asche | Finde das FUKANO des alten Mannes auf ROUTE 3 bei ASCHENTAL! | – | Holzkohle | 1.200 ¥ |
+| Aschental | Der Riese vom Krater | Zeig dem Jungen in ASCHENTAL ein TORTUNATOR. | – | Feuerstein | 1.200 ¥ |
+| Aschental | Die Messdaten | Bring die Messdaten aus ASCHENTAL in die Hafenhalle von STERNHAFEN. | PIET, 3 Pokémon, +1 | 5× Sonderbonbon, Expertengurt | 5.250 ¥ |
+| Thermalstadt | Bittere Medizin | Bring der Kräuterfrau in THERMALSTADT drei FRAGIABEEREN. | – | 3× Vitalkraut | 1.600 ¥ |
+| Thermalstadt | Die lebende Batterie | Zeig dem Mann in THERMALSTADT ein TOGEDEMARU. | – | Magnet | 1.600 ¥ |
+| Fallhöhe | Das laute Schlaflied | Finde das KRAWALLORO des alten Mannes auf ROUTE 5 bei FALLHÖHE! | UHaFnir (wild) | Spitzer Schnabel, 2× Sonderbonbon | 3.000 ¥ |
+| Fallhöhe | Ein Seil für den Bruder | Bring das Seil aus FALLHÖHE zum Bruder in LIANENDORF. | Krawalloro (wild), +1 | Wundersaat, 2× Sonderbonbon | 3.750 ¥ |
+| Lianendorf | Frische Blumen | Zeig der alten Frau in LIANENDORF ein CURELEI. | – | Überreste | 2.500 ¥ |
+| Lianendorf | Eine Handvoll Sterne | Bring dem Mädchen im Baumhaus in LIANENDORF STERNENSTAUB. | – | Großlinse | 2.500 ¥ |
+| Dünenposten | Das Letzte der Karawane | Finde das alte PAMPULI der Karawane in der Wüste von ROUTE 7! | Rabigator (wild), +1 | Pudersand, 2× AP-Plus | 4.500 ¥ |
+| Dünenposten | Schneller als jedes Auto | Zeig dem Mädchen in DÜNENPOSTEN ein KNATTOX. | MILA, 2 Pokémon | Metallmantel, Nugget | 4.500 ¥ |
+| Sternhafen | Der Sternenclub | Zeig dem Mädchen im Sternenclub von STERNHAFEN ein METENO. | STELLA, 3 Pokémon, +1 | 3× Sternenstück, Kometstück | 5.250 ¥ |
+| Sternhafen | Der Fang, der entkam | Bring dem Angler in STERNHAFEN drei TAUCHBÄLLE. | Riesen-Apoquallyp, +3, verstärkt | Scope-Linse, Leben-Orb | 5.250 ¥ |
+| Perlendorf | Immer zu zweit | Zeig dem Angler in PERLENDORF ein MAMOLIDA. | – | 2× Top-Beleber | 4.000 ¥ |
+| Perlendorf | Verliebt ins Meer | Finde das CORASONN der Frau am KORALLENRIFF! | Riesen-Aggrostella, +3, verstärkt | Triperle, Silberkronkorken | 6.000 ¥ |
+| Blütenhain | Futter für die Blumen | Bring dem Gärtner in BLÜTENHAIN drei PRUNUSBEEREN. | – | AP-Top | 5.000 ¥ |
+| Blütenhain | Die tanzende Blüte | Zeig der Tänzerin in BLÜTENHAIN ein HISUI-DRESSELLA. | TAMIKA, 4 Pokémon, +2 | Fähigkeiten-Kapsel, Fähigkeiten-Pflaster | 7.500 ¥ |
+| Sternenatoll | Großvaters Drache | Zeig dem alten Mann auf dem STERNENATOLL ein SEEDRAKING. | KAIRO, 5 Drachen, +2 | 2× Silberkronkorken, Goldkronkorken | 9.000 ¥ |
 
 ![Nebenquests im Spiel und im Questlog](haluna_nebenquests.png)
 
@@ -291,20 +292,20 @@ Ab dem Champion-Titel bringt dich eine Empfangsdame auf dem Gipfelliga-Plateau (
 
 Professor Marino belohnt, wie viele Arten du gefangen hast. Die Belohnung kommt von selbst: Sobald du nach einem Fang oder einer Entwicklung wieder laufen kannst, bringt Rotom das Paket (`HalunaDexGoals_TryReward` in `src/haluna_quests.c`). Mehrere Ziele auf einmal werden nacheinander ausgezahlt. Ist der Beutel voll, kommt das Paket auf der nächsten Karte noch einmal. Im Gespräch nennt Marino das nächste Ziel. Erzeugt von `tools/haluna_dexgoals/dexgoals.py`, Skripte in `data/scripts/haluna_dexgoals.inc`.
 
-| Gefangene Arten | Belohnung |
-|---|---|
-| 10 | 10 Superbälle |
-| 25 | Glücks-Ei |
-| 40 | 10 Hyperbälle |
-| 60 | Münzamulett |
-| 80 | Fähigkeiten-Kapsel |
-| 100 | Goldkronkorken |
-| 130 | 3 Silberkronkorken |
-| 160 | Fähigkeiten-Pflaster |
-| 200 | Meisterball |
-| 240 | Superfangpin (bessere Fangchance) |
-| 280 | Ovalpin (öfter Eier in der Pension) |
-| 320 | EP-Pin (mehr Erfahrungspunkte) |
+| Gefangene Arten | Belohnung | Geld |
+|---|---|---|
+| 10 | 10 Superbälle | 1.000 ¥ |
+| 25 | Glücks-Ei | 2.000 ¥ |
+| 40 | 10 Hyperbälle | 3.000 ¥ |
+| 60 | Münzamulett | 4.000 ¥ |
+| 80 | Fähigkeiten-Kapsel | 5.000 ¥ |
+| 100 | Goldkronkorken | 6.000 ¥ |
+| 130 | 3 Silberkronkorken | 7.000 ¥ |
+| 160 | Fähigkeiten-Pflaster | 8.000 ¥ |
+| 200 | Meisterball | 10.000 ¥ |
+| 240 | Superfangpin (bessere Fangchance) | 11.000 ¥ |
+| 280 | Ovalpin (öfter Eier in der Pension) | 12.000 ¥ |
+| 320 | EP-Pin (mehr Erfahrungspunkte) | 15.000 ¥ |
 
 - Mit Entwicklungen lassen sich in Haluna etwa 540 Arten fangen, das letzte Ziel (320) ist also gut erreichbar.
 - Variable: `VAR_HALUNA_DEX_REWARDS` (Anzahl erhaltener Belohnungen, 0–12). Test: `python3 tools/haluna_test/run_trial_test.py --pilot dexgoals`.
