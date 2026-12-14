@@ -406,6 +406,14 @@ static const u8 *GetInteractedObjectEventScript(struct MapPosition *position, u8
         break;
     }
 
+    // Haluna: an item on a little sandbank can be picked up from the water, there may be no room to land
+    if (objectEventId == OBJECT_EVENTS_COUNT && TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_SURFING))
+    {
+        objectEventId = GetObjectEventIdByPosition(position->x, position->y, ELEVATION_TRANSITION);
+        if (objectEventId != OBJECT_EVENTS_COUNT && gObjectEvents[objectEventId].graphicsId != OBJ_EVENT_GFX_HALUNA_ITEM)
+            objectEventId = OBJECT_EVENTS_COUNT;
+    }
+
     if (objectEventId == OBJECT_EVENTS_COUNT || gObjectEvents[objectEventId].localId == LOCALID_PLAYER)
     {
         if (MetatileBehavior_IsCounter(metatileBehavior) != TRUE)
