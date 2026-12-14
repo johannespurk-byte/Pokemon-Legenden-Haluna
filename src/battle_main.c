@@ -7,6 +7,7 @@
 #include "battle_ai_record.h"
 #include "battle_arena.h"
 #include "battle_controllers.h"
+#include "battle_evolution.h"
 #include "battle_end_turn.h"
 #include "battle_hold_effects.h"
 #include "battle_interface.h"
@@ -2858,6 +2859,7 @@ static void BattleStartClearSetData(void)
     gPauseCounterBattle = 0;
     gIntroSlideFlags = 0;
     gLeveledUpInBattle = 0;
+    BattleEvolution_Reset();
     gAbsentBattlerFlags = 0;
     gBattleStruct->runTries = 0;
     gBattleStruct->safariGoNearCounter = 0;

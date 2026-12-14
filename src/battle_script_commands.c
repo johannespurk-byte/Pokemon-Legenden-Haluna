@@ -4,6 +4,7 @@
 #include "battle_hold_effects.h"
 #include "battle_message.h"
 #include "battle_anim.h"
+#include "battle_evolution.h"
 #include "battle_anim_scripts.h"
 #include "battle_ai_record.h"
 #include "battle_ai_util.h"
@@ -2408,6 +2409,10 @@ static void Cmd_getexp(void)
         if (gBattleStruct->battlerExpReward) // there is exp to give, goto case 3 that gives exp
         {
             gBattleScripting.getexpState = 3;
+        }
+        else if (BattleEvolution_Run(*expMonId)) // Haluna: evolution in the middle of the battle
+        {
+            break;
         }
         else
         {

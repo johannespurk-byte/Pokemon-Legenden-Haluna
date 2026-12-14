@@ -1,6 +1,7 @@
 #include "global.h"
 #include "malloc.h"
 #include "battle.h"
+#include "battle_evolution.h"
 #include "battle_message.h"
 #include "bg.h"
 #include "data.h"
@@ -650,6 +651,17 @@ enum {
 // Task data from CycleEvolutionMonSprite
 #define tEvoStopped data[8]
 
+static void PlayMusicAfterEvolution(void)
+{
+    if (BattleEvolution_IsRunning()) // Haluna: the battle goes on
+    {
+        PlayBattleBGM();
+        return;
+    }
+    StopMapMusic();
+    Overworld_PlaySpecialMapMusic();
+}
+
 static void Task_EvolutionScene(u8 taskId)
 {
     u32 var;
@@ -802,8 +814,7 @@ static void Task_EvolutionScene(u8 taskId)
                 u8 nickname[POKEMON_NAME_BUFFER_SIZE];
                 if (!(gTasks[taskId].tBits & TASK_BIT_LEARN_MOVE))
                 {
-                    StopMapMusic();
-                    Overworld_PlaySpecialMapMusic();
+                    PlayMusicAfterEvolution();
                 }
 
                 gTasks[taskId].tBits |= TASK_BIT_LEARN_MOVE;
@@ -831,9 +842,7 @@ static void Task_EvolutionScene(u8 taskId)
         {
             if (!(gTasks[taskId].tBits & TASK_BIT_LEARN_MOVE))
             {
-                StopMapMusic();
-                Overworld_PlaySpecialMapMusic();
-
+                PlayMusicAfterEvolution();
             }
 
             if (!gTasks[taskId].tEvoWasStopped)
@@ -843,6 +852,8 @@ static void Task_EvolutionScene(u8 taskId)
             FreeMonSpritesGfx();
             FREE_AND_SET_NULL(sEvoStructPtr);
             FreeAllWindowBuffers();
+            if (BattleEvolution_IsRunning())
+                BattleEvolution_RestoreScreen();
             SetMainCallback2(gCB2_AfterEvolution);
         }
         break;

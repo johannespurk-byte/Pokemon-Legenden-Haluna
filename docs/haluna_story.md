@@ -391,6 +391,16 @@ Im Spiel (Testlauf `--pilot shrine`):
 
 ![Wächter im Spiel](haluna_waechter_spiel.png)
 
+## Entwicklung im Kampf
+
+Pokémon entwickeln sich mitten im Kampf, sobald sie das nötige Level erreichen (`src/battle_evolution.c`, Aufruf in `Cmd_getexp`). Danach geht der Kampf mit dem entwickelten Pokémon weiter.
+
+- Das gilt für das kämpfende Pokémon und für alle, die über den EP-Teiler aufsteigen, in Trainerkämpfen und in Doppelkämpfen gegen wilde Pokémon.
+- Art, Name, Typ, Fähigkeit, Werte, KP und Attacken gelten sofort. Veränderte Statuswerte (etwa nach Schwerttanz) bleiben.
+- B bricht die Entwicklung ab. Beim nächsten Levelaufstieg wird wieder gefragt.
+- Ist kein Gegner mehr übrig, kommt die Entwicklung wie bisher nach dem Kampf. Dann kommen auch Pokémon dran, die gerade verwandelt sind (Wandler, Mega, Dynamax, Tera, Inselkraft).
+- Testlauf: `python3 tools/haluna_test/run_trial_test.py --pilot battleevo`.
+
 ## Dritte Entwicklungsstufen
 
 Alle 28 Haluna-Familien haben jetzt eine dritte Stufe (`tools/haluna_mons/mons4.py`). Jede baut auf ihrer zweiten Stufe auf: neue Farben, größere Hörner, Kronen, Panzer und Flügel. Die Werte steigen: die drei besten Werte um 12, die anderen um 5.
