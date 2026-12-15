@@ -63,7 +63,7 @@ Follow these steps to build `pokeemerald-expansion`.
                IWRAM:       30492 B        32 KB     93.05%
                  ROM:    26072244 B        32 MB     77.70%
     cd build/modern && arm-none-eabi-ld  -T ../../ld_script_modern.ld --print-memory-usage -o ../../pokeemerald.elf <objs> <libs> | cat
-    tools/gbafix/gbafix pokeemerald.elf -t"POKEMON EMER" -cBPEE -m01 -r0 --silent
+    tools/gbafix/gbafix pokeemerald.elf -t"PKMN HALUNA" -cBPEE -m01 -r0 --silent
     arm-none-eabi-objcopy -O binary pokeemerald.elf pokeemerald.gba
     tools/gbafix/gbafix pokeemerald.gba -p --silent
     ```
