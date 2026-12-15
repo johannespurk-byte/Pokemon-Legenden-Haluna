@@ -3,6 +3,7 @@
 #include "malloc.h"
 #include "battle_island_power.h"
 #include "battle.h"
+#include "bg.h"
 #include "pokemon.h"
 #include "battle_ai_record.h"
 #include "battle_controllers.h"
@@ -296,6 +297,25 @@ enum Move GetTypeBasedZMove(enum Move move)
     return gTypesInfo[moveType].zMove;
 }
 
+// Haluna: the wide windows of the Z-Move name and its info lie over the windows of moves 2 and 4 and share
+// tiles with them. The last column of those stays visible and would show bits of a long name.
+static void ClearColumnBesideZMoveName(void)
+{
+    static const u8 sWindows[] = {B_WIN_MOVE_NAME_2, B_WIN_MOVE_NAME_4};
+    u32 i, width;
+    // the lower row of move 2's window is not shared, and empty here
+    u32 blank = GetWindowAttribute(B_WIN_MOVE_NAME_2, WINDOW_BASE_BLOCK) + GetWindowAttribute(B_WIN_MOVE_NAME_2, WINDOW_WIDTH);
+
+    for (i = 0; i < ARRAY_COUNT(sWindows); i++)
+    {
+        width = GetWindowAttribute(sWindows[i], WINDOW_WIDTH);
+        FillBgTilemapBufferRect(0, blank, GetWindowAttribute(sWindows[i], WINDOW_TILEMAP_LEFT) + width - 1,
+                                GetWindowAttribute(sWindows[i], WINDOW_TILEMAP_TOP), 1, 2,
+                                GetWindowAttribute(sWindows[i], WINDOW_PALETTE_NUM));
+    }
+    CopyBgTilemapBufferToVram(0);
+}
+
 bool32 MoveSelectionDisplayZMove(enum Move zmove, enum BattlerId battler)
 {
     u32 i;
@@ -413,6 +433,7 @@ bool32 MoveSelectionDisplayZMove(enum Move zmove, enum BattlerId battler)
             StringCopy(gDisplayedStringBattle, GetMoveName(zmove));
         }
         BattlePutTextOnWindow(gDisplayedStringBattle, B_WIN_MOVE_NAME_1);
+        ClearColumnBesideZMoveName();
 
         ZMoveSelectionDisplayPpNumber(battler);
         ZMoveSelectionDisplayMoveType(zmove, battler);

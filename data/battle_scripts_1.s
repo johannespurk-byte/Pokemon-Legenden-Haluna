@@ -5785,7 +5785,7 @@ BattleScript_ZMoveActivateDamaging::
 BattleScript_IslandPowerActivate::   @ Haluna
 	flushtextbox
 	printstring STRINGID_ISLANDPOWERSURROUNDS
-	playanimation BS_ATTACKER, B_ANIM_ZMOVE_ACTIVATE, NULL
+	playanimation BS_ATTACKER, B_ANIM_ISLAND_POWER_ACTIVATE, NULL
 	printstring STRINGID_ISLANDPOWERUNLEASHED
 	waitmessage B_WAIT_TIME_LONG
 	return

@@ -1,10 +1,10 @@
-"""Haluna style for the island power (Z-Move) activation animation.
+"""Haluna style for the island power activation animation.
 
     python3 tools/haluna_battle/island_power.py [preview.png]
 
-Writes over the engine's Z-Move activation art:
-  graphics/battle_anims/backgrounds/zmove_activate.{png,pal,bin}  - a sunset sunburst over the sea
-  graphics/battle_anims/sprites/z_move_symbol.png                  - a glowing hibiscus blossom
+Writes the art of gBattleAnimGeneral_IslandPowerActivate (Z-Moves keep the engine's own art):
+  graphics/battle_anims/backgrounds/island_power.{png,pal,bin}  - a sunset sunburst over the sea
+  graphics/battle_anims/sprites/island_power_symbol.png            - a glowing hibiscus blossom
 """
 import math
 import os
@@ -13,8 +13,8 @@ import sys
 from PIL import Image
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
-BG = os.path.join(ROOT, 'graphics', 'battle_anims', 'backgrounds', 'zmove_activate')
-SYM = os.path.join(ROOT, 'graphics', 'battle_anims', 'sprites', 'z_move_symbol.png')
+BG = os.path.join(ROOT, 'graphics', 'battle_anims', 'backgrounds', 'island_power')
+SYM = os.path.join(ROOT, 'graphics', 'battle_anims', 'sprites', 'island_power_symbol.png')
 
 BAYER = [[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]]
 

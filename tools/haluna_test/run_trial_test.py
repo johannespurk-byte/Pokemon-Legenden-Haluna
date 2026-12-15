@@ -13,6 +13,7 @@ Run from the repository root:  python3 tools/haluna_test/run_trial_test.py
 ("--pilot postgame" plays the post-game story, chapters 7-21: python3 tools/haluna_test/gen_postgame.py first.)
 ("--pilot shrine" calls and fights the four guardians of the Guardian Shrine.)
 ("--pilot zpower" uses Z-Move, island power and Mega in one battle, also in doubles.)
+("--pilot zanim" uses all 35 Z-Moves and the island power once: names and animations.)
 ("--pilot sandbank" picks up an item from the water.)
 ("--pilot forgethm" replaces an HM move at a level up.)
 ("--pilot whistle" whistles for shy Pokemon in the tall grass.)
@@ -56,7 +57,7 @@ def p(*a):
 def patch():
     if PILOT_NAME == "trial":
         patch_trial()
-    if PILOT_NAME in ("trial", "battle", "boss", "gimmick", "zpower", "battleevo", "forgethm", "postgame", "pgquick", "shrine") and "--scaling" not in sys.argv:
+    if PILOT_NAME in ("trial", "battle", "boss", "gimmick", "zpower", "zanim", "battleevo", "forgethm", "postgame", "pgquick", "shrine") and "--scaling" not in sys.argv:
         no_level_scaling()
     if "--difficulty" in sys.argv:
         n = {"normal": 0, "easy": 1, "hard": 2}[sys.argv[sys.argv.index("--difficulty") + 1]]

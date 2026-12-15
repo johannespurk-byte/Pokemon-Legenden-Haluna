@@ -4244,6 +4244,16 @@ const struct SpriteTemplate gZMoveSymbolSpriteTemplate =
     .callback = AnimSpriteOnMonPos,
 };
 
+// Haluna: island power
+const struct SpriteTemplate gIslandPowerSymbolSpriteTemplate =
+{
+    .tileTag = ANIM_TAG_ISLAND_POWER_SYMBOL,
+    .paletteTag = ANIM_TAG_ISLAND_POWER_SYMBOL,
+    .oam = &gOamData_AffineNormal_ObjBlend_64x64,
+    .affineAnims = gAffineAnims_LusterPurgeCircle,
+    .callback = AnimSpriteOnMonPos,
+};
+
 const struct SpriteTemplate gBlueZMoveEnergySpriteTemplate =
 {
     .tileTag = ANIM_TAG_FOCUS_ENERGY,

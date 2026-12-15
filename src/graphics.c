@@ -305,6 +305,8 @@ const u16 gBattleAnimSpritePal_Tornado[] = INCGFX_U16("graphics/battle_anims/spr
 
 const u32 gBattleAnimSpriteGfx_ZMoveSymbol[] = INCGFX_U32("graphics/battle_anims/sprites/z_move_symbol.png", ".4bpp.smol");
 const u16 gBattleAnimSpritePal_ZMoveSymbol[] = INCGFX_U16("graphics/battle_anims/sprites/z_move_symbol.png", ".gbapal");
+const u32 gBattleAnimSpriteGfx_IslandPowerSymbol[] = INCGFX_U32("graphics/battle_anims/sprites/island_power_symbol.png", ".4bpp.smol");
+const u16 gBattleAnimSpritePal_IslandPowerSymbol[] = INCGFX_U16("graphics/battle_anims/sprites/island_power_symbol.png", ".gbapal");
 
 const u32 gBattleAnimSpriteGfx_Teapot[] = INCGFX_U32("graphics/battle_anims/sprites/new/teapot.png", ".4bpp.smol");
 const u16 gBattleAnimSpritePal_Teapot[] = INCGFX_U16("graphics/battle_anims/sprites/new/teapot.pal", ".gbapal");
@@ -1619,6 +1621,9 @@ const u32 gBattleAnimBgTilemap_DarkVoid[] = INCGFX_U32("graphics/battle_anims/ba
 const u32 gBattleAnimBgImage_ZMoveActivate[] = INCGFX_U32("graphics/battle_anims/backgrounds/zmove_activate.png", ".4bpp.smol");
 const u16 gBattleAnimBgPalette_ZMoveActivate[] = INCGFX_U16("graphics/battle_anims/backgrounds/zmove_activate.pal", ".gbapal");
 const u32 gBattleAnimBgTilemap_ZMoveActivate[] = INCGFX_U32("graphics/battle_anims/backgrounds/zmove_activate.bin", ".smolTM");
+const u32 gBattleAnimBgImage_IslandPower[] = INCGFX_U32("graphics/battle_anims/backgrounds/island_power.png", ".4bpp.smol");
+const u16 gBattleAnimBgPalette_IslandPower[] = INCGFX_U16("graphics/battle_anims/backgrounds/island_power.pal", ".gbapal");
+const u32 gBattleAnimBgTilemap_IslandPower[] = INCGFX_U32("graphics/battle_anims/backgrounds/island_power.bin", ".smolTM");
 
 const u32 gBattleAnimBgImage_ZMoveMountain[] = INCGFX_U32("graphics/battle_anims/backgrounds/zmove_mountain.png", ".4bpp.smol");
 const u16 gBattleAnimBgPalette_ZMoveMountain[] = INCGFX_U16("graphics/battle_anims/backgrounds/zmove_mountain.pal", ".gbapal");

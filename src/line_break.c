@@ -318,7 +318,7 @@ void BreakSubStringAutomatic(u8 *src, u32 maxWidth, u32 screenLines, u8 fontId, 
                     currLineWidth = allWords[currWordIndex].width;
                     currWordIndex++;
                 }
-                else if (currLineWidth > targetLineWidth)
+                else if (currLineWidth > targetLineWidth && currLineIndex + 1 < totalLines)   // Haluna: no extra line for a word that still fits
                 {
                     //  go to next line
                     currLineIndex++;

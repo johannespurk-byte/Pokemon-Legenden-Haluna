@@ -754,7 +754,7 @@ static const u8 sLangDe_750[] = _("Unentschieden gegen {B_LINK_OPPONENT1_NAME} u
 static const u8 sLangDe_751[] = _("Eisen-Pokémon");   // ~Iron POKéMON
 static const u8 sLangDe_752[] = _("Stärkt alle Unlicht-Attacken.");   // =Ups all Dark-type moves.
 static const u8 sLangDe_753[] = _("Süßigkeit in Klee-\nform. Hokumil hält\nsie gerne.");   // =A clover-shaped\nsweet. When held by\nMilcery, it's happy.
-static const u8 sLangDe_754[] = _("Schluss mit Spaß");   // ~Pulverizing Pancake
+static const u8 sLangDe_754[] = _("Schluss mit lustig");   // ~Pulverizing Pancake
 static const u8 sLangDe_755[] = _("Dyna-Honig");   // ~Max Honey
 static const u8 sLangDe_756[] = _("Ein Gerät, das\nversteckte Items\ndurch Töne anzeigt.");   // =A device that\nsignals an invisible\nitem by sound.
 static const u8 sLangDe_757[] = _("Palimpalimonit");   // ~Chimechite
@@ -1720,7 +1720,7 @@ static const u8 sLangDe_1716[] = _("Prunus");   // ~Lum
 static const u8 sLangDe_1717[] = _("Anführersymbol");   // ~Leader's Crest
 static const u8 sLangDe_1718[] = _("Stachler-Pokémon");   // ~Spikes POKéMON
 static const u8 sLangDe_1719[] = _("Schnelle Drehung. Stärker\ngegen schnelle Gegner.");   // =A high-speed spin that does\nmore damage to faster a foe.
-static const u8 sLangDe_1720[] = _("Stahlspirale");   // ~Corkscrew Crash
+static const u8 sLangDe_1720[] = _("Turbo-Spiralkombo");   // ~Corkscrew Crash
 static const u8 sLangDe_1721[] = _("Kommandant");   // ~Commander
 static const u8 sLangDe_1722[] = _("Bezirzer");   // ~Covet
 static const u8 sLangDe_1723[] = _("Wuchermulch");   // ~Boost Mulch
@@ -1862,7 +1862,7 @@ static const u8 sLangDe_1858[] = _("Räumt Hindernisse weg und\nsenkt den Flucht
 static const u8 sLangDe_1859[] = _("Es heißt, dass die Besatzung von Schiffen,\ndie sich in Tandraks Hoheitsgebiet\nbegeben, nicht mehr lebend zurückkehrt.");   // =Their poison is strong enough to eat\nthrough the hull of a
 static const u8 sLangDe_1860[] = _("Die Vergiftung von {B_DEF_NAME_WITH_PREFIX} wurde geheilt!");   // STRINGID_PKMNHEALEDPOISON
 static const u8 sLangDe_1861[] = _("{B_ATK_NAME_WITH_PREFIX} hat sich vom Egelsamen befreit!");   // STRINGID_PKMNSHEDLEECHSEED
-static const u8 sLangDe_1862[] = _("Meeressymphonie");   // ~Oceanic Operetta
+static const u8 sLangDe_1862[] = _("Grandiose Meeressymphonie");   // ~Oceanic Operetta
 static const u8 sLangDe_1863[] = _("Macht Gigastoß\nvon Relaxo zur\nZ-Attacke.");   // =Upgrades Snorlax's\nGiga Impact\nto a Z-Move.
 static const u8 sLangDe_1864[] = _("Teilt Angriff und Sp.-Ang.\nmit dem Gegner.");   // =Averages changes to Attack\nand Sp. Atk with the foe.
 static const u8 sLangDe_1865[] = _("Greift mit dem Item des\nGegners an. Scheitert ohne.");   // =Control foe's item to attack.\nFails if foe has no item.
@@ -2057,7 +2057,7 @@ static const u8 sLangDe_2053[] = _("Giftbiene-Pokémon");   // ~Poison Bee POKé
 static const u8 sLangDe_2054[] = _("Windhose");   // ~Twister
 static const u8 sLangDe_2055[] = _("Die Asche in meinen Augen… Ich meine,\nich weine nicht!");   // HalunaStory_Glass_Text_Grunt2Post
 static const u8 sLangDe_2056[] = _("Holzkohle");   // ~Charcoal
-static const u8 sLangDe_2057[] = _("Hyper-Crusher");   // ~Malicious Moonsault
+static const u8 sLangDe_2057[] = _("Hyper Dark Crusher");   // ~Malicious Moonsault
 static const u8 sLangDe_2058[] = _("Steckt es sein Beinchen fest in den Boden\nund badet dann ausgiebig im Sonnenlicht,\nnimmt seine Blüte eine kräftigere Farbe an.");   // =It anchors itself in the ground with its\nsingle leg, then 
 static const u8 sLangDe_2059[] = _("Eine seltsame Rolle,\ndie bestimmte\nPokémon entwickelt.");   // =A peculiar scroll\nthat makes certain\nPokémon evolve.
 static const u8 sLangDe_2060[] = _("Äther");   // ~Ether
@@ -2477,7 +2477,7 @@ static const u8 sLangDe_2473[] = _("Es entsteht aus den Seelen von längst\nbegr
 static const u8 sLangDe_2474[] = _("Ich warte auf die Fähre nach\nPalmenhain. Oder war es die Fähre\lzurück? Ich bin ganz durcheinander.");   // HalunaMuschelbucht_PokemonCenter_1F_Text_Npc
 static const u8 sLangDe_2475[] = _("Dein PFLANZEN-POKéMON antwortet auf\nden alten Ruf...\pURWALEON erscheint!");   // HalunaWaechterschrein_Text_CallUrwaleon
 static const u8 sLangDe_2476[] = _("{B_ATK_NAME_WITH_PREFIX} ruft nach seinem Gefährten!");   // STRINGID_HALUNATOTEMCALLS
-static const u8 sLangDe_2477[] = _("Drakodröhnen");   // ~Devastating Drake
+static const u8 sLangDe_2477[] = _("Drastisches Drachendröhnen");   // ~Devastating Drake
 static const u8 sLangDe_2478[] = _("Giga-Schuss");   // ~G-Max Hydrosnipe
 static const u8 sLangDe_2479[] = _("Smogmog");   // ~Weezing
 static const u8 sLangDe_2480[] = _("Yuyu");   // ~Chi-Yu
@@ -2883,7 +2883,7 @@ static const u8 sLangDe_2879[] = _("Schimpansen-Pokémon");   // ~Chimp POKéMON
 static const u8 sLangDe_2880[] = _("Gelber Nektar");   // ~Yellow Nectar
 static const u8 sLangDe_2881[] = _("Vogel-Pokémon");   // ~Bird POKéMON
 static const u8 sLangDe_2882[] = _("Nordosten");   // =north-east
-static const u8 sLangDe_2883[] = _("Erlöschenslicht");   // ~Light That Burns the Sky
+static const u8 sLangDe_2883[] = _("Licht des Erlöschens");   // ~Light That Burns the Sky
 static const u8 sLangDe_2884[] = _("KAUFEN");   // gText_ShopBuy
 static const u8 sLangDe_2885[] = _("Der Urzeitwald");   // =The Primeval Forest
 static const u8 sLangDe_2886[] = _("Fühlt sich anderen sehr verbunden. Wenn\nsein Trainer schlechte Laune hat, muntert\nes ihn mit einem Tänzchen auf.");   // =It cares deeply for its companions.\nWhen its Trainer is fe
@@ -3073,7 +3073,7 @@ static const u8 sLangDe_3069[] = _("Flora-Statue");   // ~Frenzy Plant
 static const u8 sLangDe_3070[] = _("Blitzgefängnis");   // ~Thunder Cage
 static const u8 sLangDe_3071[] = _("HARIYAMA - Stärke");   // =HARIYAMA - Strength
 static const u8 sLangDe_3072[] = _("Palmfüßer-Pokémon");   // ~Palm Pede POKéMON
-static const u8 sLangDe_3073[] = _("Schattenpfeile");   // ~Sinister Arrow Raid
+static const u8 sLangDe_3073[] = _("Schatten-Pfeilregen");   // ~Sinister Arrow Raid
 static const u8 sLangDe_3074[] = _("{B_ATK_NAME_WITH_PREFIX} kann nach dem Verhöhner {B_CURRENT_MOVE} nicht einsetzen!\p");   // STRINGID_PKMNCANTUSEMOVETAUNT
 static const u8 sLangDe_3075[] = _("Fangziele");   // =Catch goals
 static const u8 sLangDe_3076[] = _("… beginnt ein neues Abenteuer!");   // sText_Intro2
@@ -3088,7 +3088,7 @@ static const u8 sLangDe_3084[] = _("Pantimos ist ein Meister der Pantomime. Es\n
 static const u8 sLangDe_3085[] = _("Bis auf ein gelegentliches Zittern\nerscheint es völlig regungslos. Der Duft,\nden seine Blütenblätter verströmen, lockt\neine Vielfalt von Pokémon an.");   // =It's motionless, save for the occasional\nquiver. A rich ar
 static const u8 sLangDe_3086[] = _("MASSKITO wartet im URZEITWALD. Fang\noder besiege es!");   // =BUZZWOLE waits in the PRIMEVAL\nFOREST. Catch or beat it!
 static const u8 sLangDe_3087[] = _("Sein kleines Horn birgt Heilkräfte. Es\nblickt einem in die Augen und liest im\nHerzen. Findet es dort Böses, versteckt es\nsich sofort.");   // =Its small horn hides a healing power.\nThis Pokémon will lo
-static const u8 sLangDe_3088[] = _("Blütenpracht");   // ~Bloom Doom
+static const u8 sLangDe_3088[] = _("Brillante Blütenpracht");   // ~Bloom Doom
 static const u8 sLangDe_3089[] = _("Greift den Gegner mit\neinem Wasserstrahl an.");   // =Squirts water to attack\nthe foe.
 static const u8 sLangDe_3090[] = _("Das ist sehr effektiv gegen {B_DEF_NAME_WITH_PREFIX2}!");   // STRINGID_SUPEREFFECTIVEONDEF
 static const u8 sLangDe_3091[] = _("Süßigkeit in Beeren-\nform. Hokumil hält\nsie gerne.");   // =A berry-shaped\nsweet. When held by\nMilcery, it's happy.
@@ -3337,7 +3337,7 @@ static const u8 sLangDe_3333[] = _("Verbrennt alles, was es\ntrifft. Kann verbre
 static const u8 sLangDe_3334[] = _("Mewtunit X");   // ~Mewtwonite X
 static const u8 sLangDe_3335[] = _("Dieses immerzu hungrige Pokémon frisst\nSamen, die es in seinen beutelartigen\nTaschen verwahrt, und produziert so\nElektrizität.");   // =As it eats the seeds stored up in its\npocket-like pouches,
 static const u8 sLangDe_3336[] = _("Gaunux");   // ~Thievul
-static const u8 sLangDe_3337[] = _("Mondlaser");   // ~Menacing Moonraze Maelstrom
+static const u8 sLangDe_3337[] = _("Geballter Mondlaser");   // ~Menacing Moonraze Maelstrom
 static const u8 sLangDe_3338[] = _("Rapidschutz");   // ~Quick Guard
 static const u8 sLangDe_3339[] = _("Disqualifiziert...");   // HalunaRouteTrainer_Miguel1_Text_Defeat
 static const u8 sLangDe_3340[] = _("Unter diesen Dünen soll ein riesiges\nSchlurm liegen. Wenn es sich bewegt,\lbebt die ganze Wüste!");   // HalunaRoute7_Text_RuinManiac
@@ -3983,7 +3983,7 @@ static const u8 sLangDe_3979[] = _("Felswurf");   // ~Rock Blast
 static const u8 sLangDe_3980[] = _("In einen Bau ge-\nworfen, lockt es ein\nDynamax-Pokémon an.");   // =Throw one into a\nden to attract a\nDynamax Pokémon.
 static const u8 sLangDe_3981[] = _("Faulenzt und füllt die\nHälfte der max. KP auf.");   // =Slacks off and restores\nhalf the maximum HP.
 static const u8 sLangDe_3982[] = _("Anzahl");   // ~Amount
-static const u8 sLangDe_3983[] = _("Psycho-Schmetter");   // ~Shattered Psyche
+static const u8 sLangDe_3983[] = _("Psycho-Schmetterschlag");   // ~Shattered Psyche
 static const u8 sLangDe_3984[] = _("Zornklinge");   // ~Fury Cutter
 static const u8 sLangDe_3985[] = _("Feenschicht");   // ~Pixilate
 static const u8 sLangDe_3986[] = _("JONAH will im URZEITWALD ein sechstes\nMal gegen dich kämpfen.");   // =JONAH wants a sixth battle in the\nPRIMEVAL FOREST.
@@ -4417,7 +4417,7 @@ static const u8 sLangDe_4413[] = _("Pflanzenjuwel");   // ~Grass Gem
 static const u8 sLangDe_4414[] = _("Dickmaus-Pokémon");   // ~Plump Mouse POKéMON
 static const u8 sLangDe_4415[] = _("Besiegt Gegner durch einen einzigen Hieb\nmit der Klinge an seinem Panzer. Ein böser\nBlick und seine Feinde verstummen.");   // =One swing of the seamitars attached\nto its armor can fell 
 static const u8 sLangDe_4416[] = _("B-Knopf");   // gText_BButton
-static const u8 sLangDe_4417[] = _("Seismo-Eruption");   // ~Tectonic Rage
+static const u8 sLangDe_4417[] = _("Seismische Eruption");   // ~Tectonic Rage
 static const u8 sLangDe_4418[] = _("Ruft starken Regen herbei.");   // =Summons heavy rain.
 static const u8 sLangDe_4419[] = _("Mit vier Armen greift es Gegner heftig an.\nSind sie der Niederlage nahe, erledigt es\nsie mit den Armen, die es versteckt hielt.");   // =It uses four of its arms to fiercely\nassail its foes. Once
 static const u8 sLangDe_4420[] = _("Ein Gerät, das\nunsichtbare Pokémon\naufspürt.");   // =A device by Devon\nthat signals any\nunseeable Pokémon.
@@ -4926,7 +4926,7 @@ static const u8 sLangDe_4922[] = _("Sahne-Pokémon");   // ~Cream POKéMON
 static const u8 sLangDe_4923[] = _("Es versteckt sich unter Steinen, wenn es\ngesammelte Beeren zu sich nimmt. Die Beeren\nvermischen sich mit seinen\nKörperflüssigkeiten zu einem Saft.");   // =A Shuckle hides under rocks, keeping its\nbody concealed in
 static const u8 sLangDe_4924[] = _("Finalschlag");   // ~Aftermath
 static const u8 sLangDe_4925[] = _("Die Aura von {B_ATK_NAME_WITH_PREFIX} lodert auf!");   // STRINGID_AURAFLAREDTOLIFE
-static const u8 sLangDe_4926[] = _("Tobender Frost");   // ~Subzero Slammer
+static const u8 sLangDe_4926[] = _("Tobender Geofrost");   // ~Subzero Slammer
 static const u8 sLangDe_4927[] = _("Triumphstern");   // ~Victory Star
 static const u8 sLangDe_4928[] = _("Sonnkern");   // ~Sunkern
 static const u8 sLangDe_4929[] = _("{B_LINK_OPPONENT1_NAME} schickt {B_LINK_OPPONENT_MON1_NAME} in den Kampf!");   // sText_LinkTrainerIntroSendOutPkmn
@@ -6379,7 +6379,7 @@ static const u8 sLangDe_6375[] = _("Es ist überraschend ruhig und freundlich.\n
 static const u8 sLangDe_6376[] = _("Los, {B_PLAYER_MON1_NAME}!");   // sText_GoPkmn
 static const u8 sLangDe_6377[] = _("Dieses Pokémon existiert seit der Eiszeit.\nEs friert seine Gegner mit Eiskörnern ein\nund zerschmettert sie dann mit einem\nKopfstoß.");   // =Vanillish has existed since the Ice Age.\nIt controls parti
 static const u8 sLangDe_6378[] = _("Erhöht den\nBasiswert Sp.-Ang.\neines Pokémon.");   // =Raises the base\nSp. Atk stat of one\nPokémon.
-static const u8 sLangDe_6379[] = _("Funkensalve");   // ~Gigavolt Havoc
+static const u8 sLangDe_6379[] = _("Gigavolt-Funkensalve");   // ~Gigavolt Havoc
 static const u8 sLangDe_6380[] = _("Ultraball");   // ~Beast Ball
 static const u8 sLangDe_6381[] = _("Heiß-Orb");   // ~Flame Orb
 static const u8 sLangDe_6382[] = _("Die Wüstenluft flimmert vor Hitze…\pDie Sonnenscheibe zwischen seinen\nHörnern lodert auf!");   // HalunaStory_Guardian_Text_Sun
@@ -6482,7 +6482,7 @@ static const u8 sLangDe_6478[] = _("Was für ein Brocken! Und du hast ihm die\nS
 static const u8 sLangDe_6479[] = _("Das letzte Kartenstück");   // =The last map piece
 static const u8 sLangDe_6480[] = _("Eine rätselhafte\nSchuppe, die manche\nPokémon entwickelt.");   // =A mysterious scale\nthat makes certain\nPokémon evolve.
 static const u8 sLangDe_6481[] = _("Es flitzt durch die Dörfer und\nstibitzt Snacks von den Ständen.\nSein rotes Halstuch bekam es einst\nvon einem Fischer geschenkt.");   // =It runs through the villages and\nsteals snacks from market
-static const u8 sLangDe_6482[] = _("Steilflug");   // ~Supersonic Skystrike
+static const u8 sLangDe_6482[] = _("Finaler Steilflug");   // ~Supersonic Skystrike
 static const u8 sLangDe_6483[] = _("Z-KRISTALLE");   // =Z-CRYSTALS
 static const u8 sLangDe_6484[] = _("Armwurf-Pokémon");   // ~Arm Thrust POKéMON
 static const u8 sLangDe_6485[] = _("Giftschock");   // ~Venoshock
@@ -6776,7 +6776,7 @@ static const u8 sLangDe_6772[] = _("ITEM-LAGER");   // ~ITEM STORAGE
 static const u8 sLangDe_6773[] = _("KP");   // sText_HP
 static const u8 sLangDe_6774[] = _("Gewaldronit");   // ~Sceptilite
 static const u8 sLangDe_6775[] = _("Wetter-Pokémon");   // ~Weather POKéMON
-static const u8 sLangDe_6776[] = _("Fataler Steinhag");   // ~Splintered Stormshards
+static const u8 sLangDe_6776[] = _("Fataler Steinregen");   // ~Splintered Stormshards
 static const u8 sLangDe_6777[] = _("Schnabelkanone");   // ~Beak Blast
 static const u8 sLangDe_6778[] = _("Das wird dem Captain nicht gefallen...");   // HalunaStory_Hideout_Text_GruntDefeat
 static const u8 sLangDe_6779[] = _("Willkommen, ich bin PERLA.\pEine Perle wächst viele Jahre lang in\nihrer Muschel, in völliger Stille.\pGenauso ist auch die Stärke meiner\nPokémon gewachsen.\pZeig mir, ob du bereit für die Gipfelliga\nbist!");   // HalunaPerlendorf_Arena_Text_LeaderIntro
@@ -7059,7 +7059,7 @@ static const u8 sLangDe_7055[] = _("Schmeichler");   // ~Flatter
 static const u8 sLangDe_7056[] = _("Terribark");   // ~Herdier
 static const u8 sLangDe_7057[] = _("Florakur");   // ~Floral Healing
 static const u8 sLangDe_7058[] = _("Panzergarnele-Pokémon");   // ~Armor Shrimp POKéMON
-static const u8 sLangDe_7059[] = _("Faustgewitter");   // ~All-Out Pummeling
+static const u8 sLangDe_7059[] = _("Fulminante Faustschläge");   // ~All-Out Pummeling
 static const u8 sLangDe_7060[] = _("Kann danebengehen und\nverletzen. Kann verwirren.");   // =May miss and hurt the kicker.\nMay cause confusion.
 static const u8 sLangDe_7061[] = _("{B_TRAINER1_NAME_WITH_CLASS} schickt {B_OPPONENT_MON1_NAME} und {B_OPPONENT_MON2_NAME} in den Kampf!");   // sText_Trainer1SentOutTwoPkmn
 static const u8 sLangDe_7062[] = _("{B_SCR_ABILITY} von {B_SCR_NAME_WITH_PREFIX} macht {B_CURRENT_MOVE} wirkungslos!");   // STRINGID_PKMNSXMADEYUSELESS
@@ -7349,7 +7349,7 @@ static const u8 sLangDe_7345[] = _("RELICANTH - Taucher");   // =RELICANTH - Div
 static const u8 sLangDe_7346[] = _("TM-Box");   // ~TM Case
 static const u8 sLangDe_7347[] = _("Mit einem Schutz kannst du einfach an\nden Pokémon im Gras vorbeigehen.");   // HalunaPalmenhain_Mart_Text_Boy
 static const u8 sLangDe_7348[] = _("JONAH: Ich habe verloren, aber ich bin\nstolz auf dich.\pJetzt geh zur Gipfelliga und werde\nCHAMPION des Haluna-Archipels!\pIch warte unten in Muschelbucht und\ndrücke dir die Daumen!");   // HalunaStory_Himmelspfad_Text_JonahAfter
-static const u8 sLangDe_7349[] = _("Seelentanz");   // ~Clangorous Soulblaze
+static const u8 sLangDe_7349[] = _("Rasselnder Seelentanz");   // ~Clangorous Soulblaze
 static const u8 sLangDe_7350[] = _("Von dieser Sandbank aus siehst du die\nWolken um den Gipfel der Himmelsinsel!");   // HalunaRoute8_Text_Tuber
 static const u8 sLangDe_7351[] = _("Honig");   // ~Honey
 static const u8 sLangDe_7352[] = _("{DYNAMIC 0} gewählt.");   // gText_PkmnIsSelected
@@ -7398,7 +7398,7 @@ static const u8 sLangDe_7394[] = _("Blaue Flöte");   // ~Blue Flute
 static const u8 sLangDe_7395[] = _("Impergator");   // ~Feraligatr
 static const u8 sLangDe_7396[] = _("Ein riesiges Pokémon schläft tief in der\nwarmen Lagune…");   // HalunaStory_Glass_Text_KyogreSleeps
 static const u8 sLangDe_7397[] = _("Du möchtest {STR_VAR_1}?\nDas macht ¥{STR_VAR_2}. In Ordnung?");   // gText_YouWantedVar1ThatllBeVar2
-static const u8 sLangDe_7398[] = _("Seelenraub-Stern");   // ~Soul-Stealing 7-Star Strike
+static const u8 sLangDe_7398[] = _("Sternbild des Seelenraubes");   // ~Soul-Stealing 7-Star Strike
 static const u8 sLangDe_7399[] = _("Pulverschnee");   // ~Powder Snow
 static const u8 sLangDe_7400[] = _("NEUES SPIEL");   // gText_MainMenuNewGame
 static const u8 sLangDe_7401[] = _("Dieser Attacken-Effekt ist noch nicht fertig!\p");   // STRINGID_NOTDONEYET
@@ -7540,7 +7540,7 @@ static const u8 sLangDe_7536[] = _("{STR_VAR_1} will noch nicht vom Boot\nherunt
 static const u8 sLangDe_7537[] = _("Reißzahn-Pokémon");   // ~Fang Snake POKéMON
 static const u8 sLangDe_7538[] = _("Wirbler");   // ~Brutal Swing
 static const u8 sLangDe_7539[] = _("Knirfish");   // ~Bruxish
-static const u8 sLangDe_7540[] = _("Steinpresse");   // ~Continental Crush
+static const u8 sLangDe_7540[] = _("Apokalyptische Steinpresse");   // ~Continental Crush
 static const u8 sLangDe_7541[] = _("Mit dem Stein kann\nsich Knakrack\nmega-entwickeln.");   // =This stone enables\nGarchomp to Mega\nEvolve in battle.
 static const u8 sLangDe_7542[] = _("Speichert Infos\nüber berühmte\nLeute.");   // =Stores information\non famous people\nfor instant recall.
 static const u8 sLangDe_7543[] = _("Mebrana");   // ~Palpitoad
@@ -7888,7 +7888,7 @@ static const u8 sLangDe_7884[] = _("{B_DEF_ABILITY} von {B_DEF_NAME_WITH_PREFIX}
 static const u8 sLangDe_7885[] = _("Alle Fleißpunkte von\n{STR_VAR_1} sind jetzt null!{PAUSE_UNTIL_PRESS}");   // sText_BasePointsResetToZero
 static const u8 sLangDe_7886[] = _("Wadribie");   // ~Combee
 static const u8 sLangDe_7887[] = _("Finsternis-Pokémon");   // ~Darkness POKéMON
-static const u8 sLangDe_7888[] = _("Hyper-Sprint");   // ~Breakneck Blitz
+static const u8 sLangDe_7888[] = _("Hyper-Sprintangriff");   // ~Breakneck Blitz
 static const u8 sLangDe_7889[] = _("Star-Pokémon");   // ~Starling POKéMON
 static const u8 sLangDe_7890[] = _("Stärker, wenn es zuletzt zieht.");   // =Boosts power if last to act.
 static const u8 sLangDe_7891[] = _("Feuerreigen");   // ~Fiery Dance
@@ -8099,7 +8099,7 @@ static const u8 sLangDe_8095[] = _("Geheimticket");   // ~Mystic Ticket
 static const u8 sLangDe_8096[] = _("ANGLER");   // ~FISHERMAN
 static const u8 sLangDe_8097[] = _("{B_TRAINER1_NAME_WITH_CLASS} und {B_TRAINER2_NAME_WITH_CLASS} fordern dich heraus!\p");   // sText_TwoTrainersWantToBattle
 static const u8 sLangDe_8098[] = _("Grandiras mit voller Kraft.\nErhöht alle Werte.");   // =Kommo-o attacks with full\nforce. Raises all stats.
-static const u8 sLangDe_8099[] = _("Ur-Supernova");   // ~Genesis Supernova
+static const u8 sLangDe_8099[] = _("Supernova des Ursprungs");   // ~Genesis Supernova
 static const u8 sLangDe_8100[] = _("Lockt 250 Schritte\nlang mehr Pokémon\nan.");   // =Makes Pokémon more\nlikely to appear\nfor 250 steps.
 static const u8 sLangDe_8101[] = _("Im Moment der Entwicklung bekam es einen\nerfrischenden Geschmack, weil sich seine\nZellen dabei spontan verändert haben.");   // gAlcremieMintCreamPokedexText
 static const u8 sLangDe_8102[] = _("Danke!\nIch schicke es an deinen PC zu Hause.");   // gText_ThanksIllSendItHome
@@ -8237,7 +8237,7 @@ static const u8 sLangDe_8233[] = _("Muschelglocke");   // ~Shell Bell
 static const u8 sLangDe_8234[] = _("Seltsames Metall,\ndas bestimmte\nPokémon entwickelt.");   // =A peculiar metal\nthat makes certain\nPokémon evolve.
 static const u8 sLangDe_8235[] = _("Sie ist ziemlich sauer.");   // ~juice. It is quite sour.
 static const u8 sLangDe_8236[] = _("Flapteryx");   // ~Archen
-static const u8 sLangDe_8237[] = _("Insektenwirbel");   // ~Savage Spin-Out
+static const u8 sLangDe_8237[] = _("Wirbelnder Insektenhieb");   // ~Savage Spin-Out
 static const u8 sLangDe_8238[] = _("Onix hat einen Magneten in seinem Gehirn. Er\ndient als Kompass, so dass es beim Graben\nnicht die Orientierung verliert. Wird es\nälter, wird sein Körper runder und glatter.");   // =There is a magnet in its brain that\nprevents an Onix from 
 static const u8 sLangDe_8239[] = _("Beerentüte");   // ~Berry Pouch
 static const u8 sLangDe_8240[] = _("Deine POKéMON sind wieder\nvollständig geheilt.\pViel Erfolg!");   // gText_MonsHealed
@@ -8247,7 +8247,7 @@ static const u8 sLangDe_8243[] = _("Stromspinnen-Pokémon");   // ~EleSpider POK
 static const u8 sLangDe_8244[] = _("Riesenperle");   // ~Big Pearl
 static const u8 sLangDe_8245[] = _("Die Wirkung hängt von der\ngetragenen Beere ab.");   // =The effectiveness varies\nwith the held Berry.
 static const u8 sLangDe_8246[] = _("Weicht Partner-Attacken aus.");   // =Dodges ally's attacks.
-static const u8 sLangDe_8247[] = _("Wassertornado");   // ~Hydro Vortex
+static const u8 sLangDe_8247[] = _("Super-Wassertornado");   // ~Hydro Vortex
 static const u8 sLangDe_8248[] = _("Es weist leichte Ähnlichkeit zu einem\nPokémon auf, das in einer fragwürdigen\nZeitschrift als eine Mischung aus Pilz und\nSaurier beschrieben wurde.");   // =It bears a slight resemblance to a\nPokémon described in a 
 static const u8 sLangDe_8249[] = _("Seegurken-Pokémon");   // ~Sea Cucumber POKéMON
 static const u8 sLangDe_8250[] = _("Nach all der Mühe mit seiner Verkleidung ist\nsein Hals gebrochen. Das Innere ist wohl\nunverletzt, aber es ist trotzdem traurig.");   // gMimikyuBustedPokedexText
@@ -8502,7 +8502,7 @@ static const u8 sLangDe_8498[] = _("{B_SCR_NAME_WITH_PREFIX} aktiviert mit {B_LA
 static const u8 sLangDe_8499[] = _("Pampross");   // ~Mudsdale
 static const u8 sLangDe_8500[] = _("Pyroleonit");   // ~Pyroarite
 static const u8 sLangDe_8501[] = _("Musiknote-Pokémon");   // ~Music Note POKéMON
-static const u8 sLangDe_8502[] = _("Sonnenwalze");   // ~Searing Sunraze Smash
+static const u8 sLangDe_8502[] = _("Schmetternde Sonnenwalze");   // ~Searing Sunraze Smash
 static const u8 sLangDe_8503[] = _("Es überfliegt die Wellenspitzen. Sieht es\ndabei Beute, setzt es seinen langen\nSchnabel ein, um die Beute einzufangen.\nSeine Eier sind im Schnabel gut geschützt.");   // =It skims the tops of waves as it flies.\nWhen it spots prey
 static const u8 sLangDe_8504[] = _("Unterschätze nie ein kleines Pokémon\nmit einem großen Hammer!");   // HalunaPerlendorf_Ritual_Text_ClaraIntro
 static const u8 sLangDe_8505[] = _("Löwenzahn-Pokémon");   // ~Cottonweed POKéMON
@@ -8602,7 +8602,7 @@ static const u8 sLangDe_8598[] = _("Kangamanit");   // ~Kangaskhanite
 static const u8 sLangDe_8599[] = _("Steinhaupt");   // ~Rock Head
 static const u8 sLangDe_8600[] = _("VOLTILAMMs flauschiges, wollenes Fell\nerzeugt durch Reibung statische\nAufladung. Je höher die elektrische Ladung\nwird, desto heller leuchtet seine Glühbirne.");   // =Its fluffy wool rubs together and builds\na static charge. 
 static const u8 sLangDe_8601[] = _("Giftstachel");   // ~Poison Sting
-static const u8 sLangDe_8602[] = _("Knuddelkloppe");   // ~Let's Snuggle Forever
+static const u8 sLangDe_8602[] = _("Herzliche Knuddelkloppe");   // ~Let's Snuggle Forever
 static const u8 sLangDe_8603[] = _("Ein Brief mit\nBlubella-Motiv.");   // =A Bellossom-print\nMail to be held by\na Pokémon.
 static const u8 sLangDe_8604[] = _("Eine Schockwelle, die\nparalysieren kann.");   // =A shock wave attack that\nmay paralyze the foe.
 static const u8 sLangDe_8605[] = _("Es wird mit Einbruch der Nacht aktiv.\nIllumise führt einen Schwarm Volbeat an und\nlässt sie Muster in den Nachthimmel\nzeichnen. Es gibt über 200 Muster.");   // =A nocturnal Pokémon that becomes active\nupon nightfall. It
@@ -9452,7 +9452,7 @@ static const u8 sLangDe_9448[] = _("{STR_VAR_1} trägt bereits\n{STR_VAR_2}."); 
 static const u8 sLangDe_9449[] = _("Gnadenlos besiegt Glutexo seine Gegner mit\nseinen scharfen Klauen. Trifft es auf\nstarke Gegner, wird es wütend und die\nFlamme flackert in einem bläulichen Ton.");   // =Without pity, its sharp claws destroy foes.\nIf it encounte
 static const u8 sLangDe_9450[] = _("Steinhaupt-Pokémon");   // ~Rock Head POKéMON
 static const u8 sLangDe_9451[] = _("Trompeck");   // ~Trumbeak
-static const u8 sLangDe_9452[] = _("Schwarzes Loch");   // ~Black Hole Eclipse
+static const u8 sLangDe_9452[] = _("Schwarzes Loch des Grauens");   // ~Black Hole Eclipse
 static const u8 sLangDe_9453[] = _("Funkelstein");   // ~Dawn Stone
 static const u8 sLangDe_9454[] = _("Spielt den Bösen. Eine Wand\nschwächt physische Angriffe.");   // =Acts bad and puts up a wall\nto weaken physical moves.
 static const u8 sLangDe_9455[] = _("Sein imposantes Bellen klingt so\nmajestätisch, dass sich jeder, der es\nvernimmt, unwillkürlich zu Boden wirft.");   // =Snaps at its foes with fangs cloaked in\nblazing flame. Des
@@ -9539,7 +9539,7 @@ static const u8 sLangDe_9535[] = _("In den Augen von {B_SCR_NAME_WITH_PREFIX2} b
 static const u8 sLangDe_9536[] = _("Im Moment der Entwicklung bekam es einen\nvielschichtigen Geschmack, weil sich seine\nZellen dabei spontan verändert haben.");   // gAlcremieRainbowSwirlPokedexText
 static const u8 sLangDe_9537[] = _("Normal wird zu Elektro.");   // =Normal moves turn Electric.
 static const u8 sLangDe_9538[] = _("Trifft hart und zuerst.\nNur in der ersten Runde.");   // =Hits hard and first.\nOnly works first turn.
-static const u8 sLangDe_9539[] = _("Pika-Projektil");   // ~Catastropika
+static const u8 sLangDe_9539[] = _("Perfektes Pika-Projektil");   // ~Catastropika
 static const u8 sLangDe_9540[] = _("Webarak");   // ~Spinarak
 static const u8 sLangDe_9541[] = _("Lectragon");   // ~Dracozolt
 static const u8 sLangDe_9542[] = _("{STR_VAR_2} nach rechts");   // sText_SniffRight
@@ -10014,7 +10014,7 @@ static const u8 sLangDe_10010[] = _("{B_SCR_NAME_WITH_PREFIX} döst vor sich hin
 static const u8 sLangDe_10011[] = _("Kürbis-Pokémon");   // ~Pumpkin POKéMON
 static const u8 sLangDe_10012[] = _("Mit dem Stein kann\nsich Brigaron\nmega-entwickeln.");   // =This stone enables\nChesnaught to Mega\nEvolve in battle.
 static const u8 sLangDe_10013[] = _("Exotherm-Pokémon");   // ~Radiator POKéMON
-static const u8 sLangDe_10014[] = _("Maxiflamme");   // ~Inferno Overdrive
+static const u8 sLangDe_10014[] = _("Dynamische Maxiflamme");   // ~Inferno Overdrive
 static const u8 sLangDe_10015[] = _("Eisenfels");   // ~Iron Boulder
 static const u8 sLangDe_10016[] = _("Kreuzflamme");   // ~Fusion Flare
 static const u8 sLangDe_10017[] = _("Stollunior");   // ~Aron
@@ -10024,7 +10024,7 @@ static const u8 sLangDe_10020[] = _("Olive-Pokémon");   // ~Olive POKéMON
 static const u8 sLangDe_10021[] = _("Klauenfossil");   // ~Claw Fossil
 static const u8 sLangDe_10022[] = _("{B_ATK_NAME_WITH_PREFIX} kann seine Kraft offenbar nicht einsetzen!");   // STRINGID_PKMNINCAPABLEOFPOWER
 static const u8 sLangDe_10023[] = _("Alter Heller");   // ~Relic Copper
-static const u8 sLangDe_10024[] = _("Sternenstoß");   // ~Twinkle Tackle
+static const u8 sLangDe_10024[] = _("Entzückender Sternenstoß");   // ~Twinkle Tackle
 static const u8 sLangDe_10025[] = _("Finsterball");   // ~Dusk Ball
 static const u8 sLangDe_10026[] = _("Alola bietet ihm den besten Lebensraum. Die\nEinheimischen sind stolz auf sein Aussehen\nund sagen, so sollte ein Kokowei aussehen.");   // =Alola is the best environment for\nthis Pokémon. Local peop
 static const u8 sLangDe_10027[] = _("Immun gegen Boden-Attacken.");   // =Not hit by Ground attacks.
@@ -10403,7 +10403,7 @@ static const u8 sLangDe_10399[] = _("Magiespiegel");   // ~Magic Bounce
 static const u8 sLangDe_10400[] = _("Sternensturm");   // ~Meteor Assault
 static const u8 sLangDe_10401[] = _("Es webt seinen Umhang aus Sand, Schlamm\nund Seide. Wind und Regen zerstören diesen\nErdumhang, daher versteckt es sich in\nHöhlen und Ähnlichem.");   // =It weaves a cloak together with sand, mud,\nand silk it spi
 static const u8 sLangDe_10402[] = _("Der KAMPFBAUM steht nur dem CHAMPION\ndes HALUNA-ARCHIPELS offen.\pKomm wieder, wenn du den Titel trägst!");   // HalunaTree_Text_GuideClosed
-static const u8 sLangDe_10403[] = _("Säureregen");   // ~Acid Downpour
+static const u8 sLangDe_10403[] = _("Vernichtender Säureregen");   // ~Acid Downpour
 static const u8 sLangDe_10404[] = _("Wenn es sich mit Müll vollstopft, rülpst es\ngiftige Gase. Wer diese unabsichtlich\neinatmet, muss sofort ins Krankenhaus.");   // =It gorges on trash until its stomach\nis full. Then it belc
 static const u8 sLangDe_10405[] = _("Zeitenlärm");   // ~Roar of Time
 static const u8 sLangDe_10406[] = _("Schwächt eine\nsehr effektive\nGeist-Attacke.");   // =Weakens one\nsupereffective\nGhost-type move.
@@ -10418,7 +10418,7 @@ static const u8 sLangDe_10414[] = _("Ein Angriff über 5 Runden\nmit steigender 
 static const u8 sLangDe_10415[] = _("Füllt KP auf. Im Sandsturm\nmehr KP.");   // =Restores the user's HP.\nMore HP in a sandstorm.
 static const u8 sLangDe_10416[] = _("Je schwerer als der Gegner,\ndesto stärker.");   // =Greater power the more the\nuser outweighs the foe.
 static const u8 sLangDe_10417[] = _("Dank der Wissenschaft konnte Anorith aus\neinem Fossil wiederhergestellt werden. Es\nschwimmt, indem es seine acht Flügel, die\nsich dem Meer angepasst haben, bewegt.");   // =It was resurrected from a fossil using the\npower of scienc
-static const u8 sLangDe_10418[] = _("Tausend-Donner");   // ~10,000,000 Volt Thunderbolt
+static const u8 sLangDe_10418[] = _("Tausendfacher Donnerblitz");   // ~10,000,000 Volt Thunderbolt
 static const u8 sLangDe_10419[] = _("Wechselt jede Runde die Form.");   // =Changes form every turn.
 static const u8 sLangDe_10420[] = _("Kanon");   // ~Round
 static const u8 sLangDe_10421[] = _("Schlagbefehl");   // ~Attack Order

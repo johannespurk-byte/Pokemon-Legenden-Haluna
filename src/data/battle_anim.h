@@ -1432,6 +1432,7 @@ const struct BattleAnimation gBattleAnimTable[ANIM_TAG_COUNT] =
     BATTLE_ANIMATION(ANIM_TAG_TATSUGIRI_CURLY, gBattleAnimSpriteGfx_TatsugiriCurly, 0x200, gBattleAnimSpritePal_TatsugiriCurly),
     BATTLE_ANIMATION(ANIM_TAG_TATSUGIRI_DROOPY, gBattleAnimSpriteGfx_TatsugiriDroopy, 0x200, gBattleAnimSpritePal_TatsugiriDroopy),
     BATTLE_ANIMATION(ANIM_TAG_TATSUGIRI_STRETCHY, gBattleAnimSpriteGfx_TatsugiriStretchy, 0x200, gBattleAnimSpritePal_TatsugiriStretchy),
+    BATTLE_ANIMATION(ANIM_TAG_ISLAND_POWER_SYMBOL, gBattleAnimSpriteGfx_IslandPowerSymbol, 0x800, gBattleAnimSpritePal_IslandPowerSymbol),   // Haluna
 };
 
 const struct BattleAnimBackground gBattleAnimBackgroundTable[] =
@@ -1494,6 +1495,7 @@ const struct BattleAnimBackground gBattleAnimBackgroundTable[] =
     [BG_HYPERSPACE_FURY]           = {gBattleAnimBgImage_Psychic,                 gBattleAnimBgPalette_HyperspaceFury,          gBattleAnimBgTilemap_Psychic},
     [BG_BOLT_STRIKE]               = {gBattleAnimBgImage_BoltStrike,              gBattleAnimBgPalette_BoltStrike,              gBattleAnimBgTilemap_BoltStrike},
     [BG_ZMOVE_ACTIVATE]            = {gBattleAnimBgImage_ZMoveActivate,           gBattleAnimBgPalette_ZMoveActivate,           gBattleAnimBgTilemap_ZMoveActivate},
+    [BG_ISLAND_POWER]              = {gBattleAnimBgImage_IslandPower,             gBattleAnimBgPalette_IslandPower,             gBattleAnimBgTilemap_IslandPower},
     [BG_TECTONIC_RAGE]             = {gBattleAnimBgImage_InAir,                   gBattleAnimBgPalette_TectonicRage,            gBattleAnimBgTilemap_InAir},
     [BG_ROCK_FIELD_DAY]            = {gBattleAnimBgImage_RockField,               gBattleAnimBgPalette_RockDay,                 gBattleAnimBgTilemap_RockField},
     [BG_ROCK_FIELD_AFTERNOON]      = {gBattleAnimBgImage_RockField,               gBattleAnimBgPalette_RockAfternoon,           gBattleAnimBgTilemap_RockField},

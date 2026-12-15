@@ -28970,11 +28970,31 @@ gBattleAnimGeneral_ZMoveActivate::
 	waitbgfadein
 	createvisualtask AnimTask_StartSlidingBg, 5, 0, 0, 0, -1
 	playsewithpan SE_M_SOLAR_BEAM, SOUND_PAN_ATTACKER
-	blend_color_cycle selector=F_PAL_ATTACKER, delay=0, num_blends=6, initial_blend_y=0, target_blend_y=11, color=RGB(31, 14, 18)
+	blend_color_cycle selector=F_PAL_ATTACKER, delay=0, num_blends=6, initial_blend_y=0, target_blend_y=11, color=RGB(28, 21, 29)
 	call ZMoveBuffEffect
 	call ZMoveBuffEffect
 	call ZMoveBuffEffect
 	createsprite gZMoveSymbolSpriteTemplate, ANIM_ATTACKER, 41, 0, 0, 0, 0
+	call ZMoveBuffEffect
+	call ZMoveBuffEffect
+	waitforvisualfinish
+	call UnsetBackground
+	blendoff
+	clearmonbg ANIM_ATTACKER
+	end
+
+gBattleAnimGeneral_IslandPowerActivate::   @ Haluna: sunset over the sea and a hibiscus blossom
+	monbg ANIM_ATTACKER
+	setalpha 12, 8
+	fadetobg BG_ISLAND_POWER
+	waitbgfadein
+	createvisualtask AnimTask_StartSlidingBg, 5, 0, 0, 0, -1
+	playsewithpan SE_M_SOLAR_BEAM, SOUND_PAN_ATTACKER
+	blend_color_cycle selector=F_PAL_ATTACKER, delay=0, num_blends=6, initial_blend_y=0, target_blend_y=11, color=RGB(31, 14, 18)
+	call ZMoveBuffEffect
+	call ZMoveBuffEffect
+	call ZMoveBuffEffect
+	createsprite gIslandPowerSymbolSpriteTemplate, ANIM_ATTACKER, 41, 0, 0, 0, 0
 	call ZMoveBuffEffect
 	call ZMoveBuffEffect
 	waitforvisualfinish

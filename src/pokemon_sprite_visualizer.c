@@ -406,6 +406,7 @@ const u8 gMoveBackgroundNames[BG_COUNT][MOVE_BACKGROUND_NAME_LENGTH] =
     [BG_HYPERSPACE_FURY]           = _("Hyperspace Fury"),
     [BG_BOLT_STRIKE]               = _("Bolt Strike"),
     [BG_ZMOVE_ACTIVATE]            = _("Z-Move Activate"),
+    [BG_ISLAND_POWER]              = _("Island Power"),
     [BG_TECTONIC_RAGE]             = _("Tectonic Rage"),
     [BG_ROCK_FIELD_DAY]            = _("Rock Field - Day"),
     [BG_ROCK_FIELD_AFTERNOON]      = _("Rock Field - Afternoon"),
