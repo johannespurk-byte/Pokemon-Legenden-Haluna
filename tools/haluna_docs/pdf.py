@@ -30,9 +30,13 @@ body { font: 10.2pt/1.5 'Segoe UI', 'Noto Sans', sans-serif; color: #1d2b33; mar
 .toc { break-after: page; columns: 2; column-gap: 10mm; }
 .toc h2 { column-span: all; margin-top: 0; }
 .toc a { color: #1d2b33; text-decoration: none; display: block; padding: 0.6mm 0; break-inside: avoid; }
+.toc a.l2 { font-weight: 700; color: #0f5f78; margin-top: 2.2mm; break-after: avoid; }
 .toc a.l3 { padding-left: 5mm; color: #54707c; font-size: 9.2pt; }
-h2 { font-size: 17pt; line-height: 1.25; color: #0f5f78; border-bottom: 0.6mm solid #ff8a70; padding-bottom: 1mm; margin: 9mm 0 3mm; break-after: avoid; }
-h3 { font-size: 12.5pt; color: #0f5f78; margin: 6mm 0 2mm; break-after: avoid; }
+h2 { break-before: page; font-size: 21pt; line-height: 1.25; color: #fff; background: #0f5f78; border-left: 3mm solid #ff8a70;
+     border-radius: 1.5mm; padding: 5mm 6mm; margin: 0 0 3mm; break-after: avoid; print-color-adjust: exact; }
+h2 + p { font-size: 11pt; color: #54707c; margin-bottom: 6mm; }
+h3 { font-size: 16pt; line-height: 1.25; color: #0f5f78; border-bottom: 0.6mm solid #ff8a70; padding-bottom: 1mm; margin: 9mm 0 3mm; break-after: avoid; }
+h4 { font-size: 12.5pt; color: #0f5f78; margin: 6mm 0 2mm; break-after: avoid; }
 p { margin: 2mm 0; } ul { margin: 1.5mm 0; padding-left: 5.5mm; } li { margin: 0.7mm 0; }
 figure { margin: 4mm auto; text-align: center; break-inside: avoid; }
 figure img { max-width: 100%; max-height: 165mm; border-radius: 1.5mm; }
@@ -138,7 +142,8 @@ def convert(md, folder):
     flush()
     close()
     body = re.sub(r"<li><p>(.*?)</p>", r"<li>\1", "".join(out), flags=re.S)
-    index = "".join(f'<a class="l{level}" href="#s{n + 1}">{inline(t)}</a>' for n, (level, t) in enumerate(toc))
+    # contents: the parts (##) and their sections (###); the subsections (####) only in the text
+    index = "".join(f'<a class="l{level}" href="#s{n + 1}">{inline(t)}</a>' for n, (level, t) in enumerate(toc) if level <= 3)
     return (f'<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><title>{html.escape(title)}</title>'
             f'<style>{CSS}</style></head><body><div class="cover">{cover}<h1>{inline(title)}</h1><p>Dokumentation zum Spiel</p></div>'
             f'<div class="toc"><h2>Inhalt</h2>{index}</div>{body}</body></html>')

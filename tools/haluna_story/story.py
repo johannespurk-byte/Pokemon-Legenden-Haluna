@@ -177,7 +177,8 @@ OBJECTS = {
             "FLAG_HALUNA_MARINA_2", "LOCALID_HALUNA_HIDEOUT_MARINA"),
     ],
     "MAP_HALUNA_SALZHOEHLE_KRISTALLKAMMER": [
-        obj("OBJ_EVENT_GFX_AQUA_MEMBER_M", 12, 4, "MOVEMENT_TYPE_LOOK_AROUND", "HalunaStory_Hideout_Grunt3",
+        # not below the ladder: walking up to a player who just came down, he would close the only way out
+        obj("OBJ_EVENT_GFX_AQUA_MEMBER_M", 10, 4, "MOVEMENT_TYPE_LOOK_AROUND", "HalunaStory_Hideout_Grunt3",
             "FLAG_HALUNA_HIDEOUT_DONE", "LOCALID_HALUNA_HIDEOUT_GRUNT_3", trainer=True, sight=3),
         obj("OBJ_EVENT_GFX_ARCHIE", 11, 16, "MOVEMENT_TYPE_FACE_UP", "HalunaStory_Hideout_Grauwal",
             "FLAG_HALUNA_HIDEOUT_DONE", "LOCALID_HALUNA_HIDEOUT_GRAUWAL"),
