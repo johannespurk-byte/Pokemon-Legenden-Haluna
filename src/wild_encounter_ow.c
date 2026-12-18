@@ -319,6 +319,13 @@ void UpdateOverworldWildEncounter(void)
     struct ObjectEvent *owe = &gObjectEvents[objectEventId];
     if (ShouldDespawnGeneratedForNewOWE(owe))
         RemoveObjectEvent(owe);
+    // Haluna: rooms full of people (Kristallkammer) have no free object slot left; then no wild Pokemon
+    // appears instead of the assert screen below
+    if (GetFirstInactiveObjectEventId() >= OBJECT_EVENTS_COUNT)
+    {
+        SetMinimumOWESpawnTimer();
+        return;
+    }
     objectEventId = SpawnSpecialObjectEvent(&objectEventTemplate);
 
     assertf(objectEventId < OBJECT_EVENTS_COUNT, "could not spawn generated overworld encounter. too many object events exist")
