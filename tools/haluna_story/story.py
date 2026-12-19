@@ -827,6 +827,8 @@ HalunaStory_Sternhafen_Text_JonahAfter:
 @ ---------------------------------------------------------------- Kapitel 6: Himmelspfad
 HalunaStory_Himmelspfad_Jonah::
 	lockall
+	@ started by stepping on a tile, not by talking: the trainer battle reveals VAR_LAST_TALKED
+	setvar VAR_LAST_TALKED, LOCALID_HALUNA_HIMMELSPFAD_JONAH
 	applymovement LOCALID_HALUNA_HIMMELSPFAD_JONAH, Common_Movement_FacePlayer
 	waitmovement 0
 	msgbox HalunaStory_Himmelspfad_Text_JonahChallenge, MSGBOX_DEFAULT
