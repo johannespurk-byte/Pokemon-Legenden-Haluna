@@ -23,6 +23,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import gimmicks   # noqa: E402
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "haluna_ui"))
+import island_shops   # noqa: E402  (the outside of the Pokemon Centers and Marts)
 import island_arenas   # noqa: E402  (own layouts and places for the arenas)
 import ritual_sites   # noqa: E402  (the trials with the totem Pokemon, out on the islands)
 
@@ -85,7 +86,9 @@ SIGN = DEW[10][10]
 HOUSE_SMALL = cut(DEW, 7, 5, 4, 4)    # door at local (1, 3)
 HOUSE_SMALL_2 = cut(DEW, 16, 11, 4, 4)
 HALL = cut(DEW, 1, 0, 5, 4)           # door at local (2, 3)
-POKECENTER = cut(DEW, 1, 7, 4, 4)     # door at local (1, 3)
+# Pokemon Centers and Marts: tools/haluna_ui/island_shops.py, door at local (1, 3)
+CENTER_GRASS, CENTER_SAND = island_shops.center(), island_shops.center(sand=True)
+MART_GRASS, MART_SAND = island_shops.mart(), island_shops.mart(sand=True)
 
 
 # Island huts drawn by tools/haluna_ui/island_huts.py into gTileset_Dewford (metatiles 379..450).
@@ -199,8 +202,6 @@ POND = [[typ(0x188), typ(0x189), typ(0x18A)],
 
 
 OLD = read_layout("OldaleTown", 20, 20)
-MART = cut(OLD, 13, 3, 4, 4)          # door at local (1, 3)
-MART[0][3] = typ(0x02B)               # Oldale has a tree overlapping the roof corner
 FLOWERS = typ(0x004)
 # dirt path on grass (3x3)
 DIRT_PATCH = [[typ(0x1D0), typ(0x1D1), typ(0x1D2)],
@@ -230,15 +231,11 @@ ASH_CLIFF = typ(0x269)
 ASH_PATH = [[typ(0x2E8), typ(0x2E9), typ(0x2EA)],
             [typ(0x2F0), typ(0x2F1), typ(0x2F2)],
             [typ(0x2F8), typ(0x2F9), typ(0x2FA)]]
-ASH_PC = cut(FAL, 13, 4, 4, 4)         # door at local (1, 3)
-ASH_MART = cut(FAL, 14, 12, 4, 4)      # door at local (1, 3)
 ASH_HOUSE = cut(FAL, 0, 3, 4, 4)       # door at local (1, 3)
 ASH_HOUSE_CHIMNEY = cut(FAL, 5, 13, 4, 5)   # door at local (1, 4)
 
 
 LAV = read_layout("LavaridgeTown", 20, 20)
-LAV_PC = cut(LAV, 8, 3, 4, 4)          # door at local (1, 3)
-LAV_MART = cut(LAV, 14, 2, 4, 4)       # door at local (1, 3)
 LAV_HOUSE_A = cut(LAV, 11, 12, 4, 4)   # door at local (1, 3)
 LAV_HOUSE_B = cut(LAV, 15, 12, 4, 4)   # door at local (1, 3)
 HOT_SPRING = cut(LAV, 2, 2, 6, 8)      # steaming pool with its sandy bank
@@ -247,8 +244,6 @@ HOT_SPRING = cut(LAV, 2, 2, 6, 8)      # steaming pool with its sandy bank
 # --- Nebelwaldinsel pieces (gTileset_General + gTileset_Fortree: jungle) ---
 FOR = read_layout("FortreeCity", 40, 20)
 R119 = read_layout("Route119", 40, 140)
-JUNGLE_PC = cut(FOR, 4, 3, 4, 4)          # door at local (1, 3)
-JUNGLE_MART = cut(FOR, 3, 11, 4, 4)       # door at local (1, 3)
 TREEHOUSE_A = cut(FOR, 8, 1, 5, 6)        # door at local (2, 2), ladder below it
 TREEHOUSE_B = cut(FOR, 23, 1, 5, 6)       # door at local (2, 2)
 WATERFALL = cut(R119, 15, 20, 7, 13)      # river on the cliff, the falls and the pool below
@@ -270,8 +265,6 @@ def jungle(x, y):
 MAU = read_layout("MauvilleCity", 40, 20)
 DESERT_SAND = typ(0x251)                  # deep desert sand (encounters)
 DESERT_ROCK = typ(0x071)                  # rocky plateau (blocks movement)
-DESERT_PC = cut(MAU, 21, 2, 4, 4)         # door at local (1, 3)
-DESERT_MART = cut(MAU, 22, 11, 4, 4)      # door at local (1, 3)
 DESERT_HOUSE_A = cut(MAU, 18, 11, 4, 4)   # door at local (1, 3)
 DESERT_HOUSE_B = cut(MAU, 31, 11, 4, 4)   # door at local (1, 3)
 
@@ -375,7 +368,7 @@ def muschelbucht():
     c.stamp(4, 4, HUT_A)              # Spielerhaus      door (5, 7)
     c.stamp(17, 4, HUT_B)             # Nachbarhaus      door (18, 7)
     c.stamp(10, 8, LONGHOUSE_A)       # Strand-Labor     door (12, 11)
-    c.stamp(3, 10, POKECENTER)        # Pokemon-Center   door (4, 13)
+    c.stamp(3, 10, CENTER_SAND)        # Pokemon-Center   door (4, 13)
     c.set(9, 6, SIGN)                 # Ortsschild
     c.set(15, 11, SIGN)               # Laborschild
     # beach decoration
@@ -577,8 +570,8 @@ def palmenhain():
     c.rect(1, 1, W - 2, 12, GRASS)
     c.rect(0, 7, 1, 6, GRASS)                     # west entrance from Route 1 (y 7-12)
     # buildings along the north
-    c.stamp(3, 1, POKECENTER)                     # door (4, 4)
-    c.stamp(8, 1, MART)                           # door (9, 4)
+    c.stamp(3, 1, CENTER_GRASS)                     # door (4, 4)
+    c.stamp(8, 1, MART_GRASS)                           # door (9, 4)
     c.stamp(14, 1, HUT_B)                         # door (15, 4)
     c.stamp(20, 1, GYM_BUILDING)                  # Arena, door (23, 5)
     # dirt path from the entrance across the village
@@ -1534,9 +1527,12 @@ def aschental():
     # ash road from the harbour side to Route 3 in the east (y 8-10)
     patch(c, -1, 8, W + 2, 3, ASH_PATH)
     patch(c, 14, 11, 3, 3, ASH_PATH, open_bottom=True)
+    # a sandy yard around the Center and the Mart (the map seams would turn the ash here into stripes)
+    c.rect(2, 3, 10, 5, SAND)
+    c.rect(2, 11, 6, 3, SAND)
     # buildings
-    c.stamp(3, 4, ASH_PC)                       # door (4, 7)
-    c.stamp(8, 4, ASH_MART)                     # door (9, 7)
+    c.stamp(3, 4, CENTER_SAND)                       # door (4, 7)
+    c.stamp(8, 4, MART_SAND)                     # door (9, 7)
     c.stamp(17, 4, ASH_HOUSE)                   # door (18, 7)
     c.stamp(22, 3, ASH_HOUSE_CHIMNEY)           # door (23, 7)
     c.stamp(12, 2, ASH_ARENA)                   # Arena in front of the slope, door (14, 6)
@@ -1769,8 +1765,8 @@ def thermalstadt():
              | cells_rect(5, 6, 3, 7) | cells_rect(18, 18, 7, 3))
     autotile(c, roads, SAND_PATCH)
     # buildings
-    c.stamp(4, 2, LAV_PC)                       # door (5, 5)
-    c.stamp(10, 2, LAV_MART)                    # door (11, 5)
+    c.stamp(4, 2, CENTER_GRASS)                       # door (5, 5)
+    c.stamp(10, 2, MART_GRASS)                    # door (11, 5)
     c.stamp(24, 2, LAV_HOUSE_A)                 # door (25, 5)
     c.stamp(3, 16, LAV_HOUSE_B)                 # door (4, 19)
     c.stamp(16, 2, HOT_SPRING)                  # the famous hot springs
@@ -1952,8 +1948,8 @@ def fallhoehe():
     roads = cells_rect(0, 18, 26, 3) | cells_rect(9, 9, 3, 9)
     autotile(c, roads, SAND_PATCH)
     # buildings
-    c.stamp(2, 10, JUNGLE_PC)                  # door (3, 13)
-    c.stamp(2, 19, JUNGLE_MART)                # door (3, 22) - below the road
+    c.stamp(2, 10, CENTER_GRASS)                  # door (3, 13)
+    c.stamp(2, 19, MART_GRASS)                # door (3, 22) - below the road
     c.stamp(13, 10, TREEHOUSE_A)               # door (15, 12)
     c.stamp(26, 16, TREEHOUSE_B)               # door (28, 18)
     c.stamp(18, 13, FOR_GYM)                   # Arena, door (21, 17)
@@ -2129,7 +2125,7 @@ def lianendorf():
     c.stamp(10, 4, TREEHOUSE_A)                # door (12, 6)
     c.stamp(20, 3, TREEHOUSE_B)                # door (22, 5)
     c.stamp(21, 13, TREEHOUSE_A)               # door (23, 15)
-    c.stamp(9, 14, JUNGLE_PC)                  # door (10, 17)
+    c.stamp(9, 14, CENTER_GRASS)                  # door (10, 17)
     c.stamp(28, 7, FOR_GYM)                    # Arena, door (31, 11)
     c.set(5, 12, SIGN)
     # beach and the sea in the south (Route 6 leaves to the west)
@@ -2293,8 +2289,8 @@ def duenenposten():
     for x, y in ((12, 8), (20, 8), (12, 14), (20, 14)):
         c.set(x, y, forest(x, y))
     # buildings
-    c.stamp(2, 3, DESERT_PC)                    # door (3, 6)
-    c.stamp(7, 3, DESERT_MART)                  # door (8, 6)
+    c.stamp(2, 3, CENTER_GRASS)                    # door (3, 6)
+    c.stamp(7, 3, MART_GRASS)                  # door (8, 6)
     c.stamp(22, 3, DESERT_HOUSE_A)              # door (23, 6)
     c.stamp(25, 9, DESERT_HOUSE_B)              # door (26, 12)
     c.stamp(12, 3, MAU_GYM)                     # Arena, door (15, 7)
@@ -2476,8 +2472,6 @@ QUAY = [[SLA_T[0x255], SLA_T[0x245], SLA_T[0x24D]],
 COBBLE = [[SLA_T[0x208], SLA_T[0x209], SLA_T[0x20A]],
           [SLA_T[0x210], SLA_T[0x211], SLA_T[0x212]],
           [SLA_T[0x218], SLA_T[0x219], SLA_T[0x21A]]]
-HARBOR_PC = cut(SLA, 18, 16, 4, 4)       # door at local (1, 3)
-HARBOR_MART = cut(SLA, 12, 23, 4, 4)     # door at local (1, 3)
 HARBOR_HOUSE = cut(SLA, 4, 16, 4, 4)     # door at local (1, 3)
 HARBOR_BIG_HOUSE = cut(SLA, 2, 22, 5, 5)  # door at local (2, 4)
 HARBOR_HALL = cut(SLA, 24, 32, 8, 7)     # warehouse, door at local (2, 6)
@@ -2574,8 +2568,8 @@ def sternhafen():
     c.stamp(19, 15, MARKET_TENT)
     c.stamp(19, 18, MARKET_TENT)
     # buildings
-    c.stamp(8, 18, HARBOR_PC)                # door (9, 21)
-    c.stamp(13, 18, HARBOR_MART)             # door (14, 21)
+    c.stamp(8, 18, CENTER_GRASS)                # door (9, 21)
+    c.stamp(13, 18, MART_GRASS)             # door (14, 21)
     c.stamp(24, 15, HARBOR_HALL)             # door (26, 21)
     c.stamp(9, 26, HARBOR_BIG_HOUSE)         # door (11, 30)
     c.stamp(15, 27, HARBOR_HOUSE)            # door (16, 30)
@@ -3090,7 +3084,6 @@ HalunaHimmelspfad_Text_Expert:
 EG = read_layout("EverGrandeCity", 40, 80)
 LEAGUE_HALL = cut(EG, 13, 0, 11, 10)        # league building with its forecourt, door at local (5, 5)
 LEAGUE_ARCH = cut(EG, 15, 11, 6, 3)         # stone arch over the path
-LEAGUE_PC = cut(EG, 26, 45, 4, 4)           # door at local (1, 3)
 
 
 def gipfelliga():
@@ -3118,7 +3111,7 @@ def gipfelliga():
         c.set(x, y, E[0x23D])
     c.stamp(11, 0, LEAGUE_HALL)               # door (16, 5)
     c.stamp(14, 15, LEAGUE_ARCH)
-    c.stamp(21, 18, LEAGUE_PC)                # door (22, 21)
+    c.stamp(21, 18, CENTER_GRASS)                # door (22, 21)
     c.set(14, 25, SIGN)
     border = [[ROCK, ROCK], [ROCK, ROCK]]
 
@@ -3278,7 +3271,7 @@ def perlendorf():
     c.rect(0, 5, 2, 15, tree)
     c.rect(W - 2, 5, 2, 15, tree)
     c.stamp(3, 5, CAVE_ROCK)                  # Mondgrotte, door (11, 9)
-    c.stamp(16, 6, POKECENTER)                # door (17, 9)
+    c.stamp(16, 6, CENTER_SAND)                # door (17, 9)
     c.stamp(21, 6, HUT_A)                     # door (22, 9)
     c.stamp(3, 12, LONGHOUSE_B)               # Perlenhalle, door (5, 15)
     c.stamp(9, 12, HUT_A)                     # door (10, 15)
@@ -3562,8 +3555,6 @@ HalunaMondgrotte_Text_HexManiac:
 # Zusatzinsel Blueteninsel: Bluetenhain - Dorf zwischen Blumenwiesen
 # --------------------------------------------------------------------------
 PB = read_layout("PetalburgCity", 30, 30)
-FLOWER_PC = cut(PB, 19, 13, 4, 4)         # door at local (1, 3)
-FLOWER_MART = MART                         # Oldale's mart, same tileset; door at local (1, 3)
 FLOWER_HOUSE_A = cut(PB, 9, 16, 4, 4)     # door at local (1, 3)
 FLOWER_HOUSE_B = cut(PB, 19, 21, 4, 4)    # door at local (1, 3)
 
@@ -3578,8 +3569,8 @@ def bluetenhain():
     paths = (cells_rect(14, 2, 2, 23) | cells_rect(4, 12, 24, 2) | cells_rect(4, 19, 24, 2)
              | cells_rect(10, 11, 1, 1) | cells_rect(19, 11, 1, 1))
     autotile(c, paths, SAND_PATCH)
-    c.stamp(9, 8, FLOWER_PC)              # door (10, 11)
-    c.stamp(18, 8, FLOWER_MART)           # door (19, 11)
+    c.stamp(9, 8, CENTER_GRASS)              # door (10, 11)
+    c.stamp(18, 8, MART_GRASS)           # door (19, 11)
     c.stamp(5, 15, FLOWER_HOUSE_A)        # door (6, 18)
     c.stamp(22, 15, FLOWER_HOUSE_B)       # door (23, 18)
     # pond in the north-west, flower beds and the big blossom meadows (tall grass)
@@ -5714,12 +5705,12 @@ def sternenatoll():
     c.rect(0, 2, 2, 15, forest)
     c.rect(W - 2, 2, 2, 15, forest)
     c.rect(2, 2, W - 4, 15, GRASS)          # grassy inside of the atoll, sandy beach only in the south
-    c.stamp(4, 3, POKECENTER)               # door (5, 6)
-    c.stamp(9, 3, MART)                     # door (10, 6)
-    c.stamp(20, 3, HUT_B)                   # door (21, 6)
+    c.stamp(4, 3, CENTER_GRASS)               # door (5, 6)
+    c.stamp(9, 3, MART_GRASS)                     # door (10, 6)
+    c.stamp(20, 6, HUT_B)                   # door (21, 9), below the strip seen from the Urzeitwald
     # a lagoon in the middle of the atoll
     patch(c, 10, 9, 10, 5, POND)
-    for x, y in ((4, 10), (24, 10), (7, 14), (23, 14), (16, 7), (6, 9), (22, 9)):
+    for x, y in ((4, 10), (24, 10), (7, 14), (23, 14), (16, 7), (6, 9), (26, 8)):
         c.set(x, y, FLOWERS)
     for x, y in ((2, 16), (26, 16)):
         c.set(x, y, BOULDER)
@@ -5747,7 +5738,7 @@ def sternenatoll():
         connections=[{"map": "MAP_HALUNA_URZEITWALD", "offset": 0, "direction": "up"}],
         warps=[door(5, 6, "MAP_HALUNA_STERNENATOLL_POKEMON_CENTER_1F"),
                door(10, 6, "MAP_HALUNA_STERNENATOLL_MART"),
-               door(21, 6, "MAP_HALUNA_STERNENATOLL_HOUSE1")],
+               door(21, 9, "MAP_HALUNA_STERNENATOLL_HOUSE1")],
         scripts=STERNENATOLL_SCRIPTS,
     )
 
