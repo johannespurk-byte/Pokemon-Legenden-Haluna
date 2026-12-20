@@ -41,6 +41,7 @@
 // Only maps in the following map groups have their encounters considered for the area screen
 #define MAP_GROUP_TOWNS_AND_ROUTES MAP_GROUP(MAP_PETALBURG_CITY)
 #define MAP_GROUP_TOWNS_AND_ROUTES_FRLG MAP_GROUP(MAP_PALLET_TOWN)
+#define MAP_GROUP_HALUNA MAP_GROUP(MAP_HALUNA_ROUTE_1)
 #define MAP_GROUP_DUNGEONS MAP_GROUP(MAP_METEOR_FALLS_1F_1R)
 #define MAP_GROUP_DUNGEONS_FRLG MAP_GROUP(MAP_VIRIDIAN_FOREST)
 #define MAP_GROUP_SPECIAL_AREA MAP_GROUP(MAP_SAFARI_ZONE_NORTHWEST)
@@ -286,8 +287,30 @@ static bool8 DrawAreaGlow(void)
     return TRUE;
 }
 
+// Haluna: an empty table falls back to another time of day, like in GetTimeOfDayForEncounters
+static struct WildEncounterTypes GetAreaEncounters(u32 headerId)
+{
+    struct WildEncounterTypes types = gWildMonHeaders[headerId].encounterTypes[gAreaTimeOfDay];
+
+    if (OW_TIME_OF_DAY_ENCOUNTERS && !OW_TIME_OF_DAY_DISABLE_FALLBACK)
+    {
+        const struct WildEncounterTypes *fallback = &gWildMonHeaders[headerId].encounterTypes[OW_TIME_OF_DAY_FALLBACK];
+
+        if (types.landMonsInfo == NULL)
+            types.landMonsInfo = fallback->landMonsInfo;
+        if (types.waterMonsInfo == NULL)
+            types.waterMonsInfo = fallback->waterMonsInfo;
+        if (types.rockSmashMonsInfo == NULL)
+            types.rockSmashMonsInfo = fallback->rockSmashMonsInfo;
+        if (types.fishingMonsInfo == NULL)
+            types.fishingMonsInfo = fallback->fishingMonsInfo;
+    }
+    return types;
+}
+
 static void FindMapsWithMon(enum Species species)
 {
+    struct WildEncounterTypes encounters;
     enum RegionMapType currentRegionMapType;
     u16 i;
     struct Roamer *roamer;
@@ -341,12 +364,14 @@ static void FindMapsWithMon(enum Species species)
         if (GetRegionMapType(headerSectionId) != currentRegionMapType)
             continue;
 
-        if (MapHasSpecies(&gWildMonHeaders[i].encounterTypes[gAreaTimeOfDay], headerSectionId, species))
+        encounters = GetAreaEncounters(i);
+        if (MapHasSpecies(&encounters, headerSectionId, species))
         {
             switch (gWildMonHeaders[i].mapGroup)
             {
             case MAP_GROUP_TOWNS_AND_ROUTES:
             case MAP_GROUP_TOWNS_AND_ROUTES_FRLG:
+            case MAP_GROUP_HALUNA:
                 SetAreaHasMon(gWildMonHeaders[i].mapGroup, gWildMonHeaders[i].mapNum);
                 break;
             case MAP_GROUP_DUNGEONS:

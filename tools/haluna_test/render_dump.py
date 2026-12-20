@@ -2,7 +2,7 @@
 """
 Render the screen dumps of a headless test log (tools/haluna_test/screendump.h) to PNGs.
 
-Supports what the Haluna screens use: video mode 0, four text backgrounds (4bpp and 8bpp,
+Supports what the Haluna screens use: video modes 0-2, text and affine backgrounds (4bpp and 8bpp,
 all screen sizes, scrolling), sprites in 1D mapping (normal and affine, 4bpp and 8bpp) and
 priorities. Blending and windows are ignored.
 
@@ -54,6 +54,25 @@ def tile_pixel(vram, base, tile, x, y, bpp8):
     return (v >> 4) if x & 1 else (v & 15)
 
 
+def affine_bg(d, bg, put):
+    io, pal, vram = d["io"], d["pal"], d["vram"]
+    s16 = lambda o: (u16(io, o) ^ 0x8000) - 0x8000
+    s28 = lambda o: (((u16(io, o) | u16(io, o + 2) << 16) & 0xFFFFFFF) ^ 0x8000000) - 0x8000000
+    cnt, r = u16(io, 8 + bg * 2), 0x20 + (bg - 2) * 0x10
+    pa, pb, pc, pd, rx, ry = s16(r), s16(r + 2), s16(r + 4), s16(r + 6), s28(r + 8), s28(r + 12)
+    char, screen, n = ((cnt >> 2) & 3) * 0x4000, ((cnt >> 8) & 31) * 0x800, 128 << (cnt >> 14)
+    for y in range(H):
+        for x in range(W):
+            sx, sy = (rx + pa * x + pb * y) >> 8, (ry + pc * x + pd * y) >> 8
+            if cnt & 0x2000:
+                sx, sy = sx % n, sy % n
+            elif not (0 <= sx < n and 0 <= sy < n):
+                continue
+            v = vram[char + vram[screen + sy // 8 * (n // 8) + sx // 8] * 64 + sy % 8 * 8 + sx % 8]
+            if v:
+                put(x, y, (cnt & 3) * 2 + 1 - 0.01 * (3 - bg), color(pal, v))
+
+
 def render(d):
     io, pal, oam, vram = d["io"], d["pal"], d["oam"], d["vram"]
     reg = lambda off: u16(io, off)
@@ -71,6 +90,12 @@ def render(d):
     # backgrounds, drawn from highest bg number so ties go to the lower number
     for bg in (3, 2, 1, 0):
         if not dispcnt & (0x100 << bg):
+            continue
+        mode = dispcnt & 7
+        if (mode == 1 and bg == 3) or (mode == 2 and bg < 2):
+            continue
+        if (mode == 1 and bg == 2) or mode == 2:
+            affine_bg(d, bg, put)
             continue
         cnt = reg(8 + bg * 2)
         hofs, vofs = reg(0x10 + bg * 4) & 0x1FF, reg(0x12 + bg * 4) & 0x1FF

@@ -5063,7 +5063,7 @@ static const u8 sLangDe_5059[] = _("Wollflaum");   // ~Cotton Down
 static const u8 sLangDe_5060[] = _("Geschwätz");   // ~Chatter
 static const u8 sLangDe_5061[] = _("5 Runden lang schwächt eine\nWand physische Angriffe.");   // =For 5 turns, a wall of light\nweakens physical attacks.
 static const u8 sLangDe_5062[] = _("Teilchenklingen.\nTrifft zweimal.");   // =Launches particle blades at\nthe target. Strikes twice.
-static const u8 sLangDe_5063[] = _("GEBIET UNBEKANNT");   // gText_AreaUnknown
+static const u8 sLangDe_5063[] = _("ORT UNBEKANNT");   // gText_AreaUnknown
 static const u8 sLangDe_5064[] = _("Feldbeschichtung");   // ~Terrain Extender
 static const u8 sLangDe_5065[] = _("Seine kräftigen Kiefer zermalmen selbst\nFelsen. Da sein Kopf so groß ist, fällt es\nihm schwer sich aufzurichten, wenn es\numgefallen ist.");   // =Its big jaws crunch through boulders.\nBecause its head is 
 static const u8 sLangDe_5066[] = _("Brockoloss");   // ~Gigalith

@@ -45,5 +45,5 @@ gText_Morning	{DPAD_UPDOWN} MORGENS
 ={DPAD_UPDOWN} DAY	{DPAD_UPDOWN} TAGSÜBER
 gText_Evening	{DPAD_UPDOWN} ABENDS
 gText_Night	{DPAD_UPDOWN} NACHTS
-gText_AreaUnknown	GEBIET UNBEKANNT
+gText_AreaUnknown	ORT UNBEKANNT
 sText_UnkWeightMetric	???,? kg

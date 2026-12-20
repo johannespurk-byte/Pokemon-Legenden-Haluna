@@ -19,9 +19,11 @@
 #include "overworld.h"
 #include "palette.h"
 #include "party_menu.h"
+#include "pokenav.h"
 #include "pokemon.h"
 #include "pokemon_storage_system.h"
 #include "pokemon_summary_screen.h"
+#include "region_map.h"
 #include "script.h"
 #include "script_pokemon_util.h"
 #include "trainer_card.h"
@@ -56,6 +58,15 @@ static void OpenDexNav(void)   { CreateTask(Task_OpenDexNavFromStartMenu, 0); }
 static void OpenDex(void)      { SetMainCallback2(CB2_OpenPokedex); }
 static void OpenNaming(void)   { static EWRAM_DATA u8 sName[16] = {0}; DoNamingScreen(NAMING_SCREEN_PLAYER, sName, 0, 0, 0, CB2_ReturnToFieldWithOpenMenu); }
 static void OpenTownMap(void)  { FieldInitRegionMap(CB2_ReturnToFieldWithOpenMenu); }
+static void OpenFly(void)      // some towns visited, some not
+{
+    FlagSet(FLAG_VISITED_HALUNA_MUSCHELBUCHT);
+    FlagSet(FLAG_VISITED_HALUNA_PALMENHAIN);
+    FlagSet(FLAG_VISITED_HALUNA_STERNHAFEN);
+    FlagSet(FLAG_VISITED_HALUNA_GIPFELLIGA);
+    SetMainCallback2(CB2_OpenFlyMap);
+}
+static void OpenNav(void)      { SetMainCallback2(CB2_InitPokeNav); }
 static void OpenOptions(void)  { gMain.savedCallback = CB2_ReturnToFieldWithOpenMenu; SetMainCallback2(CB2_InitOptionMenu); }
 static void OpenStartMenu(void) { }
 
@@ -125,6 +136,13 @@ static const struct Step sNaming[] = {
 static const struct Step sTownMap[] = {
     {150, 0, "town_map"}, {160, B_BUTTON, NULL}, {320, 0, NULL},
 };
+static const struct Step sFly[] = {
+    {150, 0, "fly_map"}, {160, B_BUTTON, NULL}, {320, B_BUTTON, NULL}, {480, B_BUTTON, NULL}, {640, 0, NULL},
+};
+static const struct Step sNav[] = {
+    {200, 0, "nav_menu"}, {210, A_BUTTON, NULL}, {400, 0, "nav_map"}, {410, A_BUTTON, NULL}, {520, 0, "nav_map_other"},
+    {530, B_BUTTON, NULL}, {700, B_BUTTON, NULL}, {900, 0, NULL},
+};
 static const struct Step sOptions[] = {
     {120, 0, "options"}, {130, DPAD_UP, NULL}, {150, DPAD_UP, NULL}, {170, DPAD_UP, NULL}, {180, DPAD_RIGHT, NULL}, {190, DPAD_UP, NULL}, {200, 0, "options_difficulty"},
     {210, DPAD_RIGHT, NULL}, {240, 0, "options_hard"}, {250, DPAD_RIGHT, NULL}, {280, 0, "options_easy"},
@@ -135,7 +153,7 @@ static const struct Screen sScreens[] = {
     {"trainer card", OpenCard, sCard}, {"pc", OpenPC, sPC}, {"pc deposit", OpenPC, sPCDeposit},
     {"dexnav", OpenDexNav, sDexNav},
     {"start menu", OpenStartMenu, sStart}, {"pokedex", OpenDex, sDex}, {"naming", OpenNaming, sNaming},
-    {"town map", OpenTownMap, sTownMap}, {"options", OpenOptions, sOptions},
+    {"town map", OpenTownMap, sTownMap}, {"fly map", OpenFly, sFly}, {"pokenav", OpenNav, sNav}, {"options", OpenOptions, sOptions},
 };
 
 u16 HalunaAutotest_Keys(u16 real)
