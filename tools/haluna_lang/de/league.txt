@@ -1,0 +1,58 @@
+# the Summit League: Elite Four, champion and Hall of Fame (the maps keep their Hoenn names)
+
+EverGrandeCity_SidneysRoom_Text_IntroSpeech
+Willkommen auf dem Gipfel! Ich bin NOX von den TOP VIER.\pHier oben ist die Nacht am dunkelsten. Und meine Pokémon lieben die Dunkelheit!\pZeig mir, ob du im Schatten bestehen kannst!
+
+EverGrandeCity_SidneysRoom_Text_Defeat
+Sieh an, das Licht hat gesiegt! Aber Spaß gemacht hat es trotzdem.
+
+EverGrandeCity_SidneysRoom_Text_PostBattleSpeech
+Du hast das Zeug dazu, es bis ganz nach oben zu schaffen.\pGeh weiter in den nächsten Raum!
+
+EverGrandeCity_PhoebesRoom_Text_IntroSpeech
+Hallo… Ich bin MARA von den TOP VIER.\pIn den Dschungelruinen habe ich mit den Geistern gesprochen. Sie haben mir ihre Kraft geliehen.\pKannst du sie schon spüren?
+
+EverGrandeCity_PhoebesRoom_Text_Defeat
+Die Geister sind verstummt… Du hast gewonnen.
+
+EverGrandeCity_PhoebesRoom_Text_PostBattleSpeech
+Die Geister flüstern deinen Namen. Geh weiter, sie begleiten dich!
+
+EverGrandeCity_GlaciasRoom_Text_IntroSpeech
+Ich bin BOREA von den TOP VIER.\pIch komme aus der Kristallkammer der Salzhöhle. Dort ist es kälter als irgendwo sonst im Archipel.\pWird dein Feuer in meinem Eis erlöschen?
+
+EverGrandeCity_GlaciasRoom_Text_Defeat
+Mein Eis ist geschmolzen… Deine Leidenschaft brennt heiß!
+
+EverGrandeCity_GlaciasRoom_Text_PostBattleSpeech
+Jetzt fehlt nur noch einer der TOP VIER. Lass dein Feuer nicht ausgehen!
+
+EverGrandeCity_DrakesRoom_Text_IntroSpeech
+Ich bin DRACO, der Stärkste der TOP VIER.\pDrachen-Pokémon sind stolz und wild. Nur wer ihnen Respekt zeigt, kann sie führen.\pHast du, was ein Trainer braucht?
+
+EverGrandeCity_DrakesRoom_Text_Defeat
+Großartig! Das hast du dir verdient.
+
+EverGrandeCity_DrakesRoom_Text_PostBattleSpeech
+Geh weiter. Hinter dieser Tür wartet der CHAMPION von Haluna.
+
+EverGrandeCity_ChampionsRoom_Text_IntroSpeech
+Willkommen, {PLAYER}.\pIch bin AURELIA, der CHAMPION des Haluna-Archipels.\pIch habe gesehen, wie du jede Insel bereist hast. Von Muschelbucht bis hinauf zum Gipfel.\pZeig mir jetzt, was du und deine Pokémon gelernt habt!
+
+EverGrandeCity_ChampionsRoom_Text_Defeat
+Ich… habe verloren. Du bist ein wahrer Champion!
+
+EverGrandeCity_ChampionsRoom_Text_PostBattleSpeech
+Unglaublich. Du hast die Gipfelliga bezwungen!\pVon heute an bist du der neue CHAMPION des Haluna-Archipels!
+
+EverGrandeCity_ChampionsRoom_Text_WallaceComeWithMe
+{PLAYER}, komm mit mir. Wir wollen deinen Sieg für immer festhalten.
+
+EverGrandeCity_ChampionsRoom_Text_WallaceWaitOutside
+Folge mir in die RUHMESHALLE!
+
+EverGrandeCity_HallOfFame_Text_HereWeHonorLeagueChampions
+AURELIA: Das ist die RUHMESHALLE.\pHier ehren wir die Pokémon, die die Gipfelliga bezwungen haben.
+
+EverGrandeCity_HallOfFame_Text_LetsRecordYouAndYourPartnersNames
+AURELIA: Lass uns deinen Namen und die Namen deiner Partner eintragen!

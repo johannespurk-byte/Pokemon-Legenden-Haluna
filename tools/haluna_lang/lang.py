@@ -37,7 +37,10 @@ DE_DIR = os.path.join(ROOT, "tools", "haluna_lang", "de")
 OUT = os.path.join(ROOT, "src", "data", "haluna_lang_de.h")
 WRAP = 208
 
-ASM_SOURCES = ["data/maps/Haluna*/scripts.inc", "data/scripts/haluna*.inc", "data/text/surf.inc",
+ASM_SOURCES = ["data/maps/Haluna*/scripts.inc", 
+               # the Summit League still uses the Hoenn league maps
+               "data/maps/EverGrandeCity_*Room/scripts.inc", "data/maps/EverGrandeCity_HallOfFame/scripts.inc",
+               "data/scripts/haluna*.inc", "data/text/surf.inc",
                "data/text/birch_speech.inc",
                # shared game texts the Haluna maps use: nurse, items, PC, saving, field moves, berry trees
                "data/event_scripts.s", "data/text/obtain_item.inc", "data/text/pc.inc",
