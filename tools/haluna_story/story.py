@@ -63,9 +63,9 @@ LEADERS = {
                                  [("Pelipper", 65), ("Nachtaal", 65), ("Rochvolt", 66), ("Drakfru", 66), ("Golisopod", 67),
                                   ("Kingdra", 68, "Sitrus Berry")]),
     # Post-Game 2: NOVA of the Rift Watch
-    "TRAINER_MAXIE_MT_CHIMNEY": ("NOVA", "Psychic", "Salon Maiden Anabel", "Female", ["Full Restore", "Full Restore"],
+    "TRAINER_MAXIE_MT_CHIMNEY": ("NOVA", "Rift Watch", "Salon Maiden Anabel", "Female", ["Full Restore", "Full Restore"],
                                  [("Honustar", 66), ("Eisqualle", 66), ("Nautilor", 67), ("Gardevoir", 67), ("Espathra", 68, "Sitrus Berry")]),
-    "TRAINER_MAXIE_MOSSDEEP": ("NOVA", "Psychic", "Salon Maiden Anabel", "Female", ["Full Restore", "Full Restore"],
+    "TRAINER_MAXIE_MOSSDEEP": ("NOVA", "Rift Watch", "Salon Maiden Anabel", "Female", ["Full Restore", "Full Restore"],
                                [("Honustar", 70), ("Eisqualle", 70), ("Nautilor", 71), ("Gardevoir", 71), ("Metagross", 71),
                                 ("Espathra", 72, "Sitrus Berry")]),
     # Post-Game 3 "Himmel, Meer und Erde": rematches with Helios, Draco and Aurelia

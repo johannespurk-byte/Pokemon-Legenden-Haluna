@@ -11373,7 +11373,7 @@ IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 
 === TRAINER_MAXIE_MT_CHIMNEY ===
 Name: NOVA
-Class: Psychic
+Class: Rift Watch
 Pic: Salon Maiden Anabel
 Gender: Female
 Music: Female
@@ -13999,7 +13999,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_MAXIE_MOSSDEEP ===
 Name: NOVA
-Class: Psychic
+Class: Rift Watch
 Pic: Salon Maiden Anabel
 Gender: Female
 Music: Female

@@ -79,6 +79,7 @@
 #include "wild_encounter_ow.h"
 #include "vs_seeker.h"
 #include "frontier_util.h"
+#include "constants/heal_locations.h"
 #include "constants/abilities.h"
 #include "constants/event_object_movement.h"
 #include "constants/event_objects.h"
@@ -828,6 +829,12 @@ void SetContinueGameWarpToHealLocation(u8 healLocationId)
     const struct HealLocation *healLocation = GetHealLocation(healLocationId);
     if (healLocation)
         SetWarpData(&gSaveBlock1Ptr->continueGameWarp, healLocation->mapGroup, healLocation->mapNum, WARP_ID_NONE, healLocation->x, healLocation->y);
+}
+
+// Haluna: the player's own room in Shellcove, next to the bed
+void SetContinueGameWarpToHalunaHome(void)
+{
+    SetWarpData(&gSaveBlock1Ptr->continueGameWarp, MAP_GROUP(MAP_HALUNA_MUSCHELBUCHT_SPIELERHAUS_2F), MAP_NUM(MAP_HALUNA_MUSCHELBUCHT_SPIELERHAUS_2F), WARP_ID_NONE, 2, 4);
 }
 
 void SetContinueGameWarpToDynamicWarp(int unused)
@@ -2122,6 +2129,23 @@ static void FieldCB_FadeTryShowMapPopup(void)
     FieldCB_WarpExitFadeFromBlack();
 }
 
+// Haluna: the Hall of Fame used to send new champions to Littleroot Town. Saves that stand anywhere in
+// Hoenn (or are about to be sent there) continue at home. The league rooms are Hoenn maps too, and the
+// dynamic maps are shared with link rooms, so both stay as they are.
+static void HalunaRescueFromHoenn(void)
+{
+    const struct WarpData *warp = UseContinueGameWarp() ? &gSaveBlock1Ptr->continueGameWarp : &gSaveBlock1Ptr->location;
+
+    if (warp->mapGroup >= MAP_GROUP(MAP_HALUNA_MUSCHELBUCHT)
+     || warp->mapGroup == MAP_GROUP(MAP_EVER_GRANDE_CITY_CHAMPIONS_ROOM)
+     || warp->mapGroup == MAP_GROUP(MAP_UNION_ROOM))
+        return;
+
+    SetLastHealLocationWarp(HEAL_LOCATION_HALUNA_MUSCHELBUCHT);
+    SetContinueGameWarpToHalunaHome();
+    SetContinueGameWarpStatus();
+}
+
 void CB2_ContinueSavedGame(void)
 {
     u8 trainerHillMapId;
@@ -2159,6 +2183,8 @@ void CB2_ContinueSavedGame(void)
     UnlockPlayerFieldControls();
     gExitStairsMovementDisabled = TRUE;
     InitMatchCallCounters();
+    if (!IS_FRLG)
+        HalunaRescueFromHoenn();
     if (UseContinueGameWarp() == TRUE)
     {
         ClearContinueGameWarpStatus();

@@ -135,6 +135,12 @@ Ich warte auf die Fähre nach Palmenhain. Oder war es die Fähre zurück? Ich bi
 HalunaMuschelbucht_Spielerhaus_1F_Text_Npc1
 Hallo, Schatz! Der Professor im Strand-Labor hat nach dir gefragt. Schau doch mal vorbei!
 
+HalunaMuschelbucht_Spielerhaus_1F_Text_Npc1Journey
+Hallo, Schatz! Wie läuft deine Reise?\pDein Zimmer ist immer für dich bereit. Pass gut auf deine Pokémon auf!
+
+HalunaMuschelbucht_Spielerhaus_1F_Text_Npc1Champion
+{PLAYER}, mein Kind, der CHAMPION von ganz Haluna! Ich bin so stolz auf dich!\pRuh dich gut aus. Der Archipel braucht dich bestimmt noch.
+
 HalunaMuschelbucht_Spielerhaus_2F_Text_WakeUp
 Uaaah...\pDie Sonne scheint schon ins Zimmer. Zeit zum Aufstehen!
 
