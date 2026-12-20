@@ -1021,7 +1021,7 @@ Texte ohne eigenes Label stehen als Paar „Englisch, Tabulator, Deutsch“ in `
 - `names_game.tsv`: Beutel, Item-PC, Angeln und die Beereninfo aller Beeren.
 - `names_messages.tsv`: Reaktionen des Begleiter-Pokémon und die Texte nach einer Niederlage. Sie werden automatisch umbrochen.
 
-Nicht übersetzt sind Teile des Grundspiels, die in Haluna nicht vorkommen: Wettbewerbe, Geheimbasen, Kampfzone, Link-Funktionen und der Original-Abspann.
+Nicht übersetzt sind Teile des Grundspiels, die in Haluna nicht vorkommen: Wettbewerbe, Geheimbasen, Kampfzone und Link-Funktionen. Der Abspann ist für Haluna neu geschrieben (`src/data/credits.h`, deutsch in `tools/haluna_lang/de/credits.txt`).
 
 ![Trainer-Klassen auf Deutsch](haluna_german_classes.png)
 ![Begleiter, Angeln, Item-PC und Beereninfo auf Deutsch](haluna_german_texts_4.png)

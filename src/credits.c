@@ -23,6 +23,8 @@
 #include "pokedex.h"
 #include "event_data.h"
 #include "random.h"
+#include "haluna_lang.h"
+#include "string_util.h"
 
 #if !IS_FRLG
 
@@ -374,6 +376,9 @@ static void PrintCreditsText(const u8 *string, u8 y, bool8 isTitle)
 {
     u8 x;
     u8 color[3];
+
+    StringExpandPlaceholders(gStringVar4, string);   // {PLAYER}, German texts
+    string = gStringVar4;
 
     color[0] = TEXT_COLOR_TRANSPARENT;
 
@@ -1326,6 +1331,16 @@ static void DrawTheEnd(u16 offset, u16 palette)
     for (pos = 0; pos < 32 * 32; pos++)
         ((u16 *) (VRAM + offset))[pos] = baseTile + 1;
 
+    if (HalunaLang_IsGerman())
+    {
+        // "ENDE"
+        DrawLetterMapTiles(sTheEnd_LetterMap_E, 7, 7, offset, palette);
+        DrawLetterMapTiles(sTheEnd_LetterMap_N, 11, 7, offset, palette);
+        DrawLetterMapTiles(sTheEnd_LetterMap_D, 15, 7, offset, palette);
+        DrawLetterMapTiles(sTheEnd_LetterMap_E, 19, 7, offset, palette);
+        return;
+    }
+
     DrawLetterMapTiles(sTheEnd_LetterMap_T, 3, 7, offset, palette);
     DrawLetterMapTiles(sTheEnd_LetterMap_H, 7, 7, offset, palette);
     DrawLetterMapTiles(sTheEnd_LetterMap_E, 11, 7, offset, palette);
@@ -1540,9 +1555,36 @@ static void SpriteCB_CreditsMonBg(struct Sprite *sprite)
     sprite->y = gSprites[sprite->sMonSpriteId].y;
 }
 
+// The starters of Professor Marino's lab (HalunaMuschelbucht_Strandlabor), by VAR_HALUNA_STARTER_REGION
+// and VAR_HALUNA_STARTER
+static const u16 sHalunaStarters[][3] =
+{
+    {SPECIES_ROWLET, SPECIES_LITTEN, SPECIES_POPPLIO},
+    {SPECIES_BULBASAUR, SPECIES_CHARMANDER, SPECIES_SQUIRTLE},
+    {SPECIES_CHIKORITA, SPECIES_CYNDAQUIL, SPECIES_TOTODILE},
+    {SPECIES_TREECKO, SPECIES_TORCHIC, SPECIES_MUDKIP},
+    {SPECIES_TURTWIG, SPECIES_CHIMCHAR, SPECIES_PIPLUP},
+    {SPECIES_SNIVY, SPECIES_TEPIG, SPECIES_OSHAWOTT},
+    {SPECIES_CHESPIN, SPECIES_FENNEKIN, SPECIES_FROAKIE},
+    {SPECIES_GROOKEY, SPECIES_SCORBUNNY, SPECIES_SOBBLE},
+    {SPECIES_SPRIGATITO, SPECIES_FUECOCO, SPECIES_QUAXLY},
+    {SPECIES_PIKACHU, SPECIES_EEVEE, SPECIES_VULPIX_ALOLA},
+    {SPECIES_KOKOLU, SPECIES_FUNKINI, SPECIES_MUSCHLI},
+};
+
+static u16 GetHalunaStarter(void)
+{
+    u32 region = VarGet(VAR_HALUNA_STARTER_REGION);
+    u32 starter = VarGet(VAR_HALUNA_STARTER);
+
+    if (region >= ARRAY_COUNT(sHalunaStarters) || starter >= ARRAY_COUNT(sHalunaStarters[0]))
+        return sHalunaStarters[0][0];
+    return sHalunaStarters[region][starter];
+}
+
 static void DeterminePokemonToShow(void)
 {
-    enum NationalDexOrder starter = SpeciesToNationalPokedexNum(GetStarterPokemon(VarGet(VAR_STARTER_MON)));
+    enum NationalDexOrder starter = SpeciesToNationalPokedexNum(GetHalunaStarter());
     u16 page;
     u16 dexNum;
     u16 j;

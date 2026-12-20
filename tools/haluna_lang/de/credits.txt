@@ -1,0 +1,205 @@
+# closing credits (src/data/credits.h): one line each, at most 232 px
+
+sCreditsText_POKeMONLEGENDSHALUNA [raw]
+POKéMON LEGENDEN HALUNA
+
+sCreditsText_Credits [raw]
+Abspann
+
+sCreditsText_AGameBy [raw]
+Ein Spiel von
+
+sCreditsText_StoryAndWorld [raw]
+Geschichte und Welt
+
+sCreditsText_GraphicsAndHalunaPOKeMON [raw]
+Grafik und Haluna-Pokémon
+
+sCreditsText_HalunaMusic [raw]
+Haluna-Musik
+
+sCreditsText_EnglishAndGermanTexts [raw]
+Englische und deutsche Texte
+
+sCreditsText_TheHalunaArchipelago [raw]
+Der Haluna-Archipel
+
+sCreditsText_Shellcove [raw]
+Muschelbucht
+
+sCreditsText_Palmgrove [raw]
+Palmenhain
+
+sCreditsText_Ashvale [raw]
+Aschental
+
+sCreditsText_ThermalCity [raw]
+Thermalstadt
+
+sCreditsText_Falltop [raw]
+Fallhöhe
+
+sCreditsText_Vineville [raw]
+Lianendorf
+
+sCreditsText_DunePost [raw]
+Dünenposten
+
+sCreditsText_Starhaven [raw]
+Sternhafen
+
+sCreditsText_Pearlton [raw]
+Perlendorf
+
+sCreditsText_SkyPath [raw]
+Himmelspfad
+
+sCreditsText_SummitLeague [raw]
+Gipfelliga
+
+sCreditsText_EmberCrater [raw]
+Glutkrater
+
+sCreditsText_JungleRuins [raw]
+Dschungelruinen
+
+sCreditsText_SaltCave [raw]
+Salzhöhle
+
+sCreditsText_MoonGrotto [raw]
+Mondgrotte
+
+sCreditsText_TheNewCHAMPION [raw]
+Der neue CHAMPION
+
+sCreditsText_FriendsFromShellcove [raw]
+Freunde aus Muschelbucht
+
+sCreditsText_KingsAndQueensOfTheIslands [raw]
+Könige und Königinnen der Inseln
+
+sCreditsText_ELITEFOUR [raw]
+TOP VIER
+
+sCreditsText_CHAMPIONOfTheSummitLeague [raw]
+CHAMPION der Gipfelliga
+
+sCreditsText_TeamEbb [raw]
+Team Ebbe
+
+sCreditsText_CaptainGraywhale [raw]
+Kapitän Grauwal
+
+sCreditsText_PeopleOfTheIslands [raw]
+Leute von den Inseln
+
+sCreditsText_FirstPartnersFromHaluna [raw]
+Erste Partner aus Haluna
+
+sCreditsText_NewInThePOKeDEX [raw]
+Neu im POKéDEX
+
+sCreditsText_87HalunaPOKeMON [raw]
+87 Haluna-Pokémon
+
+sCreditsText_GameEngine [raw]
+Spieltechnik
+
+sCreditsText_DecompilationOfTheOriginal [raw]
+Dekompilierung des Originals
+
+sCreditsText_PokeemeraldExpansionTeam [raw]
+Team pokeemerald-expansion
+
+sCreditsText_AndAllContributors [raw]
+und alle Mitwirkenden
+
+sCreditsText_BasedOn [raw]
+Basiert auf
+
+sCreditsText_POKeMONEMERALDVERSION [raw]
+POKéMON SMARAGD-EDITION
+
+sCreditsText_ByGAMEFREAK [raw]
+von GAME FREAK
+
+sCreditsText_Director [raw]
+Regie
+
+sCreditsText_ArtDirector [raw]
+Künstlerische Leitung
+
+sCreditsText_WorldDirector [raw]
+Leitung Spielwelt
+
+sCreditsText_LeadProgrammer [raw]
+Leitende Programmierung
+
+sCreditsText_LeadGraphicArtist [raw]
+Leitende Grafik
+
+sCreditsText_Programmers [raw]
+Programmierung
+
+sCreditsText_GraphicDesigners [raw]
+Grafikdesign
+
+sCreditsText_MusicComposition [raw]
+Musik
+
+sCreditsText_SoundEffectsPOKeMONVoices [raw]
+Soundeffekte und Pokémon-Rufe
+
+sCreditsText_GameDesigners [raw]
+Spieldesign
+
+sCreditsText_ScenarioPlot [raw]
+Handlung
+
+sCreditsText_Scenario [raw]
+Szenario
+
+sCreditsText_ScriptDesigners [raw]
+Skripte
+
+sCreditsText_MapDesigners [raw]
+Kartendesign
+
+sCreditsText_POKeMONDesigners [raw]
+Pokémon-Design
+
+sCreditsText_Producers [raw]
+Produktion
+
+sCreditsText_ExecutiveDirector [raw]
+Geschäftsleitung
+
+sCreditsText_ExecutiveProducers [raw]
+Ausführende Produktion
+
+sCreditsText_SpecialThanks [raw]
+Besonderer Dank
+
+sCreditsText_ToTheRomHackingCommunity [raw]
+an die Rom-Hacking-Community
+
+sCreditsText_AndToEveryoneWhoPlaysHaluna [raw]
+und an alle, die Haluna spielen
+
+sCreditsText_HalunaIsAFreeFanProject [raw]
+Haluna ist ein freies Fanprojekt
+
+sCreditsText_POKeMONBelongsToNintendo [raw]
+Pokémon gehört Nintendo,
+
+sCreditsText_CreaturesIncAndGAMEFREAK [raw]
+Creatures Inc. und GAME FREAK
+
+sCreditsText_ThankYouForPlayingPLAYER [raw]
+Danke fürs Spielen, {PLAYER}!
+
+sCreditsText_YourJourneyGoesOn [raw]
+Deine Reise geht weiter:
+
+sCreditsText_HalunaStillHasSecretsToFind [raw]
+Haluna birgt noch Geheimnisse
