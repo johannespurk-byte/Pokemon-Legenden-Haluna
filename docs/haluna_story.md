@@ -756,8 +756,13 @@ Vor der Rede des Professors wählt man Leicht, Normal oder Schwer. In den Option
 | bis zum 6. Siegel (Dünenposten) | 47 |
 | bis zum 7. Siegel (Sternhafen) | 53 |
 | bis zum 8. Siegel (Perlendorf) | 59 |
-| bis zum Champion | 70 |
-| danach | 100 |
+| bis zum Champion und danach im Post-Game | 70 |
+| nach Sturmfels (Team Ebbe, Kapitel 7) | 75 |
+| nach der Mondgrotte (Team Ebbe, Kapitel 8) | 80 |
+| nach Glasstrand (Team Ebbe, Kapitel 9) | 85 |
+| nach „Risse im Himmel“ (Kapitel 12) | 90 |
+| nach „Himmel, Meer und Erde“ (Kapitel 15) | 95 |
+| nach „Die Schatzkarte“ (Kapitel 18) | 100 |
 
 - Die Arenen und die Liga treten auf dem Cap an, spätere Arenen bis zu 3 Level darüber (`src/data/level_scaling_rules.h`). Andere Trainer und wilde Pokémon richten sich nach deinem stärksten Pokémon.
 - Selbst gefangene Pokémon gehorchen immer. Getauschte gehorchen bis zum Cap, nach dem 8. Siegel immer.

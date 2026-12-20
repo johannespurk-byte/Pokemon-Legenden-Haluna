@@ -93,3 +93,6 @@ GRAUWAL: Der Uralte in der Lagune ist wach, aber ruhig.\pGeh zu ihm, CHAMPION. W
 
 HalunaStory_Atoll_Text_BrackHint
 GRAUWAL: Noch etwas. Nicht meine ganze Crew hat aufgegeben.\pCaptain BRACK hat Splitter vom GEZEITENSTEIN abgeschlagen und ist davongesegelt.\pSeitdem tobt über dem Sturmfels ein Unwetter. Südlich von Route 2, hinter Route 11. Bitte halte ihn auf!
+
+HalunaStory_Text_LevelCapUp
+Deine Pokémon können jetzt bis Level {STR_VAR_1} wachsen!

@@ -3,7 +3,34 @@
 #include "event_data.h"
 #include "caps.h"
 #include "pokemon.h"
+#include "string_util.h"
+#include "constants/vars.h"
 
+
+#define CHAMPION_LEVEL_CAP  70
+#define POSTGAME_CAP_STEP    5
+
+// Haluna, after the League: +5 for each island act against Team Ebb (Sturmfels, Mondgrotte, Glasstrand),
+// then +5 for each finished story after it (rifts, legends, treasure map), up to level 100
+static u32 GetPostgameLevelCap(void)
+{
+    u32 steps = min(VarGet(VAR_HALUNA_FLOOD), 3);
+
+    if (VarGet(VAR_HALUNA_RIFT) >= 4)
+        steps++;
+    if (VarGet(VAR_HALUNA_LEGEND) >= 3)
+        steps++;
+    if (VarGet(VAR_HALUNA_TREASURE) >= 4)
+        steps++;
+
+    return min(CHAMPION_LEVEL_CAP + steps * POSTGAME_CAP_STEP, MAX_LEVEL);
+}
+
+// For HalunaStory_LevelCapUp: the cap as a number in gStringVar1
+void HalunaBufferLevelCap(void)
+{
+    ConvertIntToDecimalStringN(gStringVar1, GetCurrentLevelCap(), STR_CONV_MODE_LEFT_ALIGN, 3);
+}
 
 u32 GetCurrentLevelCap(void)
 {
@@ -19,7 +46,7 @@ u32 GetCurrentLevelCap(void)
         {FLAG_BADGE06_GET, 47}, // Sichelinsel   (Salzhoehle, Route 8: Lv. 38-44)
         {FLAG_BADGE07_GET, 53}, // Himmelsinsel  (Himmelspfad: Lv. 45-52)
         {FLAG_BADGE08_GET, 59},
-        {FLAG_IS_CHAMPION, 70}, // Gipfelliga
+        {FLAG_IS_CHAMPION, CHAMPION_LEVEL_CAP}, // Gipfelliga
     };
 
     u32 i;
@@ -31,6 +58,7 @@ u32 GetCurrentLevelCap(void)
             if (!FlagGet(sLevelCapFlagMap[i][0]))
                 return sLevelCapFlagMap[i][1];
         }
+        return GetPostgameLevelCap();
     }
     else if (B_LEVEL_CAP_TYPE == LEVEL_CAP_VARIABLE)
     {

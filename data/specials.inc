@@ -643,6 +643,7 @@ gSpecials::
 	def_special HalunaParty_HasType
 	def_special HalunaBed_Sleep
 	def_special HalunaScaleWildBattle
+	def_special HalunaBufferLevelCap
 	def_special HalunaSetUpTotem
 	def_special HalunaRite_IsSolved
 	def_special HalunaArenaGift_Stone

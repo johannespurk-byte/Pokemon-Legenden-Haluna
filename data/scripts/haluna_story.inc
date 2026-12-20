@@ -748,6 +748,21 @@ HalunaStory_HideKyogre::
 	setflag FLAG_TEMP_1B
 	return
 
+@ The end of an act raises the level cap by 5 (GetPostgameLevelCap in src/caps.c).
+HalunaStory_LevelCapUp::
+	special HalunaBufferLevelCap
+	playfanfare MUS_LEVEL_UP
+	message HalunaStory_Text_LevelCapUp
+	waitmessage
+	waitfanfare
+	waitbuttonpress
+	closemessage
+	return
+
+HalunaStory_Text_LevelCapUp:
+	.string "Your Pokémon can now grow up to\n"
+	.string "level {STR_VAR_1}!$"
+
 HalunaStory_Sturmfels_OnTransition::
 	call_if_unset FLAG_IS_CHAMPION, HalunaStory_HideChapter
 	call_if_ne VAR_HALUNA_FLOOD, 0, HalunaStory_HideChapter
@@ -790,6 +805,7 @@ HalunaStory_Storm_Brack::
 	setvar VAR_HALUNA_FLOOD, 1
 	fadescreen FADE_FROM_BLACK
 	msgbox HalunaStory_Storm_Text_Gone, MSGBOX_DEFAULT
+	call HalunaStory_LevelCapUp
 	release
 	end
 
@@ -869,6 +885,7 @@ HalunaStory_Moon_Marina::
 	setflag FLAG_TEMP_1A
 	setvar VAR_HALUNA_FLOOD, 2
 	fadescreen FADE_FROM_BLACK
+	call HalunaStory_LevelCapUp
 	release
 	end
 
@@ -964,6 +981,7 @@ HalunaStory_Glass_Brack::
 	giveitem ITEM_BLUE_ORB
 	setflag FLAG_HALUNA_BLUE_ORB
 	msgbox HalunaStory_Glass_Text_GraywhaleAfter, MSGBOX_DEFAULT
+	call HalunaStory_LevelCapUp
 	release
 	end
 
@@ -1195,6 +1213,7 @@ HalunaStory_Rift_Nova2::
 	addobject LOCALID_HALUNA_RIFT_CELESTEELA
 	fadescreen FADE_FROM_BLACK
 	msgbox HalunaStory_Rift_Text_Celesteela, MSGBOX_DEFAULT
+	call HalunaStory_LevelCapUp
 	release
 	end
 
@@ -1437,6 +1456,7 @@ HalunaStory_Legend_Aurelia::
 	setflag FLAG_TEMP_1A
 	setvar VAR_HALUNA_LEGEND, 3
 	fadescreen FADE_FROM_BLACK
+	call HalunaStory_LevelCapUp
 	release
 	end
 
@@ -1622,6 +1642,7 @@ HalunaStory_Treasure_Silas2::
 	addobject LOCALID_HALUNA_TREASURE_DIANCIE
 	fadescreen FADE_FROM_BLACK
 	msgbox HalunaStory_Treasure_Text_Silas2Appears, MSGBOX_DEFAULT
+	call HalunaStory_LevelCapUp
 	release
 	end
 
