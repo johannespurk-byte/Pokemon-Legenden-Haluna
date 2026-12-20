@@ -154,6 +154,10 @@ EventSnippet_RevealTrainer::
 	clearflag FLAG_SAFE_FOLLOWER_MOVEMENT
 	return
 
+EventSnippet_SkipRevealTrainer::
+	clearflag FLAG_SAFE_FOLLOWER_MOVEMENT
+	return
+
 EventSnippet_PlayTrainerEncounterMusic::
 	special PlayTrainerEncounterMusic
 	return

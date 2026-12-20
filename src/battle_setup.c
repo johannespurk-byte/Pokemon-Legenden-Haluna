@@ -1235,7 +1235,10 @@ static void BattleSetup_ConfigureTrainerBattle(TrainerBattleParameter *battlePar
 
     PUSH       (EventSnippet_Lock)
     PUSH_IF_SET(EventSnippet_FacePlayer, battleParams->params.facePlayer)
-    PUSH       (EventSnippet_RevealTrainer)
+    // Haluna: battles that start on their own (champion's room, Himmelspfad) have nobody talked to;
+    // revealing local id 0 showed the applymovement error screen
+    PUSH_IF_ELSE(EventSnippet_RevealTrainer, EventSnippet_SkipRevealTrainer,
+                 GetObjectEventIdByLocalIdAndMap(gSpecialVar_LastTalked, gSaveBlock1Ptr->location.mapNum, gSaveBlock1Ptr->location.mapGroup) < OBJECT_EVENTS_COUNT)
 
     bool32 isTrainerDefeated = !battleParams->params.skipFlagCheck && GetTrainerFlag();
 
