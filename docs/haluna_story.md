@@ -840,7 +840,7 @@ Im Beutel lassen sich bis zu acht Basis-Items auf SELECT legen (Item wählen, �
 
 Ist das Insel-Pad auf SELECT registriert, öffnet SELECT ein kleines Auswahlmenü direkt auf der Karte (`HalunaPad_OpenFieldMenu` in `src/haluna_pad.c`):
 
-- Darin stehen nur die freigeschalteten Reit-Pokémon mit Aktion: Donphan (Zertrümmerer), Wailord (Surfer), Brutalanda (Fliegen), Hariyama (Stärke) und Magnayen (Schnüffeln). Garados und Relicanth arbeiten von selbst und fehlen deshalb.
+- Darin stehen nur die freigeschalteten Reit-Pokémon mit Aktion: Donphan (Zertrümmerer), Wailord (Surfer), Brutalanda (Fliegen), Hariyama (Stärke), Magnayen (Schnüffeln) und Rayquaza (Himmel). Garados und Relicanth arbeiten von selbst und fehlen deshalb.
 - Mit „INSEL-PAD öffnen“ kommt der ganze Pad-Bildschirm mit Rotom, mit „Zurück“ oder B schließt sich das Menü.
 - Passt die Aktion gerade nicht, sagt Rotom im Textfeld, was zu tun ist (z. B. „Schau erst aufs offene Meer“).
 - Bricht man die Flugkarte mit B ab, geht es zurück auf die Karte. Der Cursor merkt sich die zuletzt gewählte Aktion.
@@ -1090,6 +1090,10 @@ Behobene Fehler und wie diese Dokumentation entsteht.
 ### Leere Textboxen nach dem Heilen (behoben)
 
 Nach dem ersten Heilen in einem Insel-Pokémon-Center waren alle Texte und Menüs leer, bis zum Neustart. Ursache: Die Union-Room-Prüfung der Schwester kopierte einen zu langen Namen in `gStringVar1` und überschrieb dabei die Schrift-Tabelle `gFonts`. Behoben mit `OW_UNION_DISABLE_CHECK TRUE` und einer begrenzten Kopie in `BufferUnionRoomPlayerName` (`src/union_room.c`).
+
+### Freeze bei Stärke im Insel-Pad (behoben in 1.1)
+
+Ein Tipp auf Hariyama im Insel-Pad fror das Spiel ein. Ursache: Das Skript wartete mit `waitstate` auf den Effekt `FLDEFF_FIELD_MOVE_SHOW_MON_INIT`, der sich nie zurückmeldet. Behoben mit `waitfieldeffect FLDEFF_FIELD_MOVE_SHOW_MON` (`data/scripts/haluna_pad.inc`). Test: `--pilot depths`.
 
 ### Doku als PDF
 
