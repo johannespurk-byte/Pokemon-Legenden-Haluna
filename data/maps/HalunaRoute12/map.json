@@ -23,6 +23,11 @@
       "map": "MAP_HALUNA_GLASSTRAND",
       "offset": 0,
       "direction": "down"
+    },
+    {
+      "map": "MAP_HALUNA_UNTERWASSER_ROUTE_12",
+      "offset": 0,
+      "direction": "dive"
     }
   ],
   "object_events": [

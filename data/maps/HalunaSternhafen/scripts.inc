@@ -50,8 +50,7 @@ HalunaSternhafen_EventScript_Woman::
 	end
 
 HalunaSternhafen_EventScript_Kid::
-	msgbox HalunaSternhafen_Text_Kid, MSGBOX_NPC
-	end
+	goto HalunaSide_Horsea   @ tools/haluna_quests/sidequests.py
 
 HalunaSternhafen_EventScript_OldMan::
 	msgbox HalunaSternhafen_Text_OldMan, MSGBOX_NPC

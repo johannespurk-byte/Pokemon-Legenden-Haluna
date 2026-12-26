@@ -28,6 +28,8 @@
 #include "malloc.h"
 #include "menu.h"
 #include "overworld.h"
+#include "pokedex.h"
+#include "pokemon.h"
 #include "palette.h"
 #include "pokemon_icon.h"
 #include "random.h"
@@ -45,12 +47,15 @@
 #include "window.h"
 #include "constants/event_objects.h"
 #include "constants/items.h"
+#include "constants/map_groups.h"
 #include "constants/rgb.h"
 #include "constants/songs.h"
 
 extern const u8 EventScript_UseSurf[];
 extern const u8 EventScript_RockSmash[];
 extern const u8 EventScript_HalunaPadStrength[];
+extern const u8 EventScript_HalunaPadSkyUp[];
+extern const u8 EventScript_HalunaPadSkyDown[];
 
 u16 gHalunaRideSpecies;
 bool8 gHalunaPadFly;
@@ -66,6 +71,10 @@ struct HalunaRide
     const u8 *locked;
     const u8 *registered;  // Rotom's comment when the ride is registered
 };
+
+static const u8 sText_CantFlyHere[] = _("Bzzt! SALAMENCE can't fly in\nhere. Let's go outside first!");
+static const u8 sText_NoSkyWater[] = _("Bzzt! RAYQUAZA only takes off\nfrom solid ground!");
+static const u8 sText_NoSkyIndoors[] = _("Bzzt! RAYQUAZA doesn't fit in\nhere. Let's go outside first!");
 
 static const struct HalunaRide sRides[HALUNA_RIDE_COUNT] =
 {
@@ -125,7 +134,7 @@ static const struct HalunaRide sRides[HALUNA_RIDE_COUNT] =
         .fieldMove = FIELD_MOVE_DIVE,
         .flag = FLAG_RECEIVED_HM_DIVE,
         .title = COMPOUND_STRING("RELICANTH - Dive"),
-        .desc = COMPOUND_STRING("Surf over dark, deep water and\npress B to dive with RELICANTH."),
+        .desc = COMPOUND_STRING("Surf over dark, deep water and\npress A to dive with RELICANTH."),
         .locked = COMPOUND_STRING("Bzzt! Locked. RELICANTH joins after\nthe seventh trial!"),
         .registered = COMPOUND_STRING("ROTOM: Bzzt! RELICANTH takes you\ndown into deep water now!"),
     },
@@ -139,11 +148,54 @@ static const struct HalunaRide sRides[HALUNA_RIDE_COUNT] =
         .locked = COMPOUND_STRING("Bzzt! Locked."),
         .registered = COMPOUND_STRING("ROTOM: Bzzt! MIGHTYENA sniffs out\nhidden items for you!"),
     },
+    [HALUNA_RIDE_RAYQUAZA] =
+    {
+        .species = SPECIES_RAYQUAZA,
+        .fieldMove = FIELD_MOVES_COUNT,
+        .flag = FLAG_HALUNA_RIDE_RAYQUAZA,
+        .title = COMPOUND_STRING("RAYQUAZA - Sky"),
+        .desc = COMPOUND_STRING("Tap outdoors and RAYQUAZA carries\nyou above the clouds and back!"),
+        .locked = COMPOUND_STRING("Bzzt! Locked. Catch RAYQUAZA to\nreach the isles in the sky!"),
+        .registered = COMPOUND_STRING("ROTOM: Bzzt! RAYQUAZA can carry you\nabove the clouds! Hold on tight!"),
+    },
 };
+
+// RAYQUAZA has to be caught. Also for saves from before the ride existed: caught back then, ride now.
+void HalunaRide_SyncRayquaza(void)
+{
+    if (!FlagGet(FLAG_HALUNA_RIDE_RAYQUAZA) && FlagGet(FLAG_HALUNA_MET_RAYQUAZA)
+        && GetSetPokedexFlag(SpeciesToNationalPokedexNum(SPECIES_RAYQUAZA), FLAG_GET_CAUGHT))
+        FlagSet(FLAG_HALUNA_RIDE_RAYQUAZA);
+}
+
+static bool32 InTheSky(void)
+{
+    u16 map = (gSaveBlock1Ptr->location.mapGroup << 8) | gSaveBlock1Ptr->location.mapNum;
+    return map == MAP_HALUNA_WOLKENINSELN || map == MAP_HALUNA_HIMMELSTHRON;
+}
+
+// NULL: RAYQUAZA can take off, else ROTOM's reason
+static const u8 *SkyRideProblem(void)
+{
+    if (TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_SURFING | PLAYER_AVATAR_FLAG_UNDERWATER))
+        return sText_NoSkyWater;
+    if (!Overworld_MapTypeAllowsTeleportAndFly(gMapHeader.mapType))
+        return sText_NoSkyIndoors;
+    return NULL;
+}
+
+static const u8 *SkyRideScript(void)
+{
+    gHalunaRideSpecies = SPECIES_RAYQUAZA;
+    return InTheSky() ? EventScript_HalunaPadSkyDown : EventScript_HalunaPadSkyUp;
+}
 
 bool32 HalunaRide_IsUnlocked(u32 ride)
 {
     const struct HalunaRide *r = &sRides[ride];
+
+    if (ride == HALUNA_RIDE_RAYQUAZA)
+        HalunaRide_SyncRayquaza();
 
     if (!CheckBagHasItem(ITEM_ISLAND_PAD, 1))
         return FALSE;
@@ -209,8 +261,9 @@ u8 HalunaRide_LoadFlyPalette(void)
 }
 
 // ---------------------------------------------------------------- the pad screen
-#define APP_COUNT   8
-#define APP_ROTOM   7
+#define APP_COUNT   9
+#define APP_ROTOM   8
+#define APP_TOP     5   // tiles in the upper row, the lower one has the rest (tools/haluna_ui/island_pad.py)
 #define TAG_CURSOR  0x5A00
 #define TAG_LOCK    0x5A01
 #define TAG_GRAY    0x5A20   // + icon palette index: greyed out icon palettes
@@ -232,10 +285,8 @@ enum
     PAD_ACT_STRENGTH,
     PAD_ACT_SNIFF,
     PAD_ACT_FLY,
+    PAD_ACT_SKY,
 };
-
-static const u8 sAppCols[4] = {3, 9, 15, 21};
-static const u8 sAppRows[2] = {3, 9};
 
 static const u32 sPadTiles[] = INCGFX_U32("graphics/haluna_pad/pad_tiles.png", ".4bpp");
 static const u16 sPadMap[] = INCBIN_U16("graphics/haluna_pad/pad.bin");
@@ -334,7 +385,6 @@ static const u8 sText_RotomApp[] = _("Bzzt! That's me, ISLAND ROTOM!\nTap me for
 static const u8 sText_AlreadySurfing[] = _("Bzzt! You're already riding\nWAILORD! Enjoy the waves!");
 static const u8 sText_FaceWater[] = _("Bzzt! Face the open sea first,\nthen WAILORD can carry you!");
 static const u8 sText_FaceRock[] = _("Bzzt! Stand in front of a cracked\nrock, then call DONPHAN!");
-static const u8 sText_CantFlyHere[] = _("Bzzt! SALAMENCE can't fly in\nhere. Let's go outside first!");
 static const u8 sText_StrengthOn[] = _("Bzzt! HARIYAMA is already helping\nyou push boulders!");
 static const u8 sText_NoSniffWater[] = _("Bzzt! MIGHTYENA can't sniff\nanything out on the water!");
 
@@ -389,8 +439,8 @@ static u16 AppSpecies(u32 app)
 
 static void AppCenter(u32 app, s16 *x, s16 *y)
 {
-    *x = sAppCols[app % 4] * 8 + 20;
-    *y = sAppRows[app / 4] * 8 + 20;
+    *x = app < APP_TOP ? 40 + app * 40 : 60 + (app - APP_TOP) * 40;
+    *y = app < APP_TOP ? 44 : 90;
 }
 
 void CB2_OpenIslandPad(void)
@@ -670,6 +720,11 @@ static void TryUseApp(u8 taskId)
         else
             { Close(taskId, PAD_ACT_SNIFF); return; }
         break;
+    case HALUNA_RIDE_RAYQUAZA:
+        if (SkyRideProblem() == NULL)
+            { Close(taskId, PAD_ACT_SKY); return; }
+        Say(SkyRideProblem());
+        break;
     default:   // Gyarados and Relicanth work by themselves
         Say(sRides[app].desc);
         break;
@@ -711,11 +766,11 @@ static void Task_PadInput(u8 taskId)
         return;
     }
     if (JOY_NEW(DPAD_LEFT))
-        sPad->cursor = (sPad->cursor & 4) | ((sPad->cursor + 3) & 3);
+        sPad->cursor = old == 0 ? APP_TOP - 1 : old == APP_TOP ? APP_COUNT - 1 : old - 1;
     else if (JOY_NEW(DPAD_RIGHT))
-        sPad->cursor = (sPad->cursor & 4) | ((sPad->cursor + 1) & 3);
+        sPad->cursor = old == APP_TOP - 1 ? 0 : old == APP_COUNT - 1 ? APP_TOP : old + 1;
     else if (JOY_NEW(DPAD_UP) || JOY_NEW(DPAD_DOWN))
-        sPad->cursor ^= 4;
+        sPad->cursor = old >= APP_TOP ? old - APP_TOP : min(old + APP_TOP, APP_COUNT - 1);
 
     if (sPad->cursor != old)
     {
@@ -928,6 +983,10 @@ static void Task_IslandPadFieldAction(u8 taskId)
         gTasks[taskId].data[0] = 0;
         gTasks[taskId].func = HalunaPad_Sniff;
         break;
+    case PAD_ACT_SKY:
+        DestroyTask(taskId);
+        ScriptContext_SetupScript(SkyRideScript());
+        break;
     default:
         DestroyTask(taskId);
         UnlockPlayerFieldControls();
@@ -972,7 +1031,7 @@ const u8 *HalunaPad_FindTooWideText(void)
 {
     static const u8 *const sFixed[] = {
         sText_RotomApp, sText_AlreadySurfing, sText_FaceWater, sText_FaceRock, sText_CantFlyHere,
-        sText_StrengthOn, sText_NoSniffWater, sText_TipLeague, sText_TipChampion,
+        sText_StrengthOn, sText_NoSniffWater, sText_NoSkyWater, sText_NoSkyIndoors, sText_TipLeague, sText_TipChampion,
     };
     u32 i;
     for (i = 0; i < ARRAY_COUNT(sFixed); i++)
@@ -1184,6 +1243,12 @@ static void PadMenuDo(u8 taskId, u32 item)
                 gTasks[taskId].data[i] = 0;
             gTasks[taskId].func = HalunaPad_Sniff;
         }
+        return;
+    case HALUNA_RIDE_RAYQUAZA:
+        if (SkyRideProblem() == NULL)
+            PadMenuScript(taskId, SkyRideScript());
+        else
+            PadMenuSay(taskId, SkyRideProblem());
         return;
     }
     Task_PadMenuEnd(taskId);

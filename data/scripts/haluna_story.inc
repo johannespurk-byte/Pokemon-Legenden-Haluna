@@ -1399,7 +1399,8 @@ HalunaStory_Glutkrater_OnTransition::
 HalunaStory_Himmelspfad_OnTransition::
 	call_if_ne VAR_HALUNA_LEGEND, 1, HalunaStory_HideLegendPerson
 	call_if_lt VAR_HALUNA_LEGEND, 2, HalunaStory_HideLegendMon
-	call_if_set FLAG_HALUNA_MET_RAYQUAZA, HalunaStory_HideLegendMon
+	special HalunaRide_SyncRayquaza   @ it comes back until it is caught
+	call_if_set FLAG_HALUNA_RIDE_RAYQUAZA, HalunaStory_HideLegendMon
 	end
 
 HalunaStory_Perlenhalle_OnTransition::
@@ -1495,7 +1496,21 @@ HalunaStory_Legend_Rayquaza::
 	goto_if_eq VAR_RESULT, B_OUTCOME_RAN, HalunaStory_Rift_BeastStay
 	goto_if_eq VAR_RESULT, B_OUTCOME_PLAYER_TELEPORTED, HalunaStory_Rift_BeastStay
 	setflag FLAG_HALUNA_MET_RAYQUAZA
+	goto_if_eq VAR_RESULT, B_OUTCOME_CAUGHT, HalunaStory_Legend_RayquazaCaught
+	msgbox HalunaStory_Legend_Text_RayquazaFlees, MSGBOX_DEFAULT
+	closemessage
 	goto Common_EventScript_RemoveStaticPokemon
+	end
+
+HalunaStory_Legend_RayquazaCaught:
+	fadescreenswapbuffers FADE_TO_BLACK
+	removeobject VAR_LAST_TALKED
+	fadescreenswapbuffers FADE_FROM_BLACK
+	msgbox HalunaStory_Legend_Text_RayquazaCaught, MSGBOX_DEFAULT
+	setflag FLAG_HALUNA_RIDE_RAYQUAZA
+	setvar VAR_0x8004, HALUNA_RIDE_RAYQUAZA
+	call Common_EventScript_HalunaRegisterRide
+	release
 	end
 
 HalunaStory_Legend_Text_HeliosIntro:
@@ -1776,6 +1791,7 @@ HalunaStory_Fallhoehe_Tourney::
 	return
 
 HalunaStory_Perlendorf_Tourney::
+	call HalunaDeep_Perlendorf
 	call_if_ne VAR_HALUNA_TOURNEY, 2, HalunaStory_HideTourneyKings
 	return
 
@@ -2191,3 +2207,631 @@ HalunaStory_Guardian_Text_Sun:
 	.string "The desert air shimmers with heat…\p"
 	.string "The sun disc between its horns\n"
 	.string "blazes up!$"
+
+@ ---- chapters 23-27 (tools/haluna_story/depths_sky_story.py)
+@ called by the map script of Perlendorf: PERLA at the shore while the deep calls
+HalunaDeep_Perlendorf::
+	setflag FLAG_TEMP_1C
+	goto_if_lt VAR_HALUNA_TOURNEY, 3, HalunaDeep_Return
+	goto_if_ge VAR_HALUNA_DEPTH, 4, HalunaDeep_Return
+	clearflag FLAG_TEMP_1C
+HalunaDeep_Return:
+	return
+
+HalunaDeep_EventScript_Perla::
+	lock
+	faceplayer
+	goto_if_eq VAR_HALUNA_DEPTH, 1, HalunaDeep_Perla_Search
+	goto_if_eq VAR_HALUNA_DEPTH, 2, HalunaDeep_Perla_Temple
+	goto_if_eq VAR_HALUNA_DEPTH, 3, HalunaDeep_Perla_Thanks
+	msgbox HalunaDeep_Text_PerlaSong, MSGBOX_DEFAULT
+	setvar VAR_HALUNA_DEPTH, 1
+	release
+	end
+
+HalunaDeep_Perla_Search:
+	msgbox HalunaDeep_Text_PerlaSearch, MSGBOX_DEFAULT
+	release
+	end
+
+HalunaDeep_Perla_Temple:
+	msgbox HalunaDeep_Text_PerlaTemple, MSGBOX_DEFAULT
+	release
+	end
+
+HalunaDeep_Perla_Thanks:
+	msgbox HalunaDeep_Text_PerlaThanks, MSGBOX_DEFAULT
+	giveitem ITEM_ABILITY_PATCH
+	goto_if_eq VAR_RESULT, FALSE, HalunaDeep_BagFull
+	giveitem ITEM_GOLD_BOTTLE_CAP
+	msgbox HalunaDeep_Text_PerlaBye, MSGBOX_DEFAULT
+	closemessage
+	setvar VAR_HALUNA_DEPTH, 4
+	fadescreen FADE_TO_BLACK
+	removeobject LOCALID_HALUNA_DEEP_PERLA
+	fadescreen FADE_FROM_BLACK
+	release
+	end
+
+HalunaDeep_BagFull:
+	msgbox HalunaDeep_Text_BagFull, MSGBOX_DEFAULT
+	release
+	end
+
+HalunaDeep_Release:
+	releaseall
+	end
+
+HalunaDeep_EventScript_Tablet1::
+	lockall
+	goto_if_set FLAG_HALUNA_TIDE_TABLET_1, HalunaDeep_Tablet1_Read
+	goto_if_eq VAR_HALUNA_DEPTH, 0, HalunaDeep_Tablet_Asleep
+	msgbox HalunaDeep_Text_TabletGuard, MSGBOX_DEFAULT
+	closemessage
+	waitse
+	playmoncry SPECIES_DHELMISE, CRY_MODE_ENCOUNTER
+	delay 40
+	waitmoncry
+	setwildbattle SPECIES_DHELMISE, 76
+	setvar VAR_0x8004, 0
+	special HalunaScaleWildBattle
+	setflag FLAG_SYS_CTRL_OBJ_DELETE
+	dowildbattle
+	clearflag FLAG_SYS_CTRL_OBJ_DELETE
+	specialvar VAR_RESULT, GetBattleOutcome
+	goto_if_eq VAR_RESULT, B_OUTCOME_RAN, HalunaDeep_Release
+	goto_if_eq VAR_RESULT, B_OUTCOME_PLAYER_TELEPORTED, HalunaDeep_Release
+	setflag FLAG_HALUNA_TIDE_TABLET_1
+	playfanfare MUS_OBTAIN_ITEM
+	msgbox HalunaDeep_Text_TabletFound, MSGBOX_DEFAULT
+	waitfanfare
+	msgbox HalunaDeep_Text_Tablet1, MSGBOX_DEFAULT
+	call HalunaDeep_CountTablets
+	releaseall
+	end
+
+HalunaDeep_Tablet1_Read:
+	msgbox HalunaDeep_Text_Tablet1, MSGBOX_DEFAULT
+	releaseall
+	end
+
+HalunaDeep_EventScript_Tablet2::
+	lockall
+	goto_if_set FLAG_HALUNA_TIDE_TABLET_2, HalunaDeep_Tablet2_Read
+	goto_if_eq VAR_HALUNA_DEPTH, 0, HalunaDeep_Tablet_Asleep
+	msgbox HalunaDeep_Text_TabletGuard, MSGBOX_DEFAULT
+	closemessage
+	waitse
+	playmoncry SPECIES_KINGDRA, CRY_MODE_ENCOUNTER
+	delay 40
+	waitmoncry
+	setwildbattle SPECIES_KINGDRA, 77
+	setvar VAR_0x8004, 0
+	special HalunaScaleWildBattle
+	setflag FLAG_SYS_CTRL_OBJ_DELETE
+	dowildbattle
+	clearflag FLAG_SYS_CTRL_OBJ_DELETE
+	specialvar VAR_RESULT, GetBattleOutcome
+	goto_if_eq VAR_RESULT, B_OUTCOME_RAN, HalunaDeep_Release
+	goto_if_eq VAR_RESULT, B_OUTCOME_PLAYER_TELEPORTED, HalunaDeep_Release
+	setflag FLAG_HALUNA_TIDE_TABLET_2
+	playfanfare MUS_OBTAIN_ITEM
+	msgbox HalunaDeep_Text_TabletFound, MSGBOX_DEFAULT
+	waitfanfare
+	msgbox HalunaDeep_Text_Tablet2, MSGBOX_DEFAULT
+	call HalunaDeep_CountTablets
+	releaseall
+	end
+
+HalunaDeep_Tablet2_Read:
+	msgbox HalunaDeep_Text_Tablet2, MSGBOX_DEFAULT
+	releaseall
+	end
+
+HalunaDeep_EventScript_Tablet3::
+	lockall
+	goto_if_set FLAG_HALUNA_TIDE_TABLET_3, HalunaDeep_Tablet3_Read
+	goto_if_eq VAR_HALUNA_DEPTH, 0, HalunaDeep_Tablet_Asleep
+	msgbox HalunaDeep_Text_TabletGuard, MSGBOX_DEFAULT
+	closemessage
+	waitse
+	playmoncry SPECIES_MILOTIC, CRY_MODE_ENCOUNTER
+	delay 40
+	waitmoncry
+	setwildbattle SPECIES_MILOTIC, 78
+	setvar VAR_0x8004, 0
+	special HalunaScaleWildBattle
+	setflag FLAG_SYS_CTRL_OBJ_DELETE
+	dowildbattle
+	clearflag FLAG_SYS_CTRL_OBJ_DELETE
+	specialvar VAR_RESULT, GetBattleOutcome
+	goto_if_eq VAR_RESULT, B_OUTCOME_RAN, HalunaDeep_Release
+	goto_if_eq VAR_RESULT, B_OUTCOME_PLAYER_TELEPORTED, HalunaDeep_Release
+	setflag FLAG_HALUNA_TIDE_TABLET_3
+	playfanfare MUS_OBTAIN_ITEM
+	msgbox HalunaDeep_Text_TabletFound, MSGBOX_DEFAULT
+	waitfanfare
+	msgbox HalunaDeep_Text_Tablet3, MSGBOX_DEFAULT
+	call HalunaDeep_CountTablets
+	releaseall
+	end
+
+HalunaDeep_Tablet3_Read:
+	msgbox HalunaDeep_Text_Tablet3, MSGBOX_DEFAULT
+	releaseall
+	end
+
+HalunaDeep_Tablet_Asleep:
+	msgbox HalunaDeep_Text_TabletAsleep, MSGBOX_DEFAULT
+	releaseall
+	end
+
+HalunaDeep_CountTablets:
+	goto_if_unset FLAG_HALUNA_TIDE_TABLET_1, HalunaDeep_Return
+	goto_if_unset FLAG_HALUNA_TIDE_TABLET_2, HalunaDeep_Return
+	goto_if_unset FLAG_HALUNA_TIDE_TABLET_3, HalunaDeep_Return
+	setvar VAR_HALUNA_DEPTH, 2
+	playse SE_M_EARTHQUAKE
+	msgbox HalunaDeep_Text_GateOpens, MSGBOX_DEFAULT
+	return
+
+HalunaDeep_Gate_OnTransition::
+	call_if_ge VAR_HALUNA_DEPTH, 2, HalunaDeep_OpenGate
+	end
+
+HalunaDeep_OpenGate:
+	setflag FLAG_TEMP_1A
+	return
+
+HalunaDeep_EventScript_Seal::
+	lockall
+	msgbox HalunaDeep_Text_Seal, MSGBOX_DEFAULT
+	releaseall
+	end
+
+HalunaDeep_Temple_OnTransition::
+	setflag FLAG_TEMP_1B
+	call_if_ge VAR_HALUNA_DEPTH, 3, HalunaDeep_ShowLugia
+	call_if_set FLAG_HALUNA_MET_LUGIA, HalunaDeep_HideMon
+	end
+
+HalunaDeep_ShowLugia:
+	clearflag FLAG_TEMP_1B
+	return
+
+HalunaDeep_HideMon:
+	setflag FLAG_TEMP_1B
+	return
+
+HalunaDeep_EventScript_TempleStone::
+	msgbox HalunaDeep_Text_TempleStone, MSGBOX_SIGN
+	end
+
+HalunaDeep_EventScript_Murena::
+	lock
+	faceplayer
+	goto_if_ge VAR_HALUNA_DEPTH, 3, HalunaDeep_Murena_Again
+	msgbox HalunaDeep_Text_MurenaIntro, MSGBOX_DEFAULT
+	trainerbattle_no_intro TRAINER_JUAN_3, HalunaDeep_Text_MurenaDefeat
+	msgbox HalunaDeep_Text_MurenaAfter, MSGBOX_DEFAULT
+	closemessage
+	setvar VAR_HALUNA_DEPTH, 3
+	playse SE_M_EARTHQUAKE
+	fadescreen FADE_TO_BLACK
+	clearflag FLAG_TEMP_1B
+	addobject LOCALID_HALUNA_DEEP_LUGIA
+	fadescreen FADE_FROM_BLACK
+	playmoncry SPECIES_LUGIA, CRY_MODE_ENCOUNTER
+	waitmoncry
+	msgbox HalunaDeep_Text_LugiaAppears, MSGBOX_DEFAULT
+	release
+	end
+
+HalunaDeep_Murena_Again:
+	goto_if_set FLAG_HALUNA_DAILY_MURENA, HalunaDeep_Murena_Tomorrow
+	msgbox HalunaDeep_Text_MurenaAgain, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, HalunaDeep_Murena_Tomorrow
+	trainerbattle_no_intro TRAINER_JUAN_4, HalunaDeep_Text_MurenaDefeat
+	setflag FLAG_HALUNA_DAILY_MURENA
+	msgbox HalunaDeep_Text_MurenaPearls, MSGBOX_DEFAULT
+	giveitem ITEM_BIG_PEARL, 3
+	release
+	end
+
+HalunaDeep_Murena_Tomorrow:
+	msgbox HalunaDeep_Text_MurenaTomorrow, MSGBOX_DEFAULT
+	release
+	end
+
+HalunaDeep_EventScript_Lugia::
+	lock
+	msgbox HalunaDeep_Text_Lugia, MSGBOX_DEFAULT
+	closemessage
+	waitse
+	playmoncry SPECIES_LUGIA, CRY_MODE_ENCOUNTER
+	delay 40
+	waitmoncry
+	setwildbattle SPECIES_LUGIA, 80
+	setvar VAR_0x8004, 0
+	special HalunaScaleWildBattle
+	setflag FLAG_SYS_CTRL_OBJ_DELETE
+	dowildbattle
+	clearflag FLAG_SYS_CTRL_OBJ_DELETE
+	specialvar VAR_RESULT, GetBattleOutcome
+	goto_if_eq VAR_RESULT, B_OUTCOME_RAN, HalunaStory_Rift_BeastStay
+	goto_if_eq VAR_RESULT, B_OUTCOME_PLAYER_TELEPORTED, HalunaStory_Rift_BeastStay
+	setflag FLAG_HALUNA_MET_LUGIA
+	goto Common_EventScript_RemoveStaticPokemon
+	end
+
+HalunaDeep_EventScript_Spring1::
+	lockall
+	goto_if_set FLAG_HALUNA_SPRING_1, HalunaDeep_Spring_Glows
+	msgbox HalunaDeep_Text_SpringTouch, MSGBOX_DEFAULT
+	playse SE_M_BUBBLE
+	setflag FLAG_HALUNA_SPRING_1
+	goto HalunaDeep_Spring_Count
+	end
+
+HalunaDeep_EventScript_Spring2::
+	lockall
+	goto_if_set FLAG_HALUNA_SPRING_2, HalunaDeep_Spring_Glows
+	msgbox HalunaDeep_Text_SpringTouch, MSGBOX_DEFAULT
+	playse SE_M_BUBBLE
+	setflag FLAG_HALUNA_SPRING_2
+	goto HalunaDeep_Spring_Count
+	end
+
+HalunaDeep_EventScript_Spring3::
+	lockall
+	goto_if_set FLAG_HALUNA_SPRING_3, HalunaDeep_Spring_Glows
+	msgbox HalunaDeep_Text_SpringTouch, MSGBOX_DEFAULT
+	playse SE_M_BUBBLE
+	setflag FLAG_HALUNA_SPRING_3
+	goto HalunaDeep_Spring_Count
+	end
+
+HalunaDeep_Spring_Glows:
+	msgbox HalunaDeep_Text_SpringGlows, MSGBOX_DEFAULT
+	releaseall
+	end
+
+HalunaDeep_Spring_Count:
+	goto_if_unset FLAG_HALUNA_SPRING_1, HalunaDeep_Spring_More
+	goto_if_unset FLAG_HALUNA_SPRING_2, HalunaDeep_Spring_More
+	goto_if_unset FLAG_HALUNA_SPRING_3, HalunaDeep_Spring_More
+	msgbox HalunaDeep_Text_SpringAll, MSGBOX_DEFAULT
+	releaseall
+	end
+
+HalunaDeep_Spring_More:
+	msgbox HalunaDeep_Text_SpringMore, MSGBOX_DEFAULT
+	releaseall
+	end
+
+HalunaDeep_Grotto_OnTransition::
+	setflag FLAG_TEMP_1B
+	goto_if_set FLAG_HALUNA_MET_SUICUNE, HalunaDeep_End
+	goto_if_unset FLAG_HALUNA_SPRING_1, HalunaDeep_End
+	goto_if_unset FLAG_HALUNA_SPRING_2, HalunaDeep_End
+	goto_if_unset FLAG_HALUNA_SPRING_3, HalunaDeep_End
+	clearflag FLAG_TEMP_1B
+HalunaDeep_End:
+	end
+
+HalunaDeep_EventScript_Suicune::
+	lock
+	msgbox HalunaDeep_Text_Suicune, MSGBOX_DEFAULT
+	closemessage
+	waitse
+	playmoncry SPECIES_SUICUNE, CRY_MODE_ENCOUNTER
+	delay 40
+	waitmoncry
+	setwildbattle SPECIES_SUICUNE, 75
+	setvar VAR_0x8004, 0
+	special HalunaScaleWildBattle
+	setflag FLAG_SYS_CTRL_OBJ_DELETE
+	dowildbattle
+	clearflag FLAG_SYS_CTRL_OBJ_DELETE
+	specialvar VAR_RESULT, GetBattleOutcome
+	goto_if_eq VAR_RESULT, B_OUTCOME_RAN, HalunaStory_Rift_BeastStay
+	goto_if_eq VAR_RESULT, B_OUTCOME_PLAYER_TELEPORTED, HalunaStory_Rift_BeastStay
+	setflag FLAG_HALUNA_MET_SUICUNE
+	goto Common_EventScript_RemoveStaticPokemon
+	end
+
+HalunaSky_Isles_OnTransition::
+	goto_if_ge VAR_HALUNA_SKY, 1, HalunaSky_Isles_Open
+	setflag FLAG_TEMP_1B
+	end
+
+HalunaSky_Isles_Open:
+	setflag FLAG_TEMP_1A
+	end
+
+HalunaSky_EventScript_Sign::
+	msgbox HalunaSky_Text_Sign, MSGBOX_SIGN
+	end
+
+HalunaSky_EventScript_Healer::
+	lock
+	faceplayer
+	msgbox HalunaSky_Text_Healer, MSGBOX_DEFAULT
+	closemessage
+	call Common_EventScript_OutOfCenterPartyHeal
+	msgbox HalunaSky_Text_Healed, MSGBOX_DEFAULT
+	release
+	end
+
+HalunaSky_EventScript_Aeria::
+	lock
+	faceplayer
+	msgbox HalunaSky_Text_AeriaIntro, MSGBOX_DEFAULT
+	trainerbattle_no_intro TRAINER_WINONA_3, HalunaSky_Text_AeriaDefeat
+	msgbox HalunaSky_Text_AeriaAfter, MSGBOX_DEFAULT
+	giveitem ITEM_RARE_CANDY, 5
+	closemessage
+	setvar VAR_HALUNA_SKY, 1
+	fadescreen FADE_TO_BLACK
+	setflag FLAG_TEMP_1A
+	removeobject LOCALID_HALUNA_SKY_AERIA
+	clearflag FLAG_TEMP_1B
+	addobject LOCALID_HALUNA_SKY_AERIA_2
+	fadescreen FADE_FROM_BLACK
+	release
+	end
+
+HalunaSky_EventScript_AeriaDaily::
+	lock
+	faceplayer
+	goto_if_set FLAG_HALUNA_DAILY_AERIA, HalunaSky_Aeria_Tomorrow
+	msgbox HalunaSky_Text_AeriaAgain, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, HalunaSky_Aeria_Tomorrow
+	trainerbattle_no_intro TRAINER_WINONA_4, HalunaSky_Text_AeriaDefeat
+	setflag FLAG_HALUNA_DAILY_AERIA
+	msgbox HalunaSky_Text_AeriaCandy, MSGBOX_DEFAULT
+	giveitem ITEM_RARE_CANDY, 3
+	release
+	end
+
+HalunaSky_Aeria_Tomorrow:
+	msgbox HalunaSky_Text_AeriaTomorrow, MSGBOX_DEFAULT
+	release
+	end
+
+HalunaSky_Throne_OnTransition::
+	call_if_set FLAG_HALUNA_MET_HOOH, HalunaDeep_HideMon
+	end
+
+HalunaSky_EventScript_HoOh::
+	lock
+	msgbox HalunaSky_Text_HoOh, MSGBOX_DEFAULT
+	closemessage
+	waitse
+	playmoncry SPECIES_HO_OH, CRY_MODE_ENCOUNTER
+	delay 40
+	waitmoncry
+	setwildbattle SPECIES_HO_OH, 80
+	setvar VAR_0x8004, 0
+	special HalunaScaleWildBattle
+	setflag FLAG_SYS_CTRL_OBJ_DELETE
+	dowildbattle
+	clearflag FLAG_SYS_CTRL_OBJ_DELETE
+	specialvar VAR_RESULT, GetBattleOutcome
+	goto_if_eq VAR_RESULT, B_OUTCOME_RAN, HalunaStory_Rift_BeastStay
+	goto_if_eq VAR_RESULT, B_OUTCOME_PLAYER_TELEPORTED, HalunaStory_Rift_BeastStay
+	setflag FLAG_HALUNA_MET_HOOH
+	goto Common_EventScript_RemoveStaticPokemon
+	end
+
+HalunaDeep_Text_BagFull:
+	.string "Oh, your BAG is full! Come back when\n"
+	.string "you have some room.$"
+
+HalunaDeep_Text_PerlaSong:
+	.string "PERLA: {PLAYER}! Do you hear it too?\n"
+	.string "Every night a song rises from the\l"
+	.string "sea.\p"
+	.string "Our oldest pearl divers knew it. A\n"
+	.string "temple sank beneath the waves off\l"
+	.string "HALUNA, and something in it still\l"
+	.string "sings.\p"
+	.string "Three tide tablets show the way.\n"
+	.string "They lie on the seabed below the\l"
+	.string "CORAL REEF, ROUTE 8 and ROUTE 9.\p"
+	.string "Look for dark water and dive with\n"
+	.string "RELICANTH. But be careful: strong\l"
+	.string "POKéMON guard the tablets!$"
+
+HalunaDeep_Text_PerlaSearch:
+	.string "PERLA: The three tablets lie on the\n"
+	.string "seabed below the CORAL REEF, ROUTE 8\l"
+	.string "and ROUTE 9.\p"
+	.string "Where the water is dark, you can\n"
+	.string "dive!$"
+
+HalunaDeep_Text_PerlaTemple:
+	.string "PERLA: You found all three! Then the\n"
+	.string "gate below ROUTE 12 must be open\l"
+	.string "now.\p"
+	.string "The song is getting louder…$"
+
+HalunaDeep_Text_PerlaThanks:
+	.string "PERLA: The song has changed. It\n"
+	.string "sounds happy now! You met the\l"
+	.string "guardian of the deep, didn't you?\p"
+	.string "MURENA was my best pupil. She only\n"
+	.string "wanted to prove herself. I'll talk\l"
+	.string "to her.\p"
+	.string "This is the treasure of the pearl\n"
+	.string "divers. It belongs to you now!$"
+
+HalunaDeep_Text_PerlaBye:
+	.string "PERLA: I'm going home to my arena.\n"
+	.string "Come by and listen to the sea with\l"
+	.string "me!$"
+
+HalunaDeep_Text_TabletAsleep:
+	.string "A stone slab covered with shells.\n"
+	.string "The old signs on it are dark.$"
+
+HalunaDeep_Text_TabletGuard:
+	.string "The signs on the tablet light up! A\n"
+	.string "shadow darts out of the seaweed!$"
+
+HalunaDeep_Text_TabletFound:
+	.string "{PLAYER} copied the signs of the\n"
+	.string "tide tablet!$"
+
+HalunaDeep_Text_Tablet1:
+	.string "“When the sea was angry, one voice\n"
+	.string "calmed the waves.”$"
+
+HalunaDeep_Text_Tablet2:
+	.string "“We built it a house of stone. The\n"
+	.string "sea took the house, but not the\l"
+	.string "song.”$"
+
+HalunaDeep_Text_Tablet3:
+	.string "“Where the water is warmest, the\n"
+	.string "gate sleeps. Three signs open it.”$"
+
+HalunaDeep_Text_GateOpens:
+	.string "The seabed trembles…\p"
+	.string "ROTOM: Bzzt! Three of three!\n"
+	.string "Something opened deep below ROUTE\l"
+	.string "12!$"
+
+HalunaDeep_Text_Seal:
+	.string "A stone figure with three empty\n"
+	.string "signs blocks the gate. It won't move\l"
+	.string "at all.$"
+
+HalunaDeep_Text_TempleStone:
+	.string "“Bow your head and listen. The one\n"
+	.string "who sings does not need words.”$"
+
+HalunaDeep_Text_MurenaIntro:
+	.string "MURENA: So PERLA sent you. Of\n"
+	.string "course. She never believed that I\l"
+	.string "would find the temple.\p"
+	.string "I've been diving for this song for\n"
+	.string "ten years. And now the CHAMPION\l"
+	.string "strolls in?\p"
+	.string "Show me that you deserve to hear it!$"
+
+HalunaDeep_Text_MurenaDefeat:
+	.string "I ran out of air…$"
+
+HalunaDeep_Text_MurenaAfter:
+	.string "MURENA: You're not here for fame. I\n"
+	.string "can hear it in your POKéMON.\p"
+	.string "…Wait. The song! It's right behind\n"
+	.string "me!$"
+
+HalunaDeep_Text_LugiaAppears:
+	.string "The singer of the deep has awakened\n"
+	.string "on the altar!$"
+
+HalunaDeep_Text_MurenaAgain:
+	.string "MURENA: The temple is a good place\n"
+	.string "to train. One more battle for a few\l"
+	.string "pearls?$"
+
+HalunaDeep_Text_MurenaPearls:
+	.string "MURENA: You dive deeper every time!\n"
+	.string "Here, I promised you pearls.$"
+
+HalunaDeep_Text_MurenaTomorrow:
+	.string "MURENA: I'll be here tomorrow, too.\n"
+	.string "The sea isn't going anywhere.$"
+
+HalunaDeep_Text_Lugia:
+	.string "A deep, calm song fills the temple…\p"
+	.string "The water stands perfectly still.$"
+
+HalunaDeep_Text_SpringTouch:
+	.string "An old spring stone. {PLAYER} puts a\n"
+	.string "hand on it…\p"
+	.string "Clear water bubbles up!$"
+
+HalunaDeep_Text_SpringGlows:
+	.string "Clear water runs over the spring\n"
+	.string "stone.$"
+
+HalunaDeep_Text_SpringMore:
+	.string "Letters shine through the water:\n"
+	.string "“Three springs behind three\l"
+	.string "waterfalls. In a grove, in a grotto,\l"
+	.string "in the heart of the falls.”$"
+
+HalunaDeep_Text_SpringAll:
+	.string "All three springs flow again!\p"
+	.string "A cool wind rises. It blows towards\n"
+	.string "the SPRING GROTTO behind the falls\l"
+	.string "of FALLTOP.$"
+
+HalunaDeep_Text_Suicune:
+	.string "A POKéMON walks across the water\n"
+	.string "without a sound…$"
+
+HalunaSky_Text_Sign:
+	.string "ISLES IN THE SKY. “Only the wind and\n"
+	.string "the sky dragon know the way.”$"
+
+HalunaSky_Text_Healer:
+	.string "You came here on RAYQUAZA? Wow! Your\n"
+	.string "POKéMON must be dizzy. Let me take\l"
+	.string "care of them!$"
+
+HalunaSky_Text_Healed:
+	.string "All better! Tap RAYQUAZA in your\n"
+	.string "ISLAND PAD when you want to go back\l"
+	.string "down.$"
+
+HalunaSky_Text_AeriaIntro:
+	.string "AERIA: A visitor! No one has come up\n"
+	.string "here since my grandmother's time.\p"
+	.string "I'm AERIA. My family guards the\n"
+	.string "rainbow gate behind me. It leads to\l"
+	.string "the SKY THRONE.\p"
+	.string "RAYQUAZA trusts you. But the one on\n"
+	.string "the throne wants to see a brave\l"
+	.string "heart. Fly against me!$"
+
+HalunaSky_Text_AeriaDefeat:
+	.string "What a storm! You blew me right off\n"
+	.string "the clouds!$"
+
+HalunaSky_Text_AeriaAfter:
+	.string "AERIA: Now I know why the sky dragon\n"
+	.string "carries you.\p"
+	.string "The gate is open. Step into the\n"
+	.string "whirl, and be polite up there!$"
+
+HalunaSky_Text_AeriaAgain:
+	.string "AERIA: The wind is perfect today!\n"
+	.string "Shall we have another battle?$"
+
+HalunaSky_Text_AeriaCandy:
+	.string "AERIA: Wonderful! These fell out of\n"
+	.string "a cloud this morning. Take them!$"
+
+HalunaSky_Text_AeriaTomorrow:
+	.string "AERIA: Come back when the wind has\n"
+	.string "turned. Tomorrow, maybe?$"
+
+HalunaSky_Text_HoOh:
+	.string "Seven colors shine on the clouds…\p"
+	.string "Warm feathers drift down from the\n"
+	.string "throne!$"
+
+HalunaStory_Legend_Text_RayquazaFlees:
+	.string "RAYQUAZA shot up into the clouds!\p"
+	.string "It will come back. Catch it, and it\n"
+	.string "may carry you!$"
+
+HalunaStory_Legend_Text_RayquazaCaught:
+	.string "RAYQUAZA looks up at the sky. It\n"
+	.string "wants to show you something!$"
+

@@ -10,7 +10,8 @@ every text box, battle and flag state.
 Run from the repository root:  python3 tools/haluna_test/run_trial_test.py
                                python3 tools/haluna_test/run_trial_test.py --pilot start
 ("--pilot start" runs autotest_start.c on an unchanged new game: bed, wake-up scene, PC-BOX.)
-("--pilot postgame" plays the post-game story, chapters 7-21: python3 tools/haluna_test/gen_postgame.py first.)
+("--pilot depths" dives, climbs waterfalls and flies with Rayquaza from the pad.)
+("--pilot postgame" plays the post-game story, chapters 7-27: python3 tools/haluna_test/gen_postgame.py first.)
 ("--pilot shrine" calls and fights the four guardians of the Guardian Shrine.)
 ("--pilot zpower" uses Z-Move, island power and Mega in one battle, also in doubles.)
 ("--pilot zanim" uses all 35 Z-Moves and the island power once: names and animations.)

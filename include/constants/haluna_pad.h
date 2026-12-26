@@ -9,7 +9,8 @@
 #define HALUNA_RIDE_GYARADOS   4   // climbs waterfalls (Waterfall)
 #define HALUNA_RIDE_RELICANTH  5   // dives into deep water (Dive)
 #define HALUNA_RIDE_MIGHTYENA  6   // sniffs out hidden items
-#define HALUNA_RIDE_COUNT      7
+#define HALUNA_RIDE_RAYQUAZA   7   // carries you above the clouds and back
+#define HALUNA_RIDE_COUNT      8
 
 // "Party slot" a field move script gets back from checkfieldmove when a ride Pokemon does the job.
 // bufferpartymonnick and the field move cut-in understand it.

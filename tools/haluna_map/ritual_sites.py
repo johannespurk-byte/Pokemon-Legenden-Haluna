@@ -157,7 +157,7 @@ def draw_lava(B):
     lava -= {(8, 12), (12, 12), (8, 16), (12, 16)}
     ring = rects(B, (7, 11, 7, 7))
     c = B.Canvas(W, H, rock)
-    B.wall_autotile(c, floor | lava, walls, rock)
+    B.wall_autotile(c, floor | lava, walls, rock, lambda x, y: "magma" if (x, y) in lava else "lava")
     for p in floor - ring:
         c.set(*p, floor_b)
     for (x, y) in lava:
@@ -175,7 +175,7 @@ def draw_terraces(B):
     stairs = rects(B, (5, 17, 2, 3), (14, 10, 2, 3))
     floor = rects(B, (3, 20, 15, 7), (3, 13, 15, 4), (2, 1, 17, 9)) | stairs
     c = B.Canvas(W, H, rock)
-    B.wall_autotile(c, floor, walls, rock)
+    B.wall_autotile(c, floor, walls, rock, "grass")
     for p in floor:
         c.set(*p, B.GRASS)
     for (x, y) in stairs:
@@ -210,7 +210,7 @@ def draw_circle(B):
     rock = B.DESERT_ROCK
     floor = rects(B, (2, 1, 17, 18), (4, 18, 15, 9)) - rects(B, (2, 1, 2, 2))
     c = B.Canvas(W, H, rock)
-    B.wall_autotile(c, floor, walls, rock)
+    B.wall_autotile(c, floor, walls, rock, "sand")
     for p in floor:
         c.set(*p, B.SAND)
     path = [(10, 21), (10, 19), (10, 17), (10, 15), (10, 13)]
@@ -244,20 +244,16 @@ def draw_grotto(B):
                            "LAYOUT_GRANITE_CAVE_1F", "LAYOUT_SEALED_CHAMBER_OUTER_ROOM", "LAYOUT_VICTORY_ROAD_B2F"],
                           floor_tiles | B.SEA_FAMILY)
     plain = B.typ(0x201)
-    rock = B.typ(0x212) if 0x212 in B.TYPICAL else walls.get(tuple([False] * 8), 0)
+    rock = B.CAVE_FILL
     floor = rects(B, (2, 2, 17, 22), (5, 22, 11, 5))
     lake = rects(B, (2, 16, 10, 3), (9, 11, 10, 2)) - {(2, 11)}
     c = B.Canvas(W, H, rock)
-    B.wall_autotile(c, floor, walls, rock)
+    B.wall_autotile(c, floor, walls, rock, "cave")
     for p in floor:
         c.set(*p, plain)
     vr = B.read_layout("VictoryRoad_B2F", 46, 31)
     VR = B.typ_in(vr)
-    cave_water = {0x27B, 0x180, 0x181, 0x189, 0x190, 0x192, 0x198, 0x19A, 0x179}
-    for p in lake:
-        c.set(*p, VR[0x27B])
-    B.water_autotile(c, lake, B.learn_water([vr], cave_water | {0x0B9, 0x0BB, 0x0B3, 0x0BC, 0x374, 0x375, 0x376,
-                                                                0x150, 0x151, 0x158, 0x159, 0x15A, 0x15B}, cave_water))
+    B.terrain.lake(c, lake, VR[0x27B])
     for (x, y) in floor:
         if (x, y - 1) in lake and (x, y) not in lake:
             c.set(x, y, VR[0x357])

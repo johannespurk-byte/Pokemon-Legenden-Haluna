@@ -638,6 +638,7 @@ gSpecials::
 	def_special StickerManGetBragFlags
 	def_special CheckAddCoins
 	def_special HalunaRide_Register
+	def_special HalunaRide_SyncRayquaza
 	def_special HalunaStarters_GetRivalSpecies
 	def_special HalunaBed_IsNight
 	def_special HalunaParty_HasType

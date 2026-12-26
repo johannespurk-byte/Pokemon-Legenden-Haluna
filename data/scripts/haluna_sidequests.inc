@@ -802,6 +802,271 @@ HalunaSide_Kingdra_Talk:
 	release
 	end
 
+HalunaSide_Nightlight::
+	lock
+	faceplayer
+	goto_if_set FLAG_HALUNA_SIDE_NIGHTLIGHT, HalunaSide_Nightlight_Talk
+	msgbox HalunaSide_Nightlight_Text_Ask, MSGBOX_DEFAULT
+	checkspecies SPECIES_CHINCHOU
+	goto_if_eq VAR_RESULT, FALSE, HalunaSide_End
+	playmoncry SPECIES_CHINCHOU, CRY_MODE_NORMAL
+	checkitemspace ITEM_DEEP_SEA_SCALE, 1
+	goto_if_eq VAR_RESULT, FALSE, HalunaSide_Full
+	msgbox HalunaSide_Nightlight_Text_Thanks, MSGBOX_DEFAULT
+	giveitem ITEM_DEEP_SEA_SCALE, 1
+	goto_if_eq VAR_RESULT, FALSE, HalunaSide_Full
+	addmoney 4000
+	buffernumberstring STR_VAR_1, 4000
+	call HalunaSide_Money
+	setflag FLAG_HALUNA_SIDE_NIGHTLIGHT
+	release
+	end
+
+HalunaSide_Nightlight_Talk:
+	msgbox HalunaSide_Nightlight_Text_After, MSGBOX_DEFAULT
+	release
+	end
+
+HalunaSide_Horsea::
+	lock
+	faceplayer
+	goto_if_set FLAG_HALUNA_SIDE_HORSEA, HalunaSide_Horsea_Talk
+	goto_if_set FLAG_HALUNA_SIDE_HORSEA_FOUND, HalunaSide_Horsea_Home
+	msgbox HalunaSide_Horsea_Text_Ask, MSGBOX_DEFAULT
+	release
+	end
+
+HalunaSide_Horsea_Home:
+	checkitemspace ITEM_DRAGON_SCALE, 1
+	goto_if_eq VAR_RESULT, FALSE, HalunaSide_Full
+	checkitemspace ITEM_BIG_PEARL, 2
+	goto_if_eq VAR_RESULT, FALSE, HalunaSide_Full
+	msgbox HalunaSide_Horsea_Text_Thanks, MSGBOX_DEFAULT
+	giveitem ITEM_DRAGON_SCALE, 1
+	goto_if_eq VAR_RESULT, FALSE, HalunaSide_Full
+	giveitem ITEM_BIG_PEARL, 2
+	addmoney 5250
+	buffernumberstring STR_VAR_1, 5250
+	call HalunaSide_Money
+	setflag FLAG_HALUNA_SIDE_HORSEA
+	release
+	end
+
+HalunaSide_Lost_Horsea::
+	lock
+	faceplayer
+	playmoncry SPECIES_HORSEA, CRY_MODE_NORMAL
+	msgbox HalunaSide_Horsea_Text_Found, MSGBOX_DEFAULT
+	waitmoncry
+	closemessage
+	msgbox HalunaSide_Horsea_Text_Fight, MSGBOX_DEFAULT
+	closemessage
+	playmoncry SPECIES_SHARPEDO, CRY_MODE_ENCOUNTER
+	delay 40
+	waitmoncry
+	setwildbattle SPECIES_SHARPEDO, 52
+	setvar VAR_0x8004, 2
+	special HalunaScaleWildBattle
+	setflag FLAG_SYS_CTRL_OBJ_DELETE
+	dowildbattle
+	clearflag FLAG_SYS_CTRL_OBJ_DELETE
+	specialvar VAR_RESULT, GetBattleOutcome
+	goto_if_eq VAR_RESULT, B_OUTCOME_RAN, HalunaSide_FoeStays
+	goto_if_eq VAR_RESULT, B_OUTCOME_PLAYER_TELEPORTED, HalunaSide_FoeStays
+	fadescreen FADE_TO_BLACK
+	removeobject VAR_LAST_TALKED
+	setflag FLAG_HALUNA_SIDE_HORSEA_FOUND
+	fadescreen FADE_FROM_BLACK
+	msgbox HalunaSide_Horsea_Text_Gone, MSGBOX_DEFAULT
+	release
+	end
+
+HalunaSide_Horsea_Talk:
+	msgbox HalunaSide_Horsea_Text_After, MSGBOX_DEFAULT
+	release
+	end
+
+HalunaSide_Bait::
+	lock
+	faceplayer
+	goto_if_set FLAG_HALUNA_SIDE_BAIT, HalunaSide_Bait_Talk
+	goto_if_set FLAG_HALUNA_SIDE_BAIT_PARCEL, HalunaSide_Bait_Talk
+	msgbox HalunaSide_Bait_Text_Ask, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, HalunaSide_End
+	setflag FLAG_HALUNA_SIDE_BAIT_PARCEL
+	msgbox HalunaSide_Bait_Text_Take, MSGBOX_DEFAULT
+	release
+	end
+
+HalunaSide_Bait_To::
+	lock
+	faceplayer
+	goto_if_set FLAG_HALUNA_SIDE_BAIT, HalunaSide_Bait_ToTalk
+	goto_if_unset FLAG_HALUNA_SIDE_BAIT_PARCEL, HalunaSide_Bait_ToTalk
+	goto_if_set FLAG_HALUNA_SIDE_BAIT_WON, HalunaSide_Bait_Won
+	msgbox HalunaSide_Bait_Text_Fight, MSGBOX_DEFAULT
+	closemessage
+	playmoncry SPECIES_GYARADOS, CRY_MODE_ENCOUNTER
+	delay 40
+	waitmoncry
+	setflag FLAG_HALUNA_TOTEM_BATTLE
+	settotemboost B_POSITION_OPPONENT_LEFT, 1, 0, 0, 1, 0
+	setwildbattle SPECIES_GYARADOS, 58, ITEM_SITRUS_BERRY
+	setvar VAR_0x8004, 3
+	special HalunaScaleWildBattle
+	setflag FLAG_SYS_CTRL_OBJ_DELETE
+	dowildbattle
+	clearflag FLAG_SYS_CTRL_OBJ_DELETE
+	clearflag FLAG_HALUNA_TOTEM_BATTLE
+	specialvar VAR_RESULT, GetBattleOutcome
+	goto_if_eq VAR_RESULT, B_OUTCOME_RAN, HalunaSide_FoeStays
+	goto_if_eq VAR_RESULT, B_OUTCOME_PLAYER_TELEPORTED, HalunaSide_FoeStays
+	setflag FLAG_HALUNA_SIDE_BAIT_WON
+HalunaSide_Bait_Won:
+	checkitemspace ITEM_MYSTIC_WATER, 1
+	goto_if_eq VAR_RESULT, FALSE, HalunaSide_Full
+	checkitemspace ITEM_RARE_CANDY, 3
+	goto_if_eq VAR_RESULT, FALSE, HalunaSide_Full
+	msgbox HalunaSide_Bait_Text_Thanks, MSGBOX_DEFAULT
+	giveitem ITEM_MYSTIC_WATER, 1
+	goto_if_eq VAR_RESULT, FALSE, HalunaSide_Full
+	giveitem ITEM_RARE_CANDY, 3
+	addmoney 7500
+	buffernumberstring STR_VAR_1, 7500
+	call HalunaSide_Money
+	setflag FLAG_HALUNA_SIDE_BAIT
+	release
+	end
+
+HalunaSide_Bait_ToTalk:
+	msgbox HalunaQuellgrotte_Text_Hiker, MSGBOX_DEFAULT
+	release
+	end
+
+HalunaSide_Bait_Talk:
+	msgbox HalunaSide_Bait_Text_After, MSGBOX_DEFAULT
+	release
+	end
+
+HalunaSide_Relics::
+	lock
+	faceplayer
+	goto_if_set FLAG_HALUNA_SIDE_RELICS, HalunaSide_Relics_Talk
+	msgbox HalunaSide_Relics_Text_Ask, MSGBOX_DEFAULT
+	checkitem ITEM_BIG_PEARL, 2
+	goto_if_eq VAR_RESULT, FALSE, HalunaSide_End
+	msgbox HalunaSide_Text_Give, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, HalunaSide_End
+	checkitemspace ITEM_ABILITY_CAPSULE, 2
+	goto_if_eq VAR_RESULT, FALSE, HalunaSide_Full
+	msgbox HalunaSide_Relics_Text_Thanks, MSGBOX_DEFAULT
+	giveitem ITEM_ABILITY_CAPSULE, 2
+	goto_if_eq VAR_RESULT, FALSE, HalunaSide_Full
+	addmoney 8000
+	buffernumberstring STR_VAR_1, 8000
+	call HalunaSide_Money
+	removeitem ITEM_BIG_PEARL, 2
+	setflag FLAG_HALUNA_SIDE_RELICS
+	release
+	end
+
+HalunaSide_Relics_Talk:
+	msgbox HalunaTiefentempel_Text_Scholar, MSGBOX_DEFAULT
+	release
+	end
+
+HalunaSide_Togetic::
+	lock
+	faceplayer
+	goto_if_set FLAG_HALUNA_SIDE_TOGETIC, HalunaSide_Togetic_Talk
+	goto_if_set FLAG_HALUNA_SIDE_TOGETIC_FOUND, HalunaSide_Togetic_Home
+	msgbox HalunaSide_Togetic_Text_Ask, MSGBOX_DEFAULT
+	release
+	end
+
+HalunaSide_Togetic_Home:
+	checkitemspace ITEM_SHINY_STONE, 1
+	goto_if_eq VAR_RESULT, FALSE, HalunaSide_Full
+	checkitemspace ITEM_BOTTLE_CAP, 2
+	goto_if_eq VAR_RESULT, FALSE, HalunaSide_Full
+	msgbox HalunaSide_Togetic_Text_Thanks, MSGBOX_DEFAULT
+	giveitem ITEM_SHINY_STONE, 1
+	goto_if_eq VAR_RESULT, FALSE, HalunaSide_Full
+	giveitem ITEM_BOTTLE_CAP, 2
+	addmoney 8000
+	buffernumberstring STR_VAR_1, 8000
+	call HalunaSide_Money
+	setflag FLAG_HALUNA_SIDE_TOGETIC
+	release
+	end
+
+HalunaSide_Lost_Togetic::
+	lock
+	faceplayer
+	playmoncry SPECIES_TOGETIC, CRY_MODE_NORMAL
+	msgbox HalunaSide_Togetic_Text_Found, MSGBOX_DEFAULT
+	waitmoncry
+	closemessage
+	fadescreen FADE_TO_BLACK
+	removeobject VAR_LAST_TALKED
+	setflag FLAG_HALUNA_SIDE_TOGETIC_FOUND
+	fadescreen FADE_FROM_BLACK
+	msgbox HalunaSide_Togetic_Text_Gone, MSGBOX_DEFAULT
+	release
+	end
+
+HalunaSide_Togetic_Talk:
+	msgbox HalunaSide_Togetic_Text_After, MSGBOX_DEFAULT
+	release
+	end
+
+HalunaSide_Skyletter::
+	lock
+	faceplayer
+	goto_if_set FLAG_HALUNA_SIDE_SKYLETTER, HalunaSide_Skyletter_Talk
+	goto_if_set FLAG_HALUNA_SIDE_SKYLETTER_PARCEL, HalunaSide_Skyletter_Talk
+	msgbox HalunaSide_Skyletter_Text_Ask, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, HalunaSide_End
+	setflag FLAG_HALUNA_SIDE_SKYLETTER_PARCEL
+	msgbox HalunaSide_Skyletter_Text_Take, MSGBOX_DEFAULT
+	release
+	end
+
+HalunaSide_Skyletter_To::
+	lock
+	faceplayer
+	goto_if_set FLAG_HALUNA_SIDE_SKYLETTER, HalunaSide_Skyletter_ToTalk
+	goto_if_unset FLAG_HALUNA_SIDE_SKYLETTER_PARCEL, HalunaSide_Skyletter_ToTalk
+	goto_if_defeated TRAINER_JULIE, HalunaSide_Skyletter_Won
+	msgbox HalunaSide_Skyletter_Text_Fight, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, HalunaSide_End
+	trainerbattle_no_intro TRAINER_JULIE, HalunaSide_Skyletter_Text_Lose
+HalunaSide_Skyletter_Won:
+	checkitemspace ITEM_LUCKY_EGG, 1
+	goto_if_eq VAR_RESULT, FALSE, HalunaSide_Full
+	checkitemspace ITEM_GOLD_BOTTLE_CAP, 1
+	goto_if_eq VAR_RESULT, FALSE, HalunaSide_Full
+	msgbox HalunaSide_Skyletter_Text_Thanks, MSGBOX_DEFAULT
+	giveitem ITEM_LUCKY_EGG, 1
+	goto_if_eq VAR_RESULT, FALSE, HalunaSide_Full
+	giveitem ITEM_GOLD_BOTTLE_CAP, 1
+	addmoney 7500
+	buffernumberstring STR_VAR_1, 7500
+	call HalunaSide_Money
+	setflag FLAG_HALUNA_SIDE_SKYLETTER
+	release
+	end
+
+HalunaSide_Skyletter_ToTalk:
+	msgbox HalunaBluetenhain_Text_OldWoman, MSGBOX_DEFAULT
+	release
+	end
+
+HalunaSide_Skyletter_Talk:
+	msgbox HalunaSide_Skyletter_Text_After, MSGBOX_DEFAULT
+	release
+	end
+
 HalunaSide_Text_Money:
 	.string "{PLAYER} also received ¥{STR_VAR_1}!$"
 
@@ -1203,4 +1468,147 @@ HalunaSide_Kingdra_Text_Thanks:
 	.string "So the story was true!\p"
 	.string "He left these to me. Now they're\n"
 	.string "yours!$"
+
+HalunaSide_Nightlight_Text_After:
+	.string "Good night, little lights. I wave to\n"
+	.string "them every evening now.$"
+
+HalunaSide_Nightlight_Text_Ask:
+	.string "At night I see two little lights\n"
+	.string "down in the dark water. My grandson\l"
+	.string "says it's a Chinchou!\p"
+	.string "You can dive, can't you? Please show\n"
+	.string "me one!$"
+
+HalunaSide_Nightlight_Text_Thanks:
+	.string "There they are, my two lights! So it\n"
+	.string "was winking at me all this time!\p"
+	.string "This was in my net. A diver like you\n"
+	.string "can use it!$"
+
+HalunaSide_Horsea_Text_Found:
+	.string "It's a Horsea with a collar! The tag\n"
+	.string "says: “STARHAVEN”.$"
+
+HalunaSide_Horsea_Text_Gone:
+	.string "The Horsea set off for home! Someone\n"
+	.string "in STARHAVEN will be happy.$"
+
+HalunaSide_Horsea_Text_After:
+	.string "I bought a bigger bucket. With a\n"
+	.string "lid!$"
+
+HalunaSide_Horsea_Text_Fight:
+	.string "A Sharpedo is circling the little\n"
+	.string "Horsea!\p"
+	.string "It turns around and charges at you!$"
+
+HalunaSide_Horsea_Text_Ask:
+	.string "My Horsea jumped out of the bucket\n"
+	.string "and dived down on ROUTE 8!\p"
+	.string "I can't dive yet. Can you look for\n"
+	.string "it on the seabed?$"
+
+HalunaSide_Horsea_Text_Thanks:
+	.string "It's back in its bucket! And it's\n"
+	.string "grown so big!\p"
+	.string "It brought a shiny scale along.\n"
+	.string "That's for you!$"
+
+HalunaSide_Bait_Text_Take:
+	.string "{PLAYER} took the bait!\p"
+	.string "Thank you! Have a safe trip!$"
+
+HalunaSide_Bait_Text_After:
+	.string "My brother always takes the highest\n"
+	.string "pool. He's crazy!$"
+
+HalunaSide_Bait_Text_Fight:
+	.string "My bait! Wonderful! It smells so\n"
+	.string "strong that…\p"
+	.string "…something huge is coming up! Watch\n"
+	.string "out!$"
+
+HalunaSide_Bait_Text_Ask:
+	.string "My brother camps in the SPRING\n"
+	.string "GROTTO, on top of the waterfall. And\l"
+	.string "I still have his bait!\p"
+	.string "I can't climb falls. Would you take\n"
+	.string "it up to him?$"
+
+HalunaSide_Bait_Text_Thanks:
+	.string "That was the biggest one I've ever\n"
+	.string "seen! And you simply chased it off!\p"
+	.string "Here, you've earned this. Greetings\n"
+	.string "to my brother!$"
+
+HalunaSide_Relics_Text_Ask:
+	.string "These statues once had eyes of\n"
+	.string "pearl. Thieves took them long ago.\p"
+	.string "With two Big Pearls the temple could\n"
+	.string "see again. Will you help me?$"
+
+HalunaSide_Relics_Text_Thanks:
+	.string "There! Look how they shine! It feels\n"
+	.string "as if the whole temple were smiling.\p"
+	.string "Take these. I found them behind the\n"
+	.string "altar.$"
+
+HalunaSide_Togetic_Text_Found:
+	.string "It's a Togetic with a collar! The\n"
+	.string "tag says: “ISLES IN THE SKY”.$"
+
+HalunaSide_Togetic_Text_Gone:
+	.string "The Togetic set off for home!\n"
+	.string "Someone in ISLES IN THE SKY will be\l"
+	.string "happy.$"
+
+HalunaSide_Togetic_Text_After:
+	.string "If you're happy, a Togetic is never\n"
+	.string "far away!$"
+
+HalunaSide_Togetic_Text_Ask:
+	.string "My Togetic follows every happy\n"
+	.string "person. Yesterday it flew through\l"
+	.string "the whirl behind AERIA and didn't\l"
+	.string "come back.\p"
+	.string "Please look for it on the throne!$"
+
+HalunaSide_Togetic_Text_Thanks:
+	.string "There you are, you little rascal! It\n"
+	.string "says that you're a very happy\l"
+	.string "person.\p"
+	.string "Please accept this stone!$"
+
+HalunaSide_Skyletter_Text_Take:
+	.string "{PLAYER} took the letter!\p"
+	.string "Thank you! Have a safe trip!$"
+
+HalunaSide_Skyletter_Text_After:
+	.string "Great-grandma dances again! I can\n"
+	.string "see her from up here!$"
+
+HalunaSide_Skyletter_Text_Fight:
+	.string "A letter from my little one! From\n"
+	.string "the clouds! Oh, how my legs are\l"
+	.string "itching now!\p"
+	.string "I was once the best sky dancer. One\n"
+	.string "dance, one battle?$"
+
+HalunaSide_Skyletter_Text_Lose:
+	.string "My old bones are flying again!$"
+
+HalunaSide_Skyletter_Text_Ask:
+	.string "My great-grandma lives down there,\n"
+	.string "in BLOOMGROVE. She used to dance on\l"
+	.string "the clouds!\p"
+	.string "I can't get down. Would you take her\n"
+	.string "my letter?$"
+
+HalunaSide_Skyletter_Text_Thanks:
+	.string "I feel as light as a feather! Tell\n"
+	.string "the little one I'll visit her.\l"
+	.string "RAYQUAZA surely has room for two!\p"
+	.string "This brought me luck all my life.\n"
+	.string "Now it's yours!$"
 

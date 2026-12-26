@@ -12,8 +12,7 @@ HalunaFallhoehe_EventScript_TownSign::
 	end
 
 HalunaFallhoehe_EventScript_Fisherman::
-	msgbox HalunaFallhoehe_Text_Fisherman, MSGBOX_NPC
-	end
+	goto HalunaSide_Bait   @ tools/haluna_quests/sidequests.py
 
 HalunaFallhoehe_EventScript_Girl::
 	msgbox HalunaFallhoehe_Text_Girl, MSGBOX_NPC

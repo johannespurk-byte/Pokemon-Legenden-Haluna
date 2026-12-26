@@ -158,6 +158,11 @@ Die Kampfbilder der 39 normalen Trainer-Klassen passen dazu (`tools/haluna_chara
 | 20 (Post-Game) | Fallhöhe | Runde zwei: Falko und Rocco direkt hintereinander (Lv. 77–79). Belohnung: 3 Silberkronkorken. 1 → 2. | gebaut |
 | 21 (Post-Game) | Perlendorf | Finale: Selene und Perla (Lv. 78–80). Wer alle sechs Könige besiegt, erhält die „Krone aller Inseln“: Schillerpin und Meisterball. Danach sieht Selene die drei Wächter in den Sternen. 2 → 3. | gebaut |
 | 22 (Post-Game) | Korallenriff / Mondgrotte / Route 7 | „Die Inselwächter“: Nach dem Turnier sieht Selene drei Lichter in den Sternen. Die drei Wächter von Haluna warten, in beliebiger Reihenfolge: Gezeitora auf der Sandbank im Korallenriff, Selenara auf der Insel im Mondsee, Solkoa im versteckten Wüstental auf Route 7 (je Lv. 75). Abschluss der Post-Game-Story. `FLAG_HALUNA_MET_GEZEITORA` / `_SELENARA` / `_SOLKOA`. | gebaut |
+| 23 (Post-Game) | Perlendorf | „Das Lied der Tiefe“: Nach dem Turnier steht Perla am Strand und hört ein Lied aus dem Meer. `VAR_HALUNA_DEPTH` 0 → 1. | gebaut |
+| 24 (Post-Game) | Meeresgrund unter Korallenriff / Route 8 / Route 9 | Drei Gezeitentafeln, bewacht von Moruda (Lv. 76), Seedraking (77) und Milotic (78). Mit allen dreien öffnet sich das Tor unter Route 12. 1 → 2. | gebaut |
+| 25 (Post-Game) | Versunkener Tempel | Taucherin Murena (Lv. 82–86, danach täglich wieder), dann erwacht Lugia (Lv. 80). 2 → 3. Perla gibt den Schatz der Perlentaucher. 3 → 4. | gebaut |
+| 26 (Post-Game) | Wolkeninseln / Himmelsthron | Nur mit gefangenem Rayquaza über das Insel-Pad erreichbar. Aeria (Lv. 82–86, danach täglich wieder) hütet den Wirbel zum Thron, dort wartet Ho-Oh (Lv. 80). `VAR_HALUNA_SKY` 0 → 1. | gebaut |
+| 27 (Post-Game) | Urzeitwald / Mondgrotte / Quellgrotte | Drei Quellsteine hinter drei Wasserfällen. Fließen alle, erscheint Suicune (Lv. 75) in der Quellgrotte. | gebaut |
 
 #### Schauplätze nach dem Champion-Titel
 
@@ -380,6 +385,23 @@ Die beiden Tiki-Fackeln neben dem Podest sind Deko: Sie brennen, sobald die Inse
 ### Trainertexte und Teams
 
 Nennt ein Trainer ein Pokémon, gehört es auch zu seinem Team. Das prüft `python3 tools/haluna_trainers/check_texts.py`.
+
+### Tiefe, Wasserfälle und Himmel
+
+Karten: `tools/haluna_map/depths_sky.py`, Story und Trainer: `tools/haluna_story/depths_sky_story.py`, Himmels-Tileset: `tools/haluna_map/sky_art.py`.
+
+| Ort | Zugang | Was es dort gibt |
+|---|---|---|
+| Meeresgrund unter Korallenriff, Route 8, Route 9 und Route 12 | dunkles Wasser, A drücken (Relicanth); mit B wieder auftauchen | Seegras mit wilden Pokémon, je 2 Trainer, Items, drei Gezeitentafeln |
+| Versunkener Tempel | Tor unter Route 12, wenn alle Tafeln gefunden sind | Murena, 2 Trainer, Lugia |
+| Quellgrotte | Wasserfall in Fallhöhe (Garados) | 2 Trainer, Items, zweiter Wasserfall, Suicune |
+| Wasserfälle im Urzeitwald und in der Mondgrotte | Garados | je ein Quellstein |
+| Wolkeninseln und Himmelsthron | Rayquaza im Insel-Pad | 5 Trainer, Heilerin, wilde Pokémon Lv. 70–78, Aeria, Ho-Oh |
+
+- **Rayquaza im Insel-Pad:** Rayquaza muss gefangen sein. Wird es nur besiegt, kommt es wieder. Ein Tipp auf die App (oder im SELECT-Menü) trägt dich draußen zu den Wolkeninseln, dort oben wieder hinunter zum Himmelspfad. Ältere Spielstände mit gefangenem Rayquaza bekommen die App von selbst.
+- Test: `python3 tools/haluna_test/run_trial_test.py --pilot depths`.
+
+![Meeresgrund, Wasserfälle und Himmel](haluna_tiefe_himmel.png)
 
 ### Kampfbaum (Post-Game)
 
@@ -830,8 +852,8 @@ Ist das Insel-Pad auf SELECT registriert, öffnet SELECT ein kleines Auswahlmen�
 
 START im Insel-Pad, ein Tipp auf Rotom oder „Questlog“ im SELECT-Menü öffnet das Questlog (`src/haluna_quests.c`, Tabelle aus `tools/haluna_quests/quests.py`).
 
-- **Hauptquests (34):** die Story von Kapitel 1 bis zu den Inselwächtern, in Story-Reihenfolge: erledigte Quests und die nächste offene. Wer zu früh in eine spätere Quest gerät, sieht sie trotzdem als erledigt.
-- **Nebenquests (35):** die 21 Quests der Inselbewohner (siehe unten), Fangziele von Professor Marino (mit Zähler, z. B. 3/12), die vier Wächter im Schrein, die Legendären der Post-Game-Kapitel (Kyogre, Anego, Masskito, Kopplosio, Groudon, Rayquaza, Diancie) und Baumherrin Liana im Kampfbaum (Serie 20 und 50, mit Zähler). Sie erscheinen, sobald sie freigeschaltet sind.
+- **Hauptquests (46):** die Story von Kapitel 1 bis zu Perlas Schatz, in Story-Reihenfolge: erledigte Quests und die nächste offene. Wer zu früh in eine spätere Quest gerät, sieht sie trotzdem als erledigt.
+- **Nebenquests (45):** die 27 Quests der Inselbewohner (siehe unten), Fangziele von Professor Marino (mit Zähler, z. B. 3/12), die vier Wächter im Schrein, die Legendären der Post-Game-Kapitel (Kyogre, Anego, Masskito, Kopplosio, Groudon, Rayquaza, Diancie, Lugia, Ho-Oh, Suicune), die Wolkeninseln und Baumherrin Liana im Kampfbaum (Serie 20 und 50, mit Zähler). Sie erscheinen, sobald sie freigeschaltet sind.
 - Offene Quests stehen oben (oranges Kästchen), erledigte darunter (grünes Kästchen, „ERLEDIGT“). Rechts steht der Ort oder der Zähler.
 - Rotom liest im Textfeld das Ziel der gewählten Quest vor. Links/Rechts oder L/R wechselt zwischen Haupt- und Nebenquests, B oder START geht zurück zu den Apps.
 - Rotoms Tipp beim Öffnen des Pads nennt jetzt die nächste Hauptquest; nach der Story die Zahl der offenen Nebenquests.
@@ -842,7 +864,7 @@ START im Insel-Pad, ein Tipp auf Rotom oder „Questlog“ im SELECT-Menü öffn
 
 #### Nebenquests der Inselbewohner
 
-21 Leute in den Häusern der Orte brauchen Hilfe. Ihre Quests stehen im Questlog, sobald du den Ort besucht hast. `tools/haluna_quests/sidequests.py` enthält alle Texte und schreibt die Skripte; danach `quests.py` und `lang.py build` ausführen.
+27 Leute brauchen Hilfe, die meisten in den Häusern der Orte. Ihre Quests stehen im Questlog, sobald du den Ort besucht hast. `tools/haluna_quests/sidequests.py` enthält alle Texte und schreibt die Skripte; danach `quests.py` und `lang.py build` ausführen.
 
 - **Zeigen:** Das Pokémon muss im Team sein und bleibt bei dir.
 - **Bringen:** Die Items werden abgegeben.
@@ -883,6 +905,12 @@ Die Quests werden von Insel zu Insel schwerer:
 | Blütenhain | Futter für die Blumen | Bring dem Gärtner in BLÜTENHAIN drei PRUNUSBEEREN. | – | AP-Top | 5.000 ¥ |
 | Blütenhain | Die tanzende Blüte | Zeig der Tänzerin in BLÜTENHAIN ein HISUI-DRESSELLA. | TAMIKA, 4 Pokémon, +2 | Fähigkeiten-Kapsel, Fähigkeiten-Pflaster | 7.500 ¥ |
 | Sternenatoll | Großvaters Drache | Zeig dem alten Mann auf dem STERNENATOLL ein SEEDRAKING. | KAIRO, 5 Drachen, +2 | 2× Silberkronkorken, Goldkronkorken | 9.000 ¥ |
+| Korallenriff | Licht in der Tiefe | Zeig dem Angler am KORALLENRIFF ein LAMPI. | – | Abyssschuppe | 4.000 ¥ |
+| Sternhafen | Das ausgebüxte Seepferdchen | Finde das SEEPER aus STERNHAFEN am Meeresgrund von ROUTE 8! | Tohaido (wild), +2 | Drachenschuppe, 2× Riesenperle | 5.250 ¥ |
+| Fallhöhe | Köder für den Bruder | Bring den Köder den Wasserfall hinauf zum Bruder in der QUELLGROTTE. | Riesen-Garados, +3, verstärkt | Zauberwasser, 3× Sonderbonbon | 7.500 ¥ |
+| Versunkener Tempel | Augen aus Perlen | Bring dem Forscher im VERSUNKENEN TEMPEL zwei RIESENPERLEN. | – | 2× Fähigkeiten-Kapsel | 8.000 ¥ |
+| Wolkeninseln | Verflogen über den Wolken | Finde das TOGETIC der alten Frau auf dem HIMMELSTHRON! | – | Leuchtstein, 2× Silberkronkorken | 8.000 ¥ |
+| Wolkeninseln | Ein Brief vom Himmel | Bring den Brief des Mädchens hinunter zur alten Frau in BLÜTENHAIN. | ELVIRA, 5 Pokémon, +2 | Glücks-Ei, Goldkronkorken | 7.500 ¥ |
 
 ![Nebenquests im Spiel und im Questlog](haluna_nebenquests.png)
 
@@ -1046,6 +1074,7 @@ Seit der Übersetzung ins Englische heißen Orte, Gruppen und Begriffe im Spiel 
 | Inselball / Brandungsball / Lavaball / Tikiball | Island Ball / Surf Ball / Lava Ball / Tiki Ball |
 | Perlendorf / Mondgrotte / Blütenhain / Sturmfels / Glasstrand | Pearlton / Moon Grotto / Bloomgrove / Stormrock / Glass Beach |
 | Sternenatoll / Urzeitwald / Wächterschrein | Star Atoll / Primeval Forest / Guardian Shrine |
+| Quellgrotte / Versunkener Tempel / Wolkeninseln / Himmelsthron | Spring Grotto / Sunken Temple / Isles in the Sky / Sky Throne |
 | Team Ebbe / Ebbe-Rüpel / Admiralin Marina / Kapitän Grauwal | Team Ebb / Ebb Grunt / Admin Marina / Captain Graywhale |
 | Gezeitenstein | Tide Stone |
 | Inselwächter (Gezeitora, Selenara, Solkoa) | Guardians of Haluna (Namen gleich) |

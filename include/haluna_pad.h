@@ -12,6 +12,7 @@ bool32 HalunaRide_CanUseFieldMove(enum FieldMove fieldMove);   // also sets gHal
 u8 HalunaRide_LoadSurfPalette(void);
 u8 HalunaRide_LoadFlyPalette(void);
 void HalunaRide_Register(void);                                 // special, VAR_0x8004 = HALUNA_RIDE_*
+void HalunaRide_SyncRayquaza(void);                            // special: Rayquaza caught -> ride
 void CB2_OpenIslandPad(void);
 const u8 *HalunaPad_FindTooWideText(void);
 void Task_OpenIslandPadFromField(u8 taskId);

@@ -747,3 +747,268 @@ HalunaRouteTrainer_Austina_Text_Defeat:
 HalunaRouteTrainer_Austina_Text_Post:
 	.string "On Glass Beach the sand sparkles like\n"
 	.string "stars.$"
+
+HalunaRouteTrainer_Fredrick_EventScript::
+	trainerbattle_single TRAINER_FREDRICK, HalunaRouteTrainer_Fredrick_Text_Intro, HalunaRouteTrainer_Fredrick_Text_Defeat
+	msgbox HalunaRouteTrainer_Fredrick_Text_Post, MSGBOX_AUTOCLOSE
+	end
+
+HalunaRouteTrainer_Fredrick_Text_Intro:
+	.string "Blub! I didn't expect anyone down\n"
+	.string "here!$"
+
+HalunaRouteTrainer_Fredrick_Text_Defeat:
+	.string "Blub, blub…$"
+
+HalunaRouteTrainer_Fredrick_Text_Post:
+	.string "With a Relicanth you can breathe down\n"
+	.string "here for hours!$"
+
+HalunaRouteTrainer_Gwen_EventScript::
+	trainerbattle_single TRAINER_GWEN, HalunaRouteTrainer_Gwen_Text_Intro, HalunaRouteTrainer_Gwen_Text_Defeat
+	msgbox HalunaRouteTrainer_Gwen_Text_Post, MSGBOX_AUTOCLOSE
+	end
+
+HalunaRouteTrainer_Gwen_Text_Intro:
+	.string "These reefs are my garden. Hands off!$"
+
+HalunaRouteTrainer_Gwen_Text_Defeat:
+	.string "You swim like a Finizen!$"
+
+HalunaRouteTrainer_Gwen_Text_Post:
+	.string "There's an odd stone slab in the\n"
+	.string "north-east.$"
+
+HalunaRouteTrainer_Simon_EventScript::
+	trainerbattle_single TRAINER_SIMON, HalunaRouteTrainer_Simon_Text_Intro, HalunaRouteTrainer_Simon_Text_Defeat
+	msgbox HalunaRouteTrainer_Simon_Text_Post, MSGBOX_AUTOCLOSE
+	end
+
+HalunaRouteTrainer_Simon_Text_Intro:
+	.string "Down here I'm the fastest!$"
+
+HalunaRouteTrainer_Simon_Text_Defeat:
+	.string "Except for you.$"
+
+HalunaRouteTrainer_Simon_Text_Post:
+	.string "The trench goes on far to the east.\n"
+	.string "Follow the seaweed!$"
+
+HalunaRouteTrainer_Alexia_EventScript::
+	trainerbattle_single TRAINER_ALEXIA, HalunaRouteTrainer_Alexia_Text_Intro, HalunaRouteTrainer_Alexia_Text_Defeat
+	msgbox HalunaRouteTrainer_Alexia_Text_Post, MSGBOX_AUTOCLOSE
+	end
+
+HalunaRouteTrainer_Alexia_Text_Intro:
+	.string "Careful, my Dragalge looks just like\n"
+	.string "seaweed!$"
+
+HalunaRouteTrainer_Alexia_Text_Defeat:
+	.string "So you did see it!$"
+
+HalunaRouteTrainer_Alexia_Text_Post:
+	.string "Sometimes I hear singing. Do you hear\n"
+	.string "it too?$"
+
+HalunaRouteTrainer_Charlie_EventScript::
+	trainerbattle_single TRAINER_CHARLIE, HalunaRouteTrainer_Charlie_Text_Intro, HalunaRouteTrainer_Charlie_Text_Defeat
+	msgbox HalunaRouteTrainer_Charlie_Text_Post, MSGBOX_AUTOCLOSE
+	end
+
+HalunaRouteTrainer_Charlie_Text_Intro:
+	.string "I'm looking for my lost watch. Have\n"
+	.string "you seen it?$"
+
+HalunaRouteTrainer_Charlie_Text_Defeat:
+	.string "Time to give up…$"
+
+HalunaRouteTrainer_Charlie_Text_Post:
+	.string "A Pyukumuku probably ate it.$"
+
+HalunaRouteTrainer_Jody_EventScript::
+	trainerbattle_single TRAINER_JODY, HalunaRouteTrainer_Jody_Text_Intro, HalunaRouteTrainer_Jody_Text_Defeat
+	msgbox HalunaRouteTrainer_Jody_Text_Post, MSGBOX_AUTOCLOSE
+	end
+
+HalunaRouteTrainer_Jody_Text_Intro:
+	.string "The deeper, the more beautiful. Just\n"
+	.string "like my Milotic!$"
+
+HalunaRouteTrainer_Jody_Text_Defeat:
+	.string "Beautifully fought!$"
+
+HalunaRouteTrainer_Jody_Text_Post:
+	.string "The seaweed in the north-west hides\n"
+	.string "something old.$"
+
+HalunaRouteTrainer_George_EventScript::
+	trainerbattle_single TRAINER_GEORGE, HalunaRouteTrainer_George_Text_Intro, HalunaRouteTrainer_George_Text_Defeat
+	msgbox HalunaRouteTrainer_George_Text_Post, MSGBOX_AUTOCLOSE
+	end
+
+HalunaRouteTrainer_George_Text_Intro:
+	.string "It's warm down here, like in a\n"
+	.string "bathtub!$"
+
+HalunaRouteTrainer_George_Text_Defeat:
+	.string "Someone pulled the plug!$"
+
+HalunaRouteTrainer_George_Text_Post:
+	.string "There's a gate up ahead. People can't\n"
+	.string "have built it. Or can they?$"
+
+HalunaRouteTrainer_Wendy_EventScript::
+	trainerbattle_single TRAINER_WENDY, HalunaRouteTrainer_Wendy_Text_Intro, HalunaRouteTrainer_Wendy_Text_Defeat
+	msgbox HalunaRouteTrainer_Wendy_Text_Post, MSGBOX_AUTOCLOSE
+	end
+
+HalunaRouteTrainer_Wendy_Text_Intro:
+	.string "I guard this gate. Well, I do now!$"
+
+HalunaRouteTrainer_Wendy_Text_Defeat:
+	.string "A guard without luck.$"
+
+HalunaRouteTrainer_Wendy_Text_Post:
+	.string "MURENA told me to look out. She's a\n"
+	.string "bit intense.$"
+
+HalunaRouteTrainer_Berke_EventScript::
+	trainerbattle_single TRAINER_BERKE, HalunaRouteTrainer_Berke_Text_Intro, HalunaRouteTrainer_Berke_Text_Defeat
+	msgbox HalunaRouteTrainer_Berke_Text_Post, MSGBOX_AUTOCLOSE
+	end
+
+HalunaRouteTrainer_Berke_Text_Intro:
+	.string "You climbed the waterfall? Respect!\n"
+	.string "Now for me!$"
+
+HalunaRouteTrainer_Berke_Text_Defeat:
+	.string "Washed away!$"
+
+HalunaRouteTrainer_Berke_Text_Post:
+	.string "One more waterfall inside the cave.\n"
+	.string "Your legs won't thank you!$"
+
+HalunaRouteTrainer_Keira_EventScript::
+	trainerbattle_single TRAINER_KEIRA, HalunaRouteTrainer_Keira_Text_Intro, HalunaRouteTrainer_Keira_Text_Defeat
+	msgbox HalunaRouteTrainer_Keira_Text_Post, MSGBOX_AUTOCLOSE
+	end
+
+HalunaRouteTrainer_Keira_Text_Intro:
+	.string "The water here is so clear that you\n"
+	.string "see every scale!$"
+
+HalunaRouteTrainer_Keira_Text_Defeat:
+	.string "Clear defeat.$"
+
+HalunaRouteTrainer_Keira_Text_Post:
+	.string "They say a POKéMON runs across this\n"
+	.string "lake at night.$"
+
+HalunaRouteTrainer_Braxton_EventScript::
+	trainerbattle_single TRAINER_BRAXTON, HalunaRouteTrainer_Braxton_Text_Intro, HalunaRouteTrainer_Braxton_Text_Defeat
+	msgbox HalunaRouteTrainer_Braxton_Text_Post, MSGBOX_AUTOCLOSE
+	end
+
+HalunaRouteTrainer_Braxton_Text_Intro:
+	.string "MURENA found it, I carry the bags.\n"
+	.string "Stop right there!$"
+
+HalunaRouteTrainer_Braxton_Text_Defeat:
+	.string "My back! And my pride!$"
+
+HalunaRouteTrainer_Braxton_Text_Post:
+	.string "Between us: I'm afraid of the dark.$"
+
+HalunaRouteTrainer_Hope_EventScript::
+	trainerbattle_single TRAINER_HOPE, HalunaRouteTrainer_Hope_Text_Intro, HalunaRouteTrainer_Hope_Text_Defeat
+	msgbox HalunaRouteTrainer_Hope_Text_Post, MSGBOX_AUTOCLOSE
+	end
+
+HalunaRouteTrainer_Hope_Text_Intro:
+	.string "The song… it wants you to lose!$"
+
+HalunaRouteTrainer_Hope_Text_Defeat:
+	.string "Or did it mean me?$"
+
+HalunaRouteTrainer_Hope_Text_Post:
+	.string "It has been singing since before there\n"
+	.string "were people.$"
+
+HalunaRouteTrainer_Vincent_EventScript::
+	trainerbattle_single TRAINER_VINCENT, HalunaRouteTrainer_Vincent_Text_Intro, HalunaRouteTrainer_Vincent_Text_Defeat
+	msgbox HalunaRouteTrainer_Vincent_Text_Post, MSGBOX_AUTOCLOSE
+	end
+
+HalunaRouteTrainer_Vincent_Text_Intro:
+	.string "Nobody gets past my birds up here!$"
+
+HalunaRouteTrainer_Vincent_Text_Defeat:
+	.string "Feathers everywhere!$"
+
+HalunaRouteTrainer_Vincent_Text_Post:
+	.string "The wind up here is the best trainer\n"
+	.string "of all.$"
+
+HalunaRouteTrainer_Jennifer_EventScript::
+	trainerbattle_single TRAINER_JENNIFER, HalunaRouteTrainer_Jennifer_Text_Intro, HalunaRouteTrainer_Jennifer_Text_Defeat
+	msgbox HalunaRouteTrainer_Jennifer_Text_Post, MSGBOX_AUTOCLOSE
+	end
+
+HalunaRouteTrainer_Jennifer_Text_Intro:
+	.string "My POKéMON sleep on clouds. Yours too,\n"
+	.string "in a minute!$"
+
+HalunaRouteTrainer_Jennifer_Text_Defeat:
+	.string "What a rude awakening!$"
+
+HalunaRouteTrainer_Jennifer_Text_Post:
+	.string "The bridges are made of rainbows. You\n"
+	.string "can really walk on them!$"
+
+HalunaRouteTrainer_Leroy_EventScript::
+	trainerbattle_single TRAINER_LEROY, HalunaRouteTrainer_Leroy_Text_Intro, HalunaRouteTrainer_Leroy_Text_Defeat
+	msgbox HalunaRouteTrainer_Leroy_Text_Post, MSGBOX_AUTOCLOSE
+	end
+
+HalunaRouteTrainer_Leroy_Text_Intro:
+	.string "Dragons were born in the sky. Let me\n"
+	.string "prove it!$"
+
+HalunaRouteTrainer_Leroy_Text_Defeat:
+	.string "Even the sky has its limits.$"
+
+HalunaRouteTrainer_Leroy_Text_Post:
+	.string "RAYQUAZA sleeps above us, where the\n"
+	.string "air is thin.$"
+
+HalunaRouteTrainer_Samuel_EventScript::
+	trainerbattle_single TRAINER_SAMUEL, HalunaRouteTrainer_Samuel_Text_Intro, HalunaRouteTrainer_Samuel_Text_Defeat
+	msgbox HalunaRouteTrainer_Samuel_Text_Post, MSGBOX_AUTOCLOSE
+	end
+
+HalunaRouteTrainer_Samuel_Text_Intro:
+	.string "I count the stars. You are number\n"
+	.string "4,012.$"
+
+HalunaRouteTrainer_Samuel_Text_Defeat:
+	.string "A shooting star!$"
+
+HalunaRouteTrainer_Samuel_Text_Post:
+	.string "Now I've lost count. I'll have to\n"
+	.string "start over…$"
+
+HalunaRouteTrainer_Brooke1_EventScript::
+	trainerbattle_single TRAINER_BROOKE_1, HalunaRouteTrainer_Brooke1_Text_Intro, HalunaRouteTrainer_Brooke1_Text_Defeat
+	msgbox HalunaRouteTrainer_Brooke1_Text_Post, MSGBOX_AUTOCLOSE
+	end
+
+HalunaRouteTrainer_Brooke1_Text_Intro:
+	.string "AERIA is waiting back there. First you\n"
+	.string "have me to deal with!$"
+
+HalunaRouteTrainer_Brooke1_Text_Defeat:
+	.string "You're really heading for the throne!$"
+
+HalunaRouteTrainer_Brooke1_Text_Post:
+	.string "Whoever sits on the throne can bring\n"
+	.string "back the light.$"

@@ -3,7 +3,7 @@
 Pokemon Legenden Haluna - graphics of the ISLAND PAD and the ride Pokemon.
 
 Writes to graphics/haluna_pad/:
-  pad_tiles.png + pad.bin + pad.pal   the tablet screen (BG, 4x2 app tiles, Rotom speech bubble)
+  pad_tiles.png + pad.bin + pad.pal   the tablet screen (BG, 5 + 4 app tiles, Rotom speech bubble)
   cursor.png                          64x64 selection frame around an app tile
   lock.png                            16x16 padlock for apps that are still locked
   surf_wailord.png                    3 frames 64x32 (south, north, west): replaces the surf blob
@@ -24,12 +24,11 @@ from title_gfx import Layer, build_tiles, save_tiles, save_map, write_jasc  # no
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 OUT = os.path.join(ROOT, "graphics", "haluna_pad")
 
-# the app tiles on the tablet, in tile units (5x5 tiles each); keep in sync with src/haluna_pad.c
-APP_COLS = [3, 9, 15, 21]
-APP_ROWS = [3, 9]
-# kind of each app (row-major): colour of its tile
-APP_KIND = ["land", "water", "sky", "land",
-            "water", "water", "green", "rotom"]
+# the app tiles on the tablet (36x36 pixels), upper left corners; keep in sync with AppCenter in src/haluna_pad.c
+APPS = [(22 + i * 40, 26) for i in range(5)] + [(42 + i * 40, 72) for i in range(4)]
+# kind of each app: colour of its tile
+APP_KIND = ["land", "water", "sky", "land", "water",
+            "water", "green", "green", "rotom"]
 
 PAL = [
     (16, 50, 74),     # 0 sea (backdrop)
@@ -90,15 +89,14 @@ def draw_pad():
             L.set(x, y, 7)
     # app tiles
     for i, kind in enumerate(APP_KIND):
-        tx, ty = APP_COLS[i % 4], APP_ROWS[i // 4]
-        x0, y0 = tx * 8, ty * 8
-        rounded(L, x0 + 1, y0 + 2, x0 + 41, y0 + 42, 7, 14)          # drop shadow
-        rounded(L, x0, y0, x0 + 40, y0 + 40, 7, 14)                  # outline
-        rounded(L, x0 + 1, y0 + 1, x0 + 39, y0 + 39, 6, KIND_COL[kind])
-        for x in range(x0 + 6, x0 + 34):                              # gloss
+        x0, y0 = APPS[i]
+        rounded(L, x0 + 1, y0 + 2, x0 + 37, y0 + 38, 7, 14)          # drop shadow
+        rounded(L, x0, y0, x0 + 36, y0 + 36, 7, 14)                  # outline
+        rounded(L, x0 + 1, y0 + 1, x0 + 35, y0 + 35, 6, KIND_COL[kind])
+        for x in range(x0 + 6, x0 + 30):                              # gloss
             L.set(x, y0 + 3, 15)
-        for x in range(x0 + 4, x0 + 36):                              # shade at the bottom
-            L.set(x, y0 + 37, 13)
+        for x in range(x0 + 4, x0 + 32):                              # shade at the bottom
+            L.set(x, y0 + 33, 13)
     # Rotom's speech bubble (the text window sits on tiles 6..27 x 15..18)
     rounded(L, 44, 116, 228, 154, 6, 14)
     rounded(L, 45, 117, 227, 153, 5, 15)
@@ -113,7 +111,7 @@ def draw_cursor():
     im.putpalette([v for c in [(0, 0, 0), (255, 225, 74), (242, 154, 46), (255, 255, 255),
                                (138, 143, 153), (59, 63, 71)] for v in c] + [0] * (768 - 18))
     px = im.load()
-    x0, y0, x1, y1 = 9, 9, 55, 55          # 46x46 frame around the 40x40 tile
+    x0, y0, x1, y1 = 11, 11, 53, 53        # 42x42 frame around the 36x36 tile
     for y in range(64):
         for x in range(64):
             inside = x0 <= x < x1 and y0 <= y < y1
@@ -280,10 +278,10 @@ def main():
             sp[x, y] = PAL[pad.px[y][x]]
     c = cur.convert("RGBA")
     c.putalpha(alpha(cur))
-    scr.paste(c, (APP_COLS[1] * 8 + 20 - 32, APP_ROWS[0] * 8 + 20 - 32), c)
+    scr.paste(c, (APPS[1][0] + 18 - 32, APPS[1][1] + 18 - 32), c)
     lk = draw_lock(cur.getpalette())
     lka = lk.convert("RGBA"); lka.putalpha(alpha(lk))
-    scr.paste(lka, (APP_COLS[3] * 8 + 26, APP_ROWS[1] * 8 + 26), lka)
+    scr.paste(lka, (APPS[7][0] + 22, APPS[7][1] + 22), lka)
     prev.paste(scr, (0, 0))
     for img, pos in ((surf, (248, 0)), (fly, (248, 100)), (icon, (288, 100))):
         a = img.convert("RGBA"); a.putalpha(alpha(img))

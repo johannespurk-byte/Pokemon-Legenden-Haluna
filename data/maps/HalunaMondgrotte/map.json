@@ -185,7 +185,7 @@
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "ITEM_TM_TAUNT",
+      "trainer_sight_or_berry_tree_id": "ITEM_TM_BULK_UP",
       "script": "Common_EventScript_FindItem",
       "flag": "FLAG_ITEM_ROUTE_111_STARDUST"
     },
@@ -198,7 +198,7 @@
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "ITEM_ETHER",
+      "trainer_sight_or_berry_tree_id": "ITEM_AWAKENING",
       "script": "Common_EventScript_FindItem",
       "flag": "FLAG_ITEM_ROUTE_111_HP_UP"
     },
@@ -211,14 +211,14 @@
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "ITEM_ESCAPE_ROPE",
+      "trainer_sight_or_berry_tree_id": "ITEM_ETHER",
       "script": "Common_EventScript_FindItem",
       "flag": "FLAG_ITEM_ROUTE_112_NUGGET"
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_HALUNA_ITEM",
       "x": 20,
-      "y": 20,
+      "y": 3,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
       "movement_range_x": 0,
@@ -230,8 +230,8 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_HALUNA_ITEM",
-      "x": 26,
-      "y": 8,
+      "x": 23,
+      "y": 18,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
       "movement_range_x": 0,
@@ -243,8 +243,8 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_HALUNA_ITEM",
-      "x": 20,
-      "y": 8,
+      "x": 21,
+      "y": 9,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
       "movement_range_x": 0,
@@ -287,6 +287,14 @@
   "bg_events": [
     {
       "type": "sign",
+      "x": 27,
+      "y": 2,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "HalunaDeep_EventScript_Spring3"
+    },
+    {
+      "type": "sign",
       "x": 3,
       "y": 11,
       "elevation": 0,
@@ -311,32 +319,32 @@
     },
     {
       "type": "hidden_item",
-      "x": 22,
-      "y": 4,
+      "x": 26,
+      "y": 10,
       "elevation": 3,
-      "item": "ITEM_HEART_SCALE",
+      "item": "ITEM_CHERI_BERRY",
       "flag": "FLAG_HIDDEN_ITEM_ROUTE_119_ULTRA_BALL"
     },
     {
       "type": "hidden_item",
-      "x": 4,
-      "y": 14,
+      "x": 16,
+      "y": 20,
       "elevation": 3,
-      "item": "ITEM_RAWST_BERRY",
+      "item": "ITEM_GREAT_BALL",
       "flag": "FLAG_HIDDEN_ITEM_ROUTE_123_SUPER_REPEL"
     },
     {
       "type": "hidden_item",
-      "x": 21,
-      "y": 14,
+      "x": 13,
+      "y": 11,
       "elevation": 3,
       "item": "ITEM_FAIRY_TERA_SHARD",
       "flag": "FLAG_HIDDEN_ITEM_SAFARI_ZONE_NORTH_EAST_ZINC"
     },
     {
       "type": "hidden_item",
-      "x": 13,
-      "y": 11,
+      "x": 18,
+      "y": 16,
       "elevation": 3,
       "item": "ITEM_DARK_TERA_SHARD",
       "flag": "FLAG_HIDDEN_ITEM_SAFARI_ZONE_NORTH_EAST_RARE_CANDY"

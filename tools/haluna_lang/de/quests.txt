@@ -252,6 +252,30 @@ Die Inselwächter
 =Call GEZEITORA, SELENARA (at night)\nand SOLKOA (by day)! [pad]
 Ruf GEZEITORA, SELENARA (nachts) und SOLKOA (am Tag)!
 
+=The song of the deep [raw]
+Das Lied der Tiefe
+
+=PERLA hears a song from the sea.\nVisit her in PEARLTON! [pad]
+PERLA hört ein Lied aus dem Meer. Besuch sie in PERLENDORF!
+
+=The tide tablets [raw]
+Die Gezeitentafeln
+
+=Dive below the CORAL REEF, ROUTE 8\nand ROUTE 9 for three tablets! [pad]
+Tauch unter KORALLENRIFF, ROUTE 8 und ROUTE 9 nach drei Tafeln!
+
+=The sunken temple [raw]
+Der versunkene Tempel
+
+=Dive on ROUTE 12 and go through the\nopen gate! [pad]
+Tauch auf ROUTE 12 und geh durch das offene Tor!
+
+=Perla's treasure [raw]
+Perlas Schatz
+
+=Tell PERLA in PEARLTON who was\nsinging in the temple. [pad]
+Erzähl PERLA in PERLENDORF, wer im Tempel gesungen hat.
+
 =Catch goals [raw]
 Fangziele
 
@@ -315,8 +339,32 @@ GROUDON wartet im GLUTKRATER. Fang oder besiege es!
 =RAYQUAZA [raw]
 RAYQUAZA
 
-=RAYQUAZA waits on the SKY PATH.\nCatch or beat it! [pad]
-RAYQUAZA wartet auf dem HIMMELSPFAD. Fang oder besiege es!
+=Catch RAYQUAZA on the SKY PATH! It\ncan carry you above the clouds. [pad]
+Fang RAYQUAZA auf dem HIMMELSPFAD! Es trägt dich über die Wolken.
+
+=Isles in the sky [raw]
+Die Wolkeninseln
+
+=Tap RAYQUAZA in the ISLAND PAD and\nbeat AERIA above the clouds! [pad]
+Tipp im INSELPAD auf RAYQUAZA und besiege AERIA über den Wolken!
+
+=HO-OH [raw]
+HO-OH
+
+=HO-OH waits on the SKY THRONE. Catch\nor beat it! [pad]
+HO-OH wartet auf dem HIMMELSTHRON. Fang oder besiege es!
+
+=LUGIA [raw]
+LUGIA
+
+=LUGIA waits in the SUNKEN TEMPLE.\nCatch or beat it! [pad]
+LUGIA wartet im VERSUNKENEN TEMPEL. Fang oder besiege es!
+
+=Three hidden springs [raw]
+Drei verborgene Quellen
+
+=Touch the spring stones behind three\nwaterfalls to meet SUICUNE! [pad]
+Berühre die Quellsteine hinter drei Wasserfällen, dann kommt SUICUNE!
 
 =DIANCIE [raw]
 DIANCIE
@@ -461,3 +509,39 @@ Großvaters Drache
 
 =Show the old man on STAR ATOLL a\nKINGDRA. [pad]
 Zeig dem alten Mann auf dem STERNENATOLL ein SEEDRAKING.
+
+=Light in the deep [raw]
+Licht in der Tiefe
+
+=Show the angler at the CORAL REEF a\nCHINCHOU. [pad]
+Zeig dem Angler am KORALLENRIFF ein LAMPI.
+
+=The runaway seahorse [raw]
+Das ausgebüxte Seepferdchen
+
+=Find the HORSEA from STARHAVEN on\nthe seabed of ROUTE 8! [pad]
+Finde das SEEPER aus STERNHAFEN am Meeresgrund von ROUTE 8!
+
+=Bait for the brother [raw]
+Köder für den Bruder
+
+=Take the bait up the waterfall to\nthe brother in the SPRING GROTTO. [pad]
+Bring den Köder den Wasserfall hinauf zum Bruder in der QUELLGROTTE.
+
+=Eyes of pearl [raw]
+Augen aus Perlen
+
+=Bring the scholar in the SUNKEN\nTEMPLE two BIG PEARLS. [pad]
+Bring dem Forscher im VERSUNKENEN TEMPEL zwei RIESENPERLEN.
+
+=Lost above the clouds [raw]
+Verflogen über den Wolken
+
+=Find the old woman's TOGETIC on the\nSKY THRONE! [pad]
+Finde das TOGETIC der alten Frau auf dem HIMMELSTHRON!
+
+=A letter from the sky [raw]
+Ein Brief vom Himmel
+
+=Take the girl's letter down to the\nold woman in BLOOMGROVE. [pad]
+Bring den Brief des Mädchens hinunter zur alten Frau in BLÜTENHAIN.

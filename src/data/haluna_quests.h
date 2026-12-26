@@ -85,6 +85,13 @@ static const struct HalunaQuestTarget sHalunaQuestTargets[] =
     {.map = MAP_HALUNA_PERLENDORF, .x = 11, .y = 9, .hiddenFlag = 0, .doneFlag = FLAG_HALUNA_MET_SELENARA},   // The island guardians
     {.map = MAP_HALUNA_MONDGROTTE, .x = 14, .y = 10, .hiddenFlag = 0, .doneFlag = FLAG_HALUNA_MET_SELENARA},   // The island guardians
     {.map = MAP_HALUNA_ROUTE_7, .x = 32, .y = 6, .hiddenFlag = 0, .doneFlag = FLAG_HALUNA_MET_SOLKOA},   // The island guardians
+    {.map = MAP_HALUNA_PERLENDORF, .x = 15, .y = 17, .hiddenFlag = FLAG_TEMP_1C, .doneFlag = 0},   // The song of the deep
+    {.map = MAP_HALUNA_UNTERWASSER_KORALLENRIFF, .x = 28, .y = 3, .hiddenFlag = 0, .doneFlag = FLAG_HALUNA_TIDE_TABLET_1},   // The tide tablets
+    {.map = MAP_HALUNA_UNTERWASSER_ROUTE_8, .x = 64, .y = 8, .hiddenFlag = 0, .doneFlag = FLAG_HALUNA_TIDE_TABLET_2},   // The tide tablets
+    {.map = MAP_HALUNA_UNTERWASSER_ROUTE_9, .x = 5, .y = 3, .hiddenFlag = 0, .doneFlag = FLAG_HALUNA_TIDE_TABLET_3},   // The tide tablets
+    {.map = MAP_HALUNA_UNTERWASSER_ROUTE_12, .x = 17, .y = 4, .hiddenFlag = 0, .doneFlag = 0},   // The sunken temple
+    {.map = MAP_HALUNA_TIEFENTEMPEL, .x = 13, .y = 9, .hiddenFlag = 0, .doneFlag = 0},   // The sunken temple
+    {.map = MAP_HALUNA_PERLENDORF, .x = 15, .y = 17, .hiddenFlag = FLAG_TEMP_1C, .doneFlag = 0},   // Perla's treasure
     {.map = MAP_HALUNA_URZEITWALD, .x = 14, .y = 5, .hiddenFlag = 0, .doneFlag = 0},   // TIKIVOLT
     {.map = MAP_HALUNA_WAECHTERSCHREIN, .x = 13, .y = 3, .hiddenFlag = 0, .doneFlag = 0},   // TIKIVOLT
     {.map = MAP_HALUNA_URZEITWALD, .x = 14, .y = 5, .hiddenFlag = 0, .doneFlag = 0},   // TRAUMOAI
@@ -99,6 +106,16 @@ static const struct HalunaQuestTarget sHalunaQuestTargets[] =
     {.map = MAP_HALUNA_STERNENATOLL, .x = 15, .y = 8, .hiddenFlag = FLAG_TEMP_1D, .doneFlag = 0},   // CELESTEELA
     {.map = MAP_HALUNA_GLUTKRATER, .x = 16, .y = 17, .hiddenFlag = FLAG_TEMP_1B, .doneFlag = 0},   // GROUDON
     {.map = MAP_HALUNA_HIMMELSPFAD, .x = 16, .y = 1, .hiddenFlag = FLAG_TEMP_1B, .doneFlag = 0},   // RAYQUAZA
+    {.map = MAP_HALUNA_WOLKENINSELN, .x = 23, .y = 6, .hiddenFlag = FLAG_TEMP_1A, .doneFlag = 0},   // Isles in the sky
+    {.map = MAP_HALUNA_WOLKENINSELN, .x = 23, .y = 5, .hiddenFlag = 0, .doneFlag = 0},   // HO-OH
+    {.map = MAP_HALUNA_HIMMELSTHRON, .x = 13, .y = 6, .hiddenFlag = FLAG_TEMP_1B, .doneFlag = 0},   // HO-OH
+    {.map = MAP_HALUNA_UNTERWASSER_ROUTE_12, .x = 17, .y = 4, .hiddenFlag = 0, .doneFlag = 0},   // LUGIA
+    {.map = MAP_HALUNA_TIEFENTEMPEL, .x = 13, .y = 4, .hiddenFlag = FLAG_TEMP_1B, .doneFlag = 0},   // LUGIA
+    {.map = MAP_HALUNA_URZEITWALD, .x = 26, .y = 31, .hiddenFlag = 0, .doneFlag = FLAG_HALUNA_SPRING_2},   // Three hidden springs
+    {.map = MAP_HALUNA_MONDGROTTE, .x = 27, .y = 2, .hiddenFlag = 0, .doneFlag = FLAG_HALUNA_SPRING_3},   // Three hidden springs
+    {.map = MAP_HALUNA_QUELLGROTTE, .x = 6, .y = 6, .hiddenFlag = 0, .doneFlag = FLAG_HALUNA_SPRING_1},   // Three hidden springs
+    {.map = MAP_HALUNA_FALLHOEHE, .x = 31, .y = 1, .hiddenFlag = 0, .doneFlag = 0},   // Three hidden springs
+    {.map = MAP_HALUNA_QUELLGROTTE, .x = 15, .y = 4, .hiddenFlag = FLAG_TEMP_1B, .doneFlag = 0},   // Three hidden springs
     {.map = MAP_HALUNA_ROUTE_7, .x = 5, .y = 25, .hiddenFlag = 0, .doneFlag = 0},   // DIANCIE
     {.map = MAP_HALUNA_SALZHOEHLE, .x = 28, .y = 2, .hiddenFlag = 0, .doneFlag = 0},   // DIANCIE
     {.map = MAP_HALUNA_SALZHOEHLE_KRISTALLKAMMER, .x = 11, .y = 15, .hiddenFlag = FLAG_TEMP_1B, .doneFlag = 0},   // DIANCIE
@@ -155,8 +172,18 @@ static const struct HalunaQuestTarget sHalunaQuestTargets[] =
     {.map = MAP_HALUNA_BLUETENHAIN_HOUSE1, .x = 3, .y = 3, .hiddenFlag = 0, .doneFlag = 0},   // Food for the flowers
     {.map = MAP_HALUNA_BLUETENHAIN, .x = 23, .y = 18, .hiddenFlag = 0, .doneFlag = 0},   // The dancing flower
     {.map = MAP_HALUNA_BLUETENHAIN_HOUSE2, .x = 4, .y = 4, .hiddenFlag = 0, .doneFlag = 0},   // The dancing flower
-    {.map = MAP_HALUNA_STERNENATOLL, .x = 21, .y = 6, .hiddenFlag = 0, .doneFlag = 0},   // Grandfather's dragon
+    {.map = MAP_HALUNA_STERNENATOLL, .x = 21, .y = 9, .hiddenFlag = 0, .doneFlag = 0},   // Grandfather's dragon
     {.map = MAP_HALUNA_STERNENATOLL_HOUSE1, .x = 3, .y = 3, .hiddenFlag = 0, .doneFlag = 0},   // Grandfather's dragon
+    {.map = MAP_HALUNA_KORALLENRIFF, .x = 18, .y = 15, .hiddenFlag = 0, .doneFlag = 0},   // Light in the deep
+    {.map = MAP_HALUNA_STERNHAFEN, .x = 32, .y = 31, .hiddenFlag = 0, .doneFlag = 0},   // The runaway seahorse
+    {.map = MAP_HALUNA_UNTERWASSER_ROUTE_8, .x = 44, .y = 9, .hiddenFlag = FLAG_HALUNA_SIDE_HORSEA_FOUND, .doneFlag = 0},   // The runaway seahorse
+    {.map = MAP_HALUNA_FALLHOEHE, .x = 27, .y = 14, .hiddenFlag = 0, .doneFlag = FLAG_HALUNA_SIDE_BAIT_PARCEL},   // Bait for the brother
+    {.map = MAP_HALUNA_QUELLGROTTE, .x = 22, .y = 6, .hiddenFlag = 0, .doneFlag = 0},   // Bait for the brother
+    {.map = MAP_HALUNA_TIEFENTEMPEL, .x = 8, .y = 12, .hiddenFlag = 0, .doneFlag = 0},   // Eyes of pearl
+    {.map = MAP_HALUNA_WOLKENINSELN, .x = 6, .y = 22, .hiddenFlag = 0, .doneFlag = 0},   // Lost above the clouds
+    {.map = MAP_HALUNA_HIMMELSTHRON, .x = 8, .y = 14, .hiddenFlag = FLAG_HALUNA_SIDE_TOGETIC_FOUND, .doneFlag = 0},   // Lost above the clouds
+    {.map = MAP_HALUNA_WOLKENINSELN, .x = 40, .y = 15, .hiddenFlag = 0, .doneFlag = FLAG_HALUNA_SIDE_SKYLETTER_PARCEL},   // A letter from the sky
+    {.map = MAP_HALUNA_BLUETENHAIN, .x = 11, .y = 5, .hiddenFlag = 0, .doneFlag = 0},   // A letter from the sky
 };
 
 static const struct HalunaQuest sHalunaQuests[] =
@@ -582,13 +609,53 @@ static const struct HalunaQuest sHalunaQuests[] =
         .targetCount = 4,
     },
     {
+        .title = COMPOUND_STRING("The song of the deep"),
+        .goal = COMPOUND_STRING("PERLA hears a song from the sea.\nVisit her in PEARLTON!"),
+        .mapsec = MAPSEC_HALUNA_PERLENDORF,
+        .kind = QUEST_MAIN,
+        .done = {.flags = {0, 0, 0, 0}, .var = VAR_HALUNA_DEPTH, .value = 1},
+        .unlock = {.flags = {0, 0, 0, 0}, .var = 0, .value = 0},
+        .targetStart = 83,
+        .targetCount = 1,
+    },
+    {
+        .title = COMPOUND_STRING("The tide tablets"),
+        .goal = COMPOUND_STRING("Dive below the CORAL REEF, ROUTE 8\nand ROUTE 9 for three tablets!"),
+        .mapsec = MAPSEC_HALUNA_ROUTE_8,
+        .kind = QUEST_MAIN,
+        .done = {.flags = {0, 0, 0, 0}, .var = VAR_HALUNA_DEPTH, .value = 2},
+        .unlock = {.flags = {0, 0, 0, 0}, .var = 0, .value = 0},
+        .targetStart = 84,
+        .targetCount = 3,
+    },
+    {
+        .title = COMPOUND_STRING("The sunken temple"),
+        .goal = COMPOUND_STRING("Dive on ROUTE 12 and go through the\nopen gate!"),
+        .mapsec = MAPSEC_HALUNA_ROUTE_12,
+        .kind = QUEST_MAIN,
+        .done = {.flags = {0, 0, 0, 0}, .var = VAR_HALUNA_DEPTH, .value = 3},
+        .unlock = {.flags = {0, 0, 0, 0}, .var = 0, .value = 0},
+        .targetStart = 87,
+        .targetCount = 2,
+    },
+    {
+        .title = COMPOUND_STRING("Perla's treasure"),
+        .goal = COMPOUND_STRING("Tell PERLA in PEARLTON who was\nsinging in the temple."),
+        .mapsec = MAPSEC_HALUNA_PERLENDORF,
+        .kind = QUEST_MAIN,
+        .done = {.flags = {0, 0, 0, 0}, .var = VAR_HALUNA_DEPTH, .value = 4},
+        .unlock = {.flags = {0, 0, 0, 0}, .var = 0, .value = 0},
+        .targetStart = 89,
+        .targetCount = 1,
+    },
+    {
         .title = COMPOUND_STRING("Catch goals"),
         .goal = COMPOUND_STRING("Catch many kinds of POKéMON! PROF.\nMARINO sends rewards by parcel."),
         .mapsec = MAPSEC_HALUNA_MUSCHELBUCHT,
         .kind = QUEST_SIDE,
         .done = {.flags = {0, 0, 0, 0}, .var = VAR_HALUNA_DEX_REWARDS, .value = 12},
         .unlock = {.flags = {FLAG_SYS_POKEMON_GET, 0, 0, 0}, .var = 0, .value = 0},
-        .targetStart = 83,
+        .targetStart = 90,
         .targetCount = 0,
         .progressVar = VAR_HALUNA_DEX_REWARDS,
         .progressMax = 12,
@@ -600,7 +667,7 @@ static const struct HalunaQuest sHalunaQuests[] =
         .kind = QUEST_SIDE,
         .done = {.flags = {FLAG_HALUNA_MET_TIKIVOLT, 0, 0, 0}, .var = 0, .value = 0},
         .unlock = {.flags = {FLAG_HALUNA_GRAUWAL_GIFT, 0, 0, 0}, .var = 0, .value = 0},
-        .targetStart = 83,
+        .targetStart = 90,
         .targetCount = 2,
     },
     {
@@ -610,7 +677,7 @@ static const struct HalunaQuest sHalunaQuests[] =
         .kind = QUEST_SIDE,
         .done = {.flags = {FLAG_HALUNA_MET_TRAUMOAI, 0, 0, 0}, .var = 0, .value = 0},
         .unlock = {.flags = {FLAG_HALUNA_GRAUWAL_GIFT, 0, 0, 0}, .var = 0, .value = 0},
-        .targetStart = 85,
+        .targetStart = 92,
         .targetCount = 2,
     },
     {
@@ -620,7 +687,7 @@ static const struct HalunaQuest sHalunaQuests[] =
         .kind = QUEST_SIDE,
         .done = {.flags = {FLAG_HALUNA_MET_URWALEON, 0, 0, 0}, .var = 0, .value = 0},
         .unlock = {.flags = {FLAG_HALUNA_GRAUWAL_GIFT, 0, 0, 0}, .var = 0, .value = 0},
-        .targetStart = 87,
+        .targetStart = 94,
         .targetCount = 2,
     },
     {
@@ -630,7 +697,7 @@ static const struct HalunaQuest sHalunaQuests[] =
         .kind = QUEST_SIDE,
         .done = {.flags = {FLAG_HALUNA_MET_ATOLLORA, 0, 0, 0}, .var = 0, .value = 0},
         .unlock = {.flags = {FLAG_HALUNA_GRAUWAL_GIFT, 0, 0, 0}, .var = 0, .value = 0},
-        .targetStart = 89,
+        .targetStart = 96,
         .targetCount = 2,
     },
     {
@@ -640,7 +707,7 @@ static const struct HalunaQuest sHalunaQuests[] =
         .kind = QUEST_SIDE,
         .done = {.flags = {FLAG_HALUNA_MET_KYOGRE, 0, 0, 0}, .var = 0, .value = 0},
         .unlock = {.flags = {0, 0, 0, 0}, .var = VAR_HALUNA_FLOOD, .value = 3},
-        .targetStart = 91,
+        .targetStart = 98,
         .targetCount = 1,
     },
     {
@@ -650,7 +717,7 @@ static const struct HalunaQuest sHalunaQuests[] =
         .kind = QUEST_SIDE,
         .done = {.flags = {FLAG_HALUNA_MET_NIHILEGO, 0, 0, 0}, .var = 0, .value = 0},
         .unlock = {.flags = {0, 0, 0, 0}, .var = VAR_HALUNA_RIFT, .value = 2},
-        .targetStart = 92,
+        .targetStart = 99,
         .targetCount = 1,
     },
     {
@@ -660,7 +727,7 @@ static const struct HalunaQuest sHalunaQuests[] =
         .kind = QUEST_SIDE,
         .done = {.flags = {FLAG_HALUNA_MET_BUZZWOLE, 0, 0, 0}, .var = 0, .value = 0},
         .unlock = {.flags = {0, 0, 0, 0}, .var = VAR_HALUNA_RIFT, .value = 3},
-        .targetStart = 93,
+        .targetStart = 100,
         .targetCount = 1,
     },
     {
@@ -670,7 +737,7 @@ static const struct HalunaQuest sHalunaQuests[] =
         .kind = QUEST_SIDE,
         .done = {.flags = {FLAG_HALUNA_MET_CELESTEELA, 0, 0, 0}, .var = 0, .value = 0},
         .unlock = {.flags = {0, 0, 0, 0}, .var = VAR_HALUNA_RIFT, .value = 4},
-        .targetStart = 94,
+        .targetStart = 101,
         .targetCount = 1,
     },
     {
@@ -680,18 +747,58 @@ static const struct HalunaQuest sHalunaQuests[] =
         .kind = QUEST_SIDE,
         .done = {.flags = {FLAG_HALUNA_MET_GROUDON, 0, 0, 0}, .var = 0, .value = 0},
         .unlock = {.flags = {0, 0, 0, 0}, .var = VAR_HALUNA_LEGEND, .value = 1},
-        .targetStart = 95,
+        .targetStart = 102,
         .targetCount = 1,
     },
     {
         .title = COMPOUND_STRING("RAYQUAZA"),
-        .goal = COMPOUND_STRING("RAYQUAZA waits on the SKY PATH.\nCatch or beat it!"),
+        .goal = COMPOUND_STRING("Catch RAYQUAZA on the SKY PATH! It\ncan carry you above the clouds."),
         .mapsec = MAPSEC_HALUNA_HIMMELSPFAD,
         .kind = QUEST_SIDE,
-        .done = {.flags = {FLAG_HALUNA_MET_RAYQUAZA, 0, 0, 0}, .var = 0, .value = 0},
+        .done = {.flags = {FLAG_HALUNA_RIDE_RAYQUAZA, 0, 0, 0}, .var = 0, .value = 0},
         .unlock = {.flags = {0, 0, 0, 0}, .var = VAR_HALUNA_LEGEND, .value = 2},
-        .targetStart = 96,
+        .targetStart = 103,
         .targetCount = 1,
+    },
+    {
+        .title = COMPOUND_STRING("Isles in the sky"),
+        .goal = COMPOUND_STRING("Tap RAYQUAZA in the ISLAND PAD and\nbeat AERIA above the clouds!"),
+        .mapsec = MAPSEC_HALUNA_HIMMELSPFAD,
+        .kind = QUEST_SIDE,
+        .done = {.flags = {0, 0, 0, 0}, .var = VAR_HALUNA_SKY, .value = 1},
+        .unlock = {.flags = {FLAG_HALUNA_RIDE_RAYQUAZA, 0, 0, 0}, .var = 0, .value = 0},
+        .targetStart = 104,
+        .targetCount = 1,
+    },
+    {
+        .title = COMPOUND_STRING("HO-OH"),
+        .goal = COMPOUND_STRING("HO-OH waits on the SKY THRONE. Catch\nor beat it!"),
+        .mapsec = MAPSEC_HALUNA_HIMMELSPFAD,
+        .kind = QUEST_SIDE,
+        .done = {.flags = {FLAG_HALUNA_MET_HOOH, 0, 0, 0}, .var = 0, .value = 0},
+        .unlock = {.flags = {0, 0, 0, 0}, .var = VAR_HALUNA_SKY, .value = 1},
+        .targetStart = 105,
+        .targetCount = 2,
+    },
+    {
+        .title = COMPOUND_STRING("LUGIA"),
+        .goal = COMPOUND_STRING("LUGIA waits in the SUNKEN TEMPLE.\nCatch or beat it!"),
+        .mapsec = MAPSEC_HALUNA_ROUTE_12,
+        .kind = QUEST_SIDE,
+        .done = {.flags = {FLAG_HALUNA_MET_LUGIA, 0, 0, 0}, .var = 0, .value = 0},
+        .unlock = {.flags = {0, 0, 0, 0}, .var = VAR_HALUNA_DEPTH, .value = 3},
+        .targetStart = 107,
+        .targetCount = 2,
+    },
+    {
+        .title = COMPOUND_STRING("Three hidden springs"),
+        .goal = COMPOUND_STRING("Touch the spring stones behind three\nwaterfalls to meet SUICUNE!"),
+        .mapsec = MAPSEC_HALUNA_FALLHOEHE,
+        .kind = QUEST_SIDE,
+        .done = {.flags = {FLAG_HALUNA_MET_SUICUNE, 0, 0, 0}, .var = 0, .value = 0},
+        .unlock = {.flags = {FLAG_SYS_GAME_CLEAR, FLAG_RECEIVED_HM_WATERFALL, 0, 0}, .var = 0, .value = 0},
+        .targetStart = 109,
+        .targetCount = 5,
     },
     {
         .title = COMPOUND_STRING("DIANCIE"),
@@ -700,7 +807,7 @@ static const struct HalunaQuest sHalunaQuests[] =
         .kind = QUEST_SIDE,
         .done = {.flags = {FLAG_HALUNA_MET_DIANCIE, 0, 0, 0}, .var = 0, .value = 0},
         .unlock = {.flags = {0, 0, 0, 0}, .var = VAR_HALUNA_TREASURE, .value = 4},
-        .targetStart = 97,
+        .targetStart = 114,
         .targetCount = 3,
     },
     {
@@ -710,7 +817,7 @@ static const struct HalunaQuest sHalunaQuests[] =
         .kind = QUEST_SIDE,
         .done = {.flags = {0, 0, 0, 0}, .var = VAR_HALUNA_TREE_BEST, .value = 20},
         .unlock = {.flags = {FLAG_SYS_GAME_CLEAR, 0, 0, 0}, .var = 0, .value = 0},
-        .targetStart = 100,
+        .targetStart = 117,
         .targetCount = 2,
         .progressVar = VAR_HALUNA_TREE_BEST,
         .progressMax = 20,
@@ -722,7 +829,7 @@ static const struct HalunaQuest sHalunaQuests[] =
         .kind = QUEST_SIDE,
         .done = {.flags = {0, 0, 0, 0}, .var = VAR_HALUNA_TREE_BEST, .value = 50},
         .unlock = {.flags = {0, 0, 0, 0}, .var = VAR_HALUNA_TREE_BEST, .value = 20},
-        .targetStart = 102,
+        .targetStart = 119,
         .targetCount = 2,
         .progressVar = VAR_HALUNA_TREE_BEST,
         .progressMax = 50,
@@ -734,7 +841,7 @@ static const struct HalunaQuest sHalunaQuests[] =
         .kind = QUEST_SIDE,
         .done = {.flags = {FLAG_HALUNA_SIDE_PIKIPEK, 0, 0, 0}, .var = 0, .value = 0},
         .unlock = {.flags = {FLAG_SYS_POKEMON_GET, FLAG_VISITED_HALUNA_MUSCHELBUCHT, 0, 0}, .var = 0, .value = 0},
-        .targetStart = 104,
+        .targetStart = 121,
         .targetCount = 2,
     },
     {
@@ -744,7 +851,7 @@ static const struct HalunaQuest sHalunaQuests[] =
         .kind = QUEST_SIDE,
         .done = {.flags = {FLAG_HALUNA_SIDE_LUNCH, 0, 0, 0}, .var = 0, .value = 0},
         .unlock = {.flags = {FLAG_SYS_POKEMON_GET, FLAG_VISITED_HALUNA_MUSCHELBUCHT, 0, 0}, .var = 0, .value = 0},
-        .targetStart = 106,
+        .targetStart = 123,
         .targetCount = 3,
     },
     {
@@ -754,7 +861,7 @@ static const struct HalunaQuest sHalunaQuests[] =
         .kind = QUEST_SIDE,
         .done = {.flags = {FLAG_HALUNA_SIDE_BERRIES, 0, 0, 0}, .var = 0, .value = 0},
         .unlock = {.flags = {FLAG_SYS_POKEMON_GET, FLAG_VISITED_HALUNA_PALMENHAIN, 0, 0}, .var = 0, .value = 0},
-        .targetStart = 109,
+        .targetStart = 126,
         .targetCount = 2,
     },
     {
@@ -764,7 +871,7 @@ static const struct HalunaQuest sHalunaQuests[] =
         .kind = QUEST_SIDE,
         .done = {.flags = {FLAG_HALUNA_SIDE_GROWLITHE, 0, 0, 0}, .var = 0, .value = 0},
         .unlock = {.flags = {FLAG_SYS_POKEMON_GET, FLAG_VISITED_HALUNA_ASCHENTAL, 0, 0}, .var = 0, .value = 0},
-        .targetStart = 111,
+        .targetStart = 128,
         .targetCount = 3,
     },
     {
@@ -774,7 +881,7 @@ static const struct HalunaQuest sHalunaQuests[] =
         .kind = QUEST_SIDE,
         .done = {.flags = {FLAG_HALUNA_SIDE_TURTONATOR, 0, 0, 0}, .var = 0, .value = 0},
         .unlock = {.flags = {FLAG_SYS_POKEMON_GET, FLAG_VISITED_HALUNA_ASCHENTAL, 0, 0}, .var = 0, .value = 0},
-        .targetStart = 114,
+        .targetStart = 131,
         .targetCount = 2,
     },
     {
@@ -784,7 +891,7 @@ static const struct HalunaQuest sHalunaQuests[] =
         .kind = QUEST_SIDE,
         .done = {.flags = {FLAG_HALUNA_SIDE_TREMORS, 0, 0, 0}, .var = 0, .value = 0},
         .unlock = {.flags = {FLAG_SYS_POKEMON_GET, FLAG_VISITED_HALUNA_ASCHENTAL, 0, 0}, .var = 0, .value = 0},
-        .targetStart = 116,
+        .targetStart = 133,
         .targetCount = 4,
     },
     {
@@ -794,7 +901,7 @@ static const struct HalunaQuest sHalunaQuests[] =
         .kind = QUEST_SIDE,
         .done = {.flags = {FLAG_HALUNA_SIDE_HERBS, 0, 0, 0}, .var = 0, .value = 0},
         .unlock = {.flags = {FLAG_SYS_POKEMON_GET, FLAG_VISITED_HALUNA_THERMALSTADT, 0, 0}, .var = 0, .value = 0},
-        .targetStart = 120,
+        .targetStart = 137,
         .targetCount = 2,
     },
     {
@@ -804,7 +911,7 @@ static const struct HalunaQuest sHalunaQuests[] =
         .kind = QUEST_SIDE,
         .done = {.flags = {FLAG_HALUNA_SIDE_TOGEDEMARU, 0, 0, 0}, .var = 0, .value = 0},
         .unlock = {.flags = {FLAG_SYS_POKEMON_GET, FLAG_VISITED_HALUNA_THERMALSTADT, 0, 0}, .var = 0, .value = 0},
-        .targetStart = 122,
+        .targetStart = 139,
         .targetCount = 2,
     },
     {
@@ -814,7 +921,7 @@ static const struct HalunaQuest sHalunaQuests[] =
         .kind = QUEST_SIDE,
         .done = {.flags = {FLAG_HALUNA_SIDE_SQUAWKABILLY, 0, 0, 0}, .var = 0, .value = 0},
         .unlock = {.flags = {FLAG_SYS_POKEMON_GET, FLAG_VISITED_HALUNA_FALLHOEHE, 0, 0}, .var = 0, .value = 0},
-        .targetStart = 124,
+        .targetStart = 141,
         .targetCount = 3,
     },
     {
@@ -824,7 +931,7 @@ static const struct HalunaQuest sHalunaQuests[] =
         .kind = QUEST_SIDE,
         .done = {.flags = {FLAG_HALUNA_SIDE_ROPE, 0, 0, 0}, .var = 0, .value = 0},
         .unlock = {.flags = {FLAG_SYS_POKEMON_GET, FLAG_VISITED_HALUNA_FALLHOEHE, 0, 0}, .var = 0, .value = 0},
-        .targetStart = 127,
+        .targetStart = 144,
         .targetCount = 4,
     },
     {
@@ -834,7 +941,7 @@ static const struct HalunaQuest sHalunaQuests[] =
         .kind = QUEST_SIDE,
         .done = {.flags = {FLAG_HALUNA_SIDE_COMFEY, 0, 0, 0}, .var = 0, .value = 0},
         .unlock = {.flags = {FLAG_SYS_POKEMON_GET, FLAG_VISITED_HALUNA_LIANENDORF, 0, 0}, .var = 0, .value = 0},
-        .targetStart = 131,
+        .targetStart = 148,
         .targetCount = 2,
     },
     {
@@ -844,7 +951,7 @@ static const struct HalunaQuest sHalunaQuests[] =
         .kind = QUEST_SIDE,
         .done = {.flags = {FLAG_HALUNA_SIDE_STARDUST, 0, 0, 0}, .var = 0, .value = 0},
         .unlock = {.flags = {FLAG_SYS_POKEMON_GET, FLAG_VISITED_HALUNA_LIANENDORF, 0, 0}, .var = 0, .value = 0},
-        .targetStart = 133,
+        .targetStart = 150,
         .targetCount = 2,
     },
     {
@@ -854,7 +961,7 @@ static const struct HalunaQuest sHalunaQuests[] =
         .kind = QUEST_SIDE,
         .done = {.flags = {FLAG_HALUNA_SIDE_MUDBRAY, 0, 0, 0}, .var = 0, .value = 0},
         .unlock = {.flags = {FLAG_SYS_POKEMON_GET, FLAG_VISITED_HALUNA_DUENENPOSTEN, 0, 0}, .var = 0, .value = 0},
-        .targetStart = 135,
+        .targetStart = 152,
         .targetCount = 3,
     },
     {
@@ -864,7 +971,7 @@ static const struct HalunaQuest sHalunaQuests[] =
         .kind = QUEST_SIDE,
         .done = {.flags = {FLAG_HALUNA_SIDE_VAROOM, 0, 0, 0}, .var = 0, .value = 0},
         .unlock = {.flags = {FLAG_SYS_POKEMON_GET, FLAG_VISITED_HALUNA_DUENENPOSTEN, 0, 0}, .var = 0, .value = 0},
-        .targetStart = 138,
+        .targetStart = 155,
         .targetCount = 2,
     },
     {
@@ -874,7 +981,7 @@ static const struct HalunaQuest sHalunaQuests[] =
         .kind = QUEST_SIDE,
         .done = {.flags = {FLAG_HALUNA_SIDE_MINIOR, 0, 0, 0}, .var = 0, .value = 0},
         .unlock = {.flags = {FLAG_SYS_POKEMON_GET, FLAG_VISITED_HALUNA_STERNHAFEN, 0, 0}, .var = 0, .value = 0},
-        .targetStart = 140,
+        .targetStart = 157,
         .targetCount = 2,
     },
     {
@@ -884,7 +991,7 @@ static const struct HalunaQuest sHalunaQuests[] =
         .kind = QUEST_SIDE,
         .done = {.flags = {FLAG_HALUNA_SIDE_BALLS, 0, 0, 0}, .var = 0, .value = 0},
         .unlock = {.flags = {FLAG_SYS_POKEMON_GET, FLAG_VISITED_HALUNA_STERNHAFEN, 0, 0}, .var = 0, .value = 0},
-        .targetStart = 142,
+        .targetStart = 159,
         .targetCount = 2,
     },
     {
@@ -894,7 +1001,7 @@ static const struct HalunaQuest sHalunaQuests[] =
         .kind = QUEST_SIDE,
         .done = {.flags = {FLAG_HALUNA_SIDE_ALOMOMOLA, 0, 0, 0}, .var = 0, .value = 0},
         .unlock = {.flags = {FLAG_SYS_POKEMON_GET, FLAG_VISITED_HALUNA_PERLENDORF, 0, 0}, .var = 0, .value = 0},
-        .targetStart = 144,
+        .targetStart = 161,
         .targetCount = 2,
     },
     {
@@ -904,7 +1011,7 @@ static const struct HalunaQuest sHalunaQuests[] =
         .kind = QUEST_SIDE,
         .done = {.flags = {FLAG_HALUNA_SIDE_CORSOLA, 0, 0, 0}, .var = 0, .value = 0},
         .unlock = {.flags = {FLAG_SYS_POKEMON_GET, FLAG_VISITED_HALUNA_PERLENDORF, 0, 0}, .var = 0, .value = 0},
-        .targetStart = 146,
+        .targetStart = 163,
         .targetCount = 3,
     },
     {
@@ -914,7 +1021,7 @@ static const struct HalunaQuest sHalunaQuests[] =
         .kind = QUEST_SIDE,
         .done = {.flags = {FLAG_HALUNA_SIDE_FLOWERS, 0, 0, 0}, .var = 0, .value = 0},
         .unlock = {.flags = {FLAG_SYS_POKEMON_GET, FLAG_VISITED_HALUNA_BLUETENHAIN, 0, 0}, .var = 0, .value = 0},
-        .targetStart = 149,
+        .targetStart = 166,
         .targetCount = 2,
     },
     {
@@ -924,7 +1031,7 @@ static const struct HalunaQuest sHalunaQuests[] =
         .kind = QUEST_SIDE,
         .done = {.flags = {FLAG_HALUNA_SIDE_LILLIGANT, 0, 0, 0}, .var = 0, .value = 0},
         .unlock = {.flags = {FLAG_SYS_POKEMON_GET, FLAG_VISITED_HALUNA_BLUETENHAIN, 0, 0}, .var = 0, .value = 0},
-        .targetStart = 151,
+        .targetStart = 168,
         .targetCount = 2,
     },
     {
@@ -934,7 +1041,67 @@ static const struct HalunaQuest sHalunaQuests[] =
         .kind = QUEST_SIDE,
         .done = {.flags = {FLAG_HALUNA_SIDE_KINGDRA, 0, 0, 0}, .var = 0, .value = 0},
         .unlock = {.flags = {FLAG_SYS_POKEMON_GET, FLAG_VISITED_HALUNA_STERNENATOLL, 0, 0}, .var = 0, .value = 0},
-        .targetStart = 153,
+        .targetStart = 170,
+        .targetCount = 2,
+    },
+    {
+        .title = COMPOUND_STRING("Light in the deep"),
+        .goal = COMPOUND_STRING("Show the angler at the CORAL REEF a\nCHINCHOU."),
+        .mapsec = MAPSEC_HALUNA_KORALLENRIFF,
+        .kind = QUEST_SIDE,
+        .done = {.flags = {FLAG_HALUNA_SIDE_NIGHTLIGHT, 0, 0, 0}, .var = 0, .value = 0},
+        .unlock = {.flags = {FLAG_SYS_POKEMON_GET, FLAG_RECEIVED_HM_DIVE, 0, 0}, .var = 0, .value = 0},
+        .targetStart = 172,
+        .targetCount = 1,
+    },
+    {
+        .title = COMPOUND_STRING("The runaway seahorse"),
+        .goal = COMPOUND_STRING("Find the HORSEA from STARHAVEN on\nthe seabed of ROUTE 8!"),
+        .mapsec = MAPSEC_HALUNA_STERNHAFEN,
+        .kind = QUEST_SIDE,
+        .done = {.flags = {FLAG_HALUNA_SIDE_HORSEA, 0, 0, 0}, .var = 0, .value = 0},
+        .unlock = {.flags = {FLAG_SYS_POKEMON_GET, FLAG_RECEIVED_HM_DIVE, 0, 0}, .var = 0, .value = 0},
+        .targetStart = 173,
+        .targetCount = 2,
+    },
+    {
+        .title = COMPOUND_STRING("Bait for the brother"),
+        .goal = COMPOUND_STRING("Take the bait up the waterfall to\nthe brother in the SPRING GROTTO."),
+        .mapsec = MAPSEC_HALUNA_FALLHOEHE,
+        .kind = QUEST_SIDE,
+        .done = {.flags = {FLAG_HALUNA_SIDE_BAIT, 0, 0, 0}, .var = 0, .value = 0},
+        .unlock = {.flags = {FLAG_SYS_POKEMON_GET, FLAG_RECEIVED_HM_WATERFALL, 0, 0}, .var = 0, .value = 0},
+        .targetStart = 175,
+        .targetCount = 2,
+    },
+    {
+        .title = COMPOUND_STRING("Eyes of pearl"),
+        .goal = COMPOUND_STRING("Bring the scholar in the SUNKEN\nTEMPLE two BIG PEARLS."),
+        .mapsec = MAPSEC_HALUNA_ROUTE_12,
+        .kind = QUEST_SIDE,
+        .done = {.flags = {FLAG_HALUNA_SIDE_RELICS, 0, 0, 0}, .var = 0, .value = 0},
+        .unlock = {.flags = {FLAG_SYS_POKEMON_GET, FLAG_HALUNA_TIDE_TABLET_1, FLAG_HALUNA_TIDE_TABLET_2, FLAG_HALUNA_TIDE_TABLET_3}, .var = 0, .value = 0},
+        .targetStart = 177,
+        .targetCount = 1,
+    },
+    {
+        .title = COMPOUND_STRING("Lost above the clouds"),
+        .goal = COMPOUND_STRING("Find the old woman's TOGETIC on the\nSKY THRONE!"),
+        .mapsec = MAPSEC_HALUNA_HIMMELSPFAD,
+        .kind = QUEST_SIDE,
+        .done = {.flags = {FLAG_HALUNA_SIDE_TOGETIC, 0, 0, 0}, .var = 0, .value = 0},
+        .unlock = {.flags = {FLAG_SYS_POKEMON_GET, FLAG_HALUNA_RIDE_RAYQUAZA, 0, 0}, .var = 0, .value = 0},
+        .targetStart = 178,
+        .targetCount = 2,
+    },
+    {
+        .title = COMPOUND_STRING("A letter from the sky"),
+        .goal = COMPOUND_STRING("Take the girl's letter down to the\nold woman in BLOOMGROVE."),
+        .mapsec = MAPSEC_HALUNA_HIMMELSPFAD,
+        .kind = QUEST_SIDE,
+        .done = {.flags = {FLAG_HALUNA_SIDE_SKYLETTER, 0, 0, 0}, .var = 0, .value = 0},
+        .unlock = {.flags = {FLAG_SYS_POKEMON_GET, FLAG_HALUNA_RIDE_RAYQUAZA, 0, 0}, .var = 0, .value = 0},
+        .targetStart = 180,
         .targetCount = 2,
     },
 };

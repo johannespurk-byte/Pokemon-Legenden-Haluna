@@ -9917,6 +9917,105 @@
       "border_filepath": "data/layouts/HalunaPerlendorf_Ritual/border.bin",
       "blockdata_filepath": "data/layouts/HalunaPerlendorf_Ritual/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_HALUNA_UNTERWASSER_KORALLENRIFF",
+      "name": "HalunaUnterwasser_Korallenriff_Layout",
+      "width": 34,
+      "height": 22,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Underwater",
+      "border_filepath": "data/layouts/HalunaUnterwasser_Korallenriff/border.bin",
+      "blockdata_filepath": "data/layouts/HalunaUnterwasser_Korallenriff/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_HALUNA_UNTERWASSER_ROUTE_8",
+      "name": "HalunaUnterwasser_Route8_Layout",
+      "width": 72,
+      "height": 28,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Underwater",
+      "border_filepath": "data/layouts/HalunaUnterwasser_Route8/border.bin",
+      "blockdata_filepath": "data/layouts/HalunaUnterwasser_Route8/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_HALUNA_UNTERWASSER_ROUTE_9",
+      "name": "HalunaUnterwasser_Route9_Layout",
+      "width": 48,
+      "height": 26,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Underwater",
+      "border_filepath": "data/layouts/HalunaUnterwasser_Route9/border.bin",
+      "blockdata_filepath": "data/layouts/HalunaUnterwasser_Route9/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_HALUNA_UNTERWASSER_ROUTE_12",
+      "name": "HalunaUnterwasser_Route12_Layout",
+      "width": 30,
+      "height": 20,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Underwater",
+      "border_filepath": "data/layouts/HalunaUnterwasser_Route12/border.bin",
+      "blockdata_filepath": "data/layouts/HalunaUnterwasser_Route12/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_HALUNA_UNTERWASSER_TEMPEL",
+      "name": "HalunaUnterwasser_Tempel_Layout",
+      "width": 28,
+      "height": 30,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Underwater",
+      "border_filepath": "data/layouts/HalunaUnterwasser_Tempel/border.bin",
+      "blockdata_filepath": "data/layouts/HalunaUnterwasser_Tempel/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_HALUNA_TIEFENTEMPEL",
+      "name": "HalunaTiefentempel_Layout",
+      "width": 28,
+      "height": 30,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Cave",
+      "border_filepath": "data/layouts/HalunaTiefentempel/border.bin",
+      "blockdata_filepath": "data/layouts/HalunaTiefentempel/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_HALUNA_QUELLGROTTE",
+      "name": "HalunaQuellgrotte_Layout",
+      "width": 30,
+      "height": 30,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Cave",
+      "border_filepath": "data/layouts/HalunaQuellgrotte/border.bin",
+      "blockdata_filepath": "data/layouts/HalunaQuellgrotte/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_HALUNA_WOLKENINSELN",
+      "name": "HalunaWolkeninseln_Layout",
+      "width": 46,
+      "height": 44,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_HalunaSky",
+      "border_filepath": "data/layouts/HalunaWolkeninseln/border.bin",
+      "blockdata_filepath": "data/layouts/HalunaWolkeninseln/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_HALUNA_HIMMELSTHRON",
+      "name": "HalunaHimmelsthron_Layout",
+      "width": 27,
+      "height": 31,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_HalunaSky",
+      "border_filepath": "data/layouts/HalunaHimmelsthron/border.bin",
+      "blockdata_filepath": "data/layouts/HalunaHimmelsthron/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

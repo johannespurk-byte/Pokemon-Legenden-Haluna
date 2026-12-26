@@ -722,27 +722,27 @@
 #define FLAG_HALUNA_FOLLOWER_HINT     0x298 // Haluna: Rotom told the player about the L button (follower into its ball)
 #define FLAG_HALUNA_HISUI_BOX_SET_UP             0x299 // Haluna: the PC has the HISUI box and the Pokémon were sorted into it
 #define FLAG_HALUNA_WHISTLE_HINT      0x29A // Haluna: Rotom told the player about whistling (R button)
-#define FLAG_UNUSED_0x29B  0x29B // Unused Flag
-#define FLAG_UNUSED_0x29C  0x29C // Unused Flag
-#define FLAG_UNUSED_0x29D  0x29D // Unused Flag
-#define FLAG_UNUSED_0x29E  0x29E // Unused Flag
-#define FLAG_UNUSED_0x29F  0x29F // Unused Flag
-#define FLAG_UNUSED_0x2A0  0x2A0 // Unused Flag
-#define FLAG_UNUSED_0x2A1  0x2A1 // Unused Flag
-#define FLAG_UNUSED_0x2A2  0x2A2 // Unused Flag
-#define FLAG_UNUSED_0x2A3  0x2A3 // Unused Flag
-#define FLAG_UNUSED_0x2A4  0x2A4 // Unused Flag
-#define FLAG_UNUSED_0x2A5  0x2A5 // Unused Flag
-#define FLAG_UNUSED_0x2A6  0x2A6 // Unused Flag
-#define FLAG_UNUSED_0x2A7  0x2A7 // Unused Flag
-#define FLAG_UNUSED_0x2A8  0x2A8 // Unused Flag
-#define FLAG_UNUSED_0x2A9  0x2A9 // Unused Flag
-#define FLAG_UNUSED_0x2AA  0x2AA // Unused Flag
-#define FLAG_UNUSED_0x2AB  0x2AB // Unused Flag
-#define FLAG_UNUSED_0x2AC  0x2AC // Unused Flag
-#define FLAG_UNUSED_0x2AD  0x2AD // Unused Flag
-#define FLAG_UNUSED_0x2AE  0x2AE // Unused Flag
-#define FLAG_UNUSED_0x2AF  0x2AF // Unused Flag
+#define FLAG_HALUNA_RIDE_RAYQUAZA            0x29B // Haluna: the deep and the sky (tools/haluna_story/depths_sky_story.py)
+#define FLAG_HALUNA_TIDE_TABLET_1            0x29C // Haluna: the deep and the sky (tools/haluna_story/depths_sky_story.py)
+#define FLAG_HALUNA_TIDE_TABLET_2            0x29D // Haluna: the deep and the sky (tools/haluna_story/depths_sky_story.py)
+#define FLAG_HALUNA_TIDE_TABLET_3            0x29E // Haluna: the deep and the sky (tools/haluna_story/depths_sky_story.py)
+#define FLAG_HALUNA_SPRING_1                 0x29F // Haluna: the deep and the sky (tools/haluna_story/depths_sky_story.py)
+#define FLAG_HALUNA_SPRING_2                 0x2A0 // Haluna: the deep and the sky (tools/haluna_story/depths_sky_story.py)
+#define FLAG_HALUNA_SPRING_3                 0x2A1 // Haluna: the deep and the sky (tools/haluna_story/depths_sky_story.py)
+#define FLAG_HALUNA_MET_LUGIA                0x2A2 // Haluna: the deep and the sky (tools/haluna_story/depths_sky_story.py)
+#define FLAG_HALUNA_MET_HOOH                 0x2A3 // Haluna: the deep and the sky (tools/haluna_story/depths_sky_story.py)
+#define FLAG_HALUNA_MET_SUICUNE              0x2A4 // Haluna: the deep and the sky (tools/haluna_story/depths_sky_story.py)
+#define FLAG_HALUNA_SIDE_NIGHTLIGHT          0x2A5 // Haluna side quest
+#define FLAG_HALUNA_SIDE_HORSEA              0x2A6 // Haluna side quest
+#define FLAG_HALUNA_SIDE_HORSEA_FOUND        0x2A7 // Haluna side quest
+#define FLAG_HALUNA_SIDE_BAIT                0x2A8 // Haluna side quest
+#define FLAG_HALUNA_SIDE_BAIT_PARCEL         0x2A9 // Haluna side quest
+#define FLAG_HALUNA_SIDE_BAIT_WON            0x2AA // Haluna side quest
+#define FLAG_HALUNA_SIDE_RELICS              0x2AB // Haluna side quest
+#define FLAG_HALUNA_SIDE_TOGETIC             0x2AC // Haluna side quest
+#define FLAG_HALUNA_SIDE_TOGETIC_FOUND       0x2AD // Haluna side quest
+#define FLAG_HALUNA_SIDE_SKYLETTER           0x2AE // Haluna side quest
+#define FLAG_HALUNA_SIDE_SKYLETTER_PARCEL    0x2AF // Haluna side quest
 #define FLAG_UNUSED_0x2B0  0x2B0 // Unused Flag
 #define FLAG_UNUSED_0x2B1  0x2B1 // Unused Flag
 #define FLAG_UNUSED_0x2B2  0x2B2 // Unused Flag
@@ -1577,8 +1577,8 @@
 #define FLAG_UNUSED_0x920                           (DAILY_FLAGS_START + 0x0)  // Unused Flag
 #define FLAG_DAILY_CONTEST_LOBBY_RECEIVED_BERRY     (DAILY_FLAGS_START + 0x1)
 #define FLAG_DAILY_SECRET_BASE                      (DAILY_FLAGS_START + 0x2)
-#define FLAG_UNUSED_0x923                           (DAILY_FLAGS_START + 0x3)  // Unused Flag
-#define FLAG_UNUSED_0x924                           (DAILY_FLAGS_START + 0x4)  // Unused Flag
+#define FLAG_HALUNA_DAILY_MURENA                    (DAILY_FLAGS_START + 0x3)  // Haluna: daily rematch
+#define FLAG_HALUNA_DAILY_AERIA                     (DAILY_FLAGS_START + 0x4)  // Haluna: daily rematch
 #define FLAG_UNUSED_0x925                           (DAILY_FLAGS_START + 0x5)  // Unused Flag
 #define FLAG_UNUSED_0x926                           (DAILY_FLAGS_START + 0x6)  // Unused Flag
 #define FLAG_UNUSED_0x927                           (DAILY_FLAGS_START + 0x7)  // Unused Flag

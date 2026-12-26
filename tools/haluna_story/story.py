@@ -15,6 +15,8 @@ import sys
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 sys.path.insert(0, os.path.join(ROOT, "tools", "haluna_gyms"))
 import trainers as gym  # noqa: E402
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import depths_sky_story  # noqa: E402  (chapters 23-27)
 
 SCRIPTS = os.path.join(ROOT, "data", "scripts", "haluna_story.inc")
 ANCHOR = '\t.include "data/maps/DewfordTown/scripts.inc"\n'
@@ -291,8 +293,36 @@ OBJECTS = {
             "FLAG_TEMP_1A", "LOCALID_HALUNA_TOURNEY_SELENE"),
         obj("OBJ_EVENT_GFX_JUAN", 13, 17, "MOVEMENT_TYPE_FACE_DOWN", "HalunaStory_Tourney_Round3",
             "FLAG_TEMP_1A", "LOCALID_HALUNA_TOURNEY_PERLA"),
+        obj("OBJ_EVENT_GFX_JUAN", 15, 17, "MOVEMENT_TYPE_FACE_DOWN", "HalunaDeep_EventScript_Perla",
+            "FLAG_TEMP_1C", "LOCALID_HALUNA_DEEP_PERLA"),
     ],
 }
+
+
+# the banners of Team Ebbe at their camps (tools/haluna_ui/ebbe_sign.py), gone with the camp;
+# build_maps.py adds them after the items, which keeps the item flags of older saves
+BANNERS = [
+    ("MAP_HALUNA_KORALLENRIFF", 19, 14, "FLAG_HALUNA_REEF_CLEARED", "LOCALID_HALUNA_REEF_FLAG_1"),
+    ("MAP_HALUNA_GLUTKRATER", 14, 17, "FLAG_HALUNA_CRATER_CLEARED", "LOCALID_HALUNA_CRATER_FLAG_1"),
+    ("MAP_HALUNA_GLUTKRATER", 18, 17, "FLAG_HALUNA_CRATER_CLEARED", "LOCALID_HALUNA_CRATER_FLAG_2"),
+    ("MAP_HALUNA_DSCHUNGELRUINEN", 11, 4, "FLAG_HALUNA_RUINS_DONE", "LOCALID_HALUNA_RUINS_FLAG_1"),
+    ("MAP_HALUNA_DSCHUNGELRUINEN", 15, 4, "FLAG_HALUNA_RUINS_DONE", "LOCALID_HALUNA_RUINS_FLAG_2"),
+    ("MAP_HALUNA_SALZHOEHLE", 27, 3, "FLAG_HALUNA_HIDEOUT_DONE", "LOCALID_HALUNA_HIDEOUT_FLAG_1"),
+    ("MAP_HALUNA_SALZHOEHLE", 29, 3, "FLAG_HALUNA_HIDEOUT_DONE", "LOCALID_HALUNA_HIDEOUT_FLAG_2"),
+    ("MAP_HALUNA_SALZHOEHLE_KRISTALLKAMMER", 9, 15, "FLAG_HALUNA_HIDEOUT_DONE", "LOCALID_HALUNA_CHAMBER_FLAG_1"),
+    ("MAP_HALUNA_SALZHOEHLE_KRISTALLKAMMER", 13, 15, "FLAG_HALUNA_HIDEOUT_DONE", "LOCALID_HALUNA_CHAMBER_FLAG_2"),
+]
+
+
+def place_banners(maps):
+    """maps: map id -> loaded map.json; returns the changed ids"""
+    for mid, x, y, flag, local_id in BANNERS:
+        maps[mid]["object_events"].append({
+            "graphics_id": "OBJ_EVENT_GFX_HALUNA_EBBE_FLAG", "x": x, "y": y, "elevation": 3,
+            "movement_type": "MOVEMENT_TYPE_FACE_DOWN", "movement_range_x": 0, "movement_range_y": 0,
+            "trainer_type": "TRAINER_TYPE_NONE", "trainer_sight_or_berry_tree_id": "0",
+            "script": "HalunaStory_EbbFlag", "flag": flag, "local_id": local_id})
+    return sorted({b[0] for b in BANNERS})
 
 
 def objects_for(map_id):
@@ -352,6 +382,15 @@ HalunaStory_Reef_Grunt2::
 	msgbox HalunaStory_Reef_Text_Grunt2Post, MSGBOX_AUTOCLOSE
 	end
 
+@ the banners of Team Ebbe at their camps (tools/haluna_ui/ebbe_sign.py)
+HalunaStory_EbbFlag::
+	msgbox HalunaStory_Text_EbbFlag, MSGBOX_SIGN
+	end
+
+HalunaStory_Text_EbbFlag:
+	.string "The banner of Team Ebb: a moon that\n"
+	.string "pulls away the sea.$"
+
 HalunaStory_Reef_Leader::
 	lock
 	faceplayer
@@ -363,6 +402,7 @@ HalunaStory_Reef_Leader::
 	removeobject LOCALID_HALUNA_REEF_GRUNT_1
 	removeobject LOCALID_HALUNA_REEF_GRUNT_2
 	removeobject LOCALID_HALUNA_REEF_LEADER
+	removeobject LOCALID_HALUNA_REEF_FLAG_1
 	setflag FLAG_HALUNA_REEF_CLEARED
 	fadescreen FADE_FROM_BLACK
 	msgbox HalunaStory_Reef_Text_Gone, MSGBOX_DEFAULT
@@ -444,6 +484,8 @@ HalunaStory_Crater_Marina::
 	removeobject LOCALID_HALUNA_CRATER_GRUNT_1
 	removeobject LOCALID_HALUNA_CRATER_GRUNT_2
 	removeobject LOCALID_HALUNA_CRATER_MARINA
+	removeobject LOCALID_HALUNA_CRATER_FLAG_1
+	removeobject LOCALID_HALUNA_CRATER_FLAG_2
 	setflag FLAG_HALUNA_CRATER_CLEARED
 	setvar VAR_HALUNA_CRATER, 1
 	fadescreen FADE_FROM_BLACK
@@ -527,6 +569,8 @@ HalunaStory_Ruins_Leader::
 	removeobject LOCALID_HALUNA_RUINS_GRUNT_1
 	removeobject LOCALID_HALUNA_RUINS_GRUNT_2
 	removeobject LOCALID_HALUNA_RUINS_LEADER
+	removeobject LOCALID_HALUNA_RUINS_FLAG_1
+	removeobject LOCALID_HALUNA_RUINS_FLAG_2
 	setflag FLAG_HALUNA_RUINS_DONE
 	fadescreen FADE_FROM_BLACK
 	msgbox HalunaStory_Ruins_Text_Gone, MSGBOX_DEFAULT
@@ -685,6 +729,8 @@ HalunaStory_Hideout_Grauwal::
 	fadescreen FADE_TO_BLACK
 	removeobject LOCALID_HALUNA_HIDEOUT_GRAUWAL
 	removeobject LOCALID_HALUNA_HIDEOUT_GRUNT_3
+	removeobject LOCALID_HALUNA_CHAMBER_FLAG_1
+	removeobject LOCALID_HALUNA_CHAMBER_FLAG_2
 	setflag FLAG_HALUNA_HIDEOUT_DONE
 	setflag FLAG_HALUNA_MARINA_2
 	setvar VAR_HALUNA_HIDEOUT, 1
@@ -1717,7 +1763,8 @@ HalunaStory_Glutkrater_OnTransition::
 HalunaStory_Himmelspfad_OnTransition::
 	call_if_ne VAR_HALUNA_LEGEND, 1, HalunaStory_HideLegendPerson
 	call_if_lt VAR_HALUNA_LEGEND, 2, HalunaStory_HideLegendMon
-	call_if_set FLAG_HALUNA_MET_RAYQUAZA, HalunaStory_HideLegendMon
+	special HalunaRide_SyncRayquaza   @ it comes back until it is caught
+	call_if_set FLAG_HALUNA_RIDE_RAYQUAZA, HalunaStory_HideLegendMon
 	end
 
 HalunaStory_Perlenhalle_OnTransition::
@@ -1813,7 +1860,21 @@ HalunaStory_Legend_Rayquaza::
 	goto_if_eq VAR_RESULT, B_OUTCOME_RAN, HalunaStory_Rift_BeastStay
 	goto_if_eq VAR_RESULT, B_OUTCOME_PLAYER_TELEPORTED, HalunaStory_Rift_BeastStay
 	setflag FLAG_HALUNA_MET_RAYQUAZA
+	goto_if_eq VAR_RESULT, B_OUTCOME_CAUGHT, HalunaStory_Legend_RayquazaCaught
+	msgbox HalunaStory_Legend_Text_RayquazaFlees, MSGBOX_DEFAULT
+	closemessage
 	goto Common_EventScript_RemoveStaticPokemon
+	end
+
+HalunaStory_Legend_RayquazaCaught:
+	fadescreenswapbuffers FADE_TO_BLACK
+	removeobject VAR_LAST_TALKED
+	fadescreenswapbuffers FADE_FROM_BLACK
+	msgbox HalunaStory_Legend_Text_RayquazaCaught, MSGBOX_DEFAULT
+	setflag FLAG_HALUNA_RIDE_RAYQUAZA
+	setvar VAR_0x8004, HALUNA_RIDE_RAYQUAZA
+	call Common_EventScript_HalunaRegisterRide
+	release
 	end
 
 HalunaStory_Legend_Text_HeliosIntro:
@@ -2094,6 +2155,7 @@ HalunaStory_Fallhoehe_Tourney::
 	return
 
 HalunaStory_Perlendorf_Tourney::
+	call HalunaDeep_Perlendorf
 	call_if_ne VAR_HALUNA_TOURNEY, 2, HalunaStory_HideTourneyKings
 	return
 
@@ -2516,13 +2578,14 @@ def main():
     gym.TRAINERS.clear()
     for tid, (name, pic, gender, mons) in GRUNTS.items():
         gym.TRAINERS[tid] = gym.trainer(name, "Team Aqua", pic, gender, "Aqua", mons, ai="Check Bad Move")
-    for tid, (name, cls, pic, gender, items, mons) in LEADERS.items():
+    for tid, (name, cls, pic, gender, items, mons) in {**LEADERS, **depths_sky_story.LEADERS}.items():
         music = "Aqua" if "Aqua" in cls else ("Elite Four" if cls == "Elite Four" else gender)
         gym.TRAINERS[tid] = gym.trainer(name, cls, pic, gender, music, mons, items=items,
                                         ai="Basic Trainer" if "Aqua" in cls else "Smart Trainer")
     gym.main()
     with open(SCRIPTS, "w", encoding="utf-8") as f:
-        f.write(STORY)
+        f.write(STORY + depths_sky_story.scripts())
+    depths_sky_story.write_german()
     es = os.path.join(ROOT, "data", "event_scripts.s")
     with open(es, encoding="utf-8") as f:
         text = f.read()

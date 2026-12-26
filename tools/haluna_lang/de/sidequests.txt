@@ -221,3 +221,84 @@ Mein Großvater hat die Wächter mit eigenen Augen gesehen. Und einen Drachen, d
 
 HalunaSide_Kingdra_Text_Thanks
 Genau so hat er es beschrieben! Dann ist die Geschichte also wahr!\pDie hier sind von ihm. Jetzt gehören sie dir!
+
+HalunaSide_Nightlight_Text_After
+Gute Nacht, kleine Lichter. Jetzt winke ich ihnen jeden Abend zu.
+
+HalunaSide_Nightlight_Text_Ask
+Nachts sehe ich zwei kleine Lichter unten im dunklen Wasser. Mein Enkel sagt, das ist ein Lampi!\pDu kannst doch tauchen, oder? Zeig mir bitte mal eins!
+
+HalunaSide_Nightlight_Text_Thanks
+Da sind sie ja, meine zwei Lichter! Es hat mir also die ganze Zeit zugezwinkert!\pDas hing in meinem Netz. Du kannst es bestimmt brauchen!
+
+HalunaSide_Horsea_Text_Found
+Ein Seeper mit Halsband! Auf der Marke steht: “STERNHAFEN”.
+
+HalunaSide_Horsea_Text_Gone
+Das Seeper macht sich auf den Heimweg! In STERNHAFEN freut sich bestimmt jemand.
+
+HalunaSide_Horsea_Text_After
+Ich habe einen größeren Eimer gekauft. Mit Deckel!
+
+HalunaSide_Horsea_Text_Fight
+Ein Tohaido kreist um das kleine Seeper!\pEs dreht um und schießt auf dich zu!
+
+HalunaSide_Horsea_Text_Ask
+Mein Seeper ist aus dem Eimer gehüpft und auf ROUTE 8 abgetaucht!\pIch kann noch nicht tauchen. Suchst du es am Meeresgrund?
+
+HalunaSide_Horsea_Text_Thanks
+Es ist wieder in seinem Eimer! Und es ist so groß geworden!\pEs hat eine glänzende Schuppe mitgebracht. Die ist für dich!
+
+HalunaSide_Bait_Text_Take
+{PLAYER} nimmt den Köder mit!\pDanke! Gute Reise!
+
+HalunaSide_Bait_Text_After
+Mein Bruder sucht sich immer den höchsten See aus. Verrückt!
+
+HalunaSide_Bait_Text_Fight
+Mein Köder! Wunderbar! Der riecht so stark, dass…\p…da kommt etwas Riesiges hoch! Pass auf!
+
+HalunaSide_Bait_Text_Ask
+Mein Bruder zeltet in der QUELLGROTTE, oben hinter dem Wasserfall. Und ich habe noch seinen Köder!\pIch komme da nicht hoch. Bringst du ihn ihm?
+
+HalunaSide_Bait_Text_Thanks
+Das war das größte, das ich je gesehen habe! Und du hast es einfach verjagt!\pHier, das hast du dir verdient. Grüß meinen Bruder!
+
+HalunaSide_Relics_Text_Ask
+Diese Statuen hatten einst Augen aus Perlen. Diebe haben sie vor langer Zeit gestohlen.\pMit zwei Riesenperlen könnte der Tempel wieder sehen. Hilfst du mir?
+
+HalunaSide_Relics_Text_Thanks
+So! Schau, wie sie leuchten! Es ist, als würde der ganze Tempel lächeln.\pNimm die hier. Sie lagen hinter dem Altar.
+
+HalunaSide_Togetic_Text_Found
+Ein Togetic mit Halsband! Auf der Marke steht: “WOLKENINSELN”.
+
+HalunaSide_Togetic_Text_Gone
+Das Togetic macht sich auf den Heimweg! In WOLKENINSELN freut sich bestimmt jemand.
+
+HalunaSide_Togetic_Text_After
+Wer fröhlich ist, hat immer ein Togetic in der Nähe!
+
+HalunaSide_Togetic_Text_Ask
+Mein Togetic fliegt jedem fröhlichen Menschen nach. Gestern ist es durch den Wirbel hinter AERIA geflogen und nicht zurückgekommen.\pBitte such es auf dem Thron!
+
+HalunaSide_Togetic_Text_Thanks
+Da bist du ja, du kleiner Schlingel! Es sagt, du bist ein sehr fröhlicher Mensch.\pBitte nimm diesen Stein!
+
+HalunaSide_Skyletter_Text_Take
+{PLAYER} nimmt den Brief mit!\pDanke! Gute Reise!
+
+HalunaSide_Skyletter_Text_After
+Uroma tanzt wieder! Ich kann sie von hier oben sehen!
+
+HalunaSide_Skyletter_Text_Fight
+Ein Brief von meiner Kleinen! Von den Wolken! Oh, wie es mir da in den Beinen kribbelt!\pIch war einst die beste Himmelstänzerin. Ein Tanz, ein Kampf?
+
+HalunaSide_Skyletter_Text_Lose
+Meine alten Knochen fliegen wieder!
+
+HalunaSide_Skyletter_Text_Ask
+Meine Uroma wohnt da unten in BLÜTENHAIN. Früher hat sie auf den Wolken getanzt!\pIch komme nicht hinunter. Bringst du ihr meinen Brief?
+
+HalunaSide_Skyletter_Text_Thanks
+Ich fühle mich federleicht! Sag der Kleinen, ich komme sie besuchen. Auf RAYQUAZA ist sicher Platz für zwei!\pDas hier hat mir mein Leben lang Glück gebracht. Jetzt gehört es dir!

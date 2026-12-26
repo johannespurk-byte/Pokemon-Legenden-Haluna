@@ -11,8 +11,7 @@ HalunaKorallenriff_EventScript_Sign::
 	end
 
 HalunaKorallenriff_EventScript_Fisherman::
-	msgbox HalunaKorallenriff_Text_Fisherman, MSGBOX_NPC
-	end
+	goto HalunaSide_Nightlight   @ tools/haluna_quests/sidequests.py
 
 HalunaKorallenriff_EventScript_Hiker::
 	msgbox HalunaKorallenriff_Text_Hiker, MSGBOX_NPC

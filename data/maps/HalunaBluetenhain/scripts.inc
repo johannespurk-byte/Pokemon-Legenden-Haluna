@@ -16,8 +16,7 @@ HalunaBluetenhain_EventScript_Lass::
 	end
 
 HalunaBluetenhain_EventScript_OldWoman::
-	msgbox HalunaBluetenhain_Text_OldWoman, MSGBOX_NPC
-	end
+	goto HalunaSide_Skyletter_To   @ tools/haluna_quests/sidequests.py
 
 HalunaBluetenhain_EventScript_BugCatcher::
 	msgbox HalunaBluetenhain_Text_BugCatcher, MSGBOX_NPC

@@ -23,6 +23,11 @@
       "map": "MAP_HALUNA_ROUTE_4",
       "offset": -10,
       "direction": "right"
+    },
+    {
+      "map": "MAP_HALUNA_UNTERWASSER_ROUTE_9",
+      "offset": 0,
+      "direction": "dive"
     }
   ],
   "object_events": [

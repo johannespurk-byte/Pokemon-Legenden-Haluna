@@ -289,6 +289,11 @@ ROUTES = {
 }
 
 
+sys.path.insert(0, os.path.join(ROOT, "tools", "haluna_story"))
+import depths_sky_story  # noqa: E402  (the seabed, the Spring Grotto, the Sunken Temple, the sky)
+ROUTES.update(depths_sky_story.routes(t))
+
+
 def _strings(lines):
     out = []
     for i, line in enumerate(lines):

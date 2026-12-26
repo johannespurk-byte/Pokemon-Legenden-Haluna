@@ -1261,6 +1261,15 @@
     "HalunaLianendorf_Ritual",
     "HalunaDuenenposten_Ritual",
     "HalunaSternhafen_Ritual",
-    "HalunaPerlendorf_Ritual"
+    "HalunaPerlendorf_Ritual",
+    "HalunaUnterwasser_Korallenriff",
+    "HalunaUnterwasser_Route8",
+    "HalunaUnterwasser_Route9",
+    "HalunaUnterwasser_Route12",
+    "HalunaUnterwasser_Tempel",
+    "HalunaTiefentempel",
+    "HalunaQuellgrotte",
+    "HalunaWolkeninseln",
+    "HalunaHimmelsthron"
   ]
 }

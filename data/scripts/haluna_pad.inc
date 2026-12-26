@@ -21,11 +21,38 @@ EventScript_HalunaPadStrength::
 	setfieldeffectargument 0, HALUNA_RIDE_SLOT
 	setfieldeffectargument 3, FALSE
 	dofieldeffect FLDEFF_FIELD_MOVE_SHOW_MON_INIT
-	waitstate
+	waitfieldeffect FLDEFF_FIELD_MOVE_SHOW_MON   @ this effect never resumes a waitstate
 	setflag FLAG_SYS_USE_STRENGTH
 	msgbox HalunaPad_Text_Strength, MSGBOX_DEFAULT
 	releaseall
 	end
+
+@ Rayquaza from the pad: up to the isles in the clouds...
+EventScript_HalunaPadSkyUp::
+	lockall
+	call EventScript_HalunaPadSkyMon
+	warp MAP_HALUNA_WOLKENINSELN, 23, 39
+	waitstate
+	releaseall
+	end
+
+@ ... and back down to the Himmelspfad
+EventScript_HalunaPadSkyDown::
+	lockall
+	call EventScript_HalunaPadSkyMon
+	warp MAP_HALUNA_HIMMELSPFAD, 16, 3
+	waitstate
+	releaseall
+	end
+
+EventScript_HalunaPadSkyMon:
+	setfieldeffectargument 0, HALUNA_RIDE_SLOT
+	setfieldeffectargument 3, FALSE
+	dofieldeffect FLDEFF_FIELD_MOVE_SHOW_MON_INIT
+	waitfieldeffect FLDEFF_FIELD_MOVE_SHOW_MON   @ this effect never resumes a waitstate
+	playmoncry SPECIES_RAYQUAZA, CRY_MODE_NORMAL
+	waitmoncry
+	return
 
 HalunaPad_Text_RideRegistered:
 	.string "{STR_VAR_1} was added to the\n"

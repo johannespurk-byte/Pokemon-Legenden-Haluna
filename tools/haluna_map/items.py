@@ -35,6 +35,10 @@ TIERS = {
     "MAP_HALUNA_ROUTE_10": 4, "MAP_HALUNA_ROUTE_11": 4, "MAP_HALUNA_ROUTE_12": 4,
     "MAP_HALUNA_GLASSTRAND": 4, "MAP_HALUNA_HIMMELSPFAD": 4,
     "MAP_HALUNA_URZEITWALD": 5, "MAP_HALUNA_WAECHTERSCHREIN": 5,
+    # tier 6 comes last, so the flags of all older items stay the same
+    "MAP_HALUNA_UNTERWASSER_KORALLENRIFF": 6, "MAP_HALUNA_UNTERWASSER_ROUTE_8": 6, "MAP_HALUNA_UNTERWASSER_ROUTE_9": 6,
+    "MAP_HALUNA_UNTERWASSER_ROUTE_12": 6, "MAP_HALUNA_QUELLGROTTE": 6, "MAP_HALUNA_TIEFENTEMPEL": 6,
+    "MAP_HALUNA_WOLKENINSELN": 6,
 }
 
 # per tier: pool of visible items, pool of hidden items, a TM / special for the best spot
@@ -47,6 +51,7 @@ VISIBLE = {
     4: ["MAX_POTION", "ULTRA_BALL", "REVIVE", "MAX_REPEL", "FULL_HEAL", "MAX_ETHER", "ELIXIR",
         "TIMER_BALL"],
     5: ["FULL_RESTORE", "MAX_REVIVE", "ULTRA_BALL", "MAX_ELIXIR", "PP_UP", "RARE_CANDY"],
+    6: ["BIG_PEARL", "FULL_RESTORE", "RARE_CANDY", "DIVE_BALL", "PEARL_STRING", "PP_UP", "MAX_REVIVE"],
 }
 HIDDEN = {
     1: ["POTION", "ORAN_BERRY", "PECHA_BERRY", "POKE_BALL", "HEART_SCALE"],
@@ -54,6 +59,7 @@ HIDDEN = {
     3: ["HYPER_POTION", "SITRUS_BERRY", "NUGGET", "PEARL", "STARDUST", "HEART_SCALE", "REVIVE"],
     4: ["MAX_POTION", "LUM_BERRY", "BIG_PEARL", "STAR_PIECE", "NUGGET", "PP_UP"],
     5: ["RARE_CANDY", "BIG_NUGGET", "PP_MAX", "STAR_PIECE", "MAX_REVIVE"],
+    6: ["BIG_PEARL", "COMET_SHARD", "PEARL_STRING", "RARE_CANDY", "HEART_SCALE", "BOTTLE_CAP"],
 }
 SPECIAL = {   # one per map at the most remote spot
     1: ["TM_PROTECT", "TM_REST", "TM_BULLET_SEED"],
@@ -63,9 +69,10 @@ SPECIAL = {   # one per map at the most remote spot
     4: ["TM_EARTHQUAKE", "TM_ICE_BEAM", "TM_THUNDERBOLT", "TM_FLAMETHROWER", "SUN_STONE",
         "RARE_CANDY", "DUSK_STONE"],
     5: ["TM_HYPER_BEAM", "TM_FIRE_BLAST", "TM_BLIZZARD", "RARE_CANDY", "SHINY_STONE"],
+    6: ["PRISM_SCALE", "DEEP_SEA_TOOTH", "DRAGON_SCALE", "ABILITY_CAPSULE", "WATER_STONE", "PP_MAX", "BOTTLE_CAP"],
 }
 BALL_GFX = "OBJ_EVENT_GFX_HALUNA_ITEM"   # coconut ball, tools/haluna_ui/item_gfx.py
-COUNTS = {1: (2, 1), 2: (3, 2), 3: (3, 2), 4: (3, 2), 5: (3, 2)}   # (visible incl. special, hidden)
+COUNTS = {1: (2, 1), 2: (3, 2), 3: (3, 2), 4: (3, 2), 5: (3, 2), 6: (3, 2)}   # (visible incl. special, hidden)
 
 
 def p(*a):
@@ -128,7 +135,7 @@ def place_all(verbose=True):
 
     mb = behaviors()
     FLOOR = {mb[n] for n in ("MB_NORMAL", "MB_TALL_GRASS", "MB_LONG_GRASS", "MB_SAND", "MB_DEEP_SAND",
-                             "MB_ASHGRASS", "MB_CAVE", "MB_FOOTPRINTS", "MB_SHORT_GRASS") if n in mb}
+                             "MB_ASHGRASS", "MB_CAVE", "MB_NO_SURFACING", "MB_FOOTPRINTS", "MB_SHORT_GRASS") if n in mb}
     vis_flags, hid_flags = free_flags()
     vis_flags.reverse()
     hid_flags.reverse()

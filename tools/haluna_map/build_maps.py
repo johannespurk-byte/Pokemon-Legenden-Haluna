@@ -23,8 +23,11 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import gimmicks   # noqa: E402
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "haluna_ui"))
+import terrain  # noqa: E402
 import island_shops   # noqa: E402  (the outside of the Pokemon Centers and Marts)
 import island_arenas   # noqa: E402  (own layouts and places for the arenas)
+import ritual_art   # noqa: E402
+import depths_sky   # noqa: E402  (dive spots, waterfalls, the Sunken Temple and the sky)
 import ritual_sites   # noqa: E402  (the trials with the totem Pokemon, out on the islands)
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
@@ -111,7 +114,29 @@ HUT_A = reskin(HOUSE_SMALL, 0x200 + 379, (1, 3))       # golden straw, bamboo
 HUT_B = reskin(HOUSE_SMALL, 0x200 + 395, (1, 3))       # brown straw, turquoise
 LONGHOUSE_A = reskin(HALL, 0x200 + 411, (2, 3))
 LONGHOUSE_B = reskin(HALL, 0x200 + 431, (2, 3))
-DOCK = [cut(DEW, 11, 9, 3, 1)[0], [DEW[10][12]] * 3]
+DOCK_SAND = 0x3F7                      # planks on the beach, made by dock_metatile()
+DOCK = [[blk(DOCK_SAND, 0, 3)] * 3, [blk(DEW[10][12] & 0x3FF, 1, 0)] * 3]
+
+
+def dock_metatile():
+    """Dewford's jetty lies in open water: on a beach its planks had a strip of sea above them. One more
+    metatile: the same planks with sand below."""
+    d = path("data", "tilesets", "secondary", "dewford")
+    with open(os.path.join(d, "metatiles.bin"), "rb") as f:
+        tiles = f.read()
+    with open(os.path.join(d, "metatile_attributes.bin"), "rb") as f:
+        attr = f.read()
+    n = DOCK_SAND - 0x200
+    planks = tiles[(0x229 - 0x200) * 16 + 8:(0x22A - 0x200) * 16]
+    tiles = tiles[:n * 16] + struct.pack("<4H", 0x5108, 0x5118, 0x5118, 0x5108) + planks + tiles[(n + 1) * 16:]
+    attr = attr[:n * 2] + struct.pack("<H", 0x1000) + attr[(n + 1) * 2:]
+    with open(os.path.join(d, "metatiles.bin"), "wb") as f:
+        f.write(tiles)
+    with open(os.path.join(d, "metatile_attributes.bin"), "wb") as f:
+        f.write(attr)
+
+
+dock_metatile()
 
 
 def tree(x, y):
@@ -182,11 +207,23 @@ def fix_secondary_blocks(c, secondary, name):
             v = c.g[y][x]
             m = v & 0x3FF
             if m >= 0x200 and m in seen and v not in seen[m]:
+                same = [w for w, _ in seen[m].most_common() if (w >> 10) & 3 == (v >> 10) & 3]
+                if same and m == CAVE_FILL & 0x3FF:   # plateau or solid rock: both are common, keep what was meant
+                    continue
                 nv = seen[m].most_common(1)[0][0]
                 c.g[y][x] = nv
                 fixed[(hex(v), hex(nv))] = fixed.get((hex(v), hex(nv)), 0) + 1
     if fixed:
         print("  fixed", name, fixed)
+
+
+CAVE_FILL = blk(0x211, 1, 0)          # the solid rock around a cave (gTileset_Cave)
+
+
+def ground_kind(c):
+    """terrain.CLIFFS set for the block on the canvas: sand or grass"""
+    sandy = {0x120, 0x121, 0x122, 0x124, 0x251, 0x118, 0x119, 0x11A, 0x128, 0x129, 0x12A, 0x11C}
+    return lambda x, y: "grass" if x is None or c.g[y][x] & 0x3FF not in sandy else "sand"
 
 
 GRASS = typ(0x001)
@@ -225,6 +262,10 @@ def sandbank(c, x0, y0, w):
 # --- Glutinsel pieces (gTileset_General + gTileset_Fallarbor: ash) ---
 FAL = read_layout("FallarborTown", 20, 20)
 ASH = typ(0x279)
+OLIVE_ASH = blk(0x218, 0, 3)           # the ground ash grass grows on
+ASH_BOULDER = blk(0x217, 1, 0)
+OLIVE_BOULDER = blk(0x219, 1, 0)
+GRASS_BOULDER = blk(0x0E0, 1, 0)
 ASH_GRASS = typ(0x20A)                 # tall grass covered in ash (encounters)
 ASH_CLIFF_TOP = typ(0x31E)
 ASH_CLIFF = typ(0x269)
@@ -307,8 +348,15 @@ def learn_walls(layout_ids, floor_tiles, allowed=None, min_count=3):
     return {k: c.most_common(1)[0][0] for k, c in seen.items() if c.most_common(1)[0][1] >= min_count}
 
 
-def wall_autotile(c, floor, walls, plain):
-    """Every cell not in `floor` becomes a wall block chosen by its floor neighbours."""
+def wall_autotile(c, floor, walls, plain, ground=None):
+    """Every cell not in `floor` becomes a wall block chosen by its floor neighbours.
+    ground: one of terrain.CLIFFS (or a function of x, y) - complete, hand-picked pieces; without it the
+    pieces learned from vanilla maps are used."""
+    if ground:
+        kind = ground if callable(ground) else (lambda x, y: ground)
+        terrain.cliffs(c, {(x, y) for y in range(c.h) for x in range(c.w)} - set(floor),
+                       lambda x, y: kind(x, y) if x is None or (x, y) in floor else None)
+        return
     dirs = [(-1, -1), (0, -1), (1, -1), (-1, 0), (1, 0), (-1, 1), (0, 1), (1, 1)]
     for y in range(c.h):
         for x in range(c.w):
@@ -569,17 +617,13 @@ def palmenhain():
     c.rect(0, 0, W, H, forest)
     c.rect(1, 1, W - 2, 12, GRASS)
     c.rect(0, 7, 1, 6, GRASS)                     # west entrance from Route 1 (y 7-12)
+    # dirt path from the entrance across the village, the palm grove and the sandy yard of hut and arena
+    autotile(c, cells_rect(1, 8, 20, 3) | cells_rect(10, 5, 3, 3) | cells_rect(13, 6, 8, 2) | cells_rect(13, 1, 14, 5), SAND_PATCH)
     # buildings along the north
     c.stamp(3, 1, CENTER_GRASS)                     # door (4, 4)
     c.stamp(8, 1, MART_GRASS)                           # door (9, 4)
     c.stamp(14, 1, HUT_B)                         # door (15, 4)
     c.stamp(20, 1, GYM_BUILDING)                  # Arena, door (23, 5)
-    # dirt path from the entrance across the village
-    patch(c, 1, 8, 20, 3, SAND_PATCH)
-    patch(c, 10, 5, 3, 4, SAND_PATCH, open_bottom=True)
-    c.set(11, 8, SAND)
-    # palm grove: sandy square with palms
-    patch(c, 13, 6, 8, 2, SAND_PATCH)
     for x in (13, 15, 18, 20):
         c.set(x, 6, tree(x, 6))
     # flower meadow with tall grass (overworld encounters)
@@ -1521,7 +1565,6 @@ def aschental():
     c = Canvas(W, H, ASH)
     c.rect(0, 0, W, 1, ASH_CLIFF_TOP)
     c.rect(0, 1, W, 2, ASH_CLIFF)                # the volcano slope in the north
-    c.rect(0, 3, 2, 11, ash_forest)
     c.rect(W - 2, 3, 2, 5, ash_forest)
     c.rect(W - 2, 11, 2, 3, ash_forest)
     # ash road from the harbour side to Route 3 in the east (y 8-10)
@@ -1537,6 +1580,8 @@ def aschental():
     c.stamp(22, 3, ASH_HOUSE_CHIMNEY)           # door (23, 7)
     c.stamp(12, 2, ASH_ARENA)                   # Arena in front of the slope, door (14, 6)
     c.set(12, 7, SIGN)
+    # rocks in the west (seen from Route 2, so primary blocks only)
+    terrain.cliffs(c, cells_rect(0, 3, 2, 5) | cells_rect(0, 11, 2, 3), lambda x, y: None if y == 2 else "sand")
     # black sand beach and the sea (Route 2 arrives from the west)
     c.rect(0, 14, W, 2, SAND)
     c.rect(0, 16, W, 1, SHORE_TOP)
@@ -1621,34 +1666,37 @@ HalunaAschental_Text_Sailor:
 def route3():
     W, H = 48, 24
     c = Canvas(W, H, ASH)
-    c.rect(0, 0, W, 1, ASH_CLIFF_TOP)
-    c.rect(0, 1, W, 2, ASH_CLIFF)
-    c.rect(20, 0, 4, 3, ASH)                     # pass up to the Glutkrater (north)
-    c.rect(0, 3, W, 5, ash_forest)
+    c.rect(0, 6, W, 2, ash_forest)
     c.rect(0, 18, W, 6, ash_forest)
     c.rect(0, 11, 10, 7, ash_forest)
-    c.rect(38, 3, 10, 9, ash_forest)
-    c.rect(18, 3, 8, 5, ASH)                     # clearing below the crater pass
-    c.rect(26, 15, 12, 3, ASH)
-    c.rect(10, 11, 28, 7, ASH)
+    c.rect(38, 6, 2, 6, ash_forest)
+    c.rect(38, 15, 2, 3, ash_forest)
+    c.rect(18, 6, 8, 2, ASH)                     # clearing below the crater pass
     # ash grass (overworld encounters)
-    for x0, y0, w, h in ((11, 12, 7, 5), (24, 13, 6, 4), (31, 11, 6, 6), (19, 4, 6, 3), (3, 3, 0, 0)):
+    for x0, y0, w, h in ((11, 12, 7, 5), (24, 15, 6, 2), (31, 11, 6, 6), (18, 6, 2, 2), (24, 6, 2, 2)):
         c.rect(x0, y0, w, h, ASH_GRASS)
     # the road: west exit (y 8-10) -> east, bend south at x 20-22, east exit (y 12-14)
-    road = cells_rect(0, 8, 23, 3) | cells_rect(20, 8, 3, 7) | cells_rect(20, 12, W - 20, 3) | cells_rect(20, 3, 3, 5)
+    road = cells_rect(0, 8, 23, 3) | cells_rect(20, 6, 3, 9) | cells_rect(20, 12, 20, 3)
     autotile(c, road, ASH_PATH)
-    c.rect(20, 0, 3, 3, ASH)
+    # the mountain: the rows seen from the Glutkrater (0-5) and the columns seen from Thermalstadt (40+)
+    # may only use primary blocks (seams.py), so there the road is plain sand between cliffs
+    rock = cells_rect(0, 0, W, 6) | cells_rect(40, 6, 8, 6) | cells_rect(40, 15, 8, 9)
+    sand = cells_rect(20, 0, 3, 6) | cells_rect(40, 12, 8, 3)
+    rock -= sand
+    terrain.cliffs(c, rock, lambda x, y: "sand" if x is None or (x, y) in sand or y in (6, 7) else None)
+    for (x, y) in sand:
+        c.set(x, y, SAND)
     c.rect(14, 18, 2, 2, ASH)                    # gap in the forest: the way to the ritual site
     c.set(23, 8, SIGN)
     for x, y in ((14, 9), (36, 9), (28, 10)):
-        c.set(x, y, BOULDER)
+        c.set(x, y, ASH_BOULDER)
     border = [[ash_forest(0, 0), ash_forest(1, 0)], [ash_forest(0, 1), ash_forest(1, 1)]]
 
     obj = [
         npc("OBJ_EVENT_GFX_HIKER", 27, 13, "MOVEMENT_TYPE_WANDER_AROUND", 2, 1, "HalunaRoute3_EventScript_Hiker"),
         npc("OBJ_EVENT_GFX_BREAKABLE_ROCK", 17, 11, "MOVEMENT_TYPE_LOOK_AROUND", 0, 0, "EventScript_RockSmash", flag="FLAG_TEMP_11"),
         npc("OBJ_EVENT_GFX_BREAKABLE_ROCK", 33, 17, "MOVEMENT_TYPE_LOOK_AROUND", 0, 0, "EventScript_RockSmash", flag="FLAG_TEMP_12"),
-        npc("OBJ_EVENT_GFX_BREAKABLE_ROCK", 24, 5, "MOVEMENT_TYPE_LOOK_AROUND", 0, 0, "EventScript_RockSmash", flag="FLAG_TEMP_13"),
+        npc("OBJ_EVENT_GFX_BREAKABLE_ROCK", 24, 6, "MOVEMENT_TYPE_LOOK_AROUND", 0, 0, "EventScript_RockSmash", flag="FLAG_TEMP_13"),
     ]
     bg = [sign(23, 8, "HalunaRoute3_EventScript_Sign")]
     return dict(
@@ -1712,9 +1760,24 @@ def glutkrater():
     floor |= cells_rect(3, 4, 4, 4) | cells_rect(26, 15, 4, 6)
     floor |= cells_rect(30, 17, 2, 2)            # cleft in the east wall: the way to the ritual site
     c = Canvas(W, H, ROCK)
-    wall_autotile(c, floor | lava, walls, ROCK)
+    pool = {(x + dx, y + dy) for (x, y) in lava for dx in (-2, -1, 0, 1, 2) for dy in (-2, -1, 0, 1, 2)}
+    while True:                                # no spikes and slivers of rock in the slope
+        thin = {(x, y) for y in range(1, 23) for x in range(1, W - 1) if (x, y) not in floor and (x, y) not in pool
+                and (((x - 1, y) in floor and (x + 1, y) in floor) or ((x, y - 1) in floor and (x, y + 1) in floor))}
+        if not thin:
+            break
+        floor |= thin
+    wall_autotile(c, floor | lava, walls, ROCK, lambda x, y: "magma" if (x, y) in lava else "lava")
+    # the foot of the volcano (rows 24+) is also seen from Route 3 with its tileset: only primary blocks,
+    # so the red rock ends in a cliff and the grey-pink mountain of Route 3 begins
+    foot = {(x, y) for y in range(24, H) for x in range(W)} - floor
+    terrain.cliffs(c, foot, lambda x, y: "sand" if x is None or (x, y) in floor and y >= 24 else None)
+    for x in range(W):
+        if (x, 23) not in floor:
+            c.set(x, 23, terrain.rock(terrain.piece("lava", False, (x - 1, 23) in floor, (x + 1, 23) in floor, True,
+                                                    (False,) * 4)))
     for (x, y) in floor:
-        c.set(x, y, FLOOR)
+        c.set(x, y, FLOOR if y < 24 else SAND)
     for (x, y) in lava:
         c.set(x, y, LAVA[(x * 3 + y * 5) % 7 == 0])
     border = [[ROCK, ROCK], [ROCK, ROCK]]
@@ -1936,20 +1999,20 @@ def fallhoehe():
     c.rect(0, 7, 24, 1, SAND)
     c.rect(0, 8, 24, 1, SAND_PATCH[2][1])
     # the great waterfall in the north-east, its river comes down from the highlands
-    c.rect(24, 0, W - 24, 13, forest)
-    c.stamp(25, 0, WATERFALL)
-    c.rect(26, 13, 5, 1, typ(0x002))           # bank below the plunge pool
+    # and can be climbed: up there is the way into the Quellgrotte, door (31, 1)
+    c.rect(32, 8, 2, 5, forest)
+    depths_sky.falls(sys.modules[__name__], c, 24, 0, door=True)
     # jungle around the village, exit west to Route 5 (y 18-21)
     c.rect(0, 24, W, H - 24, forest)
     c.rect(0, 9, 1, 9, forest)
     c.rect(0, 22, 1, 2, forest)
     c.rect(W - 2, 13, 2, 11, forest)
     c.rect(14, 24, 2, 2, GRASS)                # gap in the forest: the way to the ritual site
-    roads = cells_rect(0, 18, 26, 3) | cells_rect(9, 9, 3, 9)
+    roads = cells_rect(0, 18, 26, 3) | cells_rect(9, 9, 3, 9) | cells_rect(1, 18, 6, 6)
     autotile(c, roads, SAND_PATCH)
     # buildings
     c.stamp(2, 10, CENTER_GRASS)                  # door (3, 13)
-    c.stamp(2, 19, MART_GRASS)                # door (3, 22) - below the road
+    c.stamp(2, 19, MART_SAND)                # door (3, 22) - below the road
     c.stamp(13, 10, TREEHOUSE_A)               # door (15, 12)
     c.stamp(26, 16, TREEHOUSE_B)               # door (28, 18)
     c.stamp(18, 13, FOR_GYM)                   # Arena, door (21, 17)
@@ -1977,7 +2040,8 @@ def fallhoehe():
                door(3, 22, "MAP_HALUNA_FALLHOEHE_MART"),
                door(15, 12, "MAP_HALUNA_FALLHOEHE_HOUSE1"),
                door(28, 18, "MAP_HALUNA_FALLHOEHE_HOUSE2"),
-               door(21, 17, "MAP_HALUNA_FALLHOEHE_ARENA")],
+               door(21, 17, "MAP_HALUNA_FALLHOEHE_ARENA"),
+               door(31, 1, "MAP_HALUNA_QUELLGROTTE")],
         connections=[{"map": "MAP_HALUNA_ROUTE_4", "offset": 0, "direction": "up"},
                      {"map": "MAP_HALUNA_ROUTE_5", "offset": 12, "direction": "left"}],
         scripts=FALLHOEHE_SCRIPTS,
@@ -2278,19 +2342,20 @@ def duenenposten():
     c.rect(0, 13, 1, 3, DESERT_ROCK)
     c.rect(W - 1, 2, 1, 14, DESERT_ROCK)
     # dunes at the edge (encounters, as on the routes)
-    c.rect(1, 2, 1, 7, DESERT_SAND)
-    c.rect(27, 2, 4, 5, DESERT_SAND)
     # sand roads: west exit -> across the outpost -> beach, plus squares in front of the buildings
     roads = (cells_rect(0, 9, 11, 4) | cells_rect(22, 9, 3, 7) | cells_rect(2, 7, 9, 2)
-             | cells_rect(22, 7, 9, 2) | cells_rect(7, 12, 4, 4) | cells_rect(11, 16, 11, 1))
+             | cells_rect(22, 7, 9, 2) | cells_rect(7, 12, 4, 4) | cells_rect(11, 16, 11, 1)
+             | cells_rect(1, 2, 10, 5) | cells_rect(26, 2, 5, 5))
     autotile(c, roads, SAND_PATCH)
+    c.rect(1, 2, 1, 7, DESERT_SAND)
+    c.rect(27, 2, 4, 5, DESERT_SAND)
     # the oasis: a pond with palms on the grass
     patch(c, 13, 9, 7, 5, POND)
     for x, y in ((12, 8), (20, 8), (12, 14), (20, 14)):
         c.set(x, y, forest(x, y))
     # buildings
-    c.stamp(2, 3, CENTER_GRASS)                    # door (3, 6)
-    c.stamp(7, 3, MART_GRASS)                  # door (8, 6)
+    c.stamp(2, 3, CENTER_SAND)                    # door (3, 6)
+    c.stamp(7, 3, MART_SAND)                  # door (8, 6)
     c.stamp(22, 3, DESERT_HOUSE_A)              # door (23, 6)
     c.stamp(25, 9, DESERT_HOUSE_B)              # door (26, 12)
     c.stamp(12, 3, MAU_GYM)                     # Arena, door (15, 7)
@@ -2301,6 +2366,8 @@ def duenenposten():
     c.rect(0, 17, W, 2, SAND)
     c.rect(0, 19, W, 1, SHORE_TOP)
     c.rect(0, 20, W, H - 20, WATER)
+    terrain.cliffs(c, cells_rect(0, 0, W, 2) | cells_rect(0, 2, 1, 7) | cells_rect(0, 13, 1, 3) | cells_rect(W - 1, 2, 1, 14),
+                   ground_kind(c))
     border = [[DESERT_ROCK, DESERT_ROCK], [DESERT_ROCK, DESERT_ROCK]]
 
     obj = [
@@ -2388,7 +2455,7 @@ def route7():
             | cells_rect(28, 5, 9, 9) | cells_rect(26, 13, 4, 3) | cells_rect(16, 8, 12, 3)
             | cells_rect(12, 35, 2, 2))       # cleft in the rock: the way to the ritual site
     c = Canvas(W, H, DESERT_ROCK)
-    wall_autotile(c, sand, walls, DESERT_ROCK)
+    wall_autotile(c, sand, walls, DESERT_ROCK, "sand")
     for (x, y) in sand:
         c.set(x, y, DESERT_SAND)
     for x, y in ((10, 6), (24, 26), (34, 9), (18, 20), (5, 20)):
@@ -2780,7 +2847,7 @@ def salzhoehle():
                          "LAYOUT_GRANITE_CAVE_1F", "LAYOUT_SEALED_CHAMBER_OUTER_ROOM", "LAYOUT_VICTORY_ROAD_B2F"],
                         floor_tiles | SEA_FAMILY)
     FLOOR = typ(0x201)
-    ROCK = typ(0x212) if 0x212 in TYPICAL else walls.get(tuple([False] * 8), 0)
+    ROCK = CAVE_FILL
     floor = (cells_rect(12, 19, 8, 5)         # entrance hall
              | cells_rect(14, 16, 4, 3)       # passage north
              | cells_rect(2, 3, 26, 13)       # the hall of the salt lake
@@ -2788,16 +2855,12 @@ def salzhoehle():
              | cells_rect(15, 24, 3, 1))      # exit
     lake = cells_rect(7, 6, 16, 7) - cells_rect(7, 6, 2, 2) - cells_rect(21, 11, 2, 2) - cells_rect(14, 9, 2, 1)
     c = Canvas(W, H, ROCK)
-    wall_autotile(c, floor, walls, ROCK)
+    wall_autotile(c, floor, walls, ROCK, "cave")
     for (x, y) in floor:
         c.set(x, y, FLOOR)
     vr = read_layout("VictoryRoad_B2F", 46, 31)
     VR = typ_in(vr)
-    cave_water = {0x27B, 0x180, 0x181, 0x189, 0x190, 0x192, 0x198, 0x19A, 0x179}
-    for (x, y) in lake:
-        c.set(x, y, VR[0x27B])
-    water_autotile(c, lake, learn_water([vr], cave_water | {0x0B9, 0x0BB, 0x0B3, 0x0BC, 0x374, 0x375, 0x376,
-                                                            0x150, 0x151, 0x158, 0x159, 0x15A, 0x15B}, cave_water))
+    terrain.lake(c, lake, VR[0x27B])
     for (x, y) in floor:                      # sandy shore below the water
         if (x, y - 1) in lake and (x, y) not in lake:
             c.set(x, y, VR[0x357])
@@ -2995,7 +3058,7 @@ def himmelspfad():
     stairs = cells_rect(16, 36, 2, 2) | cells_rect(26, 25, 2, 3) | cells_rect(8, 13, 2, 4)
     floor = beach | meadow | middle | upper | summit | stairs
     c = Canvas(W, H, ROCK)
-    wall_autotile(c, floor, walls, ROCK)
+    wall_autotile(c, floor, walls, ROCK, lambda x, y: "sand" if x is not None and y >= 38 else "grass")
     for (x, y) in floor:
         c.set(x, y, GRASS)
     for (x, y) in stairs:
@@ -3097,7 +3160,7 @@ def gipfelliga():
              | cells_rect(3, 10, 26, 16)      # the summit plateau
              | cells_rect(15, 26, 4, 4))      # path down to the Himmelspfad (x 15-18)
     c = Canvas(W, H, ROCK)
-    wall_autotile(c, floor, walls, ROCK)
+    wall_autotile(c, floor, walls, ROCK, "grass")
     for (x, y) in floor:
         c.set(x, y, GRASS)
     # flower beds left and right of the path
@@ -3270,13 +3333,20 @@ def perlendorf():
     c.rect(0, 4, W, 1, SANDBANK_TOP[1])       # north beach, the sea above it
     c.rect(0, 5, 2, 15, tree)
     c.rect(W - 2, 5, 2, 15, tree)
-    c.stamp(3, 5, CAVE_ROCK)                  # Mondgrotte, door (11, 9)
+    terrain.cliffs(c, cells_rect(3, 5, 11, 5), lambda x, y: "sand")   # rock with the Mondgrotte, door (11, 9)
+    for y in (8, 9):
+        c.set(11, y, CAVE_ROCK[y - 5][8])
     c.stamp(16, 6, CENTER_SAND)                # door (17, 9)
     c.stamp(21, 6, HUT_A)                     # door (22, 9)
     c.stamp(3, 12, LONGHOUSE_B)               # Perlenhalle, door (5, 15)
     c.stamp(9, 12, HUT_A)                     # door (10, 15)
     # palm meadow with tall grass in the south-east
+    lawn = cells_rect(16, 11, 12, 7)
     c.rect(16, 11, 12, 7, GRASS)
+    edge = cells_rect(15, 10, 13, 9) - lawn
+    for (x, y) in edge:                         # the sand around it with a soft edge
+        r, k = (2 if y == 10 else 0 if y == 18 else 1), (2 if x == 15 else 1)
+        c.set(x, y, SAND if x == 15 and y in (10, 18) else SAND_PATCH[r][k])
     c.rect(17, 12, 10, 5, TALL_GRASS)
     c.stamp(21, 12, GYM_BUILDING)             # Arena, door (24, 16)
     for x, y in ((16, 11), (27, 11), (16, 17), (27, 17)):
@@ -3480,7 +3550,7 @@ def mondgrotte():
                          "LAYOUT_GRANITE_CAVE_1F", "LAYOUT_SEALED_CHAMBER_OUTER_ROOM", "LAYOUT_VICTORY_ROAD_B2F"],
                         floor_tiles | SEA_FAMILY)
     FLOOR = typ(0x201)
-    ROCK = typ(0x212) if 0x212 in TYPICAL else walls.get(tuple([False] * 8), 0)
+    ROCK = CAVE_FILL
     cx, cy = 15, 12
     floor, lake = set(), set()
     for y in range(H):
@@ -3494,20 +3564,22 @@ def mondgrotte():
                     lake.add((x, y))
     floor |= cells_rect(14, 21, 3, 6)         # passage to the exit
     floor |= cells_rect(0, 12, 4, 2)          # side passage: the way to the ritual site
+    me = sys.modules[__name__]
+    extra, water2, fall = depths_sky.grotto_falls(me, None)     # a hidden balcony above a waterfall
+    floor |= extra
     c = Canvas(W, H, ROCK)
-    wall_autotile(c, floor, walls, ROCK)
+    wall_autotile(c, floor, walls, ROCK, "cave")
     for (x, y) in floor:
         c.set(x, y, FLOOR)
     vr = read_layout("VictoryRoad_B2F", 46, 31)
     VR = typ_in(vr)
-    cave_water = {0x27B, 0x180, 0x181, 0x189, 0x190, 0x192, 0x198, 0x19A, 0x179}
-    for (x, y) in lake:
-        c.set(x, y, VR[0x27B])
-    water_autotile(c, lake, learn_water([vr], cave_water | {0x0B9, 0x0BB, 0x0B3, 0x0BC, 0x374, 0x375, 0x376,
-                                                            0x150, 0x151, 0x158, 0x159, 0x15A, 0x15B}, cave_water))
+    lake |= water2
+    terrain.lake(c, lake, VR[0x27B])
     for (x, y) in floor:
         if (x, y - 1) in lake and (x, y) not in lake:
             c.set(x, y, VR[0x357])
+    depths_sky.cave_falls(me, c, *fall, 3, 23, 27)
+    depths_sky.stone(me, c, ritual_art.load("cave")["pearl"], 27, 2)
     c.stamp(14, 26, RUIN_EXIT)
     border = [[ROCK, ROCK], [ROCK, ROCK]]
 
@@ -3522,7 +3594,7 @@ def mondgrotte():
         name="HalunaMondgrotte", id="MAP_HALUNA_MONDGROTTE",
         mapsec="MAPSEC_HALUNA_MONDGROTTE", music="MUS_RG_SEVII_CAVE", map_type="MAP_TYPE_UNDERGROUND",
         secondary="gTileset_Cave", canvas=c, border=border, weather="WEATHER_NONE",
-        objects=obj, bg=[], connections=[],
+        objects=obj, bg=[sign(27, 2, "HalunaDeep_EventScript_Spring3")], connections=[],
         warps=[door(15, 26, "MAP_HALUNA_PERLENDORF", 4)],
         scripts=MONDGROTTE_SCRIPTS,
     )
@@ -3804,6 +3876,17 @@ def island_autotile(c, cls, table, rock, water):
         c.set(x, y, v)
 
 
+def ring_island(c, cls, inside):
+    """cls[(x, y)] in F/R/W: a ring of cliffs, at least two blocks thick, between the sea and the inside"""
+    landing = cls.pop("landing", ())
+    for (x, y), k in list(cls.items()):          # keep the ring thick enough for both of its edges
+        if k == "F" and any(cls.get((x + dx, y + dy)) == "W" for dx in (-2, -1, 0, 1, 2) for dy in (-2, -1, 0, 1, 2)) \
+                and (x, y) not in landing:
+            cls[(x, y)] = "R"
+    terrain.cliffs(c, {p for p, k in cls.items() if k == "R"},
+                   lambda x, y: "water" if x is None or cls.get((x, y)) == "W" else inside if cls.get((x, y)) == "F" else None)
+
+
 def sturmfels():
     W, H = 36, 32
     cx, cy = 18, 17
@@ -3818,12 +3901,11 @@ def sturmfels():
         for x in range(15, 21):
             if cls[(x, y)] != "W":
                 cls[(x, y)] = "F"
+    cls["landing"] = cells_rect(15, 0, 6, 12)
     for (x, y) in cells_rect(7, 13, 5, 4) | cells_rect(24, 18, 4, 5) | cells_rect(15, 23, 6, 2):
         cls[(x, y)] = "R"
     c = Canvas(W, H, WATER)
-    rock = typ(0x071)
-    island_autotile(c, cls, learn_island([("NavelRock_Exterior", 21, 24), ("BirthIsland_Exterior", 30, 30)]),
-                    rock, WATER)
+    ring_island(c, cls, "grass")
     floor = {p for p, k in cls.items() if k == "F"}
     for (x, y) in floor:
         c.set(x, y, GRASS)
@@ -3839,7 +3921,7 @@ def sturmfels():
         if y >= top + 4 and (6 <= x <= 13 or 22 <= x <= 30) and (x, y) not in cells_rect(5, 12, 8, 6):
             c.set(x, y, TALL_GRASS)
     for x, y in ((13, 9), (22, 10), (9, 20), (28, 14)):
-        c.set(x, y, BOULDER)
+        c.set(x, y, GRASS_BOULDER)
     border = [[WATER, WATER], [WATER, WATER]]
 
     obj = [
@@ -3958,14 +4040,14 @@ def glasstrand():
         for x in range(12, 18):
             if cls[(x, y)] != "W":
                 cls[(x, y)] = "F"
+    cls["landing"] = cells_rect(12, 0, 6, 10)
     for (x, y) in cells_rect(20, 9, 4, 3) | cells_rect(6, 17, 3, 3):   # lava rock spurs
         cls[(x, y)] = "R"
     c = Canvas(W, H, WATER)
-    island_autotile(c, cls, learn_island([("NavelRock_Exterior", 21, 24), ("BirthIsland_Exterior", 30, 30)]),
-                    typ(0x071), WATER)
+    ring_island(c, cls, "ash")
     floor = {p for p, k in cls.items() if k == "F"}
     for (x, y) in floor:
-        c.set(x, y, ASH)
+        c.set(x, y, OLIVE_ASH)
     top = min(y for (x, y) in floor if 12 <= x < 18)
     for x in range(12, 18):
         c.set(x, top - 1, WATER)   # the island rim must not close off the landing from the sea
@@ -3975,12 +4057,12 @@ def glasstrand():
     for (x, y) in floor:
         if y >= top + 3 and (x <= 10 or x >= 19) and (x, y) not in cells_rect(19, 8, 6, 5):
             c.set(x, y, ASH_GRASS)
-    patch(c, 11, 13, 8, 4, POND, open_bottom=True)   # the grassy pond rim would not fit the ash
+    terrain.lake(c, cells_rect(11, 13, 8, 4), WATER)   # the grassy pond rim would not fit the ash
     # Kyogre sleeps on the lagoon's edge (15,16): that tile gets the beach's elevation, so Kyogre can be
     # talked to from the beach in front of it (an object takes the elevation of the tile it stands on)
     c.set(15, 16, (c.g[16][15] & 0x0FFF) | (3 << 12))
     for x, y in ((9, 10), (20, 19), (13, 20)):
-        c.set(x, y, BOULDER)
+        c.set(x, y, OLIVE_BOULDER)
     border = [[WATER, WATER], [WATER, WATER]]
 
     obj = [
@@ -5707,12 +5789,13 @@ def sternenatoll():
     c.rect(2, 2, W - 4, 15, GRASS)          # grassy inside of the atoll, sandy beach only in the south
     c.stamp(4, 3, CENTER_GRASS)               # door (5, 6)
     c.stamp(9, 3, MART_GRASS)                     # door (10, 6)
+    autotile(c, cells_rect(19, 5, 6, 6), SAND_PATCH)   # a sandy yard for the hut
     c.stamp(20, 6, HUT_B)                   # door (21, 9), below the strip seen from the Urzeitwald
     # a lagoon in the middle of the atoll
-    patch(c, 10, 9, 10, 5, POND)
-    for x, y in ((4, 10), (24, 10), (7, 14), (23, 14), (16, 7), (6, 9), (26, 8)):
+    patch(c, 9, 9, 9, 5, POND)
+    for x, y in ((4, 10), (25, 10), (7, 14), (23, 14), (16, 7), (6, 9), (26, 8)):
         c.set(x, y, FLOWERS)
-    for x, y in ((2, 16), (26, 16)):
+    for x, y in ((3, 17), (26, 17)):
         c.set(x, y, BOULDER)
     c.set(15, 6, SIGN)
     # beach and the ferry jetty in the south
@@ -5847,6 +5930,13 @@ def urzeitwald():
     autotile(c, path, JUNGLE_DIRT)
     c.stamp(12, 2, RUIN_MOUND)                  # entrance to the Waechterschrein, door (14, 5)
     c.set(17, 40, SIGN)
+    # hidden in the south-east: a waterfall with a spring stone on its ledge
+    depths_sky.falls(sys.modules[__name__], c, 19, 28)
+    c.rect(18, 36, 2, 5, GRASS)
+    for y in range(36, 41):
+        c.set(27, y, jungle(27, y))
+        c.set(28, y, jungle(28, y))
+    depths_sky.stone(sys.modules[__name__], c, ritual_art.load("fortree")["jungle"], 26, 31)
     border = [[jungle(0, 0), jungle(1, 0)], [jungle(0, 1), jungle(1, 1)]]
 
     obj = [
@@ -5856,7 +5946,7 @@ def urzeitwald():
         npc("OBJ_EVENT_GFX_BREAKABLE_ROCK", 26, 20, "MOVEMENT_TYPE_LOOK_AROUND", 0, 0, "EventScript_RockSmash", flag="FLAG_TEMP_12"),
         npc("OBJ_EVENT_GFX_BREAKABLE_ROCK", 18, 30, "MOVEMENT_TYPE_LOOK_AROUND", 0, 0, "EventScript_RockSmash", flag="FLAG_TEMP_13"),
     ]
-    bg = [sign(17, 40, "HalunaUrzeitwald_EventScript_Sign")]
+    bg = [sign(17, 40, "HalunaUrzeitwald_EventScript_Sign"), sign(26, 31, "HalunaDeep_EventScript_Spring2")]
     return dict(
         name="HalunaUrzeitwald", id="MAP_HALUNA_URZEITWALD",
         mapsec="MAPSEC_HALUNA_URZEITWALD", music="MUS_HALUNA_ROUTE", map_type="MAP_TYPE_ROUTE",
@@ -5911,7 +6001,7 @@ def waechterschrein():
                          "LAYOUT_GRANITE_CAVE_1F", "LAYOUT_SEALED_CHAMBER_OUTER_ROOM", "LAYOUT_VICTORY_ROAD_B2F"],
                         floor_tiles | SEA_FAMILY)
     FLOOR = typ(0x201)
-    ROCK = typ(0x212) if 0x212 in TYPICAL else walls.get(tuple([False] * 8), 0)
+    ROCK = CAVE_FILL
     floor = (cells_rect(6, 8, 15, 10)          # the great hall with the spring
              | cells_rect(12, 18, 3, 7)         # passage to the exit
              | cells_rect(11, 2, 5, 6)          # north alcove (Tikivolt)
@@ -5920,16 +6010,12 @@ def waechterschrein():
              | cells_rect(3, 18, 6, 4) | cells_rect(6, 17, 3, 1))   # south-west alcove (Atollora)
     lake = cells_rect(10, 11, 7, 4)
     c = Canvas(W, H, ROCK)
-    wall_autotile(c, floor, walls, ROCK)
+    wall_autotile(c, floor, walls, ROCK, "cave")
     for (x, y) in floor:
         c.set(x, y, FLOOR)
     vr = read_layout("VictoryRoad_B2F", 46, 31)
     VR = typ_in(vr)
-    cave_water = {0x27B, 0x180, 0x181, 0x189, 0x190, 0x192, 0x198, 0x19A, 0x179}
-    for (x, y) in lake:
-        c.set(x, y, VR[0x27B])
-    water_autotile(c, lake, learn_water([vr], cave_water | {0x0B9, 0x0BB, 0x0B3, 0x0BC, 0x374, 0x375, 0x376,
-                                                            0x150, 0x151, 0x158, 0x159, 0x15A, 0x15B}, cave_water))
+    terrain.lake(c, lake, VR[0x27B])
     for (x, y) in floor:
         if (x, y - 1) in lake and (x, y) not in lake:
             c.set(x, y, VR[0x357])
@@ -6188,7 +6274,7 @@ def dschungelruinen():
     walls = learn_walls(["LAYOUT_ANCIENT_TOMB", "LAYOUT_DESERT_RUINS", "LAYOUT_ISLAND_CAVE",
                          "LAYOUT_GRANITE_CAVE_1F", "LAYOUT_SEALED_CHAMBER_OUTER_ROOM"], floor_tiles)
     FLOOR = typ(0x201)
-    ROCK = typ(0x212) if 0x212 in TYPICAL else walls.get(tuple([False] * 8), 0)
+    ROCK = CAVE_FILL
     floor = (cells_rect(9, 15, 8, 6)          # entrance hall
              | cells_rect(11, 10, 4, 5)       # corridor north
              | cells_rect(4, 4, 18, 6)        # great hall
@@ -6197,11 +6283,10 @@ def dschungelruinen():
              | cells_rect(1, 13, 6, 5)        # lower west chamber
              | cells_rect(12, 21, 3, 1))      # exit
     # pillars in the great hall
-    for px in (7, 11, 15, 19):
-        floor.discard((px, 6))
-        floor.discard((px, 7))
+    for px in (6, 10, 14, 18):
+        floor -= cells_rect(px, 6, 2, 2)
     c = Canvas(W, H, ROCK)
-    wall_autotile(c, floor, walls, ROCK)
+    wall_autotile(c, floor, walls, ROCK, "cave")
     for (x, y) in floor:
         c.set(x, y, FLOOR)
     c.stamp(12, 21, RUIN_EXIT)
@@ -6480,12 +6565,28 @@ def write_heal_locations():
         f.write("\n")
 
 
+def whole_forest(m):
+    """no half trees next to clearings (terrain.whole_trees); people, signs, doors and triggers stay free"""
+    keep = {(o["x"], o["y"]) for k in ("objects", "warps", "bg", "coords") for o in m.get(k) or []}
+    c = m["canvas"]
+    for trees, rest in terrain.whole_trees(c, {GRASS, TALL_GRASS, FLOWERS}, keep):
+        if any(y == 0 for _, y in trees):          # a hedge along the top edge goes on in the border
+            continue
+        sandy = sum(ground_kind(c)(*q) == "sand" for q in rest) * 2 > len(rest)
+        for (x, y) in trees:
+            side = [q for q in ((x - 1, y), (x + 1, y)) if 0 <= q[0] < c.w and c.g[q[1]][q[0]] == SAND]
+            c.set(x, y, SAND if sandy and side else GRASS)
+
+
 if __name__ == "__main__":
     import seams
     me = sys.modules[__name__]
-    outdoor = [ritual_sites.entrance(me, fn()) for fn in MAPS]
+    outdoor = [depths_sky.surface(me, ritual_sites.entrance(me, fn())) for fn in MAPS]
     outdoor += [ritual_sites.build_site(me, key) for key in ritual_sites.SITES]
+    depths = [fn(me) for fn in depths_sky.NEW]
     ritual_sites.rites.write(ritual_sites.SITES, ritual_sites.lines)
+    for m in outdoor:
+        whole_forest(m)
     for m in outdoor:
         if m.get("canvas") is not None:
             fix_secondary_blocks(m["canvas"], m["secondary"], m["name"])
@@ -6498,9 +6599,21 @@ if __name__ == "__main__":
             write_map(island_upgrade(m))
             if m["name"] in SHOP_ITEMS:
                 patch_mart_scripts(m["name"])
+    for m in depths:                           # last: the ids of all older maps and layouts stay the same
+        write_map(m)
     write_heal_locations()
     import items   # item balls and hidden items on the routes (needs the written maps)
     items.place_all(verbose=False)
+    import story
+    folders = {mid: next(path("data", "maps", d, "map.json") for d in os.listdir(path("data", "maps")) if d.startswith("Haluna")
+                         and os.path.exists(path("data", "maps", d, "map.json"))
+                         and json.load(open(path("data", "maps", d, "map.json"), encoding="utf-8"))["id"] == mid)
+               for mid in {b[0] for b in story.BANNERS}}
+    loaded = {mid: json.load(open(fn, encoding="utf-8")) for mid, fn in folders.items()}
+    for mid in story.place_banners(loaded):
+        with open(folders[mid], "w", encoding="utf-8") as f:
+            json.dump(loaded[mid], f, indent=2, ensure_ascii=False)
+            f.write("\n")
     sys.path.insert(0, path("tools", "haluna_quests"))
     import sidequests   # the quests of the island people and the runaway Pokemon (needs the written maps)
     sidequests.apply()

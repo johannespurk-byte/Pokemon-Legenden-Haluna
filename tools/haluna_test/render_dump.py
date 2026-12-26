@@ -6,7 +6,7 @@ Supports what the Haluna screens use: video modes 0-2, text and affine backgroun
 all screen sizes, scrolling), sprites in 1D mapping (normal and affine, 4bpp and 8bpp) and
 priorities. Blending and windows are ignored.
 
-Usage:  python3 tools/haluna_test/render_dump.py build/haluna_opening_test.log outdir [--scale 2]
+Usage:  python3 tools/haluna_test/render_dump.py build/haluna_opening_test.log outdir [--scale 2] [--no-fog]
 """
 import os
 import re
@@ -130,6 +130,8 @@ def render(d):
             affine, double = a0 & 0x100, a0 & 0x200
             if not affine and double:
                 continue   # hidden
+            if "--no-fog" in sys.argv and (a0 >> 10) & 3 == 1:
+                continue   # semi-transparent: fog, clouds
             shape, size = a0 >> 14, a1 >> 14
             if (shape, size) not in OBJ_SIZES:
                 continue

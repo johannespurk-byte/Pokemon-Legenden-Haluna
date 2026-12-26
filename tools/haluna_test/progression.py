@@ -61,6 +61,9 @@ SURF = {MB[n] for n in ("MB_POND_WATER", "MB_INTERIOR_DEEP_WATER", "MB_DEEP_WATE
                         "MB_WESTWARD_CURRENT", "MB_NORTHWARD_CURRENT", "MB_SOUTHWARD_CURRENT")
         if n in MB}
 WATERFALL = MB["MB_WATERFALL"]
+DIVEABLE = {MB[n] for n in ("MB_INTERIOR_DEEP_WATER", "MB_DEEP_WATER", "MB_SOOTOPOLIS_DEEP_WATER")}
+NO_SURFACING = {MB[n] for n in ("MB_NO_SURFACING", "MB_SEAWEED_NO_SURFACING")}
+SKY = [("MAP_HALUNA_WOLKENINSELN", 23, 39), ("MAP_HALUNA_HIMMELSPFAD", 16, 3)]   # data/scripts/haluna_pad.inc
 JUMP = {MB["MB_JUMP_EAST"]: (1, 0), MB["MB_JUMP_WEST"]: (-1, 0), MB["MB_JUMP_NORTH"]: (0, -1),
         MB["MB_JUMP_SOUTH"]: (0, 1)}
 # forced movement (src/field_player_avatar.c): walk/slide push in their own direction, ice keeps the
@@ -361,6 +364,8 @@ def can(st, move):
         return "ITEM_ISLAND_PAD" in st.items and "FLAG_RECEIVED_HM_ROCK_SMASH" in st.flags and "FLAG_BADGE02_GET" in st.flags
     if move == "fly":
         return "ITEM_ISLAND_PAD" in st.items and "FLAG_RECEIVED_HM_FLY" in st.flags and "FLAG_BADGE03_GET" in st.flags
+    if move == "dive":
+        return "ITEM_ISLAND_PAD" in st.items and "FLAG_RECEIVED_HM_DIVE" in st.flags and "FLAG_BADGE07_GET" in st.flags
     if move == "waterfall":
         return "ITEM_ISLAND_PAD" in st.items and "FLAG_RECEIVED_HM_WATERFALL" in st.flags and "FLAG_BADGE08_GET" in st.flags
     return False
@@ -453,6 +458,8 @@ def explore(st, extra_starts):
     starts = [(START[0], START[1], START[2], None, False)] + [(m, x, y, None, False) for m, x, y in extra_starts]
     if can(st, "fly"):
         starts += [(m, x, y, None, False) for flag, m, x, y in HEAL if flag in st.flags]
+    if "FLAG_HALUNA_RIDE_RAYQUAZA" in st.flags:   # the only way into the sky: Rayquaza in the pad
+        starts += [(m, x, y, None, False) for m, x, y in SKY]
     seen = set()
     q = collections.deque()
     for s in starts:
@@ -513,6 +520,11 @@ def explore(st, extra_starts):
                 elif did == "WARP_ID_DYNAMIC":
                     for sm, sx, sy in warp_into.get(mid, []):
                         q.append((sm, sx, sy, None, False))
+        for c in m.get("connections", []) or []:      # dive and surface keep the coordinates
+            if c["direction"] == "dive" and surfing and g.at(x, y)[2] in DIVEABLE and can(st, "dive"):
+                q.append((c["map"], x, y, None, False))
+            if c["direction"] == "emerge" and g.at(x, y)[2] not in NO_SURFACING:
+                q.append((c["map"], x, y, None, True))
         for dname, (dx, dy) in DIRS.items():
             nx, ny = x + dx, y + dy
             # map connection
@@ -665,6 +677,9 @@ def main():
         jobs += [(mid, o["script"]) for (mid, i), o in sorted(talk.items(), key=lambda t: (t[0][0], t[0][1]))
                  if o.get("script") and o["script"] != "0x0"]
         jobs += [(mid, c["script"]) for (mid, x, y), c in sorted(trig.items())]
+        near = {(k[0], k[1] + dx, k[2] + dy) for k in seen for dx, dy in DIRS.values()}
+        jobs += [(mid, b["script"]) for mid in sorted(maps) for b in MAPS[mid].get("bg_events", [])
+                 if b.get("type") == "sign" and b.get("script", "").startswith("HalunaDeep_") and (mid, b["x"], b["y"]) in near]
         for mid, s in jobs:
             if s not in SCRIPTS:
                 continue
@@ -734,6 +749,17 @@ GOALS = [
     ("Guardians 22: Gezeitora at the Coral Reef", lambda s, m: "FLAG_HALUNA_MET_GEZEITORA" in s.flags),
     ("Guardians 22: Selenara in Moon Grotto", lambda s, m: "FLAG_HALUNA_MET_SELENARA" in s.flags),
     ("Guardians 22: Solkoa on Route 7", lambda s, m: "FLAG_HALUNA_MET_SOLKOA" in s.flags),
+    ("Deep 23: Perla tells about the song", lambda s, m: s.var("VAR_HALUNA_DEPTH") >= 1),
+    ("Deep 24: three tide tablets", lambda s, m: s.var("VAR_HALUNA_DEPTH") >= 2),
+    ("Deep 25: Murena beaten in the Sunken Temple", lambda s, m: s.var("VAR_HALUNA_DEPTH") >= 3),
+    ("Deep 25: Lugia", lambda s, m: "FLAG_HALUNA_MET_LUGIA" in s.flags),
+    ("Deep 25: Perla's treasure", lambda s, m: s.var("VAR_HALUNA_DEPTH") >= 4),
+    ("Sky 26: Rayquaza in the ISLAND PAD", lambda s, m: "FLAG_HALUNA_RIDE_RAYQUAZA" in s.flags),
+    ("Sky 26: Aeria beaten", lambda s, m: s.var("VAR_HALUNA_SKY") >= 1),
+    ("Sky 26: Ho-Oh", lambda s, m: "FLAG_HALUNA_MET_HOOH" in s.flags),
+    ("Springs 27: Suicune", lambda s, m: "FLAG_HALUNA_MET_SUICUNE" in s.flags),
+] + [(f"side quest {k}", (lambda k: lambda s, m: f"FLAG_HALUNA_SIDE_{k}" in s.flags)(k))
+     for k in ("NIGHTLIGHT", "HORSEA", "BAIT", "RELICS", "TOGETIC", "SKYLETTER")] + [
     ("Battle Tree: battle room (post-game)", lambda s, m: "MAP_HALUNA_KAMPFBAUM_RAUM" in m),
 ]
 

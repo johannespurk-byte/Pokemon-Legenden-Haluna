@@ -299,6 +299,42 @@ TABLES = {
                                 (26, 34, ["DRAGALGE", "CLAWITZER", "BARRASKEWDA", "DHELMISE", "VELUZA"])),
     },
     # --------------------------------------------------------- Post-Game
+    "MAP_HALUNA_UNTERWASSER_KORALLENRIFF": {
+        "land_mons": land(42, 48, [
+            "CORSOLA", "CHINCHOU", "CLAMPERL", "MUSCHLI", "HORSEA", "MAREANIE",
+            "KORALLON", "PYUKUMUKU", "LANTURN", "SEADRA", "RELICANTH", "DHELMISE"])},
+    "MAP_HALUNA_UNTERWASSER_ROUTE_8": {
+        "land_mons": land(48, 52, [
+            "CLAMPERL", "HORSEA", "CHINCHOU", "SKRELP", "FRILLISH", "LUVDISC",
+            "SEADRA", "LANTURN", "HUNTAIL", "GOREBYSS", "RELICANTH", "DRAGALGE"])},
+    "MAP_HALUNA_UNTERWASSER_ROUTE_9": {
+        "land_mons": land(50, 54, [
+            "STARYU", "CLAMPERL", "MUSCHLI", "CLAUNCHER", "TENTACRUEL", "KORALLON",
+            "FEEBAS", "OCTILLERY", "CLAWITZER", "STARMIE", "RELICANTH", "MILOTIC"])},
+    "MAP_HALUNA_UNTERWASSER_ROUTE_12": {
+        "land_mons": land(54, 58, [
+            "BRUXISH", "SHELLDER", "LANTURN", "TENTACRUEL", "VELUZA", "DHELMISE",
+            "OVERQWIL", "CLOYSTER", "HUNTAIL", "GOREBYSS", "RELICANTH", "KINGDRA"])},
+    "MAP_HALUNA_QUELLGROTTE": {
+        "land_mons": land(54, 58, [
+            "GOLBAT", "WOOPER", "QUAGSIRE", "BOLDORE", "SHELLOS", "SWOOBAT",
+            "GASTRODON", "CARBINK", "GIGALITH", "CROBAT", "AXEW", "FRAXURE"]),
+        "water_mons": five(54, 58, ["MARILL", "POLIWHIRL", "AZUMARILL", "SEAKING", "LAPRAS"]),
+        "fishing_mons": fishing((20, 30, ["GOLDEEN", "FEEBAS"]),
+                                (40, 48, ["BASCULIN_WHITE_STRIPED", "FEEBAS", "DRATINI"]),
+                                (54, 60, ["BASCULEGION", "DRAGONAIR", "MILOTIC", "GYARADOS", "DRATINI"]))},
+    "MAP_HALUNA_TIEFENTEMPEL": {
+        "land_mons": land(72, 78, [
+            "GOLURK", "SABLEYE", "GOLBAT", "RUNERIGUS", "FRILLISH", "CROBAT",
+            "JELLICENT", "MISMAGIUS", "CARRACOSTA", "OMASTAR", "SPIRITOMB", "KABUTOPS"]),
+        "water_mons": five(72, 78, ["TENTACRUEL", "LANTURN", "JELLICENT", "DRAGALGE", "KINGDRA"]),
+        "fishing_mons": fishing((20, 30, ["HORSEA", "FEEBAS"]),
+                                (50, 60, ["SEADRA", "DHELMISE", "FEEBAS"]),
+                                (72, 80, ["DRAGALGE", "MILOTIC", "DHELMISE", "KINGDRA", "GYARADOS"]))},
+    "MAP_HALUNA_WOLKENINSELN": {
+        "land_mons": land(70, 78, [
+            "ALTARIA", "SKARMORY", "MINIOR", "TOGETIC", "BRAVIARY", "HAHNOA",
+            "DRAMPA", "NOIVERN", "CORVIKNIGHT", "DRAGONAIR", "DONNERFALK", "DRAGONITE"])},
     "MAP_HALUNA_STERNENATOLL": {
         "water_mons": five(60, 66, ["MANTINE", "WAILORD", "LAPRAS", "DONDOZO", "VELUZA"]),
         "fishing_mons": fishing((20, 30, ["LUVDISC", "WISHIWASHI"]),

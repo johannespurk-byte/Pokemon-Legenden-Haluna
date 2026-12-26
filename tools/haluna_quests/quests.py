@@ -181,6 +181,22 @@ MAIN = [
       "Call GEZEITORA, SELENARA (at night) and SOLKOA (by day)!",
       "Ruf GEZEITORA, SELENARA (nachts) und SOLKOA (am Tag)!",
       "KORALLENRIFF", cond(["FLAG_HALUNA_MET_GEZEITORA", "FLAG_HALUNA_MET_SELENARA", "FLAG_HALUNA_MET_SOLKOA"])),
+    q("The song of the deep", "Das Lied der Tiefe",
+      "PERLA hears a song from the sea. Visit her in PEARLTON!",
+      "PERLA hört ein Lied aus dem Meer. Besuch sie in PERLENDORF!",
+      "PERLENDORF", cond(var="VAR_HALUNA_DEPTH", val=1)),
+    q("The tide tablets", "Die Gezeitentafeln",
+      "Dive below the CORAL REEF, ROUTE 8 and ROUTE 9 for three tablets!",
+      "Tauch unter KORALLENRIFF, ROUTE 8 und ROUTE 9 nach drei Tafeln!",
+      "ROUTE_8", cond(var="VAR_HALUNA_DEPTH", val=2)),
+    q("The sunken temple", "Der versunkene Tempel",
+      "Dive on ROUTE 12 and go through the open gate!",
+      "Tauch auf ROUTE 12 und geh durch das offene Tor!",
+      "ROUTE_12", cond(var="VAR_HALUNA_DEPTH", val=3)),
+    q("Perla's treasure", "Perlas Schatz",
+      "Tell PERLA in PEARLTON who was singing in the temple.",
+      "Erzähl PERLA in PERLENDORF, wer im Tempel gesungen hat.",
+      "PERLENDORF", cond(var="VAR_HALUNA_DEPTH", val=4)),
 ]
 
 SHRINE_MONS = [("TIKIVOLT", "TIKIVOLT", "TIKIVOLT", "an ELECTRIC", "ein ELEKTRO"),
@@ -216,8 +232,22 @@ SIDE = [
               "on STAR ATOLL", "auf dem STERNENATOLL"),
     legendary("GROUDON", "GROUDON", "GLUTKRATER", "FLAG_HALUNA_MET_GROUDON", cond(var="VAR_HALUNA_LEGEND", val=1),
               "in the EMBER CRATER", "im GLUTKRATER"),
-    legendary("RAYQUAZA", "RAYQUAZA", "HIMMELSPFAD", "FLAG_HALUNA_MET_RAYQUAZA", cond(var="VAR_HALUNA_LEGEND", val=2),
-              "on the SKY PATH", "auf dem HIMMELSPFAD"),
+    q("RAYQUAZA", "RAYQUAZA",
+      "Catch RAYQUAZA on the SKY PATH! It can carry you above the clouds.",
+      "Fang RAYQUAZA auf dem HIMMELSPFAD! Es trägt dich über die Wolken.",
+      "HIMMELSPFAD", cond(["FLAG_HALUNA_RIDE_RAYQUAZA"]), cond(var="VAR_HALUNA_LEGEND", val=2)),
+    q("Isles in the sky", "Die Wolkeninseln",
+      "Tap RAYQUAZA in the ISLAND PAD and beat AERIA above the clouds!",
+      "Tipp im INSELPAD auf RAYQUAZA und besiege AERIA über den Wolken!",
+      "HIMMELSPFAD", cond(var="VAR_HALUNA_SKY", val=1), cond(["FLAG_HALUNA_RIDE_RAYQUAZA"])),
+    legendary("HO-OH", "HO-OH", "HIMMELSPFAD", "FLAG_HALUNA_MET_HOOH", cond(var="VAR_HALUNA_SKY", val=1),
+              "on the SKY THRONE", "auf dem HIMMELSTHRON"),
+    legendary("LUGIA", "LUGIA", "ROUTE_12", "FLAG_HALUNA_MET_LUGIA", cond(var="VAR_HALUNA_DEPTH", val=3),
+              "in the SUNKEN TEMPLE", "im VERSUNKENEN TEMPEL"),
+    q("Three hidden springs", "Drei verborgene Quellen",
+      "Touch the spring stones behind three waterfalls to meet SUICUNE!",
+      "Berühre die Quellsteine hinter drei Wasserfällen, dann kommt SUICUNE!",
+      "FALLHOEHE", cond(["FLAG_HALUNA_MET_SUICUNE"]), cond(["FLAG_SYS_GAME_CLEAR", "FLAG_RECEIVED_HM_WATERFALL"])),
     legendary("DIANCIE", "DIANCIE", "SALZHOEHLE", "FLAG_HALUNA_MET_DIANCIE", cond(var="VAR_HALUNA_TREASURE", val=4),
               "in the CRYSTAL CHAMBER", "in der KRISTALLKAMMER"),
     q("Tree Master LIANA", "Baumherrin LIANA",
@@ -293,6 +323,19 @@ TARGETS = {
                              Wp("PERLENDORF", "MONDGROTTE", "FLAG_HALUNA_MET_SELENARA"),
                              S("MONDGROTTE", "HalunaStory_Call_Selenara", "FLAG_HALUNA_MET_SELENARA"),
                              S("ROUTE_7", "HalunaStory_Call_Solkoa", "FLAG_HALUNA_MET_SOLKOA")],
+    "The song of the deep": [S("PERLENDORF", "HalunaDeep_EventScript_Perla")],
+    "The tide tablets": [S("UNTERWASSER_KORALLENRIFF", "HalunaDeep_EventScript_Tablet1", "FLAG_HALUNA_TIDE_TABLET_1"),
+                         S("UNTERWASSER_ROUTE_8", "HalunaDeep_EventScript_Tablet2", "FLAG_HALUNA_TIDE_TABLET_2"),
+                         S("UNTERWASSER_ROUTE_9", "HalunaDeep_EventScript_Tablet3", "FLAG_HALUNA_TIDE_TABLET_3")],
+    "The sunken temple": [Wp("UNTERWASSER_ROUTE_12", "UNTERWASSER_TEMPEL"), S("TIEFENTEMPEL", "HalunaDeep_EventScript_Murena")],
+    "Perla's treasure": [S("PERLENDORF", "HalunaDeep_EventScript_Perla")],
+    "Isles in the sky": [S("WOLKENINSELN", "HalunaSky_EventScript_Aeria")],
+    "HO-OH": [Wp("WOLKENINSELN", "HIMMELSTHRON"), S("HIMMELSTHRON", "HalunaSky_EventScript_HoOh")],
+    "LUGIA": [Wp("UNTERWASSER_ROUTE_12", "UNTERWASSER_TEMPEL"), S("TIEFENTEMPEL", "HalunaDeep_EventScript_Lugia")],
+    "Three hidden springs": [S("URZEITWALD", "HalunaDeep_EventScript_Spring2", "FLAG_HALUNA_SPRING_2"),
+                             S("MONDGROTTE", "HalunaDeep_EventScript_Spring3", "FLAG_HALUNA_SPRING_3"),
+                             S("QUELLGROTTE", "HalunaDeep_EventScript_Spring1", "FLAG_HALUNA_SPRING_1"),
+                             Wp("FALLHOEHE", "QUELLGROTTE"), S("QUELLGROTTE", "HalunaDeep_EventScript_Suicune")],
     "Catch goals": [],   # the rewards come by parcel
     "KYOGRE": [S("GLASSTRAND", "HalunaStory_Glass_Kyogre")],
     "NIHILEGO": [S("BLUETENHAIN", "HalunaStory_Rift_Nihilego")],
@@ -316,8 +359,10 @@ for _up, _en, *_ in SHRINE_MONS:
 for _q in sidequests.QUESTS:
     _town = _q["town"].upper()
     _done = sidequests.done_flag(_q)
-    SIDE.append(q(*_q["title"], *_q["goal"], _town, cond([_done]),
-                  cond(["FLAG_SYS_POKEMON_GET", f"FLAG_VISITED_HALUNA_{_town}"])))
+    # maps without a map section of their own: the place they belong to
+    _place = {"QUELLGROTTE": "FALLHOEHE", "TIEFENTEMPEL": "ROUTE_12", "WOLKENINSELN": "HIMMELSPFAD"}.get(_town, _town)
+    SIDE.append(q(*_q["title"], *_q["goal"], _place, cond([_done]),
+                  cond(["FLAG_SYS_POKEMON_GET"] + _q.get("unlock", [f"FLAG_VISITED_HALUNA_{_town}"]))))
 
     def _person(who, done=None):
         where, _, house = who[0].partition("_")

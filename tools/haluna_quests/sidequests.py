@@ -44,6 +44,8 @@ TOWNS = {
     "Duenenposten": ("DUNE POST", "DÜNENPOSTEN"), "Sternhafen": ("STARHAVEN", "STERNHAFEN"),
     "Perlendorf": ("PEARLTON", "PERLENDORF"), "Bluetenhain": ("BLOOMGROVE", "BLÜTENHAIN"),
     "Sternenatoll": ("STAR ATOLL", "STERNENATOLL"),
+    "Korallenriff": ("CORAL REEF", "KORALLENRIFF"), "Quellgrotte": ("SPRING GROTTO", "QUELLGROTTE"),
+    "Tiefentempel": ("SUNKEN TEMPLE", "VERSUNKENER TEMPEL"), "Wolkeninseln": ("ISLES IN THE SKY", "WOLKENINSELN"),
 }
 
 
@@ -53,7 +55,7 @@ def Q(key, kind, giver, reward, title, goal, ask, thanks, **kw):
                 town=giver[0].split("_")[0], **kw)
 
 
-# A quest shows up in the log once the town has been visited. Order = order in the log.
+# A quest shows up in the log once the town has been visited (or with the flags in unlock). Order = order in the log.
 QUESTS = [
     Q("PIKIPEK", "show", ("Muschelbucht_Nachbarhaus", "Npc2"), ("ISLAND_BALL", 5),
       ("The girl next door", "Das Mädchen von nebenan"),
@@ -334,12 +336,100 @@ QUESTS = [
                        "Ein Seedraking! Mein altes Herz klopft! Ich war einst der Drachenmeister dieser Inseln, wie mein Großvater."
                        "\\pEin letzter Kampf, mit allem, was wir haben. Bist du bereit?"),
                  lose=("The dragons have found their new master!", "Die Drachen haben ihren neuen Meister gefunden!"))),
+    # ------------------------------------------------ the deep, the falls and the sky (post-game)
+    Q("NIGHTLIGHT", "show", ("Korallenriff", "Fisherman"), ("DEEP_SEA_SCALE", 1),
+      ("Light in the deep", "Licht in der Tiefe"),
+      ("Show the angler at the CORAL REEF a CHINCHOU.", "Zeig dem Angler am KORALLENRIFF ein LAMPI."),
+      ("At night I see two little lights down in the dark water. My grandson says it's a Chinchou!"
+       "\\pYou can dive, can't you? Please show me one!",
+       "Nachts sehe ich zwei kleine Lichter unten im dunklen Wasser. Mein Enkel sagt, das ist ein Lampi!"
+       "\\pDu kannst doch tauchen, oder? Zeig mir bitte mal eins!"),
+      ("There they are, my two lights! So it was winking at me all this time!\\pThis was in my net. A diver like you can use it!",
+       "Da sind sie ja, meine zwei Lichter! Es hat mir also die ganze Zeit zugezwinkert!\\pDas hing in meinem Netz. Du kannst es bestimmt brauchen!"),
+      species="CHINCHOU", unlock=["FLAG_RECEIVED_HM_DIVE"],
+      after=("Good night, little lights. I wave to them every evening now.", "Gute Nacht, kleine Lichter. Jetzt winke ich ihnen jeden Abend zu.")),
+    Q("HORSEA", "lost", ("Sternhafen", "Kid"), ("DRAGON_SCALE", 1),
+      ("The runaway seahorse", "Das ausgebüxte Seepferdchen"),
+      ("Find the HORSEA from STARHAVEN on the seabed of ROUTE 8!",
+       "Finde das SEEPER aus STERNHAFEN am Meeresgrund von ROUTE 8!"),
+      ("My Horsea jumped out of the bucket and dived down on ROUTE 8!\\pI can't dive yet. Can you look for it on the seabed?",
+       "Mein Seeper ist aus dem Eimer gehüpft und auf ROUTE 8 abgetaucht!\\pIch kann noch nicht tauchen. Suchst du es am Meeresgrund?"),
+      ("It's back in its bucket! And it's grown so big!\\pIt brought a shiny scale along. That's for you!",
+       "Es ist wieder in seinem Eimer! Und es ist so groß geworden!\\pEs hat eine glänzende Schuppe mitgebracht. Die ist für dich!"),
+      species="HORSEA", at=("UNTERWASSER_ROUTE_8", "Unterwasser_Route8", 44, 9), name=("Horsea", "Seeper"),
+      unlock=["FLAG_RECEIVED_HM_DIVE"], extra=("BIG_PEARL", 2),
+      after=("I bought a bigger bucket. With a lid!", "Ich habe einen größeren Eimer gekauft. Mit Deckel!"),
+      fight=dict(wild="SHARPEDO", level=52, bonus=2,
+                 text=("A Sharpedo is circling the little Horsea!\\pIt turns around and charges at you!",
+                       "Ein Tohaido kreist um das kleine Seeper!\\pEs dreht um und schießt auf dich zu!"))),
+    Q("BAIT", "parcel", ("Fallhoehe", "Fisherman"), ("MYSTIC_WATER", 1),
+      ("Bait for the brother", "Köder für den Bruder"),
+      ("Take the bait up the waterfall to the brother in the SPRING GROTTO.",
+       "Bring den Köder den Wasserfall hinauf zum Bruder in der QUELLGROTTE."),
+      ("My brother camps in the SPRING GROTTO, on top of the waterfall. And I still have his bait!"
+       "\\pI can't climb falls. Would you take it up to him?",
+       "Mein Bruder zeltet in der QUELLGROTTE, oben hinter dem Wasserfall. Und ich habe noch seinen Köder!"
+       "\\pIch komme da nicht hoch. Bringst du ihn ihm?"),
+      ("That was the biggest one I've ever seen! And you simply chased it off!\\pHere, you've earned this. Greetings to my brother!",
+       "Das war das größte, das ich je gesehen habe! Und du hast es einfach verjagt!\\pHier, das hast du dir verdient. Grüß meinen Bruder!"),
+      to=("Quellgrotte", "Hiker"), parcel=("the bait", "den Köder"), unlock=["FLAG_RECEIVED_HM_WATERFALL"],
+      extra=("RARE_CANDY", 3),
+      after=("My brother always takes the highest pool. He's crazy!", "Mein Bruder sucht sich immer den höchsten See aus. Verrückt!"),
+      fight=dict(wild="GYARADOS", level=58, bonus=3, boost="1, 0, 0, 1, 0", item="SITRUS_BERRY",
+                 text=("My bait! Wonderful! It smells so strong that…\\p…something huge is coming up! Watch out!",
+                       "Mein Köder! Wunderbar! Der riecht so stark, dass…\\p…da kommt etwas Riesiges hoch! Pass auf!"))),
+    Q("RELICS", "bring", ("Tiefentempel", "Scholar"), ("ABILITY_CAPSULE", 2),
+      ("Eyes of pearl", "Augen aus Perlen"),
+      ("Bring the scholar in the SUNKEN TEMPLE two BIG PEARLS.",
+       "Bring dem Forscher im VERSUNKENEN TEMPEL zwei RIESENPERLEN."),
+      ("These statues once had eyes of pearl. Thieves took them long ago."
+       "\\pWith two Big Pearls the temple could see again. Will you help me?",
+       "Diese Statuen hatten einst Augen aus Perlen. Diebe haben sie vor langer Zeit gestohlen."
+       "\\pMit zwei Riesenperlen könnte der Tempel wieder sehen. Hilfst du mir?"),
+      ("There! Look how they shine! It feels as if the whole temple were smiling.\\pTake these. I found them behind the altar.",
+       "So! Schau, wie sie leuchten! Es ist, als würde der ganze Tempel lächeln.\\pNimm die hier. Sie lagen hinter dem Altar."),
+      item=("BIG_PEARL", 2), unlock=["FLAG_HALUNA_TIDE_TABLET_1", "FLAG_HALUNA_TIDE_TABLET_2", "FLAG_HALUNA_TIDE_TABLET_3"]),
+    Q("TOGETIC", "lost", ("Wolkeninseln", "Elder"), ("SHINY_STONE", 1),
+      ("Lost above the clouds", "Verflogen über den Wolken"),
+      ("Find the old woman's TOGETIC on the SKY THRONE!", "Finde das TOGETIC der alten Frau auf dem HIMMELSTHRON!"),
+      ("My Togetic follows every happy person. Yesterday it flew through the whirl behind AERIA and didn't come back."
+       "\\pPlease look for it on the throne!",
+       "Mein Togetic fliegt jedem fröhlichen Menschen nach. Gestern ist es durch den Wirbel hinter AERIA geflogen und nicht zurückgekommen."
+       "\\pBitte such es auf dem Thron!"),
+      ("There you are, you little rascal! It says that you're a very happy person.\\pPlease accept this stone!",
+       "Da bist du ja, du kleiner Schlingel! Es sagt, du bist ein sehr fröhlicher Mensch.\\pBitte nimm diesen Stein!"),
+      species="TOGETIC", at=("HIMMELSTHRON", "Himmelsthron", 8, 14), name=("Togetic", "Togetic"),
+      unlock=["FLAG_HALUNA_RIDE_RAYQUAZA"], extra=("BOTTLE_CAP", 2),
+      after=("If you're happy, a Togetic is never far away!", "Wer fröhlich ist, hat immer ein Togetic in der Nähe!")),
+    Q("SKYLETTER", "parcel", ("Wolkeninseln", "Girl"), ("LUCKY_EGG", 1),
+      ("A letter from the sky", "Ein Brief vom Himmel"),
+      ("Take the girl's letter down to the old woman in BLOOMGROVE.",
+       "Bring den Brief des Mädchens hinunter zur alten Frau in BLÜTENHAIN."),
+      ("My great-grandma lives down there, in BLOOMGROVE. She used to dance on the clouds!"
+       "\\pI can't get down. Would you take her my letter?",
+       "Meine Uroma wohnt da unten in BLÜTENHAIN. Früher hat sie auf den Wolken getanzt!"
+       "\\pIch komme nicht hinunter. Bringst du ihr meinen Brief?"),
+      ("I feel as light as a feather! Tell the little one I'll visit her. RAYQUAZA surely has room for two!"
+       "\\pThis brought me luck all my life. Now it's yours!",
+       "Ich fühle mich federleicht! Sag der Kleinen, ich komme sie besuchen. Auf RAYQUAZA ist sicher Platz für zwei!"
+       "\\pDas hier hat mir mein Leben lang Glück gebracht. Jetzt gehört es dir!"),
+      to=("Bluetenhain", "OldWoman"), parcel=("the letter", "den Brief"), unlock=["FLAG_HALUNA_RIDE_RAYQUAZA"],
+      extra=("GOLD_BOTTLE_CAP", 1),
+      after=("Great-grandma dances again! I can see her from up here!", "Uroma tanzt wieder! Ich kann sie von hier oben sehen!"),
+      fight=dict(trainer="TRAINER_JULIE", party=("ELVIRA", "Expert", "Expert F", "Female", "Female",
+                                                    [("Altaria", 76), ("Oricorio", 76), ("Togekiss", 77), ("Volcarona", 77),
+                                                     ("Dragonite", 78, "Sitrus Berry")]), iv=31, ai="Smart Trainer", items=["Full Restore"],
+                 text=("A letter from my little one! From the clouds! Oh, how my legs are itching now!"
+                       "\\pI was once the best sky dancer. One dance, one battle?",
+                       "Ein Brief von meiner Kleinen! Von den Wolken! Oh, wie es mir da in den Beinen kribbelt!"
+                       "\\pIch war einst die beste Himmelstänzerin. Ein Tanz, ein Kampf?"),
+                 lose=("My old bones are flying again!", "Meine alten Knochen fliegen wieder!"))),
 ]
 
 # money on top of the reward, by the town that gives it; half as much again for quests with a battle
 MONEY = {"Muschelbucht": 500, "Palmenhain": 800, "Aschental": 1200, "Thermalstadt": 1600, "Fallhoehe": 2000,
          "Lianendorf": 2500, "Duenenposten": 3000, "Sternhafen": 3500, "Perlendorf": 4000, "Bluetenhain": 5000,
-         "Sternenatoll": 6000}
+         "Sternenatoll": 6000, "Korallenriff": 4000, "Quellgrotte": 5000, "Tiefentempel": 8000, "Wolkeninseln": 8000}
 
 
 def money(q):

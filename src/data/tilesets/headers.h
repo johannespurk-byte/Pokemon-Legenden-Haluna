@@ -1662,3 +1662,14 @@ const struct Tileset gTileset_HalunaArenaPerlendorf =
     .metatileAttributes = gMetatileAttributes_HalunaArenaPerlendorf,
     .callback = NULL,
 };
+
+const struct Tileset gTileset_HalunaSky =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_HalunaSky,
+    .palettes = gTilesetPalettes_HalunaSky,
+    .metatiles = gMetatiles_HalunaSky,
+    .metatileAttributes = gMetatileAttributes_HalunaSky,
+    .callback = NULL,
+};

@@ -120,8 +120,8 @@ ROTOM: Bzzt! GARADOS klettert jetzt für dich jeden Wasserfall hinauf!
 =RELICANTH - Dive [raw]
 RELICANTH - Taucher
 
-=Surf over dark, deep water and\npress B to dive with RELICANTH. [pad]
-Surf über dunkles, tiefes Wasser und drück B, um mit RELICANTH zu tauchen.
+=Surf over dark, deep water and\npress A to dive with RELICANTH. [pad]
+Surf über dunkles, tiefes Wasser und drück A, um mit RELICANTH zu tauchen.
 
 =Bzzt! Locked. RELICANTH joins after\nthe seventh trial! [pad]
 Bzzt! Gesperrt. RELICANTH kommt nach der siebten Prüfung dazu!
@@ -185,3 +185,21 @@ INSEL-PAD öffnen
 
 gText_HalunaSelectFull [raw]
 SELECT ist voll. Nimm zuerst ein\nanderes Item davon weg.
+
+=RAYQUAZA - Sky [raw]
+RAYQUAZA - Himmel
+
+=Tap outdoors and RAYQUAZA carries\nyou above the clouds and back! [pad]
+Draußen antippen: RAYQUAZA trägt dich über die Wolken und zurück!
+
+=Bzzt! Locked. Catch RAYQUAZA to\nreach the isles in the sky! [pad]
+Bzzt! Gesperrt. Fang RAYQUAZA, dann geht es zu den Wolkeninseln!
+
+=ROTOM: Bzzt! RAYQUAZA can carry you\nabove the clouds! Hold on tight!
+ROTOM: Bzzt! RAYQUAZA trägt dich jetzt über die Wolken! Gut festhalten!
+
+sText_NoSkyWater [pad]
+Bzzt! RAYQUAZA startet nur von festem Boden aus!
+
+sText_NoSkyIndoors [pad]
+Bzzt! RAYQUAZA passt hier nicht rein. Erst nach draußen!

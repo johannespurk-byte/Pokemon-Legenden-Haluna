@@ -82,6 +82,12 @@ const struct LevelScalingConfig gTrainerLevelScalingRules[TRAINERS_COUNT] =
     [TRAINER_RACHEL] = SIDE_SCALING(1, 48),
     [TRAINER_MAKAYLA] = SIDE_SCALING(2, 55),
     [TRAINER_CALLIE] = SIDE_SCALING(2, 60),
+    [TRAINER_JULIE] = SIDE_SCALING(2, 76),
+    // Post-game bosses of the deep and the sky
+    [TRAINER_JUAN_3] = SIDE_SCALING(2, 82),
+    [TRAINER_JUAN_4] = SIDE_SCALING(2, 82),
+    [TRAINER_WINONA_3] = SIDE_SCALING(2, 82),
+    [TRAINER_WINONA_4] = SIDE_SCALING(2, 82),
     // --- Battle Tree (tools/haluna_tree/tree.py) ---
     [TRAINER_ALEXIS] = TREE_SCALING(2),
     [TRAINER_ALICE] = TREE_SCALING(2),
